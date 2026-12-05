@@ -16,7 +16,7 @@ GEMS = %w[chunky_bacon chunky_png gammo racc sinatra roda minitest csv benchmark
           pastel tty-table tty-box tty-tree tty-font faker herb
           daru distribution minimization integration networkx rubyvis
           qr-bills swiss_qr qr_reader wavefile
-          rails tzinfo-data rspec-core rspec-expectations]
+          rails tzinfo-data rspec-core rspec-expectations ruby_llm]
 
 # C extensions compiled into the wasm image: a gem may depend on them (hexapdf
 # on openssl and strscan, jsg on js), the browser finds them built in
@@ -27,8 +27,9 @@ GEMS = %w[chunky_bacon chunky_png gammo racc sinatra roda minitest csv benchmark
 # image too, so BrowserGems.install finds them there (DEFAULT_GEMS).
 # json, securerandom, uri, timeout and tsort (under Rails) are default gems of
 # the image as well; drb is listed there but not loadable, so it is cached.
+# net-http (under faraday-net_http, under ruby_llm) is the page's net/http shim.
 BUILTIN = %w[openssl strscan js numo-narray numo-narray-alt processing forwardable singleton
-             json securerandom uri timeout tsort]
+             json securerandom uri timeout tsort net-http]
 
 # a dependency on the C extension resolves to the pure stand-in, as in
 # BrowserGems::SUBSTITUTES (ttfunk, under prawn, depends on bigdecimal)

@@ -71,3 +71,7 @@ plain-form@vererbung*ja*cell6@*
 # rack names Sinatra too, the linter guesses the Sinatra reference belongs
 # to the Minitest one beside it
 ref-context@vererbung*cell6@*
+
+# llm-tools [ja]: the tool description the learner types, quoted in English on
+# purpose - Chunky Mini reads English and German only
+english-left@llm-tools*ja*cell14@*

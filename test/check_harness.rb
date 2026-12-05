@@ -46,6 +46,10 @@ SHIMS_DIR = Dir.mktmpdir("chunky_shims")
 at_exit { FileUtils.rm_rf(SHIMS_DIR) }
 File.write(File.join(SHIMS_DIR, "processing.rb"),
            "load #{File.expand_path('../html/processing.rb', __dir__).inspect}\n")
+# require "chunky_llm" (lessons llm-chat to llm-rag): Chunky Mini, the
+# page's stand-in model, registered with the ruby_llm the cell installed
+File.write(File.join(SHIMS_DIR, "chunky_llm.rb"),
+           "load #{File.expand_path('../html/chunky_llm.rb', __dir__).inspect} unless defined?(ChunkyLLM::Server)\n")
 $LOAD_PATH.unshift(SHIMS_DIR)
 $shown_sketches = []
 # show_objects (lessons 7, 8, 11) draws through the show_image below, as in
@@ -3997,6 +4001,154 @@ show_browser TimelogWeb, "/")]
              %(require "processing"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\n  stroke 200, 0, 0\n  strokeWeight 4\nend\ndraw do\nend\nmouseDragged do\n  line pmouseX, pmouseY, mouseX, mouseY\nend)],
     "en" => [%(require "processing"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend),
              %(require "processing"\nusing Processing(snake_case: true)\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\nend\nmouse_dragged do\n  line pmouse_x, pmouse_y, mouse_x, mouse_y\nend)]
+  },
+  "llm-chat" => {
+    "de" => [<<~'SOL'.chomp, <<~'SOL'.chomp],
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, das kleine Modell in dieser Seite
+      helfer = RubyLLM.chat.with_instructions("Antworte kurz.")
+      helfer.ask "Ich heisse Chunky."
+      helfer.ask("Wie heisse ich?").content
+    SOL
+      helfer = RubyLLM.chat
+      helfer.with_instructions "Fasse dich kurz."
+      helfer.ask "Ich heisse Ada."
+      puts helfer.ask("Wie heisse ich?").content
+    SOL
+    "en" => [<<~'SOL'.chomp, <<~'SOL'.chomp]
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, the little model in this page
+      helper = RubyLLM.chat.with_instructions("Answer briefly.")
+      helper.ask "My name is Chunky."
+      helper.ask("What's my name?").content
+    SOL
+      helper = RubyLLM.chat
+      helper.with_instructions "Keep it short."
+      helper.ask "My name is Ada."
+      puts helper.ask("What is my name?").content
+    SOL
+  },
+  "llm-tools" => {
+    "de" => [<<~'SOL'.chomp, <<~'SOL'.chomp],
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, das kleine Modell in dieser Seite
+      class Versand < RubyLLM::Tool
+        description "Berechnet die Versandkosten für ein Paket nach seinem Gewicht"
+        parameter :kilo, type: :number, description: "Gewicht des Pakets in Kilogramm"
+
+        def execute(kilo:)
+          7 + 2 * kilo
+        end
+      end
+      RubyLLM.chat.with_tools(Versand).ask("Was kostet der Versand eines Pakets mit 3 kg?").content
+    SOL
+      class Versand < RubyLLM::Tool
+        description "Berechnet die Versandkosten für ein Paket nach seinem Gewicht"
+        parameter :kilo, type: :number, description: "Gewicht in Kilogramm"
+
+        def execute(kilo:) = "#{7 + 2 * kilo} Franken"
+      end
+      chat = RubyLLM.chat.with_tools(Versand)
+      puts chat.ask("Wie viel kostet der Versand für ein Paket mit 3 kg?").content
+    SOL
+    "en" => [<<~'SOL'.chomp, <<~'SOL'.chomp]
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, the little model in this page
+      class Shipping < RubyLLM::Tool
+        description "Calculates the shipping cost of a parcel from its weight"
+        parameter :kilos, type: :number, description: "Weight of the parcel in kilograms"
+
+        def execute(kilos:)
+          7 + 2 * kilos
+        end
+      end
+      RubyLLM.chat.with_tools(Shipping).ask("What does shipping a 3 kg parcel cost?").content
+    SOL
+      class Shipping < RubyLLM::Tool
+        description "Calculates the shipping cost of a parcel from its weight"
+        parameter :kilos, type: :number, description: "Weight in kilograms"
+
+        def execute(kilos:) = "#{7 + 2 * kilos} francs"
+      end
+      chat = RubyLLM.chat.with_tools(Shipping)
+      puts chat.ask("How much is shipping for a parcel of 3 kg?").content
+    SOL
+  },
+  "llm-schema" => {
+    "de" => [<<~'SOL'.chomp, <<~'SOL'.chomp],
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, das kleine Modell in dieser Seite
+      class Snackbestellung < Schematist::Schema
+        string :snack, enum: %w[speck beeren eier]
+        integer :anzahl
+      end
+      RubyLLM.chat.with_schema(Snackbestellung).ask("Chunky möchte bitte 3 Eier.").parsed
+    SOL
+      class Snackbestellung < Schematist::Schema
+        string :snack, enum: ["speck", "beeren", "eier"]
+        integer :anzahl
+      end
+      bestellung = RubyLLM.chat.with_schema(Snackbestellung).ask("Chunky möchte bitte 3 Eier.")
+      bestellung
+    SOL
+    "en" => [<<~'SOL'.chomp, <<~'SOL'.chomp]
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, the little model in this page
+      class SnackOrder < Schematist::Schema
+        string :snack, enum: %w[bacon berries eggs]
+        integer :count
+      end
+      RubyLLM.chat.with_schema(SnackOrder).ask("Chunky would like 3 eggs, please.").parsed
+    SOL
+      class SnackOrder < Schematist::Schema
+        string :snack, enum: ["bacon", "berries", "eggs"]
+        integer :count
+      end
+      order = RubyLLM.chat.with_schema(SnackOrder).ask("Chunky would like 3 eggs, please.")
+      order
+    SOL
+  },
+  "llm-rag" => {
+    "de" => [<<~'SOL'.chomp, <<~'SOL'.chomp],
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, das kleine Modell in dieser Seite
+      def laden_antwort(frage, texte, vektoren)
+        notiz = naechster(frage, texte, vektoren)
+        RubyLLM.chat.with_instructions("Antworte mit Hilfe dieser Notizen:\n#{notiz}").ask(frage).content
+      end
+      laden_antwort("Wann ist der Laden offen?", faq, faq_vektoren)
+    SOL
+      def laden_antwort(frage, texte, vektoren)
+        f = RubyLLM.embed(frage).vectors
+        beste = texte.zip(vektoren).max_by { |_text, v| kosinus(f, v) }.first
+        RubyLLM.chat.with_instructions("Nutze diese Notizen:\n#{beste}").ask(frage).content
+      end
+      puts laden_antwort("Wann ist der Laden offen?", faq, faq_vektoren)
+    SOL
+    "en" => [<<~'SOL'.chomp, <<~'SOL'.chomp]
+      install_gem "ruby_llm"
+      require "ruby_llm"
+      require "chunky_llm"   # Chunky Mini, the little model in this page
+      def shop_answer(question, texts, vectors)
+        note = closest(question, texts, vectors)
+        RubyLLM.chat.with_instructions("Answer from these notes:\n#{note}").ask(question).content
+      end
+      shop_answer("When is the shop open?", faq, faq_vectors)
+    SOL
+      def shop_answer(question, texts, vectors)
+        q = RubyLLM.embed(question).vectors
+        best = texts.zip(vectors).max_by { |_text, v| cosine(q, v) }.first
+        RubyLLM.chat.with_instructions("Use these notes:\n#{best}").ask(question).content
+      end
+      puts shop_answer("When is the shop open?", faq, faq_vectors)
+    SOL
   },
   "faker" => {
     "de" => [%(install_gem "faker"\nrequire "faker"\nFaker::Config.random = Random.new(2024)\nkunden = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }),

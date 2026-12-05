@@ -55,8 +55,10 @@ module BrowserGems
   # default gems of the wasm image that a gem names as dependencies (prime
   # names forwardable and singleton; Rails securerandom, uri, timeout and
   # tsort): already there, as on disk - no download, and offline too.
+  # net-http (faraday-net_http, under ruby_llm) is the net/http shim below:
+  # the gem's real Net::HTTP would replace it and cannot open a socket here.
   # (tools/build_gem_cache.rb leaves them out.)
-  DEFAULT_GEMS = %w[forwardable singleton securerandom uri timeout tsort].freeze
+  DEFAULT_GEMS = %w[forwardable singleton securerandom uri timeout tsort net-http].freeze
 
   # gems replaced by a pure-Ruby stand-in providing the same require: a
   # dependency on bigdecimal (C extension, absent from the wasm image)

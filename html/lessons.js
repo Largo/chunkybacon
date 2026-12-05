@@ -43326,6 +43326,1441 @@ window.LESSONS_JSON = JSON.stringify({
       }
     },
     {
+      "id": "llm-chat",
+      "section": {
+        "de": "KI mit RubyLLM",
+        "en": "AI with RubyLLM",
+        "ja": "RubyLLMでAI",
+        "fr": "L'IA avec RubyLLM",
+        "it": "IA con RubyLLM"
+      },
+      "de": {
+        "title": "RubyLLM: mit einem Sprachmodell reden",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>RubyLLM – eine Ruby-Schnittstelle für alle Sprachmodelle</h2><p>Claude, GPT, Gemini, Llama: Sprachmodelle schreiben Texte, beantworten Fragen, sortieren E-Mails und rufen deine Programme auf. Jeder Anbieter hat seine eigene Web-API mit seinem eigenen JSON. Das Gem <a href='https://rubyllm.com' target='_blank'>RubyLLM</a> von Carmine Paolino stellt eine einzige Ruby-Schnittstelle vor alle: OpenAI, Anthropic, Gemini, Mistral, DeepSeek, lokale Modelle mit Ollama und viele mehr. Du schreibst <code>chat.ask \"...\"</code>, und für ein anderes Modell änderst du einen Namen, nicht deinen Code.</p><p>Ein echtes Modell braucht einen API-Schlüssel, und jede Frage kostet ein wenig Geld. Darum hat diese Seite ein eigenes Modell: <strong>Chunky Mini</strong>. Es wohnt in dieser Seite, kann Deutsch und Englisch und sonst nicht viel – es ist kein neuronales Netz, nur ein paar hundert Zeilen Ruby-Regeln. Aber es antwortet im JSON der OpenAI-API, und so ist alles andere hier das echte RubyLLM 2.2: der Chat, die Nachrichten, die Werkzeuge, die Tokens und die Preise. Mit Claude funktioniert der Code genau gleich.</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\nchat = RubyLLM.chat   # beim ersten Mal dauert es ein paar Sekunden\nantwort = chat.ask \"Hallo!\"\nantwort.content"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>RubyLLM.chat</code> beginnt ein Gespräch mit dem Standardmodell, hier Chunky Mini. <code>ask</code> schickt eine Frage und gibt die Antwort als <code>RubyLLM::Message</code> zurück: <code>content</code> ist der Text, <code>role</code> sagt, wer ihn geschrieben hat, <code>model_id</code>, welches Modell:</p>"
+          },
+          {
+            "t": "c",
+            "code": "[antwort.role, antwort.model_id]"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Ein Chat erinnert sich</h3><p>Ein Sprachmodell selbst merkt sich nichts zwischen zwei Anfragen. Der Chat schon: Er behält jede Nachricht, und <code>ask</code> schickt jedes Mal das ganze Gespräch mit. So kann sich das Modell auf früher Gesagtes beziehen:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask \"Ich heisse Ada.\"\nname = chat.ask \"Wie heisse ich?\"\nputs name.content\nchat.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Sechs Nachrichten: drei Fragen (<code>:user</code>), drei Antworten (<code>:assistant</code>). Ein neuer Chat beginnt leer – und kennt keine Ada:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"Wie heisse ich?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Anweisungen</h3><p><code>with_instructions</code> sagt dem Modell, wie es sich im ganzen Chat verhalten soll: seine Rolle, sein Ton, die Länge seiner Antworten. Anweisungen kommen zuerst, als Nachricht mit der Rolle <code>:system</code> (der «Systemprompt»):</p>"
+          },
+          {
+            "t": "c",
+            "code": "pirat = RubyLLM.chat.with_instructions(\"Du bist ein Pirat. Antworte in einem kurzen Satz.\")\nputs pirat.ask(\"Erzähl mir von Füchsen.\").content\npirat.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Streaming</h3><p>Grosse Modelle brauchen für eine lange Antwort Sekunden. Damit niemand auf einen leeren Bildschirm starrt, schicken sie sie in Stücken, während sie schreiben. Gib <code>ask</code> einen Block, und RubyLLM reicht dir jedes Stück (einen <code>Chunk</code>), sobald es ankommt:</p>"
+          },
+          {
+            "t": "c",
+            "code": "stuecke = []\nganz = RubyLLM.chat.ask(\"Was ist Ruby?\") do |chunk|\n  stuecke << chunk.content if chunk.content\nend\n\nputs \"#{stuecke.size} Stücke, die ersten: #{stuecke.first(4).inspect}\"\nganz.content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Die letzten Stücke tragen keinen Text, nur warum das Modell aufgehört hat und wie viele Tokens es gebraucht hat – darum das <code>if</code>. Im Terminal schreibst du <code>print chunk.content</code> und siehst die Wörter eins nach dem anderen erscheinen; in einer Web-App (Rails mit Turbo Streams) geht jedes Stück an den Browser. Am Ende gibt <code>ask</code> trotzdem die ganze Nachricht zurück.</p><h3>Tokens und Kosten</h3><p>Modelle lesen und schreiben <em>Tokens</em>: Wortstücke, im Englischen etwa vier Buchstaben lang, im Deutschen meist etwas kürzer. Die Anbieter verrechnen pro Million Tokens, Eingabe und Ausgabe getrennt. Jede Nachricht kennt ihre Anzahl und ihren Preis, und der Chat zählt alles zusammen:</p>"
+          },
+          {
+            "t": "c",
+            "code": "[antwort.tokens.input, antwort.tokens.output, antwort.cost.total, chat.cost.total]"
+          },
+          {
+            "t": "h",
+            "html": "<p>Bruchteile eines Rappens – die Preise von Chunky Mini sind gespielt, aber nahe an einem kleinen echten Modell: 1 Dollar pro Million Tokens hinein, 5 hinaus. Die Eingabe wächst mit jeder Frage, weil jedes Mal das ganze Gespräch mitgeht. Die Preise nimmt RubyLLM aus seinem Modellverzeichnis, einer Liste von fast 2000 Modellen mit ihren Anbietern, Kontextfenstern und Preisen:</p>"
+          },
+          {
+            "t": "c",
+            "code": "mini = RubyLLM.models.find(\"chunky-mini\")\nputs \"#{mini.name}: #{mini.context_window} Tokens Kontext\"\nRubyLLM.models.by_provider(:anthropic).map(&:id).first(5)"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='Auf deinem Computer'><p><code>gem install ruby_llm</code> (oder <code>bundle add ruby_llm</code>), dann richtest du den Anbieter ein, dessen Schlüssel du hast – der Schlüssel kommt aus einer Umgebungsvariable, nie aus dem Code:</p><pre>require \"ruby_llm\"\n\nRubyLLM.configure do |config|\n  config.anthropic_api_key = ENV.fetch(\"ANTHROPIC_API_KEY\")\nend\n\nchat = RubyLLM.chat(model: \"claude-sonnet-5-5\")\nchat.ask(\"Hallo!\") { |chunk| print chunk.content }</pre><p>Ohne Schlüssel und ohne Kosten: <a href='https://ollama.com' target='_blank'>Ollama</a> lässt offene Modelle auf deinem Computer laufen, <code>config.ollama_api_base = \"http://localhost:11434/v1\"</code> und <code>RubyLLM.chat(model: \"llama3.2\", provider: :ollama)</code>. In Rails speichert <code>bin/rails generate ruby_llm:install</code> Chats in der Datenbank, und <code>ruby_llm:chat_ui</code> erzeugt eine fertige Chat-Seite mit Streaming.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://rubyllm.com/getting-started/' target='_blank'>Getting started</a> · <a href='https://rubyllm.com/chat/' target='_blank'>Chat</a> · <a href='https://rubyllm.com/streaming/' target='_blank'>Streaming</a> · <a href='https://rubyllm.com/cost-and-usage-tracking/' target='_blank'>Kosten und Verbrauch</a></div><div class='task'><strong>Aufgabe:</strong> Mach einen Chat <code>helfer</code>, dessen Anweisungen sagen, dass er kurz antworten soll. Sag ihm deinen Namen («Ich heisse …») und frag ihn dann, wie du heisst. Die Zelle ergibt die letzte Antwort.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\n# helfer = RubyLLM.chat.with_instructions(\"...\")\n# sag ihm deinen Namen, dann frag danach\n",
+            "hints": [
+              "Drei Zeilen: <code>RubyLLM.chat.with_instructions(\"Antworte kurz.\")</code> macht den Chat, dann zwei <code>ask</code> im selben Chat – die Antwort auf das zweite ist das Ergebnis der Zelle."
+            ],
+            "check": "->(c, antwort) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Du heisst\") &&\n    (antwort.include?(\"Du heisst\") || output.include?(\"Du heisst\"))\n}.(local_variables.include?(:helfer) ? helfer : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
+            "hint": "<code>helfer = RubyLLM.chat.with_instructions(\"Antworte kurz.\")</code>, <code>helfer.ask \"Ich heisse Chunky.\"</code> und als letzte Zeile <code>helfer.ask(\"Wie heisse ich?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nhelfer = RubyLLM.chat.with_instructions(\"Antworte kurz.\")\nhelfer.ask \"Ich heisse Chunky.\"\nhelfer.ask(\"Wie heisse ich?\").content"
+          }
+        ]
+      },
+      "en": {
+        "title": "RubyLLM: talking to a language model",
+        "slug": "rubyllm-talking-to-a-language-model",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>RubyLLM – one Ruby API for every language model</h2><p>Claude, GPT, Gemini, Llama: language models write text, answer questions, sort emails and call your programs. Each provider has its own web API, with its own JSON. The gem <a href='https://rubyllm.com' target='_blank'>RubyLLM</a> by Carmine Paolino puts one Ruby interface in front of all of them – OpenAI, Anthropic, Gemini, Mistral, DeepSeek, local models with Ollama and many more. You write <code>chat.ask \"...\"</code>, and switching to another model means changing one name, not your code.</p><p>A real model needs an API key, and every question costs a little money. So this page has a model of its own: <strong>Chunky Mini</strong>. It lives in this page, knows English and German and not much else – it is no neural network, just a few hundred lines of Ruby rules. But it answers in the JSON of OpenAI's API, so everything else here is the real RubyLLM 2.2: the chat, the messages, the tools, the tokens and the prices. The code works the same with Claude.</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\nchat = RubyLLM.chat   # the first time takes a few seconds\nresponse = chat.ask \"Hello!\"\nresponse.content"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>RubyLLM.chat</code> starts a conversation with the default model, here Chunky Mini. <code>ask</code> sends a question and returns the answer as a <code>RubyLLM::Message</code>: <code>content</code> is the text, <code>role</code> who wrote it, <code>model_id</code> which model:</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.role, response.model_id]"
+          },
+          {
+            "t": "h",
+            "html": "<h3>A chat remembers</h3><p>A language model itself remembers nothing between two requests. The chat does: it keeps every message, and <code>ask</code> sends the whole conversation along each time. So the model can refer to what was said before:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask \"My name is Ada.\"\nanswer = chat.ask \"What's my name?\"\nputs answer.content\nchat.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Six messages: three questions (<code>:user</code>), three answers (<code>:assistant</code>). A new chat starts empty – and knows no Ada:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"What's my name?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Instructions</h3><p><code>with_instructions</code> tells the model how to behave for the whole chat: its role, its tone, the length of its answers. Instructions go first, as a message with the role <code>:system</code> (the “system prompt”):</p>"
+          },
+          {
+            "t": "c",
+            "code": "pirate = RubyLLM.chat.with_instructions(\"You are a pirate. Answer in one short sentence.\")\nputs pirate.ask(\"Tell me about foxes.\").content\npirate.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Streaming</h3><p>Big models take seconds for a long answer. So that nobody stares at an empty screen, they send it in pieces as they write. Give <code>ask</code> a block, and RubyLLM hands you each piece (a <code>Chunk</code>) as it arrives:</p>"
+          },
+          {
+            "t": "c",
+            "code": "pieces = []\nreply = RubyLLM.chat.ask(\"What is Ruby?\") do |chunk|\n  pieces << chunk.content if chunk.content\nend\n\nputs \"#{pieces.size} pieces, the first: #{pieces.first(4).inspect}\"\nreply.content"
+          },
+          {
+            "t": "h",
+            "html": "<p>The last chunks carry no text, only why the model stopped and how many tokens it used – hence the <code>if</code>. In a terminal you would write <code>print chunk.content</code> and watch the words appear one by one; in a web app (Rails with Turbo Streams) each piece goes to the browser. At the end <code>ask</code> still returns the whole message.</p><h3>Tokens and cost</h3><p>Models read and write <em>tokens</em>: pieces of words, about four letters each in English. Providers charge per million tokens, input and output separately. Every message knows its count and its price, and the chat adds them up:</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.tokens.input, response.tokens.output, response.cost.total, chat.cost.total]"
+          },
+          {
+            "t": "h",
+            "html": "<p>Fractions of a cent – Chunky Mini's prices are pretend, but close to a small real model: $1 per million tokens in, $5 out. The input grows with every question, because the whole conversation goes along each time. RubyLLM takes the prices from its model registry, a list of almost 2000 models with their providers, context windows and prices:</p>"
+          },
+          {
+            "t": "c",
+            "code": "mini = RubyLLM.models.find(\"chunky-mini\")\nputs \"#{mini.name}: #{mini.context_window} tokens of context\"\nRubyLLM.models.by_provider(:anthropic).map(&:id).first(5)"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='On your machine'><p><code>gem install ruby_llm</code> (or <code>bundle add ruby_llm</code>), then configure the provider whose key you have – the key comes from an environment variable, never from the code:</p><pre>require \"ruby_llm\"\n\nRubyLLM.configure do |config|\n  config.anthropic_api_key = ENV.fetch(\"ANTHROPIC_API_KEY\")\nend\n\nchat = RubyLLM.chat(model: \"claude-sonnet-5-5\")\nchat.ask(\"Hello!\") { |chunk| print chunk.content }</pre><p>Without a key and without costs: <a href='https://ollama.com' target='_blank'>Ollama</a> runs open models on your computer, <code>config.ollama_api_base = \"http://localhost:11434/v1\"</code> and <code>RubyLLM.chat(model: \"llama3.2\", provider: :ollama)</code>. In Rails, <code>bin/rails generate ruby_llm:install</code> saves chats in the database and <code>ruby_llm:chat_ui</code> generates a complete chat page with streaming.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://rubyllm.com/getting-started/' target='_blank'>Getting started</a> · <a href='https://rubyllm.com/chat/' target='_blank'>Chat</a> · <a href='https://rubyllm.com/streaming/' target='_blank'>Streaming</a> · <a href='https://rubyllm.com/cost-and-usage-tracking/' target='_blank'>Cost and usage</a></div><div class='task'><strong>Task:</strong> Make a chat <code>helper</code> whose instructions say it should answer briefly. Tell it your name (“My name is …”), then ask it what your name is. The cell yields the last reply.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\n# helper = RubyLLM.chat.with_instructions(\"...\")\n# tell it your name, then ask for it\n",
+            "hints": [
+              "Three lines: <code>RubyLLM.chat.with_instructions(\"Answer briefly.\")</code> makes the chat, then two <code>ask</code>s on the same chat – the second one's reply is the cell's result."
+            ],
+            "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
+            "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>, <code>helper.ask \"My name is Chunky.\"</code> and as the last line <code>helper.ask(\"What's my name?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+          }
+        ]
+      },
+      "ja": {
+        "title": "RubyLLM：言語モデルと話す",
+        "slug": "rubyllm-言語モデルと話す",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>RubyLLM ― すべての言語モデルにひとつのRuby API</h2><p>Claude、GPT、Gemini、Llama。言語モデルは文章を書き、質問に答え、メールを仕分け、あなたのプログラムを呼び出します。プロバイダーごとに独自のWeb APIがあり、JSONもそれぞれ違います。Carmine Paolinoさんの<a href='https://rubyllm.com' target='_blank'>RubyLLM</a> gemは、そのすべての前にひとつのRubyのインターフェースを置きます。OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Ollamaで動くローカルモデル、ほかにもたくさんあります。書くのは<code>chat.ask \"...\"</code>で、別のモデルに切り替えるときに変えるのは名前ひとつ。コードは変えません。</p><p>本物のモデルにはAPIキーが必要で、質問するたびに少しお金がかかります。そこでこのページには自分のモデルがあります。<strong>Chunky Mini</strong>です。このページの中に住んでいて、英語とドイツ語はわかりますが、ほかのことはあまり知りません。ニューラルネットワークではなく、数百行のRubyのルールにすぎないのです。それでもOpenAIのAPIのJSONで答えるので、ここにあるほかのものはすべて本物のRubyLLM 2.2です。チャット、メッセージ、ツール、トークン、料金。コードはClaudeでもまったく同じように動きます。</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\nchat = RubyLLM.chat   # 初回は数秒かかります\nresponse = chat.ask \"Hello!\"\nresponse.content"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>RubyLLM.chat</code>は、デフォルトのモデル（ここではChunky Mini）との会話を始めます。<code>ask</code>は質問を送り、答えを<code>RubyLLM::Message</code>として返します。<code>content</code>はテキスト、<code>role</code>はだれが書いたか、<code>model_id</code>はどのモデルかです：</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.role, response.model_id]"
+          },
+          {
+            "t": "h",
+            "html": "<h3>チャットは覚えている</h3><p>言語モデルそのものは、2つのリクエストのあいだのことを何も覚えていません。覚えているのはチャットです。すべてのメッセージを取っておき、<code>ask</code>は毎回、会話全体をいっしょに送ります。だからモデルは、前に言われたことを踏まえて答えられます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask \"My name is Ada.\"\nanswer = chat.ask \"What's my name?\"\nputs answer.content\nchat.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<p>メッセージは6つです。質問が3つ（<code>:user</code>）、答えが3つ（<code>:assistant</code>）。新しいチャットは空っぽで始まるので、Adaのことも知りません：</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"What's my name?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>指示</h3><p><code>with_instructions</code>は、チャット全体を通してモデルがどうふるまうかを伝えます。役割、口調、答えの長さなどです。指示はいちばん最初に、ロールが<code>:system</code>のメッセージとして置かれます（「システムプロンプト」）：</p>"
+          },
+          {
+            "t": "c",
+            "code": "pirate = RubyLLM.chat.with_instructions(\"You are a pirate. Answer in one short sentence.\")\nputs pirate.ask(\"Tell me about foxes.\").content\npirate.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>ストリーミング</h3><p>大きなモデルは、長い答えに何秒もかかります。だれも空っぽの画面を見つめなくていいように、書きながら少しずつ送ってきます。<code>ask</code>にブロックを渡すと、RubyLLMは届いた断片（<code>Chunk</code>）をひとつずつ渡してくれます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "pieces = []\nreply = RubyLLM.chat.ask(\"What is Ruby?\") do |chunk|\n  pieces << chunk.content if chunk.content\nend\n\nputs \"#{pieces.size} pieces, the first: #{pieces.first(4).inspect}\"\nreply.content"
+          },
+          {
+            "t": "h",
+            "html": "<p>最後のほうのチャンクにはテキストがなく、モデルがなぜ止まったかと、トークンをいくつ使ったかだけが入っています。だから<code>if</code>があるのです。ターミナルなら<code>print chunk.content</code>と書いて、単語がひとつずつ現れるのを眺められます。Webアプリ（Turbo Streamsを使ったRails）なら、断片ごとにブラウザへ送ります。最後に<code>ask</code>は、やはりメッセージ全体を返します。</p><h3>トークンと料金</h3><p>モデルは<em>トークン</em>を読み書きします。単語のかけらで、英語ならだいたい4文字ずつです。プロバイダーは100万トークンあたりの料金を、入力と出力で別々に取ります。どのメッセージも自分のトークン数と料金を知っていて、チャットはそれを合計します：</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.tokens.input, response.tokens.output, response.cost.total, chat.cost.total]"
+          },
+          {
+            "t": "h",
+            "html": "<p>1セントにも満たない額です。Chunky Miniの料金は架空ですが、本物の小さなモデルに近い値です。入力は100万トークンあたり$1、出力は$5。入力は質問のたびに増えていきます。毎回、会話全体がいっしょに送られるからです。RubyLLMは料金をモデルレジストリから取ってきます。2000近いモデルについて、プロバイダー、コンテキストウィンドウ、料金を集めた一覧です：</p>"
+          },
+          {
+            "t": "c",
+            "code": "mini = RubyLLM.models.find(\"chunky-mini\")\nputs \"#{mini.name}: #{mini.context_window} tokens of context\"\nRubyLLM.models.by_provider(:anthropic).map(&:id).first(5)"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='自分のパソコンでは'><p><code>gem install ruby_llm</code>（または<code>bundle add ruby_llm</code>）。それから、キーを持っているプロバイダーを設定します。キーは環境変数から取り、決してコードには書きません：</p><pre>require \"ruby_llm\"\n\nRubyLLM.configure do |config|\n  config.anthropic_api_key = ENV.fetch(\"ANTHROPIC_API_KEY\")\nend\n\nchat = RubyLLM.chat(model: \"claude-sonnet-5-5\")\nchat.ask(\"Hello!\") { |chunk| print chunk.content }</pre><p>キーなしで、費用もかけずに試すなら、<a href='https://ollama.com' target='_blank'>Ollama</a>がオープンなモデルを自分のパソコンで動かします。<code>config.ollama_api_base = \"http://localhost:11434/v1\"</code>と<code>RubyLLM.chat(model: \"llama3.2\", provider: :ollama)</code>です。Railsでは、<code>bin/rails generate ruby_llm:install</code>でチャットをデータベースに保存できるようになり、<code>ruby_llm:chat_ui</code>はストリーミング付きの完全なチャットページを生成します。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://rubyllm.com/getting-started/' target='_blank'>はじめに（英語）</a>・<a href='https://rubyllm.com/chat/' target='_blank'>チャット（英語）</a>・<a href='https://rubyllm.com/streaming/' target='_blank'>ストリーミング（英語）</a>・<a href='https://rubyllm.com/cost-and-usage-tracking/' target='_blank'>料金と使用量（英語）</a></div><div class='task'><strong>課題：</strong>短く答えるように指示したチャット<code>helper</code>をつくってください。自分の名前を伝えて（「My name is …」）、それから自分の名前は何かを聞きます。セルの結果は最後の返事です。</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\n# helper = RubyLLM.chat.with_instructions(\"...\")\n# 名前を伝えてから、名前を聞く\n",
+            "hints": [
+              "3行だよ。<code>RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>でチャットを作って、同じチャットに<code>ask</code>を2回。2回目の返事がセルの結果になるんだ。"
+            ],
+            "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
+            "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>、<code>helper.ask \"My name is Chunky.\"</code>、そして最後の行に<code>helper.ask(\"What's my name?\").content</code>だよ。",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+          }
+        ]
+      },
+      "fr": {
+        "title": "RubyLLM : parler à un modèle de langage",
+        "slug": "rubyllm-parler-a-un-modele-de-langage",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>RubyLLM – une seule API Ruby pour tous les modèles de langage</h2><p>Claude, GPT, Gemini, Llama : les modèles de langage écrivent des textes, répondent à des questions, trient des e-mails et appellent vos programmes. Chaque fournisseur a sa propre API web, avec son propre JSON. La gem <a href='https://rubyllm.com' target='_blank'>RubyLLM</a> de Carmine Paolino place une seule interface Ruby devant tous – OpenAI, Anthropic, Gemini, Mistral, DeepSeek, des modèles locaux avec Ollama et bien d'autres. Vous écrivez <code>chat.ask \"...\"</code>, et passer à un autre modèle revient à changer un nom, pas votre code.</p><p>Un vrai modèle a besoin d'une clé d'API, et chaque question coûte un peu d'argent. Cette page a donc son propre modèle : <strong>Chunky Mini</strong>. Il vit dans cette page, connaît l'anglais et l'allemand, et pas grand-chose d'autre – c'est pourquoi les exemples lui parlent en anglais. Ce n'est pas un réseau de neurones, juste quelques centaines de lignes de règles en Ruby. Mais il répond dans le JSON de l'API d'OpenAI, si bien que tout le reste ici est le vrai RubyLLM 2.2 : le chat, les messages, les outils, les tokens et les prix. Le code fonctionne de la même manière avec Claude.</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\nchat = RubyLLM.chat   # la première fois prend quelques secondes\nresponse = chat.ask \"Hello!\"\nresponse.content"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>RubyLLM.chat</code> démarre une conversation avec le modèle par défaut, ici Chunky Mini. <code>ask</code> envoie une question et renvoie la réponse sous forme de <code>RubyLLM::Message</code> : <code>content</code> est le texte, <code>role</code> qui l'a écrit, <code>model_id</code> quel modèle :</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.role, response.model_id]"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Un chat se souvient</h3><p>Un modèle de langage, lui, ne retient rien entre deux requêtes. Le chat, si : il garde chaque message, et <code>ask</code> envoie à chaque fois toute la conversation. Le modèle peut ainsi se référer à ce qui a été dit avant :</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask \"My name is Ada.\"\nanswer = chat.ask \"What's my name?\"\nputs answer.content\nchat.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Six messages : trois questions (<code>:user</code>), trois réponses (<code>:assistant</code>). Un nouveau chat commence vide – et ne connaît pas d'Ada :</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"What's my name?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Instructions</h3><p><code>with_instructions</code> indique au modèle comment se comporter pendant tout le chat : son rôle, son ton, la longueur de ses réponses. Les instructions passent en premier, sous forme de message avec le rôle <code>:system</code> (le « prompt système ») :</p>"
+          },
+          {
+            "t": "c",
+            "code": "pirate = RubyLLM.chat.with_instructions(\"You are a pirate. Answer in one short sentence.\")\nputs pirate.ask(\"Tell me about foxes.\").content\npirate.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Streaming</h3><p>Les grands modèles mettent plusieurs secondes pour une longue réponse. Pour que personne ne fixe un écran vide, ils l'envoient par morceaux, au fil de l'écriture. Donnez un bloc à <code>ask</code>, et RubyLLM vous remet chaque morceau (un <code>Chunk</code>) dès qu'il arrive :</p>"
+          },
+          {
+            "t": "c",
+            "code": "pieces = []\nreply = RubyLLM.chat.ask(\"What is Ruby?\") do |chunk|\n  pieces << chunk.content if chunk.content\nend\n\nputs \"#{pieces.size} pieces, the first: #{pieces.first(4).inspect}\"\nreply.content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Les derniers chunks ne contiennent pas de texte, seulement la raison pour laquelle le modèle s'est arrêté et le nombre de tokens qu'il a utilisés – d'où le <code>if</code>. Dans un terminal, vous écririez <code>print chunk.content</code> et verriez les mots apparaître un par un ; dans une application web (Rails avec Turbo Streams), chaque morceau part vers le navigateur. À la fin, <code>ask</code> renvoie quand même le message complet.</p><h3>Tokens et coûts</h3><p>Les modèles lisent et écrivent des <em>tokens</em> : des morceaux de mots, d'environ quatre lettres chacun en anglais. Les fournisseurs facturent par million de tokens, l'entrée et la sortie séparément. Chaque message connaît son nombre de tokens et son prix, et le chat les additionne :</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.tokens.input, response.tokens.output, response.cost.total, chat.cost.total]"
+          },
+          {
+            "t": "h",
+            "html": "<p>Des fractions de centime – les prix de Chunky Mini sont fictifs, mais proches de ceux d'un petit modèle réel : 1 $ par million de tokens en entrée, 5 $ en sortie. L'entrée grandit à chaque question, car toute la conversation est envoyée à chaque fois. RubyLLM prend les prix dans son registre de modèles, une liste de près de 2000 modèles avec leurs fournisseurs, leurs fenêtres de contexte et leurs prix :</p>"
+          },
+          {
+            "t": "c",
+            "code": "mini = RubyLLM.models.find(\"chunky-mini\")\nputs \"#{mini.name}: #{mini.context_window} tokens of context\"\nRubyLLM.models.by_provider(:anthropic).map(&:id).first(5)"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='Sur votre machine'><p><code>gem install ruby_llm</code> (ou <code>bundle add ruby_llm</code>), puis configurez le fournisseur dont vous avez la clé – la clé vient d'une variable d'environnement, jamais du code :</p><pre>require \"ruby_llm\"\n\nRubyLLM.configure do |config|\n  config.anthropic_api_key = ENV.fetch(\"ANTHROPIC_API_KEY\")\nend\n\nchat = RubyLLM.chat(model: \"claude-sonnet-5-5\")\nchat.ask(\"Hello!\") { |chunk| print chunk.content }</pre><p>Sans clé et sans frais : <a href='https://ollama.com' target='_blank'>Ollama</a> fait tourner des modèles ouverts sur votre ordinateur, <code>config.ollama_api_base = \"http://localhost:11434/v1\"</code> et <code>RubyLLM.chat(model: \"llama3.2\", provider: :ollama)</code>. Dans Rails, <code>bin/rails generate ruby_llm:install</code> enregistre les chats dans la base de données et <code>ruby_llm:chat_ui</code> génère une page de chat complète avec streaming.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://rubyllm.com/getting-started/' target='_blank'>Premiers pas</a> · <a href='https://rubyllm.com/chat/' target='_blank'>Chat</a> · <a href='https://rubyllm.com/streaming/' target='_blank'>Streaming</a> · <a href='https://rubyllm.com/cost-and-usage-tracking/' target='_blank'>Coûts et consommation</a></div><div class='task'><strong>Exercice :</strong> Créez un chat <code>helper</code> dont les instructions disent qu'il doit répondre brièvement. Dites-lui votre nom, en anglais (« My name is … »), puis demandez-lui comment vous vous appelez (« What's my name? »). La cellule renvoie la dernière réponse.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\n# helper = RubyLLM.chat.with_instructions(\"...\")\n# dites-lui votre nom, puis demandez-le-lui\n",
+            "hints": [
+              "Trois lignes : <code>RubyLLM.chat.with_instructions(\"Answer briefly.\")</code> crée le chat, puis deux <code>ask</code> sur le même chat – la réponse du second est le résultat de la cellule."
+            ],
+            "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
+            "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>, <code>helper.ask \"My name is Chunky.\"</code> et en dernière ligne <code>helper.ask(\"What's my name?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+          }
+        ]
+      },
+      "it": {
+        "title": "RubyLLM: parlare con un modello linguistico",
+        "slug": "rubyllm-parlare-con-un-modello-linguistico",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>RubyLLM – un'unica API Ruby per tutti i modelli linguistici</h2><p>Claude, GPT, Gemini, Llama: i modelli linguistici scrivono testi, rispondono a domande, smistano le email e chiamano i tuoi programmi. Ogni fornitore ha la sua API web, con il suo JSON. La gem <a href='https://rubyllm.com' target='_blank'>RubyLLM</a> di Carmine Paolino mette davanti a tutti un'unica interfaccia Ruby – OpenAI, Anthropic, Gemini, Mistral, DeepSeek, modelli locali con Ollama e molti altri. Scrivi <code>chat.ask \"...\"</code>, e passare a un altro modello significa cambiare un nome, non il tuo codice.</p><p>Un modello vero richiede una chiave API, e ogni domanda costa un po' di denaro. Per questo questa pagina ha un modello tutto suo: <strong>Chunky Mini</strong>. Vive in questa pagina, conosce l'inglese e il tedesco e poco altro (per questo qui gli parliamo in inglese) – non è una rete neurale, solo qualche centinaio di righe di regole in Ruby. Però risponde nel JSON dell'API di OpenAI, quindi tutto il resto qui è il vero RubyLLM 2.2: la chat, i messaggi, i tool, i token e i prezzi. Il codice funziona allo stesso modo con Claude.</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\nchat = RubyLLM.chat   # la prima volta ci vuole qualche secondo\nresponse = chat.ask \"Hello!\"\nresponse.content"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>RubyLLM.chat</code> avvia una conversazione con il modello predefinito, qui Chunky Mini. <code>ask</code> invia una domanda e restituisce la risposta come <code>RubyLLM::Message</code>: <code>content</code> è il testo, <code>role</code> chi l'ha scritto, <code>model_id</code> quale modello:</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.role, response.model_id]"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Una chat ricorda</h3><p>Un modello linguistico di per sé non ricorda nulla tra due richieste. La chat sì: conserva ogni messaggio, e <code>ask</code> invia ogni volta l'intera conversazione. Così il modello può riferirsi a ciò che è stato detto prima:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask \"My name is Ada.\"\nanswer = chat.ask \"What's my name?\"\nputs answer.content\nchat.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Sei messaggi: tre domande (<code>:user</code>), tre risposte (<code>:assistant</code>). Una chat nuova parte vuota – e non conosce nessuna Ada:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"What's my name?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Istruzioni</h3><p><code>with_instructions</code> dice al modello come comportarsi per tutta la chat: il suo ruolo, il suo tono, la lunghezza delle risposte. Le istruzioni vengono per prime, come messaggio con il ruolo <code>:system</code> (il «system prompt»):</p>"
+          },
+          {
+            "t": "c",
+            "code": "pirate = RubyLLM.chat.with_instructions(\"You are a pirate. Answer in one short sentence.\")\nputs pirate.ask(\"Tell me about foxes.\").content\npirate.messages.map(&:role)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Streaming</h3><p>I modelli grandi impiegano secondi per una risposta lunga. Perché nessuno debba fissare uno schermo vuoto, la inviano a pezzi mentre la scrivono. Passa un blocco ad <code>ask</code>, e RubyLLM ti consegna ogni pezzo (un <code>Chunk</code>) appena arriva:</p>"
+          },
+          {
+            "t": "c",
+            "code": "pieces = []\nreply = RubyLLM.chat.ask(\"What is Ruby?\") do |chunk|\n  pieces << chunk.content if chunk.content\nend\n\nputs \"#{pieces.size} pieces, the first: #{pieces.first(4).inspect}\"\nreply.content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Gli ultimi chunk non portano testo, solo il motivo per cui il modello si è fermato e quanti token ha usato – da qui l'<code>if</code>. In un terminale scriveresti <code>print chunk.content</code> e vedresti apparire le parole una dopo l'altra; in un'app web (Rails con Turbo Streams) ogni pezzo va al browser. Alla fine <code>ask</code> restituisce comunque il messaggio intero.</p><h3>Token e costi</h3><p>I modelli leggono e scrivono <em>token</em>: pezzi di parole, in inglese circa quattro lettere ciascuno. I fornitori fanno pagare per milione di token, input e output separatamente. Ogni messaggio conosce il proprio conteggio e il proprio prezzo, e la chat li somma:</p>"
+          },
+          {
+            "t": "c",
+            "code": "[response.tokens.input, response.tokens.output, response.cost.total, chat.cost.total]"
+          },
+          {
+            "t": "h",
+            "html": "<p>Frazioni di centesimo – i prezzi di Chunky Mini sono finti, ma vicini a quelli di un piccolo modello vero: 1 $ per milione di token in entrata, 5 $ in uscita. L'input cresce a ogni domanda, perché ogni volta viene inviata l'intera conversazione. RubyLLM prende i prezzi dal suo registro dei modelli, un elenco di quasi 2000 modelli con i loro fornitori, le finestre di contesto e i prezzi:</p>"
+          },
+          {
+            "t": "c",
+            "code": "mini = RubyLLM.models.find(\"chunky-mini\")\nputs \"#{mini.name}: #{mini.context_window} tokens of context\"\nRubyLLM.models.by_provider(:anthropic).map(&:id).first(5)"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='Sul tuo computer'><p><code>gem install ruby_llm</code> (oppure <code>bundle add ruby_llm</code>), poi configura il fornitore di cui hai la chiave – la chiave viene da una variabile d'ambiente, mai dal codice:</p><pre>require \"ruby_llm\"\n\nRubyLLM.configure do |config|\n  config.anthropic_api_key = ENV.fetch(\"ANTHROPIC_API_KEY\")\nend\n\nchat = RubyLLM.chat(model: \"claude-sonnet-5-5\")\nchat.ask(\"Hello!\") { |chunk| print chunk.content }</pre><p>Senza chiave e senza costi: <a href='https://ollama.com' target='_blank'>Ollama</a> esegue modelli aperti sul tuo computer, <code>config.ollama_api_base = \"http://localhost:11434/v1\"</code> e <code>RubyLLM.chat(model: \"llama3.2\", provider: :ollama)</code>. In Rails, <code>bin/rails generate ruby_llm:install</code> salva le chat nel database e <code>ruby_llm:chat_ui</code> genera una pagina di chat completa con streaming.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://rubyllm.com/getting-started/' target='_blank'>Primi passi</a> · <a href='https://rubyllm.com/chat/' target='_blank'>Chat</a> · <a href='https://rubyllm.com/streaming/' target='_blank'>Streaming</a> · <a href='https://rubyllm.com/cost-and-usage-tracking/' target='_blank'>Costi e utilizzo</a></div><div class='task'><strong>Esercizio:</strong> Crea una chat <code>helper</code> le cui istruzioni dicono che deve rispondere in breve. Dille il tuo nome («My name is …»), poi chiedile come ti chiami – in inglese, perché Chunky Mini non capisce l'italiano. La cella restituisce l'ultima risposta.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\n# helper = RubyLLM.chat.with_instructions(\"...\")\n# digli il tuo nome, poi chiediglielo\n",
+            "hints": [
+              "Tre righe: <code>RubyLLM.chat.with_instructions(\"Answer briefly.\")</code> crea la chat, poi due <code>ask</code> sulla stessa chat – la risposta del secondo è il risultato della cella."
+            ],
+            "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
+            "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>, <code>helper.ask \"My name is Chunky.\"</code> e come ultima riga <code>helper.ask(\"What's my name?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+          }
+        ]
+      }
+    },
+    {
+      "id": "llm-tools",
+      "de": {
+        "title": "Werkzeuge: das Modell ruft dein Ruby auf",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Werkzeuge – dem Modell Hände geben</h2><p>Ein Sprachmodell schreibt nur Text. Es kann nicht das heutige Wetter nachschauen, eine Bestellung in deiner Datenbank oder den Preis in deinem Laden – es weiss nur, was es im Training gelernt hat. <em>Werkzeuge</em> (englisch <em>tools</em>) ändern das: Du beschreibst eine Ruby-Klasse, das Modell darf darum bitten, dass sie aufgerufen wird, RubyLLM führt sie aus und schickt das Ergebnis zurück, und das Modell schreibt damit seine Antwort.</p><p>Ein Werkzeug ist eine Unterklasse von <code>RubyLLM::Tool</code> mit einer <code>description</code> (wofür es da ist – das Modell liest sie), seinen Parametern (<code>parameter</code>) und einer Methode <code>execute</code>:</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\nclass Wetter < RubyLLM::Tool\n  description \"Liefert das aktuelle Wetter in einer Stadt\"\n  parameter :stadt, description: \"Name der Stadt, zum Beispiel Bern\"\n\n  def execute(stadt:)\n    berichte = { \"Bern\" => \"sonnig, 21 °C\", \"Lugano\" => \"Regen, 17 °C\",\n                 \"Basel\" => \"bewölkt, 19 °C\" }\n    berichte.fetch(stadt) { { fehler: \"Keine Wetterdaten für #{stadt}\" } }\n  end\nend\n\nchat = RubyLLM.chat.with_tools(Wetter)\nchat.ask(\"Wie ist das Wetter in Bern?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Unsere Wetterstation ist ein Hash, aber <code>execute</code> könnte genauso gut einen echten Wetterdienst fragen. Was ist passiert? Die Nachrichten zeigen es:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.messages.each do |m|\n  aufrufe = m.tool_calls.to_h.values.map { |aufruf| \"#{aufruf.name}(#{aufruf.arguments})\" }\n  puts \"#{m.role.to_s.ljust(9)} #{aufrufe.join(', ')} #{m.content}\"\nend\nnil"
+          },
+          {
+            "t": "h",
+            "html": "<p>Vier Nachrichten für eine Frage:</p><ol><li><code>user</code> – die Frage.</li><li><code>assistant</code> – kein Text, aber ein <em>Werkzeugaufruf</em>: Das Modell bittet um <code>wetter</code> mit <code>stadt: \"Bern\"</code>. Das Werkzeug hat es an seiner Beschreibung erkannt, das Argument aus der Frage genommen.</li><li><code>tool</code> – RubyLLM hat <code>Wetter#execute</code> ausgeführt und das Ergebnis in den Chat gelegt.</li><li><code>assistant</code> – mit dem Ergebnis schreibt das Modell die Antwort.</li></ol><p>Diese Schleife dreht RubyLLM von selbst, bis das Modell antwortet, ohne um ein Werkzeug zu bitten. Eine Frage, zu der das Werkzeug nicht passt, ruft es nicht auf:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask(\"Wer hat Ruby erfunden?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Ein Modell kann mehrere Werkzeuge auf einmal aufrufen, oder eines mehrmals – hier einmal pro Stadt:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.with_tools(Wetter).ask(\"Wie ist das Wetter in Basel und Lugano?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Der Schleife zuschauen</h3><p><code>before_tool_call</code> und <code>after_tool_result</code> sind Callbacks: Blöcke, die der Chat rund um jedes Werkzeug aufruft. Apps zeigen damit «Ich schaue das Wetter nach …» oder schreiben auf, was das Modell getan hat:</p>"
+          },
+          {
+            "t": "c",
+            "code": "protokoll = []\nbeobachtet = RubyLLM.chat.with_tools(Wetter)\nbeobachtet.before_tool_call { |aufruf| protokoll << \"ruft #{aufruf.name} mit #{aufruf.arguments}\" }\nbeobachtet.after_tool_result { |ergebnis| protokoll << \"bekommt #{ergebnis.inspect}\" }\nbeobachtet.ask(\"Regnet es in Atlantis?\")\nprotokoll"
+          },
+          {
+            "t": "h",
+            "html": "<p>In Atlantis gibt es kein Wetter, also gibt <code>execute</code> <code>{ fehler: ... }</code> zurück. So geht man mit einem erwarteten Fehler um: Das Modell liest ihn und kann es dem Menschen sagen, statt dass das Programm abstürzt.</p><h3>Parameter mit Typen</h3><p>Ohne Typ ist ein Parameter ein String. <code>type: :integer</code>, <code>:number</code> oder <code>:boolean</code> sagen dem Modell, was es schicken soll – RubyLLM beschreibt das Werkzeug als JSON Schema:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Wuerfel < RubyLLM::Tool\n  description \"Würfelt mit einem Würfel und gibt die gewürfelte Zahl zurück\"\n  parameter :seiten, type: :integer, description: \"Wie viele Seiten der Würfel hat\"\n\n  def execute(seiten:)\n    rand(1..seiten)\n  end\nend\n\nputs Wuerfel.new.parameters_schema\nRubyLLM.chat.with_tools(Wuerfel).ask(\"Würfle mit einem Würfel mit 20 Seiten!\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Agenten</h3><p>Dasselbe Modell, dieselben Anweisungen und Werkzeuge an vielen Stellen einer App? Pack sie in einen <em>Agenten</em>: eine Klasse, die sagt, wie ihre Chats eingerichtet sind. <code>new</code> macht einen Chat, der alles hat:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class WetterDesk < RubyLLM::Agent\n  instructions \"Du beantwortest Fragen zum Wetter in einem kurzen Satz.\"\n  tools Wetter\nend\n\nWetterDesk.new.ask(\"Wetter in Basel?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='Auf deinem Computer'><p>Echte Werkzeuge greifen in die Welt: eine Wetter-API mit Faraday (das RubyLLM mitbringt), deine Active-Record-Modelle, eine Suche. Ein Werkzeug handelt mit den Argumenten des Modells, also prüf sie wie die Eingaben eines Formulars – ein Werkzeug, das etwas löscht oder bezahlt, bekommt <code>requires_approval</code>, und der Chat wartet auf das Ja eines Menschen. <code>bin/rails generate ruby_llm:tool Wetter</code> schreibt eine Werkzeugklasse, <code>ruby_llm:agent</code> einen Agenten. RubyLLM nimmt auch Werkzeuge von MCP-Servern (<code>RubyLLM::MCP</code>) und lässt ein Modell Code in einer Sandbox ausführen (<code>code_execution</code>).</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://rubyllm.com/tools/' target='_blank'>Tools</a> · <a href='https://rubyllm.com/tool-parameters/' target='_blank'>Tool parameters</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agents</a></div><div class='task'><strong>Aufgabe:</strong> Chunkys Laden verschickt Pakete. Schreib ein Werkzeug <code>Versand</code> mit der Beschreibung «Berechnet die Versandkosten für ein Paket nach seinem Gewicht» und einem Parameter <code>:kilo</code> vom Typ <code>:number</code>; <code>execute</code> gibt den Preis zurück: 7 Franken plus 2 Franken pro Kilo. Frag dann einen Chat mit dem Werkzeug: «Was kostet der Versand eines Pakets mit 3 kg?» Die Zelle ergibt die Antwort.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\n# class Versand < RubyLLM::Tool\n#   description \"...\"\n#   parameter :kilo, type: :number, description: \"...\"\n#\n#   def execute(kilo:)\n#   end\n# end\n",
+            "hints": [
+              "Bau es wie <code>Wuerfel</code>: Beschreibung und Parameter aus der Aufgabe, und <code>execute</code> rechnet <code>7 + 2 * kilo</code>. Dann <code>RubyLLM.chat.with_tools(Versand).ask(\"...\")</code>."
+            ],
+            "check": "->(antwort) {\n  defined?(Versand) && Versand < RubyLLM::Tool && Versand.new.execute(kilo: 2).to_s.include?(\"11\") &&\n    antwort.include?(\"versand\") && antwort.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
+            "hint": "<code>def execute(kilo:) = 7 + 2 * kilo</code> in der Klasse, dann als letzte Zeile <code>RubyLLM.chat.with_tools(Versand).ask(\"Was kostet der Versand eines Pakets mit 3 kg?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nclass Versand < RubyLLM::Tool\n  description \"Berechnet die Versandkosten für ein Paket nach seinem Gewicht\"\n  parameter :kilo, type: :number, description: \"Gewicht des Pakets in Kilogramm\"\n\n  def execute(kilo:)\n    7 + 2 * kilo\n  end\nend\nRubyLLM.chat.with_tools(Versand).ask(\"Was kostet der Versand eines Pakets mit 3 kg?\").content"
+          }
+        ]
+      },
+      "en": {
+        "title": "Tools: the model calls your Ruby",
+        "slug": "tools-the-model-calls-your-ruby",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Tools – giving the model hands</h2><p>A language model only writes text. It cannot look up today's weather, an order in your database or the price in your shop – it knows only what it learned in training. <em>Tools</em> change that: you describe a Ruby class, the model may ask for it to be called, RubyLLM runs it and sends the result back, and the model writes its answer with it.</p><p>A tool is a subclass of <code>RubyLLM::Tool</code> with a <code>description</code> (what it is for – the model reads it), its <code>parameter</code>s and an <code>execute</code> method:</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\nclass Weather < RubyLLM::Tool\n  description \"Gets the current weather for a city\"\n  parameter :city, description: \"Name of the city, such as Bern\"\n\n  def execute(city:)\n    reports = { \"Bern\" => \"sunny, 21 °C\", \"Lugano\" => \"rain, 17 °C\", \"Basel\" => \"cloudy, 19 °C\" }\n    reports.fetch(city) { { error: \"No weather data for #{city}\" } }\n  end\nend\n\nchat = RubyLLM.chat.with_tools(Weather)\nchat.ask(\"What's the weather in Bern?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Our weather station is a hash, but <code>execute</code> could just as well ask a real weather service. What happened? The messages show it:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.messages.each do |m|\n  calls = m.tool_calls.to_h.values.map { |call| \"#{call.name}(#{call.arguments})\" }\n  puts \"#{m.role.to_s.ljust(9)} #{calls.join(', ')} #{m.content}\"\nend\nnil"
+          },
+          {
+            "t": "h",
+            "html": "<p>Four messages for one question:</p><ol><li><code>user</code> – the question.</li><li><code>assistant</code> – no text, but a <em>tool call</em>: the model asks for <code>weather</code> with <code>city: \"Bern\"</code>. It picked the tool by its description and took the argument from the question.</li><li><code>tool</code> – RubyLLM ran <code>Weather#execute</code> and put the result into the chat.</li><li><code>assistant</code> – with the result, the model writes the answer.</li></ol><p>RubyLLM goes round this loop by itself until the model answers without asking for a tool. A question the tool does not fit gets no call:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask(\"Who created Ruby?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>A model may call several tools at once, or one tool several times – here once per city:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.with_tools(Weather).ask(\"What's the weather in Basel and Lugano?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Watching the loop</h3><p><code>before_tool_call</code> and <code>after_tool_result</code> are callbacks: blocks the chat calls around each tool. Apps use them to show “Checking the weather…” or to log what the model did:</p>"
+          },
+          {
+            "t": "c",
+            "code": "log = []\nwatched = RubyLLM.chat.with_tools(Weather)\nwatched.before_tool_call { |call| log << \"calls #{call.name} with #{call.arguments}\" }\nwatched.after_tool_result { |result| log << \"gets #{result.inspect}\" }\nwatched.ask(\"Is it raining in Atlantis?\")\nlog"
+          },
+          {
+            "t": "h",
+            "html": "<p>There is no weather in Atlantis, so <code>execute</code> returns <code>{ error: ... }</code>. That is the right way for an expected failure: the model reads the error and can tell the user, instead of the program crashing.</p><h3>Parameters with types</h3><p>Without a type a parameter is a string. <code>type: :integer</code>, <code>:number</code> or <code>:boolean</code> tell the model what to send – RubyLLM describes the tool as a JSON Schema:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Dice < RubyLLM::Tool\n  description \"Rolls a die and returns the number it shows\"\n  parameter :sides, type: :integer, description: \"How many sides the die has\"\n\n  def execute(sides:)\n    rand(1..sides)\n  end\nend\n\nputs Dice.new.parameters_schema\nRubyLLM.chat.with_tools(Dice).ask(\"Roll a die with 20 sides!\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Agents</h3><p>The same model, instructions and tools in many places of an app? Put them into an <em>agent</em>: a class that says how its chats are set up. <code>new</code> makes a chat that has it all:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class WeatherDesk < RubyLLM::Agent\n  instructions \"You answer questions about the weather in one short sentence.\"\n  tools Weather\nend\n\nWeatherDesk.new.ask(\"Weather in Basel?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='On your machine'><p>Real tools reach the world: a weather API with Faraday (which RubyLLM brings along), your Active Record models, a search. A tool acts with the model's arguments, so check them as you would a form's input – a tool that deletes or pays something gets <code>requires_approval</code>, and the chat waits for a person's yes. <code>bin/rails generate ruby_llm:tool Weather</code> writes a tool class, <code>ruby_llm:agent</code> an agent. RubyLLM also takes tools from MCP servers (<code>RubyLLM::MCP</code>) and lets a model run code in a sandbox (<code>code_execution</code>).</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://rubyllm.com/tools/' target='_blank'>Tools</a> · <a href='https://rubyllm.com/tool-parameters/' target='_blank'>Tool parameters</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agents</a></div><div class='task'><strong>Task:</strong> Chunky's shop sends parcels. Write a tool <code>Shipping</code> with the description “Calculates the shipping cost of a parcel from its weight” and a parameter <code>:kilos</code> of type <code>:number</code>; <code>execute</code> returns the price: 7 francs plus 2 francs per kilo. Then ask a chat with the tool: “What does shipping a 3 kg parcel cost?” The cell yields the reply.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\n# class Shipping < RubyLLM::Tool\n#   description \"...\"\n#   parameter :kilos, type: :number, description: \"...\"\n#\n#   def execute(kilos:)\n#   end\n# end\n",
+            "hints": [
+              "Build it like <code>Dice</code>: the description and parameter from the task, and <code>execute</code> computes <code>7 + 2 * kilos</code>. Then <code>RubyLLM.chat.with_tools(Shipping).ask(\"...\")</code>."
+            ],
+            "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
+            "hint": "<code>def execute(kilos:) = 7 + 2 * kilos</code> in the class, then as the last line <code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+          }
+        ]
+      },
+      "ja": {
+        "title": "ツール：モデルがあなたのRubyを呼び出す",
+        "slug": "ツール-モデルがあなたのrubyを呼び出す",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>ツール ― モデルに手を持たせる</h2><p>言語モデルはテキストを書くだけです。今日の天気も、データベースの中の注文も、お店の値段も調べられません。知っているのは、訓練で学んだことだけです。<em>ツール</em>がそれを変えます。Rubyのクラスを説明しておくと、モデルはそれを呼び出すように頼めます。RubyLLMがそれを実行して結果を送り返し、モデルはその結果を使って答えを書きます。</p><p>ツールは<code>RubyLLM::Tool</code>のサブクラスで、<code>description</code>（何のためのものか。モデルが読みます）、<code>parameter</code>で書くパラメーター、そして<code>execute</code>メソッドを持ちます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\nclass Weather < RubyLLM::Tool\n  description \"Gets the current weather for a city\"\n  parameter :city, description: \"Name of the city, such as Bern\"\n\n  def execute(city:)\n    reports = { \"Bern\" => \"sunny, 21 °C\", \"Lugano\" => \"rain, 17 °C\", \"Basel\" => \"cloudy, 19 °C\" }\n    reports.fetch(city) { { error: \"No weather data for #{city}\" } }\n  end\nend\n\nchat = RubyLLM.chat.with_tools(Weather)\nchat.ask(\"What's the weather in Bern?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>この天気観測所はただのハッシュですが、<code>execute</code>は本物の天気サービスに問い合わせてもかまいません。何が起きたのでしょう？　メッセージを見るとわかります：</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.messages.each do |m|\n  calls = m.tool_calls.to_h.values.map { |call| \"#{call.name}(#{call.arguments})\" }\n  puts \"#{m.role.to_s.ljust(9)} #{calls.join(', ')} #{m.content}\"\nend\nnil"
+          },
+          {
+            "t": "h",
+            "html": "<p>1つの質問に、メッセージが4つ：</p><ol><li><code>user</code>：質問。</li><li><code>assistant</code>：テキストはなく、<em>ツール呼び出し</em>があります。モデルは<code>city: \"Bern\"</code>で<code>weather</code>を呼ぶように頼んでいます。ツールは説明を見て選び、引数は質問から取りました。</li><li><code>tool</code>：RubyLLMが<code>Weather#execute</code>を実行し、その結果をチャットに入れました。</li><li><code>assistant</code>：その結果を使って、モデルが答えを書きます。</li></ol><p>RubyLLMは、モデルがツールを求めずに答えるまで、このループを自分で回します。ツールに合わない質問では、呼び出しは起きません：</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask(\"Who created Ruby?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>モデルは複数のツールを一度に呼ぶことも、1つのツールを何度も呼ぶこともあります。ここでは都市ごとに1回です：</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.with_tools(Weather).ask(\"What's the weather in Basel and Lugano?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>ループを見守る</h3><p><code>before_tool_call</code>と<code>after_tool_result</code>はコールバックです。チャットがツールのたびにその前後で呼ぶブロックです。アプリはこれを使って「天気を調べています…」と表示したり、モデルが何をしたかを記録したりします：</p>"
+          },
+          {
+            "t": "c",
+            "code": "log = []\nwatched = RubyLLM.chat.with_tools(Weather)\nwatched.before_tool_call { |call| log << \"calls #{call.name} with #{call.arguments}\" }\nwatched.after_tool_result { |result| log << \"gets #{result.inspect}\" }\nwatched.ask(\"Is it raining in Atlantis?\")\nlog"
+          },
+          {
+            "t": "h",
+            "html": "<p>アトランティスに天気はないので、<code>execute</code>は<code>{ error: ... }</code>を返します。想定内の失敗には、これが正しいやり方です。プログラムが落ちる代わりに、モデルがエラーを読んで、ユーザーに伝えられます。</p><h3>型のあるパラメーター</h3><p>型がなければ、パラメーターは文字列です。<code>type: :integer</code>、<code>:number</code>、<code>:boolean</code>で、モデルに何を送ればいいかを伝えます。RubyLLMはツールをJSON Schemaで記述します：</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Dice < RubyLLM::Tool\n  description \"Rolls a die and returns the number it shows\"\n  parameter :sides, type: :integer, description: \"How many sides the die has\"\n\n  def execute(sides:)\n    rand(1..sides)\n  end\nend\n\nputs Dice.new.parameters_schema\nRubyLLM.chat.with_tools(Dice).ask(\"Roll a die with 20 sides!\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>エージェント</h3><p>同じモデル、同じ指示、同じツールを、アプリのあちこちで使いたい？　それなら<em>エージェント</em>にまとめましょう。チャットをどう設定するかを書いたクラスです。<code>new</code>で、それが全部そろったチャットができます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "class WeatherDesk < RubyLLM::Agent\n  instructions \"You answer questions about the weather in one short sentence.\"\n  tools Weather\nend\n\nWeatherDesk.new.ask(\"Weather in Basel?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='自分のパソコンでは'><p>本物のツールは外の世界に手を伸ばします。Faraday（RubyLLMといっしょに入ります）で呼ぶ天気API、Active Recordのモデル、検索など。ツールはモデルが決めた引数で動くので、フォームの入力と同じようにチェックしましょう。何かを削除したり支払ったりするツールには<code>requires_approval</code>を付けます。するとチャットは、人が「はい」と言うのを待ちます。<code>bin/rails generate ruby_llm:tool Weather</code>はツールのクラスを、<code>ruby_llm:agent</code>はエージェントを書きます。RubyLLMはMCPサーバーのツールも使えますし（<code>RubyLLM::MCP</code>）、モデルにサンドボックスの中でコードを実行させることもできます（<code>code_execution</code>）。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://rubyllm.com/tools/' target='_blank'>ツール（英語）</a>・<a href='https://rubyllm.com/tool-parameters/' target='_blank'>ツールのパラメーター（英語）</a>・<a href='https://rubyllm.com/agents/' target='_blank'>エージェント（英語）</a></div><div class='task'><strong>課題：</strong>Chunkyのお店は小包を発送します。説明が「Calculates the shipping cost of a parcel from its weight」で、型が<code>:number</code>のパラメーター<code>:kilos</code>を持つツール<code>Shipping</code>を書いてください。<code>execute</code>は送料を返します。7フランに、1キロごとに2フランを足した額です。それから、このツールを持たせたチャットに「What does shipping a 3 kg parcel cost?」と聞きます。セルの結果はその返事です。</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\n# class Shipping < RubyLLM::Tool\n#   description \"...\"\n#   parameter :kilos, type: :number, description: \"...\"\n#\n#   def execute(kilos:)\n#   end\n# end\n",
+            "hints": [
+              "<code>Dice</code>と同じように作ってね。説明とパラメーターは課題のとおりで、<code>execute</code>は<code>7 + 2 * kilos</code>を計算するんだ。それから<code>RubyLLM.chat.with_tools(Shipping).ask(\"...\")</code>だよ。"
+            ],
+            "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
+            "hint": "クラスの中に<code>def execute(kilos:) = 7 + 2 * kilos</code>、それから最後の行に<code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>だよ。",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Outils : le modèle appelle votre Ruby",
+        "slug": "outils-le-modele-appelle-votre-ruby",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Outils – donner des mains au modèle</h2><p>Un modèle de langage ne fait qu'écrire du texte. Il ne peut pas consulter la météo du jour, une commande dans votre base de données ou le prix dans votre boutique – il ne sait que ce qu'il a appris pendant son entraînement. Les <em>outils</em> (tools) changent cela : vous décrivez une classe Ruby, le modèle peut demander qu'elle soit appelée, RubyLLM l'exécute et lui renvoie le résultat, et le modèle s'en sert pour écrire sa réponse.</p><p>Un outil est une sous-classe de <code>RubyLLM::Tool</code> avec une <code>description</code> (à quoi il sert – le modèle la lit), ses paramètres (<code>parameter</code>) et une méthode <code>execute</code> :</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\nclass Weather < RubyLLM::Tool\n  description \"Gets the current weather for a city\"\n  parameter :city, description: \"Name of the city, such as Bern\"\n\n  def execute(city:)\n    reports = { \"Bern\" => \"sunny, 21 °C\", \"Lugano\" => \"rain, 17 °C\", \"Basel\" => \"cloudy, 19 °C\" }\n    reports.fetch(city) { { error: \"No weather data for #{city}\" } }\n  end\nend\n\nchat = RubyLLM.chat.with_tools(Weather)\nchat.ask(\"What's the weather in Bern?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Notre station météo est un hash, mais <code>execute</code> pourrait tout aussi bien interroger un vrai service météo. Que s'est-il passé ? Les messages le montrent :</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.messages.each do |m|\n  calls = m.tool_calls.to_h.values.map { |call| \"#{call.name}(#{call.arguments})\" }\n  puts \"#{m.role.to_s.ljust(9)} #{calls.join(', ')} #{m.content}\"\nend\nnil"
+          },
+          {
+            "t": "h",
+            "html": "<p>Quatre messages pour une seule question :</p><ol><li><code>user</code> – la question.</li><li><code>assistant</code> – pas de texte, mais un <em>appel d'outil</em> (tool call) : le modèle demande <code>weather</code> avec <code>city: \"Bern\"</code>. Il a choisi l'outil d'après sa description et a tiré l'argument de la question.</li><li><code>tool</code> – RubyLLM a exécuté <code>Weather#execute</code> et a mis le résultat dans le chat.</li><li><code>assistant</code> – avec le résultat, le modèle écrit la réponse.</li></ol><p>RubyLLM parcourt cette boucle tout seul, jusqu'à ce que le modèle réponde sans demander d'outil. Une question à laquelle l'outil ne correspond pas ne déclenche aucun appel :</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask(\"Who created Ruby?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Un modèle peut appeler plusieurs outils à la fois, ou un même outil plusieurs fois – ici une fois par ville :</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.with_tools(Weather).ask(\"What's the weather in Basel and Lugano?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Observer la boucle</h3><p><code>before_tool_call</code> et <code>after_tool_result</code> sont des callbacks : des blocs que le chat appelle autour de chaque outil. Les applications s'en servent pour afficher « Consultation de la météo… » ou pour consigner ce que le modèle a fait :</p>"
+          },
+          {
+            "t": "c",
+            "code": "log = []\nwatched = RubyLLM.chat.with_tools(Weather)\nwatched.before_tool_call { |call| log << \"calls #{call.name} with #{call.arguments}\" }\nwatched.after_tool_result { |result| log << \"gets #{result.inspect}\" }\nwatched.ask(\"Is it raining in Atlantis?\")\nlog"
+          },
+          {
+            "t": "h",
+            "html": "<p>Il n'y a pas de météo en Atlantide, donc <code>execute</code> renvoie <code>{ error: ... }</code>. C'est la bonne manière de traiter un échec prévisible : le modèle lit l'erreur et peut en informer l'utilisateur, au lieu que le programme plante.</p><h3>Des paramètres typés</h3><p>Sans type, un paramètre est une chaîne. <code>type: :integer</code>, <code>:number</code> ou <code>:boolean</code> indiquent au modèle quoi envoyer – RubyLLM décrit l'outil sous forme de JSON Schema :</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Dice < RubyLLM::Tool\n  description \"Rolls a die and returns the number it shows\"\n  parameter :sides, type: :integer, description: \"How many sides the die has\"\n\n  def execute(sides:)\n    rand(1..sides)\n  end\nend\n\nputs Dice.new.parameters_schema\nRubyLLM.chat.with_tools(Dice).ask(\"Roll a die with 20 sides!\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Agents</h3><p>Le même modèle, les mêmes instructions et les mêmes outils à plusieurs endroits d'une application ? Rassemblez-les dans un <em>agent</em> : une classe qui dit comment ses chats sont configurés. <code>new</code> crée un chat qui a déjà tout cela :</p>"
+          },
+          {
+            "t": "c",
+            "code": "class WeatherDesk < RubyLLM::Agent\n  instructions \"You answer questions about the weather in one short sentence.\"\n  tools Weather\nend\n\nWeatherDesk.new.ask(\"Weather in Basel?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='Sur votre machine'><p>Les vrais outils agissent sur le monde : une API météo avec Faraday (que RubyLLM apporte avec lui), vos modèles Active Record, une recherche. Un outil agit avec les arguments du modèle, vérifiez-les donc comme les données d'un formulaire – un outil qui supprime ou paie quelque chose reçoit <code>requires_approval</code>, et le chat attend le oui d'une personne. <code>bin/rails generate ruby_llm:tool Weather</code> écrit une classe d'outil, <code>ruby_llm:agent</code> un agent. RubyLLM prend aussi des outils sur des serveurs MCP (<code>RubyLLM::MCP</code>) et permet à un modèle d'exécuter du code dans un bac à sable (<code>code_execution</code>).</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://rubyllm.com/tools/' target='_blank'>Outils</a> · <a href='https://rubyllm.com/tool-parameters/' target='_blank'>Paramètres des outils</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agents</a></div><div class='task'><strong>Exercice :</strong> La boutique de Chunky envoie des colis. Écrivez un outil <code>Shipping</code> avec la description « Calculates the shipping cost of a parcel from its weight » (calcule les frais d'envoi d'un colis d'après son poids) et un paramètre <code>:kilos</code> de type <code>:number</code> ; <code>execute</code> renvoie le prix : 7 francs plus 2 francs par kilo. Posez ensuite à un chat qui a l'outil la question « What does shipping a 3 kg parcel cost? » La cellule renvoie la réponse.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\n# class Shipping < RubyLLM::Tool\n#   description \"...\"\n#   parameter :kilos, type: :number, description: \"...\"\n#\n#   def execute(kilos:)\n#   end\n# end\n",
+            "hints": [
+              "Construisez-le comme <code>Dice</code> : la description et le paramètre de l'énoncé, et <code>execute</code> calcule <code>7 + 2 * kilos</code>. Ensuite <code>RubyLLM.chat.with_tools(Shipping).ask(\"...\")</code>."
+            ],
+            "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
+            "hint": "<code>def execute(kilos:) = 7 + 2 * kilos</code> dans la classe, puis en dernière ligne <code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+          }
+        ]
+      },
+      "it": {
+        "title": "Tool: il modello chiama il tuo Ruby",
+        "slug": "tool-il-modello-chiama-il-tuo-ruby",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Tool – dare delle mani al modello</h2><p>Un modello linguistico scrive soltanto testo. Non può controllare il meteo di oggi, un ordine nel tuo database o il prezzo nel tuo negozio – sa solo ciò che ha imparato durante l'addestramento. I <em>tool</em> (strumenti) cambiano le cose: descrivi una classe Ruby, il modello può chiedere che venga chiamata, RubyLLM la esegue e gli rimanda il risultato, e il modello scrive la sua risposta usandolo.</p><p>Un tool è una sottoclasse di <code>RubyLLM::Tool</code> con una <code>description</code> (a che cosa serve – il modello la legge), i suoi <code>parameter</code> e un metodo <code>execute</code>:</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\nclass Weather < RubyLLM::Tool\n  description \"Gets the current weather for a city\"\n  parameter :city, description: \"Name of the city, such as Bern\"\n\n  def execute(city:)\n    reports = { \"Bern\" => \"sunny, 21 °C\", \"Lugano\" => \"rain, 17 °C\", \"Basel\" => \"cloudy, 19 °C\" }\n    reports.fetch(city) { { error: \"No weather data for #{city}\" } }\n  end\nend\n\nchat = RubyLLM.chat.with_tools(Weather)\nchat.ask(\"What's the weather in Bern?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>La nostra stazione meteo è un hash, ma <code>execute</code> potrebbe benissimo interrogare un vero servizio meteo. Che cosa è successo? Lo mostrano i messaggi:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.messages.each do |m|\n  calls = m.tool_calls.to_h.values.map { |call| \"#{call.name}(#{call.arguments})\" }\n  puts \"#{m.role.to_s.ljust(9)} #{calls.join(', ')} #{m.content}\"\nend\nnil"
+          },
+          {
+            "t": "h",
+            "html": "<p>Quattro messaggi per una domanda:</p><ol><li><code>user</code> – la domanda.</li><li><code>assistant</code> – nessun testo, ma una <em>chiamata di tool</em> (tool call): il modello chiede <code>weather</code> con <code>city: \"Bern\"</code>. Ha scelto il tool in base alla sua descrizione e ha preso l'argomento dalla domanda.</li><li><code>tool</code> – RubyLLM ha eseguito <code>Weather#execute</code> e ha messo il risultato nella chat.</li><li><code>assistant</code> – con il risultato, il modello scrive la risposta.</li></ol><p>RubyLLM ripete questo ciclo da solo finché il modello risponde senza chiedere un tool. Una domanda per cui il tool non è adatto non riceve nessuna chiamata:</p>"
+          },
+          {
+            "t": "c",
+            "code": "chat.ask(\"Who created Ruby?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Un modello può chiamare più tool insieme, o lo stesso tool più volte – qui una volta per città:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.with_tools(Weather).ask(\"What's the weather in Basel and Lugano?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Osservare il ciclo</h3><p><code>before_tool_call</code> e <code>after_tool_result</code> sono callback: blocchi che la chat chiama prima e dopo ogni tool. Le app li usano per mostrare «Controllo il meteo…» o per registrare che cosa ha fatto il modello:</p>"
+          },
+          {
+            "t": "c",
+            "code": "log = []\nwatched = RubyLLM.chat.with_tools(Weather)\nwatched.before_tool_call { |call| log << \"calls #{call.name} with #{call.arguments}\" }\nwatched.after_tool_result { |result| log << \"gets #{result.inspect}\" }\nwatched.ask(\"Is it raining in Atlantis?\")\nlog"
+          },
+          {
+            "t": "h",
+            "html": "<p>Ad Atlantide non c'è meteo, quindi <code>execute</code> restituisce <code>{ error: ... }</code>. È il modo giusto per un errore previsto: il modello legge l'errore e può dirlo all'utente, invece di far andare in crash il programma.</p><h3>Parametri con tipi</h3><p>Senza tipo un parametro è una stringa. <code>type: :integer</code>, <code>:number</code> o <code>:boolean</code> dicono al modello che cosa inviare – RubyLLM descrive il tool come JSON Schema:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Dice < RubyLLM::Tool\n  description \"Rolls a die and returns the number it shows\"\n  parameter :sides, type: :integer, description: \"How many sides the die has\"\n\n  def execute(sides:)\n    rand(1..sides)\n  end\nend\n\nputs Dice.new.parameters_schema\nRubyLLM.chat.with_tools(Dice).ask(\"Roll a die with 20 sides!\").content"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Agenti</h3><p>Lo stesso modello, le stesse istruzioni e gli stessi tool in molti punti di un'app? Mettili in un <em>agente</em> (agent): una classe che dice come sono impostate le sue chat. <code>new</code> crea una chat che ha già tutto:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class WeatherDesk < RubyLLM::Agent\n  instructions \"You answer questions about the weather in one short sentence.\"\n  tools Weather\nend\n\nWeatherDesk.new.ask(\"Weather in Basel?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<div class='offweb' data-title='Sul tuo computer'><p>I tool veri raggiungono il mondo: un'API meteo con Faraday (che RubyLLM porta con sé), i tuoi modelli Active Record, una ricerca. Un tool agisce con gli argomenti del modello, quindi controllali come faresti con i dati di un modulo – un tool che cancella o paga qualcosa riceve <code>requires_approval</code>, e la chat aspetta il sì di una persona. <code>bin/rails generate ruby_llm:tool Weather</code> scrive una classe tool, <code>ruby_llm:agent</code> un agente. RubyLLM prende anche tool da server MCP (<code>RubyLLM::MCP</code>) e permette a un modello di eseguire codice in una sandbox (<code>code_execution</code>).</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://rubyllm.com/tools/' target='_blank'>Tool</a> · <a href='https://rubyllm.com/tool-parameters/' target='_blank'>Parametri dei tool</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agenti</a></div><div class='task'><strong>Esercizio:</strong> Il negozio di Chunky spedisce pacchi. Scrivi un tool <code>Shipping</code> con la descrizione «Calculates the shipping cost of a parcel from its weight» e un parametro <code>:kilos</code> di tipo <code>:number</code>; <code>execute</code> restituisce il prezzo: 7 franchi più 2 franchi al chilo. Poi chiedi a una chat con il tool: «What does shipping a 3 kg parcel cost?» La cella restituisce la risposta.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\n# class Shipping < RubyLLM::Tool\n#   description \"...\"\n#   parameter :kilos, type: :number, description: \"...\"\n#\n#   def execute(kilos:)\n#   end\n# end\n",
+            "hints": [
+              "Costruiscilo come <code>Dice</code>: descrizione e parametro presi dall'esercizio, e <code>execute</code> calcola <code>7 + 2 * kilos</code>. Poi <code>RubyLLM.chat.with_tools(Shipping).ask(\"...\")</code>."
+            ],
+            "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
+            "hint": "<code>def execute(kilos:) = 7 + 2 * kilos</code> nella classe, poi come ultima riga <code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+          }
+        ]
+      }
+    },
+    {
+      "id": "llm-schema",
+      "de": {
+        "title": "Strukturierte Ausgabe: Antworten als Daten",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Antworten, die dein Programm lesen kann</h2><p>Freier Text ist gut für Menschen. Ein Programm aber will Daten: Zu welcher Kategorie gehört diese E-Mail, wie dringend ist sie, welcher Name und welches Alter stehen in diesem Satz? Bittest du ein Modell, «in JSON zu antworten», tut es das meistens – aber manchmal mit einem Kommentar davor, einem fehlenden Feld oder einem eigenen Wort. <em>Strukturierte Ausgabe</em> löst das: Du beschreibst die Form der Antwort als Schema, und das Modell muss genau in dieser Form antworten.</p><p>Für Schemas nimmt RubyLLM das Gem <a href='https://github.com/crmne/schematist' target='_blank'>Schematist</a>, das es mitbringt. <code>with_schema</code> setzt das Schema, <code>parsed</code> liest die Antwort als Hash:</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\nclass PersonenSchema < Schematist::Schema\n  string :name, description: \"Der Vorname der Person\"\n  integer :alter\n  string :stadt, required: false\nend\n\nantwort = RubyLLM.chat.with_schema(PersonenSchema).ask(\"Alice ist 30 und wohnt in Rom.\")\nputs antwort.content\nantwort.parsed"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>content</code> ist der JSON-Text, den das Modell geschrieben hat, <code>parsed</code> der Hash daraus. <code>stadt</code> ist freiwillig (<code>required: false</code>): Ein Satz ohne Stadt bekommt kein <code>\"stadt\"</code>. Das Modell bekommt ein JSON Schema, den Standard, den alle Anbieter verstehen:</p>"
+          },
+          {
+            "t": "c",
+            "code": "PersonenSchema.new.to_json_schema"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Auswahl: enum</h3><p>Wo nur wenige Werte Sinn ergeben, zählt <code>enum:</code> sie auf – das Modell muss einen davon wählen. So sortiert ein Kundendienst eingehende E-Mails, bevor sie jemand liest:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TicketSortierung < Schematist::Schema\n  string :kategorie, enum: %w[rechnung versand rueckgabe anderes]\n  string :prioritaet, enum: %w[tief normal dringend]\n  string :zusammenfassung, description: \"Ein Satz für die Support-Warteschlange\"\nend\n\nmails = [\n  \"Mein Paket ist immer noch nicht angekommen, und ich brauche es am Samstag für eine Hochzeit!\",\n  \"Könntest du mir die Rechnung für meine letzte Bestellung schicken?\",\n  \"Die Jacke ist zu klein, ich möchte sie zurückgeben.\"\n]\n\nmails.map do |mail|\n  RubyLLM.chat.with_schema(TicketSortierung).ask(mail).parsed.values_at(\"kategorie\", \"prioritaet\")\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>Jede E-Mail bekommt einen eigenen Chat: In einem gemeinsamen Chat trüge die zweite E-Mail die erste als Verlauf mit. Ein Agent kann das Schema halten, dann antwortet jeder Chat, den er macht, in dieser Form:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class SortierAgent < RubyLLM::Agent\n  instructions \"Sortiere E-Mails an den Kundendienst von Chunkys Laden.\"\n  schema TicketSortierung\nend\n\nSortierAgent.new.ask(\"Wo ist mein Speck? Ich habe ihn vor zwei Wochen bestellt!\").parsed"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Testen ohne Modell</h3><p>Wie testet man Code, der ein Modell benutzt? Die echten Antworten ändern sich von Lauf zu Lauf, dauern Sekunden und kosten Geld. RubyLLM bringt eine Testhilfe mit: <code>stub_replies</code> legt fest, was das Modell antworten wird – der Chat, der Agent und dein Code darum laufen wirklich, nur die Anfrage geht nie hinaus. So testest du <em>deinen</em> Code: was er mit einer Antwort macht.</p>"
+          },
+          {
+            "t": "c",
+            "code": "require \"ruby_llm/test_helper\"\n\nclass SortierTest < Minitest::Test\n  include RubyLLM::TestHelper\n\n  def test_liest_die_kategorie\n    stub_replies '{\"kategorie\":\"rechnung\",\"prioritaet\":\"tief\",\"zusammenfassung\":\"Rechnung bitte.\"}'\n    sortiert = SortierAgent.new.ask(\"Bekomme ich eine Rechnung?\").parsed\n    assert_equal \"rechnung\", sortiert[\"kategorie\"]\n  end\n\n  def test_werkzeugaufruf\n    stub_replies tool_call(:mini_wetter, stadt: \"Bern\"), \"In Bern ist es sonnig.\"\n    chat = RubyLLM.chat.with_tools(MiniWetter)\n    assert_equal \"In Bern ist es sonnig.\", chat.ask(\"Wetter in Bern?\").content\n    assert_equal \"sonnig\", chat.messages[2].content\n  end\nend\n\nclass MiniWetter < RubyLLM::Tool\n  description \"Liefert das Wetter in einer Stadt\"\n  parameter :stadt\n  def execute(stadt:) = \"sonnig\"\nend\n\nrun_tests"
+          },
+          {
+            "t": "h",
+            "html": "<p>Der zweite Test spielt einen Werkzeugaufruf vor: Das «Modell» bittet um das Werkzeug, RubyLLM führt <code>MiniWetter#execute</code> wirklich aus, und der Test prüft, was das Werkzeug in den Chat gelegt hat. <code>stub_replies</code> gilt bis zum Ende des Tests (<code>after_teardown</code> räumt es weg), ein Test danach spricht wieder mit dem echten Modell.</p><div class='offweb' data-title='Auf deinem Computer'><p><code>require \"ruby_llm/test_helper\"</code> gehört in <code>test/test_helper.rb</code> und <code>include RubyLLM::TestHelper</code> in die Tests (RSpec: <code>config.include RubyLLM::TestHelper</code>). Ob ein <em>echtes</em> Modell deine E-Mails gut sortiert, ist eine andere Frage: Die Evaluationen von RubyLLM (<code>bin/rails generate ruby_llm:evaluation</code>) lassen eine Reihe von Beispielen gegen ein Modell laufen und zählen, wie oft es richtig liegt – sie kosten bei jedem Lauf Geld und bleiben darum aus dem normalen Testlauf draussen.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://rubyllm.com/structured-output/' target='_blank'>Structured output</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agents</a> · <a href='https://rubyllm.com/testing/' target='_blank'>Testing</a></div><div class='task'><strong>Aufgabe:</strong> Chunkys Laden nimmt Bestellungen per Chat an. Schreib ein Schema <code>Snackbestellung</code> mit einem Feld <code>snack</code>, das nur <code>\"speck\"</code>, <code>\"beeren\"</code> oder <code>\"eier\"</code> sein kann, und einer ganzen Zahl <code>anzahl</code>. Frag einen Chat mit diesem Schema «Chunky möchte bitte 3 Eier.» – die Zelle ergibt die gelesene Antwort.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\n# class Snackbestellung < Schematist::Schema\n# end\n",
+            "hints": [
+              "Wie <code>TicketSortierung</code>: <code>string :snack, enum: %w[...]</code> und <code>integer :anzahl</code>. Dann <code>RubyLLM.chat.with_schema(Snackbestellung).ask(\"...\").parsed</code>."
+            ],
+            "check": "->(bestellung) {\n  defined?(Snackbestellung) && Snackbestellung < Schematist::Schema &&\n    Snackbestellung.new.to_json_schema.to_s.include?(\"beeren\") &&\n    bestellung.is_a?(Hash) && bestellung[\"snack\"] == \"eier\" && bestellung[\"anzahl\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
+            "hint": "<code>class Snackbestellung < Schematist::Schema</code> mit <code>string :snack, enum: %w[speck beeren eier]</code> und <code>integer :anzahl</code>, dann <code>RubyLLM.chat.with_schema(Snackbestellung).ask(\"Chunky möchte bitte 3 Eier.\").parsed</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nclass Snackbestellung < Schematist::Schema\n  string :snack, enum: %w[speck beeren eier]\n  integer :anzahl\nend\nRubyLLM.chat.with_schema(Snackbestellung).ask(\"Chunky möchte bitte 3 Eier.\").parsed"
+          }
+        ]
+      },
+      "en": {
+        "title": "Structured output: answers as data",
+        "slug": "structured-output-answers-as-data",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Answers your program can read</h2><p>Free text is good for people. A program, though, wants data: which category does this email belong to, how urgent is it, which name and which age are in this sentence? Ask a model to “answer in JSON” and it mostly does – but sometimes with a comment before it, a missing field or a word of its own. <em>Structured output</em> solves this: you describe the shape of the answer as a schema, and the model must answer in exactly that shape.</p><p>RubyLLM uses the gem <a href='https://github.com/crmne/schematist' target='_blank'>Schematist</a> for schemas, which comes with it. <code>with_schema</code> sets the schema, <code>parsed</code> reads the answer as a Hash:</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\nclass PersonSchema < Schematist::Schema\n  string :name, description: \"The person's first name\"\n  integer :age\n  string :city, required: false\nend\n\nresponse = RubyLLM.chat.with_schema(PersonSchema).ask(\"Alice is 30 and lives in Rome.\")\nputs response.content\nresponse.parsed"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>content</code> is the JSON text the model wrote, <code>parsed</code> the Hash made from it. <code>city</code> is optional (<code>required: false</code>): a sentence without a city gets no <code>\"city\"</code>. What the model receives is a JSON Schema, the standard all providers understand:</p>"
+          },
+          {
+            "t": "c",
+            "code": "PersonSchema.new.to_json_schema"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Choices: enum</h3><p>Where only a few values make sense, <code>enum:</code> lists them – the model has to pick one. This is how a help desk sorts incoming emails before anyone reads them:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TicketTriage < Schematist::Schema\n  string :category, enum: %w[billing shipping returns other]\n  string :priority, enum: %w[low normal urgent]\n  string :summary, description: \"One sentence for the support queue\"\nend\n\nemails = [\n  \"My parcel still hasn't arrived and I need it for a wedding on Saturday!\",\n  \"Could you send me the invoice for my last order?\",\n  \"The jacket is too small, I'd like to return it.\"\n]\n\nemails.map do |email|\n  RubyLLM.chat.with_schema(TicketTriage).ask(email).parsed.values_at(\"category\", \"priority\")\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>Each email gets a chat of its own: in one shared chat the second email would carry the first along as history. An agent can hold the schema, so every chat it makes answers in that shape:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TriageAgent < RubyLLM::Agent\n  instructions \"Triage emails sent to the help desk of Chunky's shop.\"\n  schema TicketTriage\nend\n\nTriageAgent.new.ask(\"Where is my bacon? I ordered it two weeks ago!\").parsed"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Testing without a model</h3><p>How do you test code that uses a model? The real answers change from run to run, take seconds and cost money. RubyLLM brings a test helper: <code>stub_replies</code> decides what the model will answer – the chat, the agent and your code around them run for real, only the request never goes out. That is how you test <em>your</em> code: what it does with a reply.</p>"
+          },
+          {
+            "t": "c",
+            "code": "require \"ruby_llm/test_helper\"\n\nclass TriageTest < Minitest::Test\n  include RubyLLM::TestHelper\n\n  def test_reads_the_category\n    stub_replies '{\"category\":\"billing\",\"priority\":\"low\",\"summary\":\"Wants an invoice.\"}'\n    triage = TriageAgent.new.ask(\"Can I get an invoice?\").parsed\n    assert_equal \"billing\", triage[\"category\"]\n  end\n\n  def test_tool_call\n    stub_replies tool_call(:tiny_weather, city: \"Bern\"), \"It is sunny in Bern.\"\n    chat = RubyLLM.chat.with_tools(TinyWeather)\n    assert_equal \"It is sunny in Bern.\", chat.ask(\"Weather in Bern?\").content\n    assert_equal \"sunny\", chat.messages[2].content\n  end\nend\n\nclass TinyWeather < RubyLLM::Tool\n  description \"Gets the weather for a city\"\n  parameter :city\n  def execute(city:) = \"sunny\"\nend\n\nrun_tests"
+          },
+          {
+            "t": "h",
+            "html": "<p>The second test scripts a tool call: the “model” asks for the tool, RubyLLM really runs <code>TinyWeather#execute</code>, and the test checks what the tool put into the chat. <code>stub_replies</code> holds until the end of the test (<code>after_teardown</code> clears it), so a test that follows talks to the real model again.</p><div class='offweb' data-title='On your machine'><p>Put <code>require \"ruby_llm/test_helper\"</code> into <code>test/test_helper.rb</code> and <code>include RubyLLM::TestHelper</code> into the tests (RSpec: <code>config.include RubyLLM::TestHelper</code>). Whether a <em>real</em> model sorts your emails well is a different question: RubyLLM's evaluations (<code>bin/rails generate ruby_llm:evaluation</code>) run a set of examples against a model and count how often it is right – they cost money on every run, so they stay out of the normal test run.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://rubyllm.com/structured-output/' target='_blank'>Structured output</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agents</a> · <a href='https://rubyllm.com/testing/' target='_blank'>Testing</a></div><div class='task'><strong>Task:</strong> Chunky's shop takes orders by chat. Write a schema <code>SnackOrder</code> with a field <code>snack</code> that can only be <code>\"bacon\"</code>, <code>\"berries\"</code> or <code>\"eggs\"</code>, and an integer <code>count</code>. Ask a chat with this schema “Chunky would like 3 eggs, please.” – the cell yields the parsed answer.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\n# class SnackOrder < Schematist::Schema\n# end\n",
+            "hints": [
+              "Like <code>TicketTriage</code>: <code>string :snack, enum: %w[...]</code> and <code>integer :count</code>. Then <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"...\").parsed</code>."
+            ],
+            "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
+            "hint": "<code>class SnackOrder < Schematist::Schema</code> with <code>string :snack, enum: %w[bacon berries eggs]</code> and <code>integer :count</code>, then <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+          }
+        ]
+      },
+      "ja": {
+        "title": "構造化出力：データとしての答え",
+        "slug": "構造化出力-データとしての答え",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>プログラムが読める答え</h2><p>自由なテキストは人間にはいいものです。でもプログラムがほしいのはデータです。このメールはどのカテゴリーか、どのくらい急ぎか、この文にはどんな名前と年齢が入っているか。モデルに「JSONで答えて」と頼むと、たいていはそうしてくれます。でもときどき、前に説明が付いていたり、項目が抜けていたり、勝手な言葉が入っていたりします。<em>構造化出力</em>（structured output）がこれを解決します。答えの形をスキーマとして記述すると、モデルはまさにその形で答えなければなりません。</p><p>RubyLLMはスキーマに<a href='https://github.com/crmne/schematist' target='_blank'>Schematist</a> gemを使います。RubyLLMといっしょに入ります。<code>with_schema</code>でスキーマを設定し、<code>parsed</code>で答えをハッシュとして読みます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\nclass PersonSchema < Schematist::Schema\n  string :name, description: \"The person's first name\"\n  integer :age\n  string :city, required: false\nend\n\nresponse = RubyLLM.chat.with_schema(PersonSchema).ask(\"Alice is 30 and lives in Rome.\")\nputs response.content\nresponse.parsed"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>content</code>はモデルが書いたJSONのテキスト、<code>parsed</code>はそこからつくったハッシュです。<code>city</code>は省略できます（<code>required: false</code>）。都市が出てこない文では<code>\"city\"</code>がありません。モデルが受け取るのはJSON Schemaで、どのプロバイダーもわかる標準です：</p>"
+          },
+          {
+            "t": "c",
+            "code": "PersonSchema.new.to_json_schema"
+          },
+          {
+            "t": "h",
+            "html": "<h3>選択肢：enum</h3><p>意味のある値がいくつかしかないなら、<code>enum:</code>でそれを並べます。モデルはその中から1つを選ばなければなりません。ヘルプデスクは、こうして届いたメールを、だれかが読む前に仕分けます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TicketTriage < Schematist::Schema\n  string :category, enum: %w[billing shipping returns other]\n  string :priority, enum: %w[low normal urgent]\n  string :summary, description: \"One sentence for the support queue\"\nend\n\nemails = [\n  \"My parcel still hasn't arrived and I need it for a wedding on Saturday!\",\n  \"Could you send me the invoice for my last order?\",\n  \"The jacket is too small, I'd like to return it.\"\n]\n\nemails.map do |email|\n  RubyLLM.chat.with_schema(TicketTriage).ask(email).parsed.values_at(\"category\", \"priority\")\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>メールごとに別のチャットを使います。1つのチャットを共有すると、2つ目のメールは1つ目を履歴としていっしょに運んでしまうからです。エージェントはスキーマを持てるので、エージェントがつくるチャットはどれもその形で答えます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TriageAgent < RubyLLM::Agent\n  instructions \"Triage emails sent to the help desk of Chunky's shop.\"\n  schema TicketTriage\nend\n\nTriageAgent.new.ask(\"Where is my bacon? I ordered it two weeks ago!\").parsed"
+          },
+          {
+            "t": "h",
+            "html": "<h3>モデルなしでテストする</h3><p>モデルを使うコードは、どうテストすればいいでしょう？　本物の答えは実行のたびに変わり、何秒もかかり、お金もかかります。RubyLLMにはテスト用のヘルパーが付いています。<code>stub_replies</code>は、モデルが何と答えるかを決めます。チャットも、エージェントも、そのまわりのあなたのコードも本当に動きますが、リクエストだけは外に出ません。こうして<em>あなたの</em>コード、つまり返事を受け取って何をするかをテストします。</p>"
+          },
+          {
+            "t": "c",
+            "code": "require \"ruby_llm/test_helper\"\n\nclass TriageTest < Minitest::Test\n  include RubyLLM::TestHelper\n\n  def test_reads_the_category\n    stub_replies '{\"category\":\"billing\",\"priority\":\"low\",\"summary\":\"Wants an invoice.\"}'\n    triage = TriageAgent.new.ask(\"Can I get an invoice?\").parsed\n    assert_equal \"billing\", triage[\"category\"]\n  end\n\n  def test_tool_call\n    stub_replies tool_call(:tiny_weather, city: \"Bern\"), \"It is sunny in Bern.\"\n    chat = RubyLLM.chat.with_tools(TinyWeather)\n    assert_equal \"It is sunny in Bern.\", chat.ask(\"Weather in Bern?\").content\n    assert_equal \"sunny\", chat.messages[2].content\n  end\nend\n\nclass TinyWeather < RubyLLM::Tool\n  description \"Gets the weather for a city\"\n  parameter :city\n  def execute(city:) = \"sunny\"\nend\n\nrun_tests"
+          },
+          {
+            "t": "h",
+            "html": "<p>2つ目のテストは、ツール呼び出しを台本どおりに演じさせます。「モデル」がツールを頼み、RubyLLMは本当に<code>TinyWeather#execute</code>を実行し、テストはツールがチャットに入れたものをチェックします。<code>stub_replies</code>はテストの終わりまで効きます（<code>after_teardown</code>が消します）。だから次のテストは、また本物のモデルと話します。</p><div class='offweb' data-title='自分のパソコンでは'><p><code>require \"ruby_llm/test_helper\"</code>を<code>test/test_helper.rb</code>に、<code>include RubyLLM::TestHelper</code>をテストに書きます（RSpecなら<code>config.include RubyLLM::TestHelper</code>）。<em>本物の</em>モデルがメールをうまく仕分けるかどうかは、また別の問題です。RubyLLMの評価（<code>bin/rails generate ruby_llm:evaluation</code>）は、例のセットをモデルで実行し、どのくらい正しいかを数えます。実行のたびにお金がかかるので、ふだんのテスト実行には入れません。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://rubyllm.com/structured-output/' target='_blank'>構造化出力（英語）</a>・<a href='https://rubyllm.com/agents/' target='_blank'>エージェント（英語）</a>・<a href='https://rubyllm.com/testing/' target='_blank'>テスト（英語）</a></div><div class='task'><strong>課題：</strong>Chunkyのお店はチャットで注文を受けます。<code>\"bacon\"</code>、<code>\"berries\"</code>、<code>\"eggs\"</code>のどれかにしかならない項目<code>snack</code>と、整数の<code>count</code>を持つスキーマ<code>SnackOrder</code>を書いてください。このスキーマを持たせたチャットに「Chunky would like 3 eggs, please.」と聞きます。セルの結果はパースした答えです。</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\n# class SnackOrder < Schematist::Schema\n# end\n",
+            "hints": [
+              "<code>TicketTriage</code>みたいにね。<code>string :snack, enum: %w[...]</code>と<code>integer :count</code>。それから<code>RubyLLM.chat.with_schema(SnackOrder).ask(\"...\").parsed</code>だよ。"
+            ],
+            "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
+            "hint": "<code>class SnackOrder < Schematist::Schema</code>の中に<code>string :snack, enum: %w[bacon berries eggs]</code>と<code>integer :count</code>、それから<code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>だよ。",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Sortie structurée : des réponses sous forme de données",
+        "slug": "sortie-structuree-des-reponses-sous-forme-de-donnees",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Des réponses que votre programme peut lire</h2><p>Le texte libre convient aux personnes. Un programme, lui, veut des données : à quelle catégorie appartient cet e-mail, est-il urgent, quel nom et quel âge figurent dans cette phrase ? Demandez à un modèle de « répondre en JSON » et il le fait la plupart du temps – mais parfois avec un commentaire devant, un champ manquant ou un mot de son cru. La <em>sortie structurée</em> (structured output) règle ce problème : vous décrivez la forme de la réponse dans un schéma, et le modèle doit répondre exactement sous cette forme.</p><p>Pour les schémas, RubyLLM utilise la gem <a href='https://github.com/crmne/schematist' target='_blank'>Schematist</a>, qui est livrée avec lui. <code>with_schema</code> définit le schéma, <code>parsed</code> lit la réponse sous forme de Hash :</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\nclass PersonSchema < Schematist::Schema\n  string :name, description: \"The person's first name\"\n  integer :age\n  string :city, required: false\nend\n\nresponse = RubyLLM.chat.with_schema(PersonSchema).ask(\"Alice is 30 and lives in Rome.\")\nputs response.content\nresponse.parsed"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>content</code> est le texte JSON écrit par le modèle, <code>parsed</code> le Hash construit à partir de lui. <code>city</code> est facultatif (<code>required: false</code>) : une phrase sans ville n'obtient pas de <code>\"city\"</code>. Ce que le modèle reçoit est un JSON Schema, le standard que tous les fournisseurs comprennent :</p>"
+          },
+          {
+            "t": "c",
+            "code": "PersonSchema.new.to_json_schema"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Des choix : enum</h3><p>Là où seules quelques valeurs ont un sens, <code>enum:</code> les énumère – le modèle doit en choisir une. C'est ainsi qu'un service d'assistance trie les e-mails entrants avant que quiconque ne les lise :</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TicketTriage < Schematist::Schema\n  string :category, enum: %w[billing shipping returns other]\n  string :priority, enum: %w[low normal urgent]\n  string :summary, description: \"One sentence for the support queue\"\nend\n\nemails = [\n  \"My parcel still hasn't arrived and I need it for a wedding on Saturday!\",\n  \"Could you send me the invoice for my last order?\",\n  \"The jacket is too small, I'd like to return it.\"\n]\n\nemails.map do |email|\n  RubyLLM.chat.with_schema(TicketTriage).ask(email).parsed.values_at(\"category\", \"priority\")\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>Chaque e-mail reçoit son propre chat : dans un chat partagé, le deuxième e-mail traînerait le premier avec lui dans l'historique. Un agent peut contenir le schéma, si bien que chaque chat qu'il crée répond sous cette forme :</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TriageAgent < RubyLLM::Agent\n  instructions \"Triage emails sent to the help desk of Chunky's shop.\"\n  schema TicketTriage\nend\n\nTriageAgent.new.ask(\"Where is my bacon? I ordered it two weeks ago!\").parsed"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Tester sans modèle</h3><p>Comment tester du code qui utilise un modèle ? Les vraies réponses changent d'une exécution à l'autre, prennent des secondes et coûtent de l'argent. RubyLLM fournit une aide pour les tests : <code>stub_replies</code> décide de ce que le modèle répondra – le chat, l'agent et votre code autour d'eux s'exécutent pour de vrai, seule la requête ne part jamais. C'est ainsi que vous testez <em>votre</em> code : ce qu'il fait d'une réponse.</p>"
+          },
+          {
+            "t": "c",
+            "code": "require \"ruby_llm/test_helper\"\n\nclass TriageTest < Minitest::Test\n  include RubyLLM::TestHelper\n\n  def test_reads_the_category\n    stub_replies '{\"category\":\"billing\",\"priority\":\"low\",\"summary\":\"Wants an invoice.\"}'\n    triage = TriageAgent.new.ask(\"Can I get an invoice?\").parsed\n    assert_equal \"billing\", triage[\"category\"]\n  end\n\n  def test_tool_call\n    stub_replies tool_call(:tiny_weather, city: \"Bern\"), \"It is sunny in Bern.\"\n    chat = RubyLLM.chat.with_tools(TinyWeather)\n    assert_equal \"It is sunny in Bern.\", chat.ask(\"Weather in Bern?\").content\n    assert_equal \"sunny\", chat.messages[2].content\n  end\nend\n\nclass TinyWeather < RubyLLM::Tool\n  description \"Gets the weather for a city\"\n  parameter :city\n  def execute(city:) = \"sunny\"\nend\n\nrun_tests"
+          },
+          {
+            "t": "h",
+            "html": "<p>Le deuxième test met en scène un appel d'outil : le « modèle » demande l'outil, RubyLLM exécute réellement <code>TinyWeather#execute</code>, et le test vérifie ce que l'outil a mis dans le chat. <code>stub_replies</code> vaut jusqu'à la fin du test (<code>after_teardown</code> l'efface), si bien que le test suivant parle de nouveau au vrai modèle.</p><div class='offweb' data-title='Sur votre machine'><p>Mettez <code>require \"ruby_llm/test_helper\"</code> dans <code>test/test_helper.rb</code> et <code>include RubyLLM::TestHelper</code> dans les tests (RSpec : <code>config.include RubyLLM::TestHelper</code>). Savoir si un <em>vrai</em> modèle trie bien vos e-mails est une autre question : les évaluations de RubyLLM (<code>bin/rails generate ruby_llm:evaluation</code>) soumettent une série d'exemples à un modèle et comptent combien de fois il a raison – elles coûtent de l'argent à chaque exécution, c'est pourquoi elles restent en dehors de l'exécution normale des tests.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://rubyllm.com/structured-output/' target='_blank'>Sortie structurée</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agents</a> · <a href='https://rubyllm.com/testing/' target='_blank'>Tests</a></div><div class='task'><strong>Exercice :</strong> La boutique de Chunky prend les commandes par chat. Écrivez un schéma <code>SnackOrder</code> avec un champ <code>snack</code> qui ne peut valoir que <code>\"bacon\"</code>, <code>\"berries\"</code> ou <code>\"eggs\"</code>, et un entier <code>count</code>. Posez à un chat avec ce schéma la question « Chunky would like 3 eggs, please. » – la cellule renvoie la réponse analysée.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\n# class SnackOrder < Schematist::Schema\n# end\n",
+            "hints": [
+              "Comme <code>TicketTriage</code> : <code>string :snack, enum: %w[...]</code> et <code>integer :count</code>. Ensuite <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"...\").parsed</code>."
+            ],
+            "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
+            "hint": "<code>class SnackOrder < Schematist::Schema</code> avec <code>string :snack, enum: %w[bacon berries eggs]</code> et <code>integer :count</code>, puis <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+          }
+        ]
+      },
+      "it": {
+        "title": "Output strutturato: risposte come dati",
+        "slug": "output-strutturato-risposte-come-dati",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Risposte che il tuo programma sa leggere</h2><p>Il testo libero va bene per le persone. Un programma invece vuole dati: a quale categoria appartiene questa email, quanto è urgente, quale nome e quale età ci sono in questa frase? Chiedi a un modello di «rispondere in JSON» e il più delle volte lo fa – ma a volte con un commento davanti, un campo mancante o una parola tutta sua. L'<em>output strutturato</em> (structured output) risolve il problema: descrivi la forma della risposta come schema, e il modello deve rispondere esattamente in quella forma.</p><p>Per gli schemi RubyLLM usa la gem <a href='https://github.com/crmne/schematist' target='_blank'>Schematist</a>, che arriva insieme a lui. <code>with_schema</code> imposta lo schema, <code>parsed</code> legge la risposta come hash:</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\nclass PersonSchema < Schematist::Schema\n  string :name, description: \"The person's first name\"\n  integer :age\n  string :city, required: false\nend\n\nresponse = RubyLLM.chat.with_schema(PersonSchema).ask(\"Alice is 30 and lives in Rome.\")\nputs response.content\nresponse.parsed"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>content</code> è il testo JSON scritto dal modello, <code>parsed</code> l'hash ricavato da esso. <code>city</code> è facoltativo (<code>required: false</code>): una frase senza città non riceve nessun <code>\"city\"</code>. Ciò che il modello riceve è un JSON Schema, lo standard che tutti i fornitori capiscono:</p>"
+          },
+          {
+            "t": "c",
+            "code": "PersonSchema.new.to_json_schema"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Scelte: enum</h3><p>Dove hanno senso solo pochi valori, <code>enum:</code> li elenca – il modello deve sceglierne uno. È così che un help desk smista le email in arrivo prima che qualcuno le legga:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TicketTriage < Schematist::Schema\n  string :category, enum: %w[billing shipping returns other]\n  string :priority, enum: %w[low normal urgent]\n  string :summary, description: \"One sentence for the support queue\"\nend\n\nemails = [\n  \"My parcel still hasn't arrived and I need it for a wedding on Saturday!\",\n  \"Could you send me the invoice for my last order?\",\n  \"The jacket is too small, I'd like to return it.\"\n]\n\nemails.map do |email|\n  RubyLLM.chat.with_schema(TicketTriage).ask(email).parsed.values_at(\"category\", \"priority\")\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>Ogni email riceve una chat tutta sua: in un'unica chat condivisa la seconda email si porterebbe dietro la prima come cronologia. Un agente può contenere lo schema, così ogni chat che crea risponde in quella forma:</p>"
+          },
+          {
+            "t": "c",
+            "code": "class TriageAgent < RubyLLM::Agent\n  instructions \"Triage emails sent to the help desk of Chunky's shop.\"\n  schema TicketTriage\nend\n\nTriageAgent.new.ask(\"Where is my bacon? I ordered it two weeks ago!\").parsed"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Testare senza modello</h3><p>Come si testa il codice che usa un modello? Le risposte vere cambiano da un'esecuzione all'altra, richiedono secondi e costano denaro. RubyLLM porta con sé un helper per i test: <code>stub_replies</code> decide che cosa risponderà il modello – la chat, l'agente e il tuo codice attorno girano davvero, solo la richiesta non parte mai. Così testi il <em>tuo</em> codice: che cosa fa con una risposta.</p>"
+          },
+          {
+            "t": "c",
+            "code": "require \"ruby_llm/test_helper\"\n\nclass TriageTest < Minitest::Test\n  include RubyLLM::TestHelper\n\n  def test_reads_the_category\n    stub_replies '{\"category\":\"billing\",\"priority\":\"low\",\"summary\":\"Wants an invoice.\"}'\n    triage = TriageAgent.new.ask(\"Can I get an invoice?\").parsed\n    assert_equal \"billing\", triage[\"category\"]\n  end\n\n  def test_tool_call\n    stub_replies tool_call(:tiny_weather, city: \"Bern\"), \"It is sunny in Bern.\"\n    chat = RubyLLM.chat.with_tools(TinyWeather)\n    assert_equal \"It is sunny in Bern.\", chat.ask(\"Weather in Bern?\").content\n    assert_equal \"sunny\", chat.messages[2].content\n  end\nend\n\nclass TinyWeather < RubyLLM::Tool\n  description \"Gets the weather for a city\"\n  parameter :city\n  def execute(city:) = \"sunny\"\nend\n\nrun_tests"
+          },
+          {
+            "t": "h",
+            "html": "<p>Il secondo test mette in scena una chiamata di tool: il «modello» chiede il tool, RubyLLM esegue davvero <code>TinyWeather#execute</code>, e il test controlla che cosa il tool ha messo nella chat. <code>stub_replies</code> vale fino alla fine del test (<code>after_teardown</code> lo cancella), così un test successivo parla di nuovo con il modello vero.</p><div class='offweb' data-title='Sul tuo computer'><p>Metti <code>require \"ruby_llm/test_helper\"</code> in <code>test/test_helper.rb</code> e <code>include RubyLLM::TestHelper</code> nei test (RSpec: <code>config.include RubyLLM::TestHelper</code>). Se un modello <em>vero</em> smista bene le tue email è un'altra questione: le valutazioni di RubyLLM (<code>bin/rails generate ruby_llm:evaluation</code>) eseguono una serie di esempi su un modello e contano quante volte ha ragione – costano denaro a ogni esecuzione, quindi restano fuori dalla normale esecuzione dei test.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://rubyllm.com/structured-output/' target='_blank'>Output strutturato</a> · <a href='https://rubyllm.com/agents/' target='_blank'>Agenti</a> · <a href='https://rubyllm.com/testing/' target='_blank'>Test</a></div><div class='task'><strong>Esercizio:</strong> Il negozio di Chunky accetta ordini via chat. Scrivi uno schema <code>SnackOrder</code> con un campo <code>snack</code> che può essere solo <code>\"bacon\"</code>, <code>\"berries\"</code> o <code>\"eggs\"</code>, e un intero <code>count</code>. Chiedi a una chat con questo schema «Chunky would like 3 eggs, please.» – la cella restituisce la risposta letta come hash.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\n# class SnackOrder < Schematist::Schema\n# end\n",
+            "hints": [
+              "Come <code>TicketTriage</code>: <code>string :snack, enum: %w[...]</code> e <code>integer :count</code>. Poi <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"...\").parsed</code>."
+            ],
+            "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
+            "hint": "<code>class SnackOrder < Schematist::Schema</code> con <code>string :snack, enum: %w[bacon berries eggs]</code> e <code>integer :count</code>, poi <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "llm-rag",
+      "de": {
+        "title": "Embeddings: nach Bedeutung suchen",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Text als Zahlen</h2><p>«Kann ich meine Bestellung zurückschicken?» und «Rücksendungen sind innert 30 Tagen gratis» haben kein wichtiges Wort gemeinsam – und doch beantwortet das eine das andere. Eine Suche nach Wörtern findet nichts, eine Suche nach <em>Bedeutung</em> schon. Dafür macht ein <em>Embedding-Modell</em> aus jedem Text eine Liste von Zahlen, einen Vektor: Texte mit ähnlicher Bedeutung bekommen Vektoren, die in eine ähnliche Richtung zeigen.</p><p><code>RubyLLM.embed</code> fragt nach einem. Die Embeddings von Chunky Mini haben 64 Zahlen (echte 768 bis 3072):</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\neinbettung = RubyLLM.embed(\"Chunky liebt Speck\")\nvektor = einbettung.vectors\nputs \"#{vektor.size} Zahlen, die ersten: #{vektor.first(4)}\"\neinbettung.model"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Wie ähnlich? Der Kosinus</h3><p>Wie ähnlich zwei Richtungen sind, misst die <em>Kosinus-Ähnlichkeit</em>: die Vektoren Zahl für Zahl multiplizieren, zusammenzählen, durch beide Längen teilen. 1 heisst gleiche Richtung, 0 nichts gemeinsam:</p>"
+          },
+          {
+            "t": "c",
+            "code": "def kosinus(a, b)\n  punkt = a.zip(b).sum { |x, y| x * y }\n  punkt / (Math.sqrt(a.sum { |x| x * x }) * Math.sqrt(b.sum { |x| x * x }))\nend\n\nspeck = RubyLLM.embed(\"Chunky liebt Speck\").vectors\nessen = RubyLLM.embed(\"Der Fuchs frisst zum Frühstück Bacon\").vectors\nregen = RubyLLM.embed(\"In Bern regnet es\").vectors\n\n[kosinus(speck, essen).round(2), kosinus(speck, regen).round(2)]"
+          },
+          {
+            "t": "h",
+            "html": "<p>«Chunky» und «der Fuchs», «Speck» und «Bacon» sind verschiedene Wörter mit ähnlicher Bedeutung, und die Vektoren wissen das: Echte Modelle haben es aus Milliarden von Sätzen gelernt, Chunky Mini aus einer kleinen Liste von Wörtern, die zusammengehören. Der Regen hat damit nichts zu tun.</p><h3>Eine FAQ durchsuchen</h3><p><code>embed</code> nimmt auch ein Array und gibt einen Vektor pro Text zurück. So wird eine FAQ einmal eingebettet; eine Frage findet dann den Eintrag, dessen Vektor am nächsten liegt:</p>"
+          },
+          {
+            "t": "c",
+            "code": "faq = [\n  \"Rücksendungen sind innert 30 Tagen gratis.\",\n  \"Pakete werden innert zwei Werktagen verschickt.\",\n  \"Du kannst mit Karte oder mit TWINT bezahlen.\",\n  \"Der Laden ist von Montag bis Samstag offen.\",\n  \"Geschenkgutscheine verfallen nie.\"\n]\nfaq_vektoren = RubyLLM.embed(faq).vectors\n\ndef naechster(frage, texte, vektoren)\n  f = RubyLLM.embed(frage).vectors\n  texte.zip(vektoren).max_by { |_text, v| kosinus(f, v) }.first\nend\n\nnaechster(\"Kann ich meine Bestellung zurückschicken?\", faq, faq_vektoren)"
+          },
+          {
+            "t": "c",
+            "code": "naechster(\"Wie lange dauert die Lieferung?\", faq, faq_vektoren)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>RAG: erst suchen, dann schreiben</h3><p>Chunky Mini kennt den Laden nicht – ein grosses Modell auch nicht, es hat diese FAQ nie gesehen:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"Kann ich mit Karte bezahlen?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Aber wir können den passenden Eintrag <em>finden</em> und ihn dem Modell mit der Frage geben. Das ist <strong>RAG</strong>, <em>retrieval-augmented generation</em>: zuerst suchen, dann das Modell aus dem Gefundenen antworten lassen:</p>"
+          },
+          {
+            "t": "c",
+            "code": "frage = \"Kann ich mit Karte bezahlen?\"\nnotiz = naechster(frage, faq, faq_vektoren)\nRubyLLM.chat.with_instructions(\"Antworte mit Hilfe dieser Notizen:\\n#{notiz}\").ask(frage).content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Bei fünf Notizen könnten wir einfach alle mitschicken. Ein Laden mit 20 000 Hilfeseiten kann das nicht: Sie passen nicht in den Kontext des Modells, und jedes Token kostet. Die Suche wählt die wenigen aus, die zählen – und das Modell antwortet aus deinen Texten, statt etwas zu erfinden.</p><div class='offweb' data-title='Auf deinem Computer'><p>Ein echtes Embedding-Modell: <code>RubyLLM.embed(texte, model: \"text-embedding-3-small\")</code> (OpenAI, 1536 Zahlen), oder ein lokales mit Ollama. Bette deine Dokumente einmal ein und leg die Vektoren in eine Datenbank, die darin suchen kann: PostgreSQL mit <code>pgvector</code> und dem Gem <code>neighbor</code> (<code>has_neighbors :embedding</code>, dann <code>nearest_neighbors(:embedding, f, distance: \"cosine\")</code>), oder SQLite mit <code>sqlite-vec</code>. <code>RubyLLM.rerank</code> sortiert die Treffer noch einmal mit einem Modell, das Frage und Text zusammen liest.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://rubyllm.com/embeddings/' target='_blank'>Embeddings</a> · <a href='https://rubyllm.com/rag/' target='_blank'>RAG</a></div><div class='task'><strong>Aufgabe:</strong> Schreib eine Methode <code>laden_antwort(frage, texte, vektoren)</code>, die Fragen zum Laden beantwortet, wie <code>naechster</code> mit den Texten und ihren Vektoren: Sie findet den nächsten Eintrag und gibt die Antwort eines Chats zurück, der diesen Eintrag in seinen Anweisungen hat. Probier sie aus: <code>laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren)</code>.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\n\n# def laden_antwort(frage, texte, vektoren)\n#   ...\n# end\n#\n# laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren)\n",
+            "hints": [
+              "Die zwei Zeilen der RAG-Zelle oben, in einer Methode: <code>naechster(frage, texte, vektoren)</code> findet die Notiz, und der Chat <code>with_instructions</code> antwortet. Gib sein <code>content</code> zurück. (Eine Methode sieht die Variablen der Zelle nicht – darum kommen <code>faq</code> und <code>faq_vektoren</code> als Argumente hinein.)"
+            ],
+            "check": "respond_to?(:laden_antwort, true) &&\n  laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).to_s.include?(\"Montag bis Samstag\") &&\n  laden_antwort(\"Verfallen Geschenkgutscheine?\", faq, faq_vektoren).to_s.include?(\"verfallen nie\")",
+            "hint": "<code>def laden_antwort(frage, texte, vektoren)</code>, darin <code>notiz = naechster(frage, texte, vektoren)</code> und <code>RubyLLM.chat.with_instructions(\"Antworte mit Hilfe dieser Notizen:\\n#{notiz}\").ask(frage).content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\ndef laden_antwort(frage, texte, vektoren)\n  notiz = naechster(frage, texte, vektoren)\n  RubyLLM.chat.with_instructions(\"Antworte mit Hilfe dieser Notizen:\\n#{notiz}\").ask(frage).content\nend\nladen_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren)"
+          }
+        ]
+      },
+      "en": {
+        "title": "Embeddings: searching by meaning",
+        "slug": "embeddings-searching-by-meaning",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Text as numbers</h2><p>“Can I send my order back?” and “Returns are free within 30 days” share no word that matters – yet one answers the other. A search for words finds nothing; a search for <em>meaning</em> does. For that, an <em>embedding model</em> turns each text into a list of numbers, a vector: texts with a similar meaning get vectors that point in a similar direction.</p><p><code>RubyLLM.embed</code> asks for one. Chunky Mini's embeddings have 64 numbers (real ones 768 to 3072):</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\nembedding = RubyLLM.embed(\"Chunky loves bacon\")\nvector = embedding.vectors\nputs \"#{vector.size} numbers, the first: #{vector.first(4)}\"\nembedding.model"
+          },
+          {
+            "t": "h",
+            "html": "<h3>How similar? The cosine</h3><p>How alike two directions are is measured by the <em>cosine similarity</em>: multiply the vectors number by number, add up, divide by both lengths. 1 means the same direction, 0 has nothing in common:</p>"
+          },
+          {
+            "t": "c",
+            "code": "def cosine(a, b)\n  dot = a.zip(b).sum { |x, y| x * y }\n  dot / (Math.sqrt(a.sum { |x| x * x }) * Math.sqrt(b.sum { |x| x * x }))\nend\n\nbacon = RubyLLM.embed(\"Chunky loves bacon\").vectors\nfood = RubyLLM.embed(\"The fox eats speck for breakfast\").vectors\nrain = RubyLLM.embed(\"It is raining in Bern\").vectors\n\n[cosine(bacon, food).round(2), cosine(bacon, rain).round(2)]"
+          },
+          {
+            "t": "h",
+            "html": "<p>“Chunky” and “the fox”, “bacon” and “speck” are different words with a similar meaning, and the vectors know it: real models learned that from billions of sentences, Chunky Mini from a little list of words that belong together. The rain has nothing to do with it.</p><h3>Searching a FAQ</h3><p><code>embed</code> also takes an array and returns one vector per text. So a FAQ is embedded once; a question then finds the entry whose vector is closest:</p>"
+          },
+          {
+            "t": "c",
+            "code": "faq = [\n  \"Returns are free within 30 days.\",\n  \"Parcels ship within two working days.\",\n  \"You can pay by card or with TWINT.\",\n  \"The shop is open Monday to Saturday.\",\n  \"Gift vouchers never expire.\"\n]\nfaq_vectors = RubyLLM.embed(faq).vectors\n\ndef closest(question, texts, vectors)\n  q = RubyLLM.embed(question).vectors\n  texts.zip(vectors).max_by { |_text, v| cosine(q, v) }.first\nend\n\nclosest(\"Can I send my order back?\", faq, faq_vectors)"
+          },
+          {
+            "t": "c",
+            "code": "closest(\"How long does the delivery take?\", faq, faq_vectors)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>RAG: retrieve, then generate</h3><p>Chunky Mini does not know the shop – neither does a big model, it has never seen this FAQ:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"Can I pay with my card?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>But we can <em>find</em> the right entry and hand it to the model with the question. That is <strong>RAG</strong>, retrieval-augmented generation: search first, then let the model answer from what was found:</p>"
+          },
+          {
+            "t": "c",
+            "code": "question = \"Can I pay with my card?\"\nnote = closest(question, faq, faq_vectors)\nRubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content"
+          },
+          {
+            "t": "h",
+            "html": "<p>For five notes we could just send all of them. A shop with 20,000 help pages cannot: they do not fit into the model's context, and every token costs. The search picks the few that matter – and the model answers from your texts instead of making something up.</p><div class='offweb' data-title='On your machine'><p>A real embedding model: <code>RubyLLM.embed(texts, model: \"text-embedding-3-small\")</code> (OpenAI, 1536 numbers), or a local one with Ollama. Embed your documents once and keep the vectors in a database that can search them: PostgreSQL with <code>pgvector</code> and the gem <code>neighbor</code> (<code>has_neighbors :embedding</code>, then <code>nearest_neighbors(:embedding, q, distance: \"cosine\")</code>), or SQLite with <code>sqlite-vec</code>. <code>RubyLLM.rerank</code> sorts the hits once more with a model that reads question and text together.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://rubyllm.com/embeddings/' target='_blank'>Embeddings</a> · <a href='https://rubyllm.com/rag/' target='_blank'>RAG</a></div><div class='task'><strong>Task:</strong> Write a method <code>shop_answer(question, texts, vectors)</code> that answers questions about the shop, like <code>closest</code> with the texts and their vectors: it finds the closest entry and returns the reply of a chat that has this entry in its instructions. Try it: <code>shop_answer(\"When is the shop open?\", faq, faq_vectors)</code>.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\n\n# def shop_answer(question, texts, vectors)\n#   ...\n# end\n#\n# shop_answer(\"When is the shop open?\", faq, faq_vectors)\n",
+            "hints": [
+              "The two lines of the RAG cell above, in a method: <code>closest(question, texts, vectors)</code> finds the note, and the chat <code>with_instructions</code> answers. Return its <code>content</code>. (A method does not see the cell's variables – that is why <code>faq</code> and <code>faq_vectors</code> come in as arguments.)"
+            ],
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "hint": "<code>def shop_answer(question, texts, vectors)</code>, inside <code>note = closest(question, texts, vectors)</code> and <code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+          }
+        ]
+      },
+      "ja": {
+        "title": "埋め込み：意味で検索する",
+        "slug": "埋め込み-意味で検索する",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>数になったテキスト</h2><p>「Can I send my order back?」と「Returns are free within 30 days」には、大事な単語がひとつも共通していません。それでも、一方はもう一方の答えです。単語で検索しても何も見つかりませんが、<em>意味</em>で検索すれば見つかります。そのために、<em>埋め込みモデル</em>（embedding model）がテキストを数のリスト、つまりベクトルに変えます。意味の似たテキストは、似た方向を向いたベクトルになります。</p><p><code>RubyLLM.embed</code>で埋め込みを求めます。Chunky Miniの埋め込みは64個の数です（本物は768個から3072個）：</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\nembedding = RubyLLM.embed(\"Chunky loves bacon\")\nvector = embedding.vectors\nputs \"#{vector.size} numbers, the first: #{vector.first(4)}\"\nembedding.model"
+          },
+          {
+            "t": "h",
+            "html": "<h3>どのくらい似ている？　コサイン</h3><p>2つの方向がどれだけ似ているかは、<em>コサイン類似度</em>で測ります。2つのベクトルの数を1つずつ掛けて合計し、両方の長さで割ります。1は同じ方向、0は何も共通点がないことを表します：</p>"
+          },
+          {
+            "t": "c",
+            "code": "def cosine(a, b)\n  dot = a.zip(b).sum { |x, y| x * y }\n  dot / (Math.sqrt(a.sum { |x| x * x }) * Math.sqrt(b.sum { |x| x * x }))\nend\n\nbacon = RubyLLM.embed(\"Chunky loves bacon\").vectors\nfood = RubyLLM.embed(\"The fox eats speck for breakfast\").vectors\nrain = RubyLLM.embed(\"It is raining in Bern\").vectors\n\n[cosine(bacon, food).round(2), cosine(bacon, rain).round(2)]"
+          },
+          {
+            "t": "h",
+            "html": "<p>「Chunky」と「the fox」、「bacon」と「speck」は、違う単語でも意味は似ています。そしてベクトルはそれを知っています。本物のモデルは何十億もの文からそれを学び、Chunky Miniは、仲間どうしの単語を集めた小さなリストから学びました。雨はそれとは何の関係もありません。</p><h3>FAQを検索する</h3><p><code>embed</code>は配列も受け取り、テキストごとに1つのベクトルを返します。だからFAQは一度だけ埋め込んでおけば、あとは質問に対して、ベクトルがいちばん近い項目が見つかります：</p>"
+          },
+          {
+            "t": "c",
+            "code": "faq = [\n  \"Returns are free within 30 days.\",\n  \"Parcels ship within two working days.\",\n  \"You can pay by card or with TWINT.\",\n  \"The shop is open Monday to Saturday.\",\n  \"Gift vouchers never expire.\"\n]\nfaq_vectors = RubyLLM.embed(faq).vectors\n\ndef closest(question, texts, vectors)\n  q = RubyLLM.embed(question).vectors\n  texts.zip(vectors).max_by { |_text, v| cosine(q, v) }.first\nend\n\nclosest(\"Can I send my order back?\", faq, faq_vectors)"
+          },
+          {
+            "t": "c",
+            "code": "closest(\"How long does the delivery take?\", faq, faq_vectors)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>RAG：検索してから生成する</h3><p>Chunky Miniはこのお店を知りません。大きなモデルも知りません。このFAQを見たことがないのですから：</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"Can I pay with my card?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>でも、正しい項目を<em>見つけて</em>、質問といっしょにモデルに渡すことはできます。これが<strong>RAG</strong>（retrieval-augmented generation、検索拡張生成）です。まず検索し、見つかったものからモデルに答えさせます：</p>"
+          },
+          {
+            "t": "c",
+            "code": "question = \"Can I pay with my card?\"\nnote = closest(question, faq, faq_vectors)\nRubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content"
+          },
+          {
+            "t": "h",
+            "html": "<p>メモが5つなら、全部送ってしまってもかまいません。でもヘルプページが20,000あるお店ではそうはいきません。モデルのコンテキストに入りきらないうえ、トークンごとにお金がかかります。検索が大事なものをいくつか選び出し、モデルは何かをでっちあげる代わりに、あなたのテキストから答えます。</p><div class='offweb' data-title='自分のパソコンでは'><p>本物の埋め込みモデルなら、<code>RubyLLM.embed(texts, model: \"text-embedding-3-small\")</code>（OpenAI、1536個の数）か、Ollamaで動くローカルのモデルです。文書は一度だけ埋め込んで、ベクトルを検索できるデータベースに保存します。PostgreSQLなら<code>pgvector</code>と<code>neighbor</code> gem（<code>has_neighbors :embedding</code>のあと、<code>nearest_neighbors(:embedding, q, distance: \"cosine\")</code>）、SQLiteなら<code>sqlite-vec</code>です。<code>RubyLLM.rerank</code>は、質問とテキストをいっしょに読むモデルで、見つかったものをもう一度並べ替えます。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://rubyllm.com/embeddings/' target='_blank'>埋め込み（英語）</a>・<a href='https://rubyllm.com/rag/' target='_blank'>RAG（英語）</a></div><div class='task'><strong>課題：</strong>お店についての質問に答えるメソッド<code>shop_answer(question, texts, vectors)</code>を書いてください。<code>closest</code>と同じようにテキストとそのベクトルを受け取り、いちばん近い項目を見つけて、その項目を指示に入れたチャットの返事を返します。試してみましょう：<code>shop_answer(\"When is the shop open?\", faq, faq_vectors)</code>。</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini、このページの中の小さなモデル\n\n# def shop_answer(question, texts, vectors)\n#   ...\n# end\n#\n# shop_answer(\"When is the shop open?\", faq, faq_vectors)\n",
+            "hints": [
+              "上のRAGのセルの2行を、メソッドに入れるんだ。<code>closest(question, texts, vectors)</code>がメモを見つけて、<code>with_instructions</code>のチャットが答える。その<code>content</code>を返してね。（メソッドからはセルの変数が見えないんだ。だから<code>faq</code>と<code>faq_vectors</code>を引数で渡すんだよ。）"
+            ],
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "hint": "<code>def shop_answer(question, texts, vectors)</code>、その中に<code>note = closest(question, texts, vectors)</code>と<code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>だよ。",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Embeddings : chercher par le sens",
+        "slug": "embeddings-chercher-par-le-sens",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Du texte en nombres</h2><p>« Can I send my order back? » et « Returns are free within 30 days » n'ont aucun mot important en commun – et pourtant l'une répond à l'autre. Une recherche par mots ne trouve rien ; une recherche par le <em>sens</em>, si. Pour cela, un <em>modèle d'embedding</em> transforme chaque texte en une liste de nombres, un vecteur : des textes de sens proche reçoivent des vecteurs qui pointent dans une direction proche.</p><p><code>RubyLLM.embed</code> en demande un. Les embeddings de Chunky Mini comptent 64 nombres (les vrais, de 768 à 3072) :</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\nembedding = RubyLLM.embed(\"Chunky loves bacon\")\nvector = embedding.vectors\nputs \"#{vector.size} numbers, the first: #{vector.first(4)}\"\nembedding.model"
+          },
+          {
+            "t": "h",
+            "html": "<h3>À quel point semblables ? Le cosinus</h3><p>La ressemblance de deux directions se mesure par la <em>similarité cosinus</em> : multipliez les vecteurs nombre par nombre, additionnez, divisez par les deux longueurs. 1 signifie la même direction, 0 rien en commun :</p>"
+          },
+          {
+            "t": "c",
+            "code": "def cosine(a, b)\n  dot = a.zip(b).sum { |x, y| x * y }\n  dot / (Math.sqrt(a.sum { |x| x * x }) * Math.sqrt(b.sum { |x| x * x }))\nend\n\nbacon = RubyLLM.embed(\"Chunky loves bacon\").vectors\nfood = RubyLLM.embed(\"The fox eats speck for breakfast\").vectors\nrain = RubyLLM.embed(\"It is raining in Bern\").vectors\n\n[cosine(bacon, food).round(2), cosine(bacon, rain).round(2)]"
+          },
+          {
+            "t": "h",
+            "html": "<p>« Chunky » et « the fox », « bacon » et « speck » sont des mots différents au sens proche, et les vecteurs le savent : les vrais modèles l'ont appris de milliards de phrases, Chunky Mini d'une petite liste de mots qui vont ensemble. La pluie n'a rien à voir là-dedans.</p><h3>Chercher dans une FAQ</h3><p><code>embed</code> accepte aussi un array et renvoie un vecteur par texte. Une FAQ est donc transformée en vecteurs une seule fois ; une question trouve ensuite l'entrée dont le vecteur est le plus proche :</p>"
+          },
+          {
+            "t": "c",
+            "code": "faq = [\n  \"Returns are free within 30 days.\",\n  \"Parcels ship within two working days.\",\n  \"You can pay by card or with TWINT.\",\n  \"The shop is open Monday to Saturday.\",\n  \"Gift vouchers never expire.\"\n]\nfaq_vectors = RubyLLM.embed(faq).vectors\n\ndef closest(question, texts, vectors)\n  q = RubyLLM.embed(question).vectors\n  texts.zip(vectors).max_by { |_text, v| cosine(q, v) }.first\nend\n\nclosest(\"Can I send my order back?\", faq, faq_vectors)"
+          },
+          {
+            "t": "c",
+            "code": "closest(\"How long does the delivery take?\", faq, faq_vectors)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>RAG : retrouver, puis générer</h3><p>Chunky Mini ne connaît pas la boutique – un grand modèle non plus, il n'a jamais vu cette FAQ :</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"Can I pay with my card?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Mais nous pouvons <em>trouver</em> la bonne entrée et la remettre au modèle avec la question. C'est le <strong>RAG</strong>, retrieval-augmented generation (génération augmentée par la recherche) : chercher d'abord, puis laisser le modèle répondre à partir de ce qui a été trouvé :</p>"
+          },
+          {
+            "t": "c",
+            "code": "question = \"Can I pay with my card?\"\nnote = closest(question, faq, faq_vectors)\nRubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Pour cinq notes, nous pourrions simplement les envoyer toutes. Une boutique avec 20 000 pages d'aide ne le peut pas : elles ne tiennent pas dans le contexte du modèle, et chaque token coûte. La recherche choisit les quelques-unes qui comptent – et le modèle répond à partir de vos textes au lieu d'inventer quelque chose.</p><div class='offweb' data-title='Sur votre machine'><p>Un vrai modèle d'embedding : <code>RubyLLM.embed(texts, model: \"text-embedding-3-small\")</code> (OpenAI, 1536 nombres), ou un modèle local avec Ollama. Transformez vos documents en vecteurs une seule fois et gardez ceux-ci dans une base de données capable de les chercher : PostgreSQL avec <code>pgvector</code> et la gem <code>neighbor</code> (<code>has_neighbors :embedding</code>, puis <code>nearest_neighbors(:embedding, q, distance: \"cosine\")</code>), ou SQLite avec <code>sqlite-vec</code>. <code>RubyLLM.rerank</code> trie encore une fois les résultats avec un modèle qui lit la question et le texte ensemble.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://rubyllm.com/embeddings/' target='_blank'>Embeddings</a> · <a href='https://rubyllm.com/rag/' target='_blank'>RAG</a></div><div class='task'><strong>Exercice :</strong> Écrivez une méthode <code>shop_answer(question, texts, vectors)</code> qui répond aux questions sur la boutique, comme <code>closest</code> avec les textes et leurs vecteurs : elle trouve l'entrée la plus proche et renvoie la réponse d'un chat qui a cette entrée dans ses instructions. Essayez-la : <code>shop_answer(\"When is the shop open?\", faq, faq_vectors)</code>.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, le petit modèle de cette page\n\n# def shop_answer(question, texts, vectors)\n#   ...\n# end\n#\n# shop_answer(\"When is the shop open?\", faq, faq_vectors)\n",
+            "hints": [
+              "Les deux lignes de la cellule RAG ci-dessus, dans une méthode : <code>closest(question, texts, vectors)</code> trouve la note, et le chat <code>with_instructions</code> répond. Renvoyez son <code>content</code>. (Une méthode ne voit pas les variables de la cellule – c'est pourquoi <code>faq</code> et <code>faq_vectors</code> arrivent en arguments.)"
+            ],
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "hint": "<code>def shop_answer(question, texts, vectors)</code>, à l'intérieur <code>note = closest(question, texts, vectors)</code> et <code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+          }
+        ]
+      },
+      "it": {
+        "title": "Embedding: cercare per significato",
+        "slug": "embedding-cercare-per-significato",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>Il testo come numeri</h2><p>«Posso rimandare indietro il mio ordine?» e «I resi sono gratuiti entro 30 giorni» non hanno in comune nessuna parola che conti – eppure l'una risponde all'altra. Una ricerca per parole non trova niente; una ricerca per <em>significato</em> sì. Per questo un <em>modello di embedding</em> trasforma ogni testo in un elenco di numeri, un vettore: testi con un significato simile ricevono vettori che puntano in una direzione simile.</p><p><code>RubyLLM.embed</code> ne chiede uno. Gli embedding di Chunky Mini hanno 64 numeri (quelli veri da 768 a 3072):</p>"
+          },
+          {
+            "t": "c",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\nembedding = RubyLLM.embed(\"Chunky loves bacon\")\nvector = embedding.vectors\nputs \"#{vector.size} numbers, the first: #{vector.first(4)}\"\nembedding.model"
+          },
+          {
+            "t": "h",
+            "html": "<h3>Quanto simili? Il coseno</h3><p>Quanto si somigliano due direzioni lo misura la <em>similarità del coseno</em> (cosine similarity): moltiplica i vettori numero per numero, somma, dividi per entrambe le lunghezze. 1 significa la stessa direzione, 0 nulla in comune:</p>"
+          },
+          {
+            "t": "c",
+            "code": "def cosine(a, b)\n  dot = a.zip(b).sum { |x, y| x * y }\n  dot / (Math.sqrt(a.sum { |x| x * x }) * Math.sqrt(b.sum { |x| x * x }))\nend\n\nbacon = RubyLLM.embed(\"Chunky loves bacon\").vectors\nfood = RubyLLM.embed(\"The fox eats speck for breakfast\").vectors\nrain = RubyLLM.embed(\"It is raining in Bern\").vectors\n\n[cosine(bacon, food).round(2), cosine(bacon, rain).round(2)]"
+          },
+          {
+            "t": "h",
+            "html": "<p>«Chunky» e «the fox» (la volpe), «bacon» e «speck» sono parole diverse con un significato simile, e i vettori lo sanno: i modelli veri l'hanno imparato da miliardi di frasi, Chunky Mini da una piccola lista di parole che vanno insieme. La pioggia non c'entra niente.</p><h3>Cercare in una FAQ</h3><p><code>embed</code> accetta anche un array e restituisce un vettore per ogni testo. Così una FAQ viene trasformata in vettori una volta sola; una domanda trova poi la voce il cui vettore è più vicino:</p>"
+          },
+          {
+            "t": "c",
+            "code": "faq = [\n  \"Returns are free within 30 days.\",\n  \"Parcels ship within two working days.\",\n  \"You can pay by card or with TWINT.\",\n  \"The shop is open Monday to Saturday.\",\n  \"Gift vouchers never expire.\"\n]\nfaq_vectors = RubyLLM.embed(faq).vectors\n\ndef closest(question, texts, vectors)\n  q = RubyLLM.embed(question).vectors\n  texts.zip(vectors).max_by { |_text, v| cosine(q, v) }.first\nend\n\nclosest(\"Can I send my order back?\", faq, faq_vectors)"
+          },
+          {
+            "t": "c",
+            "code": "closest(\"How long does the delivery take?\", faq, faq_vectors)"
+          },
+          {
+            "t": "h",
+            "html": "<h3>RAG: prima cercare, poi generare</h3><p>Chunky Mini non conosce il negozio – e nemmeno un modello grande: non ha mai visto questa FAQ:</p>"
+          },
+          {
+            "t": "c",
+            "code": "RubyLLM.chat.ask(\"Can I pay with my card?\").content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Ma noi possiamo <em>trovare</em> la voce giusta e passarla al modello insieme alla domanda. Questo è il <strong>RAG</strong>, retrieval-augmented generation (generazione aumentata dal recupero): prima cercare, poi lasciare che il modello risponda a partire da ciò che è stato trovato:</p>"
+          },
+          {
+            "t": "c",
+            "code": "question = \"Can I pay with my card?\"\nnote = closest(question, faq, faq_vectors)\nRubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content"
+          },
+          {
+            "t": "h",
+            "html": "<p>Con cinque note potremmo semplicemente inviarle tutte. Un negozio con 20.000 pagine di aiuto non può: non entrano nel contesto del modello, e ogni token costa. La ricerca sceglie le poche che contano – e il modello risponde a partire dai tuoi testi invece di inventarsi qualcosa.</p><div class='offweb' data-title='Sul tuo computer'><p>Un modello di embedding vero: <code>RubyLLM.embed(texts, model: \"text-embedding-3-small\")</code> (OpenAI, 1536 numeri), oppure uno locale con Ollama. Trasforma i tuoi documenti in vettori una volta sola e conserva i vettori in un database capace di cercarli: PostgreSQL con <code>pgvector</code> e la gem <code>neighbor</code> (<code>has_neighbors :embedding</code>, poi <code>nearest_neighbors(:embedding, q, distance: \"cosine\")</code>), oppure SQLite con <code>sqlite-vec</code>. <code>RubyLLM.rerank</code> riordina ancora una volta i risultati con un modello che legge insieme domanda e testo.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://rubyllm.com/embeddings/' target='_blank'>Embedding</a> · <a href='https://rubyllm.com/rag/' target='_blank'>RAG</a></div><div class='task'><strong>Esercizio:</strong> Scrivi un metodo <code>shop_answer(question, texts, vectors)</code> che risponda alle domande sul negozio e riceva, come <code>closest</code>, i testi e i loro vettori: trova la voce più vicina e restituisce la risposta di una chat che ha questa voce nelle sue istruzioni. Provalo: <code>shop_answer(\"When is the shop open?\", faq, faq_vectors)</code>.</div>"
+          },
+          {
+            "t": "x",
+            "code": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, il piccolo modello di questa pagina\n\n# def shop_answer(question, texts, vectors)\n#   ...\n# end\n#\n# shop_answer(\"When is the shop open?\", faq, faq_vectors)\n",
+            "hints": [
+              "Le due righe della cella RAG qui sopra, in un metodo: <code>closest(question, texts, vectors)</code> trova la nota, e la chat <code>with_instructions</code> risponde. Restituisci il suo <code>content</code>. (Un metodo non vede le variabili della cella – per questo <code>faq</code> e <code>faq_vectors</code> arrivano come argomenti.)"
+            ],
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "hint": "<code>def shop_answer(question, texts, vectors)</code>, al suo interno <code>note = closest(question, texts, vectors)</code> e <code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>",
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+          }
+        ]
+      }
+    },
+    {
       "id": "tl-collections",
       "section": {
         "de": "Aufbaukurs: timelog",

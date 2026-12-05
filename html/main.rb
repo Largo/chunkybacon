@@ -129,11 +129,14 @@ rescue LoadError
   nil
 end
 # ...and Gem::Version (rack-test, under Rails, compares Rack's release when
-# it loads), Gem.path and Gem.default_dir (ActiveSupport's BacktraceCleaner
-# drops the frames from gem directories, its file watcher skips them): the
-# installed gems' directory is the one there is. Gem.win_platform?: no.
+# it loads), Gem::Requirement (faraday-multipart, under ruby_llm, checks
+# multipart-post's version when it loads), Gem.path and Gem.default_dir
+# (ActiveSupport's BacktraceCleaner drops the frames from gem directories,
+# its file watcher skips them): the installed gems' directory is the one
+# there is. Gem.win_platform?: no.
 begin
   require "rubygems/version" unless defined?(Gem::Version)
+  require "rubygems/requirement" unless defined?(Gem::Requirement)
 rescue LoadError
   nil
 end
@@ -287,6 +290,18 @@ BrowserGems.files["(shims)"]["processing.rb"] = <<~'RUBY'
     Processing.measure__ = lambda do |text, size, font|
       JSG.w.chunkySketchTextWidth(text, size, font.to_s).to_s.to_f
     end
+  end
+RUBY
+# require "chunky_llm": Chunky Mini, the model of the RubyLLM lessons
+# (llm-chat to llm-rag) - a small OpenAI-compatible API in the page behind a
+# Faraday adapter, registered as RubyLLM's provider :chunky (chunky_llm.rb).
+# Fetched on the first require, like processing.rb; needs ruby_llm installed.
+BrowserGems.files["(shims)"]["chunky_llm.rb"] = <<~'RUBY'
+  unless defined?(ChunkyLLM::Server)
+    source = JSG.w.fetchTextSync("chunky_llm.rb").to_s
+    raise LoadError, "could not fetch chunky_llm.rb" if source.start_with?("ERROR ")
+
+    eval(source, TOPLEVEL_BINDING, "chunky_llm.rb")
   end
 RUBY
 # require "ble" in a Pico lesson's CRuby cell (the laptop's side, lesson

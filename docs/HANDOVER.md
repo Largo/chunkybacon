@@ -703,7 +703,7 @@ Things ruby.wasm/WASI lacks that gems assume, each patched at boot:
 - Real `Module#autoload` works now that gems are files; the loader no longer
   hooks it.
 - The stripped `Gem` gets what gems ask of it at load time: `Gem::Version`
-  (`rubygems/version`; rack-test compares Rack's release), `Gem.path` and
+  (`rubygems/version`; rack-test compares Rack's release), `Gem::Requirement` (faraday-multipart, §6y), `Gem.path` and
   `Gem.default_dir` (ActiveSupport's BacktraceCleaner and file watcher: the
   installed gems' directory, `BrowserGems::ROOT`), `Gem.win_platform?` (no)
   and `Kernel#gem` (a no-op: Active Record's SQLite adapter asks for sqlite3
@@ -3493,6 +3493,55 @@ Tests: `test/check_harness.rb` (the ten exercises; it loads
 microscope.rb), `node test/microscope_test.mjs` (every cell of the ten
 lessons on ruby.wasm, each YARV view stepped to its end and agreeing with
 Ruby, the pictures, the solutions; LANGS=de,en,ja).
+
+## 6y. AI with RubyLLM (lessons `llm-chat` to `llm-rag`)
+
+Four labs in their own sidebar section (after the Pico bench) on the
+[RubyLLM](https://rubyllm.com) gem, 2.2.3 from the cache: `llm-chat`
+(`RubyLLM.chat`, `ask`, instructions, the message history, streaming,
+tokens and cost), `llm-tools` (`RubyLLM::Tool`, the tool loop, parallel
+calls, `before_tool_call`/`after_tool_result`, `RubyLLM::Agent`),
+`llm-schema` (Schematist schemas, `with_schema`, `.parsed`, enums, an
+agent with a schema, Minitest with `RubyLLM::TestHelper#stub_replies`) and
+`llm-rag` (`RubyLLM.embed`, cosine similarity, answering from the closest
+note).
+
+**No real model, no key: Chunky Mini.** `require "chunky_llm"` (a shim in
+`main.rb` that fetches and evals `html/chunky_llm.rb`) registers a
+provider `:chunky` with two models, `chunky-mini` and `chunky-embed`, and
+makes them RubyLLM's defaults. It sits *below* RubyLLM: a Faraday adapter
+(`config.faraday_adapter = :chunky`) answers requests to
+`https://chunky.invalid/v1` in OpenAI's Chat Completions format (JSON or
+SSE when streaming, with usage), and passes every other host on to
+Net::HTTP. So everything above it - Chat, Message, Tool, Agent, the tool
+loop, schemas, streaming chunks, token counts, `cost` from the model
+registry - is the real gem. The registry is a small JSON written to
+`Dir.tmpdir` and given to `Provider.register(..., models:)`.
+
+The "model" is rules (`ChunkyLLM` in the same file), English and German
+only (ja/fr/it run the English code): it remembers a name from the chat,
+does arithmetic, follows a few instructions (short, pirate, upper case,
+emoji), answers from notes in its instructions when they look like notes
+(RAG), picks a tool whose name/description shares words with the
+question, fills the tool's or schema's parameters from quoted text, names,
+places, numbers and a small concept table (enums by concept, a fallback
+"other"/"normal"), and embeds text as 64 numbers that put related words
+(return/refund, ship/delivery ...) near each other. `llm-chat` says what
+it is and shows the `RubyLLM.configure` with an API key that a real
+provider needs on your own machine.
+When a lesson needs a new kind of answer, teach `ChunkyLLM.answer` /
+`fill_value` and add the case to the harness; keep it plain Ruby (the
+check harness loads it under CRuby: `test/check_harness.rb`'s shim).
+
+Gem-loading fixes it needed: `net-http` joined `BrowserGems::DEFAULT_GEMS`
+and `build_gem_cache.rb`'s `BUILTIN` (faraday-net_http depends on the
+net-http gem, whose real Net::HTTP would replace the page's shim:
+"superclass mismatch for class HTTP"), and `main.rb` requires
+`rubygems/requirement` (faraday-multipart asks for `Gem::Requirement`).
+
+Timing (probed in the browser): installing from the cache ~1.3 s,
+`require "ruby_llm"` ~4 s, the first `ask` ~3 s (the model registry
+loads), later calls under 0.2 s.
 
 ## 6o. SciRuby: Daru, statistics, Rubyvis, networkx.rb (lessons `daru` to `networkx`)
 

@@ -643,5 +643,66 @@
     "version": "1.6.2",
     "file": "diff-lcs-1.6.2.gem",
     "deps": []
+  },
+  "ruby_llm": {
+    "version": "2.2.3",
+    "file": "ruby_llm-2.2.3.gem",
+    "deps": [
+      "base64",
+      "faraday",
+      "faraday-multipart",
+      "faraday-net_http",
+      "faraday-retry",
+      "json",
+      "logger",
+      "marcel",
+      "schematist",
+      "zeitwerk"
+    ]
+  },
+  "faraday": {
+    "version": "2.15.1",
+    "file": "faraday-2.15.1.gem",
+    "deps": [
+      "faraday-net_http",
+      "json",
+      "logger"
+    ]
+  },
+  "faraday-multipart": {
+    "version": "1.2.0",
+    "file": "faraday-multipart-1.2.0.gem",
+    "deps": [
+      "multipart-post"
+    ]
+  },
+  "faraday-net_http": {
+    "version": "3.5.0",
+    "file": "faraday-net_http-3.5.0.gem",
+    "deps": [
+      "net-http"
+    ]
+  },
+  "faraday-retry": {
+    "version": "2.4.0",
+    "file": "faraday-retry-2.4.0.gem",
+    "deps": [
+      "faraday"
+    ]
+  },
+  "marcel": {
+    "version": "2.1.0",
+    "file": "marcel-2.1.0.gem",
+    "deps": []
+  },
+  "schematist": {
+    "version": "1.1.0",
+    "file": "schematist-1.1.0.gem",
+    "deps": []
+  },
+  "multipart-post": {
+    "version": "2.4.1",
+    "file": "multipart-post-2.4.1.gem",
+    "deps": []
   }
 }
