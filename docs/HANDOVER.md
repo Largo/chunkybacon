@@ -3839,8 +3839,8 @@ cannot:
   into `/en/methoden`. main.rb points `JS::RequireRemote` at
   `document.baseURI`: it would resolve `require_relative` against
   `location.href`, i.e. under `/de/`.
-- **Backend code** goes under `/api` (`/api/lessons` for now: ids and
-  titles as JSON).
+- **Backend code** goes under `/api` (`/api/lessons`: ids and titles as
+  JSON; `/api/mcp`: the MCP server, §7b).
 - **Files** come from `html/` as they are (Roda's `public` plugin, the
   `.gz` copies of the wasm runtimes, `Cache-Control: no-cache`), text
   compressed by `Rack::Deflater`; the rubygems and ruby-lang bridges are
@@ -3871,6 +3871,46 @@ location ^~ /api/ { ... the same ... }
 The host's own reverse proxy must pass `X-Forwarded-Proto` through, or the
 canonical links say `http`. A new language in `lessons.js` needs its code
 in that regex.
+
+## 7b. The MCP server (`/api/mcp`)
+
+`server/mcp.rb` makes the course a [Model Context Protocol](https://modelcontextprotocol.io)
+server for AI assistants, on the official Ruby SDK (gem `mcp`, in
+`server/Gemfile`). Mounted in `server/app.rb` at `/api/mcp`, so on the
+Linode Traefik's existing `/api/` route reaches it - no proxy change; on
+:8011 here there is no server, so no MCP either. Connect:
+`claude mcp add --transport http letsruby https://letsruby.com/api/mcp`.
+
+- **Read-only, stateless**: the transport runs `stateless: true,
+  enable_json_response: true` - one POST, one JSON answer, no session, no
+  SSE; nothing is stored and nothing runs on the server (code goes out as
+  a run link). It reads `html/lessons.js` through `Course.cached` (parsed
+  again when the file changes), so a new lesson is there without a restart.
+- **Tools** (all `readOnlyHint`): `search_lessons` (a word score over
+  title/slug/id and the lesson's text, in the language asked and English),
+  `list_lessons` (by `section`), `get_lesson` (Markdown: lessons.js's HTML
+  converted; exercises show only their starter, never `solution`),
+  `get_exercise` (the task: the `<div class='task'>` of the text cell above;
+  starter; how many hint levels), `get_hint` (the ladder `hints` + `hint`,
+  one level per call; `reveal_solution` gives `solution` - the tool's
+  description and the server's `instructions` tell the model to use it
+  only when the learner asks), `make_run_link` (an `embed.html#code=` link,
+  deflate-raw + base64url as `embed.js` reads it - CRuby only, gems limited
+  to gem-name characters, 16 KB of code at most), `cheatsheet` (lessons.js's
+  `cheatsheet`: doc links per topic, Japanese ones for `ja`). A lesson is
+  named by id, a permalink word in any language, its number or its title.
+- **Resource template** `letsruby://lesson/{lang}/{id}` (the same Markdown)
+  and a **prompt** `ruby_tutor(topic, lang)`.
+- **Host check** (the SDK's DNS-rebinding protection): `MCP_ALLOWED_HOSTS`
+  (comma-separated), else `PUBLIC_ORIGIN`'s host and letsruby.com - another
+  `Host` is 403. Any `Origin` may call (no cookies, nothing private).
+  Bodies over 64 KB are 413. No rate limit of its own: Traefik sends
+  `/api/` to Puma directly, past nginx's limits; every call is in-memory
+  work on lessons.js.
+- Links point at `PUBLIC_ORIGIN` (https://letsruby.com when unset).
+- **Tests**: `cd server && bundle exec ruby ../test/mcp_test.rb` (MockRequest:
+  initialize, the lists, every tool, a run link decoded back, the resource,
+  the prompt, a foreign host refused).
 
 ## 8. Tests and a private dev copy
 

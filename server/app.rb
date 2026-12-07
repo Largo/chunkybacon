@@ -15,12 +15,14 @@
 #                                         and titled for the lesson
 #   /sitemap.xml                          every page above, for search engines
 #   /api/lessons                          the lessons and their titles, JSON
+#   /api/mcp                              the course as an MCP server (mcp.rb)
 #   /rubygems/..., /proxy/ruby-lang/...   the same bridges as nginx/default.conf
 #   everything else under html/           as it is (.gz copies where they exist)
 require "roda"
 require "net/http"
 require "rack/utils"
 require_relative "course"
+require_relative "mcp"
 
 class ChunkyServer < Roda
   HTML = File.expand_path("../html", __dir__)
@@ -63,6 +65,8 @@ class ChunkyServer < Roda
 
     r.on "api" do
       r.get("lessons") { course.index }
+      # the Model Context Protocol endpoint (POST, and GET/DELETE answered as the spec wants)
+      r.is("mcp") { r.run LetsRubyMCP.app }
     end
 
     # nginx/default.conf's bridges: hardcoded hosts, GET and HEAD only, on

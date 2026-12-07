@@ -26,6 +26,7 @@ class Course
 
   def initialize(data)
     @ui = data.fetch("ui")
+    @cheatsheet = data.fetch("cheatsheet", [])
     data = LessonRefs.resolve(data)
     @lessons = data.fetch("lessons")
     @numbers = LessonRefs.numbers(@lessons)
@@ -35,6 +36,9 @@ class Course
       [lang, (ids + [WORKSHOP_ID]).to_h { |id| [slug(lang, id), id] }]
     end
   end
+
+  # the cheat sheet's sections: {id, lessons, title: {lang}, docs: [{lang, url, urlJa}]}
+  attr_reader :cheatsheet
 
   def langs = @ui.keys
   def lang?(lang) = @ui.key?(lang)
@@ -56,6 +60,20 @@ class Course
     return "#{ui(lang, 'workshopTitle')} – #{site}" if id == WORKSHOP_ID
 
     "#{numbered_title(lang, id)} – #{site}"
+  end
+
+  # the lesson as lessons.js has it (references resolved), nil for none
+  def lesson(id) = @by_id[id]
+
+  # its place in the course, 1-based
+  def number(id) = @numbers.fetch(id)
+
+  # the course part a lesson belongs to ("Basics", "Expert: ..."): the
+  # "section" of the nearest lesson at or above it
+  def section(lang, id)
+    at = ids.index(id) or return nil
+    owner = @lessons[0..at].reverse.find { |l| l["section"] }
+    owner && (owner["section"][lang] || owner["section"]["en"])
   end
 
   # "9. Methoden"
