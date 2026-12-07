@@ -1,0 +1,174 @@
+// Headless test for the TruffleRuby lesson ("engine": "truffleruby";
+// docs/HANDOVER.md §6z): its cells run on TruffleRuby 40 in a real Linux -
+// unkernel, Linux compiled to WebAssembly - in a Web Worker
+// (truffleruby_worker.js, truffleruby_kernel.rb), not on CRuby. The boot
+// with its progress bar, every demo cell (Linux and aarch64, files and
+// processes, the JIT making fib(20) fast, fib(25) after it, blocks,
+// deoptimization), the exercise's two-part check (the probe in
+// TruffleRuby), CRuby's explanation of a syntax error, a line mark for a
+// runtime error, a cell run first that brings the cells above along,
+// ■ Stop on an endless loop (Ctrl-C: the variables stay) while the page
+// stays responsive - and no worker for other lessons. Needs
+// html/assets/truffleruby/ (tools/vendor_truffleruby.rb). About three minutes.
+import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+
+const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+const browser = await chromium.launch();
+let failures = 0;
+const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures++; };
+const errors = [];
+
+async function open(ctx, hash) {
+  const page = await ctx.newPage();
+  page.on('pageerror', e => { errors.push(e.message); console.log('[pageerror]', e.message); });
+  page.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) { errors.push(m.text()); console.log('  [console.error]', m.text().slice(0, 160)); } });
+  // (the legal pages exist only where the operator put them: legal_links.js asks)
+  page.on('response', r => { if (r.status() >= 400 && !r.url().includes('/compile/toolchain/') && !/\/(impressum|datenschutz)\.html$/.test(r.url())) { errors.push(`${r.status()} ${r.url()}`); console.log('  [http]', r.status(), r.url()); } });
+  await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
+  await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
+  return page;
+}
+const out = (page, idx) => page.evaluate(i => {
+  const el = document.getElementById('cell-out-' + i);
+  return el && el.style.display !== 'none' ? el.textContent : '';
+}, idx);
+const codeCells = page => page.$$eval('.cell .run-cell', buttons => buttons.map(b => Number(b.getAttribute('data-idx'))));
+const code = (page, idx) => page.evaluate(i => window.cellEditors[i].getValue(), idx);
+async function run(page, idx, text, timeout = 90000) {
+  if (text !== undefined) await page.evaluate(([i, t]) => window.setCellCode(i, t), [idx, text]);
+  await page.evaluate(() => { window.__ran = null; window.addEventListener('chunky:ran', e => { window.__ran = e.detail; }, { once: true }); });
+  await page.click(`.run-cell[data-idx="${idx}"]`);
+  await page.waitForFunction(() => window.__ran, null, { timeout });
+  return out(page, idx);
+}
+const responsive = async page => {
+  const started = Date.now();
+  await page.evaluate(() => 1 + 1);
+  return Date.now() - started < 1000;
+};
+const timings = {};
+const ctx = await browser.newContext({ locale: 'de-DE' });
+
+// ---------- another lesson: no TruffleRuby ----------
+{
+  const page = await open(ctx, '#hallo');
+  const requested = [];
+  page.on('request', r => { if (r.url().includes('/assets/truffleruby/')) requested.push(r.url()); });
+  await page.waitForTimeout(1500);
+  check('a CRuby lesson starts no TruffleRuby worker', await page.evaluate(() => window.chunkyTruffleRuby.worker === null && !window.chunkyTruffleRuby.loading));
+  check('...and loads none of its files', requested.length === 0);
+  await page.close();
+}
+
+const page = await open(ctx, '#truffleruby');
+const bootStarted = Date.now();
+await page.waitForFunction(() => document.querySelector('.truffleruby-status progress'), null, { timeout: 30000 });
+const bar = await page.evaluate(() => {
+  const el = document.querySelector('.truffleruby-status');
+  return { state: el.dataset.state, text: el.textContent, bar: !el.querySelector('progress').hidden };
+});
+check('the lesson starts TruffleRuby, with a status line and a progress bar', ['download', 'boot', 'ready'].includes(bar.state) && (bar.state === 'ready' || bar.bar));
+check('...which says what it loads', /Linux|TruffleRuby/.test(bar.text));
+await page.waitForFunction(() => window.chunkyTruffleRuby.ready, null, { timeout: 180000 });
+timings.boot = Date.now() - bootStarted;
+const ready = await page.textContent('.truffleruby-status');
+check('TruffleRuby is ready, says the status line', ready.includes('TruffleRuby ist bereit') && ready.includes('aarch64-linux'));
+check('...and the bar is gone', await page.evaluate(() => document.querySelector('.truffleruby-status progress').hidden));
+
+const cells = await codeCells(page);
+const cellWith = async text => {
+  for (const idx of cells) if ((await code(page, idx)).includes(text)) return idx;
+  return null;
+};
+const timed = async (name, idx) => {
+  const started = Date.now();
+  const text = await run(page, idx);
+  timings[name] = Date.now() - started;
+  return text;
+};
+
+// ---------- the demos run on TruffleRuby, in Linux ----------
+const where = await timed('where', await cellWith('/proc/version'));
+check('the cells run on TruffleRuby with a JIT', where.includes('truffleruby 40.') && where.includes('JIT-Compiler: true'));
+check('...in Linux on an emulated ARM CPU', where.includes('Linux version') && where.includes('=> "aarch64\\n"'));
+const linux = await timed('linux', await cellWith('spawn('));
+check('files and processes: wc, a child shell, its parent is TruffleRuby', linux.includes('3 /tmp/speck.txt') && /Ich bin Prozess \d+, mein Elternprozess ist (\d+)[\s\S]*Prozess \1/.test(linux));
+check('...and the tools next to the running Ruby', linux.includes('"gem"') && linux.includes('"truffleruby"'));
+const jit = await timed('jit', await cellWith('def fib'));
+const rounds = [...jit.matchAll(/Runde +\d+: +([\d.]+) ms/g)].map(m => Number(m[1]));
+check(`the JIT makes fib(20) fast: ${rounds[0]} ms -> ${rounds.at(-1)} ms in ${rounds.length} rounds`,
+  rounds.length >= 3 && rounds.at(-1) < 20 && rounds[0] > 5 * rounds.at(-1));
+const fib25 = await timed('fib25', await cellWith('fib(25)'));
+const fib25ms = Number((fib25.match(/=> ([\d.]+)/) || [])[1]);
+check(`...and it stays compiled: fib(25) in ${fib25ms} ms (interpreted it is over a second)`, fib25ms > 0 && fib25ms < 600);
+const blocks = await timed('blocks', await cellWith('quadrate_each'));
+check('each and while, measured for 15 s', /\d+ Runden in 15 Sekunden/.test(blocks) && blocks.includes('beste:'));
+const deopt = await timed('deopt', await cellWith('def plus'));
+check('deoptimization: still correct for strings, arrays, rationals', deopt.includes('"Chunky Bacon"') && deopt.includes('[1, 2, 3]') && deopt.includes('2.5'));
+
+// ---------- the exercise ----------
+const ex = Number(await page.getAttribute('.cell.exercise .run-cell', 'data-idx'));
+await run(page, ex);
+check('the starter does not pass', !(await page.getAttribute('.cell.exercise', 'class')).includes('celebrate'));
+const syntax = await run(page, ex, 'def collatz_steps(n)\n  [\nend');
+check('a syntax error is explained (CRuby\'s Prism, before TruffleRuby)', syntax.includes('Zeile') || syntax.includes('3 |') || syntax.includes('SyntaxError'));
+const runtime = await run(page, ex, 'x = 1\nx.no_such_method');
+check('a runtime error comes from TruffleRuby', runtime.includes('no_such_method'));
+check('...and marks its line', await page.evaluate(i => window.cellEditors[i].getAllMarks().some(m => m.find() && m.find().from.line === 1), ex));
+const solution = `def collatz_steps(n)
+  steps = 0
+  until n == 1
+    n = n.even? ? n / 2 : 3 * n + 1
+    steps += 1
+  end
+  steps
+end
+
+def longest_collatz(limit)
+  (1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }
+end
+
+p collatz_steps(27)
+ms { p longest_collatz(10_000) }
+`;
+const started = Date.now();
+const solved = await run(page, ex, solution);
+timings.exercise = Date.now() - started;
+check('a solution passes the check', (await page.getAttribute('.cell.exercise', 'class')).includes('celebrate'));
+check('...it printed 111 and [6171, 261]', solved.includes('111') && solved.includes('[6171, 261]'));
+check('...the probe in TruffleRuby said [111, 0, [6171, 261]]', await page.evaluate(() => window.chunkyTruffleRuby.lastProbe) === '[111, 0, [6171, 261]]');
+
+// ---------- a cell run first brings the cells above along ----------
+await page.evaluate(() => { location.hash = '#hallo'; });
+await page.waitForFunction(() => document.querySelector('#lessonNav a.active')?.dataset.id === 'hallo', null, { timeout: 10000 });
+await page.evaluate(() => { location.hash = '#truffleruby'; });
+await page.waitForFunction(() => document.querySelector('#lessonNav a.active')?.dataset.id === 'truffleruby', null, { timeout: 10000 });
+const fresh = await run(page, await cellWith('fib(25)'), undefined, 120000);
+check('after another lesson, fib(25) alone runs the cells above first (ms and fib defined)', /=> [\d.]+/.test(fresh));
+
+// ---------- ■ Stop on an endless loop: Ctrl-C, the variables stay ----------
+await run(page, ex, 'merk = 5');
+await page.evaluate(([i, t]) => window.setCellCode(i, t), [ex, 'loop { merk += 1 }']);
+await page.evaluate(() => { window.__ran = null; window.addEventListener('chunky:ran', e => { window.__ran = e.detail; }, { once: true }); });
+await page.click(`.run-cell[data-idx="${ex}"]`);
+await page.waitForSelector(`#cell-out-${ex} .truffleruby-stop`, { timeout: 10000 });
+await page.waitForTimeout(2000);
+check('the page stays responsive while TruffleRuby loops', await responsive(page));
+await page.click(`#cell-out-${ex} .truffleruby-stop`);
+await page.waitForFunction(() => window.__ran, null, { timeout: 15000 });
+check('■ Stop ends the run and says it was interrupted', (await out(page, ex)).includes('Ctrl-C'));
+const kept = await run(page, ex, 'merk > 5');
+check('...and the variables are still there', kept.includes('=> true'));
+
+// ---------- TruffleRuby itself ends: a new one, in the same Linux ----------
+const killed = await run(page, ex, 'Process.kill(:KILL, Process.pid)');
+check('a TruffleRuby that ends itself is reported, the variables gone', killed.includes('hat sich mitten in dieser Zelle beendet'));
+check('...and the next run works on a new TruffleRuby', (await run(page, ex, 'defined?(merk).inspect + " " + (6 * 7).to_s')).includes('"nil 42"'));
+check('...while the status line still says ready', await page.evaluate(() => document.querySelector('.truffleruby-status').dataset.state === 'ready'));
+
+check('no page errors', errors.filter(e => !/favicon/.test(e)).length === 0);
+console.log('timings (ms):', JSON.stringify(timings));
+await browser.close();
+console.log(failures ? `${failures} FAILED` : 'ALL PASSED');
+process.exit(failures ? 1 : 0);

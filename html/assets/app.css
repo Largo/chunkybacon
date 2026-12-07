@@ -1575,6 +1575,16 @@ kbd {
   color: #b3261e;
   cursor: pointer;
 }
+/* the TruffleRuby lesson's status line (truffleruby_lab.js), as IronRuby's;
+   its ■ Stop is .ironruby-stop */
+.truffleruby-status { font-size: 0.85rem; color: var(--ink-soft); }
+.truffleruby-status:empty { display: none; }
+.truffleruby-status progress { display: block; width: 100%; max-width: 22rem; margin-top: 0.3rem; accent-color: #e2231a; }
+.truffleruby-status progress[hidden] { display: none; }
+.truffleruby-status[data-state="download"] .truffleruby-status-text::before,
+.truffleruby-status[data-state="boot"] .truffleruby-status-text::before { content: "⏳ " / ""; }
+.truffleruby-status[data-state="ready"] .truffleruby-status-text::before { content: "✅ " / ""; }
+.truffleruby-status[data-state="failed"] { color: #b3261e; }
 /* show_pdf: the browser's own PDF viewer, about one page tall */
 .cell-pdf {
   display: block;

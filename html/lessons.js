@@ -455,7 +455,11 @@ window.LESSONS_JSON = JSON.stringify({
       "mscGcStart": "%s Objekte im Heap, %s Wurzeln. Markierphase: Alles beginnt weiss.",
       "mscGcMark": "%s schwarz markieren, seine %s Referenzen grau.",
       "mscGcSweep": "Nichts Graues mehr. Sweep: %s Objekte sind weiss geblieben – ihre Slots sind wieder frei: %s",
-      "mscPause": "Pause"
+      "mscPause": "Pause",
+      "truffleStopped": "Angehalten: Die Zelle wurde mit Ctrl-C unterbrochen (■ Stopp, oder nach 60 Sekunden). Die Variablen sind noch da.",
+      "truffleRestarted": "TruffleRuby hat nicht reagiert und wurde neu gestartet: Die Variablen der Zellen davor sind weg – führe sie noch einmal aus.",
+      "truffleFailed": "TruffleRuby konnte nicht geladen werden – bitte lade die Seite neu. Es braucht einen aktuellen Browser (Chrome, Edge, Firefox oder Safari).",
+      "truffleEnded": "TruffleRuby hat sich mitten in dieser Zelle beendet und wurde neu gestartet: Die Variablen der Zellen davor sind weg – führe sie noch einmal aus."
     },
     "en": {
       "title": "Let's Ruby",
@@ -899,7 +903,11 @@ window.LESSONS_JSON = JSON.stringify({
       "mscGcStart": "%s objects on the heap, %s roots. Mark phase: everything starts white.",
       "mscGcMark": "Mark %s black, and its %s references grey.",
       "mscGcSweep": "Nothing grey left. Sweep: %s objects stayed white – their slots are free again: %s",
-      "mscPause": "Pause"
+      "mscPause": "Pause",
+      "truffleStopped": "Stopped: the cell was interrupted with Ctrl-C (■ Stop, or after 60 seconds). The variables are still there.",
+      "truffleRestarted": "TruffleRuby did not react and was started anew: the variables of the cells before are gone – run them again.",
+      "truffleFailed": "TruffleRuby could not be loaded – please reload the page. It needs a current browser (Chrome, Edge, Firefox or Safari).",
+      "truffleEnded": "TruffleRuby ended in the middle of this cell and was started anew: the variables of the cells before are gone – run them again."
     },
     "ja": {
       "title": "Let's Ruby",
@@ -1343,7 +1351,11 @@ window.LESSONS_JSON = JSON.stringify({
       "mscGcStart": "ヒープ上のオブジェクトは%s個、ルートは%s個。マークフェーズ：最初はすべて白です。",
       "mscGcMark": "%sを黒にマークし、その参照%s個を灰色にします。",
       "mscGcSweep": "灰色はもう残っていません。スイープ：%s個のオブジェクトが白のままで、そのスロットはまた空きになります：%s",
-      "mscPause": "一時停止"
+      "mscPause": "一時停止",
+      "truffleStopped": "停止しました：セルは Ctrl-C で中断されました（■ 停止、または 60 秒経過）。変数は残っています。",
+      "truffleRestarted": "TruffleRuby が反応しなかったため、起動し直しました。前のセルの変数は消えています。もう一度実行してください。",
+      "truffleFailed": "TruffleRuby を読み込めませんでした。ページを再読み込みしてください。最新のブラウザー（Chrome、Edge、Firefox、Safari）が必要です。",
+      "truffleEnded": "TruffleRuby がこのセルの途中で終了したため、起動し直しました。前のセルの変数は消えています。もう一度実行してください。"
     },
     "fr": {
       "title": "Let's Ruby",
@@ -1787,7 +1799,11 @@ window.LESSONS_JSON = JSON.stringify({
       "mscGcStart": "%s objets sur le tas, %s racines. Phase de marquage : tout commence en blanc.",
       "mscGcMark": "Marquer %s en noir, et ses %s références en gris.",
       "mscGcSweep": "Plus rien de gris. Balayage : %s objets sont restés blancs – leurs slots sont de nouveau libres : %s",
-      "mscPause": "Pause"
+      "mscPause": "Pause",
+      "truffleStopped": "Arrêté : la cellule a été interrompue avec Ctrl-C (■ Arrêter, ou après 60 secondes). Les variables sont toujours là.",
+      "truffleRestarted": "TruffleRuby ne réagissait plus et a été redémarré : les variables des cellules précédentes ont disparu – exécutez-les à nouveau.",
+      "truffleFailed": "TruffleRuby n'a pas pu être chargé – veuillez recharger la page. Il faut un navigateur récent (Chrome, Edge, Firefox ou Safari).",
+      "truffleEnded": "TruffleRuby s'est arrêté au milieu de cette cellule et a été redémarré : les variables des cellules précédentes ont disparu – exécutez-les à nouveau."
     },
     "it": {
       "title": "Let's Ruby",
@@ -2231,7 +2247,11 @@ window.LESSONS_JSON = JSON.stringify({
       "mscGcStart": "%s oggetti nello heap, %s radici. Fase di mark: tutto parte bianco.",
       "mscGcMark": "Marca %s di nero, e i suoi %s riferimenti di grigio.",
       "mscGcSweep": "Niente più grigio. Sweep: %s oggetti sono rimasti bianchi – i loro slot sono di nuovo liberi: %s",
-      "mscPause": "Pausa"
+      "mscPause": "Pausa",
+      "truffleStopped": "Fermato: la cella è stata interrotta con Ctrl-C (■ Ferma, o dopo 60 secondi). Le variabili ci sono ancora.",
+      "truffleRestarted": "TruffleRuby non rispondeva ed è stato riavviato: le variabili delle celle precedenti sono sparite – eseguile di nuovo.",
+      "truffleFailed": "Impossibile caricare TruffleRuby – ricarica la pagina. Serve un browser aggiornato (Chrome, Edge, Firefox o Safari).",
+      "truffleEnded": "TruffleRuby si è chiuso a metà di questa cella ed è stato riavviato: le variabili delle celle precedenti sono sparite – eseguile di nuovo."
     }
   },
   "lessons": [
@@ -38066,6 +38086,356 @@ window.LESSONS_JSON = JSON.stringify({
             "hint": "Due punti: <code>def onSaveInstanceState(out_state)</code> con <code>super</code> e <code>out_state.putInt('count', @count)</code>, e in <code>onCreate</code> <code>@count = bundle ? bundle.getInt('count') : 0</code> – proprio come <code>LifeActivity</code> conserva i suoi tocchi.",
             "solution": "require 'ruboto/widget'\nruboto_import_widgets :LinearLayout, :TextView, :Button\n\nclass CounterActivity\n  def onCreate(bundle)\n    super\n    set_title 'Counter'\n    @count = bundle ? bundle.getInt('count') : 0\n    self.content_view = linear_layout orientation: :vertical, gravity: :center do\n      @label = text_view text: @count.to_s, text_size: 64, gravity: :center\n      button text: '+1', on_click_listener: proc { count_up }\n    end\n  end\n\n  def count_up\n    @count += 1\n    @label.text = @count.to_s\n  end\n\n  def onSaveInstanceState(out_state)\n    super\n    out_state.putInt('count', @count)\n  end\nend\n",
             "probe": "->(p) { 3.times { p.tap \"+1\" }; three = p.texts.include?(\"3\"); p.rotate; kept = p.texts.include?(\"3\"); p.tap \"+1\"; [p.app, three, kept, p.texts.include?(\"4\"), p.crashed?] }.(phone)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "truffleruby",
+      "engine": "truffleruby",
+      "live": false,
+      "de": {
+        "title": "TruffleRuby: Ruby mit JIT-Compiler",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>TruffleRuby: Ruby mit JIT-Compiler</h2><div class='truffleruby-status'></div><p>In dieser Lektion läuft dein Code nicht auf CRuby. Jede Zelle geht an <strong>TruffleRuby</strong>, ein Ruby auf <strong>GraalVM</strong>: Es schaut deinem Programm beim Laufen zu und übersetzt die Methoden, die du oft aufrufst, in Maschinencode – ein <em>Just-in-time-Compiler</em>, kurz JIT.</p><p>Und es läuft an einem ungewöhnlichen Ort: in einem echten <strong>Linux</strong>, mitten in dieser Seite. <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a> übersetzt den Linux-Kernel nach WebAssembly und spielt für die Programme darauf einen ARM-Prozessor. TruffleRuby ist hier genau die Datei, die du für einen Raspberry Pi oder einen ARM-Server herunterladen würdest. Beim ersten Mal lädt die Seite rund 65 MB, danach hat sie der Browser im Cache.</p>"
+          },
+          {
+            "t": "c",
+            "code": "puts RUBY_DESCRIPTION\nputs \"JIT-Compiler: #{TruffleRuby.jit?}\"\nputs File.read(\"/proc/version\")\n`uname -m`"
+          },
+          {
+            "t": "h",
+            "html": "<p>Wieder Schichten, wie in der IronRuby-Lektion, nur andere: dein Code, TruffleRuby, Linux, ein nachgespielter ARM-Prozessor (<code>aarch64</code>), WebAssembly, der Browser. <code>/proc/version</code> ist eine Datei, die Linux erst in dem Moment erfindet, in dem du sie liest. <code>uname -m</code> in Backticks startet ein echtes Linux-Programm und gibt dir zurück, was es geschrieben hat.</p><h3>Ein echtes Linux</h3><p>Weil darunter ein ganzes Linux liegt, geht hier, was CRuby im Browser auf dieser Seite nicht kann: Dateien in <code>/tmp</code>, andere Programme starten, Prozesse mit eigener Nummer.</p>"
+          },
+          {
+            "t": "c",
+            "code": "File.write(\"/tmp/speck.txt\", \"Chunky Bacon!\\n\" * 3)\nputs `wc -l /tmp/speck.txt`\npid = spawn(\"echo Ich bin Prozess $$, mein Elternprozess ist $PPID\")\nProcess.wait(pid)\nputs \"und ich bin TruffleRuby, Prozess #{Process.pid}\"\nDir.children(File.dirname(RbConfig.ruby)).sort"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>spawn</code> startet einen zweiten Prozess – eine Shell, die ihre eigene Prozessnummer (<code>$$</code>) und die ihres Elternprozesses (<code>$PPID</code>) schreibt, und der Elternprozess ist TruffleRuby. <code>RbConfig.ruby</code> ist der Pfad des Ruby, das gerade läuft: hier <code>/tr/bin/truffleruby</code>, denn unter <code>/tr</code> hat diese Seite die Disk mit TruffleRuby eingehängt. Daneben liegen die Werkzeuge, die du von jedem Ruby kennst: <code>gem</code>, <code>irb</code>, <code>rake</code>, <code>bundle</code>.</p><h3>Dem JIT-Compiler zuschauen</h3><p>TruffleRuby führt jede Methode zuerst in einem <em>Interpreter</em> aus, der mitzählt, wie oft sie läuft und welche Arten von Werten er sieht. Ist eine Methode heiss, übersetzt der Compiler <strong>Graal</strong> sie im Hintergrund in Maschinencode – gemacht für genau diese Werte. Die nächste Zelle ruft <code>fib(20)</code> auf – rund 20 000 Aufrufe – Runde um Runde, und zeichnet für jede einen Balken. Das dauert bis zu 30 Sekunden: Achte darauf, wo die Balken zusammenfallen.</p>"
+          },
+          {
+            "t": "c",
+            "code": "def fib(n) = n < 2 ? n : fib(n - 1) + fib(n - 2)\n\n# wie lange der Block braucht, in Millisekunden\ndef ms\n  t = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n  yield\n  ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - t) * 1000).round(1)\nend\n\nstart = Time.now\nschnell = 0\n(1..60).each do |runde|\n  zeit = ms { fib(20) }\n  puts format(\"Runde %2d: %7.1f ms %s\", runde, zeit, \"█\" * [zeit / 15, 30].min.ceil)\n  schnell = zeit < 20 ? schnell + 1 : 0\n  break if schnell == 3 || Time.now - start > 30\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>Viele Runden lang passiert nichts, manche werden sogar langsamer: Das ist der Compiler, der im Hintergrund arbeitet und sich den einen nachgespielten Prozessor mit deinem Programm teilt. Dann fällt die Zeit von ein paar hundert Millisekunden auf ein paar wenige. Die Methode ist jetzt Maschinencode, und das bleibt sie: Die nächste Zelle ist ein grösseres <code>fib(25)</code>, elfmal so viele Aufrufe.</p>"
+          },
+          {
+            "t": "c",
+            "code": "ms { fib(25) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Alles hier ist nachgespielt: Ein Befehl des ARM-Prozessors kostet den Browser viele eigene. Auf einem Laptop braucht eine interpretierte Runde von TruffleRuby ein paar Millisekunden statt ein paar hundert, und der kompilierte Code ist noch einmal viel schneller. Was diese Seite ehrlich zeigt, ist das Verhältnis: Der JIT macht dieselbe Methode um ein Vielfaches schneller als ihre ersten, interpretierten Runden.</p><h3>Auch Blöcke</h3><p>Ruby-Code ist voller Blöcke: <code>each</code>, <code>map</code>, <code>sum { }</code>. Für einen JIT ist das Arbeit, denn jeder Blockaufruf ist ein Methodenaufruf. Graal kann sie <em>inlinen</em> – den Block in die Schleife kopieren, die ihn aufruft –, damit auch idiomatisches Ruby kompiliert wird. Zwei Arten, Quadrate zu summieren, 15 Sekunden lang gemessen:</p>"
+          },
+          {
+            "t": "c",
+            "code": "def quadrate_each(n) = (1..n).sum { |i| i * i }\n\ndef quadrate_while(n)\n  i = 0\n  summe = 0\n  while i <= n\n    summe += i * i\n    i += 1\n  end\n  summe\nend\n\nrunden = []\nstart = Time.now\nwhile Time.now - start < 15\n  runden << [ms { quadrate_each(50_000) }, ms { quadrate_while(50_000) }]\nend\nputs \"#{runden.size} Runden in 15 Sekunden\"\nputs format(\"erste:  each %7.1f ms   while %7.1f ms\", *runden.first)\nputs format(\"letzte: each %7.1f ms   while %7.1f ms\", *runden.last)\nputs format(\"beste:  each %7.1f ms   while %7.1f ms\", *runden.transpose.map(&:min))"
+          },
+          {
+            "t": "h",
+            "html": "<p>Beide Versionen werden viel schneller als in ihren ersten Runden. Die <code>while</code>-Schleife gewinnt trotzdem deutlich: Der Compiler sieht reine Ganzzahl-Rechnung und hält sie in Registern; <code>(1..n).sum { }</code> geht durch eine Range, eine Enumerable-Methode und einen Block, und das braucht länger, bis es kompiliert ist. (Deine Zahlen sind bei jedem Lauf anders: Wann er kompiliert, entscheidet der Compiler im Hintergrund.)</p><h3>Spekulation – und wenn sie falsch ist</h3><p>Der Maschinencode ist eine Wette: <code>plus</code> unten hat nur Ganzzahlen gesehen, also wird es nur für Ganzzahlen kompiliert. Was, wenn ein String kommt?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def plus(a, b) = a + b\n\n100_000.times { plus(1, 2) }   # heiss: kompiliert für Integer + Integer\np plus(\"Chunky \", \"Bacon\")      # ein String – die Wette ist verloren\np plus([1, 2], [3])\np plus(0.5, 2r)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Trotzdem richtig. Verliert TruffleRuby die Wette, <strong>deoptimiert</strong> es: Es wirft den Maschinencode weg, springt an genau derselben Stelle zurück in den Interpreter und rechnet dort zu Ende – und kompiliert später eine Version, die auch Strings kennt. Du merkst davon nichts, höchstens einen kurzen Stolperer. CRubys eigene JIT-Compiler, YJIT und ZJIT aus dem Expertenteil, arbeiten mit derselben Idee.</p><div class='offweb' data-title='Auf deinem Computer'><p>TruffleRuby läuft auf Linux und macOS (unter Windows im WSL). Jeder Ruby-Manager kennt es:</p><pre><code>$ rbenv install truffleruby-40.1.1\n$ ruby-install truffleruby\n$ mise install ruby@truffleruby-40.1.1</code></pre><p>Gems und Bundler funktionieren wie gewohnt, auch C-Erweiterungen (sie brauchen länger zum Installieren). Stark ist TruffleRuby bei Programmen, die lange laufen – Server, viel Rechnen –, sobald der JIT warm ist; für ein kurzes Skript startet CRuby schneller und braucht weniger Speicher.</p></div><div class='docs'><strong>Nachschlagen:</strong> <a href='https://github.com/truffleruby/truffleruby' target='_blank'>TruffleRuby</a> · <a href='https://www.graalvm.org/latest/reference-manual/ruby/' target='_blank'>GraalVM</a> · <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a></div><div class='task'><strong>Aufgabe:</strong> Die <em>Collatz-Regel</em>: Eine gerade Zahl halbierst du, aus einer ungeraden wird <code>3 * n + 1</code> – so lange, bis du bei 1 bist. Schreib <code>collatz_steps(n)</code>, die Anzahl Schritte von <code>n</code> bis 1 (27 braucht 111 Schritte, 1 braucht 0), und <code>longest_collatz(limit)</code>, das <code>[start, steps]</code> zurückgibt: den Start unter <code>limit</code> mit den meisten Schritten. Für 10 000 sind das rund eine Million Schritte – Arbeit für den JIT.</div>"
+          },
+          {
+            "t": "x",
+            "code": "def collatz_steps(n)\n  steps = 0\n  # bis n 1 ist: ein gerades n wird n / 2, ein ungerades 3 * n + 1 – zähle jeden Schritt\n  steps\nend\n\ndef longest_collatz(limit)\n  # [start, steps] für den Start von 1 bis limit - 1 mit den meisten Schritten\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }",
+            "hints": [
+              "Fang mit <code>collatz_steps</code> an: eine Schleife <code>until n == 1</code>, darin änderst du <code>n</code> und zählst <code>steps</code> hoch.",
+              "Für <code>longest_collatz</code>: Geh durch <code>1...limit</code>, rechne für jeden Start die Schritte aus und behalte den mit den meisten – <code>max_by</code> macht das in einem Zug."
+            ],
+            "hint": "<code>until n == 1</code> … <code>n = n.even? ? n / 2 : 3 * n + 1</code> und <code>steps += 1</code>. Dann: <code>(1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }</code>.",
+            "solution": "def collatz_steps(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\ndef longest_collatz(limit)\n  (1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }\n",
+            "check": "probe.to_s == \"[111, 0, [6171, 261]]\"",
+            "probe": "[collatz_steps(27), collatz_steps(1), longest_collatz(10_000)]"
+          }
+        ]
+      },
+      "en": {
+        "title": "TruffleRuby: Ruby with a JIT compiler",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>TruffleRuby: Ruby with a JIT compiler</h2><div class='truffleruby-status'></div><p>In this lesson your code does not run on CRuby. Every cell goes to <strong>TruffleRuby</strong>, a Ruby built on <strong>GraalVM</strong>: it watches your program while it runs and turns the methods you call often into machine code – a <em>just-in-time compiler</em>, a JIT for short.</p><p>And it runs in an unusual place: in a real <strong>Linux</strong>, right inside this page. <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a> compiles the Linux kernel to WebAssembly and plays an ARM processor for the programs on it. TruffleRuby here is the very file you would download for a Raspberry Pi or an ARM server. The first time, the page loads about 65 MB; after that the browser has them in its cache.</p>"
+          },
+          {
+            "t": "c",
+            "code": "puts RUBY_DESCRIPTION\nputs \"JIT compiler: #{TruffleRuby.jit?}\"\nputs File.read(\"/proc/version\")\n`uname -m`"
+          },
+          {
+            "t": "h",
+            "html": "<p>Layers again, as in the IronRuby lesson, but different ones: your code, TruffleRuby, Linux, an emulated ARM processor (<code>aarch64</code>), WebAssembly, the browser. <code>/proc/version</code> is a file Linux makes up at the moment you read it. <code>uname -m</code> in backticks starts a real Linux program and gives you back what it wrote.</p><h3>A real Linux</h3><p>Because there is a whole Linux underneath, things work here that CRuby in the browser cannot do on this site: files in <code>/tmp</code>, starting other programs, processes with a number of their own.</p>"
+          },
+          {
+            "t": "c",
+            "code": "File.write(\"/tmp/bacon.txt\", \"Chunky Bacon!\\n\" * 3)\nputs `wc -l /tmp/bacon.txt`\npid = spawn(\"echo I am process $$, my parent is $PPID\")\nProcess.wait(pid)\nputs \"and I am TruffleRuby, process #{Process.pid}\"\nDir.children(File.dirname(RbConfig.ruby)).sort"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>spawn</code> starts a second process – a shell that writes its own process number (<code>$$</code>) and its parent's (<code>$PPID</code>), and the parent is TruffleRuby. <code>RbConfig.ruby</code> is the path of the Ruby that is running: <code>/tr/bin/truffleruby</code> here, since this page mounted the disk with TruffleRuby at <code>/tr</code>. Next to it are the tools you know from every Ruby: <code>gem</code>, <code>irb</code>, <code>rake</code>, <code>bundle</code>.</p><h3>Watching the JIT compiler</h3><p>TruffleRuby first runs every method in an <em>interpreter</em>, which counts how often it runs and which kinds of values it sees. Once a method is hot, the <strong>Graal</strong> compiler turns it into machine code in the background – made for exactly those values. The next cell calls <code>fib(20)</code> – about 20,000 calls – round after round, and draws a bar for each. It takes up to 30 seconds: watch where the bars collapse.</p>"
+          },
+          {
+            "t": "c",
+            "code": "def fib(n) = n < 2 ? n : fib(n - 1) + fib(n - 2)\n\n# how long the block takes, in milliseconds\ndef ms\n  t = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n  yield\n  ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - t) * 1000).round(1)\nend\n\nstarted = Time.now\nfast = 0\n(1..60).each do |round|\n  time = ms { fib(20) }\n  puts format(\"round %2d: %7.1f ms %s\", round, time, \"█\" * [time / 15, 30].min.ceil)\n  fast = time < 20 ? fast + 1 : 0\n  break if fast == 3 || Time.now - started > 30\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>For many rounds nothing happens, and some even get slower: that is the compiler, working in the background and sharing the one emulated processor with your program. Then the time falls from a few hundred milliseconds to a few. The method is machine code now, and it stays that way: the next cell is a bigger <code>fib(25)</code>, eleven times as many calls.</p>"
+          },
+          {
+            "t": "c",
+            "code": "ms { fib(25) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Everything here is emulated: one instruction of the ARM processor costs the browser many of its own. On a laptop, an interpreted round of TruffleRuby takes a few milliseconds instead of a few hundred, and the compiled code is much faster again. What this page shows honestly is the ratio: the JIT makes the same method many times faster than its first, interpreted rounds.</p><h3>Blocks too</h3><p>Ruby code is full of blocks: <code>each</code>, <code>map</code>, <code>sum { }</code>. For a JIT that is work, since every block call is a method call. Graal can <em>inline</em> them – copy the block into the loop that calls it – so that idiomatic Ruby gets compiled too. Two ways to sum squares, measured for 15 seconds:</p>"
+          },
+          {
+            "t": "c",
+            "code": "def squares_each(n) = (1..n).sum { |i| i * i }\n\ndef squares_while(n)\n  i = 0\n  sum = 0\n  while i <= n\n    sum += i * i\n    i += 1\n  end\n  sum\nend\n\nrounds = []\nstarted = Time.now\nwhile Time.now - started < 15\n  rounds << [ms { squares_each(50_000) }, ms { squares_while(50_000) }]\nend\nputs \"#{rounds.size} rounds in 15 seconds\"\nputs format(\"first: each %7.1f ms   while %7.1f ms\", *rounds.first)\nputs format(\"last:  each %7.1f ms   while %7.1f ms\", *rounds.last)\nputs format(\"best:  each %7.1f ms   while %7.1f ms\", *rounds.transpose.map(&:min))"
+          },
+          {
+            "t": "h",
+            "html": "<p>Both versions get much faster than in their first rounds. The <code>while</code> loop still wins clearly: the compiler sees plain integer arithmetic and keeps it in registers; <code>(1..n).sum { }</code> goes through a Range, an Enumerable method and a block, and that takes longer to get compiled. (Your numbers differ from run to run: the compiler decides when, in the background.)</p><h3>Speculation – and when it is wrong</h3><p>The machine code is a bet: <code>add</code> below has only seen integers, so it gets compiled for integers only. What if a string comes along?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add(a, b) = a + b\n\n100_000.times { add(1, 2) }   # hot: compiled for Integer + Integer\np add(\"Chunky \", \"Bacon\")      # a String - the bet is lost\np add([1, 2], [3])\np add(0.5, 2r)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Still correct. When TruffleRuby loses the bet, it <strong>deoptimizes</strong>: it throws the machine code away, jumps back into the interpreter at exactly the same spot and finishes there – and later compiles a version that knows strings too. You don't notice, except maybe for a short stumble. CRuby's own JIT compilers, YJIT and ZJIT from the expert part, work with the same idea.</p><div class='offweb' data-title='On your machine'><p>TruffleRuby runs on Linux and macOS (on Windows: in WSL). Every Ruby manager knows it:</p><pre><code>$ rbenv install truffleruby-40.1.1\n$ ruby-install truffleruby\n$ mise install ruby@truffleruby-40.1.1</code></pre><p>Gems and Bundler work as usual, C extensions included (they take longer to install). TruffleRuby shines in programs that run for a long time – servers, heavy number crunching – once the JIT is warm; for a short script CRuby starts faster and needs less memory.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://github.com/truffleruby/truffleruby' target='_blank'>TruffleRuby</a> · <a href='https://www.graalvm.org/latest/reference-manual/ruby/' target='_blank'>GraalVM</a> · <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a></div><div class='task'><strong>Task:</strong> The <em>Collatz rule</em>: halve an even number, and turn an odd one into <code>3 * n + 1</code> – until you reach 1. Write <code>collatz_steps(n)</code>, the number of steps from <code>n</code> to 1 (27 takes 111 steps, 1 takes 0), and <code>longest_collatz(limit)</code>, which returns <code>[start, steps]</code>: the start below <code>limit</code> with the most steps. For 10,000 that is about a million steps – work for the JIT.</div>"
+          },
+          {
+            "t": "x",
+            "code": "def collatz_steps(n)\n  steps = 0\n  # until n is 1: an even n becomes n / 2, an odd one 3 * n + 1 - count each step\n  steps\nend\n\ndef longest_collatz(limit)\n  # [start, steps] for the start from 1 to limit - 1 with the most steps\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }",
+            "hints": [
+              "Start with <code>collatz_steps</code>: a loop <code>until n == 1</code>, in which you change <code>n</code> and count <code>steps</code> up.",
+              "For <code>longest_collatz</code>: go through <code>1...limit</code>, work out the steps for each start and keep the one with the most – <code>max_by</code> does that in one go."
+            ],
+            "hint": "<code>until n == 1</code> … <code>n = n.even? ? n / 2 : 3 * n + 1</code> and <code>steps += 1</code>. Then: <code>(1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }</code>.",
+            "solution": "def collatz_steps(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\ndef longest_collatz(limit)\n  (1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }\n",
+            "check": "probe.to_s == \"[111, 0, [6171, 261]]\"",
+            "probe": "[collatz_steps(27), collatz_steps(1), longest_collatz(10_000)]"
+          }
+        ]
+      },
+      "ja": {
+        "title": "TruffleRuby：JITコンパイラーのあるRuby",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>TruffleRuby：JITコンパイラーのあるRuby</h2><div class='truffleruby-status'></div><p>このレッスンでは、コードは CRuby では動きません。どのセルも <strong>TruffleRuby</strong> に送られます。<strong>GraalVM</strong> の上に作られた Ruby で、プログラムの動きを見ながら、よく呼ばれるメソッドを機械語に変えます。これが<em>ジャストインタイム・コンパイラー</em>、略して JIT です。</p><p>しかも動いている場所が変わっています。このページの中の、本物の <strong>Linux</strong> です。<a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a> は Linux カーネルを WebAssembly にコンパイルし、その上のプログラムのために ARM プロセッサーを演じます。ここの TruffleRuby は、Raspberry Pi や ARM サーバー用にダウンロードするのとまったく同じファイルです。初回は約 65 MB を読み込み、その後はブラウザーのキャッシュに残ります。</p>"
+          },
+          {
+            "t": "c",
+            "code": "puts RUBY_DESCRIPTION\nputs \"JIT compiler: #{TruffleRuby.jit?}\"\nputs File.read(\"/proc/version\")\n`uname -m`"
+          },
+          {
+            "t": "h",
+            "html": "<p>IronRuby のレッスンと同じく層がありますが、中身は違います。あなたのコード、TruffleRuby、Linux、エミュレートされた ARM プロセッサー（<code>aarch64</code>）、WebAssembly、ブラウザー。<code>/proc/version</code> は、読んだ瞬間に Linux が作り出すファイルです。バッククォートの <code>uname -m</code> は本物の Linux プログラムを起動し、それが書き出した内容を返します。</p><h3>本物の Linux</h3><p>下に Linux がまるごとあるので、このサイトのブラウザー上の CRuby にはできないことがここではできます。<code>/tmp</code> のファイル、ほかのプログラムの起動、自分の番号を持つプロセス。</p>"
+          },
+          {
+            "t": "c",
+            "code": "File.write(\"/tmp/bacon.txt\", \"Chunky Bacon!\\n\" * 3)\nputs `wc -l /tmp/bacon.txt`\npid = spawn(\"echo I am process $$, my parent is $PPID\")\nProcess.wait(pid)\nputs \"and I am TruffleRuby, process #{Process.pid}\"\nDir.children(File.dirname(RbConfig.ruby)).sort"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>spawn</code> は2つ目のプロセスを起動します。自分のプロセス番号（<code>$$</code>）と親の番号（<code>$PPID</code>）を書くシェルで、その親が TruffleRuby です。<code>RbConfig.ruby</code> は今動いている Ruby のパスで、ここでは <code>/tr/bin/truffleruby</code> です。このページは TruffleRuby のディスクを <code>/tr</code> にマウントしたからです。その隣には、どの Ruby でもおなじみの道具 <code>gem</code>、<code>irb</code>、<code>rake</code>、<code>bundle</code> があります。</p><h3>JIT コンパイラーを観察する</h3><p>TruffleRuby はどのメソッドもまず<em>インタープリター</em>で実行し、何回動いたか、どんな種類の値が来たかを数えます。メソッドが「熱く」なると、<strong>Graal</strong> コンパイラーがバックグラウンドで、まさにその値向けの機械語に変えます。次のセルは <code>fib(20)</code>（約 2 万回の呼び出し）を何ラウンドも繰り返し、ラウンドごとに棒を描きます。最大 30 秒かかります。棒がどこで縮むか見てください。</p>"
+          },
+          {
+            "t": "c",
+            "code": "def fib(n) = n < 2 ? n : fib(n - 1) + fib(n - 2)\n\n# ブロックにかかる時間（ミリ秒）\ndef ms\n  t = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n  yield\n  ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - t) * 1000).round(1)\nend\n\nstarted = Time.now\nfast = 0\n(1..60).each do |round|\n  time = ms { fib(20) }\n  puts format(\"round %2d: %7.1f ms %s\", round, time, \"█\" * [time / 15, 30].min.ceil)\n  fast = time < 20 ? fast + 1 : 0\n  break if fast == 3 || Time.now - started > 30\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>しばらくは何も起きず、遅くなるラウンドさえあります。それはバックグラウンドで働くコンパイラーが、エミュレートされた1つのプロセッサーをあなたのプログラムと分け合っているからです。そして時間は数百ミリ秒から数ミリ秒に落ちます。メソッドはもう機械語で、そのままです。次のセルはもっと大きな <code>fib(25)</code>、呼び出しは 11 倍です。</p>"
+          },
+          {
+            "t": "c",
+            "code": "ms { fib(25) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>ここではすべてがエミュレーションです。ARM の命令1つに、ブラウザーは自分の命令をたくさん使います。ノートパソコンなら TruffleRuby のインタープリターの1ラウンドは数百ではなく数ミリ秒で、コンパイル後のコードはさらにずっと速くなります。このページが正直に見せられるのは比率です。JIT は同じメソッドを、最初のインタープリター実行の何倍も速くします。</p><h3>ブロックも</h3><p>Ruby のコードはブロックだらけです。<code>each</code>、<code>map</code>、<code>sum { }</code>。ブロックを呼ぶたびにメソッド呼び出しが起きるので、JIT にとっては手間です。Graal はブロックを<em>インライン化</em>、つまり呼び出すループの中にコピーできるので、Ruby らしい書き方もコンパイルされます。二乗の和を求める2つの方法を 15 秒間測ります。</p>"
+          },
+          {
+            "t": "c",
+            "code": "def squares_each(n) = (1..n).sum { |i| i * i }\n\ndef squares_while(n)\n  i = 0\n  sum = 0\n  while i <= n\n    sum += i * i\n    i += 1\n  end\n  sum\nend\n\nrounds = []\nstarted = Time.now\nwhile Time.now - started < 15\n  rounds << [ms { squares_each(50_000) }, ms { squares_while(50_000) }]\nend\nputs \"#{rounds.size} rounds in 15 seconds\"\nputs format(\"first: each %7.1f ms   while %7.1f ms\", *rounds.first)\nputs format(\"last:  each %7.1f ms   while %7.1f ms\", *rounds.last)\nputs format(\"best:  each %7.1f ms   while %7.1f ms\", *rounds.transpose.map(&:min))"
+          },
+          {
+            "t": "h",
+            "html": "<p>どちらも最初のラウンドよりずっと速くなります。それでも <code>while</code> ループがはっきり勝ちます。コンパイラーには単純な整数計算しか見えず、それをレジスターに置いておけるからです。<code>(1..n).sum { }</code> は Range、Enumerable のメソッド、ブロックを通るので、コンパイルされるまでに時間がかかります。（数字は実行のたびに変わります。いつコンパイルするかはコンパイラーがバックグラウンドで決めます。）</p><h3>推測、そして外れたとき</h3><p>機械語は賭けです。下の <code>add</code> は整数しか見ていないので、整数専用にコンパイルされます。では文字列が来たら？</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add(a, b) = a + b\n\n100_000.times { add(1, 2) }   # 熱い：Integer + Integer 用にコンパイルされる\np add(\"Chunky \", \"Bacon\")      # 文字列：賭けは外れ\np add([1, 2], [3])\np add(0.5, 2r)"
+          },
+          {
+            "t": "h",
+            "html": "<p>それでも正しい答えです。賭けに負けると TruffleRuby は<strong>脱最適化</strong>します。機械語を捨て、まったく同じ場所でインタープリターに戻って最後まで計算し、あとで文字列も知っているバージョンをコンパイルし直します。気づくとしても、一瞬つまずく程度です。上級編の YJIT と ZJIT、つまり CRuby 自身の JIT コンパイラーも同じ考え方を使っています。</p><div class='offweb' data-title='自分のパソコンで'><p>TruffleRuby は Linux と macOS で動きます（Windows では WSL の中で）。どの Ruby マネージャーでも入れられます。</p><pre><code>$ rbenv install truffleruby-40.1.1\n$ ruby-install truffleruby\n$ mise install ruby@truffleruby-40.1.1</code></pre><p>gem と Bundler はいつも通り使え、C 拡張も動きます（インストールに時間がかかります）。TruffleRuby が強いのは、長く動き続けるプログラム、たとえばサーバーや大量の計算で、JIT が温まってからです。短いスクリプトなら CRuby のほうが起動が速く、メモリーも少なくて済みます。</p></div><div class='docs'><strong>調べる：</strong> <a href='https://github.com/truffleruby/truffleruby' target='_blank'>TruffleRuby</a> · <a href='https://www.graalvm.org/latest/reference-manual/ruby/' target='_blank'>GraalVM</a> · <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a></div><div class='task'><strong>課題：</strong> <em>コラッツの規則</em>：偶数なら半分に、奇数なら <code>3 * n + 1</code> に。1 になるまで繰り返します。<code>n</code> から 1 までのステップ数を返す <code>collatz_steps(n)</code>（27 は 111 ステップ、1 は 0）と、<code>limit</code> 未満でいちばんステップの多い開始値を <code>[start, steps]</code> で返す <code>longest_collatz(limit)</code> を書いてください。10,000 なら約 100 万ステップ、JIT の出番です。</div>"
+          },
+          {
+            "t": "x",
+            "code": "def collatz_steps(n)\n  steps = 0\n  # n が 1 になるまで：偶数の n は n / 2、奇数は 3 * n + 1 に。1 回ごとに数える\n  steps\nend\n\ndef longest_collatz(limit)\n  # 1 から limit - 1 までで、いちばんステップの多い開始値の [start, steps]\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }",
+            "hints": [
+              "まず <code>collatz_steps</code> から。<code>until n == 1</code> のループの中で <code>n</code> を変え、<code>steps</code> を数えます。",
+              "<code>longest_collatz</code> では <code>1...limit</code> を回り、開始値ごとにステップ数を出して、いちばん多いものを残します。<code>max_by</code> なら一度でできます。"
+            ],
+            "hint": "<code>until n == 1</code> … <code>n = n.even? ? n / 2 : 3 * n + 1</code> と <code>steps += 1</code>。それから：<code>(1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }</code>。",
+            "solution": "def collatz_steps(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\ndef longest_collatz(limit)\n  (1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }\n",
+            "check": "probe.to_s == \"[111, 0, [6171, 261]]\"",
+            "probe": "[collatz_steps(27), collatz_steps(1), longest_collatz(10_000)]"
+          }
+        ]
+      },
+      "fr": {
+        "title": "TruffleRuby : un Ruby avec compilateur JIT",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>TruffleRuby : un Ruby avec compilateur JIT</h2><div class='truffleruby-status'></div><p>Dans cette leçon, votre code ne tourne pas sur CRuby. Chaque cellule part vers <strong>TruffleRuby</strong>, un Ruby construit sur <strong>GraalVM</strong> : il observe votre programme pendant qu'il tourne et transforme en code machine les méthodes que vous appelez souvent – un <em>compilateur à la volée</em> (just-in-time), un JIT.</p><p>Et il tourne dans un endroit inhabituel : dans un vrai <strong>Linux</strong>, au beau milieu de cette page. <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a> compile le noyau Linux en WebAssembly et joue un processeur ARM pour les programmes qui tournent dessus. Le TruffleRuby d'ici est exactement le fichier que vous téléchargeriez pour un Raspberry Pi ou un serveur ARM. La première fois, la page charge environ 65 Mo ; ensuite le navigateur les garde en cache.</p>"
+          },
+          {
+            "t": "c",
+            "code": "puts RUBY_DESCRIPTION\nputs \"JIT compiler: #{TruffleRuby.jit?}\"\nputs File.read(\"/proc/version\")\n`uname -m`"
+          },
+          {
+            "t": "h",
+            "html": "<p>Encore des couches, comme dans la leçon IronRuby, mais d'autres : votre code, TruffleRuby, Linux, un processeur ARM émulé (<code>aarch64</code>), WebAssembly, le navigateur. <code>/proc/version</code> est un fichier que Linux invente au moment où vous le lisez. <code>uname -m</code> entre backticks lance un vrai programme Linux et vous rend ce qu'il a écrit.</p><h3>Un vrai Linux</h3><p>Comme il y a tout un Linux en dessous, on peut faire ici ce que CRuby dans le navigateur ne peut pas faire sur ce site : des fichiers dans <code>/tmp</code>, lancer d'autres programmes, des processus avec leur propre numéro.</p>"
+          },
+          {
+            "t": "c",
+            "code": "File.write(\"/tmp/bacon.txt\", \"Chunky Bacon!\\n\" * 3)\nputs `wc -l /tmp/bacon.txt`\npid = spawn(\"echo I am process $$, my parent is $PPID\")\nProcess.wait(pid)\nputs \"and I am TruffleRuby, process #{Process.pid}\"\nDir.children(File.dirname(RbConfig.ruby)).sort"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>spawn</code> lance un deuxième processus – un shell qui écrit son propre numéro de processus (<code>$$</code>) et celui de son parent (<code>$PPID</code>), et le parent, c'est TruffleRuby. <code>RbConfig.ruby</code> est le chemin du Ruby en cours d'exécution : ici <code>/tr/bin/truffleruby</code>, car la page a monté le disque de TruffleRuby sur <code>/tr</code>. À côté, il y a les outils que vous connaissez de tout Ruby : <code>gem</code>, <code>irb</code>, <code>rake</code>, <code>bundle</code>.</p><h3>Regarder travailler le compilateur JIT</h3><p>TruffleRuby exécute d'abord chaque méthode dans un <em>interpréteur</em>, qui compte combien de fois elle tourne et quelles sortes de valeurs il voit. Quand une méthode est chaude, le compilateur <strong>Graal</strong> la transforme en arrière-plan en code machine – fait exactement pour ces valeurs. La cellule suivante appelle <code>fib(20)</code> – environ 20 000 appels – tour après tour, et dessine une barre pour chaque tour. Cela prend jusqu'à 30 secondes : regardez où les barres s'effondrent.</p>"
+          },
+          {
+            "t": "c",
+            "code": "def fib(n) = n < 2 ? n : fib(n - 1) + fib(n - 2)\n\n# combien de temps prend le bloc, en millisecondes\ndef ms\n  t = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n  yield\n  ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - t) * 1000).round(1)\nend\n\nstarted = Time.now\nfast = 0\n(1..60).each do |round|\n  time = ms { fib(20) }\n  puts format(\"round %2d: %7.1f ms %s\", round, time, \"█\" * [time / 15, 30].min.ceil)\n  fast = time < 20 ? fast + 1 : 0\n  break if fast == 3 || Time.now - started > 30\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>Pendant de nombreux tours, rien ne se passe, certains deviennent même plus lents : c'est le compilateur, qui travaille en arrière-plan et partage avec votre programme l'unique processeur émulé. Puis le temps tombe de quelques centaines de millisecondes à quelques-unes. La méthode est maintenant du code machine, et elle le reste : la cellule suivante est un <code>fib(25)</code> plus gros, onze fois plus d'appels.</p>"
+          },
+          {
+            "t": "c",
+            "code": "ms { fib(25) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Tout ici est émulé : une instruction du processeur ARM coûte au navigateur beaucoup des siennes. Sur un ordinateur portable, un tour interprété de TruffleRuby prend quelques millisecondes au lieu de quelques centaines, et le code compilé est encore bien plus rapide. Ce que cette page montre honnêtement, c'est le rapport : le JIT rend la même méthode bien plus rapide que ses premiers tours interprétés.</p><h3>Les blocs aussi</h3><p>Le code Ruby est plein de blocs : <code>each</code>, <code>map</code>, <code>sum { }</code>. Pour un JIT, c'est du travail, car chaque appel de bloc est un appel de méthode. Graal peut les <em>inliner</em> – copier le bloc dans la boucle qui l'appelle – pour que le Ruby idiomatique soit compilé lui aussi. Deux façons de sommer des carrés, mesurées pendant 15 secondes :</p>"
+          },
+          {
+            "t": "c",
+            "code": "def squares_each(n) = (1..n).sum { |i| i * i }\n\ndef squares_while(n)\n  i = 0\n  sum = 0\n  while i <= n\n    sum += i * i\n    i += 1\n  end\n  sum\nend\n\nrounds = []\nstarted = Time.now\nwhile Time.now - started < 15\n  rounds << [ms { squares_each(50_000) }, ms { squares_while(50_000) }]\nend\nputs \"#{rounds.size} rounds in 15 seconds\"\nputs format(\"first: each %7.1f ms   while %7.1f ms\", *rounds.first)\nputs format(\"last:  each %7.1f ms   while %7.1f ms\", *rounds.last)\nputs format(\"best:  each %7.1f ms   while %7.1f ms\", *rounds.transpose.map(&:min))"
+          },
+          {
+            "t": "h",
+            "html": "<p>Les deux versions deviennent bien plus rapides que lors de leurs premiers tours. La boucle <code>while</code> gagne quand même nettement : le compilateur ne voit que de l'arithmétique sur des entiers et la garde dans les registres ; <code>(1..n).sum { }</code> passe par un Range, une méthode d'Enumerable et un bloc, et il faut plus longtemps pour que tout cela soit compilé. (Vos chiffres changent d'une exécution à l'autre : c'est le compilateur qui décide quand, en arrière-plan.)</p><h3>La spéculation – et quand elle se trompe</h3><p>Le code machine est un pari : <code>add</code> ci-dessous n'a vu que des entiers, il est donc compilé pour des entiers seulement. Et si une chaîne arrive ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add(a, b) = a + b\n\n100_000.times { add(1, 2) }   # chaud : compilé pour Integer + Integer\np add(\"Chunky \", \"Bacon\")      # une chaîne – le pari est perdu\np add([1, 2], [3])\np add(0.5, 2r)"
+          },
+          {
+            "t": "h",
+            "html": "<p>C'est quand même juste. Quand TruffleRuby perd son pari, il <strong>désoptimise</strong> : il jette le code machine, revient dans l'interpréteur exactement au même endroit et y termine le calcul – puis compile plus tard une version qui connaît aussi les chaînes. Vous ne le remarquez pas, sauf peut-être un bref accroc. Les propres compilateurs JIT de CRuby, YJIT et ZJIT de la partie experte, reposent sur la même idée.</p><div class='offweb' data-title='Sur votre machine'><p>TruffleRuby tourne sous Linux et macOS (sous Windows : dans WSL). Tous les gestionnaires de Ruby le connaissent :</p><pre><code>$ rbenv install truffleruby-40.1.1\n$ ruby-install truffleruby\n$ mise install ruby@truffleruby-40.1.1</code></pre><p>Les gems et Bundler fonctionnent comme d'habitude, extensions C comprises (elles mettent plus de temps à s'installer). TruffleRuby brille dans les programmes qui tournent longtemps – serveurs, gros calculs – une fois le JIT chaud ; pour un petit script, CRuby démarre plus vite et consomme moins de mémoire.</p></div><div class='docs'><strong>Pour en savoir plus :</strong> <a href='https://github.com/truffleruby/truffleruby' target='_blank'>TruffleRuby</a> · <a href='https://www.graalvm.org/latest/reference-manual/ruby/' target='_blank'>GraalVM</a> · <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a></div><div class='task'><strong>Exercice :</strong> La <em>règle de Collatz</em> : on divise un nombre pair par deux, un nombre impair devient <code>3 * n + 1</code> – jusqu'à arriver à 1. Écrivez <code>collatz_steps(n)</code>, le nombre d'étapes de <code>n</code> à 1 (27 en demande 111, 1 en demande 0), et <code>longest_collatz(limit)</code>, qui renvoie <code>[start, steps]</code> : le départ inférieur à <code>limit</code> qui a le plus d'étapes. Pour 10 000, cela fait environ un million d'étapes – du travail pour le JIT.</div>"
+          },
+          {
+            "t": "x",
+            "code": "def collatz_steps(n)\n  steps = 0\n  # jusqu'à ce que n vaille 1 : un n pair devient n / 2, un impair 3 * n + 1 – comptez chaque étape\n  steps\nend\n\ndef longest_collatz(limit)\n  # [start, steps] pour le départ de 1 à limit - 1 qui a le plus d'étapes\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }",
+            "hints": [
+              "Commencez par <code>collatz_steps</code> : une boucle <code>until n == 1</code>, dans laquelle vous changez <code>n</code> et comptez <code>steps</code>.",
+              "Pour <code>longest_collatz</code> : parcourez <code>1...limit</code>, calculez les étapes de chaque départ et gardez celui qui en a le plus – <code>max_by</code> fait cela d'un coup."
+            ],
+            "hint": "<code>until n == 1</code> … <code>n = n.even? ? n / 2 : 3 * n + 1</code> et <code>steps += 1</code>. Ensuite : <code>(1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }</code>.",
+            "solution": "def collatz_steps(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\ndef longest_collatz(limit)\n  (1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }\n",
+            "check": "probe.to_s == \"[111, 0, [6171, 261]]\"",
+            "probe": "[collatz_steps(27), collatz_steps(1), longest_collatz(10_000)]"
+          }
+        ]
+      },
+      "it": {
+        "title": "TruffleRuby: Ruby con un compilatore JIT",
+        "cells": [
+          {
+            "t": "h",
+            "html": "<h2>TruffleRuby: Ruby con un compilatore JIT</h2><div class='truffleruby-status'></div><p>In questa lezione il tuo codice non gira su CRuby. Ogni cella va a <strong>TruffleRuby</strong>, un Ruby costruito su <strong>GraalVM</strong>: osserva il tuo programma mentre gira e trasforma in codice macchina i metodi che chiami spesso – un <em>compilatore just-in-time</em>, in breve JIT.</p><p>E gira in un posto insolito: in un vero <strong>Linux</strong>, proprio dentro questa pagina. <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a> compila il kernel Linux in WebAssembly e fa la parte di un processore ARM per i programmi che ci girano sopra. Il TruffleRuby di qui è esattamente il file che scaricheresti per un Raspberry Pi o un server ARM. La prima volta la pagina carica circa 65 MB; poi il browser li tiene nella cache.</p>"
+          },
+          {
+            "t": "c",
+            "code": "puts RUBY_DESCRIPTION\nputs \"JIT compiler: #{TruffleRuby.jit?}\"\nputs File.read(\"/proc/version\")\n`uname -m`"
+          },
+          {
+            "t": "h",
+            "html": "<p>Di nuovo degli strati, come nella lezione su IronRuby, ma diversi: il tuo codice, TruffleRuby, Linux, un processore ARM emulato (<code>aarch64</code>), WebAssembly, il browser. <code>/proc/version</code> è un file che Linux inventa nel momento in cui lo leggi. <code>uname -m</code> tra backtick avvia un vero programma Linux e ti restituisce quello che ha scritto.</p><h3>Un vero Linux</h3><p>Visto che sotto c'è un intero Linux, qui funziona ciò che CRuby nel browser non può fare su questo sito: file in <code>/tmp</code>, avviare altri programmi, processi con un numero tutto loro.</p>"
+          },
+          {
+            "t": "c",
+            "code": "File.write(\"/tmp/bacon.txt\", \"Chunky Bacon!\\n\" * 3)\nputs `wc -l /tmp/bacon.txt`\npid = spawn(\"echo I am process $$, my parent is $PPID\")\nProcess.wait(pid)\nputs \"and I am TruffleRuby, process #{Process.pid}\"\nDir.children(File.dirname(RbConfig.ruby)).sort"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>spawn</code> avvia un secondo processo – una shell che scrive il proprio numero di processo (<code>$$</code>) e quello del padre (<code>$PPID</code>), e il padre è TruffleRuby. <code>RbConfig.ruby</code> è il percorso del Ruby in esecuzione: qui <code>/tr/bin/truffleruby</code>, perché la pagina ha montato il disco di TruffleRuby in <code>/tr</code>. Accanto ci sono gli strumenti che conosci da ogni Ruby: <code>gem</code>, <code>irb</code>, <code>rake</code>, <code>bundle</code>.</p><h3>Guardare il compilatore JIT al lavoro</h3><p>TruffleRuby esegue ogni metodo prima in un <em>interprete</em>, che conta quante volte gira e che tipi di valori vede. Quando un metodo è caldo, il compilatore <strong>Graal</strong> lo trasforma in background in codice macchina – fatto proprio per quei valori. La cella seguente chiama <code>fib(20)</code> – circa 20.000 chiamate – giro dopo giro, e disegna una barra per ogni giro. Ci vogliono fino a 30 secondi: guarda dove le barre crollano.</p>"
+          },
+          {
+            "t": "c",
+            "code": "def fib(n) = n < 2 ? n : fib(n - 1) + fib(n - 2)\n\n# quanto tempo richiede il blocco, in millisecondi\ndef ms\n  t = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n  yield\n  ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - t) * 1000).round(1)\nend\n\nstarted = Time.now\nfast = 0\n(1..60).each do |round|\n  time = ms { fib(20) }\n  puts format(\"round %2d: %7.1f ms %s\", round, time, \"█\" * [time / 15, 30].min.ceil)\n  fast = time < 20 ? fast + 1 : 0\n  break if fast == 3 || Time.now - started > 30\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>Per molti giri non succede nulla, alcuni diventano perfino più lenti: è il compilatore, che lavora in background e divide con il tuo programma l'unico processore emulato. Poi il tempo scende da qualche centinaio di millisecondi a pochi. Il metodo ora è codice macchina, e lo resta: la cella seguente è un <code>fib(25)</code> più grande, undici volte tante chiamate.</p>"
+          },
+          {
+            "t": "c",
+            "code": "ms { fib(25) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Qui tutto è emulato: un'istruzione del processore ARM costa al browser molte delle sue. Su un portatile, un giro interpretato di TruffleRuby richiede pochi millisecondi invece di qualche centinaio, e il codice compilato è ancora molto più veloce. Quello che questa pagina mostra onestamente è il rapporto: il JIT rende lo stesso metodo molte volte più veloce dei suoi primi giri interpretati.</p><h3>Anche i blocchi</h3><p>Il codice Ruby è pieno di blocchi: <code>each</code>, <code>map</code>, <code>sum { }</code>. Per un JIT è lavoro, perché ogni chiamata a un blocco è una chiamata a un metodo. Graal può fare l'<em>inlining</em> – copiare il blocco dentro il ciclo che lo chiama – così anche il Ruby idiomatico viene compilato. Due modi di sommare quadrati, misurati per 15 secondi:</p>"
+          },
+          {
+            "t": "c",
+            "code": "def squares_each(n) = (1..n).sum { |i| i * i }\n\ndef squares_while(n)\n  i = 0\n  sum = 0\n  while i <= n\n    sum += i * i\n    i += 1\n  end\n  sum\nend\n\nrounds = []\nstarted = Time.now\nwhile Time.now - started < 15\n  rounds << [ms { squares_each(50_000) }, ms { squares_while(50_000) }]\nend\nputs \"#{rounds.size} rounds in 15 seconds\"\nputs format(\"first: each %7.1f ms   while %7.1f ms\", *rounds.first)\nputs format(\"last:  each %7.1f ms   while %7.1f ms\", *rounds.last)\nputs format(\"best:  each %7.1f ms   while %7.1f ms\", *rounds.transpose.map(&:min))"
+          },
+          {
+            "t": "h",
+            "html": "<p>Entrambe le versioni diventano molto più veloci dei loro primi giri. Il ciclo <code>while</code> vince comunque nettamente: il compilatore vede solo aritmetica su interi e la tiene nei registri; <code>(1..n).sum { }</code> passa per un Range, un metodo di Enumerable e un blocco, e serve più tempo perché tutto venga compilato. (I tuoi numeri cambiano da un'esecuzione all'altra: quando compilare lo decide il compilatore, in background.)</p><h3>La speculazione – e quando sbaglia</h3><p>Il codice macchina è una scommessa: <code>add</code> qui sotto ha visto solo interi, quindi viene compilato solo per gli interi. E se arriva una stringa?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add(a, b) = a + b\n\n100_000.times { add(1, 2) }   # caldo: compilato per Integer + Integer\np add(\"Chunky \", \"Bacon\")      # una stringa – la scommessa è persa\np add([1, 2], [3])\np add(0.5, 2r)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Giusto lo stesso. Quando TruffleRuby perde la scommessa, <strong>deottimizza</strong>: butta via il codice macchina, torna nell'interprete esattamente nello stesso punto e finisce lì il calcolo – e più tardi compila una versione che conosce anche le stringhe. Non te ne accorgi, al massimo per un breve inciampo. Anche i compilatori JIT di CRuby, YJIT e ZJIT della parte per esperti, si basano sulla stessa idea.</p><div class='offweb' data-title='Sul tuo computer'><p>TruffleRuby gira su Linux e macOS (su Windows: in WSL). Ogni gestore di Ruby lo conosce:</p><pre><code>$ rbenv install truffleruby-40.1.1\n$ ruby-install truffleruby\n$ mise install ruby@truffleruby-40.1.1</code></pre><p>Le gem e Bundler funzionano come sempre, comprese le estensioni in C (ci mettono di più a installarsi). TruffleRuby dà il meglio nei programmi che girano a lungo – server, molti calcoli – una volta che il JIT si è scaldato; per uno script breve CRuby parte più in fretta e usa meno memoria.</p></div><div class='docs'><strong>Approfondisci:</strong> <a href='https://github.com/truffleruby/truffleruby' target='_blank'>TruffleRuby</a> · <a href='https://www.graalvm.org/latest/reference-manual/ruby/' target='_blank'>GraalVM</a> · <a href='https://github.com/pithings/unkernel' target='_blank'>unkernel</a></div><div class='task'><strong>Esercizio:</strong> La <em>regola di Collatz</em>: un numero pari si dimezza, uno dispari diventa <code>3 * n + 1</code> – finché non arrivi a 1. Scrivi <code>collatz_steps(n)</code>, il numero di passi da <code>n</code> a 1 (27 ne richiede 111, 1 ne richiede 0), e <code>longest_collatz(limit)</code>, che restituisce <code>[start, steps]</code>: il punto di partenza sotto <code>limit</code> con più passi. Per 10.000 sono circa un milione di passi – lavoro per il JIT.</div>"
+          },
+          {
+            "t": "x",
+            "code": "def collatz_steps(n)\n  steps = 0\n  # finché n non è 1: un n pari diventa n / 2, uno dispari 3 * n + 1 – conta ogni passo\n  steps\nend\n\ndef longest_collatz(limit)\n  # [start, steps] per la partenza da 1 a limit - 1 con più passi\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }",
+            "hints": [
+              "Comincia da <code>collatz_steps</code>: un ciclo <code>until n == 1</code>, in cui cambi <code>n</code> e conti <code>steps</code>.",
+              "Per <code>longest_collatz</code>: scorri <code>1...limit</code>, calcola i passi di ogni partenza e tieni quella con più passi – <code>max_by</code> lo fa in un colpo solo."
+            ],
+            "hint": "<code>until n == 1</code> … <code>n = n.even? ? n / 2 : 3 * n + 1</code> e <code>steps += 1</code>. Poi: <code>(1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }</code>.",
+            "solution": "def collatz_steps(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\ndef longest_collatz(limit)\n  (1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }\nend\n\np collatz_steps(27)\nms { p longest_collatz(10_000) }\n",
+            "check": "probe.to_s == \"[111, 0, [6171, 261]]\"",
+            "probe": "[collatz_steps(27), collatz_steps(1), longest_collatz(10_000)]"
           }
         ]
       }

@@ -181,6 +181,22 @@ served next to the files.
 | [QRCoder](https://github.com/codebude/QRCoder) (`nuget/QRCoder.dll`, `lib/net6.0`) | 1.6.0 | MIT | Raffael Herrmann, Shane Krueger | `LICENSE-qrcoder.txt` |
 | [Markdig](https://github.com/xoofx/markdig) (`nuget/Markdig.dll`, `lib/net8.0`) | 0.44.0 | BSD-2-Clause | Alexandre Mutel | `LICENSE-markdig.txt` |
 
+## The TruffleRuby lesson (`html/assets/truffleruby/`, put there on deploy)
+
+Lesson `truffleruby` only, loaded only when it opens. Not in git:
+`tools/vendor_truffleruby.rb` fetches what `tools/truffleruby.json` pins,
+builds the disk image `truffleruby-<sha>.erofs` and puts it with unkernel
+into place, with `NOTICE.md` and the license texts in
+`html/assets/truffleruby/licenses/`, served next to the files. The Debian
+packages' copyright files are in the image, next to the libraries
+(`/tr/glibc/*.copyright` in the guest).
+
+| Component | Version | License | Copyright | License text |
+|---|---|---|---|---|
+| [unkernel](https://github.com/pithings/unkernel): the Linux kernel compiled to WebAssembly with the aarch64 emulator kwemu (`unkernel-<version>/unkernel.wasm`) and its JavaScript SDK (`*.mjs`) | the npm package version in `tools/truffleruby.json` | kernel GPL-2.0 (source: the repository at that version), SDK MIT | the Linux kernel's authors; pithings | `unkernel-LICENSE`, `unkernel-LICENSE-MIT`, `unkernel-THIRD-PARTY.md` |
+| [TruffleRuby](https://github.com/truffleruby/truffleruby) community, native standalone for linux-aarch64 (in the image) | 40.1.1 | EPL-2.0 OR GPL-2.0 OR LGPL-2.1; GraalVM Community Edition parts as in its files | Oracle and/or its affiliates; TruffleRuby contributors | `truffleruby-LICENCE.md`, `truffleruby-3rd_party_licenses.txt`, `truffleruby-GRAALVM_CE_*` |
+| glibc (libc6, libc-bin's C.utf8 locale), libgcc-s1, zlib1g from Debian 13 arm64 (in the image, `/glibc`) | as pinned in `tools/truffleruby.json` | LGPL-2.1+ (glibc), GPL-3+ with the GCC runtime exception (libgcc), Zlib | the Free Software Foundation and the authors; Jean-loup Gailly and Mark Adler | the packages' `copyright` files in the image; sources at [snapshot.debian.org](https://snapshot.debian.org/) |
+
 ## Cached gems (`html/gems/cache/`)
 
 Gem archives the in-browser installer unpacks. They are the archives as

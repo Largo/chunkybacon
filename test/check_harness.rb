@@ -297,6 +297,49 @@ BROWSER_ONLY = %w[pycall sympy numpy matplotlib sklearn sequel erb activerecord 
 # the Rumale exercise's picture of a seven (its starter defines it too)
 RUMALE_SEVEN = "PIC = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\n"
 
+# The TruffleRuby lesson's solutions (the same code in de and en), and wrong
+# ones its check must refuse: a step too many, and the largest start
+# instead of the longest chain.
+TRUFFLERUBY_SOLUTIONS = [<<~'RUBY', <<~'RUBY'].freeze
+  def collatz_steps(n)
+    steps = 0
+    until n == 1
+      n = n.even? ? n / 2 : 3 * n + 1
+      steps += 1
+    end
+    steps
+  end
+
+  def longest_collatz(limit)
+    (1...limit).map { |start| [start, collatz_steps(start)] }.max_by { |_, steps| steps }
+  end
+
+  p collatz_steps(27)
+  ms { p longest_collatz(10_000) }
+RUBY
+  def collatz_steps(n)
+    return 0 if n == 1
+
+    1 + collatz_steps(n.even? ? n / 2 : 3 * n + 1)
+  end
+
+  def longest_collatz(limit)
+    best = [1, 0]
+    (2...limit).each do |start|
+      steps = collatz_steps(start)
+      best = [start, steps] if steps > best[1]
+    end
+    best
+  end
+
+  p collatz_steps(27)
+  ms { p longest_collatz(10_000) }
+RUBY
+TRUFFLERUBY_WRONG = [
+  TRUFFLERUBY_SOLUTIONS.first.sub("steps = 0", "steps = 1"),
+  TRUFFLERUBY_SOLUTIONS.first.sub("max_by { |_, steps| steps }", "max_by { |start, _| start }")
+].freeze
+
 # The IronRuby lesson's solutions: the loops of bacon_svg, and by index with
 # ModuleMatrix. <<~'RUBY': the #{} are IronRuby's, not the harness's.
 IRONRUBY_SOLUTIONS = [<<~'RUBY', <<~'RUBY'].freeze
@@ -2486,6 +2529,11 @@ end
 quakes = JSON.parse(File.read("data/all_month.geojson"))["features"]
 puts strong_quakes(quakes, 5))]
   },
+  # the TruffleRuby lesson (TRUFFLERUBY_SOLUTIONS)
+  "truffleruby" => {
+    "de" => TRUFFLERUBY_SOLUTIONS,
+    "en" => TRUFFLERUBY_SOLUTIONS
+  },
   # the IronRuby lesson: the same code in de and en (IRONRUBY_SOLUTIONS)
   "ironruby" => {
     "de" => IRONRUBY_SOLUTIONS,
@@ -4344,6 +4392,104 @@ def check_ruboto(lesson, lang, cells, exercise_at)
   failures
 end
 
+# The TruffleRuby lesson ("engine": "truffleruby") on TruffleRuby itself: the
+# same release the page runs, built for x86_64 (tools/vendor_truffleruby.rb
+# --harness; the page's is aarch64 in unkernel), running the page's kernel
+# (html/truffleruby_kernel.rb) on pipes - every cell above the exercise in
+# one process, as the page does, then the starter, TRUFFLERUBY_WRONG and the
+# solutions, each with the exercise's "probe". The check is CRuby, as on the
+# page. Languages with the same code share one run. Returns the number of
+# failures.
+TRUFFLERUBY_KERNEL = File.expand_path("../html/truffleruby_kernel.rb", __dir__)
+
+def truffleruby_harness
+  return @truffleruby_harness if defined?(@truffleruby_harness)
+
+  pin = JSON.parse(File.read(File.expand_path("../tools/truffleruby.json", __dir__)))["harness"]
+  bin = ENV["CHUNKY_TRUFFLERUBY"] ||
+        File.expand_path("../.cache/truffleruby/harness/#{pin["dir"]}/bin/truffleruby", __dir__)
+  @truffleruby_harness = File.executable?(bin) ? bin : nil
+end
+
+# runs: [{code, probe, earlier: [code, ...]}] in one TruffleRuby; returns the answers' fields
+def truffleruby_runs(runs)
+  @truffleruby_memo ||= {}
+  @truffleruby_memo[runs] ||= Dir.mktmpdir("chunky-truffle") do |dir|
+    env = { "LANG" => "C.UTF-8", "CHUNKY_TRUFFLE_OUT" => File.join(dir, "cell.out") }
+    Open3.popen2(env, truffleruby_harness, TRUFFLERUBY_KERNEL, chdir: dir) do |stdin, stdout, _wait|
+      stdin.binmode
+      stdout.binmode
+      read = lambda do
+        fields = {}
+        while (head = stdout.gets&.chomp) && head != "END"
+          key, size = head.split(" ")
+          fields[key] = stdout.read(size.to_i).force_encoding(Encoding::UTF_8)
+        end
+        fields
+      end
+      read.call   # READY
+      block = ->(text) { "#{text.bytesize}\n".b + text.b }
+      answers = runs.map do |run|
+        earlier = run["earlier"] || []
+        stdin.write("RUN #{earlier.size}\n".b + earlier.map(&block).join.b + block.(run["code"]) + block.(run["probe"].to_s))
+        stdin.flush
+        read.call
+      end
+      stdin.close
+      answers
+    end
+  end
+end
+
+def check_truffleruby(lesson, lang, cells, exercise_at)
+  where = "#{lesson["id"]}/#{lang}"
+  exercise = cells[exercise_at]
+  solutions = SOLUTIONS.fetch(lesson["id"]).fetch(SOLUTION_LANG.fetch(lang, lang))
+  demos = (0...exercise_at).select { |i| cells[i]["t"] == "c" }
+  variants = [["starter", exercise["code"]]] + TRUFFLERUBY_WRONG.each_with_index.map { |s, i| ["wrong#{i + 1}", s] } +
+             solutions.each_with_index.map { |s, i| ["solution#{i + 1}", s] }
+  # every demo cell in order (as a learner runs them), then each variant
+  runs = demos.map { |i| { "code" => cells[i]["code"] } } +
+         variants.map { |_, code| { "code" => code, "probe" => exercise["probe"] } }
+  answers = truffleruby_runs(runs)
+  failures = 0
+  demos.each_with_index do |idx, i|
+    answer = answers[i]
+    next if answer["status"] == "ok"
+
+    puts "FAIL #{where}: demo cell #{idx} raised #{answer["errorClass"]}: #{answer["message"]}"
+    failures += 1
+  end
+  variants.each_with_index do |(label, candidate), i|
+    answer = answers[demos.size + i]
+    starter_like = label == "starter" || label.start_with?("wrong")
+    if answer["status"] != "ok" && !starter_like
+      puts "FAIL #{where} (#{label}): raised #{answer["errorClass"]}: #{answer["message"]}"
+      failures += 1
+      next
+    end
+    bind = RubyVM::InstructionSequence.compile("proc { binding }.call", "chunky.rb").eval
+    bind.local_variable_set(:output, answer["output"].to_s)
+    bind.local_variable_set(:result, answer["status"] == "ok" ? PicoRubyCells.value(answer["inspect"].to_s) : nil)
+    bind.local_variable_set(:probe, answer["probe"] ? PicoRubyCells.value(answer["probe"].to_s) : nil)
+    bind.local_variable_set(:code, candidate)
+    %i[images scenes downloads audios games shoes_types].each { |name| bind.local_variable_set(name, []) }
+    passed = begin
+      !!eval(exercise["check"], bind, "check.rb")
+    rescue Exception
+      false
+    end
+    if starter_like && passed
+      puts "FAIL #{where}: #{label} code passes check! (probe #{answer["probe"].inspect})"
+      failures += 1
+    elsif !starter_like && !passed
+      puts "FAIL #{where} (#{label}): does not pass check (probe #{answer["probe"].inspect}, output #{answer["output"].to_s[0, 200].inspect})"
+      failures += 1
+    end
+  end
+  failures
+end
+
 def ironruby_available?
   File.file?(File.expand_path("../html/assets/ironruby/_framework/dotnet.js", __dir__)) &&
     system("node", "--version", out: File::NULL, err: File::NULL)
@@ -4457,6 +4603,11 @@ def run_harness(langs)
     puts "SKIP ruboto: no html/assets/jruby/jruby.js (run tools/vendor_jruby.rb) or no node"
     selected = selected.reject { |lesson| lesson["android"] }
   end
+  # the TruffleRuby lesson runs on a TruffleRuby that is not in git (tools/vendor_truffleruby.rb --harness)
+  if selected.any? { |lesson| lesson["engine"] == "truffleruby" } && !truffleruby_harness
+    puts "SKIP truffleruby: no native TruffleRuby (run ruby tools/vendor_truffleruby.rb --harness)"
+    selected = selected.reject { |lesson| lesson["engine"] == "truffleruby" }
+  end
   # the IronRuby lesson's runtime is vendored, not in git (tools/vendor_ironruby.rb)
   if selected.any? { |lesson| lesson["engine"] == "ironruby" } && !ironruby_available?
     puts "SKIP ironruby: no html/assets/ironruby/ (run tools/vendor_ironruby.rb) or no node"
@@ -4473,6 +4624,11 @@ def run_harness(langs)
     # the Ruboto lesson runs on JRuby with the simulated phone, under Node
     if lesson["android"]
       failures += check_ruboto(lesson, lang, cells, exercise_at)
+      next
+    end
+    # the TruffleRuby lesson runs on TruffleRuby, natively (check_truffleruby)
+    if lesson["engine"] == "truffleruby"
+      failures += check_truffleruby(lesson, lang, cells, exercise_at)
       next
     end
     # the IronRuby lesson runs on IronRuby, under Node (check_ironruby)
