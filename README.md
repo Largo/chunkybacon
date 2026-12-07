@@ -341,6 +341,37 @@ it comes from the course's host. Gems come from the course's cache only
 (the rubygems bridge serves the course's own pages). How it works:
 [docs/HANDOVER.md](docs/HANDOVER.md) §6k.
 
+## For AI assistants: an MCP server
+
+The course is also a [Model Context Protocol](https://modelcontextprotocol.io)
+server, so an AI assistant can teach with it instead of explaining Ruby from
+memory: it finds the lessons about a topic and links them, reads their text
+and examples, gives an exercise and its hints one step at a time (the
+solution only when the learner asks), and hands out code as a link that
+runs it in the browser. Read-only: nothing runs on the server, nothing is
+stored, no account.
+
+```sh
+claude mcp add --transport http letsruby https://letsruby.com/api/mcp    # Claude Code
+```
+
+In Claude (claude.ai or the desktop app) add it as a custom connector with
+the URL `https://letsruby.com/api/mcp`; other clients (Cursor, VS Code,
+ChatGPT's developer mode) take the same URL as a Streamable HTTP server.
+
+| Tool | |
+|---|---|
+| `search_lessons` | lessons about a topic, with links |
+| `list_lessons` | the whole course by part |
+| `get_lesson` | a lesson's text and code as Markdown |
+| `get_exercise` | a lesson's task and starter code |
+| `get_hint` | its hints, one level at a time; `reveal_solution` for the model solution |
+| `make_run_link` | Ruby code as a link to a runnable cell |
+| `cheatsheet` | links into the official Ruby documentation per topic |
+
+Also a resource template `letsruby://lesson/{lang}/{id}` and a prompt,
+`ruby_tutor`. How it works: [docs/HANDOVER.md](docs/HANDOVER.md) §7b.
+
 ## Architecture
 
 For operations, internals and traps see [docs/HANDOVER.md](docs/HANDOVER.md).

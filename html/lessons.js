@@ -38165,6 +38165,7 @@ window.LESSONS_JSON = JSON.stringify({
       },
       "en": {
         "title": "TruffleRuby: Ruby with a JIT compiler",
+        "slug": "truffleruby-ruby-with-a-jit-compiler",
         "cells": [
           {
             "t": "h",
@@ -38234,6 +38235,7 @@ window.LESSONS_JSON = JSON.stringify({
       },
       "ja": {
         "title": "TruffleRuby：JITコンパイラーのあるRuby",
+        "slug": "truffleruby-jitコンパイラーのあるruby",
         "cells": [
           {
             "t": "h",
@@ -38303,6 +38305,7 @@ window.LESSONS_JSON = JSON.stringify({
       },
       "fr": {
         "title": "TruffleRuby : un Ruby avec compilateur JIT",
+        "slug": "truffleruby-un-ruby-avec-compilateur-jit",
         "cells": [
           {
             "t": "h",
@@ -38372,6 +38375,7 @@ window.LESSONS_JSON = JSON.stringify({
       },
       "it": {
         "title": "TruffleRuby: Ruby con un compilatore JIT",
+        "slug": "truffleruby-ruby-con-un-compilatore-jit",
         "cells": [
           {
             "t": "h",
