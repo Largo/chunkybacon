@@ -75,3 +75,6 @@ ref-context@vererbung*cell6@*
 # llm-tools [ja]: the tool description the learner types, quoted in English on
 # purpose - Chunky Mini reads English and German only
 english-left@llm-tools*ja*cell14@*
+
+# truffleruby [ja]: the English sentence is the title of Benoit Daloze's talk, a proper name
+english-left@truffleruby*ja*cell12@*

@@ -3251,6 +3251,15 @@ Integers, then a String). The exercise: `collatz_steps` and
   `html/assets/truffleruby/` to the Linode (`publish_truffleruby`; skipped
   while the directory does not exist). The live checkout's
   `.cache/truffleruby/` was stocked on 2026-12-07.
+- **Threads** (after deoptimization): a small version of Benoit Daloze's
+  Helvetic Ruby 2026 demo (slides on eregon.me; the demo's code is not
+  published, slide 17 has its skeleton): 2 threads `JSON.parse` (a C
+  extension, thread-safe in TruffleRuby 40) + 2 threads ERB, timed with
+  `CLOCK_PROCESS_CPUTIME_ID` / wall = "cores busy". The guest has one CPU
+  (more need SMP, which needs a cross-origin isolated page), so the cell
+  honestly says 1.0 of 1 (~6-11 s); the prose gives measurements from the
+  8-core Hetzner box: ERB 8 threads 0.45 s / 5.4 cores (CRuby 1.3 s / 1.0),
+  JSON.parse 4.2 cores but slower than CRuby (C↔Ruby steps cost more).
 - Honest numbers: everything is emulated - an interpreted `fib(20)` round
   is ~400 ms here, a few ms on a laptop; the lesson says so and shows the
   ratio, not absolute speed.
@@ -3908,6 +3917,18 @@ Linode Traefik's existing `/api/` route reaches it - no proxy change; on
   `/api/` to Puma directly, past nginx's limits; every call is in-memory
   work on lessons.js.
 - Links point at `PUBLIC_ORIGIN` (https://letsruby.com when unset).
+- **Discovery** (MCP SEP-2127, "Final" since 2026-10; the spec has *no*
+  `<link rel>`): `html/.well-known/ai-catalog.json` (static, nginx sends it
+  as `application/ai-catalog+json` with CORS; hardcodes
+  https://letsruby.com) lists the **Server Card** at
+  `GET /api/mcp/server-card` (`LetsRubyMCP.server_card`: `$schema` v1,
+  `name` com.letsruby/course, the streamable-http remote and the SDK's
+  protocol versions; `application/mcp-server-card+json`, CORS,
+  `max-age=3600`, ETag/304 - validated against the extension's
+  `schema.json`). For agents that only read pages: `html/llms.txt`, and
+  index.html/welcome.html carry `<link rel="alternate"
+  type="application/mcp-server-card+json">` and one to llms.txt - a hint,
+  not a standard. Neither file is in the offline copy.
 - **Tests**: `cd server && bundle exec ruby ../test/mcp_test.rb` (MockRequest:
   initialize, the lists, every tool, a run link decoded back, the resource,
   the prompt, a foreign host refused).

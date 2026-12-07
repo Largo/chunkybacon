@@ -21,6 +21,7 @@
 require "roda"
 require "net/http"
 require "rack/utils"
+require "digest"
 require_relative "course"
 require_relative "mcp"
 
@@ -67,6 +68,24 @@ class ChunkyServer < Roda
       r.get("lessons") { course.index }
       # the Model Context Protocol endpoint (POST, and GET/DELETE answered as the spec wants)
       r.is("mcp") { r.run LetsRubyMCP.app }
+      # its Server Card (SEP-2127): public, cacheable, for any page to read
+      r.get("mcp", "server-card") do
+        card = JSON.generate(LetsRubyMCP.server_card)
+        response["content-type"] = LetsRubyMCP::SERVER_CARD_TYPE
+        response["access-control-allow-origin"] = "*"
+        response["access-control-allow-methods"] = "GET"
+        response["access-control-allow-headers"] = "Content-Type, If-None-Match"
+        response["access-control-expose-headers"] = "ETag"
+        response["cache-control"] = "public, max-age=3600"
+        etag = %("#{Digest::SHA256.hexdigest(card)[0, 16]}")
+        response["etag"] = etag
+        if request.get_header("HTTP_IF_NONE_MATCH") == etag
+          response.status = 304
+          ""
+        else
+          card
+        end
+      end
     end
 
     # nginx/default.conf's bridges: hardcoded hosts, GET and HEAD only, on

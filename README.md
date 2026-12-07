@@ -370,7 +370,9 @@ ChatGPT's developer mode) take the same URL as a Streamable HTTP server.
 | `cheatsheet` | links into the official Ruby documentation per topic |
 
 Also a resource template `letsruby://lesson/{lang}/{id}` and a prompt,
-`ruby_tutor`. How it works: [docs/HANDOVER.md](docs/HANDOVER.md) §7b.
+`ruby_tutor`. Agents can find it on their own: the domain's AI Catalog at
+`/.well-known/ai-catalog.json` points to its MCP Server Card
+(`/api/mcp/server-card`, MCP SEP-2127), and `/llms.txt` names it too. How it works: [docs/HANDOVER.md](docs/HANDOVER.md) §7b.
 
 ## Architecture
 

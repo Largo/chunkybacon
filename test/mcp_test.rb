@@ -129,6 +129,26 @@ class MCPTest < Minitest::Test
     assert_includes prompt["messages"].first.dig("content", "text"), "blocks"
   end
 
+  # discovery (MCP SEP-2127): the domain's AI Catalog points at the Server Card
+  def test_the_ai_catalog_points_at_the_server_card
+    catalog = JSON.parse(File.read(File.expand_path("../html/.well-known/ai-catalog.json", __dir__)))
+    entry = catalog["entries"].find { |e| e["type"] == "application/mcp-server-card+json" }
+    assert_equal "https://letsruby.com/api/mcp/server-card", entry["url"]
+    res = Rack::MockRequest.new(APP).get("/api/mcp/server-card", "HTTP_ACCEPT" => "application/mcp-server-card+json")
+    assert_equal 200, res.status
+    assert_equal "application/mcp-server-card+json", res.headers["content-type"]
+    assert_equal "*", res.headers["access-control-allow-origin"]
+    assert_equal "public, max-age=3600", res.headers["cache-control"]
+    card = JSON.parse(res.body)
+    assert_equal "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json", card["$schema"]
+    assert_match %r{\A[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+\z}, card["name"]
+    assert_operator card["description"].size, :<=, 100
+    assert_equal [{ "type" => "streamable-http", "url" => "https://letsruby.com/api/mcp" }],
+                 card["remotes"].map { |r| r.slice("type", "url") }
+    again = Rack::MockRequest.new(APP).get("/api/mcp/server-card", "HTTP_IF_NONE_MATCH" => res.headers["etag"])
+    assert_equal 304, again.status
+  end
+
   def test_other_host_names_are_refused
     assert_equal 403, rpc("tools/list", host: "evil.example").status
     assert_equal 200, rpc("tools/list", origin: "https://claude.ai").status, "any Origin may call it"

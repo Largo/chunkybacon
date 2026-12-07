@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:letsruby.com:mcp:course",
+      "type": "application/mcp-server-card+json",
+      "url": "https://letsruby.com/api/mcp/server-card"
+    }
+  ]
+}

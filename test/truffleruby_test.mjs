@@ -107,6 +107,9 @@ check('each and while, measured for 15 s', /\d+ Runden in 15 Sekunden/.test(bloc
 const deopt = await timed('deopt', await cellWith('def plus'));
 check('deoptimization: still correct for strings, arrays, rationals', deopt.includes('"Chunky Bacon"') && deopt.includes('[1, 2, 3]') && deopt.includes('2.5'));
 
+const threads = await timed('threads', await cellWith('CLOCK_PROCESS_CPUTIME_ID'));
+check('threads: 4 of them ran, and the one emulated CPU says 1 core busy', /4 Threads: [\d.]+ s/.test(threads) && /Kerne beschäftigt: [\d.]+ von 1\b/.test(threads));
+
 // ---------- the exercise ----------
 const ex = Number(await page.getAttribute('.cell.exercise .run-cell', 'data-idx'));
 await run(page, ex);
