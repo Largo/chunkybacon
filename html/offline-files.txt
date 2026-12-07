@@ -362,6 +362,9 @@ sqlite3_sqljs.rb
 step_recorder.rb
 stepper.js
 storage.js
+truffleruby_kernel.rb
+truffleruby_lab.js
+truffleruby_worker.js
 turtle.rb
 welcome.html
 workshop.rb

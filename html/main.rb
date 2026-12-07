@@ -477,6 +477,7 @@ class ChunkyApp
     $window.chunkyPicoBoard.unmount if !first && $window[:chunkyPicoBoard].typeof == "object"
     PicoLaptop.forget if defined?(PicoLaptop)
     $window.chunkyIronRuby.reset if $window[:chunkyIronRuby].typeof == "object"
+    $window.chunkyTruffleRuby.reset if $window[:chunkyTruffleRuby].typeof == "object"
     dispose_three
     dispose_shoes
     dispose_sketches
@@ -547,6 +548,8 @@ class ChunkyApp
     @jruby_ran = {}
     # what the IronRuby worker's binding has run (the IronRuby lesson)
     @ironruby_ran = {}
+    # what the TruffleRuby process's binding has run (the TruffleRuby lesson)
+    @truffleruby_ran = {}
   end
 
   # ---------- setup ----------
@@ -572,6 +575,8 @@ class ChunkyApp
     $window.addEventListener("chunky:pico-ble") { |event| pico_laptop_notify(event.detail.text.to_s) }
     # the IronRuby lesson's cells answer later too (ironruby_lab.js)
     $window.addEventListener("chunky:ironruby") { |event| ironruby_answer(event.detail) }
+    # the TruffleRuby lesson's too (truffleruby_lab.js)
+    $window.addEventListener("chunky:truffleruby") { |event| truffleruby_answer(event.detail) }
     $window.addEventListener("chunky:install") do |event|
       sync_state(event.detail)
       panel_install(event.detail.name)
@@ -2021,6 +2026,76 @@ class ChunkyApp
                                         out_class: out_class)
   end
 
+  # ---------- TruffleRuby (a lesson with "engine": "truffleruby") ----------
+
+  # The lesson's cells run on TruffleRuby 40 (GraalVM's Ruby, with its JIT
+  # compiler) in a real Linux - unkernel, Linux compiled to WebAssembly - in
+  # a Web Worker (truffleruby_lab.js, truffleruby_worker.js), in one long-lived
+  # TruffleRuby process (truffleruby_kernel.rb): a method the JIT compiled
+  # in one cell stays compiled in the next. As IronRuby's: a run goes out
+  # and settles when the chunky:truffleruby event comes back, the cells
+  # above that have not run there yet go along first, and the exercise's
+  # check reads the "probe" the worker ran right after the learner's code.
+  # ■ Stop is Ctrl-C: the cell ends with Interrupt, the variables stay
+  # (only when TruffleRuby does not answer it is the worker restarted).
+  def truffleruby? = !workshop? && current_lesson && current_lesson["engine"] == "truffleruby"
+
+  def start_truffleruby_run(idx, code)
+    $window.clearCellMarks(idx)
+    syntax = PicoRubyCells.syntax_error(code, EVAL_FILE)
+    return show_truffleruby_run(idx, code, error: syntax) if syntax
+
+    earlier = EarlierCells.before(idx, cells, @truffleruby_ran) { |i| $window.getCellCode(i).to_s }
+    @truffleruby_pending ||= {}
+    @truffleruby_pending[idx] = { code: code, earlier: earlier.to_h }
+    cell = cells[idx] || {}
+    $window.chunkyTruffleRuby.run(idx.to_s, code, JSON.generate(earlier), @seq.to_s, cell["probe"].to_s)
+    :pending
+  end
+
+  def truffleruby_answer(detail)
+    return unless detail.seq.to_i == @seq   # another page by now
+
+    idx = detail.idx.to_i
+    pending = (@truffleruby_pending || {}).delete(idx) || { code: $window.getCellCode(idx).to_s, earlier: {} }
+    code = pending[:code]
+    status = detail.status.to_s
+    message = detail.message.to_s
+    restarted = detail.restarted.to_s == "true"   # (a JS boolean: compare its text)
+    failed = detail.earlierFailed.to_s.split(",").map(&:to_i)
+    ran = detail.earlier.to_s.split(",").map(&:to_i)
+    if restarted
+      @truffleruby_ran = {}   # a new TruffleRuby: nothing has run in it
+    else
+      (ran - failed).each { |i| @truffleruby_ran[i] = pending[:earlier][i] if pending[:earlier][i] }
+      @truffleruby_ran[idx] = code if status == "ok"
+    end
+    error = case status
+            when "error" then PicoRubyCells.error(detail.errorClass.to_s, message, detail.line.to_i, EVAL_FILE)
+            when "stopped"
+              PicoRubyCells::Stopped.new(restarted ? "#{ui['truffleStopped']} #{ui['truffleRestarted']}" : ui["truffleStopped"])
+            when "ended" then PicoRubyCells::Stopped.new(ui["truffleEnded"])
+            when "failed" then PicoRubyCells::Unavailable.new("#{ui['truffleFailed']} (#{message})")
+            end
+    elapsed = detail.elapsed.to_f
+    probe = detail.probe.to_s
+    outcome = begin
+      show_truffleruby_run(idx, code, output: detail.output.to_s, error: error,
+                                      probe: probe.empty? ? nil : PicoRubyCells.value(probe),
+                                      result: status == "ok" ? PicoRubyCells.value(detail.value.to_s) : nil)
+    rescue Exception => e
+      $window.console.error("truffleruby #{idx}: #{e.class}: #{e.message}")
+      :error
+    end
+    bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "")
+  end
+
+  def show_truffleruby_run(idx, code, output: "", result: nil, error: nil, probe: nil)
+    # what the exercise's check reads besides output, result and code
+    @bind.local_variable_set(:probe, probe) if (cells[idx] || {})["t"] == "x"
+    show_picoruby_run(idx, code, false, output: output, result: result, error: error)
+  end
+
   # ---------- running cells ----------
 
   def error_line(error, file = EVAL_FILE)
@@ -2152,7 +2227,7 @@ class ChunkyApp
     # (the JRuby lesson: its CRuby cells, "on": "cruby", stand alone - the
     # cells above them ran on JRuby; the IronRuby lesson: its cells run in the
     # worker, which runs the cells above there - start_ironruby_run)
-    return [] if workshop? || picoruby? || spinel_lesson? || funicular_lesson? || jruby? || ironruby?
+    return [] if workshop? || picoruby? || spinel_lesson? || funicular_lesson? || jruby? || ironruby? || truffleruby?
 
     EarlierCells.before(idx, cells, @ran) { |i| $window.getCellCode(i).to_s }
   end
@@ -2270,6 +2345,8 @@ class ChunkyApp
     end
     # the IronRuby lesson: the worker runs it, ironruby_answer shows it
     return start_ironruby_run(idx, code) if ironruby?
+    # the TruffleRuby lesson: TruffleRuby in Linux in the worker runs it
+    return start_truffleruby_run(idx, code) if truffleruby?
 
     if workshop?
       # the shell's callbacks (shell/workspace.rb), across the two Rubies

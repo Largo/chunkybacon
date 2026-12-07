@@ -1,0 +1,77 @@
+{
+  "about": "TruffleRuby 40.1 (linux-aarch64 native standalone) on unkernel (Linux 7 compiled to WebAssembly, aarch64 user space) for the TruffleRuby lesson; docs/HANDOVER.md §6z",
+  "truffleruby": {
+    "version": "40.1.1",
+    "url": "https://github.com/truffleruby/truffleruby/releases/download/graal-40.1.1/truffleruby-community-40.1.1-linux-aarch64.tar.gz",
+    "sha256": "7022ad63f541446a94df5c4a8c3147107c564f3c2be78b000666db042aa6b0df",
+    "dir": "truffleruby-community-40.1.1-linux-aarch64",
+    "drop": [
+      "doc",
+      "logo",
+      "CHANGELOG.md"
+    ]
+  },
+  "harness": {
+    "about": "the same TruffleRuby for x86_64 Linux: test/check_harness.rb runs the lesson's cells on it natively (tools/vendor_truffleruby.rb --harness)",
+    "url": "https://github.com/truffleruby/truffleruby/releases/download/graal-40.1.1/truffleruby-community-40.1.1-linux-amd64.tar.gz",
+    "sha256": "871524186b5e599a010ec517d80912cdbd138f3cc26509764bff7c43aadd70e6",
+    "dir": "truffleruby-community-40.1.1-linux-amd64"
+  },
+  "glibc": {
+    "about": "TruffleRuby's native standalone needs glibc; unkernel's base system is busybox. Debian 13 arm64 packages from snapshot.debian.org (sources: https://snapshot.debian.org/package/glibc/, gcc-14, zlib)",
+    "debs": {
+      "libc6": {
+        "version": "2.41-12+deb13u5",
+        "url": "https://snapshot.debian.org/file/0211eeeed5b5ca90c8c47ed06e22e557a82795d2",
+        "sha256": "0966fc3da1a26cc57647c68b5736f791b6e7eb498173a7993f63b6c89b4ed4f5"
+      },
+      "libc-bin": {
+        "version": "2.41-12+deb13u5",
+        "url": "https://snapshot.debian.org/file/b7b1732f092dfcf9c5c4880f61da0fa8a8bcc8ab",
+        "sha256": "889850625c686a6d0b26a8baee5fb96f33e9f3305882f3a6751bb4c9433063e1"
+      },
+      "libgcc-s1": {
+        "version": "14.2.0-19",
+        "url": "https://snapshot.debian.org/file/8f3629cf95590aa5492ea87bbfd3ae785c99ebf3",
+        "sha256": "1108bc87879833d6d9a145f22a4a15cddb34e065b4b5f4b97bee586adbac2851"
+      },
+      "zlib1g": {
+        "version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+        "url": "https://snapshot.debian.org/file/3ba1e9072e91c9d9034c778b94c58e40047ac566",
+        "sha256": "0e41b3d7ad8ad7fcd36dd4d61ca91a70018478fc4af652e044f4be770784ddff"
+      }
+    },
+    "libs": [
+      "ld-linux-aarch64.so.1",
+      "libc.so.6",
+      "libm.so.6",
+      "libdl.so.2",
+      "libpthread.so.0",
+      "librt.so.1",
+      "libz.so.1",
+      "libgcc_s.so.1"
+    ],
+    "locale": "C.utf8"
+  },
+  "unkernel": {
+    "about": "Linux 7 as WebAssembly with the aarch64 emulator kwemu (kernel GPL-2.0, SDK MIT); source: https://github.com/pithings/unkernel",
+    "version": "0.3.0-261202-b033dc7",
+    "url": "https://registry.npmjs.org/unkernel/-/unkernel-0.3.0-261202-b033dc7.tgz",
+    "sha256": "8d080d9446794c444e5a86704781d23e7ce33638c795d2293338a728977a91c3"
+  },
+  "image": {
+    "about": "truffleruby.erofs: TruffleRuby at /, glibc at /glibc (mounted at /tr in the guest); mkfs.erofs 1.8 with these flags gives the same bytes every time",
+    "mkfs": [
+      "-zzstd,level=15",
+      "-C262144",
+      "-T0",
+      "--all-root",
+      "-U",
+      "6c657473-7275-6279-0000-747275666665",
+      "-L",
+      "truffleruby"
+    ],
+    "sha256": "3cc4f6ee3666552e5ea90e79a61ee5d23fa543949ec9a8dc5955559d7221eece",
+    "boot_bytes": 74000000
+  }
+}

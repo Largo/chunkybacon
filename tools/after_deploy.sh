@@ -34,6 +34,16 @@
 # When it fails, the lesson says IronRuby could not be loaded and the rest
 # is unaffected: a warning, not this script's status.
 #
+# Then the TruffleRuby lesson's runtime (docs/HANDOVER.md §6z):
+# tools/vendor_truffleruby.rb fetches what tools/truffleruby.json pins
+# (unkernel from npm, TruffleRuby's release, Debian's glibc - into
+# .cache/truffleruby/, SHA-256-checked), builds the disk image there once
+# (mkfs.erofs, reproducible: checked against its pinned SHA-256 too) and
+# puts it all into html/assets/truffleruby/ - a no-op while it is current.
+# It needs erofs-utils on this host. When it fails, the lesson says
+# TruffleRuby could not be loaded and the rest is unaffected: a warning,
+# not this script's status.
+#
 # Last, who may put embed.html in an iframe (docs/HANDOVER.md §6k):
 # tools/embed_frame_ancestors.rb writes $EMBED_FRAME_ANCESTORS (or that line
 # of .env; unset: https://idogawa.com) into nginx/embed-frame-ancestors.inc,
@@ -69,6 +79,13 @@ if command -v ruby >/dev/null 2>&1; then
 else
   docker compose --profile build run --rm spinel-build ruby tools/vendor_ironruby.rb ||
     echo "after_deploy: tools/vendor_ironruby.rb failed; the IronRuby lesson cannot load until it succeeds" >&2
+fi
+
+if command -v ruby >/dev/null 2>&1; then
+  ruby tools/vendor_truffleruby.rb ||
+    echo "after_deploy: tools/vendor_truffleruby.rb failed; the TruffleRuby lesson cannot load until it succeeds" >&2
+else
+  echo "after_deploy: no ruby on this host; tools/vendor_truffleruby.rb (it needs mkfs.erofs too) did not run" >&2
 fi
 
 ancestors=nginx/embed-frame-ancestors.inc

@@ -324,6 +324,7 @@ parses, changes and rewrites it; prose edits can be done by hand.
   "stepper": true, // optional: ⏯ beside ▶ on its code cells (§6)
   "engine": "picoruby", // optional: cells and IRBs run on PicoRuby.wasm, not CRuby (§6m)
                         // or "ironruby": cells run on IronRuby (.NET in wasm) (§6s)
+                        // or "truffleruby": cells run on TruffleRuby in Linux in wasm (§6z)
   "pico": { "board": "pico2w" }, // optional: a Pico lesson - cells with "board" get the bench (§6r)
   "funicular": true, // optional: every cell is a Funicular app - CRuby headless, then PicoRuby below the cell (§6w)
   "de": { "title": "HTML parsen", "cells": [ ... ] },   // no number: it is the lesson's place (§3)
@@ -406,7 +407,7 @@ Cells, per language:
 |---|---|---|
 | `h` | `html` | prose block; `<div class='task'>` = the exercise text, `<div class='offweb'>` = "on your machine" box, `<div class='docs'>` = "look it up": links into the official docs (one per lesson, right before the task), `<button type='button' class='cheat-link' data-cheat='strings'>` = opens the cheat sheet (at a section if named) |
 | `c` | `code` | runnable demo cell |
-| `x` | `code`, `probe`, `check`, `hint` | (an `"engine": "ironruby"` lesson) `probe` is IronRuby code run after the learner's, its inspect is the check's local `probe` (§6s) |
+| `x` | `code`, `probe`, `check`, `hint` | (an `"engine": "ironruby"` or `"truffleruby"` lesson) `probe` is code run there after the learner's, its inspect is the check's local `probe` (§6s, §6z) |
 | `c` | `code`, `raises` | a demo that fails on purpose (the errors lesson): `raises` names the error class, and the harness checks the cell raises exactly that |
 | `x` | `code`, `check`, `hint` | the exercise cell of the lesson (one main one; bonus ones below, `"bonus": true`); `check` is Ruby evaluated in the lesson binding with locals `output`, `result`, `code`, `images`, `downloads`, `audios` (the WAVs `show_audio` got), `games` (copies of the games `show_game` made, to play headless) |
 | `x` | `bonus` | `true` on a second exercise at the end of a lesson (after its `<div class='task bonus'>`): checked and praised like the main one, with its own 💡, but the lesson's tick comes from the main exercise alone (`App#bonus_passed`), Alt+R runs the main one, and the harness takes its solutions from `SOLUTIONS["<id>#bonus"]`. Most Basics lessons (rechnen to operatoren, dateien) end with one; `fehler`'s is a bug without a message, `turtle`'s a seven-pointed star |
@@ -3175,6 +3176,85 @@ Markdig (NuGet, BSD-2-Clause) with `using_clr_extensions`. The exercise:
   a browser (boot and its bar, every cell's output and pictures, the
   exercise, a cell run first, ■ Stop, a new page).
 
+## 6z. TruffleRuby: a JIT in a real Linux (lesson `truffleruby`)
+
+Lesson `truffleruby` (`"engine": "truffleruby"`, `"live": false`, after
+`ruboto`) runs its cells on **TruffleRuby 40.1** - GraalVM's Ruby, with the
+Graal JIT compiler - inside a real **Linux**: [unkernel](https://github.com/pithings/unkernel)
+compiles Linux 7 to WebAssembly and emulates an aarch64 CPU for its
+programs (kwemu, with its own JIT to wasm). TruffleRuby there is the
+unmodified `linux-aarch64` native standalone release. What the lesson shows:
+Linux underneath (`/proc/version`, `uname -m` → aarch64, files in `/tmp`,
+`spawn` and `Process.pid`), the JIT making `fib(20)` go from ~400 ms to
+~2 ms within some 20-30 rounds (the rounds just before get *slower*: the
+compiler shares the one emulated CPU), `fib(25)` staying compiled, blocks vs
+`while` (both compiled, `while` far ahead), deoptimization (`add` hot on
+Integers, then a String). The exercise: `collatz_steps` and
+`longest_collatz(10_000)` (probe `[111, 0, [6171, 261]]`).
+
+- **Not in git.** `tools/vendor_truffleruby.rb` fetches the pins of
+  `tools/truffleruby.json` into `.cache/truffleruby/` (the npm package
+  `unkernel`, TruffleRuby's aarch64 tarball, four Debian 13 arm64 packages
+  from snapshot.debian.org for glibc + the C.utf8 locale - unkernel's base
+  system is busybox, TruffleRuby needs glibc), builds the disk image with
+  `mkfs.erofs` (zstd; `-T0 --all-root` and a fixed UUID make it
+  **reproducible**, and its SHA-256 is pinned too) and puts into
+  `html/assets/truffleruby/`: `unkernel-<version>/` (the SDK's browser
+  files, `.gz` copies of `.wasm`/`.mjs`), `truffleruby-<sha16>.erofs`,
+  `MANIFEST.json` (names those two, and `boot_bytes` for the bar),
+  `NOTICE.md`, `licenses/`. Needs erofs-utils on the deploy host (installed
+  on the Hetzner box 2026-12-07). A new TruffleRuby or unkernel: change the
+  pins, `--pin` (rebuilds and pins the image), commit. `--check`;
+  `--harness` fetches the same release for x86_64 for the harness.
+- **nginx**: `location ^~ /assets/truffleruby/` sends the versioned files
+  `immutable` for a year (the image is read by range requests - blocks of
+  an old image must never meet a new one, hence the hash in the name), only
+  `MANIFEST.json` is `no-cache`. Range requests pass Traefik on the Linode
+  unchanged (checked).
+- **No cross-origin isolation needed**: the site sends no COOP/COEP, so
+  unkernel runs *inline* (`worker: false`) inside our own module Worker
+  (`truffleruby_worker.js`), not in its own SMP workers. It needs JSPI
+  (current Chrome, Edge, Firefox, Safari; `checkSupport()` - otherwise the
+  status line says TruffleRuby could not be loaded).
+- **The worker** boots unkernel's base system with the image as `/dev/wda`
+  (no distro: Debian would add 13 MB), mounts it at `/tr`, links
+  `/lib/ld-linux-aarch64.so.1` to `/tr/glibc/`, writes
+  `truffleruby_kernel.rb` to `/root/kernel.rb` and starts it with
+  `vm.spawn` on pipes (`LD_LIBRARY_PATH`, `LOCPATH`, `LANG=C.UTF-8`).
+  **One TruffleRuby process** for all cells, so compiled code survives from
+  cell to cell. Its protocol (stdin: `RUN <n>` + length-prefixed blocks:
+  the earlier cells, the cell, the probe; `FRESH`; stdout: `key size\n
+  bytes` fields up to `END`): see the kernel's header. Output (puts, warn,
+  a `system`'s child) goes to a file, fds 1 and 2 pointing there during the
+  cell. Measured on the dev box: ready 2.5 s after the lesson opened (74 MB
+  decoded, of it ~4.8 MB gzipped kernel), the fib cell ~8 s, the exercise
+  ~4 s.
+- **■ Stop / 60 s limit = Ctrl-C** (`Subprocess.kill("SIGINT")`): the cell
+  ends with Interrupt, *the variables stay* (unlike IronRuby). Only when no
+  answer comes within 5 s is the worker ended and a new one started
+  (`restarted`: the variables are gone). TruffleRuby itself dying (e.g. out
+  of guest memory, 1 GiB) restarts the process in the same Linux.
+- **main.rb**: `truffleruby?`, `start_truffleruby_run`, `truffleruby_answer`,
+  `show_truffleruby_run` mirror IronRuby's (§6s): cells above go along
+  (`EarlierCells`), answers come as `chunky:truffleruby` events and are
+  shown by `show_picoruby_run`; the exercise's `"probe"` runs in
+  TruffleRuby, its inspect is the CRuby check's `probe`.
+- **Tests**: `test/check_harness.rb` runs every demo cell, the starter,
+  `TRUFFLERUBY_WRONG` and the solutions on a *native x86_64* TruffleRuby of
+  the same release through the same `truffleruby_kernel.rb` (skipped
+  without `--harness`'s download; the 15 s blocks cell makes it ~90 s for
+  all five languages); `test/truffleruby_test.mjs` the lesson in a browser
+  (boot and bar, every cell's output, the JIT really getting faster, the
+  exercise, syntax/runtime errors, a cell run first, ■ Stop keeping the
+  variables, no worker for other lessons).
+- Not offline (§6c) and not in the embed (§6k). The deploy hook publishes
+  `html/assets/truffleruby/` to the Linode (`publish_truffleruby`; skipped
+  while the directory does not exist). The live checkout's
+  `.cache/truffleruby/` was stocked on 2026-12-07.
+- Honest numbers: everything is emulated - an interpreted `fib(20)` round
+  is ~400 ms here, a few ms on a laptop; the lesson says so and shows the
+  ratio, not absolute speed.
+
 ## 6n. Spinel: a compiler in the page (lesson `spinel`)
 
 [Spinel](https://github.com/matz/spinel) is Matz's ahead-of-time compiler:
@@ -3840,6 +3920,9 @@ ruby ../tools/vendor_picoruby_mrblib.rb --check  # the vendored mrblib is unchan
 BASE=http://127.0.0.1:8011/ node pico_lessons_test.mjs de en ja   # the Pico lessons in a browser, ~2 min per language
 BASE=http://127.0.0.1:8011/ node ironruby_test.mjs  # the IronRuby lesson (§6s), ~1 min; needs html/assets/ironruby/
 ruby ../tools/vendor_ironruby.rb --check            # html/assets/ironruby/ is the pinned IronRuby bundle
+BASE=http://127.0.0.1:8011/ node truffleruby_test.mjs  # the TruffleRuby lesson (§6z), ~1 min; needs html/assets/truffleruby/
+ruby ../tools/vendor_truffleruby.rb --check            # html/assets/truffleruby/ is the pinned unkernel + image
+ruby ../tools/vendor_truffleruby.rb --harness          # the x86_64 TruffleRuby check_harness.rb runs the lesson on
 ```
 
 The CRuby harnesses exercise the real `browser_gems.rb` with `File.read`
@@ -3896,6 +3979,7 @@ is rerun to update it:
 | Herb's parser | `html/assets/herb/` | 2 MB | `tools/vendor_herb.rb` | |
 | ruby2d's Ruby | `html/assets/ruby2d/` | 0.2 MB | `tools/vendor_ruby2d.rb` | SHA-256 from rubygems.org |
 | IronRuby (.NET 10 wasm) + QRCoder, Markdig | `html/assets/ironruby/` (not in git, §6s) | 70 MB (20 MB .gz) | `tools/vendor_ironruby.rb` | `tools/vendor_ironruby.rb --check` |
+| unkernel (Linux as wasm) + TruffleRuby disk image | `html/assets/truffleruby/` (not in git, §6z) | 97 MB (about 65 MB over the wire for a start) | `tools/vendor_truffleruby.rb` | `tools/vendor_truffleruby.rb --check` |
 | the gem cache | `html/gems/cache/` | 11 MB | `tools/build_gem_cache.rb` | |
 | TeaVM JRuby + USGS data (not in git) | `html/assets/jruby/` | 37 MB (7 MB over the wire) | `tools/vendor_jruby.rb` | `tools/vendor_jruby.rb --check` |
 | the Swing bonus's jars (not in git) | `html/assets/jruby-swing/` | 38 MB (ranges, ~20 MB fetched) | `tools/vendor_jruby_swing.rb` | `tools/vendor_jruby_swing.rb --check` |

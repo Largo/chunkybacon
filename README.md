@@ -56,7 +56,10 @@ Learn Ruby in your browser — an interactive, notebook-style course in
   [ruby2d](https://www.ruby2d.com) whose code opens a real window on your
   computer too, the other Rubies (JRuby, TruffleRuby, mruby, PicoRuby,
   [IronRuby](https://github.com/Largo/ironruby) on .NET, RubyMotion,
-  DragonRuby and more), a lesson whose cells and IRB run on
+  DragonRuby and more), a lesson on [TruffleRuby](https://github.com/truffleruby/truffleruby)
+  whose cells run in a real Linux in the page ([unkernel](https://github.com/pithings/unkernel):
+  Linux compiled to WebAssembly) - watching its JIT compiler make a method
+  a hundred times faster -, a lesson whose cells and IRB run on
   [PicoRuby.wasm](https://github.com/picoruby/picoruby) instead of CRuby,
   web apps in Ruby with [Funicular](https://github.com/picoruby/funicular)
   (components, state and a virtual DOM; each app runs on PicoRuby.wasm below

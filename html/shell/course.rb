@@ -87,5 +87,8 @@ module ChunkyShell
     # true for a lesson whose cells run on IronRuby (.NET in WebAssembly)
     # instead of CRuby ("engine": "ironruby", the IronRuby lesson: html/ironruby_lab.js)
     def ironruby?(idx) = @lessons[idx][:engine] == "ironruby"
+    # true for the TruffleRuby lesson ("engine": "truffleruby"): its cells
+    # run on TruffleRuby in Linux in WebAssembly (html/truffleruby_lab.js)
+    def truffleruby?(idx) = @lessons[idx][:engine] == "truffleruby"
   end
 end

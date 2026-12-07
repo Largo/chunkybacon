@@ -30,3 +30,10 @@ test/lessons.json
 # names this site's operator (templates: html/*.example.html, README "Legal pages")
 /html/impressum.html
 /html/datenschutz.html
+# TruffleRuby for the browser: unkernel (Linux as WebAssembly) and the
+# TruffleRuby disk image it reads, about 100 MB: put there by
+# tools/vendor_truffleruby.rb from its pins in tools/truffleruby.json on the
+# deploy host, never committed (docs/HANDOVER.md §6z)
+/html/assets/truffleruby/
+/html/assets/truffleruby.new/
+/html/assets/truffleruby.old/

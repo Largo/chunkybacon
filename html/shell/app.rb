@@ -443,6 +443,9 @@ module ChunkyShell
       # IronRuby lesson (html/ironruby_lab.js); its status line is in the
       # lesson's first cell
       JSG.w.ensureIronRuby if @course.ironruby?(idx)
+      # TruffleRuby in Linux (unkernel, ~65 MB) in a Web Worker, only for
+      # the TruffleRuby lesson (html/truffleruby_lab.js)
+      JSG.w.ensureTruffleRuby if @course.truffleruby?(idx)
       @rendered_lesson_id = id
       # a lesson opened from a link is where the learner left off, too (only
       # a change is written: every write reaches a connected folder)
