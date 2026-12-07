@@ -171,6 +171,16 @@
   document.addEventListener("click", function (event) {
     var button = event.target && event.target.closest && event.target.closest(".jruby-swing-start");
     if (!button) return;
+    // CheerpJ's own frames do not load in a cross-origin isolated page (the
+    // TruffleRuby lesson's, ?coi=1, §6z): load the page once more without
+    // it, and start the bonus there
+    if (self.crossOriginIsolated && window.sessionStorage) {
+      var plain = new URL(location.href);
+      plain.searchParams.delete("coi");
+      sessionStorage.setItem("chunkySwingStart", "1");
+      location.replace(plain.href);
+      return;
+    }
     var card = button.closest(".jruby-swing");
     if (!card || card.querySelector("iframe")) return;
     var frame = document.createElement("iframe");
@@ -182,6 +192,17 @@
     button.remove();
     card.appendChild(frame);
   });
+  // ... and here, after that load: start it as soon as the lesson shows it
+  if (window.sessionStorage && sessionStorage.getItem("chunkySwingStart") && window.MutationObserver) {
+    var waiting = new MutationObserver(function () {
+      var start = document.querySelector(".jruby-swing-start");
+      if (!start) return;
+      waiting.disconnect();
+      sessionStorage.removeItem("chunkySwingStart");
+      start.click();
+    });
+    waiting.observe(document.documentElement, { childList: true, subtree: true });
+  }
   // the iframe says how tall its page is: no scroll bar inside the lesson
   window.addEventListener("message", function (event) {
     var data = event.data;

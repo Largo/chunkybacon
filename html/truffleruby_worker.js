@@ -14,6 +14,10 @@
 // probe, earlierFailed: [i, ...], cellMs}.
 const BASE = new URL("assets/truffleruby/", self.location.href);
 const GLIBC = "/tr/glibc";
+// up to 4 CPUs where the page may share memory: TruffleRuby's threads
+// (and its JIT compiler's) then really run in parallel
+const CPUS = self.crossOriginIsolated && typeof SharedArrayBuffer === "function"
+  ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
 const ENV = { LD_LIBRARY_PATH: GLIBC, LOCPATH: `${GLIBC}/locale`, LANG: "C.UTF-8", HOME: "/root" };
 
 let manifest = null;
@@ -76,15 +80,18 @@ async function bytes(n) {
   return out;
 }
 
-// one answer: "<key> <size>\n<bytes>" fields up to "END"
-async function answer() {
+// one answer: "<key> <size>\n<bytes>" fields up to "END"; a "live" field
+// (show_live, while the cell runs) goes to the page at once
+async function answer(id) {
   const fields = {};
   for (;;) {
     const head = await line();
     if (head === "END") return fields;
     const space = head.lastIndexOf(" ");
     const key = head.slice(0, space);
-    fields[key] = decoder.decode(await bytes(Number(head.slice(space + 1))));
+    const value = decoder.decode(await bytes(Number(head.slice(space + 1))));
+    if (key === "live") postMessage({ id, live: value });
+    else fields[key] = value;
   }
 }
 
@@ -114,7 +121,10 @@ async function boot() {
   vm = await createKernel({
     disks: [await openHttpDisk(new URL(manifest.image, BASE).href, { persist: false })],
     memoryMiB: 1024,
-    network: false
+    network: false,
+    // several CPUs (unkernel's SMP kernel, one thread each) need shared
+    // memory, i.e. a cross-origin isolated page; otherwise one CPU
+    cpus: CPUS
   });
   vm.onOutput(() => {});
   const setup = await vm.exec("sh", ["-c",
@@ -144,8 +154,9 @@ async function handle(msg) {
     return { id: msg.id, status: "fresh" };
   }
   const earlier = msg.earlier || [];
-  await send([encoder.encode(`RUN ${earlier.length}\n`), ...earlier.map(block), block(msg.code), block(msg.probe || "")]);
-  const f = await answer();
+  const lang = /^[a-z]{2}$/.test(msg.lang || "") ? ` ${msg.lang}` : "";
+  await send([encoder.encode(`RUN ${earlier.length}${lang}\n`), ...earlier.map(block), block(msg.code), block(msg.probe || "")]);
+  const f = await answer(msg.id);
   return {
     id: msg.id, status: f.status, output: f.output || "", inspect: f.inspect || "",
     errorClass: f.errorClass || "", line: Number(f.line) || 0, message: f.message || "",
@@ -188,7 +199,8 @@ self.onmessage = (event) => {
     await boot();
     ready = true;
     const probe = await handle({ id: 0, kind: "run", code: "RUBY_DESCRIPTION", earlier: [], probe: "" });
-    postMessage({ ready: true, version: JSON.parse(probe.inspect || "\"\""), bootMs: performance.now() - t0, bytes: done });
+    postMessage({ ready: true, version: JSON.parse(probe.inspect || "\"\""), bootMs: performance.now() - t0, bytes: done,
+                 cpus: (vm.stats && vm.stats().cpus) || CPUS });
     pump();
   } catch (e) {
     postMessage({ failed: String((e && e.message) || e) });

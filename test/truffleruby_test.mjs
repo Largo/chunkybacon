@@ -73,7 +73,7 @@ check('...which says what it loads', /Linux|TruffleRuby/.test(bar.text));
 await page.waitForFunction(() => window.chunkyTruffleRuby.ready, null, { timeout: 180000 });
 timings.boot = Date.now() - bootStarted;
 const ready = await page.textContent('.truffleruby-status');
-check('TruffleRuby is ready, says the status line', ready.includes('TruffleRuby ist bereit') && ready.includes('aarch64-linux'));
+check('TruffleRuby is ready, says the status line, with its processors', ready.includes('TruffleRuby ist bereit') && ready.includes('aarch64-linux') && /Prozessoren: \d/.test(ready));
 check('...and the bar is gone', await page.evaluate(() => document.querySelector('.truffleruby-status progress').hidden));
 
 const cells = await codeCells(page);
@@ -95,10 +95,21 @@ check('...in Linux on an emulated ARM CPU', where.includes('Linux version') && w
 const linux = await timed('linux', await cellWith('spawn('));
 check('files and processes: wc, a child shell, its parent is TruffleRuby', linux.includes('3 /tmp/speck.txt') && /Ich bin Prozess \d+, mein Elternprozess ist (\d+)[\s\S]*Prozess \1/.test(linux));
 check('...and the tools next to the running Ruby', linux.includes('"gem"') && linux.includes('"truffleruby"'));
-const jit = await timed('jit', await cellWith('def fib'));
-const rounds = [...jit.matchAll(/Runde +\d+: +([\d.]+) ms/g)].map(m => Number(m[1]));
-check(`the JIT makes fib(20) fast: ${rounds[0]} ms -> ${rounds.at(-1)} ms in ${rounds.length} rounds`,
-  rounds.length >= 3 && rounds.at(-1) < 20 && rounds[0] > 5 * rounds.at(-1));
+// the live display: show_rounds updates a card below the cell while it runs
+const jitIdx = await cellWith('def fib');
+const seen = [];
+const watching = setInterval(async () => {
+  try { seen.push(await page.evaluate(i => { const c = document.querySelector(`#cell-out-${i} .tr-live`); return c ? c.textContent : ''; }, jitIdx)); } catch (e) {}
+}, 300);
+const jit = await timed('jit', jitIdx);
+clearInterval(watching);
+const live = seen.filter(Boolean);
+check(`the live card is there while the JIT cell runs, and changes (${new Set(live).size} states)`, live.length >= 2 && new Set(live).size >= 2);
+check('...and stays after it, with the speed-up', await page.evaluate(i => /schneller[\s\S]*\d×/.test(document.querySelector(`#cell-out-${i} .tr-live`)?.textContent || ''), jitIdx));
+const first = Number((jit.match(/Runde 1: ([\d.]+) ms/) || [])[1]);
+const lastMatch = [...jit.matchAll(/Runde (\d+): ([\d.]+) ms/g)].at(-1);
+check(`the JIT makes fib(20) fast: ${first} ms -> ${lastMatch && lastMatch[2]} ms in ${lastMatch && lastMatch[1]} rounds`,
+  lastMatch && Number(lastMatch[1]) >= 3 && Number(lastMatch[2]) < 20 && first > 5 * Number(lastMatch[2]));
 const fib25 = await timed('fib25', await cellWith('fib(25)'));
 const fib25ms = Number((fib25.match(/=> ([\d.]+)/) || [])[1]);
 check(`...and it stays compiled: fib(25) in ${fib25ms} ms (interpreted it is over a second)`, fib25ms > 0 && fib25ms < 600);
@@ -107,8 +118,13 @@ check('each and while, measured for 15 s', /\d+ Runden in 15 Sekunden/.test(bloc
 const deopt = await timed('deopt', await cellWith('def plus'));
 check('deoptimization: still correct for strings, arrays, rationals', deopt.includes('"Chunky Bacon"') && deopt.includes('[1, 2, 3]') && deopt.includes('2.5'));
 
-const threads = await timed('threads', await cellWith('CLOCK_PROCESS_CPUTIME_ID'));
-check('threads: 4 of them ran, and the one emulated CPU says 1 core busy', /4 Threads: [\d.]+ s/.test(threads) && /Kerne beschäftigt: [\d.]+ von 1\b/.test(threads));
+const threads = await timed('threads', await cellWith('watch_threads'));
+const cpus = await page.evaluate(() => window.chunkyTruffleRuby.cpus);
+const busy = Number((threads.match(/Kerne beschäftigt: ([\d.]+) von (\d+)/) || [])[1]);
+check(`threads: 4 ran on ${cpus} CPU(s), ${busy} cores busy (isolated: ${await page.evaluate(() => self.crossOriginIsolated)})`,
+  /4 Threads: [\d.]+ s/.test(threads) && threads.includes(`von ${cpus}`) && (cpus === 1 ? busy <= 1.2 : busy > 1.5));
+check('...with a bar per thread in the live card', await page.evaluate(() => document.querySelectorAll('.tr-live .tr-row').length) >= 4 &&
+  /JSON\.parse #1[\s\S]*30\/30/.test(threads + await page.evaluate(() => [...document.querySelectorAll('.tr-live')].map(c => c.textContent).join(' '))));
 
 // ---------- the exercise ----------
 const ex = Number(await page.getAttribute('.cell.exercise .run-cell', 'data-idx'));

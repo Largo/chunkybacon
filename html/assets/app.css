@@ -1585,6 +1585,30 @@ kbd {
 .truffleruby-status[data-state="boot"] .truffleruby-status-text::before { content: "⏳ " / ""; }
 .truffleruby-status[data-state="ready"] .truffleruby-status-text::before { content: "✅ " / ""; }
 .truffleruby-status[data-state="failed"] { color: #b3261e; }
+/* show_live in the TruffleRuby lesson (truffleruby_lab.js): figures as chips
+   and one bar per row, updated while the cell runs. Label, bar and figure
+   side by side; on a narrow screen the label goes above its bar. */
+.tr-live { margin: 0.5rem 0; padding: 0.7rem 0.8rem; border-radius: 0.6rem; background: #1d1f27; color: #e9e6df;
+  font: 0.85rem/1.3 system-ui, sans-serif; max-width: 100%; box-sizing: border-box; }
+.tr-title { font-weight: 700; margin-bottom: 0.45rem; }
+.tr-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+.tr-stat { display: flex; flex-direction: column; padding: 0.3rem 0.6rem; border-radius: 0.45rem; background: #2b2e3a; min-width: 5.5rem; }
+.tr-stat span { font-size: 0.72rem; opacity: 0.75; }
+.tr-stat strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.tr-rows { display: grid; gap: 0.3rem; }
+.tr-row { display: grid; grid-template-columns: minmax(4.5rem, 9rem) 1fr minmax(3.5rem, auto); align-items: center; gap: 0.5rem; }
+.tr-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-text { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tr-bar { height: 0.7rem; border-radius: 0.35rem; background: #2b2e3a; overflow: hidden; }
+.tr-bar > span { display: block; height: 100%; border-radius: 0.35rem; background: #e2231a; transition: width 0.15s linear; }
+.tr-row[data-kind="c"] .tr-bar > span { background: #4fb3a9; }
+.tr-row[data-kind="ruby"] .tr-bar > span { background: #e2231a; }
+.tr-row[data-kind="fast"] .tr-bar > span { background: #7bc96f; }
+@media (max-width: 30rem) {
+  .tr-row { grid-template-columns: 1fr auto; row-gap: 0.15rem; }
+  .tr-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-bar > span { transition: none; } }
 /* show_pdf: the browser's own PDF viewer, about one page tall */
 .cell-pdf {
   display: block;

@@ -159,6 +159,13 @@ class ChunkyServer < Roda
   # search engine reads the lesson without running the course; the shell
   # draws both again when it starts.
   def page(lang = nil, id = nil)
+    # cross-origin isolated on demand, as nginx does (nginx/default.conf):
+    # ?coi=1, or the TruffleRuby lesson itself - shared memory for its
+    # several CPUs (HANDOVER §6z); every other page gets no such header
+    if request.params["coi"] == "1" || id == "truffleruby"
+      response["cross-origin-opener-policy"] = "same-origin"
+      response["cross-origin-embedder-policy"] = "credentialless"
+    end
     course = self.class.course
     base = base_path
     html = File.read(INDEX, encoding: "UTF-8")
