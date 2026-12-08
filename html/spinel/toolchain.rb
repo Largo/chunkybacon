@@ -79,11 +79,25 @@ module SpinelBuild
   # or "error <the first message>"
   def verdict(code, stderr)
     return "ok" if code == 0
-    return "more" if stderr.include?("unexpected end-of-input") || stderr.include?("meets end of file")
+
+    # the messages only: Prism's report also shows the source lines ("> 1 | ..."),
+    # and a comment or string there must not count as the end of the input
+    messages = stderr.split("\n").reject { |line| source_line?(line) }.join("\n")
+    return "more" if messages.include?("unexpected end-of-input") || messages.include?("meets end of file")
 
     first = stderr.split("\n").map(&:strip).find { |line| line.start_with?("/work/main.rb:") }
     first = first_syntax_error(first, stderr) if first&.end_with?("syntax errors found") || first&.end_with?("syntax error found")
     "error #{first ? first.sub("/work/main.rb:", "(irb):") : tidy(stderr)}"
+  end
+
+  # a source line of Prism's report: "> 4 | code" or "  3 | code" (no
+  # Regexp: this runs in PicoRuby too, whose regexps are JavaScript's)
+  def source_line?(line)
+    rest = line.strip
+    rest = rest[1, rest.length].strip if rest.start_with?(">")
+    digits = 0
+    digits += 1 while digits < rest.length && "0123456789".include?(rest[digits])
+    digits > 0 && rest[digits, 2] == " |"
   end
 
   # Spinel reports a syntax error as Prism formats it: "main.rb:4: syntax
