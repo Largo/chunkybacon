@@ -66,6 +66,10 @@ module ChunkyShell
     # true, lesson 45: the page compiles the cell's code, spinel.rb runs it)
     def spinel?(idx) = @lessons[idx][:spinel] == true
 
+    # true for a lesson whose every cell is a program for Fluxpinel
+    # ("fluxpinel": true, lesson `fluxpinel`: shell/spinel.rb runs it)
+    def fluxpinel?(idx) = @lessons[idx][:fluxpinel] == true
+
     # true for a lesson whose cells run on PicoRuby.wasm instead of CRuby
     # ("engine": "picoruby", the PicoRuby lesson: html/picoruby_lab.js)
     def picoruby?(idx) = @lessons[idx][:engine] == "picoruby"

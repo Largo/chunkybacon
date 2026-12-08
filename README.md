@@ -69,7 +69,8 @@ Learn Ruby in your browser — an interactive, notebook-style course in
   Ruby on a simulated Raspberry Pi Pico 2 W (LEDs, buttons, sensors, a
   robot, an e-paper display, Wi-Fi and Bluetooth, then a real board),
   Ruby compiled ahead of time by Matz's [Spinel](https://github.com/matz/spinel)
-  - to C, then to WebAssembly, in the browser - Swiss QR-bills written with
+  - to C, then to WebAssembly, in the browser - and interpreted on Spinel's
+  runtime by HASUMI Hitoshi's Fluxpinel (`eval`, `define_method`, plugins), Swiss QR-bills written with
   [qr-bills](https://github.com/damoiser/qr-bills) into a PDF and read back
   from it with [swiss_qr](https://github.com/largo/swiss_qr) and
   [qr_reader](https://github.com/largo/qr_reader), and a project track that
@@ -251,12 +252,18 @@ Learn Ruby in your browser — an interactive, notebook-style course in
   the cell - with the time of each step, the C to read, the module to
   download (`wasmtime run -W exceptions=y main.wasm`), and CRuby's output
   of the same code beside it, as the oracle `spin test` takes too.
-  What an AOT compiler cannot do (`eval` of a String, `method_missing`)
-  is refused with the line. `show_spinel_irb` is IRB on it: every line
+  What an AOT compiler cannot do (`eval` of a String, `define_method` with
+  a computed name) is refused with the line. `show_spinel_irb` is IRB on it: every line
   compiled with the ones before into a program of its own and run from
   the start, only the new line's output shown (lesson `spinel`, about 27 MB,
   loaded when it opens). Not in git: the deploy builds it
   (`tools/build_spinel.rb`, pinned in `tools/spinel.json`).
+- **An interpreter on Spinel's runtime**: in lesson `fluxpinel` every cell
+  runs on [Fluxpinel](https://github.com/matz/spinel/tree/master/fluxpinel),
+  HASUMI Hitoshi's Ruby interpreter that shares Spinel's runtime (the
+  directory `fluxpinel/` of Spinel's repository), built for WebAssembly
+  with the same pin (`fluxpinel.wasm`, about 1.6 MB gzipped with its Ruby
+  libraries) and run in a worker, CRuby's output beside it.
 - **A Pico on the page**: the hardware lessons run on PicoRuby.wasm with
   PicoRuby's own GPIO, PWM, ADC, I2C, SPI and `Net::HTTP` code over a
   simulated board, drawn below the cell as a Pico 2 W on a breadboard with
@@ -415,10 +422,12 @@ rebuild an already-clean scene as bare defaults.
 docker compose up -d      # serves on port 8011
 ```
 
-Lesson `spinel` (Spinel) needs its build in `html/assets/spinel/`, which is not
-in git: `ruby tools/build_spinel.rb` (Ruby 3.3+, no C compiler and no
-Node: clang is WebAssembly, run through the wasmtime gem; a few minutes
-the first time, afterwards a no-op until `tools/spinel.json` changes).
+Lessons `spinel` (Spinel) and `fluxpinel` need their build in
+`html/assets/spinel/`, which is not in git: `ruby tools/build_spinel.rb`
+(Ruby 3.3+; clang is WebAssembly, run through the wasmtime gem, no Node;
+git, a C compiler and make for Fluxpinel's native half, which generates C
+its source includes; a few minutes the first time, afterwards a no-op
+until `tools/spinel.json` or the tools change).
 
 Or any static file server over `html/` (the rubygems proxy then needs
 nginx, see `nginx/default.conf`). Lessons then live at `/index.html#methoden`.

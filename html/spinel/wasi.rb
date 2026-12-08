@@ -711,8 +711,17 @@ module SpinelWasi
       SUCCESS
     end
 
-    # no links: readlink("/proc/self/exe") fails, and the compiler takes argv[0]
-    def path_readlink(*) = EINVAL
+    # No links: readlink("/proc/self/exe") fails, and the compiler takes
+    # argv[0]. A path that is not there is ENOENT, not EINVAL: wasi-libc's
+    # realpath() (musl's) reads EINVAL as "a file, no link" and answers the
+    # path - Fluxpinel's require takes that for "the file exists".
+    def path_readlink(dirfd, ptr, len, _buf, _buf_len, _n_ptr)
+      node, _path, from = resolve(dirfd, ptr, len)
+      return EBADF unless from
+      return ENOENT unless node
+
+      EINVAL
+    end
   end
 
   # the calls the module may make, and their number of arguments

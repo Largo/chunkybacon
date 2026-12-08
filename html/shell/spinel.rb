@@ -9,6 +9,11 @@
 # when its time is up. The kernel reaches this through two window functions,
 # with plain strings: chunkySpinelMount(id, source, output, error, ms) and
 # chunkySpinelIrb(id), id being the element it put below the cell.
+#
+# The lesson `fluxpinel` uses the run worker alone: chunkyFluxpinelMount(id,
+# source, output, error, ms) has a worker run the code on Fluxpinel, the
+# interpreter on Spinel's runtime (spinel/run_worker.rb fetches
+# fluxpinel.wasm), and shows its output beside CRuby's - no compiler.
 module ChunkyShell
   # IRB on a compiler. A compiled program has no eval: every input is
   # compiled together with the inputs before it into a program of its own and
@@ -106,6 +111,11 @@ module ChunkyShell
         nil
       end
       window["chunkySpinelIrb"] = JS.generic_callbacks[:chunkySpinelIrb]
+      JS::Object.register_callback("chunkyFluxpinelMount") do |id, source, output, error, ms|
+        ui.guard("fluxpinel") { ui.mount_flux(id, source, output, error, ms) }
+        nil
+      end
+      window["chunkyFluxpinelMount"] = JS.generic_callbacks[:chunkyFluxpinelMount]
       self
     end
 
@@ -266,7 +276,9 @@ module ChunkyShell
 
     # Runs a module in a worker of its own; the block gets {"code", "stdout",
     # "stderr", "ms", "stopped", "crashed"}. out.call(fd, text) as it prints.
-    def run(wasm, alive, out = nil, &done)
+    # job: what the worker gets ({"wasm", "stdin"}, or {"flux", "source"}:
+    # Fluxpinel, which says loaded.call(ms, version) before it runs)
+    def run(job, alive, out = nil, loaded = nil, &done)
       runner = worker("run")
       started = now
       printed = { 1 => [], 2 => [] }
@@ -287,7 +299,9 @@ module ChunkyShell
           data = event[:data]
           type = data[:type].to_s
           if type == "up"
-            runner.postMessage(message("wasm" => wasm, "stdin" => ""))
+            runner.postMessage(message(job))
+          elsif type == "loaded"
+            loaded.call(data[:ms], data[:version].to_s) if loaded
           elsif type == "out"
             fd = data[:fd]
             printed[fd == 1 ? 1 : 2] << data[:text].to_s
@@ -418,7 +432,7 @@ module ChunkyShell
       ui = self
       wasm = built["wasm"]
       printer = ->(fd, text) { out.appendChild(JSG.d.createTextNode(text)) if fd == 1 }
-      run(wasm, widget["alive"], printer) do |ran|
+      run({ "wasm" => wasm, "stdin" => "" }, widget["alive"], printer) do |ran|
         ui.guard("spinel") { ui.ran(widget, running, out, wasm, ran) }
       end
     end
@@ -443,6 +457,77 @@ module ChunkyShell
       link.setAttribute("download", "main.wasm")
       link.title = t("spinelDownloadTitle")
       widget["box"].appendChild(link)
+      compare(widget, ran)
+    end
+
+    # ---------- a program on Fluxpinel (fluxpinel(code)) ----------
+
+    def mount_flux(id, source, cruby_output, cruby_error, cruby_ms)
+      node = el(id.to_s)
+      return if node.nil?
+
+      program = { "source" => source.to_s, "output" => cruby_output.to_s, "error" => cruby_error.to_s,
+                  "ms" => cruby_ms.to_s.to_f }
+      box = tag("section", "spinel-box flux-box")
+      box.setAttribute("aria-label", t("fluxTitle"))
+      head = tag("div", "spinel-head")
+      head.appendChild(tag("span", "spinel-name", "Fluxpinel"))
+      version = tag("span", "spinel-version")
+      head.appendChild(version)
+      box.appendChild(head)
+      steps = tag("ol", "spinel-steps")
+      box.appendChild(steps)
+      status = tag("p", "spinel-status")
+      status.setAttribute("role", "status")
+      box.appendChild(status)
+      out = tag("pre", "spinel-out cell-stdout")
+      box.appendChild(out)
+      node.appendChild(box)
+      alive = -> { JSG.truthy?(node.isConnected) }
+      widget = { "node" => node, "box" => box, "steps" => steps, "status" => status, "version" => version,
+                 "program" => program, "alive" => alive }
+      loading = step(widget, t("fluxLoad"))
+      status.textContent = "#{t("fluxLoad")} …"
+      ui = self
+      loaded = lambda do |ms, text|
+        ui.guard("fluxpinel") do
+          next unless alive.call
+
+          ui.done(loading, ms)
+          version.textContent = text
+          widget["running"] = ui.step(widget, ui.t("fluxRun"))
+          status.textContent = "#{ui.t("fluxRun")} …"
+        end
+      end
+      printer = ->(fd, text) { out.appendChild(JSG.d.createTextNode(text)) if fd == 1 }
+      run({ "flux" => true, "source" => program["source"] }, alive, printer, loaded) do |ran|
+        ui.guard("fluxpinel") { ui.flux_ran(widget, loading, out, ran) }
+      end
+    end
+
+    def flux_ran(widget, loading, out, ran)
+      return unless widget["alive"].call
+
+      out.remove if out.textContent.to_s.empty?
+      running = widget["running"]
+      if running.nil?
+        # it ended before Fluxpinel was there: the loading failed
+        done(loading, nil, false)
+        text = JSG.w.navigator.onLine == false ? t("fluxOffline") : t("fluxFailed", ran["crashed"] || t("spinelStopped", RUN_LIMIT))
+        widget["status"].textContent = text
+        problem(widget, text)
+        return
+      end
+      done(running, ran["ms"], ran["code"] == 0)
+      if ran["stopped"]
+        problem(widget, t("spinelStopped", RUN_LIMIT))
+      elsif ran["crashed"]
+        problem(widget, t("spinelCrashed", ran["crashed"]))
+      elsif ran["code"] != 0
+        problem(widget, t("spinelExit", ran["code"]), ran["stderr"])
+      elsif !ran["stderr"].empty?
+        problem(widget, t("fluxStderr"), ran["stderr"])
+      end
       compare(widget, ran)
     end
 
@@ -600,7 +685,7 @@ module ChunkyShell
       end
 
       ui = self
-      run(built["wasm"], irb["alive"]) do |ran|
+      run({ "wasm" => built["wasm"], "stdin" => "" }, irb["alive"]) do |ran|
         ui.guard("spinel irb") do
           result = if ran["stopped"] then { "ok" => false, "messages" => ui.t("spinelStopped", RUN_LIMIT) }
                    elsif ran["crashed"] then { "ok" => false, "messages" => ui.t("spinelCrashed", ran["crashed"]) }

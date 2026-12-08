@@ -17,10 +17,11 @@
 # runs it as it is.
 module ChunkySpinel
   # what spinel(...) answers: the program and how CRuby ran it
-  Program = Struct.new(:source, :output, :error, :ms) do
+  # engine: nil for Spinel, :fluxpinel for fluxpinel(code)
+  Program = Struct.new(:source, :output, :error, :ms, :engine) do
     def ok? = error.nil?
 
-    def inspect = "#<Spinel::Program #{source.lines.size} lines>"
+    def inspect = "#<#{engine == :fluxpinel ? "Fluxpinel" : "Spinel"}::Program #{source.lines.size} lines>"
     alias_method :to_s, :inspect
   end
 
@@ -30,15 +31,16 @@ module ChunkySpinel
   # program, so ▶ hands it to spinel(...) as a String - no heredoc to write.
   # The IRB cell stays as it is, and a cell that already calls spinel
   # itself (the older form) is not wrapped twice.
-  def cell_source(code)
-    return code if code.match?(/\A\s*show_spinel_irb\s*\z/) || code.match?(/\bspinel\s*(<<|\()/)
+  # A lesson with "fluxpinel": true does the same with fluxpinel(...).
+  def cell_source(code, engine = :spinel)
+    return code if code.match?(/\A\s*show_spinel_irb\s*\z/) || code.match?(/\b(spinel|fluxpinel)\s*(<<|\()/)
 
-    "spinel(#{code.inspect})"
+    "#{engine}(#{code.inspect})"
   end
 
   # CRuby runs the program in a scope of its own, its output captured
-  def oracle(source, file: "(spinel)")
-    raise ArgumentError, "spinel takes the program as a String: spinel <<~RUBY ... RUBY" unless source.is_a?(String)
+  def oracle(source, file: "(spinel)", engine: nil)
+    raise ArgumentError, "#{engine || :spinel} takes the program as a String: #{engine || :spinel} <<~RUBY ... RUBY" unless source.is_a?(String)
 
     scope = defined?(TopLevel) ? TopLevel.binding(file) : TOPLEVEL_BINDING.dup
     old_stdout = $stdout
@@ -56,7 +58,7 @@ module ChunkySpinel
       $stdout = old_stdout
     end
     ms = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000
-    Program.new(source, output, error, ms)
+    Program.new(source, output, error, ms, engine)
   end
 end
 
@@ -68,6 +70,15 @@ module Kernel
   # error, ms). Without the page (a test) it is just that run.
   def spinel(source)
     program = ChunkySpinel.oracle(source)
+    ChunkyApp.instance.add_spinel(program) if defined?(ChunkyApp) && ChunkyApp.respond_to?(:instance)
+    program
+  end
+
+  # Hands +source+ to Fluxpinel, the interpreter on Spinel's runtime (lesson
+  # `fluxpinel`): the page runs it below the cell in fluxpinel.wasm, CRuby
+  # here as for spinel(...); answers that run (a ChunkySpinel::Program).
+  def fluxpinel(source)
+    program = ChunkySpinel.oracle(source, file: "(fluxpinel)", engine: :fluxpinel)
     ChunkyApp.instance.add_spinel(program) if defined?(ChunkyApp) && ChunkyApp.respond_to?(:instance)
     program
   end

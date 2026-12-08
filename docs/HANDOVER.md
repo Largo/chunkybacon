@@ -123,7 +123,8 @@ html/
   assets/pico/          prremote-sequence.svg (lesson pico-deploy); assets/data/pico/: canned
                         HTTP answers and the camera's two pictures (tools/make_pico_fixtures.rb)
   assets/herb/          Herb's parser as WebAssembly + 3 files of @ruby/prism (tools/vendor_herb.rb)
-  spinel.rb             spinel(code), show_spinel_irb: CRuby's run of the program (the oracle), on the kernel (§6n)
+  spinel.rb             spinel(code), show_spinel_irb: CRuby's run of the program (the oracle), on the kernel (§6n);
+                        fluxpinel(code) the same for lesson `fluxpinel` (§6n2)
   shell/spinel.rb       their widgets below the cell and IRB on Spinel, in the shell (PicoRuby) (§6n)
   spinel/               the Spinel lesson's workers, Ruby on PicoRuby.wasm too: boot.js (the one JS file:
                         PicoRuby in a worker), manifest.txt, wasi.rb (a WASI host), toolchain.rb
@@ -183,6 +184,8 @@ tools/build_box_font.rb    html/assets/fonts/chunky-box-drawing.woff, box drawin
 tools/vendor_herb.rb       Herb's WebAssembly parser into html/assets/herb/ (§6j)
 tools/vendor_ruby2d.rb     ruby2d's Ruby files into html/assets/ruby2d/ruby2d.rb, the .gem checked against rubygems.org's SHA-256 (§6l)
 tools/build_spinel.rb     Spinel + clang as WebAssembly into html/assets/spinel/, pinned in tools/spinel.json (§6n)
+tools/build_fluxpinel.rb  loaded by it: Fluxpinel (native half + wasm) into the same folder (§6n2)
+tools/bench/fluxpinel_logq.rb  logq natively: CRuby / YJIT / ZJIT / Spinel + Fluxpinel, the lesson's numbers (§6n2)
 tools/after_deploy.sh      what the host's deploy hook runs after the checkout moved: the Spinel build,
                            the JRuby lesson's files (§1)
 tools/vendor_jruby.rb      TeaVM JRuby + the USGS data (tools/jruby-data/) into html/assets/jruby/, pinned
@@ -494,6 +497,7 @@ check plays `games`, in `game.rb`, §6),
 `show_browser(app, path)` + `mock_get`, `mock_post`, `show_irb`, `show_files`, `show_three(scene, camera, orbit:, &animate)`,
 `show_shoes { ... }`, `show_letter(boxes:) { |digits| ... }` (§6e),
 `spinel(code)` / `show_spinel_irb` (Spinel, in `spinel.rb`, §6n; in a lesson with `"spinel": true` every cell is run as `spinel(its code)` - `ChunkySpinel.cell_source`, `Course#spinel?`),
+`fluxpinel(code)` (Fluxpinel, §6n2; `"fluxpinel": true`, `Course#fluxpinel?`),
 `download_file(data, name)`, `show_pdf(pdf)` (a file
 name, PDF bytes, a Prawn or HexaPDF document), `show_audio(sound, rate:)`
 (WAV bytes, a file name or an Array of samples, §6), `run_tests` (Minitest), `run_specs` (RSpec: after `install_gem "rspec-core"` and `"rspec-expectations"`, runs the `RSpec.describe` groups defined so far, prints RSpec's report and `RSpec.reset`s, so a second ▶ starts fresh; options as for the rspec command, `run_specs "--format", "documentation"`);
@@ -3510,7 +3514,7 @@ cell: plain Ruby ("spinel": true)       (main.rb wraps it: spinel(code) -> spine
   `define_method` with a computed name, `ObjectSpace`, ...) is refused
   with the line, and the widget then shows what CRuby made of the code.
   (`method_missing` was refused up to 9d197f2; since ed262c0 Spinel
-  dispatches to it - the lesson's prose still lists it as refused.)
+  dispatches to it where its analysis knows the receiver.)
   `docs/limitations.md` in Spinel's repository is the full list.
   Integers overflow fast at 32 bits: `x += 1 while true` is a `RangeError`
   within milliseconds, not an endless loop. CRuby's run of a cell has no
@@ -3544,6 +3548,102 @@ cell: plain Ruby ("spinel": true)       (main.rb wraps it: spinel(code) -> spine
 - **Ideas not done**: a precompiled header of `spinel_rt.h` for clang
   (about half of a compile is parsing it, by a rough measurement); caching
   the module of an unchanged program; `gets` through a prompt.
+
+## 6n2. Fluxpinel: an interpreter on Spinel's runtime (lesson `fluxpinel`)
+
+[Fluxpinel](https://github.com/matz/spinel/tree/master/fluxpinel) (HASUMI
+Hitoshi; since 2026-12-07 the directory `fluxpinel/` of Spinel's
+repository, hasumikin/fluxpinel is archived) is a tree-walking Ruby
+interpreter over Prism's AST that uses Spinel's runtime for values, heap,
+GC and exceptions - `eval`, `define_method` with computed names,
+`method_missing`, plugins. Lesson `fluxpinel` (right after `spinel`,
+`"fluxpinel": true`) runs every cell on it in the page, CRuby beside it:
+
+```
+cell: plain Ruby ("fluxpinel": true)     (main.rb: fluxpinel(code) -> spinel.rb)
+  CRuby runs it first (ChunkySpinel.oracle, engine :fluxpinel): result.output, the check's
+  -> chunkyFluxpinelMount(id, source, output, error, ms)   (shell/spinel.rb, SpinelUI#mount_flux)
+       spinel/boot.js?role=run (a worker per run, stopped after 10 s):
+         manifest.json -> <stamp>/fluxpinel.wasm (compiled there, sync XHR) and
+         fluxpinel-files.tar at /flux/, the code at /work/main.rb
+         -> {type: "loaded", ms, version}; `ruby /work/main.rb`; stdout streamed  ~35 ms
+```
+
+- **The build** is part of Spinel's (`tools/build_spinel.rb` requires
+  `tools/build_fluxpinel.rb`; the stamp hashes both, `--check` covers both,
+  `current_stamp` wants spinel.wasm and fluxpinel.wasm). Same pin, the
+  Spinel commit in `tools/spinel.json`. It is a **native + wasm build**:
+  1. native, with the host's git, cc, make and Ruby (the Hetzner host has
+     them, so has the ruby:4.0 image): a git checkout of the commit in
+     `.cache/spinel/fluxpinel/spinel/` (GitHub's tarball has no
+     `fluxpinel/`: `.gitattributes` export-ignore), `make lib/libspinel_rt.a`
+     (~20 s), then in `fluxpinel/` `make FFI=0 THREADS=0` of the generated
+     files main.c includes: `bop_gen_out.c` (bop_gen, a C program),
+     `off.flags` (tools/bop_report.rb compiles and links every wrapper
+     against the native runtime and turns off what fails), `prelude.inc`,
+     `responds.inc`, `gem_dirs.h`; `tools/engine_flags.rb` gives
+     RUBY_VERSION & co. from Spinel's source. ~30 s, skipped while
+     `build/page.key` (commit + patches) matches. ~240 MB in `.cache`.
+  2. wasm, in the same clang worker pool as Spinel's objects (cached the
+     same way, `objects/fx-*.o`): `fx/src/main.c` (the whole interpreter,
+     one translation unit) with the Makefile's flags for FFI=0 THREADS=0,
+     INT_OVERFLOW=PROMOTE (Bignums as in CRuby), `FX_*_DIR` = `/flux/...`,
+     no `FX_KIT_CONF` (no cc in the page: `xpin build` says "no build
+     kit"); all of prism without `PRISM_FLAGS` (Fluxpinel uses the
+     serializer the page's Spinel leaves out); `FX_PAGE_H` (POSIX
+     constants wasi-libc lacks), `TERMIOS_H`, `STUBS_C` (tcgetattr ...,
+     crypt, getpgid/getpgrp/getsid/setsid/pause: ENOTTY/ENOSYS); linked
+     with the page's `libspinel_rt.a`, `--fatal-warnings`.
+  Output beside spinel.wasm: `fluxpinel.wasm` (3.5 MB, 1.1 MB gz),
+  `fluxpinel-files.tar` (Fluxpinel's `lib/`, Spinel's `builtins/` and
+  `packages/*/**/*.rb` without tests; 2.2 MB, 0.5 MB gz),
+  `LICENSE-fluxpinel.txt`; NOTICE.md has a row. The first build of
+  Fluxpinel here took about a minute and a half with Spinel's objects
+  cached; a rebuild after a change of the tools alone takes seconds.
+- **The upstream bug** (`BuildFluxpinel::PATCHES`, anchored, skipped once
+  upstream has the replacement, an error when the anchor is gone): at
+  ed262c0 `make THREADS=0` does not compile - `fx_lock_slice` and its call
+  in `fx_poll` (src/fx_tu.c), `fx_sig_defaults_threaded()` (src/fiber.c)
+  and the signal-watch thread in src/walk.c use the threaded runtime's
+  locks and threads outside `#ifdef SP_THREADS`. The patch puts them
+  inside. Not reported upstream yet.
+- **The page** reuses Spinel's run worker: `run_worker.rb` takes `{flux:
+  true, source}`, fetches the manifest (revalidated), the module and the tar
+  (cached by the browser: a stamp folder never changes), compiles the
+  module synchronously (a worker may), mounts the tar, posts `loaded`, runs.
+  `SpinelUI#run(job, alive, out, loaded)` is shared with Spinel's runs
+  (a `{"wasm", "stdin"}` job there). The widget (`mount_flux`, `flux_ran`):
+  two steps (load ~65-100 ms with a warm cache, run), stdout streamed, a
+  non-zero exit shows stderr (Fluxpinel's own message: `main.rb:1:in
+  'Object#greet': ...`), stderr with exit 0 under `ui.fluxStderr`, then
+  `compare` (CRuby's output, as for Spinel). Strings `ui.flux*`. The
+  shell does not start Spinel's compiler for this lesson (`app.rb`).
+  wasi.rb change it needed: `path_readlink` answers ENOENT for a path
+  that does not exist (EINVAL only for one that does) - wasi-libc's
+  `realpath()` took EINVAL for "a file" and Fluxpinel's `require` then
+  "found" `/flux/lib/<name>.rb` before looking in the packages.
+- **Limits**: no threads (THREADS=0), no FFI: a package with C (`json`,
+  `set`, `date`, `strscan`, `stringio`, `digest`, ...) stops the program
+  with "unsupported native_lib/native_func in a build with no FFI" (exit
+  2, not rescuable); pure-Ruby ones (`optparse`, `csv`, `erb`'s module,
+  `forwardable`, `logger`, `uri`, `pathname`, `rexml`) load. ERB templates
+  with tags need eval in Spinel's erb package (NotImplementedError) - not
+  in the lesson. `RUBY_ENGINE` is "spinel" (the first cell shows CRuby
+  differing on purpose). 10 s limit as for Spinel.
+- **Numbers in the lesson**: HASUMI's (part 2, README) labelled as his;
+  ours from `ruby tools/bench/fluxpinel_logq.rb WORKDIR` (clones the pinned
+  commit, `make deps` + `make host` for logq as its README says - with
+  threads and FFI, needs libffi-dev - a 1M-line log from gen.rb, 7 runs
+  each pinned to one core, outputs compared). Ledger:
+  `docs/facts/fluxpinel.md`. After a Spinel update: rebuild, rerun
+  `test/fluxpinel_test.mjs`, the bench, and re-read the README's numbers.
+- **Lesson source**: `html/lessons.js` as always; the lesson was generated
+  by a node script (byte-identical roundtrip) and is edited like any other
+  now.
+- Tests: `BASE=... LANGS=de,en,ja,fr,it node test/fluxpinel_test.mjs`
+  (every demo cell's output and CRuby's verdict, an exception, the 10 s
+  stop, `require` of a pure-Ruby and a C library, the exercise; 404s of
+  files not in git are ignored), `test/check_harness.rb` (the exercise).
 
 ## 6w. Funicular: web apps on PicoRuby (lesson `funicular`)
 
@@ -4084,6 +4184,7 @@ ruby dev_server_test.rb                  # the bridge rule and the embed's heade
 ruby ../tools/build_embed_ui.rb --check  # html/embed-ui.js has the current ui strings
 ruby ../tools/build_spinel.rb --check   # html/assets/spinel/ is the pinned build (§6n)
 BASE=http://127.0.0.1:8011/ node spinel_test.mjs   # lesson `spinel` in a browser: the cells, IRB, the exercise, ~2 min (§6n)
+BASE=http://127.0.0.1:8011/ LANGS=en,de node fluxpinel_test.mjs   # lesson `fluxpinel` on fluxpinel.wasm, ~1 min a language (§6n2)
 ruby spinel_rb_test.rb                   # spinel.rb: the CRuby run, the shell's ui strings (§6n)
 ruby spinel_build_test.rb                # the plain Ruby of the compiler worker: --print-build, clang's line, IRB's verdict
 # with the dev server started as FRAME_ANCESTORS="http://blog.test:*" ruby tools/dev_server.rb:
