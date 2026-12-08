@@ -18,7 +18,10 @@ const GLIBC = "/tr/glibc";
 // (and its JIT compiler's) then really run in parallel
 const CPUS = self.crossOriginIsolated && typeof SharedArrayBuffer === "function"
   ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
-const ENV = { LD_LIBRARY_PATH: GLIBC, LOCPATH: `${GLIBC}/locale`, LANG: "C.UTF-8", HOME: "/root" };
+// CRuby (the comparison's) lives at /usr/local: its libruby and the
+// libraries its extensions load (deps/) after the shared glibc
+const ENV = { LD_LIBRARY_PATH: `${GLIBC}:/usr/local/lib:/usr/local/deps`, LOCPATH: `${GLIBC}/locale`, LANG: "C.UTF-8",
+              HOME: "/root", PATH: "/tr/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" };
 
 let manifest = null;
 let done = 0;
@@ -120,7 +123,9 @@ async function boot() {
   const support = await checkSupport();
   if (!support.ok) throw new Error(support.problems.join("; "));
   vm = await createKernel({
-    disks: [await openHttpDisk(new URL(manifest.image, BASE).href, { persist: false })],
+    // TruffleRuby's image, and CRuby's for the comparison (read only when used)
+    disks: [await openHttpDisk(new URL(manifest.image, BASE).href, { persist: false })]
+      .concat(manifest.cruby_image ? [await openHttpDisk(new URL(manifest.cruby_image, BASE).href, { persist: false })] : []),
     memoryMiB: 1024,
     network: false,
     // several CPUs (unkernel's SMP kernel, one thread each) need shared
@@ -129,7 +134,8 @@ async function boot() {
   });
   vm.onOutput(() => {});
   const setup = await vm.exec("sh", ["-c",
-    "mkdir -p /tr /lib && mount -t erofs -o ro /dev/wda /tr && " +
+    "mkdir -p /tr /lib /usr/local && mount -t erofs -o ro /dev/wda /tr && " +
+    (manifest.cruby_image ? "mount -t erofs -o ro /dev/wdb /usr/local && " : "") +
     `ln -sf ${GLIBC}/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1 && mkdir -p /root && cat > /root/kernel.rb`],
     { input: await (await realFetch(new URL("truffleruby_kernel.rb", self.location.href), { cache: "no-cache" })).text() });
   if (setup.exitCode !== 0) throw new Error(`setup: ${setup.stderr || setup.stdout}`);

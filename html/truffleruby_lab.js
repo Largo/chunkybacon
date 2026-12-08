@@ -278,9 +278,17 @@
   }
   function live(data) {
     if (!current || data.id !== current.id || current.discard) return;
+    // the cells above that run first show nothing here: only the cell's own cards
+    if (current.item.earlier.length && !current.begun) return;
     var d;
     try { d = JSON.parse(data.live); } catch (e) { return; }
-    current.liveHtml = liveHtml(d);
+    // one card per slot (show_live's slot:), in the order they came
+    var slot = String(d.slot || "main");
+    current.slots = current.slots || {};
+    current.order = current.order || [];
+    if (!(slot in current.slots)) current.order.push(slot);
+    current.slots[slot] = liveHtml(d);
+    current.liveHtml = current.order.map(function (s) { return current.slots[s]; }).join("");
     var out = document.getElementById("cell-out-" + current.item.idx);
     if (!out) return;
     var box = out.querySelector(".tr-live-slot");
@@ -294,7 +302,9 @@
 
   // the cells above are done, the cell itself runs: its own time limit
   function begun(data) {
-    if (!current || data.id !== current.id || current.stopping || !current.item.earlier.length) return;
+    if (!current || data.id !== current.id) return;
+    current.begun = true;
+    if (current.stopping || !current.item.earlier.length) return;
     clearTimeout(current.timer);
     var id = current.id;
     current.timer = setTimeout(function () { stop(id); }, LIMIT);

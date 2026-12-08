@@ -37,6 +37,7 @@ PIN = JSON.parse(File.read(PIN_FILE))
 TARGET = File.join(ROOT, "html/assets/truffleruby")
 CACHE = File.join(ROOT, ".cache/truffleruby")
 IMAGE = File.join(CACHE, "truffleruby.erofs")
+CRUBY_IMAGE = File.join(CACHE, "cruby.erofs")
 RECORD = File.join(TARGET, "TRUFFLERUBY_VERSION.txt")
 
 def sha256(path) = Digest::SHA256.file(path).hexdigest
@@ -106,6 +107,54 @@ def build_image
   puts "  built #{IMAGE} (#{File.size(IMAGE) / 1_048_576} MB)"
 end
 
+# CRuby for the comparison (tools/truffleruby.json "cruby"): /usr/local of
+# the pinned arm64 Docker image and the libraries its extensions load, as an
+# erofs image mounted at /usr/local in the guest. Needs docker (it only
+# pulls and exports; nothing runs on arm64).
+def build_cruby_image
+  cr = PIN["cruby"]
+  abort "docker not found" unless system("which docker > /dev/null 2>&1")
+  Dir.mktmpdir("cruby-image") do |tmp|
+    sh("docker", "pull", "-q", "--platform", "linux/arm64", cr["docker_image"], out: File::NULL)
+    cid = IO.popen(["docker", "create", "--platform", "linux/arm64", cr["docker_image"]], &:read).strip
+    begin
+      export = File.join(tmp, "export")
+      FileUtils.mkdir_p(export)
+      sh("sh", "-c", "docker export #{cid} | tar -x -C #{export} usr/local usr/lib/aarch64-linux-gnu usr/share/doc 2>/dev/null; true")
+    ensure
+      system("docker", "rm", cid, out: File::NULL)
+    end
+    root = File.join(export, "usr/local")
+    deps = File.join(root, "deps")
+    FileUtils.mkdir_p(deps)
+    cr["libs"].each do |lib|
+      path = File.join(export, "usr/lib/aarch64-linux-gnu", lib)
+      abort "#{lib}: not in #{cr["docker_image"]}" unless File.exist?(path)
+      FileUtils.cp(File.realpath(path), File.join(deps, lib))
+    end
+    cr["docs"].each do |pkg|
+      copyright = File.join(export, "usr/share/doc", pkg, "copyright")
+      FileUtils.cp(copyright, File.join(deps, "#{pkg}.copyright")) if File.file?(copyright)
+    end
+    FileUtils.rm_f("#{CRUBY_IMAGE}.part")
+    sh("mkfs.erofs", "--quiet", *cr["mkfs"], "#{CRUBY_IMAGE}.part", root, err: File::NULL)
+    File.rename("#{CRUBY_IMAGE}.part", CRUBY_IMAGE)
+  end
+  puts "  built #{CRUBY_IMAGE} (#{File.size(CRUBY_IMAGE) / 1_048_576} MB)"
+end
+
+def cruby_image
+  want = PIN["cruby"]["sha256"]
+  build_cruby_image unless File.file?(CRUBY_IMAGE) && (want.nil? || sha256(CRUBY_IMAGE) == want)
+  digest = sha256(CRUBY_IMAGE)
+  if want.nil?
+    abort "#{CRUBY_IMAGE}: SHA-256 #{digest}; no pin yet - run with --pin" unless ARGV.include?("--pin")
+  elsif digest != want && !ARGV.include?("--pin")
+    abort "#{CRUBY_IMAGE}: SHA-256 #{digest} is not tools/truffleruby.json's #{want} (--pin after checking)"
+  end
+  CRUBY_IMAGE
+end
+
 def image
   want = PIN["image"]["sha256"]
   build_image unless File.file?(IMAGE) && (want.nil? || sha256(IMAGE) == want)
@@ -144,14 +193,17 @@ end
 # MANIFEST.json, revalidated every time, names them
 def unkernel_dir = "unkernel-#{PIN["unkernel"]["version"]}"
 def image_name = "truffleruby-#{PIN["image"]["sha256"].to_s[0, 16]}.erofs"
+def cruby_name = "cruby-#{PIN["cruby"]["sha256"].to_s[0, 16]}.erofs"
 
 def record_text
-  "truffleruby=#{PIN["truffleruby"]["version"]}\nunkernel=#{PIN["unkernel"]["version"]}\nimage=#{PIN["image"]["sha256"]}\n"
+  "truffleruby=#{PIN["truffleruby"]["version"]}\nunkernel=#{PIN["unkernel"]["version"]}\nimage=#{PIN["image"]["sha256"]}\n" \
+    "cruby=#{PIN["cruby"]["version"]} #{PIN["cruby"]["sha256"]}\n"
 end
 
 def current?
   File.file?(RECORD) && File.read(RECORD) == record_text &&
     File.file?(File.join(TARGET, image_name)) && File.file?(File.join(TARGET, unkernel_dir, "web.mjs")) &&
+    File.file?(File.join(TARGET, cruby_name)) &&
     File.file?(File.join(TARGET, "MANIFEST.json"))
 end
 
@@ -182,10 +234,12 @@ if current? && !ARGV.include?("--pin")
 end
 
 img = image
+crimg = cruby_image
 if ARGV.include?("--pin")
   PIN["image"]["sha256"] = sha256(img)
+  PIN["cruby"]["sha256"] = sha256(crimg)
   File.write(PIN_FILE, "#{JSON.pretty_generate(PIN)}\n")
-  puts "pinned truffleruby.erofs #{PIN["image"]["sha256"]} in tools/truffleruby.json"
+  puts "pinned truffleruby.erofs #{PIN["image"]["sha256"]} and cruby.erofs #{PIN["cruby"]["sha256"]} in tools/truffleruby.json"
 end
 package = unkernel_dist
 
@@ -203,6 +257,7 @@ unkernel_files(package).each do |name|
 end
 # not compressed: the worker reads it by range requests (zstd inside already)
 FileUtils.cp(img, File.join(staging, image_name))
+FileUtils.cp(crimg, File.join(staging, cruby_name))
 
 licenses = File.join(staging, "licenses")
 FileUtils.mkdir_p(licenses)
@@ -225,6 +280,8 @@ File.write(File.join(staging, "MANIFEST.json"), "#{JSON.pretty_generate(
   "image_sha256" => PIN["image"]["sha256"],
   "unkernel_dir" => unkernel_dir,
   "image" => image_name,
+  "cruby" => PIN["cruby"]["version"],
+  "cruby_image" => cruby_name,
   # what a learner downloads before the first answer (measured, test/truffleruby_test.mjs): the progress bar's 100 %
   "boot_bytes" => PIN["image"]["boot_bytes"] || 62_000_000
 )}\n")
@@ -244,6 +301,12 @@ File.write(File.join(staging, "NOTICE.md"), <<~MD)
     #{PIN["glibc"]["debs"].map { |n, d| "#{n} #{d["version"]}" }.join(", ")}.
     Their copyright files are in the image next to the libraries; sources:
     https://snapshot.debian.org/package/glibc/, .../gcc-14/, .../zlib/.
+  - **CRuby** #{PIN["cruby"]["version"]} (`#{cruby_name}`, mounted at `/usr/local`):
+    `/usr/local` of the official Docker image `#{PIN["cruby"]["docker_image"]}`
+    (Ruby license / BSD-2-Clause; https://www.ruby-lang.org/, source:
+    https://github.com/ruby/ruby), and the Debian 13 libraries its
+    extensions load (#{PIN["cruby"]["libs"].join(", ")}), their copyright
+    files next to them in `deps/`.
 MD
 File.write(File.join(staging, "TRUFFLERUBY_VERSION.txt"), record_text)
 

@@ -73,5 +73,38 @@
     ],
     "sha256": "3cc4f6ee3666552e5ea90e79a61ee5d23fa543949ec9a8dc5955559d7221eece",
     "boot_bytes": 74000000
+  },
+  "cruby": {
+    "about": "CRuby 4.0 for the guest (aarch64), for the lesson's TruffleRuby-vs-CRuby comparison: /usr/local of the official Docker image ruby:4.0-slim (linux/arm64, Debian 13 - the same glibc as the TruffleRuby image) plus the libraries its extensions load, with their Debian copyright files; mounted at /usr/local in the guest",
+    "version": "4.0.10",
+    "docker_image": "docker.io/library/ruby@sha256:7aa77ba25c1e47629dee79e876c49de23f2b0c90238d1349b2cbe080bfd09219",
+    "libs": [
+      "libz.so.1",
+      "libgmp.so.10",
+      "libcrypt.so.1",
+      "libyaml-0.so.2",
+      "libffi.so.8",
+      "libssl.so.3",
+      "libcrypto.so.3"
+    ],
+    "docs": [
+      "zlib1g",
+      "libgmp10",
+      "libcrypt1",
+      "libyaml-0-2",
+      "libffi8",
+      "libssl3t64"
+    ],
+    "mkfs": [
+      "-zzstd,level=15",
+      "-C262144",
+      "-T0",
+      "--all-root",
+      "-U",
+      "6c657473-7275-6279-0000-637275627920",
+      "-L",
+      "cruby"
+    ],
+    "sha256": "6f70dbb3624bb2412bf8fddc936417f3423c1d050dfb8686fba12218a87dcade"
   }
 }

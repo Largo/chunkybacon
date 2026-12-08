@@ -30,12 +30,12 @@ require "stringio"
 # - a card of bars and figures that the page updates in place, at most ten
 # times a second (final: true always gets through). For the TruffleRuby
 # lesson's speed displays.
-def show_live(title, rows: [], stats: {}, final: false)
-  TruffleKernel.live({ "title" => title.to_s, "stats" => stats.map { |k, v| [k.to_s, v.to_s] },
+def show_live(title, rows: [], stats: {}, final: false, slot: "main")
+  TruffleKernel.live({ "slot" => slot.to_s, "title" => title.to_s, "stats" => stats.map { |k, v| [k.to_s, v.to_s] },
                        "rows" => rows.map do |r|
                          { "label" => r[:label].to_s, "value" => r[:value].to_f, "max" => (r[:max] || 1).to_f,
                            "text" => r[:text].to_s, "kind" => r[:kind].to_s }
-                       end }, final)
+                       end }, final, slot.to_s)
   nil
 end
 
@@ -88,11 +88,91 @@ def show_pair(title, rounds, labels: %w[each while], final: false)
             }
 end
 
+# The two Rubies in this Linux, for race: CRuby (the official arm64 build,
+# at /usr/local) and TruffleRuby. test/check_harness.rb points them at the
+# native ones.
+RUBIES = {
+  "CRuby 4.0" => ENV.fetch("CHUNKY_CRUBY", "/usr/local/bin/ruby"),
+  "TruffleRuby 40" => ENV.fetch("CHUNKY_TRUFFLERUBY_BIN", "/tr/bin/truffleruby")
+}.freeze
+
+# race(script, rubies: {name => command}, labels: [...], of: n): runs the
+# Ruby file +script+ with each Ruby in turn - one after the other, so each
+# gets every processor - and shows a live card per Ruby: the cores it uses
+# (its own processor time, /proc/<pid>/stat), a bar per job, the time. The script reports its
+# progress as lines "@ n1 n2 ..." (one count per job, out of +of+).
+# Returns a summary, one line per Ruby and how they compare.
+def race(script, rubies:, labels:, of:)
+  clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+  results = {}
+  rubies.each do |name, command|
+    progress = Array.new(labels.size, 0)
+    stat, = cpu_load(nil)
+    load = []
+    pid = nil
+    cpu_s = 0.0
+    last = [clock.(), 0.0]
+    now_busy = 0.0
+    start = clock.()
+    draw = lambda do |final|
+      wall = clock.() - start
+      # this Ruby's own processor time (all its threads) over the time
+      shown = final ? cpu_s / [wall, 0.001].max : now_busy
+      show_live name, slot: name, final: final,
+                stats: { live_word(:elapsed) => "#{wall.round(1)} s",
+                         live_word(:busy) => "#{shown.round(1)} #{live_word(:of)} #{[load.size, 1].max}",
+                         live_word(:done) => "#{(100 * progress.sum / (of * labels.size)).round} %" },
+                # one bar for the cores this Ruby uses (not all of Linux's:
+                # this page's own TruffleRuby computes alongside), then the jobs
+                rows: [{ label: live_word(:busy), value: shown, max: [load.size, 1].max,
+                         text: "#{shown.round(1)} / #{[load.size, 1].max}", kind: "cpu" }] +
+                  labels.each_with_index.map { |label, i|
+                    { label: label, value: progress[i], max: of, text: "#{progress[i]}/#{of}",
+                      kind: label.include?("JSON") ? "c" : "ruby" }
+                  }
+    end
+    IO.popen([command, script], err: %i[child out]) do |io|
+      pid = io.pid
+      io.each_line do |line|
+        if line.start_with?("@ ")
+          progress = line.split.drop(1).map(&:to_i)
+          stat, fresh = cpu_load(stat)
+          load = fresh if fresh
+          cpu_s = process_cpu(pid) || cpu_s
+          t = clock.()
+          now_busy = (cpu_s - last[1]) / [t - last[0], 0.001].max if t - last[0] > 0.2
+          last = [t, cpu_s] if t - last[0] > 0.2
+          draw.(false)
+        else
+          print line
+        end
+      end
+    end
+    wall = clock.() - start
+    results[name] = [wall, cpu_s / [wall, 0.001].max]
+    draw.(true)
+  end
+  lines = results.map { |name, (wall, cores)| "#{name}: #{wall.round(1)} s, #{live_word(:busy)} #{cores.round(1)}" }
+  (fast, (fast_s, _)), (slow, (slow_s, _)) = results.sort_by { |_, (wall, _)| wall }
+  lines << "#{fast}: #{(slow_s / fast_s).round(1)}× #{live_word(:faster)}" if slow
+  lines.join("\n")
+end
+
+# a process's processor time so far in seconds (all its threads, user +
+# system: /proc/<pid>/stat fields 14 and 15, in clock ticks of 1/100 s)
+def process_cpu(pid)
+  fields = File.read("/proc/#{pid}/stat").split(") ", 2).last.split
+  (fields[11].to_i + fields[12].to_i) / 100.0
+rescue SystemCallError
+  nil
+end
+
 # the processors' busy share since the last call, from Linux's /proc/stat
-# (one entry per CPU: user + nice + system over all)
+# (one entry per CPU: the time programs computed - user + nice - over all;
+# the kernel's own time, e.g. threads waiting for CRuby's GVL, not counted)
 def cpu_load(last)
   now = File.readlines("/proc/stat").grep(/\Acpu\d/).map { |l| l.split.drop(1).map(&:to_i) }
-  load = last && now.zip(last).map { |n, o| (n[0..2].sum - o[0..2].sum).fdiv([n.sum - o.sum, 1].max) }
+  load = last && now.zip(last).map { |n, o| (n[0..1].sum - o[0..1].sum).fdiv([n.sum - o.sum, 1].max) }
   [now, load]
 rescue SystemCallError
   [nil, nil]
@@ -158,12 +238,13 @@ module TruffleKernel
 
   LIVE_LOCK = Mutex.new
 
-  def live(data, final)
+  def live(data, final, slot = "main")
     LIVE_LOCK.synchronize do
       now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-      return if !final && @live_at && now - @live_at < 0.1
+      @live_at ||= {}
+      return if !final && @live_at[slot] && now - @live_at[slot] < 0.1
 
-      @live_at = now
+      @live_at[slot] = now
       bytes = json(data).b
       PROTO.write("live #{bytes.bytesize}\n", bytes)
     end
