@@ -29,7 +29,8 @@
 (function () {
   "use strict";
 
-  var LIMIT = 60000;      // ms: a first run that waits for the JIT compiler can take 15 s
+  var LIMIT = 60000;      // ms for the cell itself, from TruffleRuby's "begin"
+  var EARLIER = 240000;   // ms for the cells above that run first (a phone is slow)
   var GRACE = 5000;       // ms after Ctrl-C before the worker is ended
   var queue = [];
   var current = null;
@@ -185,6 +186,8 @@
           }
         } else if (data.live !== undefined) {
           live(data);
+        } else if (data.begin) {
+          begun(data);
         } else {
           answered(data);
         }
@@ -222,7 +225,7 @@
     var item = queue.shift();
     var id = nextId++;
     current = { id: id, item: item, started: performance.now(),
-                timer: setTimeout(function () { stop(id); }, LIMIT) };
+                timer: setTimeout(function () { stop(id); }, item.earlier.length ? EARLIER : LIMIT) };
     stopButton(item.idx, id);
     tr.worker.postMessage({ id: id, kind: "run", code: item.code, probe: item.probe, lang: lang(),
                             earlier: item.earlier.map(function (pair) { return String(pair[1]); }) });
@@ -289,6 +292,14 @@
     box.innerHTML = current.liveHtml;
   }
 
+  // the cells above are done, the cell itself runs: its own time limit
+  function begun(data) {
+    if (!current || data.id !== current.id || current.stopping || !current.item.earlier.length) return;
+    clearTimeout(current.timer);
+    var id = current.id;
+    current.timer = setTimeout(function () { stop(id); }, LIMIT);
+  }
+
   // ■ Stop, or the time limit: Ctrl-C first (the binding stays)
   function stop(id) {
     if (!current || current.id !== id || current.stopping) return;
@@ -324,6 +335,7 @@
       message: String(data.message || ""),
       restarted: !!data.restarted || data.status === "ended" || data.status === "failed",
       live: shownHtml || "",
+      phase: String(data.phase || ""),
       probe: data.probe === null || data.probe === undefined ? "" : String(data.probe),
       earlier: earlier.map(function (pair) { return pair[0]; }).join(","),
       earlierFailed: (data.earlierFailed || []).map(function (i) { return earlier[i] && earlier[i][0]; }).join(",")

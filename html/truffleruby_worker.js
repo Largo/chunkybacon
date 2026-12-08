@@ -91,6 +91,7 @@ async function answer(id) {
     const key = head.slice(0, space);
     const value = decoder.decode(await bytes(Number(head.slice(space + 1))));
     if (key === "live") postMessage({ id, live: value });
+    else if (key === "begin") postMessage({ id, begin: true });
     else fields[key] = value;
   }
 }
@@ -162,7 +163,8 @@ async function handle(msg) {
     errorClass: f.errorClass || "", line: Number(f.line) || 0, message: f.message || "",
     probe: f.probe === undefined ? null : f.probe,
     earlierFailed: (f.earlierFailed || "").split(",").filter(Boolean).map(Number),
-    cellMs: Number(f.cellMs) || 0
+    cellMs: Number(f.cellMs) || 0,
+    phase: f.phase || ""
   };
 }
 

@@ -71,36 +71,50 @@ def show_rounds(title, times, final: false)
             }
 end
 
-# watch_threads(threads, progress, of: 30, labels: [...]): until every thread
-# is done, a bar per thread (how many of its +of+ runs) and the processor
-# cores busy - CPU time over wall time; returns a line that sums it up
-def watch_threads(threads, progress, of:, labels:)
+# the processors' busy share since the last call, from Linux's /proc/stat
+# (one entry per CPU: user + nice + system over all)
+def cpu_load(last)
+  now = File.readlines("/proc/stat").grep(/\Acpu\d/).map { |l| l.split.drop(1).map(&:to_i) }
+  load = last && now.zip(last).map { |n, o| (n[0..2].sum - o[0..2].sum).fdiv([n.sum - o.sum, 1].max) }
+  [now, load]
+rescue SystemCallError
+  [nil, nil]
+end
+
+# watch(title, labels, progress, of: 20) { work }: runs the block in a
+# thread of its own and, until it is done, shows a bar per job (how many of
+# its +of+ runs: progress[label], or progress[i] for an Array) and one per processor (how busy, from
+# /proc/stat); returns the block's time in seconds
+def watch(title, labels, progress, of:)
   clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
-  cpu = -> { Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) }
-  require "etc"
-  cores = Etc.nprocessors
-  wall0 = clock.()
-  cpu0 = cpu.()
+  start = clock.()
+  worker = Thread.new { yield }
+  stat, = cpu_load(nil)
+  load = []
   draw = lambda do |final|
-    wall = clock.() - wall0
-    show_live "#{threads.size} #{live_word(:threads)}", final: final,
-              stats: { live_word(:elapsed) => "#{wall.round(1)} s",
-                       live_word(:busy) => "#{((cpu.() - cpu0) / [wall, 0.001].max).round(1)} #{live_word(:of)} #{cores}",
-                       live_word(:done) => "#{(100 * progress.sum / (of * threads.size)).round} %" },
-              rows: labels.each_with_index.map { |label, i|
-                { label: label, value: progress[i], max: of, text: "#{progress[i]}/#{of}",
+    stat, fresh = cpu_load(stat)
+    load = fresh if fresh
+    busy = load.sum
+    show_live title, final: final,
+              stats: { live_word(:elapsed) => "#{(clock.() - start).round(1)} s",
+                       live_word(:busy) => "#{busy.round(1)} #{live_word(:of)} #{[load.size, 1].max}" },
+              rows: labels.map { |label|
+                # progress: a Hash by label, or an Array by position
+                done = progress.is_a?(Array) ? progress[labels.index(label)] : progress[label]
+                { label: label, value: done, max: of, text: "#{done}/#{of}",
                   kind: label.include?("JSON") ? "c" : "ruby" }
+              } + load.each_with_index.map { |share, i|
+                { label: "CPU #{i + 1}", value: share, max: 1, text: "#{(100 * share).round} %", kind: "cpu" }
               }
   end
-  until threads.none?(&:alive?)
+  while worker.alive?
+    sleep 0.5
     draw.(false)
-    sleep 0.1
   end
-  threads.each(&:join)
+  worker.join
+  seconds = (clock.() - start).round(2)
   draw.(true)
-  wall = clock.() - wall0
-  "#{threads.size} #{live_word(:threads)}: #{wall.round(2)} s, #{live_word(:busy)}: " \
-    "#{((cpu.() - cpu0) / wall).round(1)} #{live_word(:of)} #{cores}"
+  seconds
 end
 
 module TruffleKernel
@@ -186,6 +200,7 @@ module TruffleKernel
 
   def run(binding, earlier, code, probe)
     failed = []
+    @begun = false
     result = nil
     error = nil
     probe_inspect = nil
@@ -200,6 +215,9 @@ module TruffleKernel
       end
       File.truncate(OUT_FILE, 0)
       $stdout.rewind
+      # the cell itself starts now: the page's time limit counts from here
+      @begun = true
+      LIVE_LOCK.synchronize { PROTO.write("begin 0\n") }
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       begin
         result = binding.eval(code, FILE, 1)
@@ -233,8 +251,9 @@ module TruffleKernel
       fields.merge("status" => "ok", "inspect" => inspected)
     end
   rescue Interrupt
+    # stopped while the cells above ran (before "begin"): say so
     { "status" => "stopped", "output" => File.exist?(OUT_FILE) ? File.binread(OUT_FILE).scrub : "",
-      "earlierFailed" => failed.join(",") }
+      "earlierFailed" => failed.join(","), "phase" => @begun ? "cell" : "earlier" }
   end
 
   def serve

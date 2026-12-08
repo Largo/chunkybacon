@@ -2073,7 +2073,8 @@ class ChunkyApp
     error = case status
             when "error" then PicoRubyCells.error(detail.errorClass.to_s, message, detail.line.to_i, EVAL_FILE)
             when "stopped"
-              PicoRubyCells::Stopped.new(restarted ? "#{ui['truffleStopped']} #{ui['truffleRestarted']}" : ui["truffleStopped"])
+              text = detail.phase.to_s == "earlier" ? ui["truffleStoppedEarlier"] : ui["truffleStopped"]
+              PicoRubyCells::Stopped.new(restarted ? "#{text} #{ui['truffleRestarted']}" : text)
             when "ended" then PicoRubyCells::Stopped.new(ui["truffleEnded"])
             when "failed" then PicoRubyCells::Unavailable.new("#{ui['truffleFailed']} (#{message})")
             end

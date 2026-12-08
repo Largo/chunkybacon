@@ -3243,9 +3243,29 @@ Integers, then a String). The exercise: `collatz_steps` and
   answer (`detail.live`), which main.rb keeps (`shown:`, only if it starts
   with the card's own div). Helpers on top, in the page's language (RUN
   carries it: `RUN <n> <lang>`): `show_rounds(title, times)` (JIT cell) and
-  `watch_threads(threads, progress, of:, labels:)` (threads cell; returns a
-  summary line). They exist only on this page - the offweb box says how to
-  run the demo without them.
+  `watch(title, labels, progress, of:) { work }` (threads cell: runs the
+  block in a thread, draws a bar per job and one per CPU from /proc/stat
+  every 0.5 s - faster polling cost the threads visibly - and returns the
+  seconds). They exist only on this page; the offweb box says how to run
+  the demo without them.
+- **Time limit per cell**: the kernel writes `begin` when the cell itself
+  starts (after the cells above); the lab then restarts its 60 s timer.
+  The cells above get 240 s together (a phone is slow); stopped while they
+  ran, the answer has `phase: earlier` and says so (ui
+  `truffleStoppedEarlier`). Found on a phone: running the threads cell
+  first hit the old 60 s limit inside the cells above.
+- **The threads cell measures "processors at once"** = the job threads' own
+  CPU time (`CLOCK_THREAD_CPUTIME_ID`) / wall time - not a sequential vs
+  parallel wall-clock race: in the emulator the JIT compiler keeps working
+  in the background (one job thread: it gets half the CPU; four: a fifth),
+  which made "one after another" look slow even on one CPU (1.4-1.9x on 1
+  CPU!). Measured (headless Chromium): 4 CPUs ~1.7-2.2, 1 CPU ~0.7, also
+  when the cell runs first on a fresh page. Allocation-heavy jobs (JSON,
+  ERB) barely scale here - the Community edition's Serial GC stops every
+  thread - so the cell computes (fib(27) x 20 per job, one Array slot per
+  job: a shared Hash made it worse). Separate processes in the same guest
+  scale 3.1x, TruffleRuby threads ~2x: the emulator's cost of shared-memory
+  threads.
 - **The worker** boots unkernel's base system with the image as `/dev/wda`
   (no distro: Debian would add 13 MB), mounts it at `/tr`, links
   `/lib/ld-linux-aarch64.so.1` to `/tr/glibc/`, writes
@@ -3283,10 +3303,10 @@ Integers, then a String). The exercise: `collatz_steps` and
   `.cache/truffleruby/` was stocked on 2026-12-07.
 - **Threads** (after deoptimization): a small version of Benoit Daloze's
   Helvetic Ruby 2026 demo (slides on eregon.me; the demo's code is not
-  published, slide 17 has its skeleton): 2 threads `JSON.parse` (a C
-  extension, thread-safe in TruffleRuby 40) + 2 threads ERB, timed with
-  `CLOCK_PROCESS_CPUTIME_ID` / wall = "cores busy" - ~3.7 of 4 where the
-  page is isolated, 1.0 of 1 elsewhere. The prose gives warmed-up
+  published, slide 17 has its skeleton) - in the page 4 fib jobs in 4
+  threads (see "processors at once" above; the talk's JSON/ERB jobs scale
+  badly under the Community edition's Serial GC, and the prose says so).
+  The prose gives warmed-up
   measurements from the 8-core Hetzner box (/tmp/par/bench2.rb, 10 s steady
   state after 5 s warm-up, ERB compiled into a method with def_method):
   8 threads ERB, pages/s - CRuby 4.0 256 (1 core), TruffleRuby 40.1.1
