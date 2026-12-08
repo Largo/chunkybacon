@@ -266,7 +266,9 @@ FileUtils.mkdir_p(licenses)
 end
 Dir.mktmpdir do |tmp|
   dir = PIN["truffleruby"]["dir"]
-  names = %w[LICENCE.md 3rd_party_licenses.txt GRAALVM_CE_LICENSE.txt GRAALVM_CE_LICENSE_NATIVEIMAGE.txt GRAALVM_CE_THIRD_PARTY_LICENSE.txt]
+  # Oracle GraalVM edition: GraalVM Free Terms and Conditions (GRAALVM_LICENSE.txt);
+  # its notices must stay with it (the image keeps doc/legal too)
+  names = %w[LICENCE.md 3rd_party_licenses.txt GRAALVM_LICENSE.txt GRAALVM_license-information-user-manual.zip]
   system("tar", "-xzf", tarball, "-C", tmp, *names.map { |n| "#{dir}/#{n}" }, err: File::NULL)
   names.each do |name|
     path = File.join(tmp, dir, name)
@@ -292,11 +294,14 @@ File.write(File.join(staging, "NOTICE.md"), <<~MD)
     compiled to WebAssembly (GPL-2.0) and its JavaScript SDK (MIT).
     Source: https://github.com/pithings/unkernel - npm package `unkernel`.
     Licenses: `licenses/unkernel-*`.
-  - **TruffleRuby** #{PIN["truffleruby"]["version"]} community, native standalone for
-    linux-aarch64 (`#{image_name}`, mounted at `/tr` in the guest):
-    EPL-2.0 / GPL-2.0 / LGPL-2.1, built with GraalVM Community Edition.
-    Source: https://github.com/truffleruby/truffleruby - licenses:
-    `licenses/truffleruby-*`.
+  - **TruffleRuby** #{PIN["truffleruby"]["version"]}, the Oracle GraalVM edition, native
+    standalone for linux-aarch64 (`#{image_name}`, mounted at `/tr` in the
+    guest), redistributed unmodified and free of charge under the GraalVM
+    Free Terms and Conditions (`licenses/truffleruby-GRAALVM_LICENSE.txt`);
+    TruffleRuby itself is EPL-2.0 / GPL-2.0 / LGPL-2.1 (`licenses/truffleruby-LICENCE.md`,
+    third-party notices in `licenses/truffleruby-3rd_party_licenses.txt` and in the
+    image under `/tr/doc/legal`). Source of TruffleRuby:
+    https://github.com/truffleruby/truffleruby.
   - **glibc, libgcc, zlib** from Debian 13 (`/tr/glibc` in the image):
     #{PIN["glibc"]["debs"].map { |n, d| "#{n} #{d["version"]}" }.join(", ")}.
     Their copyright files are in the image next to the libraries; sources:
