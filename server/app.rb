@@ -21,6 +21,7 @@
 require "roda"
 require "net/http"
 require "rack/utils"
+require "digest"
 require_relative "course"
 require_relative "mcp"
 
@@ -67,6 +68,24 @@ class ChunkyServer < Roda
       r.get("lessons") { course.index }
       # the Model Context Protocol endpoint (POST, and GET/DELETE answered as the spec wants)
       r.is("mcp") { r.run LetsRubyMCP.app }
+      # its Server Card (SEP-2127): public, cacheable, for any page to read
+      r.get("mcp", "server-card") do
+        card = JSON.generate(LetsRubyMCP.server_card)
+        response["content-type"] = LetsRubyMCP::SERVER_CARD_TYPE
+        response["access-control-allow-origin"] = "*"
+        response["access-control-allow-methods"] = "GET"
+        response["access-control-allow-headers"] = "Content-Type, If-None-Match"
+        response["access-control-expose-headers"] = "ETag"
+        response["cache-control"] = "public, max-age=3600"
+        etag = %("#{Digest::SHA256.hexdigest(card)[0, 16]}")
+        response["etag"] = etag
+        if request.get_header("HTTP_IF_NONE_MATCH") == etag
+          response.status = 304
+          ""
+        else
+          card
+        end
+      end
     end
 
     # nginx/default.conf's bridges: hardcoded hosts, GET and HEAD only, on
@@ -140,6 +159,13 @@ class ChunkyServer < Roda
   # search engine reads the lesson without running the course; the shell
   # draws both again when it starts.
   def page(lang = nil, id = nil)
+    # cross-origin isolated on demand, as nginx does (nginx/default.conf):
+    # ?coi=1, or the TruffleRuby lesson itself - shared memory for its
+    # several CPUs (HANDOVER §6z); every other page gets no such header
+    if request.params["coi"] == "1" || id == "truffleruby"
+      response["cross-origin-opener-policy"] = "same-origin"
+      response["cross-origin-embedder-policy"] = "credentialless"
+    end
     course = self.class.course
     base = base_path
     html = File.read(INDEX, encoding: "UTF-8")

@@ -4,8 +4,9 @@
 # notices, the worker's own files, the embedded cell's (embed.html and
 # its embed*.js/css: other sites' pages load it, never the offline course)
 # the link-preview card in social/ (scrapers fetch it, the page never does)
-# and lesson_refs.rb (the server's and the tests' twin of shell/bridge.js's
-# resolveLessonNumbers; the page never loads it).
+# lesson_refs.rb (the server's and the tests' twin of shell/bridge.js's
+# resolveLessonNumbers; the page never loads it), and what agents read
+# (.well-known/ai-catalog.json, llms.txt).
 # Only adding, renaming or deleting a file changes the list; an edited file
 # is noticed by its ETag.
 #
@@ -13,7 +14,7 @@
 #   ruby tools/offline_files.rb --check   # exit 1 if it is out of date
 HTML = File.expand_path("../html", __dir__)
 LIST = File.join(HTML, "offline-files.txt")
-SKIP = /\.(gz|md)$|\.example\.html$|^(impressum|datenschutz)\.html$|^(sw\.js|offline-files\.txt)$|^embed[-.]|^compile\/toolchain\/|^social\/|^lesson_refs\.rb$/
+SKIP = /\.(gz|md)$|\.example\.html$|^(impressum|datenschutz)\.html$|^(sw\.js|offline-files\.txt)$|^embed[-.]|^compile\/toolchain\/|^social\/|^lesson_refs\.rb$|^\.well-known\/|^llms\.txt$/
 
 HEADER = <<~TEXT
   # The files the offline copy holds (html/sw.js): written by

@@ -12,6 +12,9 @@
 #
 #   claude mcp add --transport http letsruby https://letsruby.com/api/mcp
 #
+#   GET  /api/mcp/server-card   its MCP Server Card (SEP-2127), which
+#        html/.well-known/ai-catalog.json points to: how an agent finds it
+#
 # Tools: search_lessons, list_lessons, get_lesson, get_exercise, get_hint,
 # make_run_link, cheatsheet. A resource template letsruby://lesson/{lang}/{id}
 # (a lesson as Markdown) and a prompt, ruby_tutor.
@@ -418,6 +421,30 @@ module LetsRubyMCP
       end
       s
     end
+  end
+
+  SERVER_CARD_SCHEMA = "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json"
+  SERVER_CARD_TYPE = "application/mcp-server-card+json"
+
+  # The MCP Server Card (SEP-2127, the experimental-ext-server-card schema):
+  # what a client learns before it connects - name, where, which transport.
+  # The domain's AI Catalog (html/.well-known/ai-catalog.json) links it.
+  def server_card
+    {
+      "$schema" => SERVER_CARD_SCHEMA,
+      "name" => "com.letsruby/course",
+      "version" => VERSION,
+      "title" => "Let's Ruby",
+      "description" => "Teach Ruby with the Let's Ruby course: lessons, exercises, hints, runnable code links",
+      "websiteUrl" => origin,
+      "repository" => { "url" => "https://github.com/Largo/chunkybacon", "source" => "github", "subfolder" => "server" },
+      "icons" => [{ "src" => "#{origin}/assets/brand/letsruby-mark.svg", "mimeType" => "image/svg+xml" }],
+      "remotes" => [{
+        "type" => "streamable-http",
+        "url" => "#{origin}/api/mcp",
+        "supportedProtocolVersions" => MCP::Configuration::SUPPORTED_STABLE_PROTOCOL_VERSIONS
+      }]
+    }
   end
 
   # The Rack app for /api/mcp. Stateless and plain JSON: one POST, one

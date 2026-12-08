@@ -41,27 +41,27 @@
   var TEXT = {
     de: { download: "Linux startet in deinem Browser … (rund 65 MB beim ersten Mal, danach aus dem Cache)",
           boot: "TruffleRuby startet …",
-          ready: "TruffleRuby ist bereit: %v, gestartet in %s s.",
+          ready: "TruffleRuby ist bereit: %v, gestartet in %s s, Prozessoren: %c.",
           failed: "TruffleRuby konnte nicht geladen werden: %m",
           stop: "■ Stopp" },
     en: { download: "Starting Linux in your browser … (about 65 MB the first time, then cached)",
           boot: "TruffleRuby is starting …",
-          ready: "TruffleRuby is ready: %v, started in %s s.",
+          ready: "TruffleRuby is ready: %v, started in %s s, processors: %c.",
           failed: "TruffleRuby could not be loaded: %m",
           stop: "■ Stop" },
     ja: { download: "ブラウザーで Linux を起動しています … (初回は約 65 MB、次からはキャッシュ)",
           boot: "TruffleRuby を起動しています …",
-          ready: "TruffleRuby の準備ができました: %v (起動 %s 秒)",
+          ready: "TruffleRuby の準備ができました: %v (起動 %s 秒、プロセッサー: %c)",
           failed: "TruffleRuby を読み込めませんでした: %m",
           stop: "■ 停止" },
     fr: { download: "Démarrage de Linux dans votre navigateur … (environ 65 Mo la première fois, ensuite en cache)",
           boot: "TruffleRuby démarre …",
-          ready: "TruffleRuby est prêt : %v, démarré en %s s.",
+          ready: "TruffleRuby est prêt : %v, démarré en %s s, processeurs : %c.",
           failed: "TruffleRuby n'a pas pu être chargé : %m",
           stop: "■ Arrêter" },
     it: { download: "Avvio di Linux nel tuo browser … (circa 65 MB la prima volta, poi in cache)",
           boot: "TruffleRuby si sta avviando …",
-          ready: "TruffleRuby è pronto: %v, avviato in %s s.",
+          ready: "TruffleRuby è pronto: %v, avviato in %s s, processori: %c.",
           failed: "Impossibile caricare TruffleRuby: %m",
           stop: "■ Ferma" }
   };
@@ -98,7 +98,7 @@
   function show() {
     var t = TEXT[lang()];
     var text = state === "ready"
-      ? t.ready.replace("%v", tr.version).replace("%s", (tr.bootMs / 1000).toFixed(1))
+      ? t.ready.replace("%v", tr.version).replace("%s", (tr.bootMs / 1000).toFixed(1)).replace("%c", String(tr.cpus || 1))
       : state === "failed" ? t.failed.replace("%m", tr.error || "")
       : t[state] || "";
     var els = document.querySelectorAll(".truffleruby-status");
@@ -129,8 +129,24 @@
 
   function setState(s) { state = s; show(); }
 
+  // Several CPUs need a cross-origin isolated page, which the server sends
+  // only on request (?coi=1, nginx/default.conf; the lesson's permalink gets
+  // it by itself). Opened from another lesson, the page loads once more,
+  // isolated. Where that did not help (Safari), or inside a frame, it stays
+  // as it is: one CPU.
+  function isolate() {
+    if (self.crossOriginIsolated || window.top !== window || !window.sessionStorage) return false;
+    var url = new URL(location.href);
+    if (url.searchParams.get("coi") === "1" || sessionStorage.getItem("chunkyCoiTried")) return false;
+    sessionStorage.setItem("chunkyCoiTried", "1");
+    url.searchParams.set("coi", "1");
+    location.replace(url.href);
+    return true;
+  }
+
   window.ensureTruffleRuby = function () {
     if (tr.ready) { show(); return Promise.resolve(true); }
+    if (!tr.loading && isolate()) return new Promise(function () {});
     if (tr.loading) return tr.loading;
     tr.error = null;
     bootStarted = performance.now();
@@ -139,7 +155,7 @@
     tr.loading = new Promise(function (resolve) {
       var worker;
       try {
-        worker = new Worker(new URL("truffleruby_worker.js", document.baseURI).href, { type: "module" });
+        worker = new Worker(new URL("truffleruby_worker.js", document.baseURI).href, { type: "module" });   // (nginx gives every script COEP)
       } catch (e) {
         fail(null, (e && e.message) || e, resolve);
         return;
@@ -155,6 +171,7 @@
           tr.version = data.version;
           tr.bootMs = performance.now() - bootStarted;
           tr.bytes = data.bytes;
+          tr.cpus = data.cpus || 1;   // several where the page is cross-origin isolated
           setState("ready");
           resolve(true);
         } else if (data.failed !== undefined && data.id === undefined) {
@@ -166,6 +183,8 @@
           } else {
             fail(worker, data.failed, resolve);
           }
+        } else if (data.live !== undefined) {
+          live(data);
         } else {
           answered(data);
         }
@@ -205,7 +224,7 @@
     current = { id: id, item: item, started: performance.now(),
                 timer: setTimeout(function () { stop(id); }, LIMIT) };
     stopButton(item.idx, id);
-    tr.worker.postMessage({ id: id, kind: "run", code: item.code, probe: item.probe,
+    tr.worker.postMessage({ id: id, kind: "run", code: item.code, probe: item.probe, lang: lang(),
                             earlier: item.earlier.map(function (pair) { return String(pair[1]); }) });
   }
 
@@ -228,8 +247,46 @@
     clearTimeout(current.timer);
     var done = current;
     current = null;
-    if (!done.discard) reply(done.item, data, data.cellMs || 0);
+    if (!done.discard) reply(done.item, data, data.cellMs || 0, done.liveHtml);
     pump();
+  }
+
+  // show_live in the cell (truffleruby_kernel.rb): a card of bars and figures
+  // below its ■ Stop, updated in place; the last one stays with the answer
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function liveHtml(d) {
+    var stats = (d.stats || []).map(function (s) {
+      return "<div class='tr-stat'><span>" + esc(s[0]) + "</span><strong>" + esc(s[1]) + "</strong></div>";
+    }).join("");
+    var rows = (d.rows || []).map(function (r) {
+      var pct = r.max > 0 ? Math.max(0, Math.min(100, 100 * r.value / r.max)) : 0;
+      return "<div class='tr-row'" + (r.kind ? " data-kind='" + esc(r.kind) + "'" : "") + ">" +
+        "<span class='tr-label'>" + esc(r.label) + "</span>" +
+        "<span class='tr-bar'><span style='width:" + pct.toFixed(1) + "%'></span></span>" +
+        "<span class='tr-text'>" + esc(r.text) + "</span></div>";
+    }).join("");
+    return "<div class='tr-live'>" + (d.title ? "<div class='tr-title'>" + esc(d.title) + "</div>" : "") +
+      (stats ? "<div class='tr-stats'>" + stats + "</div>" : "") +
+      (rows ? "<div class='tr-rows'>" + rows + "</div>" : "") + "</div>";
+  }
+  function live(data) {
+    if (!current || data.id !== current.id || current.discard) return;
+    var d;
+    try { d = JSON.parse(data.live); } catch (e) { return; }
+    current.liveHtml = liveHtml(d);
+    var out = document.getElementById("cell-out-" + current.item.idx);
+    if (!out) return;
+    var box = out.querySelector(".tr-live-slot");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "tr-live-slot";
+      out.appendChild(box);
+    }
+    box.innerHTML = current.liveHtml;
   }
 
   // ■ Stop, or the time limit: Ctrl-C first (the binding stays)
@@ -258,7 +315,7 @@
     state = "idle";
   }
 
-  function reply(item, data, elapsed) {
+  function reply(item, data, elapsed, shownHtml) {
     var earlier = item.earlier || [];
     var detail = {
       idx: item.idx, seq: item.seq, elapsed: elapsed / 1000,
@@ -266,6 +323,7 @@
       errorClass: String(data.errorClass || ""), line: Number(data.line) || 0,
       message: String(data.message || ""),
       restarted: !!data.restarted || data.status === "ended" || data.status === "failed",
+      live: shownHtml || "",
       probe: data.probe === null || data.probe === undefined ? "" : String(data.probe),
       earlier: earlier.map(function (pair) { return pair[0]; }).join(","),
       earlierFailed: (data.earlierFailed || []).map(function (i) { return earlier[i] && earlier[i][0]; }).join(",")

@@ -2082,7 +2082,8 @@ class ChunkyApp
     outcome = begin
       show_truffleruby_run(idx, code, output: detail.output.to_s, error: error,
                                       probe: probe.empty? ? nil : PicoRubyCells.value(probe),
-                                      result: status == "ok" ? PicoRubyCells.value(detail.value.to_s) : nil)
+                                      result: status == "ok" ? PicoRubyCells.value(detail.value.to_s) : nil,
+                                      live: detail.live.to_s)
     rescue Exception => e
       $window.console.error("truffleruby #{idx}: #{e.class}: #{e.message}")
       :error
@@ -2090,10 +2091,13 @@ class ChunkyApp
     bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "")
   end
 
-  def show_truffleruby_run(idx, code, output: "", result: nil, error: nil, probe: nil)
+  # +live+: the last show_live card of the run (truffleruby_lab.js builds it,
+  # escaping every text), kept below the output
+  def show_truffleruby_run(idx, code, output: "", result: nil, error: nil, probe: nil, live: "")
     # what the exercise's check reads besides output, result and code
     @bind.local_variable_set(:probe, probe) if (cells[idx] || {})["t"] == "x"
-    show_picoruby_run(idx, code, false, output: output, result: result, error: error)
+    show_picoruby_run(idx, code, false, output: output, result: result, error: error,
+                                        shown: live.start_with?("<div class='tr-live'>") ? live : "")
   end
 
   # ---------- running cells ----------

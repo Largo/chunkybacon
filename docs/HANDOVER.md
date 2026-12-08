@@ -3211,11 +3211,41 @@ Integers, then a String). The exercise: `collatz_steps` and
   an old image must never meet a new one, hence the hash in the name), only
   `MANIFEST.json` is `no-cache`. Range requests pass Traefik on the Linode
   unchanged (checked).
-- **No cross-origin isolation needed**: the site sends no COOP/COEP, so
-  unkernel runs *inline* (`worker: false`) inside our own module Worker
-  (`truffleruby_worker.js`), not in its own SMP workers. It needs JSPI
-  (current Chrome, Edge, Firefox, Safari; `checkSupport()` - otherwise the
-  status line says TruffleRuby could not be loaded).
+- **Several CPUs, isolation on demand** (2026-12-07): shared memory needs a
+  cross-origin isolated page, but isolating the whole course breaks the
+  JRuby lesson's Swing bonus (CheerpJ loads its own cross-origin frame,
+  cjrtnc.leaningtech.com/…/c.html, which sends no COEP: blocked). So only
+  a course page loaded with `?coi=1` gets `COOP: same-origin` + `COEP:
+  credentialless` (nginx maps `$chunky_coop`/`$chunky_coep` on
+  `$arg_coi:$uri`; Roda `page` with `?coi=1` or for the permalink
+  `/xx/truffleruby` itself); every script always carries COEP (a worker in an
+  isolated page needs it, elsewhere it does nothing), `/assets/truffleruby/`
+  too. `truffleruby_lab.js#isolate`: opening the lesson in an unisolated
+  page loads it once more with `?coi=1` (sessionStorage `chunkyCoiTried`
+  stops a loop where that does not help - Safari ignores `credentialless` -
+  and in frames it never tries). `jruby_lab.js`: the Swing button in an
+  isolated page reloads without `coi` and starts the bonus there
+  (sessionStorage `chunkySwingStart`). The worker boots unkernel inline with
+  `cpus: min(4, cores - 1)` when `crossOriginIsolated` (SMP kernel, a Worker
+  per CPU), else 1; the status line shows the count. Headless Chromium:
+  JIT cell 8.2 s → 1.1-1.6 s (Graal compiles on another CPU), threads cell
+  ~3.4 of 4 cores busy. Browser suites with the *whole* site isolated failed
+  only as they do on the unisolated live site (plus the Swing bonus, hence
+  on demand). It needs JSPI (current Chrome, Edge, Firefox, Safari;
+  `checkSupport()` - otherwise the status line says TruffleRuby could not
+  be loaded).
+- **Live displays**: `show_live(title, rows:, stats:, final:)` in the guest
+  (truffleruby_kernel.rb) writes a `live` field at once (at most 10/s, a
+  hand-rolled JSON - the json gem takes seconds to load there); the worker
+  forwards it, `truffleruby_lab.js` draws a card (stats as chips, a bar per
+  row; on screens under 30rem the label goes above its bar; everything
+  escaped) into the running cell's output and passes the last one with the
+  answer (`detail.live`), which main.rb keeps (`shown:`, only if it starts
+  with the card's own div). Helpers on top, in the page's language (RUN
+  carries it: `RUN <n> <lang>`): `show_rounds(title, times)` (JIT cell) and
+  `watch_threads(threads, progress, of:, labels:)` (threads cell; returns a
+  summary line). They exist only on this page - the offweb box says how to
+  run the demo without them.
 - **The worker** boots unkernel's base system with the image as `/dev/wda`
   (no distro: Debian would add 13 MB), mounts it at `/tr`, links
   `/lib/ld-linux-aarch64.so.1` to `/tr/glibc/`, writes
@@ -3251,6 +3281,19 @@ Integers, then a String). The exercise: `collatz_steps` and
   `html/assets/truffleruby/` to the Linode (`publish_truffleruby`; skipped
   while the directory does not exist). The live checkout's
   `.cache/truffleruby/` was stocked on 2026-12-07.
+- **Threads** (after deoptimization): a small version of Benoit Daloze's
+  Helvetic Ruby 2026 demo (slides on eregon.me; the demo's code is not
+  published, slide 17 has its skeleton): 2 threads `JSON.parse` (a C
+  extension, thread-safe in TruffleRuby 40) + 2 threads ERB, timed with
+  `CLOCK_PROCESS_CPUTIME_ID` / wall = "cores busy" - ~3.7 of 4 where the
+  page is isolated, 1.0 of 1 elsewhere. The prose gives warmed-up
+  measurements from the 8-core Hetzner box (/tmp/par/bench2.rb, 10 s steady
+  state after 5 s warm-up, ERB compiled into a method with def_method):
+  8 threads ERB, pages/s - CRuby 4.0 256 (1 core), TruffleRuby 40.1.1
+  Community 529 (4.5 cores), Oracle GraalVM edition 1038 (7.8 cores);
+  1 thread: CRuby 248, Community 195, Oracle 295. JSON.parse (C ext) runs
+  in parallel but stays slower than CRuby (Community 51/s vs 101/s at 8
+  threads). The browser runs the Community edition (license).
 - Honest numbers: everything is emulated - an interpreted `fib(20)` round
   is ~400 ms here, a few ms on a laptop; the lesson says so and shows the
   ratio, not absolute speed.
@@ -3908,6 +3951,18 @@ Linode Traefik's existing `/api/` route reaches it - no proxy change; on
   `/api/` to Puma directly, past nginx's limits; every call is in-memory
   work on lessons.js.
 - Links point at `PUBLIC_ORIGIN` (https://letsruby.com when unset).
+- **Discovery** (MCP SEP-2127, "Final" since 2026-10; the spec has *no*
+  `<link rel>`): `html/.well-known/ai-catalog.json` (static, nginx sends it
+  as `application/ai-catalog+json` with CORS; hardcodes
+  https://letsruby.com) lists the **Server Card** at
+  `GET /api/mcp/server-card` (`LetsRubyMCP.server_card`: `$schema` v1,
+  `name` com.letsruby/course, the streamable-http remote and the SDK's
+  protocol versions; `application/mcp-server-card+json`, CORS,
+  `max-age=3600`, ETag/304 - validated against the extension's
+  `schema.json`). For agents that only read pages: `html/llms.txt`, and
+  index.html/welcome.html carry `<link rel="alternate"
+  type="application/mcp-server-card+json">` and one to llms.txt - a hint,
+  not a standard. Neither file is in the offline copy.
 - **Tests**: `cd server && bundle exec ruby ../test/mcp_test.rb` (MockRequest:
   initialize, the lists, every tool, a run link decoded back, the resource,
   the prompt, a foreign host refused).

@@ -1,0 +1,20 @@
+# Let's Ruby
+
+> A free, interactive Ruby course in the browser - German, English, Japanese, French and Italian.
+> Every lesson mixes explanations with code cells that run Ruby (CRuby 4.0 as WebAssembly) in the page;
+> nothing to install, no account.
+
+## For AI assistants and coding agents
+
+- MCP server (Streamable HTTP, read-only): https://letsruby.com/api/mcp
+  Tools: search_lessons, list_lessons, get_lesson, get_exercise, get_hint, make_run_link, cheatsheet.
+  Connect: `claude mcp add --transport http letsruby https://letsruby.com/api/mcp`
+- Its MCP Server Card: https://letsruby.com/api/mcp/server-card
+- AI Catalog (MCP SEP-2127): https://letsruby.com/.well-known/ai-catalog.json
+
+## The course
+
+- Start: https://letsruby.com/en
+- All lessons, as JSON: https://letsruby.com/api/lessons
+- Sitemap: https://letsruby.com/sitemap.xml
+- Source: https://github.com/Largo/chunkybacon
