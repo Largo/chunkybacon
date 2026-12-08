@@ -3248,6 +3248,28 @@ Integers, then a String). The exercise: `collatz_steps` and
   every 0.5 s - faster polling cost the threads visibly - and returns the
   seconds). They exist only on this page; the offweb box says how to run
   the demo without them.
+- **CRuby against TruffleRuby, live** (2026-12-08): a second image,
+  `cruby-<sha>.erofs` (tools/vendor_truffleruby.rb `build_cruby_image`:
+  `/usr/local` of the pinned arm64 Docker image `ruby:4.0-slim` - same
+  Debian 13 glibc as the TruffleRuby image - plus libz/libgmp/libcrypt/
+  libyaml/libffi/libssl/libcrypto in `deps/`; needs docker on the deploy
+  host, only to pull and export; reproducible, SHA pinned), attached as
+  `/dev/wdb` and mounted at `/usr/local` (read only when used). `ruby` on
+  PATH is TruffleRuby's - use `/usr/local/bin/ruby`; the kernel's `RUBIES`
+  names both (check_harness points them at the native ones). Kernel helper
+  `race(script, rubies:, labels:, of:)` runs the script with each Ruby in
+  turn (each gets every CPU), reads its "@ n1 n2 …" progress lines and
+  shows a card per Ruby (`show_live` slots): the cores *that* Ruby uses -
+  its own /proc/<pid>/stat time, not /proc/stat (the page's TruffleRuby
+  compiles alongside and made CRuby look like 2.5 cores) - and a bar per
+  job. Two races in the lesson: Benoit's demo in small (4 threads
+  JSON.parse + 4 ERB via def_method, 40 iterations) - **CRuby wins here**,
+  ~5-6 s at 0.9 cores vs TruffleRuby ~19-21 s at 2.4 cores (warm-up with an
+  emulated compiler, C-ext upcalls, Serial GC; warmed up CRuby is still
+  ~3.5x faster in the emulator), the prose says why and quotes the talk's
+  6.5 cores on Oracle GraalVM; and 4 threads of fib(24) x 20 - TruffleRuby
+  ~3.5 s vs CRuby ~13 s. Live frames of the cells above (run first) are
+  ignored until the cell's own `begin`.
 - **Blocks cell (each vs while), after Benoit Daloze's feedback on X
   (2026-12-08, gist eregon/3793b847844743abcf52cfdb90507590)**: once fully
   compiled `(1..n).sum { }` is as fast as the `while` loop (natively 2224 vs

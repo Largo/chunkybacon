@@ -4415,7 +4415,9 @@ end
 def truffleruby_runs(runs)
   @truffleruby_memo ||= {}
   @truffleruby_memo[runs] ||= Dir.mktmpdir("chunky-truffle") do |dir|
-    env = { "LANG" => "C.UTF-8", "CHUNKY_TRUFFLE_OUT" => File.join(dir, "cell.out") }
+    env = { "LANG" => "C.UTF-8", "CHUNKY_TRUFFLE_OUT" => File.join(dir, "cell.out"),
+            # the lesson's race runs both Rubies: here the native ones
+            "CHUNKY_CRUBY" => RbConfig.ruby, "CHUNKY_TRUFFLERUBY_BIN" => truffleruby_harness }
     Open3.popen2(env, truffleruby_harness, TRUFFLERUBY_KERNEL, chdir: dir) do |stdin, stdout, _wait|
       stdin.binmode
       stdout.binmode
