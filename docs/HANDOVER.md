@@ -3284,6 +3284,13 @@ Integers, then a String). The exercise: `collatz_steps` and
   ran, the answer has `phase: earlier` and says so (ui
   `truffleStoppedEarlier`). Found on a phone: running the threads cell
   first hit the old 60 s limit inside the cells above.
+- **Races are three-way since the fact check (PR #56)**: `RUBIES` = CRuby,
+  CRuby + `--yjit` (YJIT works under unkernel, the arm64 build has it) and
+  TruffleRuby; commands are Arrays. The summary names the fastest against
+  each other Ruby (`faster_than` / `tie` under 10 %). In the browser YJIT
+  and TruffleRuby are about even on the compute race; the prose gives the
+  native numbers (docs/facts/truffleruby.md, tools/bench/). Every number in
+  the lesson has a ledger row there - see .claude/skills/fair-claims.
 - **The threads cell measures "processors at once"** = the job threads' own
   CPU time (`CLOCK_THREAD_CPUTIME_ID`) / wall time - not a sequential vs
   parallel wall-clock race: in the emulator the JIT compiler keeps working

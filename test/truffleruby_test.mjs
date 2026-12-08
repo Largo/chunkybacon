@@ -135,23 +135,27 @@ check('...with a bar per job and per processor in the live card', await page.eva
   return rows.filter(t => /^fib #\d/.test(t)).length >= 4 && rows.filter(t => /^CPU \d/.test(t)).length === n;
 }, cpus));
 
-// ---------- Benoit's demo and a compute race: CRuby against TruffleRuby, live ----------
+// ---------- Benoit's demo and a compute race: CRuby, CRuby + YJIT, TruffleRuby, live ----------
+const escape = s => s.replace(/[.+]/g, '\\$&');
 const raceLine = (text, name) => {
-  const m = text.match(new RegExp(`${name}: ([\\d.]+) s, Kerne beschäftigt ([\\d.]+)`));
+  const m = text.match(new RegExp(`${escape(name)}: ([\\d.]+) s, Kerne beschäftigt ([\\d.]+)`));
   return m ? { s: Number(m[1]), cores: Number(m[2]) } : null;
 };
+// the summary names the fastest against each of the others
+const summaryOk = (text, n) => (text.match(/× schneller als |etwa gleich schnell/g) || []).length === n;
 const demoOut = await timed('demo', await cellWith('/tmp/demo.rb'));
-const dc = raceLine(demoOut, 'CRuby 4.0'), dt = raceLine(demoOut, 'TruffleRuby 40');
-check(`Benoit's demo ran on both: CRuby ${dc && dc.s} s / ${dc && dc.cores} cores, TruffleRuby ${dt && dt.s} s / ${dt && dt.cores} cores`,
-  dc && dt && dc.cores <= 1.3 && (cpus === 1 || dt.cores >= 1.4));
+const dc = raceLine(demoOut, 'CRuby 4.0'), dy = raceLine(demoOut, 'CRuby 4.0 + YJIT'), dt = raceLine(demoOut, 'TruffleRuby 40');
+check(`Benoit's demo ran on all three: CRuby ${dc && dc.s} s / ${dc && dc.cores} cores, +YJIT ${dy && dy.s} s, TruffleRuby ${dt && dt.s} s / ${dt && dt.cores} cores`,
+  dc && dy && dt && dc.cores <= 1.3 && dy.cores <= 1.3 && (cpus === 1 || dt.cores >= 1.4) && summaryOk(demoOut, 2));
 check('...with a card per Ruby', await page.evaluate(() => {
   const titles = [...document.querySelectorAll('.tr-live .tr-title')].map(t => t.textContent);
-  return titles.includes('CRuby 4.0') && titles.includes('TruffleRuby 40');
+  return ['CRuby 4.0', 'CRuby 4.0 + YJIT', 'TruffleRuby 40'].every(n => titles.includes(n));
 }));
 const computeOut = await timed('compute', await cellWith('/tmp/compute.rb'));
-const cc = raceLine(computeOut, 'CRuby 4.0'), ct = raceLine(computeOut, 'TruffleRuby 40');
-check(`computing: TruffleRuby ${ct && ct.s} s beats CRuby ${cc && cc.s} s`,
-  cc && ct && ct.s < cc.s && /TruffleRuby 40: [\d.]+× schneller/.test(computeOut));
+const cc = raceLine(computeOut, 'CRuby 4.0'), cy = raceLine(computeOut, 'CRuby 4.0 + YJIT'), ct = raceLine(computeOut, 'TruffleRuby 40');
+// both JITs beat the interpreter clearly; between them the lesson promises nothing
+check(`computing: CRuby ${cc && cc.s} s, +YJIT ${cy && cy.s} s, TruffleRuby ${ct && ct.s} s - both JITs beat plain CRuby`,
+  cc && cy && ct && cy.s * 1.5 < cc.s && ct.s * 1.5 < cc.s && summaryOk(computeOut, 2));
 
 // ---------- the exercise ----------
 const ex = Number(await page.getAttribute('.cell.exercise .run-cell', 'data-idx'));

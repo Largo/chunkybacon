@@ -41,15 +41,15 @@ end
 
 # The TruffleRuby lesson's two live displays, in the page's language.
 LIVE_WORDS = {
-  "de" => { round: "Runde", now: "diese Runde", faster: "schneller", elapsed: "Zeit", busy: "Kerne beschäftigt",
+  "de" => { faster_than: "%{a}: %{x}× schneller als %{b}", tie: "%{a} und %{b}: etwa gleich schnell", round: "Runde", now: "diese Runde", faster: "schneller", elapsed: "Zeit", busy: "Kerne beschäftigt",
             done: "fertig", of: "von", threads: "Threads" },
-  "en" => { round: "round", now: "this round", faster: "faster", elapsed: "time", busy: "cores busy",
+  "en" => { faster_than: "%{a}: %{x}× faster than %{b}", tie: "%{a} and %{b}: about as fast", round: "round", now: "this round", faster: "faster", elapsed: "time", busy: "cores busy",
             done: "done", of: "of", threads: "threads" },
-  "ja" => { round: "ラウンド", now: "このラウンド", faster: "速さ", elapsed: "時間", busy: "働いているコア",
+  "ja" => { faster_than: "%{a}: %{b} の %{x} 倍の速さ", tie: "%{a} と %{b}: ほぼ同じ速さ", round: "ラウンド", now: "このラウンド", faster: "速さ", elapsed: "時間", busy: "働いているコア",
             done: "完了", of: "/", threads: "スレッド" },
-  "fr" => { round: "tour", now: "ce tour", faster: "plus rapide", elapsed: "temps", busy: "cœurs occupés",
+  "fr" => { faster_than: "%{a} : %{x}× plus rapide que %{b}", tie: "%{a} et %{b} : à peu près aussi rapides", round: "tour", now: "ce tour", faster: "plus rapide", elapsed: "temps", busy: "cœurs occupés",
             done: "fini", of: "sur", threads: "threads" },
-  "it" => { round: "giro", now: "questo giro", faster: "più veloce", elapsed: "tempo", busy: "core occupati",
+  "it" => { faster_than: "%{a}: %{x}× più veloce di %{b}", tie: "%{a} e %{b}: circa ugualmente veloci", round: "giro", now: "questo giro", faster: "più veloce", elapsed: "tempo", busy: "core occupati",
             done: "fatto", of: "su", threads: "thread" }
 }.freeze
 
@@ -88,12 +88,15 @@ def show_pair(title, rounds, labels: %w[each while], final: false)
             }
 end
 
-# The two Rubies in this Linux, for race: CRuby (the official arm64 build,
-# at /usr/local) and TruffleRuby. test/check_harness.rb points them at the
-# native ones.
+# The Rubies in this Linux, for race: CRuby (the official arm64 build, at
+# /usr/local) without and with its JIT compiler YJIT - a fair race gives
+# CRuby its JIT too - and TruffleRuby. Each is a command (an Array: program
+# and options). test/check_harness.rb points them at the native ones.
+CRUBY_BIN = ENV.fetch("CHUNKY_CRUBY", "/usr/local/bin/ruby")
 RUBIES = {
-  "CRuby 4.0" => ENV.fetch("CHUNKY_CRUBY", "/usr/local/bin/ruby"),
-  "TruffleRuby 40" => ENV.fetch("CHUNKY_TRUFFLERUBY_BIN", "/tr/bin/truffleruby")
+  "CRuby 4.0" => [CRUBY_BIN],
+  "CRuby 4.0 + YJIT" => [CRUBY_BIN, "--yjit"],
+  "TruffleRuby 40" => [ENV.fetch("CHUNKY_TRUFFLERUBY_BIN", "/tr/bin/truffleruby")]
 }.freeze
 
 # race(script, rubies: {name => command}, labels: [...], of: n): runs the
@@ -131,7 +134,7 @@ def race(script, rubies:, labels:, of:)
                       kind: label.include?("JSON") ? "c" : "ruby" }
                   }
     end
-    IO.popen([command, script], err: %i[child out]) do |io|
+    IO.popen([*Array(command), script], err: %i[child out]) do |io|
       pid = io.pid
       io.each_line do |line|
         if line.start_with?("@ ")
@@ -153,8 +156,16 @@ def race(script, rubies:, labels:, of:)
     draw.(true)
   end
   lines = results.map { |name, (wall, cores)| "#{name}: #{wall.round(1)} s, #{live_word(:busy)} #{cores.round(1)}" }
-  (fast, (fast_s, _)), (slow, (slow_s, _)) = results.sort_by { |_, (wall, _)| wall }
-  lines << "#{fast}: #{(slow_s / fast_s).round(1)}× #{live_word(:faster)}" if slow
+  # the fastest against each of the others, by name; under 10 % is a tie
+  (fast, (fast_s, _)), *others = results.sort_by { |_, (wall, _)| wall }
+  others.each do |other, (other_s, _)|
+    ratio = other_s / [fast_s, 0.001].max
+    lines << if ratio < 1.1
+               format(live_word(:tie), a: fast, b: other)
+             else
+               format(live_word(:faster_than), a: fast, x: ratio.round(1), b: other)
+             end
+  end
   lines.join("\n")
 end
 

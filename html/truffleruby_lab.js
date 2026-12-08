@@ -42,27 +42,27 @@
   var TEXT = {
     de: { download: "Linux startet in deinem Browser … (rund 65 MB beim ersten Mal, danach aus dem Cache)",
           boot: "TruffleRuby startet …",
-          ready: "TruffleRuby ist bereit: %v, gestartet in %s s, Prozessoren: %c.",
+          ready: "TruffleRuby ist bereit: %v, gestartet in %s s, Prozessoren: %c.", one: " Nur einer: Der JIT-Compiler teilt ihn mit deinem Programm, das Aufwärmen dauert hier viel länger.",
           failed: "TruffleRuby konnte nicht geladen werden: %m",
           stop: "■ Stopp" },
     en: { download: "Starting Linux in your browser … (about 65 MB the first time, then cached)",
           boot: "TruffleRuby is starting …",
-          ready: "TruffleRuby is ready: %v, started in %s s, processors: %c.",
+          ready: "TruffleRuby is ready: %v, started in %s s, processors: %c.", one: " Only one: the JIT compiler shares it with your program, so warming up takes much longer here.",
           failed: "TruffleRuby could not be loaded: %m",
           stop: "■ Stop" },
     ja: { download: "ブラウザーで Linux を起動しています … (初回は約 65 MB、次からはキャッシュ)",
           boot: "TruffleRuby を起動しています …",
-          ready: "TruffleRuby の準備ができました: %v (起動 %s 秒、プロセッサー: %c)",
+          ready: "TruffleRuby の準備ができました: %v (起動 %s 秒、プロセッサー: %c)", one: " プロセッサーが 1 つだけなので、JIT コンパイラーがあなたのプログラムと分け合い、ウォームアップにずっと時間がかかります。",
           failed: "TruffleRuby を読み込めませんでした: %m",
           stop: "■ 停止" },
     fr: { download: "Démarrage de Linux dans votre navigateur … (environ 65 Mo la première fois, ensuite en cache)",
           boot: "TruffleRuby démarre …",
-          ready: "TruffleRuby est prêt : %v, démarré en %s s, processeurs : %c.",
+          ready: "TruffleRuby est prêt : %v, démarré en %s s, processeurs : %c.", one: " Un seul : le compilateur JIT le partage avec votre programme, l'échauffement prend donc bien plus de temps ici.",
           failed: "TruffleRuby n'a pas pu être chargé : %m",
           stop: "■ Arrêter" },
     it: { download: "Avvio di Linux nel tuo browser … (circa 65 MB la prima volta, poi in cache)",
           boot: "TruffleRuby si sta avviando …",
-          ready: "TruffleRuby è pronto: %v, avviato in %s s, processori: %c.",
+          ready: "TruffleRuby è pronto: %v, avviato in %s s, processori: %c.", one: " Uno solo: il compilatore JIT lo divide con il tuo programma, quindi il riscaldamento qui richiede molto più tempo.",
           failed: "Impossibile caricare TruffleRuby: %m",
           stop: "■ Ferma" }
   };
@@ -99,7 +99,7 @@
   function show() {
     var t = TEXT[lang()];
     var text = state === "ready"
-      ? t.ready.replace("%v", tr.version).replace("%s", (tr.bootMs / 1000).toFixed(1)).replace("%c", String(tr.cpus || 1))
+      ? t.ready.replace("%v", tr.version).replace("%s", (tr.bootMs / 1000).toFixed(1)).replace("%c", String(tr.cpus || 1)) + ((tr.cpus || 1) === 1 ? t.one : "")
       : state === "failed" ? t.failed.replace("%m", tr.error || "")
       : t[state] || "";
     var els = document.querySelectorAll(".truffleruby-status");
@@ -136,6 +136,8 @@
   // isolated. Where that did not help (Safari), or inside a frame, it stays
   // as it is: one CPU.
   function isolate() {
+    // isolated: forget an earlier failed try, so a later load in this tab tries again
+    if (self.crossOriginIsolated && window.sessionStorage) sessionStorage.removeItem("chunkyCoiTried");
     if (self.crossOriginIsolated || window.top !== window || !window.sessionStorage) return false;
     var url = new URL(location.href);
     if (url.searchParams.get("coi") === "1" || sessionStorage.getItem("chunkyCoiTried")) return false;
