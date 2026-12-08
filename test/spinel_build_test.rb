@@ -60,14 +60,18 @@ class SpinelBuildTest < Minitest::Test
     assert_equal "", SpinelBuild.tidy(nil)
   end
 
-  # what spinel --dump-ast says (measured with the pinned Spinel)
+  # what spinel --dump-ast says (measured with the pinned Spinel): Prism's
+  # report, the place under a caret
   def test_verdict
     assert_equal "ok", SpinelBuild.verdict(0, "")
-    more = "Parse errors in '/work/main.rb':\n  /work/main.rb:1:14: unexpected end-of-input, assuming it is closing the parent top level context\n"
+    more = "/work/main.rb:1: syntax errors found\n> 1 | def double(n)\n    | ^~~ expected an `end` to close the `def` statement\n" \
+           "    |              ^ unexpected end-of-input, assuming it is closing the parent top level context\n"
     assert_equal "more", SpinelBuild.verdict(1, more)
-    assert_equal "more", SpinelBuild.verdict(1, "Parse errors in '/work/main.rb':\n  /work/main.rb:1:6: unterminated string meets end of file\n")
-    wrong = "Parse errors in '/work/main.rb':\n  /work/main.rb:1:6: unexpected integer; expected an expression after the operator\n" \
-            "  /work/main.rb:1:6: unexpected integer, expecting end-of-input\nspinel: parse failed for '/work/main.rb'\n"
-    assert_equal "error (irb):1:6: unexpected integer; expected an expression after the operator", SpinelBuild.verdict(1, wrong)
+    assert_equal "more", SpinelBuild.verdict(1, "/work/main.rb:1: syntax error found\n> 1 | puts \"abc\n    |          ^ unterminated string meets end of file\n")
+    wrong = "/work/main.rb:1: syntax errors found\n> 1 | 1 +* 2\n    |      ^ unexpected integer, expecting end-of-input\n" \
+            "    |      ^ unexpected integer; expected an expression after the operator\n"
+    assert_equal "error (irb):1:6: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, wrong)
+    later = "/work/main.rb:4: syntax errors found\n  2 | y = (2 +\n  3 | \n> 4 |  3 +* 4)\n    |       ^ unexpected integer, expecting end-of-input\n"
+    assert_equal "error (irb):4:7: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, later)
   end
 end

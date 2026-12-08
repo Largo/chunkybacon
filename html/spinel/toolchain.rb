@@ -82,7 +82,28 @@ module SpinelBuild
     return "more" if stderr.include?("unexpected end-of-input") || stderr.include?("meets end of file")
 
     first = stderr.split("\n").map(&:strip).find { |line| line.start_with?("/work/main.rb:") }
+    first = first_syntax_error(first, stderr) if first&.end_with?("syntax errors found") || first&.end_with?("syntax error found")
     "error #{first ? first.sub("/work/main.rb:", "(irb):") : tidy(stderr)}"
+  end
+
+  # Spinel reports a syntax error as Prism formats it: "main.rb:4: syntax
+  # errors found" (or "error found"), the lines, and a caret under the place
+  # with the message ("    |      ^ unexpected integer, ..."). The first one
+  # as one line: "main.rb:4:6: unexpected integer, ..."
+  def first_syntax_error(header, stderr)
+    stderr.split("\n").each do |line|
+      bar = line.index("| ")
+      next unless bar && line[0, bar].strip.empty?
+
+      rest = line[bar + 2, line.length]
+      col = rest.index("^")
+      next unless col && rest[0, col].strip.empty?
+
+      message = rest[col + 1, rest.length]
+      message = message[1, message.length] while message.start_with?("~")
+      return "#{header.sub(": syntax errors found", "").sub(": syntax error found", "")}:#{col + 1}: #{message.strip}"
+    end
+    header
   end
 
   # the elapsed milliseconds since +started+ (performance.now)

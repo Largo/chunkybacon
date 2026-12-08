@@ -1,8 +1,8 @@
 {
   "spinel": {
     "repo": "matz/spinel",
-    "commit": "9d197f231ee3407449eb3e322baff4807d62583e",
-    "date": "2026-10-06"
+    "commit": "ed262c0091b7e8e075fe81fa404194f46df0343f",
+    "date": "2026-12-08"
   },
   "prism": "1.9.0",
   "clang": {
