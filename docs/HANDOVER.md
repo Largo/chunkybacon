@@ -3248,6 +3248,14 @@ Integers, then a String). The exercise: `collatz_steps` and
   every 0.5 s - faster polling cost the threads visibly - and returns the
   seconds). They exist only on this page; the offweb box says how to run
   the demo without them.
+- **Blocks cell (each vs while), after Benoit Daloze's feedback on X
+  (2026-12-08, gist eregon/3793b847844743abcf52cfdb90507590)**: once fully
+  compiled `(1..n).sum { }` is as fast as the `while` loop (natively 2224 vs
+  2237 i/s for n = 1M; warm in < 1 s, compiling squares_each with inlining
+  ~44 ms; the browser is ~15-40x slower). The cell (n = 200_000) runs until
+  both are within ±20 % three rounds in a row, at most 40 s
+  (`show_pair` live card), ~15 s in headless Chromium; the old version (15 s,
+  later 10 s) stopped before and the prose wrongly said `while` wins.
 - **Time limit per cell**: the kernel writes `begin` when the cell itself
   starts (after the cells above); the lab then restarts its 60 s timer.
   The cells above get 240 s together (a phone is slow); stopped while they

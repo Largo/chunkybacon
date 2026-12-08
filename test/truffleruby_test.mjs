@@ -114,7 +114,10 @@ const fib25 = await timed('fib25', await cellWith('fib(25)'));
 const fib25ms = Number((fib25.match(/=> ([\d.]+)/) || [])[1]);
 check(`...and it stays compiled: fib(25) in ${fib25ms} ms (interpreted it is over a second)`, fib25ms > 0 && fib25ms < 600);
 const blocks = await timed('blocks', await cellWith('quadrate_each'));
-check('each and while: rounds, and each one getting faster', /\d+ Runden/.test(blocks) && /each: +[\d.]+ → [\d.]+ ms/.test(blocks) && /while: [\d.]+ → [\d.]+ ms/.test(blocks));
+const lastEach = Number((blocks.match(/each: +[\d.]+ → ([\d.]+) ms/) || [])[1]);
+const lastWhile = Number((blocks.match(/while: [\d.]+ → ([\d.]+) ms/) || [])[1]);
+check(`each and while end up equally fast (eregon): each ${lastEach} ms, while ${lastWhile} ms`,
+  /\d+ Runden, \d+ s/.test(blocks) && lastEach > 0 && lastWhile > 0 && Math.abs(lastEach - lastWhile) <= Math.max(lastEach, lastWhile) / 5);
 const deopt = await timed('deopt', await cellWith('def plus'));
 check('deoptimization: still correct for strings, arrays, rationals', deopt.includes('"Chunky Bacon"') && deopt.includes('[1, 2, 3]') && deopt.includes('2.5'));
 

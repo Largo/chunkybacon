@@ -71,6 +71,23 @@ def show_rounds(title, times, final: false)
             }
 end
 
+# show_pair(title, rounds, labels: %w[each while]): two ways of doing the
+# same, round after round - rounds is [[ms_a, ms_b], ...]; a bar for each
+# of the last round's times (the slowest first round is the full width) and
+# how they compare
+def show_pair(title, rounds, labels: %w[each while], final: false)
+  return if rounds.empty?
+
+  a, b = rounds.last
+  top = rounds.first.max
+  show_live title, final: final,
+            stats: { live_word(:round) => rounds.size,
+                     "#{labels[0]} ÷ #{labels[1]}" => b.positive? ? "#{(a / b).round(1)}×" : "–" },
+            rows: [[labels[0], a], [labels[1], b]].map { |label, t|
+              { label: label, value: t, max: top, text: "#{t.round(1)} ms", kind: t < top / 20 ? "fast" : "" }
+            }
+end
+
 # the processors' busy share since the last call, from Linux's /proc/stat
 # (one entry per CPU: user + nice + system over all)
 def cpu_load(last)
