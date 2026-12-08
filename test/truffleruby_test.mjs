@@ -114,17 +114,22 @@ const fib25 = await timed('fib25', await cellWith('fib(25)'));
 const fib25ms = Number((fib25.match(/=> ([\d.]+)/) || [])[1]);
 check(`...and it stays compiled: fib(25) in ${fib25ms} ms (interpreted it is over a second)`, fib25ms > 0 && fib25ms < 600);
 const blocks = await timed('blocks', await cellWith('quadrate_each'));
-check('each and while, measured for 15 s', /\d+ Runden in 15 Sekunden/.test(blocks) && blocks.includes('beste:'));
+const lastEach = Number((blocks.match(/each: +[\d.]+ → ([\d.]+) ms/) || [])[1]);
+const lastWhile = Number((blocks.match(/while: [\d.]+ → ([\d.]+) ms/) || [])[1]);
+check(`each and while end up equally fast (eregon): each ${lastEach} ms, while ${lastWhile} ms`,
+  /\d+ Runden, \d+ s/.test(blocks) && lastEach > 0 && lastWhile > 0 && Math.abs(lastEach - lastWhile) <= Math.max(lastEach, lastWhile) / 5);
 const deopt = await timed('deopt', await cellWith('def plus'));
 check('deoptimization: still correct for strings, arrays, rationals', deopt.includes('"Chunky Bacon"') && deopt.includes('[1, 2, 3]') && deopt.includes('2.5'));
 
-const threads = await timed('threads', await cellWith('watch_threads'));
+const threads = await timed('threads', await cellWith('thread_cpu = ->'));
 const cpus = await page.evaluate(() => window.chunkyTruffleRuby.cpus);
-const busy = Number((threads.match(/Kerne beschäftigt: ([\d.]+) von (\d+)/) || [])[1]);
-check(`threads: 4 ran on ${cpus} CPU(s), ${busy} cores busy (isolated: ${await page.evaluate(() => self.crossOriginIsolated)})`,
-  /4 Threads: [\d.]+ s/.test(threads) && threads.includes(`von ${cpus}`) && (cpus === 1 ? busy <= 1.2 : busy > 1.5));
-check('...with a bar per thread in the live card', await page.evaluate(() => document.querySelectorAll('.tr-live .tr-row').length) >= 4 &&
-  /JSON\.parse #1[\s\S]*30\/30/.test(threads + await page.evaluate(() => [...document.querySelectorAll('.tr-live')].map(c => c.textContent).join(' '))));
+const atOnce = Number((threads.match(/= ([\d.]+) Prozessoren gleichzeitig/) || [])[1]);
+check(`threads: ${atOnce} processors at once on ${cpus} CPU(s) (isolated: ${await page.evaluate(() => self.crossOriginIsolated)})`,
+  /[\d.]+ s Rechnen in [\d.]+ s/.test(threads) && (cpus === 1 ? atOnce <= 1.05 : atOnce >= 1.4));
+check('...with a bar per job and per processor in the live card', await page.evaluate(n => {
+  const rows = [...document.querySelectorAll('.tr-live .tr-row')].map(r => r.textContent);
+  return rows.filter(t => /^fib #\d/.test(t)).length >= 4 && rows.filter(t => /^CPU \d/.test(t)).length === n;
+}, cpus));
 
 // ---------- the exercise ----------
 const ex = Number(await page.getAttribute('.cell.exercise .run-cell', 'data-idx'));
@@ -165,6 +170,15 @@ await page.evaluate(() => { location.hash = '#truffleruby'; });
 await page.waitForFunction(() => document.querySelector('#lessonNav a.active')?.dataset.id === 'truffleruby', null, { timeout: 10000 });
 const fresh = await run(page, await cellWith('fib(25)'), undefined, 120000);
 check('after another lesson, fib(25) alone runs the cells above first (ms and fib defined)', /=> [\d.]+/.test(fresh));
+
+// ---------- a fresh page, the threads cell first (the cells above run before it;
+// the 60 s limit counts from the cell's own start - a phone needs that) ----------
+await page.evaluate(() => { location.hash = '#hallo'; });
+await page.waitForFunction(() => document.querySelector('#lessonNav a.active')?.dataset.id === 'hallo', null, { timeout: 10000 });
+await page.evaluate(() => { location.hash = '#truffleruby'; });
+await page.waitForFunction(() => document.querySelector('#lessonNav a.active')?.dataset.id === 'truffleruby', null, { timeout: 10000 });
+const firstRun = await run(page, await cellWith('thread_cpu = ->'), undefined, 300000);
+check('the threads cell run first, after the cells above: it finishes and compares', /Prozessoren gleichzeitig/.test(firstRun) && !/Angehalten/.test(firstRun));
 
 // ---------- ■ Stop on an endless loop: Ctrl-C, the variables stay ----------
 await run(page, ex, 'merk = 5');

@@ -1604,6 +1604,7 @@ kbd {
 .tr-row[data-kind="c"] .tr-bar > span { background: #4fb3a9; }
 .tr-row[data-kind="ruby"] .tr-bar > span { background: #e2231a; }
 .tr-row[data-kind="fast"] .tr-bar > span { background: #7bc96f; }
+.tr-row[data-kind="cpu"] .tr-bar > span { background: #f2b134; }
 @media (max-width: 30rem) {
   .tr-row { grid-template-columns: 1fr auto; row-gap: 0.15rem; }
   .tr-bar { grid-column: 1 / -1; grid-row: 2; }
