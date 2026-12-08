@@ -27,6 +27,13 @@ update, and a single-file mount would keep serving the old one). Consequences:
   (a webhook; it also checks by itself every few hours), and within seconds
   the host moves its checkout to `origin/main` and reloads nginx (only if
   `nginx -t` passes; otherwise the old config keeps running).
+- **Accepted pull requests merge themselves - and so deploy.**
+  `.github/workflows/automerge.yml` merges a pull request when CodeRabbit
+  approves it (it does once all its comments are resolved:
+  `reviews.request_changes_workflow` in `.coderabbit.yaml`) or when the
+  label `automerge` is set; only the approved/labelled head commit. Keep a
+  pull request that must not go live yet as a draft or leave a comment
+  unresolved.
 - **Changing `nginx/default.conf`** by hand on the host needs `docker exec chunkybacon nginx -t && docker exec chunkybacon nginx -s reload`.
 - **Compression**: nginx gzips text on the fly; `ruby+stdlib.wasm` goes out
   as the `ruby+stdlib.wasm.gz` next to it (`gzip_static`, 33 → 10 MB). That
