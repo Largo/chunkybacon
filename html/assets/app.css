@@ -1575,6 +1575,10 @@ kbd {
   color: #b3261e;
   cursor: pointer;
 }
+/* a lesson still being built: a note at its top (the TruffleRuby lesson) */
+.lesson-wip { margin: 0.6rem 0 0.9rem; padding: 0.6rem 0.8rem; border-left: 4px solid #f2b134;
+  border-radius: 0.4rem; background: #fff6df; color: #5a4300; font-size: 0.92rem; line-height: 1.45; }
+.lesson-wip strong { color: #3d2d00; }
 /* the TruffleRuby lesson's status line (truffleruby_lab.js), as IronRuby's;
    its ■ Stop is .ironruby-stop */
 .truffleruby-status { font-size: 0.85rem; color: var(--ink-soft); }
