@@ -209,7 +209,7 @@ def race(script, rubies:, labels:, of:, budget: 16)
     fast = "#{fast} (#{kind})" if kind
     others.each do |other, rate|
       lines << if rate.zero?
-                 format(live_word(:nothing), b: other)
+                 format(live_word(:nothing), b: kind ? "#{other} (#{kind})" : other)
                elsif best / rate < 1.1
                  format(live_word(:tie), a: fast, b: other)
                else

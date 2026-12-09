@@ -12,15 +12,19 @@ Applies the rules of the `fair-claims` skill. Read it first.
 Lessons live in `html/lessons.js`. Dump one lesson's German text (the
 other languages must say the same — spot-check them, and every number).
 Task cells carry text of their own (`hint`, `hints`, `bonus`) that
-learners read too, so the dump prints it:
+learners read too, and a cell can show more files in tabs (`tabs`: inline
+`code`, or a `src` file under `html/`), so the dump prints those as well.
+Only real tags are stripped from HTML (`<code>`, `</p>`), not a `<` in a
+comparison; code is printed unchanged:
 
 ```sh
 node -e '
 const fs=require("fs");global.window={};eval(fs.readFileSync("html/lessons.js","utf8"));
 const l=JSON.parse(window.LESSONS_JSON).lessons.find(x=>x.id===process.argv[1]);
-const txt=s=>String(s).replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+const txt=s=>String(s).replace(/<\/?[a-zA-Z][^<>]*>/g," ").replace(/\s+/g," ");
 l.de.cells.forEach((c,i)=>{console.log(`--- ${i} ${c.t}\n`+(c.html?txt(c.html):c.code||""));
-  for(const k of ["hint","hints","bonus"]) if(c[k]) console.log(`  [${k}] `+[].concat(c[k]).map(txt).join(" | "))})' <lesson-id>
+  for(const k of ["hint","hints","bonus"]) if(c[k]) console.log(`  [${k}] `+[].concat(c[k]).map(txt).join(" | "));
+  for(const t of c.tabs||[]) console.log(`  [tab ${t.name}]\n`+(t.code??fs.readFileSync("html/"+t.src,"utf8")))})' <lesson-id>
 ```
 
 Also grep the subject across other lessons, `server/mcp.rb`, `README.md`,

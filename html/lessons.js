@@ -38168,7 +38168,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>CRuby bleibt bei etwa einem Kern: Sein Global VM Lock lässt immer nur einen Thread Ruby-Code ausführen. YJIT hilft hier kaum: Die Demo ist klein – nativ gemessen geht rund zwei Drittel ihrer Zeit an den Start von Ruby und das Laden von json und erb, und das macht YJIT nicht schneller. TruffleRuby beschäftigt mehrere Kerne – und ist hier trotzdem später fertig. In diesem Browser ist genau teuer, woraus diese Demo besteht: TruffleRuby muss erst warm werden, und auch sein Compiler läuft nachgespielt; jeder Schritt in den C-Code des JSON-Parsers kostet mehr als in CRuby; und die vielen Objekte beschäftigen die Speicherbereinigung der Community-Ausgabe, die dafür alle Threads anhält. Auf einem echten Computer sieht es anders aus: Im Vortrag brauchte TruffleRuby für seine grössere Version der Demo 6 Sekunden, CRuby mit YJIT 15. Das nächste Rennen ist reines Ruby, das rechnet.</p>"
+            "html": "<p>CRuby bleibt bei etwa einem Kern: Sein Global VM Lock lässt immer nur einen Thread Ruby-Code ausführen. YJIT hilft hier kaum: Die Demo ist klein, und den Start von Ruby und das Laden von json und erb, die zu jedem Lauf gehören, macht YJIT nicht schneller. TruffleRuby beschäftigt mehrere Kerne – und ist hier trotzdem später fertig. In diesem Browser ist genau teuer, woraus diese Demo besteht: TruffleRuby muss erst warm werden, und auch sein Compiler läuft nachgespielt; jeder Schritt in den C-Code des JSON-Parsers kostet mehr als in CRuby; und die vielen Objekte beschäftigen die Speicherbereinigung der Community-Ausgabe, die dafür alle Threads anhält. Auf einem echten Computer sieht es anders aus: Im Vortrag brauchte TruffleRuby für seine grössere Version der Demo 6 Sekunden, CRuby mit YJIT 15. Das nächste Rennen ist reines Ruby, das rechnet.</p>"
           },
           {
             "t": "c",
@@ -38262,7 +38262,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>CRuby stays at about one core: its Global VM Lock lets one thread at a time run Ruby code. YJIT hardly helps here: the demo is small – measured natively, about two thirds of its time go to starting Ruby and loading json and erb, which YJIT does not speed up. TruffleRuby keeps several cores busy – and still finishes later here. In this browser, exactly what this demo is made of is expensive: TruffleRuby first has to warm up, and its compiler runs emulated too; every step into the JSON parser's C code costs more than in CRuby; and the many objects keep the Community edition's garbage collector busy, which stops all threads for it. On a real computer it looks different: in the talk, TruffleRuby took 6 seconds for his bigger version of the demo, CRuby with YJIT 15. The next race is plain Ruby that computes.</p>"
+            "html": "<p>CRuby stays at about one core: its Global VM Lock lets one thread at a time run Ruby code. YJIT hardly helps here: the demo is small, and YJIT does not speed up starting Ruby and loading json and erb, which are part of every run. TruffleRuby keeps several cores busy – and still finishes later here. In this browser, exactly what this demo is made of is expensive: TruffleRuby first has to warm up, and its compiler runs emulated too; every step into the JSON parser's C code costs more than in CRuby; and the many objects keep the Community edition's garbage collector busy, which stops all threads for it. On a real computer it looks different: in the talk, TruffleRuby took 6 seconds for his bigger version of the demo, CRuby with YJIT 15. The next race is plain Ruby that computes.</p>"
           },
           {
             "t": "c",
@@ -38356,7 +38356,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>CRuby はおよそ 1 コアにとどまります。Global VM Lock のせいで、Ruby のコードを実行できるのは一度にひとつのスレッドだけだからです。ここでは YJIT もあまり役に立ちません。デモが小さいからです。ネイティブで測ると、時間の約 3 分の 2 は Ruby の起動と json・erb の読み込みに使われ、そこは YJIT では速くなりません。TruffleRuby は複数のコアを使いますが、ここではそれでも終わるのが遅くなります。このブラウザーの中では、このデモの中身そのものが高くつくのです。TruffleRuby はまず温まる必要があり、そのコンパイラーもエミュレーションで動きます。JSON パーサーの C コードに入るたびのコストが CRuby より大きく、大量のオブジェクトが Community 版のガベージコレクターを忙しくさせ、そのあいだ全部のスレッドが止まります。本物のコンピューターでは違います。講演では、より大きな版のデモに TruffleRuby は 6 秒、YJIT ありの CRuby は 15 秒かかりました。次のレースは、計算するだけの純粋な Ruby です。</p>"
+            "html": "<p>CRuby はおよそ 1 コアにとどまります。Global VM Lock のせいで、Ruby のコードを実行できるのは一度にひとつのスレッドだけだからです。ここでは YJIT もあまり役に立ちません。デモが小さいうえ、どの実行にも含まれる Ruby の起動と json・erb の読み込みは YJIT では速くならないからです。TruffleRuby は複数のコアを使いますが、ここではそれでも終わるのが遅くなります。このブラウザーの中では、このデモの中身そのものが高くつくのです。TruffleRuby はまず温まる必要があり、そのコンパイラーもエミュレーションで動きます。JSON パーサーの C コードに入るたびのコストが CRuby より大きく、大量のオブジェクトが Community 版のガベージコレクターを忙しくさせ、そのあいだ全部のスレッドが止まります。本物のコンピューターでは違います。講演では、より大きな版のデモに TruffleRuby は 6 秒、YJIT ありの CRuby は 15 秒かかりました。次のレースは、計算するだけの純粋な Ruby です。</p>"
           },
           {
             "t": "c",
@@ -38450,7 +38450,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>CRuby reste à environ un cœur : son Global VM Lock ne laisse qu'un thread à la fois exécuter du code Ruby. YJIT n'aide guère ici : la démo est petite – mesuré en natif, environ deux tiers de son temps vont au démarrage de Ruby et au chargement de json et erb, ce que YJIT n'accélère pas. TruffleRuby occupe plusieurs cœurs – et termine pourtant plus tard ici. Dans ce navigateur, c'est justement ce dont cette démo est faite qui coûte cher : TruffleRuby doit d'abord chauffer, et son compilateur tourne lui aussi émulé ; chaque passage dans le code C du parseur JSON coûte plus que dans CRuby ; et les nombreux objets occupent le ramasse-miettes de l'édition Community, qui arrête pour cela tous les threads. Sur un vrai ordinateur, c'est différent : dans l'exposé, TruffleRuby a mis 6 secondes pour sa version plus grande de la démo, CRuby avec YJIT 15. La course suivante est du Ruby pur qui calcule.</p>"
+            "html": "<p>CRuby reste à environ un cœur : son Global VM Lock ne laisse qu'un thread à la fois exécuter du code Ruby. YJIT n'aide guère ici : la démo est petite, et YJIT n'accélère pas le démarrage de Ruby ni le chargement de json et erb, qui font partie de chaque exécution. TruffleRuby occupe plusieurs cœurs – et termine pourtant plus tard ici. Dans ce navigateur, c'est justement ce dont cette démo est faite qui coûte cher : TruffleRuby doit d'abord chauffer, et son compilateur tourne lui aussi émulé ; chaque passage dans le code C du parseur JSON coûte plus que dans CRuby ; et les nombreux objets occupent le ramasse-miettes de l'édition Community, qui arrête pour cela tous les threads. Sur un vrai ordinateur, c'est différent : dans l'exposé, TruffleRuby a mis 6 secondes pour sa version plus grande de la démo, CRuby avec YJIT 15. La course suivante est du Ruby pur qui calcule.</p>"
           },
           {
             "t": "c",
@@ -38544,7 +38544,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>CRuby resta a circa un core: il suo Global VM Lock lascia eseguire codice Ruby a un solo thread alla volta. YJIT qui aiuta poco: la demo è piccola – misurato in nativo, circa due terzi del suo tempo vanno all'avvio di Ruby e al caricamento di json ed erb, cosa che YJIT non accelera. TruffleRuby tiene occupati diversi core – eppure qui finisce più tardi. In questo browser costa caro proprio ciò di cui è fatta questa demo: TruffleRuby deve prima scaldarsi, e anche il suo compilatore gira emulato; ogni passaggio nel codice C del parser JSON costa più che in CRuby; e i tanti oggetti tengono occupato il garbage collector dell'edizione Community, che per questo ferma tutti i thread. Su un computer vero è diverso: nel talk TruffleRuby ha impiegato 6 secondi per la sua versione più grande della demo, CRuby con YJIT 15. La prossima gara è Ruby puro che calcola.</p>"
+            "html": "<p>CRuby resta a circa un core: il suo Global VM Lock lascia eseguire codice Ruby a un solo thread alla volta. YJIT qui aiuta poco: la demo è piccola, e YJIT non accelera l'avvio di Ruby né il caricamento di json ed erb, che fanno parte di ogni esecuzione. TruffleRuby tiene occupati diversi core – eppure qui finisce più tardi. In questo browser costa caro proprio ciò di cui è fatta questa demo: TruffleRuby deve prima scaldarsi, e anche il suo compilatore gira emulato; ogni passaggio nel codice C del parser JSON costa più che in CRuby; e i tanti oggetti tengono occupato il garbage collector dell'edizione Community, che per questo ferma tutti i thread. Su un computer vero è diverso: nel talk TruffleRuby ha impiegato 6 secondi per la sua versione più grande della demo, CRuby con YJIT 15. La prossima gara è Ruby puro che calcola.</p>"
           },
           {
             "t": "c",
