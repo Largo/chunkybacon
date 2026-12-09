@@ -106,15 +106,23 @@ module SpinelBuild
   # as one line: "main.rb:4:6: unexpected integer, ..."
   # A long line is shown cut, starting with "...": then the caret's place is
   # not the column, and the message goes without one ("main.rb:4: ...").
+  # The line number is the marked line's ("> 2 | ...") above the caret: the
+  # header names the error Prism found first, which need not be the first
+  # one shown (the report is sorted by place).
   def first_syntax_error(header, stderr)
     place = header.sub(": syntax errors found", "").sub(": syntax error found", "")
+    file = place[0, place.rindex(":") || place.length]
     cut = false
     stderr.split("\n").each do |line|
       bar = line.index("| ")
       next unless bar
 
       if source_line?(line)
-        cut = line[bar + 2, line.length].start_with?("...") if line.strip.start_with?(">")
+        if line.strip.start_with?(">")
+          cut = line[bar + 2, line.length].start_with?("...")
+          number = marked_line_number(line)
+          place = "#{file}:#{number}" if number
+        end
         next
       end
       next unless line[0, bar].strip.empty?
@@ -128,6 +136,15 @@ module SpinelBuild
       return cut ? "#{place}: #{message.strip}" : "#{place}:#{col + 1}: #{message.strip}"
     end
     header
+  end
+
+  # the number of a marked source line: "> 12 | code" -> 12 (no Regexp)
+  def marked_line_number(line)
+    rest = line.strip
+    rest = rest[1, rest.length].strip
+    digits = 0
+    digits += 1 while digits < rest.length && "0123456789".include?(rest[digits])
+    digits > 0 ? rest[0, digits].to_i : nil
   end
 
   # the elapsed milliseconds since +started+ (performance.now)
