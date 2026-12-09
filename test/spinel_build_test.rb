@@ -73,5 +73,13 @@ class SpinelBuildTest < Minitest::Test
     assert_equal "error (irb):1:6: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, wrong)
     later = "/work/main.rb:4: syntax errors found\n  2 | y = (2 +\n  3 | \n> 4 |  3 +* 4)\n    |       ^ unexpected integer, expecting end-of-input\n"
     assert_equal "error (irb):4:7: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, later)
+    # the source line is shown too: what it says is not a message
+    comment = "/work/main.rb:1: syntax errors found\n> 1 | 1 +* 2 # unexpected end-of-input\n    |      ^ unexpected integer, expecting end-of-input\n"
+    assert_equal "error (irb):1:6: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, comment)
+    string = "/work/main.rb:2: syntax errors found\n  1 | s = \"meets end of file\"\n> 2 | 1 +* 2\n    |      ^ unexpected integer, expecting end-of-input\n"
+    assert_equal "error (irb):2:6: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, string)
+    # a long line is shown cut ("..." and the 30 bytes before the place): no column then
+    long = "/work/main.rb:1: syntax errors found\n> 1 | ...;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1 +* 2\n    |                                   ^ unexpected integer, expecting end-of-input\n"
+    assert_equal "error (irb):1: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, long)
   end
 end
