@@ -9,5 +9,5 @@ last = Array.new(4)
 4.times.map { |i|
   Thread.new { rounds.times { t = clock.(); fib(n); last[i] = clock.() - t } }
 }.each(&:join)
-engine = RUBY_ENGINE == "ruby" ? "ruby#{" +YJIT" if defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled?}" : RUBY_DESCRIPTION[/GraalVM \w+/]
+engine = RUBY_ENGINE == "ruby" ? "ruby#{" +YJIT" if defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled?}" : RUBY_DESCRIPTION[/(Oracle )?GraalVM \w+/]
 puts format("%-16s fib(%d) x %d x 4 threads: total %.2f s, last round %.0f ms", engine, n, rounds, clock.() - start, last.max * 1000)

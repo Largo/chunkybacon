@@ -1,5 +1,6 @@
 # Fair comparison: warm up first, then measure steady state.
 # Moved from /tmp/par/bench2.rb; numbers in docs/facts/truffleruby.md. Run with `ruby --yjit` too (fair-claims).
+# The output line names the configuration (ruby / ruby +YJIT / GraalVM CE / Oracle GraalVM) and the settings.
 # MODE=json|erb|both  THREADS=n  DOC_MB=size  SECS=measure time
 require "json"
 require "erb"
@@ -31,5 +32,6 @@ jobs.each_with_index.map { |j, i| Thread.new { t = now.(); (j.(); counts[i] += 1
 wall = now.() - w0
 json_ops = counts.each_with_index.sum { |c, i| jobs[i].equal?(json_job) ? c : 0 }
 erb_ops = counts.sum - json_ops
-puts format("%-12s %-5s %2d thr: json %7.1f/s  erb %7.1f/s  cores busy %.1f",
-            RUBY_ENGINE, mode, threads, json_ops / wall, erb_ops / wall, (cpu.() - c0) / wall)
+engine = RUBY_ENGINE == "ruby" ? "ruby#{" +YJIT" if defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled?}" : RUBY_DESCRIPTION[/(Oracle )?GraalVM \w+/]
+puts format("%-16s %-4s %d thr, %g s warm-up, %g s measured: json %7.1f/s  erb %7.1f/s  cores busy %.1f",
+            engine, mode, threads, secs / 2, secs, json_ops / wall, erb_ops / wall, (cpu.() - c0) / wall)

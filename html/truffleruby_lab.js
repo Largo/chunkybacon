@@ -134,9 +134,11 @@
   // only on request (?coi=1, nginx/default.conf; the lesson's permalink gets
   // it by itself). Opened from another lesson, the page loads once more,
   // isolated. Where that did not help (Safari), or inside a frame, it stays
-  // as it is: one CPU.
+  // as it is: one CPU. A failed try is remembered for the tab
+  // (sessionStorage chunkyCoiTried), so such a browser does not reload the
+  // page on every visit as long as the tab is open.
   function isolate() {
-    // isolated: forget an earlier failed try, so a later load in this tab tries again
+    // isolated: forget the marker, so a later load in this tab without ?coi=1 tries again
     if (self.crossOriginIsolated && window.sessionStorage) sessionStorage.removeItem("chunkyCoiTried");
     if (self.crossOriginIsolated || window.top !== window || !window.sessionStorage) return false;
     var url = new URL(location.href);

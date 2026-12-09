@@ -1,15 +1,36 @@
-# Startup time + peak RSS, CRuby vs TruffleRuby: ruby tools/bench/startup.rb <path/to/truffleruby>
-TR = ARGV[0]
+# Startup time + peak RSS of short scripts, CRuby (YJIT off and on) vs TruffleRuby:
+#   ruby tools/bench/startup.rb <path/to/truffleruby> [more truffleruby paths]
+# CRUBY=path overrides the CRuby binary (default: `ruby` from PATH).
+# Wall time: median of 7 runs. Peak RSS: ru_maxrss of the child (wait4), max of the runs.
+# A run that does not exit 0 aborts the benchmark instead of becoming a sample.
+require "fiddle"
+
+WAIT4 = Fiddle::Function.new(Fiddle::Handle::DEFAULT["wait4"],
+                             [Fiddle::TYPE_INT, Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
+RUSAGE_SIZE = 144  # struct rusage on x86_64 / aarch64 Linux
+MAXRSS_OFFSET = 32 # after ru_utime and ru_stime (two struct timeval)
+
+# One run: [wall seconds, peak RSS in KB]. Arguments go to the process as an array, no shell.
 def run(cmd)
+  status = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE)
+  rusage = Fiddle::Pointer.malloc(RUSAGE_SIZE, Fiddle::RUBY_FREE)
   t = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-  pid = spawn(*cmd, out: File::NULL)
-  _, st = Process.wait2(pid)
-  [Process.clock_gettime(Process::CLOCK_MONOTONIC) - t]
+  pid = Process.spawn(*cmd, out: File::NULL)
+  WAIT4.call(pid, status, 0, rusage) == pid or abort "wait4 failed for #{cmd.inspect}"
+  wall = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t
+  st = status[0, Fiddle::SIZEOF_INT].unpack1("i")
+  abort "failed (wait status #{st}): #{cmd.inspect}" unless (st & 0x7f).zero? && ((st >> 8) & 0xff).zero?
+  [wall, rusage[MAXRSS_OFFSET, 8].unpack1("q")]
 end
-def peak(cmd) = `bash -c 'cmd=( "$@" ); "${cmd[@]}" >/dev/null & p=$!; m=0; while kill -0 $p 2>/dev/null; do r=$(awk "/VmHWM/{print \\$2}" /proc/$p/status 2>/dev/null); [ -n "$r" ] && m=$r; sleep 0.005; done; echo $m' _ #{cmd.map { "'#{_1}'" }.join(" ")}`.to_i
+
+cruby = ENV.fetch("CRUBY", "ruby")
+rubies = { "CRuby" => [cruby], "CRuby +YJIT" => [cruby, "--yjit"] }
+ARGV.each { |tr| rubies["TruffleRuby #{IO.popen([tr, "-e", 'print RUBY_DESCRIPTION[/(Oracle )?GraalVM \\w+/]'], &:read)}"] = [tr] }
+rubies.each_value { |cmd| puts IO.popen([*cmd, "-v"], &:read) }
 { "hello" => 'puts 1', "json" => 'require "json"; JSON.parse(JSON.generate((1..1000).to_a)); puts 1' }.each do |name, code|
-  { "CRuby" => "ruby", "TruffleRuby" => TR }.each do |rb, bin|
-    ts = Array.new(7) { run([bin, "-e", code]).first }.sort
-    puts format("%-6s %-12s median %4d ms  peak RSS ~%d MB", name, rb, ts[3] * 1000, peak([bin, "-e", code]) / 1024)
+  rubies.each do |rb, cmd|
+    runs = Array.new(7) { run([*cmd, "-e", code]) }
+    ts = runs.map(&:first).sort
+    puts format("%-6s %-32s median %4d ms  peak RSS %4d MB", name, rb, ts[3] * 1000, runs.map(&:last).max / 1024)
   end
 end
