@@ -27,6 +27,13 @@ update, and a single-file mount would keep serving the old one). Consequences:
   (a webhook; it also checks by itself every few hours), and within seconds
   the host moves its checkout to `origin/main` and reloads nginx (only if
   `nginx -t` passes; otherwise the old config keeps running).
+- **Accepted pull requests merge themselves - and so deploy.**
+  `.github/workflows/automerge.yml` merges a pull request when CodeRabbit
+  approves it (it does once all its comments are resolved:
+  `reviews.request_changes_workflow` in `.coderabbit.yaml`) or when the
+  label `automerge` is set; only the approved/labelled head commit. Keep a
+  pull request that must not go live yet as a draft or leave a comment
+  unresolved.
 - **Changing `nginx/default.conf`** by hand on the host needs `docker exec chunkybacon nginx -t && docker exec chunkybacon nginx -s reload`.
 - **Compression**: nginx gzips text on the fly; `ruby+stdlib.wasm` goes out
   as the `ruby+stdlib.wasm.gz` next to it (`gzip_static`, 33 → 10 MB). That
@@ -3288,6 +3295,13 @@ Integers, then a String). The exercise: `collatz_steps` and
   ran, the answer has `phase: earlier` and says so (ui
   `truffleStoppedEarlier`). Found on a phone: running the threads cell
   first hit the old 60 s limit inside the cells above.
+- **Races are three-way since the fact check (PR #56)**: `RUBIES` = CRuby,
+  CRuby + `--yjit` (YJIT works under unkernel, the arm64 build has it) and
+  TruffleRuby; commands are Arrays. The summary names the fastest against
+  each other Ruby (`faster_than` / `tie` under 10 %). In the browser YJIT
+  and TruffleRuby are about even on the compute race; the prose gives the
+  native numbers (docs/facts/truffleruby.md, tools/bench/). Every number in
+  the lesson has a ledger row there - see .claude/skills/fair-claims.
 - **The threads cell measures "processors at once"** = the job threads' own
   CPU time (`CLOCK_THREAD_CPUTIME_ID`) / wall time - not a sequential vs
   parallel wall-clock race: in the emulator the JIT compiler keeps working

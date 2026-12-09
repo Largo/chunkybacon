@@ -74,6 +74,10 @@ class SpinelBuildTest < Minitest::Test
     later = "/work/main.rb:4: syntax errors found\n  2 | y = (2 +\n  3 | \n> 4 |  3 +* 4)\n    |       ^ unexpected integer, expecting end-of-input\n"
     assert_equal "error (irb):4:7: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, later)
     # the source line is shown too: what it says is not a message
+    # the header names the error found first (line 2), the report shows line 1's first
+    sorted = "/work/main.rb:2: syntax errors found\n> 1 | x = (return (\n    |      ^~~~~~ unexpected void value expression\n" \
+             "> 2 |  1 +* 2\n    |       ^ unexpected integer, expecting ')'\n"
+    assert_equal "error (irb):1:6: unexpected void value expression", SpinelBuild.verdict(1, sorted)
     comment = "/work/main.rb:1: syntax errors found\n> 1 | 1 +* 2 # unexpected end-of-input\n    |      ^ unexpected integer, expecting end-of-input\n"
     assert_equal "error (irb):1:6: unexpected integer, expecting end-of-input", SpinelBuild.verdict(1, comment)
     string = "/work/main.rb:2: syntax errors found\n  1 | s = \"meets end of file\"\n> 2 | 1 +* 2\n    |      ^ unexpected integer, expecting end-of-input\n"
