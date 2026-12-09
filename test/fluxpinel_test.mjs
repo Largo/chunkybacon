@@ -137,6 +137,56 @@ p Robot.instance_methods(false).sort`]);
   await page.close();
 }
 
+// a page of its own (a context of its own: nothing cached from the runs above)
+async function fresh(route) {
+  const ctx = await browser.newContext({ locale: 'en-US' });
+  if (route) await ctx.route(...route);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => { errors.push(e.message); console.log('[pageerror]', e.message); });
+  await page.goto(`${BASE}?lang=en#fluxpinel`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
+  await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
+  const first = await page.getAttribute('.cell:not(.exercise) .run-cell', 'data-idx');
+  return { ctx, page, first };
+}
+// the page answers within 3 s (a frozen main thread never does)
+const responsive = (page) => Promise.race([page.evaluate(() => 1 + 1).then(() => true), new Promise((r) => setTimeout(() => r(false), 3000))]);
+
+// a slow download: fluxpinel.wasm comes after 12 s, more than the 10 s a
+// program may run - the run's time starts once Fluxpinel is loaded
+{
+  const { ctx, page, first } = await fresh(['**/fluxpinel.wasm', async (route) => {
+    await new Promise((r) => setTimeout(r, 12000));
+    await route.continue();
+  }]);
+  const started = Date.now();
+  await page.click(`.run-cell[data-idx="${first}"]`);
+  const ok = await page.waitForFunction((i) => {
+    const box = document.querySelector(`#cell-out-${i} .flux-box`);
+    return box && box.querySelector('.spinel-compare, .spinel-problem');
+  }, first, { timeout: 90000 }).then(() => true, () => false);
+  const ms = Date.now() - started;
+  const fluxOut = await page.evaluate((i) => (document.querySelector(`#cell-out-${i} .flux-box .spinel-out`) || {}).textContent || '', first);
+  check(`a download slower than 10 s: the program still runs (${ms} ms)`, ok && ms > 12000 && EXPECT[0].fluxpinel.test(fluxOut),
+        `${ms} ms: ${await page.evaluate((i) => document.getElementById(`cell-out-${i}`).innerText, first)}`);
+  await ctx.close();
+}
+
+// a live run of an endless loop: CRuby runs the cell's program first (the
+// oracle, as the file "(fluxpinel)"), and the live run's second stops it there
+{
+  const { ctx, page, first } = await fresh();
+  await page.evaluate(([i, text]) => {
+    const cm = window.cellEditors[i];
+    cm.replaceRange(text, { line: 0, ch: 0 }, { line: cm.lineCount(), ch: 0 }, '+input');
+  }, [first, 'loop { }']);
+  const stopped = await page.waitForFunction((i) => /Stopped after a second/.test(document.getElementById(`cell-out-${i}`).textContent || ''),
+                                             first, { timeout: 15000 }).then(() => true, () => false);
+  check('a live run of loop { } is stopped', stopped);
+  check('... and the page stays responsive', await responsive(page));
+  await ctx.close();
+}
+
 check('no console errors', errors.length === 0, errors.join(' | '));
 await browser.close();
 console.log(failures ? `${failures} FAILED` : 'all passed');

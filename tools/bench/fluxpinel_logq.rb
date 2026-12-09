@@ -13,6 +13,8 @@
 # runs RUNS times (default 7), pinned to one CPU core (taskset -c 2), wall
 # time of the whole process; the median is printed. Every run's output is
 # compared with CRuby's first one: a different output stops the script.
+# A build is reused only for the commit it was made from (WORKDIR/spinel/
+# .built-commit): a new pin in tools/spinel.json checks out and builds again.
 require "json"
 require "fileutils"
 require "open3"
@@ -29,7 +31,9 @@ def sh(dir, *cmd)
 end
 
 src = File.join(work, "spinel")
-unless File.exist?(File.join(src, "fluxpinel", "build", "logq", "logq"))
+stamp = File.join(src, ".built-commit")
+built = File.exist?(File.join(src, "fluxpinel", "build", "logq", "logq")) && File.exist?(stamp) && File.read(stamp).strip == commit
+unless built
   FileUtils.rm_rf(src)
   FileUtils.mkdir_p(src)
   sh(src, "git", "init", "-q")
@@ -40,9 +44,11 @@ unless File.exist?(File.join(src, "fluxpinel", "build", "logq", "logq"))
   sh(flux, "make", "-j#{[`nproc`.to_i, 1].max}", "host", "HOST=build/logq", "HOST_NAME=logq", "KERNEL=examples/logq/app.rb",
      "KERNEL_MAIN=Logq.main",
      "KERNEL_ENTRIES=Logq.main,Logq.all,Logq.where,Logq.slower,Logq.where_block,Logq.top,Logq.count_by")
+  File.write(stamp, "#{commit}\n")
 end
 flux = File.join(src, "fluxpinel")
-log = File.join(work, "access-#{lines}.log")
+# the log from this commit's gen.rb
+log = File.join(work, "access-#{commit[0, 9]}-#{lines}.log")
 unless File.exist?(log)
   out, status = Open3.capture2("ruby", "examples/logq/gen.rb", lines.to_s, chdir: flux)
   abort "gen.rb failed" unless status.success?

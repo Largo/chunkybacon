@@ -33,10 +33,29 @@ module ChunkySpinel
   # itself (the older form) is not wrapped twice.
   # A lesson with "fluxpinel": true does the same with fluxpinel(...).
   def cell_source(code, engine = :spinel)
-    return code if code.match?(/\A\s*show_spinel_irb\s*\z/) || code.match?(/\b(spinel|fluxpinel)\s*(<<|\()/)
+    return code if code.match?(/\A\s*show_spinel_irb\s*\z/) || code.match?(/\bspinel\s*(<<|\()/) || calls_fluxpinel?(code)
 
     "#{engine}(#{code.inspect})"
   end
+
+  # true when the code itself calls fluxpinel(...) or fluxpinel <<~RUBY -
+  # not for the word in a String or a comment (`puts "fluxpinel (wasm)"`):
+  # Prism's tokens, read only when the text has the word at all
+  def calls_fluxpinel?(code)
+    return false unless code.match?(/\bfluxpinel\s*(<<|\()/)
+
+    require "prism"
+    tokens = Prism.lex(code).value.map(&:first)
+    tokens.each_cons(2).any? do |name, after|
+      name.type == :IDENTIFIER && name.value == "fluxpinel" &&
+        (after.type == :HEREDOC_START || after.type.to_s.start_with?("PARENTHESIS_LEFT"))
+    end
+  end
+
+  # the file names CRuby's run of a program has: a live run's time limit
+  # (main.rb, AutoRun.with_time_limit) counts their lines as the learner's
+  # own, so `loop { }` in a live run of a fluxpinel cell stops in time
+  ORACLE_FILES = ["(spinel)", "(fluxpinel)"].freeze
 
   # CRuby runs the program in a scope of its own, its output captured
   def oracle(source, file: "(spinel)", engine: nil)

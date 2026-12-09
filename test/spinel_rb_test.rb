@@ -4,6 +4,7 @@
 require "minitest/autorun"
 require "json"
 require_relative "../html/spinel"
+require_relative "../html/autorun"
 
 class SpinelRbTest < Minitest::Test
   def test_the_oracle_captures_the_output
@@ -61,6 +62,32 @@ class SpinelRbTest < Minitest::Test
     assert_equal %(fluxpinel("p 1")), ChunkySpinel.cell_source("p 1", :fluxpinel)
     assert_equal %(spinel("p 1")), ChunkySpinel.cell_source("p 1")
     assert_equal %(fluxpinel("p 1")), ChunkySpinel.cell_source(%(fluxpinel("p 1")), :fluxpinel)
+    heredoc = %(x = fluxpinel <<~RUBY\n  p 1\nRUBY\n)
+    assert_equal heredoc, ChunkySpinel.cell_source(heredoc, :fluxpinel)
+    assert_equal %(fluxpinel (<<~R)\np 1\nR\n), ChunkySpinel.cell_source(%(fluxpinel (<<~R)\np 1\nR\n), :fluxpinel)
+  end
+
+  # the word in a String or a comment is no call: the cell is still wrapped
+  def test_fluxpinel_in_a_string_or_comment_is_wrapped
+    [%(puts "fluxpinel (wasm) is an interpreter"\n), %(# fluxpinel(code) runs it\np 1\n),
+     %(s = <<~TXT\n  fluxpinel(x)\nTXT\nputs s\n)].each do |code|
+      assert_equal "fluxpinel(#{code.inspect})", ChunkySpinel.cell_source(code, :fluxpinel), code
+      assert_equal "spinel(#{code.inspect})", ChunkySpinel.cell_source(code), code
+    end
+  end
+
+  # a live run (main.rb) guards the oracle's file too: `loop { }` in a
+  # fluxpinel cell stops after the limit instead of freezing the page
+  def test_a_live_run_stops_an_endless_loop_in_the_oracle
+    source = ChunkySpinel.cell_source("loop { }", :fluxpinel)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    assert_raises(AutoRun::Stopped) do
+      AutoRun.with_time_limit(["chunky.rb"] + ChunkySpinel::ORACLE_FILES, 0.2) { eval(source, binding, "chunky.rb") }
+    end
+    assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 2
+    assert_raises(AutoRun::Stopped) do
+      AutoRun.with_time_limit(["chunky.rb"] + ChunkySpinel::ORACLE_FILES, 0.2) { spinel("x = 0\nloop do\n  x += 1\nend\n") }
+    end
   end
 
   # what the shell needs for its widget (shell/spinel.rb): plain strings

@@ -2420,8 +2420,10 @@ class ChunkyApp
     recorder = StepRecorder.new(code, file: file) if step && !auto && !workshop?
     begin
       result = if auto
-        # one time limit for the cells above and this one
-        AutoRun.with_time_limit(workshop? ? Workshop.paths : [file]) do
+        # one time limit for the cells above and this one - and for the
+        # program a cell hands to spinel(...)/fluxpinel(...), which CRuby
+        # runs here first as a file of its own (spinel.rb's oracle)
+        AutoRun.with_time_limit((workshop? ? Workshop.paths : [file]) + ChunkySpinel::ORACLE_FILES) do
           run_earlier(earlier, live: true) unless earlier.empty?
           evaluate(source, file).tap { start_sketch }
         end

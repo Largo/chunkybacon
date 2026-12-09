@@ -82,6 +82,10 @@ module ChunkyShell
     include Support
 
     RUN_LIMIT = 10   # seconds a program may run
+    # seconds Fluxpinel may take to load (fluxpinel.wasm and its libraries,
+    # fetched and compiled in the worker - a cold download on a slow line);
+    # its RUN_LIMIT starts once it is loaded
+    LOAD_LIMIT = 120
     BOOT = "spinel/boot.js"
 
     def initialize(app)
@@ -277,12 +281,15 @@ module ChunkyShell
     # Runs a module in a worker of its own; the block gets {"code", "stdout",
     # "stderr", "ms", "stopped", "crashed"}. out.call(fd, text) as it prints.
     # job: what the worker gets ({"wasm", "stdin"}, or {"flux", "source"}:
-    # Fluxpinel, which says loaded.call(ms, version) before it runs)
+    # Fluxpinel, which says loaded.call(ms, version) before it runs).
+    # A compiled module has RUN_LIMIT from the start; Fluxpinel LOAD_LIMIT to
+    # load, then RUN_LIMIT from "loaded" on - a slow download is no endless loop.
     def run(job, alive, out = nil, loaded = nil, &done)
       runner = worker("run")
       started = now
       printed = { 1 => [], 2 => [] }
       over = false
+      phase = job["flux"] ? "loading" : "running"
       ui = self
       finish = lambda do |result|
         next if over
@@ -301,6 +308,8 @@ module ChunkyShell
           if type == "up"
             runner.postMessage(message(job))
           elsif type == "loaded"
+            phase = "running"
+            ui.deadline(RUN_LIMIT, finish, "running") { phase }
             loaded.call(data[:ms], data[:version].to_s) if loaded
           elsif type == "out"
             fd = data[:fd]
@@ -314,10 +323,20 @@ module ChunkyShell
           end
         end
       end
-      limit = RUN_LIMIT * 1000
+      if phase == "loading"
+        deadline(LOAD_LIMIT, finish, "loading", { "code" => -1, "crashed" => t("fluxSlow", LOAD_LIMIT) }) { phase }
+      else
+        deadline(RUN_LIMIT, finish, "running") { phase }
+      end
+    end
+
+    # After +seconds+ the run ends with +result+ (by default: stopped, its
+    # time is up) - if it is still in +stage+ (the block answers the stage).
+    def deadline(seconds, finish, stage, result = { "code" => -1, "stopped" => true }, &current)
+      limit = seconds * 1000
       Task.new do
         sleep_ms(limit)
-        finish.call({ "code" => -1, "stopped" => true })
+        finish.call(result) if current.call == stage
       end
     end
 
