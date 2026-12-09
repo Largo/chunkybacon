@@ -25,7 +25,10 @@ end
 
 cruby = ENV.fetch("CRUBY", "ruby")
 # [label, command] pairs: two binaries of the same edition stay two entries
-rubies = [["CRuby", [cruby]], ["CRuby +YJIT", [cruby, "--yjit"]]]
+# YJIT off for the baseline even if RUBYOPT / RUBY_YJIT_ENABLE would turn it on
+# (`ruby -v` below shows "+YJIT" when it is on)
+no_jit_env = { "RUBYOPT" => nil, "RUBY_YJIT_ENABLE" => nil }
+rubies = [["CRuby", [no_jit_env, cruby]], ["CRuby +YJIT", [cruby, "--yjit"]]]
 ARGV.each { |tr| rubies << ["TruffleRuby #{IO.popen([tr, "-e", 'print RUBY_DESCRIPTION[/(Oracle )?GraalVM \\w+/]'], &:read)} (#{tr})", [tr]] }
 rubies.each { |_, cmd| puts IO.popen([*cmd, "-v"], &:read) }
 { "hello" => 'puts 1', "json" => 'require "json"; JSON.parse(JSON.generate((1..1000).to_a)); puts 1' }.each do |name, code|
