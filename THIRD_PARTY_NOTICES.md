@@ -99,7 +99,7 @@ three languages (`footerLicense` in `html/lessons.js`).
 
 ## Spinel and clang (`html/assets/spinel/`, built on deploy)
 
-Lesson 45 only. Not in git: `tools/build_spinel.rb` builds them on the host
+Lessons `spinel` and `fluxpinel` only. Not in git: `tools/build_spinel.rb` (with `tools/build_fluxpinel.rb`) builds them on the host
 from the versions pinned in `tools/spinel.json`, and writes the license
 texts and a `NOTICE.md` naming each component into the build's folder
 (`html/assets/spinel/<stamp>/`), where they are served next to the files.
@@ -110,7 +110,8 @@ on the host; it is a tool of the build and not served.
 | Component | Version | License | Copyright | License text (in the build) |
 |---|---|---|---|---|
 | [Spinel](https://github.com/matz/spinel), the compiler (`spinel.wasm`), its runtime archive, builtins and packages (`spinel-files.tar`) | the commit in `tools/spinel.json` | MIT | 2024- Yukihiro Matsumoto | `LICENSE-spinel.txt` |
-| [Prism](https://github.com/ruby/prism), compiled into `spinel.wasm` | 1.9.0 | MIT | 2022-present Shopify Inc. | `LICENSE-prism.md` |
+| [Fluxpinel](https://github.com/matz/spinel/tree/master/fluxpinel), the interpreter on Spinel's runtime (`fluxpinel.wasm`), its Ruby and Spinel's builtins and packages (`fluxpinel-files.tar`) - lesson `fluxpinel` | the commit in `tools/spinel.json` | MIT | 2026 HASUMI Hitoshi | `LICENSE-fluxpinel.txt` |
+| [Prism](https://github.com/ruby/prism), compiled into `spinel.wasm` and `fluxpinel.wasm` | 1.9.0 | MIT | 2022-present Shopify Inc. | `LICENSE-prism.md` |
 | [YoWASP Clang/LLD](https://yowasp.org) (`@yowasp/clang`: LLVM, Clang and LLD as WebAssembly, `clang/`) | 22.0.0-git20542-10 | ISC (the package); LLVM: Apache-2.0 WITH LLVM-exception | Catherine (whitequark); the LLVM project's contributors | `clang/README.md`, `LICENSE-llvm.txt` |
 | [wasi-libc](https://github.com/WebAssembly/wasi-libc), clang's sysroot (`clang/llvm-resources.tar`), linked into every program the lesson builds | as in that package | Apache-2.0 WITH LLVM-exception, Apache-2.0 or MIT; parts: musl (MIT), cloudlibc (BSD-2-Clause), dlmalloc (CC0) | their authors | `LICENSE-wasi-libc.txt`, `LICENSE-wasi-libc-MIT.txt`, `COPYRIGHT-musl.txt`, `LICENSE-cloudlibc.txt` |
 

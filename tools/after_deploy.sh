@@ -4,8 +4,10 @@
 #
 #   sh tools/after_deploy.sh
 #
-# First Spinel for lesson 45 (tools/build_spinel.rb into
-# html/assets/spinel/): a no-op while tools/spinel.json and the tool are
+# First Spinel for lesson 45 and Fluxpinel for the lesson after it
+# (tools/build_spinel.rb with tools/build_fluxpinel.rb, into
+# html/assets/spinel/; Fluxpinel's native half needs git, cc and make, which
+# the host and the ruby:4.0 image have): a no-op while tools/spinel.json and the tool are
 # unchanged, a few minutes when they changed (downloads, the wasmtime gem and
 # compiled objects are kept in .cache/spinel/). With Ruby 3.3 or later on the
 # host it runs there, otherwise in a ruby:4.0 container (docker-compose.yml,

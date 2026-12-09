@@ -99,6 +99,7 @@ end
 # "funicular": true wraps the cell's code as its program
 def cell_source(lesson, code)
   return ChunkySpinel.cell_source(code) if lesson["spinel"]
+  return ChunkySpinel.cell_source(code, :fluxpinel) if lesson["fluxpinel"]
   return ChunkyFunicular.cell_source(code) if lesson["funicular"]
 
   code
@@ -1757,6 +1758,60 @@ end),
     g.status("Bacon: \#{eaten}")
   end
 end)]
+  },
+  "fluxpinel" => {
+    "de" => [
+      %(class Robot
+  attr_reader :path
+
+  def initialize = @path = []
+
+  def method_missing(name, *args)
+    if name.start_with?("move_")
+      direction = name.to_s.delete_prefix("move_").to_sym
+      self.class.define_method(name) { @path << direction }
+      send(name)
+    else
+      super
+    end
+  end
+
+  def respond_to_missing?(name, include_all = false) = name.start_with?("move_") || super
+end
+
+robot = Robot.new
+robot.move_north
+robot.move_east
+robot.move_north
+p robot.path
+p Robot.instance_methods(false).sort)
+    ],
+    "en" => [
+      %(class Robot
+  attr_reader :path
+
+  def initialize = @path = []
+
+  def method_missing(name, *args)
+    if name.start_with?("move_")
+      direction = name.to_s.delete_prefix("move_").to_sym
+      self.class.define_method(name) { @path << direction }
+      send(name)
+    else
+      super
+    end
+  end
+
+  def respond_to_missing?(name, include_all = false) = name.start_with?("move_") || super
+end
+
+robot = Robot.new
+robot.move_north
+robot.move_east
+robot.move_north
+p robot.path
+p Robot.instance_methods(false).sort)
+    ]
   },
   "spinel" => {
     "de" => [

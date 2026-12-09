@@ -1055,6 +1055,8 @@ class ChunkyApp
       node.textContent = format(ui["spinelFailed"].to_s, "shell/spinel.rb")
     elsif program == :irb
       $window.chunkySpinelIrb(id)
+    elsif program.engine == :fluxpinel
+      $window.chunkyFluxpinelMount(id, program.source, program.output, program.error.to_s, program.ms.round(1).to_s)
     else
       $window.chunkySpinelMount(id, program.source, program.output, program.error.to_s, program.ms.round(1).to_s)
     end
@@ -1535,6 +1537,10 @@ class ChunkyApp
   # a lesson with "spinel": true (lesson 45): every cell's code is a program
   # for Spinel (spinel.rb's cell_source), no heredoc to write
   def spinel_lesson? = !workshop? && current_lesson && current_lesson["spinel"] == true
+
+  # a lesson with "fluxpinel": true (lesson `fluxpinel`): every cell's code
+  # is a program for Fluxpinel, the interpreter on Spinel's runtime
+  def fluxpinel_lesson? = !workshop? && current_lesson && current_lesson["fluxpinel"] == true
 
   # a lesson with "funicular": true: every cell's code is a Funicular app
   # (funicular_cells.rb's cell_source), run headless, then shown below it
@@ -2232,7 +2238,7 @@ class ChunkyApp
     # (the JRuby lesson: its CRuby cells, "on": "cruby", stand alone - the
     # cells above them ran on JRuby; the IronRuby lesson: its cells run in the
     # worker, which runs the cells above there - start_ironruby_run)
-    return [] if workshop? || picoruby? || spinel_lesson? || funicular_lesson? || jruby? || ironruby? || truffleruby?
+    return [] if workshop? || picoruby? || spinel_lesson? || fluxpinel_lesson? || funicular_lesson? || jruby? || ironruby? || truffleruby?
 
     EarlierCells.before(idx, cells, @ran) { |i| $window.getCellCode(i).to_s }
   end
@@ -2395,6 +2401,7 @@ class ChunkyApp
     Ruby2D.reset__ if ruby2d?   # each run a program of its own: a new window
     watch = FileWatch.snapshot
     source = if spinel_lesson? then ChunkySpinel.cell_source(code)
+             elsif fluxpinel_lesson? then ChunkySpinel.cell_source(code, :fluxpinel)
              elsif funicular_lesson? then ChunkyFunicular.cell_source(code)
              else code
              end
@@ -2413,8 +2420,10 @@ class ChunkyApp
     recorder = StepRecorder.new(code, file: file) if step && !auto && !workshop?
     begin
       result = if auto
-        # one time limit for the cells above and this one
-        AutoRun.with_time_limit(workshop? ? Workshop.paths : [file]) do
+        # one time limit for the cells above and this one - and for the
+        # program a cell hands to spinel(...)/fluxpinel(...), which CRuby
+        # runs here first as a file of its own (spinel.rb's oracle)
+        AutoRun.with_time_limit((workshop? ? Workshop.paths : [file]) + ChunkySpinel::ORACLE_FILES) do
           run_earlier(earlier, live: true) unless earlier.empty?
           evaluate(source, file).tap { start_sketch }
         end

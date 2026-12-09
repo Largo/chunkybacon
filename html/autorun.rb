@@ -60,11 +60,20 @@ module AutoRun
       @trace = TracePoint.new(:line, :b_call, :c_call) do |tp|
         events += 1
         @late = clock > @deadline if (events & 127).zero?
-        raise Stopped if @late && paths.include?(tp.path)
+        raise Stopped if @late && own?(tp.path, paths)
       end
       @trace.enable { yield }
     ensure
       @trace = nil
+    end
+
+    # a line of the learner's own: in one of +paths+, or in code an `eval`
+    # without a file name started from there - Ruby names that
+    # "(eval at chunky.rb:2)", nested "(eval at (eval at chunky.rb:2):1)"
+    def own?(path, paths)
+      return true if paths.include?(path)
+
+      path.to_s.start_with?("(eval at ") && paths.any? { |own| path.include?("(eval at #{own}:") }
     end
 
     # Page code that must not be cut off (installing a gem, loading a

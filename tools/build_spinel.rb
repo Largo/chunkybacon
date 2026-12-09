@@ -19,12 +19,16 @@
 # lib/wasm32-wasi/libspinel_rt.a and the bundled packages' *_wasi.o, which
 # `make wasm-rt` builds in Spinel's tree. clang/ is YoWASP's Clang/LLD for
 # WebAssembly, itself WebAssembly; its sysroot tar is cut down to what a C
-# program for wasm32-wasip1 needs.
+# program for wasm32-wasip1 needs. Beside them fluxpinel.wasm and
+# fluxpinel-files.tar: Fluxpinel, the interpreter in Spinel's repository,
+# on the same runtime archive (lesson `fluxpinel`; tools/build_fluxpinel.rb,
+# which needs git, cc and make on the host for its native half).
 #
 # The build uses the very clang the page does: YoWASP's llvm.core.wasm is a
 # WASI command, which Ruby runs here through the wasmtime gem (pinned in
 # tools/spinel.json, installed into .cache/spinel/gems when it is missing;
-# prebuilt for Linux, macOS and Windows) - no C compiler, no Node. The
+# prebuilt for Linux, macOS and Windows) - no Node; a C compiler only for
+# the C that Fluxpinel's Makefile generates (tools/build_fluxpinel.rb). The
 # compiled module is kept (.cwasm), and the compiles run in child processes
 # of this script (`--worker`): wasmtime holds Ruby's GVL while wasm runs.
 #
@@ -43,6 +47,7 @@ require "stringio"
 require "etc"
 require "rbconfig"
 require "time"
+require_relative "build_fluxpinel"
 
 module BuildSpinel
   ROOT = File.expand_path("..", __dir__)
@@ -470,6 +475,9 @@ module BuildSpinel
     clang = npm_package(pins["clang"])
     notices = notice_files(pins["notices"] || {})
     makefile = source.fetch("Makefile")
+    # Fluxpinel's native half first (tools/build_fluxpinel.rb): it fails fast
+    # without git, cc or make
+    flux_native = BuildFluxpinel.native(pins["spinel"], [[jobs_count || Etc.nprocessors - 1, 1].max, 8].min)
 
     # The tree clang sees as "/": Spinel's sources (patched), prism, the
     # generated headers, clang's own resources at /usr. Unpacked afresh.
@@ -617,6 +625,25 @@ module BuildSpinel
       archive = { "label" => "ar", "tool" => "llvm", "args" => %w[ar rcs libspinel_rt.a] + rt_inputs }
       pool.run([link, archive])
       [link, archive].each { |job| raise "#{job["label"]}:\n#{job["log"]}" unless job["ok"] }
+
+      # Fluxpinel on that runtime archive (tools/build_fluxpinel.rb)
+      flux_jobs, flux_link = BuildFluxpinel.jobs(pins, flux_native, root, [pins["spinel"]["commit"], pins["prism"], pins["clang"]["version"]])
+      flux_todo = flux_jobs.reject do |job|
+        next false unless File.exist?(job["cache"])
+
+        write_file(File.join(root, job["object"]), File.binread(job["cache"]))
+        true
+      end
+      puts "compiling #{flux_todo.length} of #{flux_jobs.length} files of Fluxpinel" unless flux_todo.empty?
+      pool.run(flux_todo)
+      flux_todo.each { |job| write_file(job["cache"], File.binread(File.join(root, job["object"]))) if job["ok"] }
+      failed = flux_todo.reject { |job| job["ok"] }
+      raise failed.map { |job| "#{job["label"]}:\n#{job["log"]}" }.join("\n") unless failed.empty?
+
+      puts "linking fluxpinel.wasm"
+      pool.run([flux_link])
+      raise "#{flux_link["label"]}:\n#{flux_link["log"]}" unless flux_link["ok"]
+      jobs += flux_jobs
     ensure
       pool&.close
     end
@@ -643,6 +670,9 @@ module BuildSpinel
 
     output = {}
     output["spinel.wasm"] = File.binread(File.join(root, "spinel.wasm"))
+    output["fluxpinel.wasm"] = File.binread(File.join(root, "fx", "fluxpinel.wasm"))
+    output["fluxpinel-files.tar"] = Tar.write(BuildFluxpinel.tar_entries(flux_native))
+    output["LICENSE-fluxpinel.txt"] = File.binread(File.join(flux_native["dir"], "fluxpinel", "LICENSE"))
     output["spinel-files.tar"] = Tar.write(entries)
     output["LICENSE-spinel.txt"] = source.fetch("LICENSE")
     clang.each do |path, body|
@@ -685,7 +715,8 @@ module BuildSpinel
       | Component | Version | License | Files | License text |
       |---|---|---|---|---|
       | [Spinel](https://github.com/#{spinel["repo"]}) | #{spinel["commit"]} (#{spinel["date"]}) | MIT, (c) Yukihiro Matsumoto | spinel.wasm, spinel-files.tar | LICENSE-spinel.txt |
-      | [Prism](https://github.com/ruby/prism), compiled into spinel.wasm | #{pins["prism"]} | MIT | spinel.wasm | LICENSE-prism.md |
+      | [Fluxpinel](https://github.com/#{spinel["repo"]}/tree/#{spinel["commit"]}/fluxpinel), the interpreter of Spinel's repository (fluxpinel/) | #{spinel["commit"]} | MIT, (c) HASUMI Hitoshi | fluxpinel.wasm, fluxpinel-files.tar | LICENSE-fluxpinel.txt |
+      | [Prism](https://github.com/ruby/prism), compiled into spinel.wasm and fluxpinel.wasm | #{pins["prism"]} | MIT | spinel.wasm | LICENSE-prism.md |
       | [YoWASP Clang/LLD](https://yowasp.org) (#{clang["package"]}) | #{clang["version"]} | ISC (the package), LLVM: Apache-2.0 WITH LLVM-exception | clang/ | LICENSE-llvm.txt, clang/README.md |
       | wasi-libc, in clang's sysroot (llvm-resources.tar) and linked into every program | as in #{clang["package"]} #{clang["version"]} | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT; parts musl (MIT), cloudlibc (BSD-2-Clause), dlmalloc (CC0) | clang/llvm-resources.tar | #{names.grep(/wasi-libc|musl|cloudlibc/).join(", ")} |
     MD
@@ -694,7 +725,7 @@ module BuildSpinel
   # -------------------------------------------------------------- the stamp
 
   def stamp(pins)
-    Digest::SHA256.hexdigest(JSON.generate(pins) + File.binread(SELF))[0, 16]
+    Digest::SHA256.hexdigest(JSON.generate(pins) + File.binread(SELF) + File.binread(BuildFluxpinel::SELF))[0, 16]
   end
 
   def current_manifest
@@ -706,7 +737,8 @@ module BuildSpinel
   # current: the manifest names this stamp, and its build is there
   def current_stamp
     manifest = current_manifest
-    manifest && File.exist?(File.join(TARGET, manifest["dir"].to_s, "spinel.wasm")) ? manifest["stamp"] : nil
+    dir = manifest && File.join(TARGET, manifest["dir"].to_s)
+    dir && %w[spinel.wasm fluxpinel.wasm].all? { |name| File.exist?(File.join(dir, name)) } ? manifest["stamp"] : nil
   end
 
   # html/assets/spinel/<stamp>/ holds a build, manifest.json beside it names
