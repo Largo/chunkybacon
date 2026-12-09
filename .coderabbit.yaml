@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  # Approve the pull request once all of CodeRabbit's comments are resolved:
+  # .github/workflows/automerge.yml then merges it (and main deploys itself).
+  request_changes_workflow: true
