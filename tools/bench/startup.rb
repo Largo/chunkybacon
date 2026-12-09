@@ -15,7 +15,7 @@ def run(cmd)
   status = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE)
   rusage = Fiddle::Pointer.malloc(RUSAGE_SIZE, Fiddle::RUBY_FREE)
   t = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-  pid = Process.spawn(*cmd, out: File::NULL)
+  pid = Process.spawn(CLEAN, *cmd, out: File::NULL)
   WAIT4.call(pid, status, 0, rusage) == pid or abort "wait4 failed for #{cmd.inspect}"
   wall = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t
   st = status[0, Fiddle::SIZEOF_INT].unpack1("i")
@@ -25,12 +25,13 @@ end
 
 cruby = ENV.fetch("CRUBY", "ruby")
 # [label, command] pairs: two binaries of the same edition stay two entries
-# YJIT off for the baseline even if RUBYOPT / RUBY_YJIT_ENABLE would turn it on
-# (`ruby -v` below shows "+YJIT" when it is on)
-no_jit_env = { "RUBYOPT" => nil, "RUBY_YJIT_ENABLE" => nil }
-rubies = [["CRuby", [no_jit_env, cruby]], ["CRuby +YJIT", [cruby, "--yjit"]]]
-ARGV.each { |tr| rubies << ["TruffleRuby #{IO.popen([tr, "-e", 'print RUBY_DESCRIPTION[/(Oracle )?GraalVM \\w+/]'], &:read)} (#{tr})", [tr]] }
-rubies.each { |_, cmd| puts IO.popen([*cmd, "-v"], &:read) }
+# every row in the same clean environment: no inherited options (RUBYOPT=-rjson
+# would preload, RUBY_YJIT_ENABLE would turn YJIT on); YJIT only where --yjit
+# says so (`ruby -v` below shows "+YJIT" when it is on)
+CLEAN = { "RUBYOPT" => nil, "RUBY_YJIT_ENABLE" => nil, "TRUFFLERUBYOPT" => nil }.freeze
+rubies = [["CRuby", [cruby]], ["CRuby +YJIT", [cruby, "--yjit"]]]
+ARGV.each { |tr| rubies << ["TruffleRuby #{IO.popen(CLEAN, [tr, "-e", 'print RUBY_DESCRIPTION[/(Oracle )?GraalVM \\w+/]'], &:read)} (#{tr})", [tr]] }
+rubies.each { |_, cmd| puts IO.popen(CLEAN, [*cmd, "-v"], &:read) }
 { "hello" => 'puts 1', "json" => 'require "json"; JSON.parse(JSON.generate((1..1000).to_a)); puts 1' }.each do |name, code|
   rubies.each do |rb, cmd|
     runs = Array.new(7) { run([*cmd, "-e", code]) }
