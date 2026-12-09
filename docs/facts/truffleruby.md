@@ -37,6 +37,7 @@ Verdicts: ✅ belegt · ⚠️ ungenau / unfair · ❌ falsch · ❓ unbelegt
 | 21 | (cell 6) With one processor the JIT shares it with the program, warm-up is much slower (Benoit Daloze, tweet) | ✅ | each-vs-while cell until equal: 1 CPU 174 rounds / 33 s, 4 CPUs 74 rounds / 14 s (local dev server, Chrome). Status line now says so when there is only one processor. Isolation: the page reloads once with `?coi=1`; ~~retried per load~~ if that load is still not isolated (Safari), `sessionStorage.chunkyCoiTried` stays set and the tab does not try again (no reload on every visit); after an isolated load the marker is cleared, so a later load in the same tab tries again (`html/truffleruby_lab.js`, `isolate()`) | ledger wording corrected in PR #56 |
 | 22 | (cell 10) "Auf seinem Rechner, mit Oracle GraalVM" | ✅ | gist header: `Oracle GraalVM Native [x86_64-linux]` | — |
 | 23 | (rubies 4) "laut seinem Team auf yjit-bench das schnellste Ruby (gemessen 2022)" — which configuration | ⚠️ | The 2022 post lists "TruffleRuby JVM EE (JDK 11): truffleruby 22.0.0-dev-9bdb2dfc, like ruby 3.0.2, GraalVM EE JVM", AMD Ryzen 7 3700X, 4 January 2022 — Oracle's edition in JVM mode, not the Community Native build this site runs | add "mit GraalVM EE im JVM-Modus" in all five languages — **fixed in PR #56** |
+| 24 | (14) On a slower device a race stops a Ruby after 16 s and compares by work per second | ✅ | `race(…, budget: 16)` in `html/truffleruby_kernel.rb`: per-Ruby budget, unused time passes on, TERM then KILL, rate = fraction done / seconds | — |
 
 ## Raw output
 

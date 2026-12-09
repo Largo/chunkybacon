@@ -42,15 +42,20 @@ end
 # The TruffleRuby lesson's two live displays, in the page's language.
 LIVE_WORDS = {
   "de" => { faster_than: "%{a}: %{x}× schneller als %{b}", tie: "%{a} und %{b}: etwa gleich schnell", round: "Runde", now: "diese Runde", faster: "schneller", elapsed: "Zeit", busy: "Kerne beschäftigt",
-            done: "fertig", of: "von", threads: "Threads" },
+            done: "fertig", of: "von", threads: "Threads",
+            stopped: "nach %{s} s gestoppt", stopped_line: "%{name}: nach %{s} s gestoppt, %{p} %% fertig, Kerne beschäftigt %{c}", nothing: "%{b}: in der Zeit nichts fertig – kein Vergleich" },
   "en" => { faster_than: "%{a}: %{x}× faster than %{b}", tie: "%{a} and %{b}: about as fast", round: "round", now: "this round", faster: "faster", elapsed: "time", busy: "cores busy",
-            done: "done", of: "of", threads: "threads" },
+            done: "done", of: "of", threads: "threads",
+            stopped: "stopped after %{s} s", stopped_line: "%{name}: stopped after %{s} s, %{p} %% done, cores busy %{c}", nothing: "%{b}: nothing done in the time – no comparison" },
   "ja" => { faster_than: "%{a}: %{b} の %{x} 倍の速さ", tie: "%{a} と %{b}: ほぼ同じ速さ", round: "ラウンド", now: "このラウンド", faster: "速さ", elapsed: "時間", busy: "働いているコア",
-            done: "完了", of: "/", threads: "スレッド" },
+            done: "完了", of: "/", threads: "スレッド",
+            stopped: "%{s} 秒で停止", stopped_line: "%{name}: %{s} 秒で停止、%{p} %% 完了、働いているコア %{c}", nothing: "%{b}: 時間内に何も完了せず – 比較できません" },
   "fr" => { faster_than: "%{a} : %{x}× plus rapide que %{b}", tie: "%{a} et %{b} : à peu près aussi rapides", round: "tour", now: "ce tour", faster: "plus rapide", elapsed: "temps", busy: "cœurs occupés",
-            done: "fini", of: "sur", threads: "threads" },
+            done: "fini", of: "sur", threads: "threads",
+            stopped: "arrêté après %{s} s", stopped_line: "%{name} : arrêté après %{s} s, %{p} %% fini, cœurs occupés %{c}", nothing: "%{b} : rien de fini dans le temps imparti – pas de comparaison" },
   "it" => { faster_than: "%{a}: %{x}× più veloce di %{b}", tie: "%{a} e %{b}: circa ugualmente veloci", round: "giro", now: "questo giro", faster: "più veloce", elapsed: "tempo", busy: "core occupati",
-            done: "fatto", of: "su", threads: "thread" }
+            done: "fatto", of: "su", threads: "thread",
+            stopped: "fermato dopo %{s} s", stopped_line: "%{name}: fermato dopo %{s} s, %{p} %% fatto, core occupati %{c}", nothing: "%{b}: niente di finito nel tempo – nessun confronto" }
 }.freeze
 
 def live_word(key) = (LIVE_WORDS[TruffleKernel.lang] || LIVE_WORDS["en"])[key]
@@ -105,10 +110,24 @@ RUBIES = {
 # (its own processor time, /proc/<pid>/stat), a bar per job, the time. The script reports its
 # progress as lines "@ n1 n2 ..." (one count per job, out of +of+).
 # Returns a summary, one line per Ruby and how they compare.
-def race(script, rubies:, labels:, of:)
+#
+# budget: seconds per Ruby, so that the cell ends with a result on a slow
+# device too (the page stops a cell after 60 s: 3 Rubies x 16 s, plus at most
+# a second each to stop one, plus starting up). Time a Ruby leaves unused goes
+# to the ones after it. A Ruby still running when its time is up is stopped
+# (TERM, a second later KILL); its card and line say so and how far it got.
+# The Rubies are compared by how much of the work each did per second
+# (fraction done / seconds): for one that finished that is 1 / its time, so
+# "x times faster" means what it always meant; one that was stopped has no
+# time for the whole work, and its rate is what it really did (fair-claims:
+# no time is made up for an unfinished run).
+def race(script, rubies:, labels:, of:, budget: 16)
   clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
   results = {}
+  spare = 0.0
   rubies.each do |name, command|
+    allowed = budget + spare
+    stopped = false
     progress = Array.new(labels.size, 0)
     stat, = cpu_load(nil)
     load = []
@@ -122,7 +141,7 @@ def race(script, rubies:, labels:, of:)
       # this Ruby's own processor time (all its threads) over the time
       shown = final ? cpu_s / [wall, 0.001].max : now_busy
       show_live name, slot: name, final: final,
-                stats: { live_word(:elapsed) => "#{wall.round(1)} s",
+                stats: { live_word(:elapsed) => final && stopped ? format(live_word(:stopped), s: wall.round) : "#{wall.round(1)} s",
                          live_word(:busy) => "#{shown.round(1)} #{live_word(:of)} #{[load.size, 1].max}",
                          live_word(:done) => "#{(100 * progress.sum / (of * labels.size)).round} %" },
                 # one bar for the cores this Ruby uses (not all of Linux's:
@@ -134,8 +153,19 @@ def race(script, rubies:, labels:, of:)
                       kind: label.include?("JSON") ? "c" : "ruby" }
                   }
     end
+    watchdog = nil
     IO.popen([*Array(command), script], err: %i[child out]) do |io|
       pid = io.pid
+      watchdog = Thread.new do
+        sleep allowed
+        stopped = true
+        %i[TERM KILL].each do |signal|
+          Process.kill(signal, pid)
+          sleep 1
+        rescue SystemCallError
+          break
+        end
+      end
       io.each_line do |line|
         if line.start_with?("@ ")
           progress = line.split.drop(1).map(&:to_i)
@@ -151,19 +181,30 @@ def race(script, rubies:, labels:, of:)
         end
       end
     end
+    watchdog&.kill
     wall = clock.() - start
-    results[name] = [wall, cpu_s / [wall, 0.001].max]
+    done = progress.sum.fdiv(of * labels.size)
+    stopped &&= done < 1
+    spare = [allowed - wall, 0].max
+    results[name] = { wall: wall, cores: cpu_s / [wall, 0.001].max, done: done, stopped: stopped, rate: done / [wall, 0.001].max }
     draw.(true)
   end
-  lines = results.map { |name, (wall, cores)| "#{name}: #{wall.round(1)} s, #{live_word(:busy)} #{cores.round(1)}" }
-  # the fastest against each of the others, by name; under 10 % is a tie
-  (fast, (fast_s, _)), *others = results.sort_by { |_, (wall, _)| wall }
-  others.each do |other, (other_s, _)|
-    ratio = other_s / [fast_s, 0.001].max
-    lines << if ratio < 1.1
+  lines = results.map do |name, r|
+    if r[:stopped]
+      format(live_word(:stopped_line), name: name, s: r[:wall].round, p: (100 * r[:done]).floor, c: r[:cores].round(1))
+    else
+      "#{name}: #{r[:wall].round(1)} s, #{live_word(:busy)} #{r[:cores].round(1)}"
+    end
+  end
+  # the fastest (most work per second) against each of the others, by name; under 10 % is a tie
+  (fast, best), *others = results.sort_by { |_, r| -r[:rate] }
+  others.each do |other, r|
+    lines << if r[:rate].zero?
+               format(live_word(:nothing), b: other)
+             elsif best[:rate] / r[:rate] < 1.1
                format(live_word(:tie), a: fast, b: other)
              else
-               format(live_word(:faster_than), a: fast, x: ratio.round(1), b: other)
+               format(live_word(:faster_than), a: fast, x: (best[:rate] / r[:rate]).round(1), b: other)
              end
   end
   lines.join("\n")

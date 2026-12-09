@@ -137,15 +137,21 @@ check('...with a bar per job and per processor in the live card', await page.eva
 
 // ---------- Benoit's demo and a compute race: CRuby, CRuby + YJIT, TruffleRuby, live ----------
 const escape = s => s.replace(/[.+]/g, '\\$&');
+// "CRuby 4.0: 5.1 s, Kerne beschäftigt 1.0" - or, where its time ran out (a slow
+// device), "TruffleRuby 40: nach 17 s gestoppt, 11 % fertig, Kerne beschäftigt 2.1";
+// rate = the share of the work done per second (race compares by it)
 const raceLine = (text, name) => {
-  const m = text.match(new RegExp(`${escape(name)}: ([\\d.]+) s, Kerne beschäftigt ([\\d.]+)`));
-  return m ? { s: Number(m[1]), cores: Number(m[2]) } : null;
+  const m = text.match(new RegExp(`${escape(name)}: (?:([\\d.]+) s|nach (\\d+) s gestoppt, (\\d+) % fertig), Kerne beschäftigt ([\\d.]+)`));
+  if (!m) return null;
+  const stopped = m[1] === undefined, s = Number(stopped ? m[2] : m[1]), done = stopped ? Number(m[3]) / 100 : 1;
+  return { s, cores: Number(m[4]), stopped, done, rate: done / Math.max(s, 0.001) };
 };
+const raceText = r => r ? (r.stopped ? `stopped after ${r.s} s at ${Math.round(100 * r.done)} %` : `${r.s} s`) : 'missing';
 // the summary names the fastest against each of the others
-const summaryOk = (text, n) => (text.match(/× schneller als |etwa gleich schnell/g) || []).length === n;
+const summaryOk = (text, n) => (text.match(/× schneller als |etwa gleich schnell|in der Zeit nichts fertig/g) || []).length === n;
 const demoOut = await timed('demo', await cellWith('/tmp/demo.rb'));
 const dc = raceLine(demoOut, 'CRuby 4.0'), dy = raceLine(demoOut, 'CRuby 4.0 + YJIT'), dt = raceLine(demoOut, 'TruffleRuby 40');
-check(`Benoit's demo ran on all three: CRuby ${dc && dc.s} s / ${dc && dc.cores} cores, +YJIT ${dy && dy.s} s, TruffleRuby ${dt && dt.s} s / ${dt && dt.cores} cores`,
+check(`Benoit's demo ran on all three: CRuby ${raceText(dc)} / ${dc && dc.cores} cores, +YJIT ${raceText(dy)}, TruffleRuby ${raceText(dt)} / ${dt && dt.cores} cores`,
   dc && dy && dt && dc.cores <= 1.3 && dy.cores <= 1.3 && (cpus === 1 || dt.cores >= 1.4) && summaryOk(demoOut, 2));
 check('...with a card per Ruby', await page.evaluate(() => {
   const titles = [...document.querySelectorAll('.tr-live .tr-title')].map(t => t.textContent);
@@ -154,8 +160,18 @@ check('...with a card per Ruby', await page.evaluate(() => {
 const computeOut = await timed('compute', await cellWith('/tmp/compute.rb'));
 const cc = raceLine(computeOut, 'CRuby 4.0'), cy = raceLine(computeOut, 'CRuby 4.0 + YJIT'), ct = raceLine(computeOut, 'TruffleRuby 40');
 // both JITs beat the interpreter clearly; between them the lesson promises nothing
-check(`computing: CRuby ${cc && cc.s} s, +YJIT ${cy && cy.s} s, TruffleRuby ${ct && ct.s} s - both JITs beat plain CRuby`,
-  cc && cy && ct && cy.s * 1.5 < cc.s && ct.s * 1.5 < cc.s && summaryOk(computeOut, 2));
+check(`computing: CRuby ${raceText(cc)}, +YJIT ${raceText(cy)}, TruffleRuby ${raceText(ct)} - both JITs beat plain CRuby (work per second)`,
+  cc && cy && ct && cy.rate > 1.5 * cc.rate && ct.rate > 1.5 * cc.rate && summaryOk(computeOut, 2));
+// a slow device, played by a tiny budget: every Ruby is stopped and still gets its line
+const demoIdx = await cellWith('/tmp/demo.rb');
+const demoCode = await code(page, demoIdx);
+const tiny = await run(page, demoIdx, demoCode.replace('of: 40,', 'of: 40, budget: 1,'));
+await page.evaluate(([i, c]) => window.setCellCode(i, c), [demoIdx, demoCode]);
+const stoppedLines = tiny.match(/: nach \d+ s gestoppt, \d+ % fertig, Kerne beschäftigt [\d.]+/g) || [];
+check(`a Ruby out of time is stopped, with how far it got (${stoppedLines.length} stopped: ${stoppedLines.join(' | ')})`,
+  demoCode.includes('of: 40,') && stoppedLines.length >= 1 &&
+  ['CRuby 4.0', 'CRuby 4.0 + YJIT', 'TruffleRuby 40'].every(n => raceLine(tiny, n)) && summaryOk(tiny, 2) &&
+  await page.evaluate(i => /gestoppt/.test(document.querySelector(`#cell-out-${i}`)?.textContent || ''), demoIdx));
 
 // ---------- the exercise ----------
 const ex = Number(await page.getAttribute('.cell.exercise .run-cell', 'data-idx'));
