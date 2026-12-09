@@ -24,9 +24,10 @@ def run(cmd)
 end
 
 cruby = ENV.fetch("CRUBY", "ruby")
-rubies = { "CRuby" => [cruby], "CRuby +YJIT" => [cruby, "--yjit"] }
-ARGV.each { |tr| rubies["TruffleRuby #{IO.popen([tr, "-e", 'print RUBY_DESCRIPTION[/(Oracle )?GraalVM \\w+/]'], &:read)}"] = [tr] }
-rubies.each_value { |cmd| puts IO.popen([*cmd, "-v"], &:read) }
+# [label, command] pairs: two binaries of the same edition stay two entries
+rubies = [["CRuby", [cruby]], ["CRuby +YJIT", [cruby, "--yjit"]]]
+ARGV.each { |tr| rubies << ["TruffleRuby #{IO.popen([tr, "-e", 'print RUBY_DESCRIPTION[/(Oracle )?GraalVM \\w+/]'], &:read)}", [tr]] }
+rubies.each { |_, cmd| puts IO.popen([*cmd, "-v"], &:read) }
 { "hello" => 'puts 1', "json" => 'require "json"; JSON.parse(JSON.generate((1..1000).to_a)); puts 1' }.each do |name, code|
   rubies.each do |rb, cmd|
     runs = Array.new(7) { run([*cmd, "-e", code]) }

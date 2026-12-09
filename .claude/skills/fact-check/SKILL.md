@@ -19,7 +19,7 @@ node -e '
 const fs=require("fs");global.window={};eval(fs.readFileSync("html/lessons.js","utf8"));
 const l=JSON.parse(window.LESSONS_JSON).lessons.find(x=>x.id===process.argv[1]);
 const txt=s=>String(s).replace(/<[^>]+>/g," ").replace(/\s+/g," ");
-l.de.cells.forEach((c,i)=>{console.log(`--- ${i} ${c.t}\n`+txt(c.html||c.code||""));
+l.de.cells.forEach((c,i)=>{console.log(`--- ${i} ${c.t}\n`+(c.html?txt(c.html):c.code||""));
   for(const k of ["hint","hints","bonus"]) if(c[k]) console.log(`  [${k}] `+[].concat(c[k]).map(txt).join(" | "))})' <lesson-id>
 ```
 
@@ -37,7 +37,7 @@ on", a quote, a cause ("because the GC stops all threads").
 
 | Kind | Verify with |
 |------|-------------|
-| Feature / version / "since" | upstream CHANGELOG at the tag the lesson names (`gh api "repos/<o>/<r>/contents/CHANGELOG.md?ref=<tag>" -H "Accept: application/vnd.github.raw"`; without `ref` you get the default branch), release list (`gh release list -R`) |
+| Feature / version / "since" | upstream CHANGELOG at the tag the lesson names (`gh api "repos/<o>/<r>/contents/CHANGELOG.md?ref=<tag>" -H "Accept: application/vnd.github.raw"`; without `ref` you get the default branch), release list (`gh release list -R <o>/<r>`) |
 | Platform / install | upstream README, docs at the same version |
 | Number from a person | the gist/tweet/slides themselves — read the exact words and caveats (`gh api gists/<id>`) |
 | Our own number | re-run the script in `tools/bench/` (or write one there); record versions, CPU, date |

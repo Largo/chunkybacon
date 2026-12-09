@@ -120,7 +120,10 @@ RUBIES = {
 # (fraction done / seconds): for one that finished that is 1 / its time, so
 # "x times faster" means what it always meant; one that was stopped has no
 # time for the whole work, and its rate is what it really did (fair-claims:
-# no time is made up for an unfinished run).
+# no time is made up for an unfinished run). Where a Ruby was stopped and the
+# jobs are of different kinds (JSON.parse and ERB: a label's part before " #"),
+# its jobs got different shares done, so the rates are compared per kind -
+# the same work against the same work.
 def race(script, rubies:, labels:, of:, budget: 16)
   clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
   results = {}
@@ -186,7 +189,7 @@ def race(script, rubies:, labels:, of:, budget: 16)
     done = progress.sum.fdiv(of * labels.size)
     stopped &&= done < 1
     spare = [allowed - wall, 0].max
-    results[name] = { wall: wall, cores: cpu_s / [wall, 0.001].max, done: done, stopped: stopped, rate: done / [wall, 0.001].max }
+    results[name] = { wall: wall, cores: cpu_s / [wall, 0.001].max, done: done, stopped: stopped, progress: progress }
     draw.(true)
   end
   lines = results.map do |name, r|
@@ -196,16 +199,23 @@ def race(script, rubies:, labels:, of:, budget: 16)
       "#{name}: #{r[:wall].round(1)} s, #{live_word(:busy)} #{r[:cores].round(1)}"
     end
   end
-  # the fastest (most work per second) against each of the others, by name; under 10 % is a tie
-  (fast, best), *others = results.sort_by { |_, r| -r[:rate] }
-  others.each do |other, r|
-    lines << if r[:rate].zero?
-               format(live_word(:nothing), b: other)
-             elsif best[:rate] / r[:rate] < 1.1
-               format(live_word(:tie), a: fast, b: other)
-             else
-               format(live_word(:faster_than), a: fast, x: (best[:rate] / r[:rate]).round(1), b: other)
-             end
+  kinds = labels.each_index.group_by { |i| labels[i].split(" #").first }
+  kinds = { nil => labels.each_index.to_a } if kinds.size == 1 || results.none? { |_, r| r[:stopped] }
+  kinds.each do |kind, jobs|
+    # the share of these jobs' work done per second; a finished Ruby: 1 / its time
+    rates = results.to_h { |name, r| [name, jobs.sum { r[:progress][_1].to_i }.fdiv(of * jobs.size) / [r[:wall], 0.001].max] }
+    # the fastest against each of the others, by name; under 10 % is a tie
+    (fast, best), *others = rates.sort_by { |_, rate| -rate }
+    fast = "#{fast} (#{kind})" if kind
+    others.each do |other, rate|
+      lines << if rate.zero?
+                 format(live_word(:nothing), b: other)
+               elsif best / rate < 1.1
+                 format(live_word(:tie), a: fast, b: other)
+               else
+                 format(live_word(:faster_than), a: fast, x: (best / rate).round(1), b: other)
+               end
+    end
   end
   lines.join("\n")
 end

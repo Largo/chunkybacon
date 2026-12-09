@@ -147,8 +147,10 @@ const raceLine = (text, name) => {
   return { s, cores: Number(m[4]), stopped, done, rate: done / Math.max(s, 0.001) };
 };
 const raceText = r => r ? (r.stopped ? `stopped after ${r.s} s at ${Math.round(100 * r.done)} %` : `${r.s} s`) : 'missing';
-// the summary names the fastest against each of the others
-const summaryOk = (text, n) => (text.match(/× schneller als |etwa gleich schnell|in der Zeit nichts fertig/g) || []).length === n;
+// the summary names the fastest against each of the others (n lines; per job
+// kind - "CRuby 4.0 (ERB): …" - where a Ruby was stopped, so then more)
+const summaryLines = text => (text.match(/× schneller als |etwa gleich schnell|in der Zeit nichts fertig/g) || []).length;
+const summaryOk = (text, n) => /gestoppt/.test(text) ? summaryLines(text) >= n : summaryLines(text) === n;
 const demoOut = await timed('demo', await cellWith('/tmp/demo.rb'));
 const dc = raceLine(demoOut, 'CRuby 4.0'), dy = raceLine(demoOut, 'CRuby 4.0 + YJIT'), dt = raceLine(demoOut, 'TruffleRuby 40');
 check(`Benoit's demo ran on all three: CRuby ${raceText(dc)} / ${dc && dc.cores} cores, +YJIT ${raceText(dy)}, TruffleRuby ${raceText(dt)} / ${dt && dt.cores} cores`,
@@ -161,7 +163,7 @@ const computeOut = await timed('compute', await cellWith('/tmp/compute.rb'));
 const cc = raceLine(computeOut, 'CRuby 4.0'), cy = raceLine(computeOut, 'CRuby 4.0 + YJIT'), ct = raceLine(computeOut, 'TruffleRuby 40');
 // both JITs beat the interpreter clearly; between them the lesson promises nothing
 check(`computing: CRuby ${raceText(cc)}, +YJIT ${raceText(cy)}, TruffleRuby ${raceText(ct)} - both JITs beat plain CRuby (work per second)`,
-  cc && cy && ct && cy.rate > 1.5 * cc.rate && ct.rate > 1.5 * cc.rate && summaryOk(computeOut, 2));
+  cc && cy && ct && cc.done > 0 && cy.rate > 1.5 * cc.rate && ct.rate > 1.5 * cc.rate && summaryOk(computeOut, 2));
 // a slow device, played by a tiny budget: every Ruby is stopped and still gets its line
 const demoIdx = await cellWith('/tmp/demo.rb');
 const demoCode = await code(page, demoIdx);
