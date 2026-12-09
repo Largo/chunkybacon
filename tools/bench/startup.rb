@@ -31,6 +31,13 @@ cruby = ENV.fetch("CRUBY", "ruby")
 CLEAN = { "RUBYOPT" => nil, "RUBY_YJIT_ENABLE" => nil, "TRUFFLERUBYOPT" => nil }.freeze
 rubies = [["CRuby", [cruby]], ["CRuby +YJIT", [cruby, "--yjit"]]]
 ARGV.each { |tr| rubies << ["TruffleRuby #{IO.popen(CLEAN, [tr, "-e", 'print RUBY_DESCRIPTION[/(Oracle )?GraalVM \\w+/]'], &:read)} (#{tr})", [tr]] }
+# the two CRuby rows must really be YJIT off / on (a CRuby built without YJIT
+# only warns about --yjit and runs on): abort instead of mislabelling a row
+{ "CRuby" => false, "CRuby +YJIT" => true }.each do |label, want|
+  cmd = rubies.assoc(label).last
+  on = system(CLEAN, *cmd, "-e", "exit(defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled? ? 0 : 1)", err: File::NULL)
+  abort "#{label}: YJIT is #{on ? "on" : "off"} (#{cmd.inspect})" unless on == want
+end
 rubies.each { |_, cmd| puts IO.popen(CLEAN, [*cmd, "-v"], &:read) }
 { "hello" => 'puts 1', "json" => 'require "json"; JSON.parse(JSON.generate((1..1000).to_a)); puts 1' }.each do |name, code|
   rubies.each do |rb, cmd|
