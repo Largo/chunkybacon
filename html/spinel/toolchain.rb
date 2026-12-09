@@ -79,10 +79,72 @@ module SpinelBuild
   # or "error <the first message>"
   def verdict(code, stderr)
     return "ok" if code == 0
-    return "more" if stderr.include?("unexpected end-of-input") || stderr.include?("meets end of file")
+
+    # the messages only: Prism's report also shows the source lines ("> 1 | ..."),
+    # and a comment or string there must not count as the end of the input
+    messages = stderr.split("\n").reject { |line| source_line?(line) }.join("\n")
+    return "more" if messages.include?("unexpected end-of-input") || messages.include?("meets end of file")
 
     first = stderr.split("\n").map(&:strip).find { |line| line.start_with?("/work/main.rb:") }
+    first = first_syntax_error(first, stderr) if first&.end_with?("syntax errors found") || first&.end_with?("syntax error found")
     "error #{first ? first.sub("/work/main.rb:", "(irb):") : tidy(stderr)}"
+  end
+
+  # a source line of Prism's report: "> 4 | code" or "  3 | code" (no
+  # Regexp: this runs in PicoRuby too, whose regexps are JavaScript's)
+  def source_line?(line)
+    rest = line.strip
+    rest = rest[1, rest.length].strip if rest.start_with?(">")
+    digits = 0
+    digits += 1 while digits < rest.length && "0123456789".include?(rest[digits])
+    digits > 0 && rest[digits, 2] == " |"
+  end
+
+  # Spinel reports a syntax error as Prism formats it: "main.rb:4: syntax
+  # errors found" (or "error found"), the lines, and a caret under the place
+  # with the message ("    |      ^ unexpected integer, ..."). The first one
+  # as one line: "main.rb:4:6: unexpected integer, ..."
+  # A long line is shown cut, starting with "...": then the caret's place is
+  # not the column, and the message goes without one ("main.rb:4: ...").
+  # The line number is the marked line's ("> 2 | ...") above the caret: the
+  # header names the error Prism found first, which need not be the first
+  # one shown (the report is sorted by place).
+  def first_syntax_error(header, stderr)
+    place = header.sub(": syntax errors found", "").sub(": syntax error found", "")
+    file = place[0, place.rindex(":") || place.length]
+    cut = false
+    stderr.split("\n").each do |line|
+      bar = line.index("| ")
+      next unless bar
+
+      if source_line?(line)
+        if line.strip.start_with?(">")
+          cut = line[bar + 2, line.length].start_with?("...")
+          number = marked_line_number(line)
+          place = "#{file}:#{number}" if number
+        end
+        next
+      end
+      next unless line[0, bar].strip.empty?
+
+      rest = line[bar + 2, line.length]
+      col = rest.index("^")
+      next unless col && rest[0, col].strip.empty?
+
+      message = rest[col + 1, rest.length]
+      message = message[1, message.length] while message.start_with?("~")
+      return cut ? "#{place}: #{message.strip}" : "#{place}:#{col + 1}: #{message.strip}"
+    end
+    header
+  end
+
+  # the number of a marked source line: "> 12 | code" -> 12 (no Regexp)
+  def marked_line_number(line)
+    rest = line.strip
+    rest = rest[1, rest.length].strip
+    digits = 0
+    digits += 1 while digits < rest.length && "0123456789".include?(rest[digits])
+    digits > 0 ? rest[0, digits].to_i : nil
   end
 
   # the elapsed milliseconds since +started+ (performance.now)

@@ -210,7 +210,7 @@ window.LESSONS_JSON = JSON.stringify({
       "jrubyBlocksAlt": "Die Ausgabe als Bild: jeder Halbblock (█▀▄) als Pixel – zum Scannen",
       "jrubyCrubyNoJava": "CRuby (ruby.wasm) kann diesen Code nicht ausführen: Er braucht Java, das nur JRuby hat (%s).",
       "spinelTitle": "Spinel: Ruby → C → WebAssembly",
-      "spinelLoad": "Spinel und clang laden (rund 27 MB)",
+      "spinelLoad": "Spinel und clang laden (rund 31 MB)",
       "spinelCompile": "spinel: Ruby → C",
       "spinelLink": "clang: C → WebAssembly",
       "spinelRun": "Ausführen",
@@ -659,7 +659,7 @@ window.LESSONS_JSON = JSON.stringify({
       "jrubyBlocksAlt": "The output as a picture: each half block (█▀▄) as pixels – for scanning",
       "jrubyCrubyNoJava": "CRuby (ruby.wasm) cannot run this code: it uses Java, which only JRuby has (%s).",
       "spinelTitle": "Spinel: Ruby → C → WebAssembly",
-      "spinelLoad": "Loading Spinel and clang (about 27 MB)",
+      "spinelLoad": "Loading Spinel and clang (about 31 MB)",
       "spinelCompile": "spinel: Ruby → C",
       "spinelLink": "clang: C → WebAssembly",
       "spinelRun": "Running it",
@@ -1108,7 +1108,7 @@ window.LESSONS_JSON = JSON.stringify({
       "jrubyBlocksAlt": "出力を画像にしたもの：半ブロック（█▀▄）をそれぞれピクセルで描いています（スキャン用）",
       "jrubyCrubyNoJava": "CRuby（ruby.wasm）ではこのコードを実行できません。JRubyにしかないJavaを使っているからです（%s）。",
       "spinelTitle": "Spinel：Ruby → C → WebAssembly",
-      "spinelLoad": "Spinelとclangを読み込み中（約27 MB）",
+      "spinelLoad": "Spinelとclangを読み込み中（約31 MB）",
       "spinelCompile": "spinel：Ruby → C",
       "spinelLink": "clang：C → WebAssembly",
       "spinelRun": "実行",
@@ -1557,7 +1557,7 @@ window.LESSONS_JSON = JSON.stringify({
       "jrubyBlocksAlt": "La sortie sous forme d'image : chaque demi-bloc (█▀▄) en pixels – pour la parcourir",
       "jrubyCrubyNoJava": "CRuby (ruby.wasm) ne peut pas exécuter ce code : il utilise Java, que seul JRuby possède (%s).",
       "spinelTitle": "Spinel : Ruby → C → WebAssembly",
-      "spinelLoad": "Chargement de Spinel et clang (environ 27 Mo)",
+      "spinelLoad": "Chargement de Spinel et clang (environ 31 Mo)",
       "spinelCompile": "spinel : Ruby → C",
       "spinelLink": "clang : C → WebAssembly",
       "spinelRun": "Exécution",
@@ -2006,7 +2006,7 @@ window.LESSONS_JSON = JSON.stringify({
       "jrubyBlocksAlt": "L'output come immagine: ogni mezzo blocco (█▀▄) come pixel – per dare un'occhiata",
       "jrubyCrubyNoJava": "CRuby (ruby.wasm) non può eseguire questo codice: usa Java, che solo JRuby ha (%s).",
       "spinelTitle": "Spinel: Ruby → C → WebAssembly",
-      "spinelLoad": "Caricamento di Spinel e clang (circa 27 MB)",
+      "spinelLoad": "Caricamento di Spinel e clang (circa 31 MB)",
       "spinelCompile": "spinel: Ruby → C",
       "spinelLink": "clang: C → WebAssembly",
       "spinelRun": "Esecuzione",
@@ -36801,7 +36801,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Spinel: Ruby wird kompiliert</h2><p>Jede Zelle bisher lief auf <strong>CRuby</strong>, dem Ruby, das Matz 1993 begonnen hat. CRuby ist ein <em>Interpreter</em>: Er liest dein Programm, übersetzt es in Befehle für seine virtuelle Maschine und führt sie einen nach dem anderen aus. Weil er beim Ausführen immer da ist, darf sich ein Programm unterwegs selbst ändern – mit <code>eval</code>, <code>define_method</code> oder <code>method_missing</code>.</p><p>Seit 2024 schreibt Matz an etwas ganz anderem: <a href='https://github.com/matz/spinel'>Spinel</a>, einem <strong>Ahead-of-time-Compiler</strong> (die erste Version erschien im September 2026). Spinel liest das <em>ganze</em> Programm, bevor es läuft, findet für jeden Wert heraus, welchen Typ er hat, und schreibt daraus <strong>C</strong>. Ein C-Compiler macht daraus Maschinencode: ein Programm, in dem kein Ruby mehr steckt und das oft viel schneller läuft.</p><p>In dieser Lektion passiert das alles in deinem Browser, als WebAssembly:</p><ol><li><strong>spinel</strong> übersetzt Ruby in C,</li><li><strong>clang</strong>, ein C-Compiler, übersetzt das C in WebAssembly,</li><li>das fertige Programm läuft.</li></ol><p>Spinel und clang sind zusammen rund 27 MB groß und werden geladen, sobald du die Lektion öffnest. Darum laufen die Zellen hier nicht schon beim Tippen: Ein Compilerlauf dauert ein paar Sekunden. Drück ▶.</p>"
+            "html": "<h2>Spinel: Ruby wird kompiliert</h2><p>Jede Zelle bisher lief auf <strong>CRuby</strong>, dem Ruby, das Matz 1993 begonnen hat. CRuby ist ein <em>Interpreter</em>: Er liest dein Programm, übersetzt es in Befehle für seine virtuelle Maschine und führt sie einen nach dem anderen aus. Weil er beim Ausführen immer da ist, darf sich ein Programm unterwegs selbst ändern – mit <code>eval</code>, <code>define_method</code> oder <code>method_missing</code>.</p><p>Seit 2024 schreibt Matz an etwas ganz anderem: <a href='https://github.com/matz/spinel'>Spinel</a>, einem <strong>Ahead-of-time-Compiler</strong> (die erste Version erschien im September 2026). Spinel liest das <em>ganze</em> Programm, bevor es läuft, findet für jeden Wert heraus, welchen Typ er hat, und schreibt daraus <strong>C</strong>. Ein C-Compiler macht daraus Maschinencode: ein Programm, in dem kein Ruby mehr steckt und das oft viel schneller läuft.</p><p>In dieser Lektion passiert das alles in deinem Browser, als WebAssembly:</p><ol><li><strong>spinel</strong> übersetzt Ruby in C,</li><li><strong>clang</strong>, ein C-Compiler, übersetzt das C in WebAssembly,</li><li>das fertige Programm läuft.</li></ol><p>Spinel und clang sind zusammen rund 31 MB groß und werden geladen, sobald du die Lektion öffnest. Darum laufen die Zellen hier nicht schon beim Tippen: Ein Compilerlauf dauert ein paar Sekunden. Drück ▶.</p>"
           },
           {
             "t": "c",
@@ -36817,7 +36817,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spinel hat herausgefunden, dass <code>@name</code> immer ein String und <code>@alter</code> immer ein Integer ist. Im C ist eine Katze darum ein <code>struct sp_Katze_s</code> mit genau diesen zwei Feldern. Das heißt <strong>Typinferenz</strong>: Du schreibst keine Typen hin, Spinel liest sie aus dem ganzen Programm ab.</p><p>Was man erst beim Ausführen wissen kann, lehnt Spinel ab: <code>eval</code> mit einem String (darin könnte ja alles stehen), <code>method_missing</code>, <code>define_method</code> mit einem ausgerechneten Namen, <code>ObjectSpace</code>, <code>binding</code> als Objekt. Das sagt Spinel beim Übersetzen, mit der Zeile:</p>"
+            "html": "<p>Spinel hat herausgefunden, dass <code>@name</code> immer ein String und <code>@alter</code> immer ein Integer ist. Im C ist eine Katze darum ein <code>struct sp_Katze_s</code> mit genau diesen zwei Feldern. Das heißt <strong>Typinferenz</strong>: Du schreibst keine Typen hin, Spinel liest sie aus dem ganzen Programm ab.</p><p>Was man erst beim Ausführen wissen kann, lehnt Spinel ab: <code>eval</code> mit einem String (darin könnte ja alles stehen), <code>define_method</code> mit einem ausgerechneten Namen, <code>ObjectSpace</code>, <code>binding</code> als Objekt. Das sagt Spinel beim Übersetzen, mit der Zeile:</p>"
           },
           {
             "t": "c",
@@ -36865,7 +36865,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Spinel: Ruby, compiled</h2><p>Every cell so far ran on <strong>CRuby</strong>, the Ruby Matz started in 1993. CRuby is an <em>interpreter</em>: it reads your program, translates it into instructions for its virtual machine and carries them out one by one. Because it is always there while the program runs, a program may change itself on the way – with <code>eval</code>, <code>define_method</code> or <code>method_missing</code>.</p><p>Since 2024 Matz has been writing something quite different: <a href='https://github.com/matz/spinel'>Spinel</a>, an <strong>ahead-of-time compiler</strong> (its first version came out in September 2026). Spinel reads the <em>whole</em> program before it runs, works out which type every value has, and writes <strong>C</strong> from it. A C compiler turns that into machine code: a program with no Ruby left in it, which often runs much faster.</p><p>In this lesson all of that happens in your browser, as WebAssembly:</p><ol><li><strong>spinel</strong> translates Ruby into C,</li><li><strong>clang</strong>, a C compiler, translates the C into WebAssembly,</li><li>the finished program runs.</li></ol><p>Spinel and clang are about 27 MB together and are loaded as soon as you open the lesson. That is why the cells here do not run while you type: one run of the compiler takes a few seconds. Press ▶.</p>"
+            "html": "<h2>Spinel: Ruby, compiled</h2><p>Every cell so far ran on <strong>CRuby</strong>, the Ruby Matz started in 1993. CRuby is an <em>interpreter</em>: it reads your program, translates it into instructions for its virtual machine and carries them out one by one. Because it is always there while the program runs, a program may change itself on the way – with <code>eval</code>, <code>define_method</code> or <code>method_missing</code>.</p><p>Since 2024 Matz has been writing something quite different: <a href='https://github.com/matz/spinel'>Spinel</a>, an <strong>ahead-of-time compiler</strong> (its first version came out in September 2026). Spinel reads the <em>whole</em> program before it runs, works out which type every value has, and writes <strong>C</strong> from it. A C compiler turns that into machine code: a program with no Ruby left in it, which often runs much faster.</p><p>In this lesson all of that happens in your browser, as WebAssembly:</p><ol><li><strong>spinel</strong> translates Ruby into C,</li><li><strong>clang</strong>, a C compiler, translates the C into WebAssembly,</li><li>the finished program runs.</li></ol><p>Spinel and clang are about 31 MB together and are loaded as soon as you open the lesson. That is why the cells here do not run while you type: one run of the compiler takes a few seconds. Press ▶.</p>"
           },
           {
             "t": "c",
@@ -36881,7 +36881,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spinel worked out that <code>@name</code> is always a String and <code>@age</code> always an Integer. In the C a cat is therefore a <code>struct sp_Cat_s</code> with exactly these two fields. This is called <strong>type inference</strong>: you write no types down, Spinel reads them off the whole program.</p><p>What can only be known while the program runs, Spinel refuses: <code>eval</code> with a String (it could contain anything), <code>method_missing</code>, <code>define_method</code> with a computed name, <code>ObjectSpace</code>, <code>binding</code> as an object. Spinel says so while compiling, with the line:</p>"
+            "html": "<p>Spinel worked out that <code>@name</code> is always a String and <code>@age</code> always an Integer. In the C a cat is therefore a <code>struct sp_Cat_s</code> with exactly these two fields. This is called <strong>type inference</strong>: you write no types down, Spinel reads them off the whole program.</p><p>What can only be known while the program runs, Spinel refuses: <code>eval</code> with a String (it could contain anything), <code>define_method</code> with a computed name, <code>ObjectSpace</code>, <code>binding</code> as an object. Spinel says so while compiling, with the line:</p>"
           },
           {
             "t": "c",
@@ -36929,7 +36929,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Spinel：Rubyをコンパイルする</h2><p>これまでのセルはすべて、Matzが1993年に作り始めたRuby、<strong>CRuby</strong>で動いていました。CRubyは<em>インタプリタ</em>です。プログラムを読み、自分の仮想マシン用の命令に翻訳して、それを1つずつ実行します。実行中もずっとそこにいるので、プログラムは途中で自分自身を変えることができます。<code>eval</code>、<code>define_method</code>、<code>method_missing</code>がそうです。</p><p>Matzは2024年から、まったく違うものを書いています。<a href='https://github.com/matz/spinel'>Spinel</a>という<strong>AOT（事前）コンパイラ</strong>です（最初のバージョンは2026年9月に出ました）。Spinelはプログラムが動く前に<em>全体</em>を読み、すべての値の型を突き止めて、そこから<strong>C</strong>を書きます。それをCコンパイラが機械語にします。Rubyがもう入っていない、たいていずっと速く動くプログラムのできあがりです。</p><p>このレッスンでは、そのすべてがブラウザの中で、WebAssemblyとして起こります。</p><ol><li><strong>spinel</strong>がRubyをCに翻訳し、</li><li>Cコンパイラの<strong>clang</strong>がCをWebAssemblyに翻訳し、</li><li>できあがったプログラムが動きます。</li></ol><p>Spinelとclangは合わせて約27 MBあり、レッスンを開いたときに読み込みが始まります。そのため、このレッスンのセルは入力中には自動で動きません。コンパイラを1回動かすのに数秒かかるからです。▶を押してください。</p>"
+            "html": "<h2>Spinel：Rubyをコンパイルする</h2><p>これまでのセルはすべて、Matzが1993年に作り始めたRuby、<strong>CRuby</strong>で動いていました。CRubyは<em>インタプリタ</em>です。プログラムを読み、自分の仮想マシン用の命令に翻訳して、それを1つずつ実行します。実行中もずっとそこにいるので、プログラムは途中で自分自身を変えることができます。<code>eval</code>、<code>define_method</code>、<code>method_missing</code>がそうです。</p><p>Matzは2024年から、まったく違うものを書いています。<a href='https://github.com/matz/spinel'>Spinel</a>という<strong>AOT（事前）コンパイラ</strong>です（最初のバージョンは2026年9月に出ました）。Spinelはプログラムが動く前に<em>全体</em>を読み、すべての値の型を突き止めて、そこから<strong>C</strong>を書きます。それをCコンパイラが機械語にします。Rubyがもう入っていない、たいていずっと速く動くプログラムのできあがりです。</p><p>このレッスンでは、そのすべてがブラウザの中で、WebAssemblyとして起こります。</p><ol><li><strong>spinel</strong>がRubyをCに翻訳し、</li><li>Cコンパイラの<strong>clang</strong>がCをWebAssemblyに翻訳し、</li><li>できあがったプログラムが動きます。</li></ol><p>Spinelとclangは合わせて約31 MBあり、レッスンを開いたときに読み込みが始まります。そのため、このレッスンのセルは入力中には自動で動きません。コンパイラを1回動かすのに数秒かかるからです。▶を押してください。</p>"
           },
           {
             "t": "c",
@@ -36945,7 +36945,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spinelは、<code>@name</code>がいつも文字列で、<code>@age</code>がいつも整数だと突き止めました。そのためCの中では、猫はちょうどこの2つのフィールドを持つ<code>struct sp_Cat_s</code>になっています。これを<strong>型推論</strong>といいます。型は書かなくても、Spinelがプログラム全体から読み取るのです。</p><p>実行してみないとわからないことは、Spinelは断ります。文字列を渡す<code>eval</code>（中に何が入っているかわかりません）、<code>method_missing</code>、計算した名前を使う<code>define_method</code>、<code>ObjectSpace</code>、オブジェクトとしての<code>binding</code>です。Spinelはコンパイルのときに、行番号つきでそう伝えます。</p>"
+            "html": "<p>Spinelは、<code>@name</code>がいつも文字列で、<code>@age</code>がいつも整数だと突き止めました。そのためCの中では、猫はちょうどこの2つのフィールドを持つ<code>struct sp_Cat_s</code>になっています。これを<strong>型推論</strong>といいます。型は書かなくても、Spinelがプログラム全体から読み取るのです。</p><p>実行してみないとわからないことは、Spinelは断ります。文字列を渡す<code>eval</code>（中に何が入っているかわかりません）、計算した名前を使う<code>define_method</code>、<code>ObjectSpace</code>、オブジェクトとしての<code>binding</code>です。Spinelはコンパイルのときに、行番号つきでそう伝えます。</p>"
           },
           {
             "t": "c",
@@ -36993,7 +36993,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Spinel : Ruby, compilé</h2><p>Jusqu'ici, chaque cellule s'est exécutée sur <strong>CRuby</strong>, le Ruby que Matz a commencé en 1993. CRuby est un <em>interpréteur</em> : il lit votre programme, le traduit en instructions pour sa machine virtuelle et les exécute une à une. Comme il est toujours présent pendant l'exécution, un programme peut se modifier lui-même en cours de route – avec <code>eval</code>, <code>define_method</code> ou <code>method_missing</code>.</p><p>Depuis 2024, Matz écrit quelque chose de très différent : <a href='https://github.com/matz/spinel'>Spinel</a>, un <strong>compilateur anticipé</strong> (ahead-of-time ; sa première version est sortie en septembre 2026). Spinel lit le programme <em>entier</em> avant son exécution, détermine le type de chaque valeur et en tire du <strong>C</strong>. Un compilateur C transforme cela en code machine : un programme qui ne contient plus du tout de Ruby, et qui tourne souvent beaucoup plus vite.</p><p>Dans cette leçon, tout cela se passe dans votre navigateur, en WebAssembly :</p><ol><li><strong>spinel</strong> traduit le Ruby en C,</li><li><strong>clang</strong>, un compilateur C, traduit le C en WebAssembly,</li><li>le programme terminé s'exécute.</li></ol><p>Spinel et clang pèsent ensemble environ 27 Mo et sont chargés dès que vous ouvrez la leçon. C'est pourquoi les cellules ne s'exécutent pas ici pendant que vous tapez : une passe du compilateur prend quelques secondes. Appuyez sur ▶.</p>"
+            "html": "<h2>Spinel : Ruby, compilé</h2><p>Jusqu'ici, chaque cellule s'est exécutée sur <strong>CRuby</strong>, le Ruby que Matz a commencé en 1993. CRuby est un <em>interpréteur</em> : il lit votre programme, le traduit en instructions pour sa machine virtuelle et les exécute une à une. Comme il est toujours présent pendant l'exécution, un programme peut se modifier lui-même en cours de route – avec <code>eval</code>, <code>define_method</code> ou <code>method_missing</code>.</p><p>Depuis 2024, Matz écrit quelque chose de très différent : <a href='https://github.com/matz/spinel'>Spinel</a>, un <strong>compilateur anticipé</strong> (ahead-of-time ; sa première version est sortie en septembre 2026). Spinel lit le programme <em>entier</em> avant son exécution, détermine le type de chaque valeur et en tire du <strong>C</strong>. Un compilateur C transforme cela en code machine : un programme qui ne contient plus du tout de Ruby, et qui tourne souvent beaucoup plus vite.</p><p>Dans cette leçon, tout cela se passe dans votre navigateur, en WebAssembly :</p><ol><li><strong>spinel</strong> traduit le Ruby en C,</li><li><strong>clang</strong>, un compilateur C, traduit le C en WebAssembly,</li><li>le programme terminé s'exécute.</li></ol><p>Spinel et clang pèsent ensemble environ 31 Mo et sont chargés dès que vous ouvrez la leçon. C'est pourquoi les cellules ne s'exécutent pas ici pendant que vous tapez : une passe du compilateur prend quelques secondes. Appuyez sur ▶.</p>"
           },
           {
             "t": "c",
@@ -37009,7 +37009,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spinel a déterminé que <code>@name</code> est toujours une String et <code>@age</code> toujours un Integer. Dans le C, un chat est donc une <code>struct sp_Cat_s</code> avec exactement ces deux champs. C'est ce qu'on appelle l'<strong>inférence de types</strong> : vous n'écrivez aucun type, Spinel les déduit de l'ensemble du programme.</p><p>Ce qui ne peut être connu que pendant l'exécution, Spinel le refuse : <code>eval</code> avec une String (elle pourrait contenir n'importe quoi), <code>method_missing</code>, <code>define_method</code> avec un nom calculé, <code>ObjectSpace</code>, <code>binding</code> en tant qu'objet. Spinel le signale dès la compilation, avec la ligne :</p>"
+            "html": "<p>Spinel a déterminé que <code>@name</code> est toujours une String et <code>@age</code> toujours un Integer. Dans le C, un chat est donc une <code>struct sp_Cat_s</code> avec exactement ces deux champs. C'est ce qu'on appelle l'<strong>inférence de types</strong> : vous n'écrivez aucun type, Spinel les déduit de l'ensemble du programme.</p><p>Ce qui ne peut être connu que pendant l'exécution, Spinel le refuse : <code>eval</code> avec une String (elle pourrait contenir n'importe quoi), <code>define_method</code> avec un nom calculé, <code>ObjectSpace</code>, <code>binding</code> en tant qu'objet. Spinel le signale dès la compilation, avec la ligne :</p>"
           },
           {
             "t": "c",
@@ -37057,7 +37057,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Spinel: Ruby compilato</h2><p>Finora ogni cella è stata eseguita su <strong>CRuby</strong>, il Ruby che Matz ha iniziato nel 1993. CRuby è un <em>interprete</em>: legge il tuo programma, lo traduce in istruzioni per la sua macchina virtuale e le esegue una dopo l'altra. Siccome è sempre presente mentre il programma gira, un programma può modificarsi strada facendo – con <code>eval</code>, <code>define_method</code> o <code>method_missing</code>.</p><p>Dal 2024 Matz sta scrivendo qualcosa di molto diverso: <a href='https://github.com/matz/spinel'>Spinel</a>, un <strong>compilatore ahead-of-time</strong> (la sua prima versione è uscita a settembre 2026). Spinel legge l'<em>intero</em> programma prima che venga eseguito, determina il tipo di ogni valore e ne ricava codice <strong>C</strong>. Un compilatore C lo trasforma in codice macchina: un programma in cui non resta nulla di Ruby, e che spesso è molto più veloce.</p><p>In questa lezione tutto questo avviene nel tuo browser, in WebAssembly:</p><ol><li><strong>spinel</strong> traduce Ruby in C,</li><li><strong>clang</strong>, un compilatore C, traduce il C in WebAssembly,</li><li>il programma finito viene eseguito.</li></ol><p>Spinel e clang insieme pesano circa 27 MB e vengono caricati appena apri la lezione. Per questo qui le celle non si eseguono mentre scrivi: una compilazione richiede qualche secondo. Premi ▶.</p>"
+            "html": "<h2>Spinel: Ruby compilato</h2><p>Finora ogni cella è stata eseguita su <strong>CRuby</strong>, il Ruby che Matz ha iniziato nel 1993. CRuby è un <em>interprete</em>: legge il tuo programma, lo traduce in istruzioni per la sua macchina virtuale e le esegue una dopo l'altra. Siccome è sempre presente mentre il programma gira, un programma può modificarsi strada facendo – con <code>eval</code>, <code>define_method</code> o <code>method_missing</code>.</p><p>Dal 2024 Matz sta scrivendo qualcosa di molto diverso: <a href='https://github.com/matz/spinel'>Spinel</a>, un <strong>compilatore ahead-of-time</strong> (la sua prima versione è uscita a settembre 2026). Spinel legge l'<em>intero</em> programma prima che venga eseguito, determina il tipo di ogni valore e ne ricava codice <strong>C</strong>. Un compilatore C lo trasforma in codice macchina: un programma in cui non resta nulla di Ruby, e che spesso è molto più veloce.</p><p>In questa lezione tutto questo avviene nel tuo browser, in WebAssembly:</p><ol><li><strong>spinel</strong> traduce Ruby in C,</li><li><strong>clang</strong>, un compilatore C, traduce il C in WebAssembly,</li><li>il programma finito viene eseguito.</li></ol><p>Spinel e clang insieme pesano circa 31 MB e vengono caricati appena apri la lezione. Per questo qui le celle non si eseguono mentre scrivi: una compilazione richiede qualche secondo. Premi ▶.</p>"
           },
           {
             "t": "c",
@@ -37073,7 +37073,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spinel ha capito che <code>@name</code> è sempre una String e <code>@age</code> sempre un Integer. Nel C un gatto è quindi una <code>struct sp_Cat_s</code> con esattamente questi due campi. Questo si chiama <strong>inferenza di tipo</strong>: non scrivi alcun tipo, Spinel li ricava dall'intero programma.</p><p>Ciò che si può sapere solo mentre il programma gira, Spinel lo rifiuta: <code>eval</code> con una String (potrebbe contenere qualsiasi cosa), <code>method_missing</code>, <code>define_method</code> con un nome calcolato, <code>ObjectSpace</code>, <code>binding</code> come oggetto. Spinel lo segnala già in compilazione, indicando la riga:</p>"
+            "html": "<p>Spinel ha capito che <code>@name</code> è sempre una String e <code>@age</code> sempre un Integer. Nel C un gatto è quindi una <code>struct sp_Cat_s</code> con esattamente questi due campi. Questo si chiama <strong>inferenza di tipo</strong>: non scrivi alcun tipo, Spinel li ricava dall'intero programma.</p><p>Ciò che si può sapere solo mentre il programma gira, Spinel lo rifiuta: <code>eval</code> con una String (potrebbe contenere qualsiasi cosa), <code>define_method</code> con un nome calcolato, <code>ObjectSpace</code>, <code>binding</code> come oggetto. Spinel lo segnala già in compilazione, indicando la riga:</p>"
           },
           {
             "t": "c",

@@ -425,7 +425,7 @@ module ChunkyShell
       JSG.w.ensureSqlite if cells.any? { |cell| code_cell?(cell) && cell.code.to_s.match?(/Sequel|SQLite3|sqlite3|ActiveRecord/) }
       # Herb's parser (WebAssembly, 1.7 MB) only for a lesson that requires herb
       JSG.w.ensureHerb if cells.any? { |cell| code_cell?(cell) && cell.code.to_s.include?('require "herb"') }
-      # Spinel and clang (WebAssembly, ~27 MB) only for the lesson that compiles with it
+      # Spinel and clang (WebAssembly, ~31 MB) only for the lesson that compiles with it
       @spinel.preload if @course.spinel?(idx) || cells.any? { |cell| code_cell?(cell) && cell.code.to_s.include?("spinel") }
       # a second PicoRuby (the same 0.9 MB, cached) in a Web Worker, only for
       # a lesson whose cells run on it (html/picoruby_lab.js)

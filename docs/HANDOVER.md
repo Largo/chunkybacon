@@ -3401,35 +3401,69 @@ cell: plain Ruby ("spinel": true)       (main.rb wraps it: spinel(code) -> spine
   is fetched by version and checked (codeload tarball of the commit, the
   prism gem from rubygems.org as `make deps` takes it, the npm tarball
   against its sha512) and kept in `.cache/spinel/` with every compiled
-  object, keyed by its source and command line: a rebuild after a change of
-  the tool alone takes seconds, a new Spinel commit a few minutes (a cold
-  build was 3 minutes on 8 workers). The Makefile is read for its lists
-  (`SPINEL_OBJ`, `RT_MEMBERS`, `RE_SRC`, `BUNDLED_NATIVE_OBJS`), so a file
-  Spinel adds is picked up; a flag it adds is not - compare with `make
-  wasm-rt` (Spinel's own WASI build, the Makefile's wasm32-wasi part) when
-  one breaks.
+  object, keyed by its source, its command line, the Spinel commit and the
+  page's headers (below; an object depends on headers its source does not
+  hash, so a new commit recompiles everything); objects no longer used are
+  deleted after a build. A rebuild after a change of the tool alone takes
+  seconds, a new Spinel commit a few minutes (ed262c0: 147 files, 5.5
+  minutes on 7 workers). The Makefile is read for its lists (`SPINEL_OBJ`,
+  `SP_PARSE_COMMON_OBJ`, `RT_MEMBERS`, `RE_SRC`, `BUNDLED_NATIVE_OBJS`,
+  `PRISM_FLAGS`, `PRISM_EXCL`) and `mk/wasm.mk` for which packages get a
+  `_wasi.o` (its `BUNDLED_NATIVE_WASI_OBJS` filter: not openssl, ffi, pty),
+  so a file Spinel adds is picked up; a flag it adds is not. The flags
+  mirror the Makefile's rules (compiler: `-Werror=return-type
+  -Werror=implicit-function-declaration -Isrc -Ibuild/csrc` + prism's
+  include; parser objects also `PRISM_FLAGS`; `inline_rbs.c` built as
+  `inline_rbs_no_rbs.o`, there being no vendor/rbs) and `mk/wasm.mk`'s
+  `WASI_CFLAGS` (`make wasm-rt`, Spinel's own WASI build: the runtime only,
+  never the compiler) - compare with those when one breaks.
+  `lib/spinel_rt_responds_generated.h` (sp_poly_cold.c's respond_to?
+  tables) is generated as the Makefile does, by running Spinel's
+  `tools/gen_respond_to_tables.rb` with the host Ruby (needs the prism
+  gem, default since Ruby 3.3; under a second) in the unpacked tree; it is
+  in spinel-files.tar too. `build/csrc/sp_rt_names.h` follows the
+  Makefile's grep (the generated header included, `cext` left out).
 - **What the build makes**, in `html/assets/spinel/<stamp>/` (a folder per
   build: nginx lets browsers cache .wasm/.tar files heuristically, so new
   contents get a new address; `manifest.json` beside it, revalidated like
   all .json, names the current one; the previous folder stays for open
   tabs): `spinel.wasm` (the compiler: src/, libprism, the regexp engine,
-  9.6 MB, 2.3 MB gzipped), `spinel-files.tar` (what it and clang read:
-  `builtins/`, `packages/*.rb`, `lib/` headers, the runtime archive
-  `lib/wasm32-wasi/libspinel_rt.a`, the bundled packages' `*_wasi.o`;
-  1.3 MB gz), `clang/` (YoWASP's bundle.js and LLVM as WebAssembly, 75 MB,
-  22.8 MB gz; `llvm-resources.tar` cut down to the wasm32-wasip1 C sysroot,
-  1 MB gz). Each file over 256 KB has its `.gz` for gzip_static.
-- **Three fixes for wasm32**, in the tool: `system`/`mkdtemp` stubs for the
-  compiler (`PAGE_HOST_C`; it calls them only to drive cc, which the page
-  never asks of it); `lib/wasi/sp_page.h`, force-included into the runtime
-  and every program (`-include`), which makes `flockfile`/`funlockfile`
-  nothing (wasi-libc declares them only for its threaded build; one thread
-  here); and a prototype for `emit_int_flt_rel` in `codegen_stmt.c`
-  (`PATCHES`: called undeclared, so as `int`, but defined `void` - native
-  builds shrug, wasm-ld links a stub that traps). The compiler and every
-  program link with `--fatal-warnings`, so the next such mismatch is a
-  build error, not a trap in the lesson. A patch whose anchor is gone stops
-  the build; one Spinel made unnecessary is skipped.
+  20.3 MB, 5.0 MB gzipped at ed262c0 - 9.6/2.3 MB at 9d197f2),
+  `spinel-files.tar` (what it and clang read: `builtins/`, `packages/*.rb`,
+  `lib/` headers, the runtime archive `lib/wasm32-wasi/libspinel_rt.a`
+  (4.5 MB), the bundled packages' `*_wasi.o`; 9.4 MB, 2.5 MB gz), `clang/`
+  (YoWASP's bundle.js and LLVM as WebAssembly, 75 MB, 22.6 MB gz;
+  `llvm-resources.tar` cut down to the wasm32-wasip1 C sysroot, 1 MB gz):
+  about 31 MB gzipped in all (the lesson's "about 27 MB" was 9d197f2's).
+  Each file over 256 KB has its `.gz` for gzip_static.
+- **What the tool adds for wasm32**: Spinel builds only its runtime for
+  WASI, and against the wasi-sdk (34); the page builds the compiler too,
+  against YoWASP's older wasi-libc. So:
+  - for the compiler, `build/csrc/wasi/` (first on its include path):
+    `spawn.h` (`PAGE_SPAWN_H`; wasi-libc has none, main.c and unit_cache.c
+    include it) and a `stdlib.h` that declares `mkdtemp`
+    (`PAGE_STDLIB_H`; -Werror=implicit-function-declaration), with
+    `system`/`mkdtemp`/`posix_spawn*` stubs answering ENOSYS
+    (`PAGE_HOST_C`; called only to drive cc or run a program, which the
+    page never asks of it);
+  - `lib/wasi/sp_page.h` (`PAGE_H`), force-included into the runtime and
+    every program (`-include`): `flockfile`/`funlockfile`/`ftrylockfile`
+    as nothing (wasi-libc declares them only for its threaded build; one
+    thread here), `F_DUPFD_CLOEXEC` (6, as in wasi-sdk 34) and prototypes
+    for `pipe`/`dup`/`dup2`, which `lib/wasi/sp_page.c` (`PAGE_C`, in the
+    runtime archive beside Spinel's own `sp_wasi.c`) defines as ENOSYS -
+    the wasi-sdk's libc has them, YoWASP's not, and sp_fiber.o (linked
+    into every program) calls them;
+  - `PATCHES`, source fixes as [file, anchor, text], is empty since
+    ed262c0: the one it had (a prototype for `emit_int_flt_rel`) went when
+    Spinel declared it and turned on -Werror=implicit-function-declaration.
+    A patch whose anchor is gone stops the build; one Spinel made
+    unnecessary is skipped.
+  The compiler and every program link with `--fatal-warnings`, so a
+  signature mismatch is a build error, not a trap in the lesson. At
+  ed262c0 a whole-archive link of the runtime still leaves `fchown`,
+  `getpgid`, `pause` and `setsid` undefined (not in the wasi-sdk's libc
+  either: Spinel's gap) - a program that reaches them fails to link.
 - **The page's half is Ruby, on PicoRuby.wasm** - the widgets on the page
   and the compiler in workers:
   - `shell/spinel.rb` (in the shell's manifest): `SpinelUI` draws the
@@ -3476,10 +3510,14 @@ cell: plain Ruby ("spinel": true)       (main.rb wraps it: spinel(code) -> spine
     (setjmp/longjmp: Ruby's raise), which current Chrome, Firefox and
     Safari have.
 - **Limits a learner meets**: `Integer` is 32-bit on wasm32 (`RangeError`
-  past 2**31 - 1); no Thread, Fiber, `Enumerator#next`; no `gets` (stdin is
-  empty); a program runs at most 10 s (`RUN_LIMIT`, shell/spinel.rb); what an AOT
-  compiler cannot do (eval of a String, `method_missing`, ...) is refused
+  past 2**31 - 1); no Thread (refused), Fiber (compiles, then
+  `FiberError: failed to allocate fiber stack`), `Enumerator#next`; no
+  `gets` (stdin is empty); a program runs at most 10 s (`RUN_LIMIT`,
+  shell/spinel.rb); what an AOT compiler cannot do (eval of a String,
+  `define_method` with a computed name, `ObjectSpace`, ...) is refused
   with the line, and the widget then shows what CRuby made of the code.
+  (`method_missing` was refused up to 9d197f2; since ed262c0 Spinel
+  dispatches to it - the lesson's prose still lists it as refused.)
   `docs/limitations.md` in Spinel's repository is the full list.
   Integers overflow fast at 32 bits: `x += 1 while true` is a `RangeError`
   within milliseconds, not an endless loop. CRuby's run of a cell has no
@@ -3499,7 +3537,10 @@ cell: plain Ruby ("spinel": true)       (main.rb wraps it: spinel(code) -> spine
   program's). A line that is refused or raises is not kept. Whether an
   input is complete is Spinel's own parser's answer (`spinel --dump-ast`,
   1-2 ms; "unexpected end-of-input" or "meets end of file": wait for the
-  next line), so `def` ... `end` waits like IRB and a syntax error shows
+  next line; since ed262c0 it prints Prism's report - "main.rb:1: syntax
+  errors found", the line, a caret with the message - which
+  `SpinelBuild.first_syntax_error` turns back into one `(irb):1:6: ...`
+  line), so `def` ... `end` waits like IRB and a syntax error shows
   without a compile - no CRuby involved (the bridge's rule: CRuby never
   runs inside a PicoRuby handler). Earlier lines run again on every line:
   `rand`, `Time.now` or a slow loop in the history show it. A line takes

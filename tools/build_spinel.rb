@@ -63,41 +63,104 @@ module BuildSpinel
   SEC = (%w[-ffunction-sections -fdata-sections] + FP).freeze
   PAGE_INCLUDE = %w[-include lib/wasi/sp_page.h].freeze
 
-  # What the compiler needs to link for wasm32-wasi beyond lib/wasi's
-  # stand-ins: it calls system() and mkdtemp() only when it drives cc or runs
-  # a program (-E), which the page never asks of it (-c --print-build).
+  # What the compiler needs for wasm32-wasi beyond lib/wasi's stand-ins
+  # (Spinel builds only its runtime for WASI, `make wasm-rt`, not the
+  # compiler): it calls system(), mkdtemp() and posix_spawn() only when it
+  # drives cc or runs a program (-E), which the page never asks of it
+  # (-c --print-build). wasi-libc has no <spawn.h> and declares no mkdtemp:
+  # PAGE_SPAWN_H and PAGE_STDLIB_H are what the compiler's objects see
+  # (build/csrc/wasi/, before lib/wasi); these answer ENOSYS.
   PAGE_HOST_C = <<~C
     #include <errno.h>
     #include <stddef.h>
+    #include "spawn.h"
     int system(const char *command) { (void)command; errno = ENOSYS; return -1; }
     char *mkdtemp(char *template_) { (void)template_; errno = ENOSYS; return NULL; }
+    int posix_spawn(pid_t *pid, const char *path, const posix_spawn_file_actions_t *fa,
+                    const posix_spawnattr_t *attr, char *const argv[], char *const envp[]) {
+      (void)pid; (void)path; (void)fa; (void)attr; (void)argv; (void)envp; return ENOSYS;
+    }
+    int posix_spawnp(pid_t *pid, const char *file, const posix_spawn_file_actions_t *fa,
+                     const posix_spawnattr_t *attr, char *const argv[], char *const envp[]) {
+      return posix_spawn(pid, file, fa, attr, argv, envp);
+    }
+    int posix_spawn_file_actions_init(posix_spawn_file_actions_t *fa) { (void)fa; return 0; }
+    int posix_spawn_file_actions_destroy(posix_spawn_file_actions_t *fa) { (void)fa; return 0; }
+    int posix_spawn_file_actions_addopen(posix_spawn_file_actions_t *fa, int fd, const char *path, int flags, mode_t mode) {
+      (void)fa; (void)fd; (void)path; (void)flags; (void)mode; return 0;
+    }
+  C
+
+  # ... and mkdtemp, which wasi-libc's <stdlib.h> leaves out
+  PAGE_STDLIB_H = <<~C
+    /* tools/build_spinel.rb: <stdlib.h> for the compiler on wasm32-wasi */
+    #ifndef SP_PAGE_STDLIB_H
+    #define SP_PAGE_STDLIB_H
+    #include_next <stdlib.h>
+    char *mkdtemp(char *);
+    #endif
+  C
+
+  PAGE_SPAWN_H = <<~C
+    /* tools/build_spinel.rb: <spawn.h> for the compiler on wasm32-wasi (no processes) */
+    #ifndef SP_PAGE_SPAWN_H
+    #define SP_PAGE_SPAWN_H
+    #include <sys/types.h>
+    typedef struct { int unused; } posix_spawn_file_actions_t;
+    typedef struct { int unused; } posix_spawnattr_t;
+    int posix_spawn(pid_t *, const char *, const posix_spawn_file_actions_t *, const posix_spawnattr_t *,
+                    char *const [], char *const []);
+    int posix_spawnp(pid_t *, const char *, const posix_spawn_file_actions_t *, const posix_spawnattr_t *,
+                     char *const [], char *const []);
+    int posix_spawn_file_actions_init(posix_spawn_file_actions_t *);
+    int posix_spawn_file_actions_destroy(posix_spawn_file_actions_t *);
+    int posix_spawn_file_actions_addopen(posix_spawn_file_actions_t *, int, const char *, int, mode_t);
+    #endif
   C
 
   # lib/wasi/sp_page.h, included first into the runtime and into every program
-  # (-include; html/spinel/toolchain.rb): wasi-libc declares flockfile and
-  # funlockfile only for its threaded build, and the runtime's puts takes the
-  # stream lock (spinel_rt.h). A program for wasm32-wasi has one thread, so
-  # the lock is nothing. (With the wasi-sdk's own sysroot it builds anyway.)
+  # (-include; html/spinel/toolchain.rb), and lib/wasi/sp_page.c, in the
+  # runtime archive beside Spinel's sp_wasi.c: what YoWASP's sysroot lacks
+  # next to the wasi-sdk (34) Spinel's own wasm build uses. wasi-libc there
+  # declares the stdio locks only for its threaded build, and the runtime's
+  # puts takes them (spinel_rt.h, sp_fiber.c): a program for wasm32-wasi has
+  # one thread, so the lock is nothing. pipe, dup and dup2 (sp_fiber.c, the
+  # process calls) and F_DUPFD_CLOEXEC came with wasi-libc's later fd
+  # support; here they answer ENOSYS - the runtime reaches them only around
+  # processes, which WASI has none of, or for a closed stdin.
   PAGE_H = <<~C
     /* tools/build_spinel.rb: what the page's build of Spinel adds for wasm32-wasi */
     #ifndef SP_PAGE_H
     #define SP_PAGE_H
     #include <stdio.h>
+    #include <fcntl.h>
     #ifndef _REENTRANT
     #define flockfile(f) ((void)(f))
     #define funlockfile(f) ((void)(f))
+    #define ftrylockfile(f) ((void)(f), 0)
     #endif
+    #ifndef F_DUPFD_CLOEXEC
+    #define F_DUPFD_CLOEXEC 6
+    #endif
+    int pipe(int fds[2]);
+    int dup(int fd);
+    int dup2(int fd, int to);
     #endif
   C
 
-  # Source fixes the wasm target needs, each [file, anchor, text added after it].
-  # A native build tolerates a call to an undeclared function (int is assumed);
-  # wasm-ld does not, when the definition returns something else: it links a
-  # stub that traps (the "function signature mismatch" warning, fatal below).
-  PATCHES = [
-    ["src/codegen_stmt.c", "#include \"builtin_ops.h\"\n",
-     "void emit_int_flt_rel(Buf *b, const char *iv, const char *fv, int int_left, const char *op);\n"]
-  ].freeze
+  PAGE_C = <<~C
+    /* tools/build_spinel.rb: lib/wasi/sp_page.h's functions (no processes here) */
+    #include <errno.h>
+    int pipe(int fds[2]) { (void)fds; errno = ENOSYS; return -1; }
+    int dup(int fd) { (void)fd; errno = ENOSYS; return -1; }
+    int dup2(int fd, int to) { (void)fd; (void)to; errno = ENOSYS; return -1; }
+  C
+
+  # Source fixes the wasm target needs, each [file, anchor, text added after
+  # it]; none at the moment. (The last one, a prototype for
+  # emit_int_flt_rel, went when Spinel declared it in codegen_call_arms.h and
+  # built its compiler with -Werror=implicit-function-declaration.)
+  PATCHES = [].freeze
 
   # ------------------------------------------------------------ tar files
 
@@ -379,14 +442,17 @@ module BuildSpinel
     lines.flat_map(&:split)
   end
 
-  # build/csrc/sp_rt_names.h: the first segment of every sp_* name the runtime owns
-  def rt_names(source)
+  # build/csrc/sp_rt_names.h: the first segment of every sp_* name the
+  # runtime owns (lib/*.[ch], the generated header among them, and
+  # packages/*/*.[ch]; sp_cext_* aside), as the Makefile rule greps them
+  def rt_names(files)
     names = { "rb" => true }
-    source.each do |path, body|
+    files.each do |path, body|
       next unless path.match?(%r{\A(lib|packages/[^/]+)/[^/]+\.[ch]\z})
 
-      body.b.scan(/\bsp_([a-z][a-z0-9_]*)/) { |(name)| names[name.split("_").first] = true }
+      body.b.scan(/\bsp_([a-zA-Z][a-zA-Z0-9_]*)\b/) { |(name)| names[name.split("_").first] = true }
     end
+    names.delete("cext")
     "/* generated from the runtime sources; see the Makefile rule */\n" \
       "static const char *const SP_RT_PREFIXES[] = {\n#{names.keys.sort.map { |n| "  \"#{n}\",\n" }.join}  NULL\n};\n"
   end
@@ -413,9 +479,11 @@ module BuildSpinel
     prism.each { |path, body| files["vendor/prism/#{path}"] = body unless path == "LICENSE.md" }
     files["build/csrc/spinel_rev.h"] = "#define SPINEL_BUILD_REV \"#{pins["spinel"]["commit"][0, 7]}\"\n" \
                                        "#define SPINEL_RELEASE \"#{pins["spinel"]["date"]}\"\n#define SPINEL_OPENSSL_LIBDIR \"\"\n"
-    files["build/csrc/sp_rt_names.h"] = rt_names(source)
     files["build/csrc/sp_page_host.c"] = PAGE_HOST_C
+    files["build/csrc/wasi/spawn.h"] = PAGE_SPAWN_H
+    files["build/csrc/wasi/stdlib.h"] = PAGE_STDLIB_H
     files["lib/wasi/sp_page.h"] = PAGE_H
+    files["lib/wasi/sp_page.c"] = PAGE_C
     PATCHES.each do |path, anchor, text|
       body = files.fetch(path).dup.force_encoding("UTF-8")
       next if body.include?(text.strip)   # fixed upstream
@@ -424,6 +492,19 @@ module BuildSpinel
       files[path] = body.sub(anchor, anchor + text)
     end
     files.each { |path, body| write_file(File.join(root, path), body) }
+    # lib/spinel_rt_responds_generated.h, sp_poly_cold.c's respond_to? tables:
+    # generated from src/ by Spinel's own tool, as the Makefile rule does
+    source.each { |path, body| write_file(File.join(root, path), body) if path.match?(%r{\Atools/[^/]+\.rb\z}) }
+    generated = "lib/spinel_rt_responds_generated.h"
+    if source.key?("tools/gen_respond_to_tables.rb")
+      header = IO.popen([RbConfig.ruby, "tools/gen_respond_to_tables.rb"], chdir: root, &:read)
+      raise "tools/gen_respond_to_tables.rb failed" unless $?.success? && !header.empty?
+
+      files[generated] = header
+      write_file(File.join(root, generated), header)
+    end
+    files["build/csrc/sp_rt_names.h"] = rt_names(files)
+    write_file(File.join(root, "build/csrc/sp_rt_names.h"), files["build/csrc/sp_rt_names.h"])
     Tar.read(clang.fetch("gen/llvm-resources.tar")).each { |path, body| write_file(File.join(root, "usr", path), body) }
     FileUtils.mkdir_p(File.join(root, "tmp"))
 
@@ -439,23 +520,42 @@ module BuildSpinel
     shim_src = files.keys.select { |path| path.match?(%r{\Alib/wasi/[^/]+\.c\z}) }.sort
     shim_obj = ->(src) { src.sub(%r{\Alib/wasi/(.*)\.c\z}, 'build/wasm32-wasi/wasi/\1.o') }
     compiler_objs = make_var(makefile, "SPINEL_OBJ").map { |obj| obj.sub(%r{\Abuild/csrc/(.*)\.o\z}, '\1') }
+    parse_objs = make_var(makefile, "SP_PARSE_COMMON_OBJ").map { |obj| obj.sub(%r{\Abuild/csrc/(.*)\.o\z}, '\1') }
     rt_members = make_var(makefile, "RT_MEMBERS")
+    # the packages mk/wasm.mk builds a `_wasi.o` for (BUNDLED_NATIVE_WASI_OBJS:
+    # all but those it filters out, openssl, ffi and pty)
+    wasm_mk = source.fetch("mk/wasm.mk").gsub("\\\n", " ")
+    no_wasi = wasm_mk[/^BUNDLED_NATIVE_WASI_OBJS\s*=.*\(filter-out ([^,]+),\$\(BUNDLED_NATIVE_OBJS\)/, 1] or
+      raise "mk/wasm.mk: no BUNDLED_NATIVE_WASI_OBJS"
+    no_wasi = no_wasi.split.map { |pat| Regexp.new("\\A#{Regexp.escape(pat).sub("%", ".*")}\\z") }
     package_objs = make_var(makefile, "BUNDLED_NATIVE_OBJS")
-                   .select { |obj| obj.match?(%r{\Apackages/.*\.o\z}) && !obj.match?(%r{\Apackages/(openssl|ffi)/}) }
+                   .select { |obj| obj.match?(%r{\Apackages/.*\.o\z}) && no_wasi.none? { |pat| obj.match?(pat) } }
+    # prism as the Makefile builds libprism.a: PRISM_FLAGS, without PRISM_EXCL
+    prism_flags = make_var(makefile, "PRISM_FLAGS")
+    prism_excl = makefile[/^PRISM_EXCL\s*=.*,(.*)\)\s*$/, 1].to_s.split.map { |name| "vendor/prism/src/#{name}" }
     units = []
     files.keys.sort.each do |path|
-      match = path.match(%r{\Avendor/prism/src/(.*)\.c\z}) or next
-      units << [path, "build/prism/#{match[1]}.o", %w[-O2] + FP + %w[-Ivendor/prism/include -Ivendor/prism/src]]
+      match = path.match(%r{\Avendor/prism/src/((util/)?[^/]+)\.c\z}) or next
+      next if prism_excl.include?(path)
+
+      units << [path, "build/prism/#{match[1]}.o", %w[-O2] + FP + prism_flags + %w[-Ivendor/prism/include -Ivendor/prism/src]]
     end
     # the regexp engine: the compiler checks literals with it, the runtime runs it
     re_src.each { |src| units << [src, re_obj.call(src), %w[-O2] + SEC + %w[-Ilib/regexp -Ilib/regexp/shim]] }
     # the compiler (SPINEL_OBJ), its parser and literal check; the POSIX
     # stand-ins of lib/wasi for the process calls it makes when it drives cc
     # (it never does here: the page asks for C only)
-    compiler_objs.each { |name| units << ["src/#{name}.c", "build/csrc/#{name}.o", CFLAGS + %w[-Werror=return-type -Ilib/wasi -Isrc -Ibuild/csrc]] }
-    units << ["src/spinel_parse.c", "build/csrc/sp_parse_lib.o", CFLAGS + %w[-Ilib/wasi -Ivendor/prism/include]]
-    units << ["src/re_lit_check.c", "build/csrc/re_lit_check.o", CFLAGS + %w[-Ilib/wasi -Ilib/regexp -Ilib/regexp/shim]]
-    units << ["build/csrc/sp_page_host.c", "build/csrc/sp_page_host.o", CFLAGS]
+    # (its rules' flags: build/csrc/%.o, SP_PARSE_COMMON_OBJ, inline_rbs_no_rbs.o
+    # - no vendor/rbs here, so inline RBS comments are reported as not applied)
+    strict = %w[-Werror=return-type -Werror=implicit-function-declaration]
+    page_inc = %w[-Ibuild/csrc/wasi -Ilib/wasi]
+    compiler_objs.each { |name| units << ["src/#{name}.c", "build/csrc/#{name}.o", CFLAGS + strict + page_inc + %w[-Isrc -Ibuild/csrc -Ivendor/prism/include]] }
+    parse_objs.each do |name|
+      units << ["src/#{name}.c", "build/csrc/#{name}.o", CFLAGS + strict + prism_flags + page_inc + %w[-Isrc -Ivendor/prism/include]]
+    end
+    units << ["src/inline_rbs.c", "build/csrc/inline_rbs_no_rbs.o", CFLAGS + strict + prism_flags + page_inc + %w[-Isrc -Ivendor/prism/include]]
+    units << ["src/re_lit_check.c", "build/csrc/re_lit_check.o", CFLAGS + %w[-Werror=implicit-function-declaration] + page_inc + %w[-Ilib/regexp -Ilib/regexp/shim]]
+    units << ["build/csrc/sp_page_host.c", "build/csrc/sp_page_host.o", CFLAGS + %w[-Ibuild/csrc/wasi]]
     # the runtime (RT_MEMBERS) and the wasi shim, as `make wasm-rt`
     rt_members.each { |name| units << ["lib/#{name}.c", "build/wasm32-wasi/#{name}.o", %w[-O2 -Wno-all] + SEC + PAGE_INCLUDE + %w[-Ilib/wasi -Ilib -Ilib/regexp -Ilib/regexp/shim]] }
     shim_src.each { |src| units << [src, shim_obj.call(src), %w[-O2 -Wno-all] + SEC + PAGE_INCLUDE + %w[-Ilib/wasi -Ilib]] }
@@ -469,7 +569,10 @@ module BuildSpinel
     # command line, so a rerun compiles only what changed
     jobs = units.map do |src, obj, flags|
       args = ["clang"] + WASI + flags + ["-c", src, "-o", obj]
-      key = (Digest::SHA256.new << JSON.generate([pins["prism"], pins["clang"]["version"], args]) << files.fetch(src)).hexdigest
+      # the commit and the page's headers too: an object depends on headers
+      # its source does not hash
+      key = (Digest::SHA256.new << JSON.generate([pins["spinel"]["commit"], pins["prism"], pins["clang"]["version"], args,
+                                                  PAGE_H, PAGE_SPAWN_H, PAGE_STDLIB_H]) << files.fetch(src)).hexdigest
       { "label" => src, "tool" => "clang", "args" => args, "object" => obj, "cache" => File.join(CACHE, "objects", "#{key[0, 24]}.o") }
     end
     # clang writes into the directories, it does not make them
@@ -493,16 +596,16 @@ module BuildSpinel
           puts "\n#{job["label"]}:\n#{job["log"].strip}" unless job["log"].strip.empty?
         end
         puts if $stdout.tty?
+        todo.each { |job| write_file(job["cache"], File.binread(File.join(root, job["object"]))) if job["ok"] }
         failed = todo.reject { |job| job["ok"] }
         raise failed.map { |job| "#{job["label"]}:\n#{job["log"]}" }.join("\n") unless failed.empty?
-
-        todo.each { |job| write_file(job["cache"], File.binread(File.join(root, job["object"]))) }
       end
       pool ||= Pool.new(1, cwasm, root)
 
       # link the compiler: spinel.wasm
       compiler_inputs = compiler_objs.map { |n| "build/csrc/#{n}.o" } +
-                        %w[build/csrc/sp_parse_lib.o build/csrc/re_lit_check.o build/csrc/sp_page_host.o] +
+                        parse_objs.map { |n| "build/csrc/#{n}.o" } +
+                        %w[build/csrc/inline_rbs_no_rbs.o build/csrc/re_lit_check.o build/csrc/sp_page_host.o] +
                         re_src.map(&re_obj) + shim_src.map(&shim_obj) +
                         units.map { |_, obj, _| obj }.select { |obj| obj.start_with?("build/prism/") }
       puts "linking spinel.wasm"
@@ -517,6 +620,9 @@ module BuildSpinel
     ensure
       pool&.close
     end
+    # objects no build of these pins uses go (another commit's, older flags')
+    used = jobs.map { |job| job["cache"] }
+    (Dir[File.join(CACHE, "objects", "*.o")] - used).each { |path| File.delete(path) }
 
     # what spinel.wasm and clang read in the page: one tar
     entries = source.select do |path, _|
@@ -524,6 +630,7 @@ module BuildSpinel
         path.match?(%r{\Alib/(.+/)?[^/]+\.(h|inc)\z})
     end.to_a
     entries << ["lib/wasi/sp_page.h", PAGE_H]
+    entries << [generated, files[generated]] if files.key?(generated)
     entries << ["lib/wasm32-wasi/libspinel_rt.a", File.binread(File.join(root, "libspinel_rt.a"))]
     # resolve_lib_dir looks for lib/libspinel_rt.a beside the compiler: the same archive
     entries << ["lib/libspinel_rt.a", ""]
