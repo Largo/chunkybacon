@@ -122,4 +122,17 @@ class AutoRunTest < Minitest::Test
       assert_equal :done, result
     end
   end
+
+  # code an eval without a file name runs is the learner's own if the eval
+  # is: "(eval at chunky.rb:1)", nested "(eval at (eval at chunky.rb:1):1)"
+  def test_a_loop_in_an_eval_is_stopped
+    [%(eval("loop { }")), %(eval("eval('loop { }')"))].each do |code|
+      assert_raises(AutoRun::Stopped, code) do
+        AutoRun.with_time_limit(["chunky.rb"], 0.2) { eval(code, binding, "chunky.rb") }
+      end
+    end
+    assert AutoRun.send(:own?, "(eval at chunky.rb:3)", ["chunky.rb"])
+    refute AutoRun.send(:own?, "(eval at /gems/x.rb:3)", ["chunky.rb"])
+    refute AutoRun.send(:own?, "/gems/x.rb", ["chunky.rb"])
+  end
 end

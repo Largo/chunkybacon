@@ -74,6 +74,16 @@ class SpinelRbTest < Minitest::Test
       assert_equal "fluxpinel(#{code.inspect})", ChunkySpinel.cell_source(code, :fluxpinel), code
       assert_equal "spinel(#{code.inspect})", ChunkySpinel.cell_source(code), code
     end
+    # the other engine's name in a comment or a String: wrapped too
+    [%(# spinel (compiled)\nputs 1\n), %(puts "spinel(x) compiles"\n)].each do |code|
+      assert_equal "fluxpinel(#{code.inspect})", ChunkySpinel.cell_source(code, :fluxpinel), code
+      assert_equal "spinel(#{code.inspect})", ChunkySpinel.cell_source(code), code
+    end
+    # real calls of spinel stay as they are
+    [%(spinel <<~RUBY\n  p 1\nRUBY\n), %(program = spinel(<<~RUBY)\np 1\nRUBY\n), %(spinel("p 1")\n)].each do |code|
+      assert_equal code, ChunkySpinel.cell_source(code, :fluxpinel), code
+      assert_equal code, ChunkySpinel.cell_source(code), code
+    end
   end
 
   # a live run (main.rb) guards the oracle's file too: `loop { }` in a
@@ -87,6 +97,13 @@ class SpinelRbTest < Minitest::Test
     assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 2
     assert_raises(AutoRun::Stopped) do
       AutoRun.with_time_limit(["chunky.rb"] + ChunkySpinel::ORACLE_FILES, 0.2) { spinel("x = 0\nloop do\n  x += 1\nend\n") }
+    end
+    # a loop in an eval inside the program (its file: "(eval at (fluxpinel):1)"), nested too
+    [%(eval("loop { }")), %(eval("eval('loop { }')"))].each do |code|
+      source = ChunkySpinel.cell_source(code, :fluxpinel)
+      assert_raises(AutoRun::Stopped, code) do
+        AutoRun.with_time_limit(["chunky.rb"] + ChunkySpinel::ORACLE_FILES, 0.2) { eval(source, binding, "chunky.rb") }
+      end
     end
   end
 

@@ -309,6 +309,7 @@ module ChunkyShell
             runner.postMessage(message(job))
           elsif type == "loaded"
             phase = "running"
+            started = ui.now   # a run stopped by its time: the run's time alone, as the worker's "done"
             ui.deadline(RUN_LIMIT, finish, "running") { phase }
             loaded.call(data[:ms], data[:version].to_s) if loaded
           elsif type == "out"

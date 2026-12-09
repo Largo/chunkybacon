@@ -184,6 +184,18 @@ const responsive = (page) => Promise.race([page.evaluate(() => 1 + 1).then(() =>
                                              first, { timeout: 15000 }).then(() => true, () => false);
   check('a live run of loop { } is stopped', stopped);
   check('... and the page stays responsive', await responsive(page));
+  // the same loop in an eval inside the program ("(eval at (fluxpinel):1)"),
+  // in the next cell (a cell stopped once runs live no more until ▶)
+  const second = await page.$$eval('.cell:not(.exercise) .run-cell', (b) => b[1].getAttribute('data-idx'));
+  await page.evaluate(([i, text]) => {
+    document.getElementById(`cell-out-${i}`).innerHTML = '';   // so that waiting sees the new run
+    const cm = window.cellEditors[i];
+    cm.replaceRange(text, { line: 0, ch: 0 }, { line: cm.lineCount(), ch: 0 }, '+input');
+  }, [second, 'puts 1\neval("loop { }")']);
+  const stopped2 = await page.waitForFunction((i) => /Stopped after a second/.test(document.getElementById(`cell-out-${i}`).textContent || ''),
+                                              second, { timeout: 15000 }).then(() => true, () => false);
+  check('a live run of eval("loop { }") is stopped', stopped2);
+  check('... and the page stays responsive', await responsive(page));
   await ctx.close();
 }
 

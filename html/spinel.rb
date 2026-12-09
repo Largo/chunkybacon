@@ -33,21 +33,22 @@ module ChunkySpinel
   # itself (the older form) is not wrapped twice.
   # A lesson with "fluxpinel": true does the same with fluxpinel(...).
   def cell_source(code, engine = :spinel)
-    return code if code.match?(/\A\s*show_spinel_irb\s*\z/) || code.match?(/\bspinel\s*(<<|\()/) || calls_fluxpinel?(code)
+    return code if code.match?(/\A\s*show_spinel_irb\s*\z/) || hands_over?(code)
 
     "#{engine}(#{code.inspect})"
   end
 
-  # true when the code itself calls fluxpinel(...) or fluxpinel <<~RUBY -
-  # not for the word in a String or a comment (`puts "fluxpinel (wasm)"`):
-  # Prism's tokens, read only when the text has the word at all
-  def calls_fluxpinel?(code)
-    return false unless code.match?(/\bfluxpinel\s*(<<|\()/)
+  # true when the code itself calls spinel(...)/fluxpinel(...) or hands a
+  # heredoc to one (spinel <<~RUBY) - not for the word in a String or a
+  # comment (`# spinel (compiled)`, `puts "fluxpinel (wasm)"`): Prism's
+  # tokens, read only when the text has such a word at all
+  def hands_over?(code)
+    return false unless code.match?(/\b(spinel|fluxpinel)\s*(<<|\()/)
 
     require "prism"
     tokens = Prism.lex(code).value.map(&:first)
     tokens.each_cons(2).any? do |name, after|
-      name.type == :IDENTIFIER && name.value == "fluxpinel" &&
+      name.type == :IDENTIFIER && %w[spinel fluxpinel].include?(name.value) &&
         (after.type == :HEREDOC_START || after.type.to_s.start_with?("PARENTHESIS_LEFT"))
     end
   end
