@@ -738,6 +738,13 @@ Things ruby.wasm/WASI lacks that gems assume, each patched at boot:
 
 ## 6. Widgets and their traps
 
+- **Sinatra apps and a second run**: a class lives as long as the page, so
+  running a cell again reopens its app - and Sinatra answers with the
+  first route that matches, so a wrong answer once (or a half-typed one in
+  a live run) beat every correction, the solution included.
+  `RackPlayground.fresh_apps` (around the eval in `evaluate`, main.rb)
+  `reset!`s the apps a cell created before that cell runs again. Roda needs
+  none of it: a new `route do` replaces the old one.
 - **show_browser**: synthesises a Rack env; Sinatra's default 404 page
   references an external image (harmless console 404s in tests). The
   app's page sits in a shadow root of `.mb-view` (in a `.mb-page` div), so

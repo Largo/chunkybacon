@@ -2263,7 +2263,7 @@ class ChunkyApp
     failed = []
     EarlierCells.rehearsing = live
     list.each do |i, code|
-      error = run_quietly(code)
+      error = run_quietly(i, code)
       ran << i
       if error
         failed << i
@@ -2291,14 +2291,14 @@ class ChunkyApp
 
   # one cell above, as a run of its own (a fresh sketch, window and
   # matplotlib board): its error, or nil
-  def run_quietly(code)
+  def run_quietly(idx, code)
     lists = RUN_LISTS.map { |name| instance_variable_get(name) }
     RUN_LISTS.each { |name| instance_variable_set(name, nil) }
     Processing.reset__ if processing?
     Ruby2D.reset__ if ruby2d?
     old_stdout = $stdout
     $stdout = StringIO.new
-    evaluate(code, EVAL_FILE)
+    evaluate(idx, code, EVAL_FILE)
     nil
   rescue AutoRun::Stopped
     raise AutoRun::NeedsEarlier
@@ -2425,12 +2425,12 @@ class ChunkyApp
         # runs here first as a file of its own (spinel.rb's oracle)
         AutoRun.with_time_limit((workshop? ? Workshop.paths : [file]) + ChunkySpinel::ORACLE_FILES) do
           run_earlier(earlier, live: true) unless earlier.empty?
-          evaluate(source, file).tap { start_sketch }
+          evaluate(idx, source, file).tap { start_sketch }
         end
       elsif recorder
-        recorder.run { evaluate(source, file) }.tap { start_sketch }
+        recorder.run { evaluate(idx, source, file) }.tap { start_sketch }
       else
-        evaluate(source, file).tap { start_sketch }
+        evaluate(idx, source, file).tap { start_sketch }
       end
     rescue Exception => e
       error = e
@@ -2596,12 +2596,14 @@ class ChunkyApp
     $window.console.error("steps #{idx}: #{e.class}: #{e.message}")
   end
 
-  def evaluate(code, file)
+  def evaluate(idx, code, file)
     outer, @evaluating = @evaluating, code
-    if workshop?
-      Workshop.with_io(file, $window.workshopStdin.to_s) { eval(code, @bind, file) }
-    else
-      eval(code, @bind, file)
+    RackPlayground.fresh_apps(workshop? ? :workshop : [@lesson_id, idx]) do
+      if workshop?
+        Workshop.with_io(file, $window.workshopStdin.to_s) { eval(code, @bind, file) }
+      else
+        eval(code, @bind, file)
+      end
     end
   ensure
     @evaluating = outer

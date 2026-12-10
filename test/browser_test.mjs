@@ -463,6 +463,10 @@ check('... and still styles the page there (its body rule applies to .mb-page)',
       (await page.$eval('#cell-out-1 .mb-page', el => { const s = getComputedStyle(el); return [s.color, s.textAlign, s.fontSize].join(' '); })) === 'rgb(136, 136, 136) center 22px');
 await runExercise();
 check('sinatra starter fails (404 on /speck)', (await page.getAttribute('#chunkyChat', 'class')).includes('fail'));
+// a wrong answer first: the corrected route has to replace it (Sinatra answers with the first match)
+await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/speck" do\n    "Speck"\n  end\nend\nshow_browser MeineSeite, "/speck"');
+await runExercise();
+check('sinatra wrong answer fails', (await page.getAttribute('#chunkyChat', 'class')).includes('fail'));
 await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/" do\n    "<h1>Meine Seite</h1>"\n  end\n  get "/speck" do\n    "CHUNKY BACON!"\n  end\nend\nshow_browser MeineSeite, "/speck"');
 await runExercise();
 check('sinatra exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
