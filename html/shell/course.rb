@@ -70,6 +70,11 @@ module ChunkyShell
     # ("fluxpinel": true, lesson `fluxpinel`: shell/spinel.rb runs it)
     def fluxpinel?(idx) = @lessons[idx][:fluxpinel] == true
 
+    # the Rubies that run a code cell of the lesson, for the label above
+    # it (View.cell_html), or nil: the course's own Ruby, no label. A
+    # Fluxpinel lesson's cell runs on Fluxpinel and on CRuby (spinel.rb).
+    def runs_on(idx) = fluxpinel?(idx) ? "Fluxpinel + CRuby" : nil
+
     # true for a lesson whose cells run on PicoRuby.wasm instead of CRuby
     # ("engine": "picoruby", the PicoRuby lesson: html/picoruby_lab.js)
     def picoruby?(idx) = @lessons[idx][:engine] == "picoruby"

@@ -220,6 +220,23 @@ end
     assert_match(/<div class="cell exercise" data-label="Aufgabe">/, html)
   end
 
+  # the label above a cell: the Rubies that run it (lesson fluxpinel), in
+  # every code cell of the lesson and in no other lesson
+  def test_a_fluxpinel_lessons_cells_say_which_rubies_run_them
+    idx = @course.index("fluxpinel")
+    assert_equal "Fluxpinel + CRuby", @course.runs_on(idx)
+    assert_nil @course.runs_on(0)
+    assert_nil @course.runs_on(@course.index("spinel"))
+    cells = @course.cells(idx, "en")
+    html = ChunkyShell::View.lesson_html(cells, "Task", "▶ Run", "", "", nil, nil, nil, nil, @course.runs_on(idx))
+    assert_equal cells.count { |cell| cell.t != "h" }, html.scan(%(<p class="cell-ruby">Fluxpinel + CRuby</p>)).length
+    assert_equal 7, html.scan("cell-ruby").length
+    assert_equal 2, html.scan("<figure class='says'><figcaption>Spinel</figcaption><pre>main.rb:").length, "what Spinel prints"
+    refute_includes ChunkyShell::View.lesson_html(@course.cells(0, "en"), "Task", "▶ Run"), "cell-ruby"
+    assert_includes ChunkyShell::View.cell_html(3, false, "Task", "▶ Run", "", "", "", [], false, %w[Files read-only], "", nil, false, "A & B"),
+                    %(<p class="cell-ruby">A &amp; B</p>)
+  end
+
   # ⏯ is for the Basics lessons whose cells are plain Ruby (lessons.js
   # "stepper": true) - not gems, servers or the network, not the IRB
   def test_the_lessons_with_a_stepper

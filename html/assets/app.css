@@ -812,6 +812,39 @@ kbd {
   text-transform: uppercase;
   padding: 0.35rem 0.9rem 0.1rem;
 }
+/* Which Ruby a block shows (lesson fluxpinel). The strip above a cell names
+   the Rubies that run it (View.cell_html, Course#runs_on), in an exercise
+   below the task's strip. A figure.says in the prose is what another Ruby
+   prints for the cell below it. */
+.cell-ruby, .lessonText figure.says figcaption {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cell-ruby {
+  margin: 0;
+  padding: 0.3rem 0.9rem 0.15rem;
+  background: var(--fat);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.lessonText figure.says { margin: 0 0 1.1rem; }
+.lessonText figure.says figcaption {
+  display: inline-block;
+  padding: 0.3rem 0.9rem 0.15rem;
+  background: var(--ink-soft);
+  color: var(--sheet);
+  border-radius: 6px 6px 0 0;
+}
+.lessonText figure.says pre {
+  margin: 0;
+  border-left: 4px solid var(--ink-soft);
+  border-radius: 0 6px 6px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 /* beat codemirror.css's fixed 300px height regardless of load order */
 .cell .CodeMirror {
   height: auto;
