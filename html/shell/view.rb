@@ -88,8 +88,10 @@ module ChunkyShell
     # +bonus_label+: the label of a bonus exercise ("Bonus"; a second `x`
     #   cell with "bonus": true, checked and praised but not needed for the
     #   lesson's tick, §3)
+    # +runs_on+: the Rubies that run the lesson's cells ("Fluxpinel +
+    #   CRuby", Course#runs_on), the label above every code cell, or nil
     def self.lesson_html(cells, task_label, run_label, live = "", run_name = "", step = nil, tab_labels = nil, hint = nil,
-                         bonus_label = nil)
+                         bonus_label = nil, runs_on = nil)
       html = "".dup
       number = 0
       cells.each_with_index do |cell, idx|
@@ -104,7 +106,7 @@ module ChunkyShell
           hint_btn = hint.nil? || !exercise ? "" : hint_html(idx, hint[0], format(hint[1], number))
           html << cell_html(idx, exercise, bonus ? bonus_label.to_s : task_label, run_label, switch, name, stepper,
                             tab_list(cell), !cell[:board].nil?, tab_labels || ["Files", "read-only"],
-                            hint_btn, hint.nil? || !exercise ? nil : hint[2], bonus)
+                            hint_btn, hint.nil? || !exercise ? nil : hint[2], bonus, runs_on)
         else
           html << %(<div class="lessonText">#{cell.html}</div>)
         end
@@ -123,15 +125,19 @@ module ChunkyShell
     #   moved into when the cell runs (pico_board.js)
     # +hint_btn+: hint_html's 💡, at the left of the toolbar; +hint_region+:
     #   the name of the panel the hints appear in (nil: no panel)
+    # +runs_on+: the Rubies that run the cell, a label above the code (nil:
+    #   none)
     def self.cell_html(idx, exercise, task_label, run_label, live = "", name = "", step = "", tabs = [], board = false,
-                       tab_labels = ["Files", "read-only"], hint_btn = "", hint_region = nil, bonus = false)
+                       tab_labels = ["Files", "read-only"], hint_btn = "", hint_region = nil, bonus = false, runs_on = nil)
       label = name == "" ? "" : %( aria-label="#{escape_html(name)}")
       keys = exercise && !bonus ? ' aria-keyshortcuts="Alt+R"' : ""
       editors = tabs.length > 1 ? tabs_html(idx, tabs, tab_labels) : %(<textarea title="code" id="cell-code-#{idx}"></textarea>)
       slot = board ? %(<div class="pico-slot" id="pico-slot-#{idx}" hidden></div>) : ""
+      ruby = runs_on.nil? ? "" : %(<p class="cell-ruby">#{escape_html(runs_on)}</p>)
       hints = hint_region.nil? ? "" : %(<div class="cell-hints" id="cell-hints-#{idx}" role="region" aria-label="#{escape_html(hint_region)}" aria-live="polite" hidden></div>)
       <<~HTML
         <div class="cell#{exercise ? ' exercise' : ''}#{bonus ? ' bonus' : ''}" data-label="#{task_label}">
+          #{ruby}
           #{editors}
           <div class="cell-toolbar">#{hint_btn}#{live}#{step}<button type="button" class="run-cell" data-idx="#{idx}"#{label}#{keys}>#{run_label}</button></div>
           #{hints}

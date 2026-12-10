@@ -459,7 +459,7 @@ module ChunkyShell
       tab_labels = [(ui[:tabsLabel] || "Files").to_s, (ui[:tabReadonly] || "read-only").to_s]
       hint = [ui.hintButton, ui.hintCellLabel, ui.hintLabel]
       el("lessonBody").innerHTML = View.lesson_html(cells, ui.taskLabel, ui.runCell, live_toggle_html, ui.runCellLabel, step, tab_labels, hint,
-                                                    ui.bonusLabel)
+                                                    ui.bonusLabel, @course.runs_on(idx))
       number = 0
       cells.each_with_index do |cell, i|
         next unless code_cell?(cell)

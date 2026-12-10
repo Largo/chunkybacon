@@ -25,7 +25,7 @@ const errors = [];
 // what each cell prints on Fluxpinel (the same in every language)
 const EXPECT = [
   { name: 'engine', fluxpinel: /spinel\n4\.0\.\d+\n1267650600228229401496703205376/, cruby: 'differs' },
-  { name: 'method_missing', fluxpinel: /localhost:8080\ntrue\nundefined method 'colour' for an instance of Settings/, cruby: 'same' },
+  { name: 'method_missing', fluxpinel: /localhost:8080\ntrue\nrescued NoMethodError: undefined method 'colour' for an instance of Settings/, cruby: 'same' },
   { name: 'define_method', fluxpinel: /\[false, true, true\]\n\[:blue\?, :green\?, :red\?, :to_blue, :to_green, :to_red\]/, cruby: 'same' },
   { name: 'eval', fluxpinel: /42\n1 \+ 2 => 3\n\(1\.\.10\)\.sum => 55\n%w\[b c a\]\.sort => \["a", "b", "c"\]\ntwice\(x\) => 20/, cruby: 'same' },
   { name: 'plugins', fluxpinel: /Shout +CHUNKY BACON!\nReverse +nocab yknuhc\nCount +chunky bacon \(12 letters\)/, cruby: 'same' },
@@ -67,6 +67,15 @@ for (const lang of LANGS) {
   check(`${lang}: the lesson opens`, (await page.textContent('#lessonBody h2')).includes('Fluxpinel'));
   const cells = await page.$$eval('.cell:not(.exercise) .run-cell', (b) => b.map((x) => x.getAttribute('data-idx')));
   check(`${lang}: ${EXPECT.length} demo cells`, cells.length === EXPECT.length, String(cells.length));
+
+  // which Ruby a block shows: the label above every cell, and what Spinel
+  // prints for the two cells it refuses
+  const labels = await page.$$eval('.cell .cell-ruby', (p) => p.map((x) => x.textContent));
+  check(`${lang}: every cell names its Rubies`, labels.length === EXPECT.length + 1 && labels.every((l) => l === 'Fluxpinel + CRuby'), labels.join(' | '));
+  const says = await page.$$eval('.lessonText figure.says', (f) => f.map((x) => x.innerText));
+  check(`${lang}: what Spinel prints for define_method and eval`, says.length === 2 && says.every((s) => /^Spinel\s/i.test(s)) &&
+    /main\.rb:4: Module#define_method with a non-literal name is not supported/.test(says[0]) &&
+    /main\.rb:3: unsupported eval of a runtime string/.test(says[1]), says.join(' | '));
 
   for (let n = 0; n < EXPECT.length && n < cells.length; n++) {
     const e = EXPECT[n];
