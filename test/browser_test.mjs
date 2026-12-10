@@ -463,10 +463,23 @@ check('... and still styles the page there (its body rule applies to .mb-page)',
       (await page.$eval('#cell-out-1 .mb-page', el => { const s = getComputedStyle(el); return [s.color, s.textAlign, s.fontSize].join(' '); })) === 'rgb(136, 136, 136) center 22px');
 await runExercise();
 check('sinatra starter fails (404 on /speck)', (await page.getAttribute('#chunkyChat', 'class')).includes('fail'));
+// a wrong answer first: the corrected route has to replace it (Sinatra answers with the first match)
+await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/speck" do\n    "Speck"\n  end\nend\nshow_browser MeineSeite, "/speck"');
+await runExercise();
+check('sinatra wrong answer fails', (await page.getAttribute('#chunkyChat', 'class')).includes('fail'));
 await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/" do\n    "<h1>Meine Seite</h1>"\n  end\n  get "/speck" do\n    "CHUNKY BACON!"\n  end\nend\nshow_browser MeineSeite, "/speck"');
 await runExercise();
 check('sinatra exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 check('sinatra exercise widget shows response', (await page.textContent('.cell.exercise .mb-page')).includes('CHUNKY BACON!'));
+// a failed run empties the cell's app: with its old code back, the cell below runs it again first
+const imbissCode = await page.evaluate(() => window.cellEditors[1].getValue());
+await page.evaluate(c => window.cellEditors[1].setValue("raise 'oops'\n" + c), imbissCode);
+await page.click('.run-cell[data-idx="1"]');
+await page.waitForTimeout(600);
+await page.evaluate(c => window.cellEditors[1].setValue(c), imbissCode);
+await setExercise('show_browser Imbiss, "/"');
+await runExercise();
+check('sinatra app is back after a failed run', (await page.textContent('.cell.exercise .mb-page')).includes('Chunkys Imbiss'));
 
 // lesson 17: Roda — routing tree, string matcher, 404, exercise
 await page.click('#lessonNav a[data-id="roda"]');

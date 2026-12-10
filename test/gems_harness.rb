@@ -83,6 +83,29 @@ check.call "sinatra param route", status == 200 && body == "Hallo, Kaz!"
 status, _ = mock_get(HarnessSinatra, "/nope")
 check.call "sinatra 404", status == 404
 
+# a cell run again: its routes replace those of its last run, other cells' apps stay
+run_cell = lambda do |cell, code|
+  RackPlayground.fresh_apps(cell) { eval(code, TOPLEVEL_BINDING) }
+end
+bacon = ->(text) { %(class RerunApp < Sinatra::Base\n  get("/bacon") { #{text.inspect} }\nend) }
+run_cell.call(1, 'class OtherCellApp < Sinatra::Base; get("/") { "other" }; end')
+run_cell.call(3, bacon.call("bacn"))
+run_cell.call(3, bacon.call("CHUNKY BACON!"))
+check.call "sinatra: a corrected route wins when its cell runs again", mock_get(RerunApp, "/bacon") == [200, "CHUNKY BACON!"]
+run_cell.call(3, "class RerunApp < Sinatra::Base; end")
+check.call "sinatra: a route taken out of the cell is gone", mock_get(RerunApp, "/bacon").first == 404
+run_cell.call(3, 'class RerunApp < Sinatra::Base; get("/") { "first" }; get("/") { "second" }; end')
+check.call "sinatra: within one run the first route still wins", mock_get(RerunApp, "/") == [200, "first"]
+begin
+  run_cell.call(3, bacon.call("half") + "\nraise 'oops'")
+rescue RuntimeError
+  nil
+end
+run_cell.call(3, bacon.call("whole"))
+check.call "sinatra: also after a run that raised", mock_get(RerunApp, "/bacon") == [200, "whole"]
+check.call "sinatra: another cell's app keeps its routes", mock_get(OtherCellApp, "/") == [200, "other"]
+check.call "sinatra: the app defined outside a cell keeps its routes", mock_get(HarnessSinatra, "/").first == 200
+
 BrowserGems.install("roda")
 require "roda"
 class HarnessRoda < Roda

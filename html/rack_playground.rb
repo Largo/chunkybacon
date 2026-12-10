@@ -51,6 +51,32 @@ module RackPlayground
     body = params.is_a?(String) ? params : URI.encode_www_form(params)
     request(app, path, method: "POST", body: body, content_type: "application/x-www-form-urlencoded")
   end
+
+  # Runs a cell's code (the block) with the Sinatra apps it defined last time
+  # emptied first. A class lives as long as the page, so running the cell
+  # again reopens it - and Sinatra answers with the *first* route that
+  # matches: a corrected route would never win over the one it corrects.
+  # +cell+ names the cell; only the apps that cell created are its own.
+  def self.fresh_apps(cell)
+    @cell_apps ||= {}
+    (@cell_apps[cell] || []).each(&:reset!)
+    before = sinatra_apps
+    begin
+      yield
+    ensure
+      # an app without a name is a new one on every run anyway
+      created = (sinatra_apps - before).select(&:name)
+      @cell_apps[cell] = (@cell_apps[cell] || []) | created unless created.empty?
+    end
+  end
+
+  # has +cell+ created apps, which its next run empties?
+  def self.apps?(cell) = !(@cell_apps || {})[cell].nil?
+
+  def self.sinatra_apps(base = defined?(Sinatra::Base) && Sinatra::Base)
+    base ? base.subclasses.flat_map { |app| [app, *sinatra_apps(app)] } : []
+  end
+  private_class_method :sinatra_apps
 end
 
 module Kernel
