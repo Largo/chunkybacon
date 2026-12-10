@@ -78,6 +78,10 @@ const responsive = async page => {
   await edit(page, 1, 'File.write("probe.txt", "Speck")\nFile.read("probe.txt")');
   await page.waitForFunction(() => (document.getElementById('cell-out-1').textContent || '').includes('Speck'), null, { timeout: 5000 }).catch(() => {});
   check('a live run can write and read a file', (await out(page, 1)).includes('"Speck"'));
+  // ▶ runs the cells above first, with the code they show (earlier_cells.rb):
+  // cell 1 back to harmless code, or ▶ would write probe.txt for real
+  await page.evaluate(() => window.cellEditors[1].setValue('6 * 7'));
+  await page.waitForTimeout(1600);   // its own live run, done before ▶
   await page.evaluate(() => window.cellEditors[3].setValue('File.exist?("probe.txt")'));
   await page.click('.run-cell[data-idx="3"]');
   await page.waitForFunction(() => (document.getElementById('cell-out-3').textContent || '').includes('=>'), null, { timeout: 10000 });
@@ -346,6 +350,7 @@ const outIncludes = (page, idx, text) => page.waitForFunction(([i, t]) =>
   const fileCell = await page.evaluate(() => [...document.querySelectorAll('.run-cell')].map(b => b.dataset.idx)
     .find(i => window.cellEditors[i].getValue().includes('Sequel.sqlite("zeiterfassung.db")')));
   check('▶ fills the database file', /=> 1(?!\d)/.test(await run(page, fileCell)));
+  const shown = await page.evaluate(() => [3, 5, 7].map(i => window.cellEditors[i].getValue()));
   await edit(page, 3, 'zeiterfassung[:eintraege].insert(projekt: "Live", stunden: 1)\nzeiterfassung[:eintraege].count');
   await outIncludes(page, 3, '▶');
   check('a live run changes no database opened before it, it says ▶ will', (await out(page, 3)).includes('eine Datenbank ändern geht nur mit ▶'));
@@ -355,6 +360,9 @@ const outIncludes = (page, idx, text) => page.waitForFunction(([i, t]) =>
   await edit(page, 7, 'probe = Sequel.sqlite("probe.db")\nprobe.create_table(:t) { Integer :x }\nprobe[:t].insert(x: 1)\nprobe[:t].count');
   await outIncludes(page, 7, '=>');
   check('a database the live run opens itself may be changed', (await out(page, 7)).includes('=> 1'));
+  // ▶ on cell 9 runs the cells above first with the code they show: theirs again
+  await page.evaluate(codes => [3, 5, 7].forEach((i, k) => window.cellEditors[i].setValue(codes[k])), shown);
+  await page.waitForTimeout(1600);
   check('... and is thrown away with it',
     (await run(page, 9, '[zeiterfassung[:eintraege].count, File.exist?("probe.db")]')).includes('=> [1, false]'));
   await ctx.close();
