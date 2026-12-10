@@ -2598,7 +2598,11 @@ class ChunkyApp
 
   def evaluate(idx, code, file)
     outer, @evaluating = @evaluating, code
-    RackPlayground.fresh_apps(workshop? ? :workshop : [@lesson_id, idx]) do
+    cell = workshop? ? :workshop : [@lesson_id, idx]
+    # its apps are emptied now: if this run fails, the cell has to run again
+    # for the cells below, even with the code that ran before
+    @ran.delete(idx) if RackPlayground.apps?(cell)
+    RackPlayground.fresh_apps(cell) do
       if workshop?
         Workshop.with_io(file, $window.workshopStdin.to_s) { eval(code, @bind, file) }
       else

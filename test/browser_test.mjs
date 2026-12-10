@@ -471,6 +471,15 @@ await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSei
 await runExercise();
 check('sinatra exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 check('sinatra exercise widget shows response', (await page.textContent('.cell.exercise .mb-page')).includes('CHUNKY BACON!'));
+// a failed run empties the cell's app: with its old code back, the cell below runs it again first
+const imbissCode = await page.evaluate(() => window.cellEditors[1].getValue());
+await page.evaluate(c => window.cellEditors[1].setValue("raise 'oops'\n" + c), imbissCode);
+await page.click('.run-cell[data-idx="1"]');
+await page.waitForTimeout(600);
+await page.evaluate(c => window.cellEditors[1].setValue(c), imbissCode);
+await setExercise('show_browser Imbiss, "/"');
+await runExercise();
+check('sinatra app is back after a failed run', (await page.textContent('.cell.exercise .mb-page')).includes('Chunkys Imbiss'));
 
 // lesson 17: Roda — routing tree, string matcher, 404, exercise
 await page.click('#lessonNav a[data-id="roda"]');

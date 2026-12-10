@@ -70,6 +70,9 @@ module RackPlayground
     end
   end
 
+  # has +cell+ created apps, which its next run empties?
+  def self.apps?(cell) = !(@cell_apps || {})[cell].nil?
+
   def self.sinatra_apps(base = defined?(Sinatra::Base) && Sinatra::Base)
     base ? base.subclasses.flat_map { |app| [app, *sinatra_apps(app)] } : []
   end
