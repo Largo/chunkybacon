@@ -48,7 +48,7 @@ check('the kernel loads and runs code', (await page.textContent('#cell-out-1')).
 
 // the language
 await page.selectOption('#langSelect', 'en');
-check('switching the language changes the permalink', (await path()) === '/en/klassen');
+check('switching the language changes the permalink', (await path()) === '/en/classes');
 await page.reload();
 await page.waitForSelector('#app', { state: 'visible' });
 check('a reload keeps lesson and language', await shown('klassen') && (await page.getAttribute('html', 'lang')) === 'en');
@@ -56,7 +56,7 @@ check('a reload keeps lesson and language', await shown('klassen') && (await pag
 // the workshop
 await page.click('#workshopLink');
 await page.waitForFunction(() => document.body.classList.contains('in-workshop'), null, { timeout: 10000 }).catch(() => {});
-check('the workshop has a permalink', (await path()) === '/en/werkstatt');
+check('the workshop has a permalink', (await path()) === '/en/workshop');
 await page.reload();
 await page.waitForSelector('#app', { state: 'visible' });
 check('... that reloads into the workshop', await page.evaluate(() => document.body.classList.contains('in-workshop')));
@@ -75,7 +75,7 @@ check('the bare address is the landing page', await page.locator('#start').count
 check('an unknown lesson is a 404', (await page.goto(BASE + '/de/gibts-nicht')).status() === 404);
 check('an unknown language too', (await page.goto(BASE + '/xx/methoden')).status() === 404);
 const meta = await (await page.request.get(BASE + '/ja/methoden')).text();
-check('a permalink carries its own title for link previews', meta.includes('<meta property="og:title" content="10. メソッド'));
+check('a permalink carries its own title for link previews', meta.includes('<meta property="og:title" content="22. メソッド'));
 
 await browser.close();
 console.log(failures ? `${failures} FAILURES` : 'ALL PERMALINK TESTS OK');

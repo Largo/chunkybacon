@@ -161,6 +161,11 @@ html/
                         variables, a slider; the line marked in the editor (§6)
   friendly_errors.rb    a failing cell's error explained in de/en/ja (§6);
                         its rules (_rules.rb) and texts (_messages.rb) apart
+  welcome.html          the landing page at / (§7c): welcome.js draws "Continue: <lesson>"
+                        and the lesson finder; pages.js picks the language of the pages
+                        around the course and rewrites their links into it; pages.css
+  lesson-index.js       generated: the table of contents (ids, titles, slugs, sections,
+                        a few ui strings) for the landing page (tools/build_lesson_index.rb)
   storage.js            where the work lives: localStorage change times, the
                         progress file, a connected folder (File System Access)
   offline.js, sw.js     offline mode (§6c): the page's side and the service worker
@@ -203,6 +208,8 @@ tools/vendor_jruby_swing.rb  the Swing bonus's jars into html/assets/jruby-swing
 tools/offline_files.rb     html/offline-files.txt - rerun after adding/removing a file
 tools/dev_server.rb        nginx's stand-in without Docker: html/, the bridges, the same headers and rules (§7)
 tools/build_embed_ui.rb    html/embed-ui.js from lessons.js's ui strings (--check: current?)
+tools/build_lesson_index.rb  html/lesson-index.js from lessons.js: rerun after a title, slug,
+                           section or the order of the lessons changed (--check: current?) (§7c)
 tools/make_embed_url.rb    a cell's address for some code: the URL, an <iframe>, a "▶ Run" link (§6k)
 tools/patch_picoruby_loader.rb  PicoRuby's loader: text/ruby -> text/picoruby
 tools/vendor_picoruby_mrblib.rb  PicoRuby 4.0.3's peripheral mrblib into html/pico_sim/vendor/
@@ -442,6 +449,11 @@ Rules that the code and tests rely on:
   2026-10-16 titles and references carried numbers;
   `tools/lesson_numbers_to_ids.rb` converts a lessons.js from then, e.g.
   on an old branch.)
+  One generated file follows the array: after a lesson is added, moved,
+  removed or renamed (title, slug, section) run
+  `ruby tools/build_lesson_index.rb` - `html/lesson-index.js` is the
+  landing page's table of contents (§7c), and the tests fail while it is
+  stale.
 - A class a lesson defines lives as long as the page: a later lesson that
   reopens `Katze` with `< Tier` would hit "superclass mismatch". New lessons
   name their classes anew (the inheritance lesson: Tier, Hund, Waldtier,
@@ -4128,6 +4140,67 @@ The host's own reverse proxy must pass `X-Forwarded-Proto` through, or the
 canonical links say `http`. A new language in `lessons.js` needs its code
 in that regex.
 
+## 7c. The landing page and the ways into a lesson
+
+`html/welcome.html` is `/`; the course is `/learn`. Three readers, three
+ways in - all of them one click, none of them needs the course loaded:
+
+- **A first visit:** the hero's primary button starts the course at its
+  first lesson (`#start`, `learn#hallo`).
+- **A returning learner:** `welcome.js` reads `chunky_done` and
+  `chunky_current` (§6a) and shows *Continue learning / 4. Strings – working
+  with text* (`#continue`) on a line of its own, with the course's bar and
+  "3 of 143 done" below (`#soFar`); `#start` steps back to a ghost
+  button. The lesson to go on with is the one last opened - or, if
+  that one is done, the next that is not (`resumeAt`). A visitor who only
+  opened the first lesson and finished nothing still gets `#start` alone
+  (before, any `chunky_*` key, even the language, showed a bare "Continue").
+  Coming back with the browser's back button draws it again (`pageshow`).
+  A small inline script right below `#soFar` unhides the two from the same
+  keys before the first paint, so the facts below do not jump when
+  `welcome.js` (deferred) names the lesson; `welcome.js` has the last word.
+- **Someone after a topic:** the finder (`#lektionen`, in the curriculum
+  section, the hero's *Find a lesson*): every part of the course as a
+  `<details>` with its lessons as links (number badges, ticks for what is
+  done, as in the sidebar), and a search over the numbered titles in the
+  page's language. A part's name finds all of it ("pico"), as
+  `View.nav_match?` does in the course. Enter opens the first lesson found,
+  Escape empties the field; the count is a `role="status"` line.
+  Full-width letters count as plain ones (NFKC: "Ｒａｉｌｓ" from a Japanese
+  keyboard). The search is kept in `history.state` (`remember`), so back
+  from a lesson shows what was found; `pages.js` keeps that state when it
+  writes `?lang=`. **A new anchor on this page** (`#lektionen` is one) must
+  be added to the list in `welcome.html`'s first script: every other hash
+  is taken for an old link to a lesson and sent on to the course.
+
+Where the titles come from: `html/lesson-index.js` (`window.CHUNKY_INDEX`,
+~40 KB), written by `tools/build_lesson_index.rb` from `lessons.js` - ids,
+titles and slugs per language, the sections, and the ui strings `navSearch`,
+`navNone`, `navDone`, `navFound`. **It goes stale** when a title, a slug, a
+section, the order of the lessons or one of those strings changes: rerun the
+tool (`--check` in the test run; `test/server_test.rb` checks it too).
+
+Links: `welcome.js` writes `learn#<id>`; `pages.js` (`relink`,
+`window.chunkyPages.relink`) turns every `a[data-href]`/`a[href^="learn"]`
+into `learn?lang=en#id` on a static host, or into the permalink where the
+server announced them - the path from `#chunky-paths` (the links in the
+HTML) or built from the lesson's slug in `lesson-index.js` (the finder's).
+`pages.js` fires `chunky-lang` on `document` when the language buttons
+change it; `welcome.js` draws again. `server/app.rb` (`finder_html`) puts
+the finder into the page in German, as permalinks with `data-href`, so a
+search engine reads a link to every lesson; without the server and without
+JavaScript the finder is a link into the course.
+
+In the course (`shell/`): below every lesson `View.pager_html` draws
+*← Previous / 1. Hello, World!*, *All lessons* and *Next → / 3. Variables*
+(`#lessonPager`; real links, a plain click is `App#nav_click`'s). *All
+lessons* and the **`/` key** (`App#open_index`; not while typing in an
+editor or a field, `typing?`) bring up the index - the sidebar if it was put
+away, the drawer on a phone - with the keyboard in its search field. The
+window's click handler that closes the drawer skips `.pager-all`: the same
+click has just opened it. `test/jump_test.mjs` walks all of this in a
+browser, on a static host and (`PERMALINKS=1`) against the server.
+
 ## 7b. The MCP server (`/api/mcp`)
 
 `server/mcp.rb` makes the course a [Model Context Protocol](https://modelcontextprotocol.io)
@@ -4204,6 +4277,9 @@ BASE=http://127.0.0.1:8011/ node browser_test.mjs   # Playwright, ~5 min
 BASE=http://127.0.0.1:8011/ node offline_test.mjs   # offline mode (§6c), ~1 min
 ruby dev_server_test.rb                  # the bridge rule and the embed's headers, dev server and nginx alike (§7)
 ruby ../tools/build_embed_ui.rb --check  # html/embed-ui.js has the current ui strings
+ruby ../tools/build_lesson_index.rb --check  # html/lesson-index.js is lessons.js's table of contents (§7c)
+BASE=http://127.0.0.1:8011/ node jump_test.mjs   # the ways into a lesson: landing page, finder, pager, "/" (§7c), ~1 min;
+                                                 # BASE=http://127.0.0.1:8012/ PERMALINKS=1 against the server
 ruby ../tools/build_spinel.rb --check   # html/assets/spinel/ is the pinned build (§6n)
 BASE=http://127.0.0.1:8011/ node spinel_test.mjs   # lesson `spinel` in a browser: the cells, IRB, the exercise, ~2 min (§6n)
 BASE=http://127.0.0.1:8011/ LANGS=en,de node fluxpinel_test.mjs   # lesson `fluxpinel` on fluxpinel.wasm, ~1 min a language (§6n2)

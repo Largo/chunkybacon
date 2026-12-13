@@ -102,6 +102,7 @@ module ChunkyShell
       el("sidebarToggle").addEventListener("click", sync: true) { guard("sidebar") { toggle_sidebar } }
       el("lessonBody").addEventListener("click", sync: true) { |event| guard("run") { body_click(event) } }
       el("chunkyChat").addEventListener("click", sync: true) { |event| guard("next") { chat_click(event) } }
+      el("lessonPager").addEventListener("click", sync: true) { |event| guard("pager") { pager_click(event) } }
       el("gemsList").addEventListener("click", sync: true) { |event| guard("gem chip") { chip_click(event) } }
       el("gemInstallBtn").addEventListener("click", sync: true) { guard("gem install") { typed_install } }
       window = JSG.w
@@ -152,6 +153,31 @@ module ChunkyShell
 
       event.preventDefault
       select_lesson(id)
+    end
+
+    # The pager below a lesson: its links are a lesson's like the index's;
+    # "All lessons" brings up the index.
+    def pager_click(event)
+      return open_index unless event.target.closest(".pager-all").nil?
+
+      nav_click(event)
+    end
+
+    # Brings up the index with the keyboard in its search field: the
+    # sidebar if it was put away, the drawer on a narrow screen. The pager's
+    # "All lessons" and the "/" key.
+    def open_index
+      list = JSG.d.body.classList
+      if narrow?
+        list.add("sidebar-open")
+      elsif body_class?("sidebar-closed")
+        list.remove("sidebar-closed")
+        Store.set(SIDEBAR_KEY, "open")
+      end
+      sidebar_expanded
+      search = el("navSearch")
+      search.focus
+      search.select
     end
 
     # Folds or unfolds in place, so the head keeps the keyboard focus; the
@@ -232,6 +258,9 @@ module ChunkyShell
       return unless body_class?("sidebar-open")
 
       target = event.target
+      # not the click that has just pulled it out (the pager's "All lessons")
+      return unless target.closest(".pager-all").nil?
+
       close_drawer if target.closest("#sidebar").nil? && target.closest("#sidebarToggle").nil?
     end
 
@@ -275,18 +304,33 @@ module ChunkyShell
       go_to_next_lesson
     end
 
-    # Alt+R runs the exercise; Escape puts the cheat sheet or the drawer away
+    # Alt+R runs the exercise; Escape puts the cheat sheet or the drawer
+    # away; "/" goes to the search field of the index - unless it is typed
+    # into an editor or a field
     def hotkey(event)
       if event.key == "Escape"
         return if @cheatsheet&.escape
 
         return close_drawer(true)
       end
+      if event.key == "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !typing?(event.target)
+        event.preventDefault
+        return open_index
+      end
       return unless event.altKey && event.key == "r"
 
       event.preventDefault
       idx = exercise_index
       start_cell_run(idx) if idx
+    end
+
+    # true while the keyboard is in something that takes text: an editor
+    # (CodeMirror's textarea or its editable div), a field, a select
+    def typing?(target)
+      return false if target.nil? || target.tagName.nil?
+      return true if %w[INPUT TEXTAREA SELECT].include?(target.tagName.to_s.upcase)
+
+      target.isContentEditable == true
     end
 
     # ---------- where we are ----------
@@ -407,6 +451,7 @@ module ChunkyShell
       @refocus = nil
       JSG.d.body.classList.toggle("in-workshop", workshop?)
       el("reset-code").hidden = workshop?
+      el("lessonPager").innerHTML = workshop? ? "" : pager_html
       @bridge.setState(@lang, workshop? ? "" : current_lesson_id, workshop?)
       return render_workshop if workshop?
 
@@ -475,6 +520,12 @@ module ChunkyShell
       end
       # the benches before the first ▶ (pico_board.js, docs/HANDOVER.md §6r)
       JSG.w.picoBoardPreviews if board
+    end
+
+    # the lesson before and after the current one, and "All lessons"
+    def pager_html
+      View.pager_html(@course, @lang, current_index, @router,
+                      [ui.pagerLabel, ui.pagerPrev, ui.pagerNext, ui.pagerAll])
     end
 
     # The tabs of a Pico lesson's cell (design §2.2): an editor each; a src

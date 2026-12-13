@@ -164,3 +164,76 @@ a.card.link:hover h3, a.card.link:focus-visible h3 { text-decoration: underline;
 .checks a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .checks a:hover { text-decoration-color: currentColor; }
 .section-ctas { margin-top: 1.6rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+/* ---------- the landing page's ways into the course (welcome.js) ---------- */
+/* "Continue" names the lesson: a small line above, the lesson below */
+.hero .ctas { align-items: stretch; }
+.hero .ctas .btn { display: inline-flex; align-items: center; }
+.btn.resume { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1rem;
+  padding-block: 0.5rem; max-width: 100%; text-align: left; }
+/* ... on a line of its own, the other ways in below it */
+.ctas-break { flex-basis: 100%; height: 0; }
+#continue[hidden] + .ctas-break { display: none; }
+.btn-kicker { font: 700 0.74rem/1.25 var(--font-print); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--cap-text); }
+/* min-height: the button is its full height before welcome.js names the lesson */
+.btn-title { font-size: 1.05rem; line-height: 1.25; min-height: 1.25em; overflow-wrap: anywhere; }
+.btn-title::after { content: " →"; }
+/* how far the course is: the bar of the course's sidebar (assets/app.css) */
+.so-far { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0; min-height: 1.6rem; color: var(--ink-soft);
+  font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.so-far-bar { flex: none; width: 9rem; height: 8px;
+  background: repeating-linear-gradient(90deg, #c9c2b2 0 5px, transparent 5px 8px); }
+#soFarFill { display: block; height: 100%; width: 0;
+  background: repeating-linear-gradient(90deg, var(--infra) 0 5px, transparent 5px 8px); }
+.so-far + .facts { margin-top: 1.4rem; }
+
+/* the finder: a search, then the parts of the course, each a list of links */
+.finder { margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.finder h3 { font-size: 1.45rem; margin-bottom: 0.9rem; }
+.finder .intro { margin: 0 0 1.2rem; }
+.finder-search { position: relative; display: block; max-width: 28rem; }
+.finder-search svg { position: absolute; left: 0.9rem; top: 50%; width: 16px; height: 16px; transform: translateY(-50%);
+  fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
+#finderSearch { width: 100%; font: 1.05rem/1.3 var(--font-print); padding: 0.7rem 0.9rem 0.7rem 2.5rem;
+  border: 2px solid var(--cap); border-radius: 6px; background: var(--paper); color: var(--ink); }
+#finderSearch:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#finderSearch::placeholder { color: var(--ink-soft); opacity: 1; }
+.finder-status { min-height: 1.6rem; margin: 0.5rem 0 0.6rem; color: var(--ink-soft); font-size: 0.95rem; }
+.finder-group { border-bottom: 1px solid var(--rule); }
+.finder-group:first-child { border-top: 1px solid var(--rule); }
+.finder-group summary { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 0.3rem; cursor: pointer;
+  list-style: none; font: 700 1.1rem var(--font-display); }
+.finder-group summary::-webkit-details-marker { display: none; }
+.finder-group summary::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin: 0 0.3rem 0.2rem;
+  border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg);
+  transition: transform .15s; }
+.finder-group[open] summary::after { transform: rotate(-135deg); margin-bottom: -0.2rem; }
+.finder-group summary:hover .finder-name { text-decoration: underline; }
+.finder-group summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.finder-name { flex: 1; min-width: 0; }
+.finder-count { flex: none; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--bakelite);
+  color: var(--ink-soft); font: 700 0.8rem var(--font-print); font-variant-numeric: tabular-nums; }
+.finder-group.complete .finder-count { background: #e3f2e4; color: #1f5d23; }
+.finder-lessons { list-style: none; margin: 0; padding: 0.2rem 0 1.2rem; columns: 17rem auto; column-gap: 1.5rem; }
+/* what a search found: one list to read down, the first is Enter's */
+.finder-lessons.found { padding-top: 0; columns: auto; max-width: 34rem; }
+.finder-lessons li { break-inside: avoid; }
+.finder-lessons a { display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.4rem; border-radius: 6px;
+  color: var(--ink); text-decoration: none; line-height: 1.3; }
+.finder-lessons a:hover { background: var(--bakelite); }
+.finder-lessons a:hover .name { text-decoration: underline; }
+.finder-lessons .num { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border: 1.5px solid var(--rule); border-radius: 50%; background: var(--sheet); color: var(--ink-soft);
+  font-size: 0.74rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.finder-lessons .name { min-width: 0; }
+/* a finished lesson: the number turns into a tick, as in the course */
+.finder-lessons a.done .num { font-size: 0; background: #276d2b; border-color: #276d2b; }
+.finder-lessons a.done .num::after { content: "✓"; font-size: 0.85rem; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .finder-group summary::after { transition: none; } }
+@media (max-width: 760px) {
+  .hero .ctas .btn { flex: 1 1 100%; justify-content: center; }
+  .btn.resume { align-items: center; text-align: center; }
+  .so-far-bar { width: 6rem; }
+  .finder-lessons a { padding-block: 0.45rem; }
+}

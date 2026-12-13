@@ -255,6 +255,7 @@ jruby_swing.js
 jruby_swing_boot.js
 jruby_worker.js
 legal_links.js
+lesson-index.js
 lessons.js
 letter.js
 main.rb
@@ -367,4 +368,5 @@ truffleruby_lab.js
 truffleruby_worker.js
 turtle.rb
 welcome.html
+welcome.js
 workshop.rb

@@ -458,6 +458,20 @@ body.sidebar-closed .sidebar-toggle:hover { background: var(--fat); }
 #navSearch:hover { border-color: var(--ink-soft); }
 #navSearch:focus { background: var(--paper); border-color: var(--ink); }
 #navSearch::placeholder { color: var(--ink-soft); opacity: 1; }
+/* "/" goes to the field (shell/app.rb, hotkey): the key shows while the
+   field is empty and elsewhere - not on a touch screen, which has no "/" */
+.nav-search kbd {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  border-color: var(--rule);
+  pointer-events: none;
+}
+#navSearch:focus + kbd, #navSearch:not(:placeholder-shown) + kbd { display: none; }
+@media (hover: none) { .nav-search kbd { display: none; } }
 
 /* ---------- lesson index: one group per course ---------- */
 nav#lessonNav { display: flex; flex-direction: column; }
@@ -2282,6 +2296,77 @@ button.fe-refresh:hover { background: var(--fat); }
 
 /* ---------- buttons: cream means pressable, like every control in that car
    (Bakelite cream); the one strong action is deep Infra Red ---------- */
+/* ---------- below a lesson: the one before, the index, the one after
+   (shell/view.rb, pager_html) ---------- */
+.lesson-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: stretch;
+  margin: 1.6rem 0 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--rule);
+}
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--bakelite);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.pager-link.none { visibility: hidden; }
+.pager-link.next { text-align: right; }
+.pager-link:hover { background: #fff; color: var(--ink); }
+.pager-link:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+.pager-dir {
+  font: 700 0.74rem/1.25 var(--font-print);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pager-name {
+  font: 700 1rem/1.25 var(--font-display);
+  overflow-wrap: anywhere;
+}
+button.pager-all {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: center;
+  padding: 0.45rem 0.95rem;
+  background: transparent;
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+button.pager-all:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.pager-all svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* a phone: the two lessons side by side, the index below them */
+@media (max-width: 620px) {
+  .lesson-pager { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pager-link.prev { grid-area: 1 / 1; }
+  .pager-link.next { grid-area: 1 / 2; }
+  button.pager-all { grid-area: 2 / 1 / 3 / 3; justify-self: center; }
+}
+body.in-workshop #lessonPager { display: none; }
+
 .buttons { margin: 0.7rem 0; display: flex; gap: 0.6rem; }
 button {
   font-family: var(--font-display);

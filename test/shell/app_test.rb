@@ -654,11 +654,11 @@ class AppTest < Minitest::Test
   def test_language_select_mascot_and_skip_link_speak_the_language
     start
     assert_equal "Sprache", byid("langLabel").text
-    assert_equal "Einer von _whys Comic-Füchsen", byid("mascot").attrs["alt"]
+    assert_equal "Zur Startseite", byid("mascot").attrs["alt"]
     switch_to_english
     assert_equal "Language", byid("langLabel").text
     assert_equal "Language", byid("langSelect").attrs["title"]
-    assert_equal "One of _why's cartoon foxes", byid("mascot").attrs["alt"]
+    assert_equal "To the home page", byid("mascot").attrs["alt"]
     assert_equal "Skip to the lesson", byid("skipLink").text
     assert_equal "Run cell 1", run_button(1).attrs["aria-label"]
   end
@@ -846,6 +846,58 @@ class AppTest < Minitest::Test
     assert JS.fire(byid("navSearch").wrap, "keydown", "key" => "Escape")
     assert_equal "", byid("navSearch").props["value"]
     assert_equal lesson_count, find_all("#lessonNav a").length
+  end
+
+  # ---------- the pager below a lesson, "/" ----------
+
+  def test_pager_names_the_lessons_before_and_after_and_opens_them
+    start(hash: "#rechnen")
+    assert_equal "Vorherige und nächste Lektion", find("#lessonPager nav").attrs["aria-label"]
+    assert_equal "hallo", find("#lessonPager a.prev").attrs["data-id"]
+    assert_includes find("#lessonPager a.prev").text, "1. Hallo"
+    nxt = find("#lessonPager a.next")
+    assert_equal "variablen", nxt.attrs["data-id"]
+    assert_equal "#variablen", nxt.attrs["href"]
+    assert click(nxt), "a plain click is the shell's"
+    assert_equal "variablen", find("#lessonNav a.active").attrs["data-id"]
+    assert_equal "rechnen", find("#lessonPager a.prev").attrs["data-id"], "drawn again for the new lesson"
+    assert_equal "h2", doc.js_get("activeElement").tag
+    refute click(find("#lessonPager a.next"), ctrlKey: true), "ctrl+click is the browser's: a new tab"
+  end
+
+  def test_pager_has_no_link_before_the_first_lesson_and_none_in_the_workshop
+    start
+    assert_nil find("#lessonPager a.prev")
+    assert_equal "rechnen", find("#lessonPager a.next").attrs["data-id"]
+    start(hash: "#werkstatt")
+    assert_equal "", byid("lessonPager").text
+  end
+
+  def test_all_lessons_pulls_the_drawer_out_with_the_keyboard_in_the_search
+    start { window.narrow = true }
+    click(find("#lessonPager .pager-all"))
+    assert_includes body_classes, "sidebar-open", "the same click must not close it again"
+    assert_equal "true", toggle.attrs["aria-expanded"]
+    assert doc.js_get("activeElement").equal?(byid("navSearch"))
+  end
+
+  def test_all_lessons_brings_back_a_sidebar_that_was_put_away
+    start(storage: { "chunkyui_sidebar" => "closed" })
+    assert_includes body_classes, "sidebar-closed"
+    click(find("#lessonPager .pager-all"))
+    refute_includes body_classes, "sidebar-closed"
+    assert_equal "open", window.storage["chunkyui_sidebar"]
+    assert doc.js_get("activeElement").equal?(byid("navSearch"))
+  end
+
+  def test_slash_goes_to_the_search_but_not_while_typing
+    start
+    assert JS.fire(JS.window, "keydown", "key" => "/", "target" => find("#lessonBody")), "the key is taken"
+    assert doc.js_get("activeElement").equal?(byid("navSearch"))
+    byid("reset-code").wrap.focus
+    refute JS.fire(JS.window, "keydown", "key" => "/", "target" => byid("navSearch")), "typed into a field"
+    refute doc.js_get("activeElement").equal?(byid("navSearch"))
+    refute JS.fire(JS.window, "keydown", "key" => "/", "ctrlKey" => true, "target" => find("#lessonBody"))
   end
 
   # ---------- gems ----------

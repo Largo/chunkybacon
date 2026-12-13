@@ -120,7 +120,8 @@
           </details>
           <label class="nav-search">
             <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.2"/><path d="M9.2 9.2 12.5 12.5"/></svg>
-            <input id="navSearch" type="search" autocomplete="off" spellcheck="false">
+            <input id="navSearch" type="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+            <kbd aria-hidden="true">/</kbd>
           </label>
           <nav id="lessonNav"></nav>
         </aside>
@@ -168,6 +169,10 @@
               <div class="chat-avatar"><img class="chat-fox" src="assets/why-foxes/fox-tall.svg" alt=""><img class="chat-cheer" src="assets/why-foxes/chunky-bacon.svg" alt=""></div>
               <div class="chat-message"><p id="chunkyText"></p></div>
             </div>
+
+            <!-- the lesson before, the index, the lesson after
+                 (shell/view.rb, pager_html) -->
+            <div id="lessonPager"></div>
 
             <div class="buttons">
               <button id="reset-code" type="button" class="reset"></button>

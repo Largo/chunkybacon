@@ -285,6 +285,23 @@ end
     assert_equal "1,5 s", ChunkyShell::View.run_time(1.54, "de")
   end
 
+  def test_pager
+    labels = ["Blättern", "Zurück", "Weiter", "Alle <Lektionen>"]
+    html = ChunkyShell::View.pager_html(@course, "de", 1, "#", labels)
+    assert_includes html, %(<nav class="lesson-pager" aria-label="Blättern">)
+    assert_includes html, %(<a class="pager-link prev" rel="prev" href="#hallo" data-id="hallo">)
+    assert_includes html, %(<span class="pager-dir">← Zurück</span>)
+    assert_includes html, %(<span class="pager-name">1. #{@course.title(0, "de")}</span>)
+    assert_includes html, %(<a class="pager-link next" rel="next" href="#variablen" data-id="variablen">)
+    assert_includes html, %(<span class="pager-dir">Weiter →</span>)
+    assert_includes html, "Alle &lt;Lektionen&gt;</button>"
+    first = ChunkyShell::View.pager_html(@course, "de", 0, "#", labels)
+    assert_includes first, %(<span class="pager-link prev none"></span>)
+    last = ChunkyShell::View.pager_html(@course, "de", @course.size - 1, "#", labels)
+    assert_includes last, %(<span class="pager-link next none"></span>)
+    assert_equal 1, last.scan("<a ").length
+  end
+
   def test_passed_bubble
     ui = @course.ui("de")
     next_html = ChunkyShell::View.passed_html("Super!", ui, 0, 37, "rechnen", false)

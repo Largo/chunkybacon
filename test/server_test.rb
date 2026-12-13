@@ -77,6 +77,34 @@ class ServerTest < Minitest::Test
     ENV.delete("PUBLIC_ORIGIN")
   end
 
+  # the landing page's lesson finder: every lesson of the course a link to
+  # its permalink, by part of the course (welcome.js draws it again in the
+  # reader's language, from html/lesson-index.js)
+  def test_the_landing_page_lists_every_lesson
+    body = get("/").body
+    list = body[%r{<div id="finderList">(.*?)</div>}m, 1]
+    assert_equal IDS, list.scan(/data-href="learn#([^"]+)"/).flatten
+    assert_includes list, %(<a href="/de/methoden" data-href="learn#methoden"><span class="num">#{METHODEN}</span><span class="name">Methoden</span></a>)
+    lessons = COURSE.instance_variable_get(:@lessons)
+    assert_equal lessons.select { |l| l["section"] }.map { |l| l["id"] }, list.scan(/<details class="finder-group" data-group="([^"]+)"/).flatten
+    assert_includes list, %(<span class="finder-name">Grundkurs</span><span class="finder-count">#{IDS.index("three")}</span>)
+  end
+
+  # html/lesson-index.js, the landing page's table of contents, is what
+  # lessons.js says now (the page builds a lesson's permalink from it)
+  def test_the_lesson_index_is_current
+    assert system("ruby", File.expand_path("../tools/build_lesson_index.rb", __dir__), "--check", out: File::NULL),
+           "html/lesson-index.js is stale: run ruby tools/build_lesson_index.rb"
+    index = JSON.parse(File.read(File.expand_path("../html/lesson-index.js", __dir__), encoding: "UTF-8")[/CHUNKY_INDEX = (.*);\s*\z/m, 1])
+    assert_equal IDS, index["ids"]
+    COURSE.langs.each do |lang|
+      IDS.each_with_index do |id, at|
+        assert_equal COURSE.slug(lang, id), index["slugs"][lang][at] || id, "#{lang}/#{id}"
+      end
+    end
+    assert_equal COURSE.numbered_title("en", "methoden"), "#{METHODEN}. #{index['titles']['en'][METHODEN - 1]}"
+  end
+
   # welcome.html counts the lessons by hand: the total (the figure and both
   # descriptions) and each curriculum card's section - from the lesson it
   # links to up to the next section - must match lessons.js
