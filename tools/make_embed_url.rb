@@ -31,8 +31,10 @@ OptionParser.new do |o|
   o.on("--base URL") { |v| options[:base] = v.end_with?("/") ? v : "#{v}/" }
 end.parse!
 
-source = ARGV.first.nil? || ARGV.first == "-" ? $stdin.read : File.read(ARGV.first, encoding: "UTF-8")
-code = source.encode("UTF-8").gsub("\r\n", "\n").chomp
+# UTF-8 from stdin too, whatever the locale (LANG=C tags it US-ASCII)
+source = ARGV.first.nil? || ARGV.first == "-" ? $stdin.binmode.read.force_encoding(Encoding::UTF_8) : File.read(ARGV.first, encoding: "UTF-8")
+abort "make_embed_url.rb: the code is not UTF-8" unless source.valid_encoding?
+code = source.gsub("\r\n", "\n").chomp
 
 def deflate_raw(text)
   z = Zlib::Deflate.new(Zlib::BEST_COMPRESSION, -Zlib::MAX_WBITS)
