@@ -120,6 +120,15 @@ class GameTest < Minitest::Test
     assert_equal "key space\nkey a\n", f["log"]
   end
 
+  def test_output_that_is_no_utf8_does_not_lose_the_frame
+    g = ChunkyGame.new { |g| g.every(0.1) { g.cell(1, 1, :bacon); print "caf\xC3" } }
+    g.step(0, "")
+    f = JSON.parse(g.step(150, ""))
+    assert_equal "caf\u{FFFD}", f["log"]
+    assert_includes f["d"].map(&:first), g.send(:index, 1, 1) if g.respond_to?(:index, true)
+    refute f["over"]
+  end
+
   def test_block_without_argument_is_instance_exec
     g = ChunkyGame.new(width: 3, height: 3) { cell(1, 1, :bacon) }
     assert_equal :bacon, g.cell(1, 1)

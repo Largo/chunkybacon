@@ -147,19 +147,27 @@
   }
 
   // Writes entries into localStorage without re-timing them; true when
-  // anything visible changed.
+  // anything visible changed. When localStorage fills up partway, the
+  // entries written so far keep their times and the error, rethrown,
+  // says whether anything changed (error.chunkyChanged).
   function applyEntries(entries) {
     var t = times(), changed = false;
-    Object.keys(entries).forEach(function (k) {
-      var e = entries[k], current = ls.getItem(k);
-      if (e.v === null) {
-        if (current !== null) { rawRemove.call(ls, k); changed = true; }
-      } else if (current !== e.v) {
-        rawSet.call(ls, k, e.v);
-        changed = true;
-      }
-      t[k] = e.t;
-    });
+    try {
+      Object.keys(entries).forEach(function (k) {
+        var e = entries[k], current = ls.getItem(k);
+        if (e.v === null) {
+          if (current !== null) { rawRemove.call(ls, k); changed = true; }
+        } else if (current !== e.v) {
+          rawSet.call(ls, k, e.v);
+          changed = true;
+        }
+        t[k] = e.t;
+      });
+    } catch (e) {
+      try { saveTimes(t); } catch (ignored) { /* full too: the first error says why */ }
+      if (e && typeof e === "object") e.chunkyChanged = changed;
+      throw e;
+    }
     saveTimes(t);
     return changed;
   }
@@ -199,7 +207,14 @@
   // progress file
   function loadProgressFile(file) {
     return file.text().then(function (text) {
-      var changed = applyEntries(merge(localEntries(), parseProgress(text)));
+      var changed;
+      try {
+        changed = applyEntries(merge(localEntries(), parseProgress(text)));
+      } catch (e) {
+        // localStorage full partway: show what did get in, then fail
+        if (e && e.chunkyChanged) { announceProgress(); emit("workspace"); }
+        throw e;
+      }
       if (changed) {
         announceProgress();
         emit("workspace");
@@ -360,7 +375,14 @@
     return parentOf(dir, path, true)
       .then(function (pn) { return pn[0].getFileHandle(pn[1], { create: true }); })
       .then(function (fh) { return fh.createWritable(); })
-      .then(function (w) { return w.write(bytesOf(path, value)).then(function () { return w.close(); }); });
+      .then(function (w) {
+        return w.write(bytesOf(path, value)).then(function () { return w.close(); }, function (e) {
+          // a disk that is full: abort, or the browser's swap file (.crswap)
+          // and its lock stay in the folder
+          return Promise.resolve().then(function () { return w.abort(); })
+            .catch(function () {}).then(function () { throw e; });
+        });
+      });
   }
 
   function removeFile(dir, path) {
@@ -464,7 +486,10 @@
       if (files.kind() === "folder") {
         mirror.delete(path);
         var dir = folder;
-        return serial(function () { return removeFile(dir, path); });
+        return serial(function () { return removeFile(dir, path); }).catch(function (e) {
+          status.error = e.message || String(e);   // locked, or no permission
+          emit("status");
+        });
       }
       ls.removeItem(FILE_PREFIX + path);
       return Promise.resolve();

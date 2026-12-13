@@ -125,6 +125,11 @@ class MCPTest < Minitest::Test
     assert_includes contents.first["text"], "https://letsruby.com/fr/"
     res = JSON.parse(rpc("resources/read", { uri: "letsruby://lesson/en/nope" }).body)
     assert_equal(-32_602, res.dig("error", "code"))
+    res = JSON.parse(rpc("resources/read", { uri: "letsruby://lesson/en/%zz" }).body)
+    assert_equal(-32_602, res.dig("error", "code"), "a stray % is not found, not an internal error")
+    text, error = tool("get_lesson", lesson: "100%")
+    assert error
+    assert_includes text, "No lesson"
     prompt = result("prompts/get", { name: "ruby_tutor", arguments: { topic: "blocks", lang: "ja" } })
     assert_includes prompt["messages"].first.dig("content", "text"), "blocks"
   end

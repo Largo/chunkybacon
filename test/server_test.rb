@@ -270,4 +270,42 @@ class ServerTest < Minitest::Test
       end
     end
   end
+
+  # PATH_INFO as a web server hands it over: still %-escaped
+  def raw(path, query = "")
+    env = Rack::MockRequest.env_for("/")
+    env["PATH_INFO"] = path
+    env["QUERY_STRING"] = query
+    status, headers, body = APP.call(env)
+    text = +""
+    body.each { |part| text << part }
+    [status, headers, text]
+  end
+
+  def test_a_path_that_is_no_utf8_is_not_found_not_an_error
+    %w[/%ff /en/%ff /de/%C3 /de/%ff.html].each do |path|
+      status, = raw(path)
+      assert_equal 404, status, path
+    end
+    status, = raw("/ja/#{JA_METHODEN}")
+    assert_equal 200, status
+  end
+
+  def test_a_malformed_query_string_does_not_break_a_page
+    assert_equal 200, raw("/learn", "coi=%zz").first
+    assert_equal 200, raw("/de/methoden", "x=%zz").first
+  end
+
+  # SharedArrayBuffer for the TruffleRuby lesson (HANDOVER §6z), and nowhere else
+  def test_cross_origin_isolation_only_on_demand
+    truffle = "/" + COURSE.path("de", "truffleruby")
+    [get("/learn?coi=1"), get(truffle), get("/de/methoden?x=1&coi=1")].each do |res|
+      assert_equal "same-origin", res.headers["cross-origin-opener-policy"]
+      assert_equal "credentialless", res.headers["cross-origin-embedder-policy"]
+    end
+    [get("/learn"), get("/de/methoden"), get("/learn?coi=10")].each do |res|
+      assert_nil res.headers["cross-origin-opener-policy"]
+      assert_nil res.headers["cross-origin-embedder-policy"]
+    end
+  end
 end

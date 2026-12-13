@@ -402,6 +402,18 @@ const bareState = await bare.evaluate(() => ({ origin, status: document.getEleme
 check('without its sandbox header the cell runs nothing, and says so',
   bareState.origin !== 'null' && bareState.status.includes('sandboxed') && bareWasm.length === 0, JSON.stringify(bareState));
 
+// a link cut off by one character: atob throws before any promise; the
+// cell still starts and says the code could not be read
+const cut = await context.newPage();
+const cutErrors = [];
+cut.on('pageerror', (e) => cutErrors.push(e.message));
+await cut.goto(`${COURSE}embed.html#code=a&lang=en`);
+await cut.waitForSelector('#runBtn');
+await cut.waitForTimeout(1000);
+const cutText = await cut.evaluate(() => document.body.innerText);
+check('a cut-off link shows why, and the cell still starts',
+  cutText.includes("could not be read") && cutErrors.length === 0, JSON.stringify({ cutErrors, text: cutText.slice(0, 80) }));
+
 await browser.close();
 sites.close();
 console.log(failures === 0 ? 'ALL EMBED TESTS OK' : `${failures} FAILURES`);

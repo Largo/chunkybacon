@@ -916,9 +916,11 @@ module Microscope
   end
 
   # the size pools of this Ruby's heap (gc/default/default.c: HEAP_COUNT
-  # pools, each slot twice the last): 24 to 384 bytes on wasm32
+  # pools, each slot twice the last): 24 to 384 bytes on wasm32. Asked of
+  # GC.stat_heap itself: Ruby 3.3 names the count SIZE_POOL_COUNT, not
+  # HEAP_COUNT, and a nil there made an endless range
   def slot_sizes
-    (0...GC::INTERNAL_CONSTANTS[:HEAP_COUNT]).map { |i| GC.stat_heap(i, :slot_size) }
+    GC.stat_heap.keys.sort.map { |i| GC.stat_heap(i, :slot_size) }
   end
 
   # ---------- a bar chart ----------
@@ -940,7 +942,7 @@ module Microscope
       jump = i.positive? && v != data[i - 1][1]
       color = jump ? "#bd2d00" : "#2c7a2c"
       svg << "<rect x='#{x}' y='#{y}' width='#{bar_w.round(1)}' height='#{h}' fill='#{color}' fill-opacity='0.7'/>"
-      svg << "<text x='#{(x + bar_w / 2).round(1)}' y='#{y - 4}' font-size='10' text-anchor='middle' fill='#1e2229'>#{v}</text>"
+      svg << "<text x='#{(x + bar_w / 2).round(1)}' y='#{y - 4}' font-size='10' text-anchor='middle' fill='#1e2229'>#{esc(v)}</text>"
       svg << "<text x='#{(x + bar_w / 2).round(1)}' y='#{top + 186}' font-size='10' text-anchor='middle' fill='#4e5560'>#{esc(k)}</text>"
     end
     svg << "<line x1='36' y1='#{top + 170}' x2='#{width - 10}' y2='#{top + 170}' stroke='#1e2229'/>"
@@ -954,6 +956,13 @@ module Microscope
   # ancestors - an included module is an iclass in the chain, a prepended
   # one comes before the class (whose methods move to its origin)
   def lookup_chain(obj)
+    # 5, :sym, 1.5 have no singleton class (asking raises TypeError): the
+    # lookup starts at their class
+    begin
+      obj.singleton_class
+    rescue TypeError
+      return obj.class.ancestors
+    end
     # (asking for singleton_class makes one if there was none: a picture
     # leaves it out unless it holds methods or extended modules)
     own = !obj.singleton_methods(false).empty? ||

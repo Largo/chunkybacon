@@ -71,6 +71,11 @@ class MicroscopeRbTest < Minitest::Test
     klass = Class.new { include mod }
     frames = Microscope.lookup_frames(klass.new, :msc_hi)
     assert_equal "lookupDone", frames.last["note"].first
+    # immediates have no singleton class: the lookup starts at their class
+    [[5, :+], [:a, :to_s], [1.5, :to_s]].each do |obj, mid|
+      assert_equal "lookupDone", Microscope.lookup_frames(obj, mid).last["note"].first
+    end
+    refute_includes Microscope.bars_svg({ "a" => "<b>" }).to_svg, "<b>", "values escaped like labels"
     a = ["x", ["y"]]
     gc = Microscope.gc_frames({ a: a }, [["lost"]])
     assert_equal "gcSweep", gc.last["note"].first

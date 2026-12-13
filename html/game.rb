@@ -297,10 +297,17 @@ class ChunkyGame
       frame["status"] = @status_text
       @dirty_text = false
     end
-    frame["over"] = @message if @over
-    frame["log"] = @output.dup unless @output.empty?
-    frame["error"] = error if error
+    frame["status"] = utf8(frame["status"]) if frame.key?("status")
+    frame["over"] = utf8(@message) if @over
+    frame["log"] = utf8(@output) unless @output.empty?
+    frame["error"] = utf8(error) if error
     JSON.generate(frame)
+  end
+
+  # printed bytes that are no UTF-8 (print "caf\xC3") would make
+  # JSON.generate raise and lose the frame: they become U+FFFD
+  def utf8(text)
+    text.to_s.dup.force_encoding(Encoding::UTF_8).scrub
   end
 end
 

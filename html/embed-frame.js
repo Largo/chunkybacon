@@ -66,7 +66,9 @@
     return new Response(stream).text();
   }
   var codePromise = params.has("code")
-    ? inflate(base64urlToBytes(params.get("code"))).catch(function (e) {
+    // (atob throws at once on a cut-off link: inside the promise, so the
+    // fallback text shows and the embed still starts)
+    ? Promise.resolve().then(function () { return inflate(base64urlToBytes(params.get("code"))); }).catch(function (e) {
         return "# this link's code could not be read (" + e.message + ")";
       })
     : Promise.resolve(params.get("src") || "");
@@ -354,7 +356,7 @@
     if (text.length > 280) text = text.slice(0, 280) + " …";
     var format = outcome === "error" ? (ui.embedRanError || "Failed: %s") : (ui.embedRanOk || "Ran: %s");
     els.said.textContent = "";
-    setTimeout(function () { els.said.textContent = format.replace("%s", text); }, 50);
+    setTimeout(function () { els.said.textContent = format.replace("%s", function () { return text; }); }, 50);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

@@ -282,8 +282,22 @@ end
 # The languages to check: those of the course (lessons.json's ui), else these.
 LANGS = %w[de en ja fr it].freeze
 def course_langs
-  path = ENV.fetch("HARNESS_JSON", File.expand_path("lessons.json", __dir__))
+  path = harness_json
   File.exist?(path) ? JSON.parse(File.read(path)).fetch("ui").keys : LANGS
+end
+
+# test/lessons.json (gitignored), written again when html/lessons.js is newer:
+# a stale copy would check the old exercises and still say ALL CHECKS OK.
+# HARNESS_JSON is taken as it is.
+def harness_json
+  return ENV["HARNESS_JSON"] if ENV["HARNESS_JSON"]
+
+  path = File.expand_path("lessons.json", __dir__)
+  source = File.expand_path("../html/lessons.js", __dir__)
+  if !File.exist?(path) || File.mtime(path) < File.mtime(source)
+    system("node", File.join(__dir__, "make_lessons_json.js"), out: File::NULL) or abort "node test/make_lessons_json.js failed"
+  end
+  path
 end
 # The Japanese, French and Italian lessons run the English code (only its
 # comments are translated), so they are checked with the English solutions.
@@ -4611,7 +4625,7 @@ end
 # HARNESS_SOLUTIONS=file.rb (a file whose last expression is a Hash like
 # SOLUTIONS) adds or replaces solutions - for a changed exercise.
 def run_harness(langs)
-  data = JSON.parse(File.read(ENV.fetch("HARNESS_JSON", File.expand_path("lessons.json", __dir__))))
+  data = JSON.parse(File.read(harness_json))
   only = ENV["HARNESS_ONLY"].to_s.split(",").map(&:strip)
   if (extra = ENV["HARNESS_SOLUTIONS"])
     SOLUTIONS.merge!(eval(File.read(extra), TOPLEVEL_BINDING, extra))

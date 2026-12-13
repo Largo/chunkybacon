@@ -37,15 +37,21 @@ module LessonSlugs
     langs = data["ui"].keys - ["de"]
     lessons = data["lessons"]
     langs.to_h do |lang|
-      taken = lessons.filter_map { |lesson| lesson.dig(lang, "slug") }
+      # the router reads a slug before an id (html/shell/router.rb): a new
+      # slug may be neither another lesson's id nor the workshop's word
+      taken = lessons.filter_map { |lesson| lesson.dig(lang, "slug") } +
+              [data.dig("ui", lang, "workshopSlug"), "werkstatt"].compact
+      ids = lessons.map { |lesson| lesson["id"] }
       wanted = lessons.reject { |lesson| lesson[lang].nil? || lesson.dig(lang, "slug") }
       shorts = wanted.to_h { |lesson| [lesson["id"], slugify(short(lesson[lang]["title"]))] }
       slugs = wanted.to_h do |lesson|
         id = lesson["id"]
         slug = shorts[id]
-        clash = slug.empty? || taken.include?(slug) || shorts.count { |_, other| other == slug } > 1
+        others = ids - [id]
+        used = ->(word) { word.empty? || taken.include?(word) || others.include?(word) }
+        clash = used.(slug) || shorts.count { |_, other| other == slug } > 1
         slug = slugify(lesson[lang]["title"]) if clash
-        slug = id if slug.empty? || taken.include?(slug)
+        slug = id if used.(slug)
         taken << slug
         [id, slug]
       end

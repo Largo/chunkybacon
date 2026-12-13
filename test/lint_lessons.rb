@@ -756,8 +756,11 @@ module LessonLint
         langs.each do |lang|
           cells(lesson, lang).each_with_index do |cell, ci|
             loc = where(lesson, lang, ci)
-            %w[html hint code].each do |field|
-              text = cell[field].to_s
+            # the lighter hints too: LessonRefs resolves every string
+            fields = %w[html hint code].map { |field| [field, cell[field]] } +
+                     Array(cell["hints"]).each_with_index.map { |h, k| ["hints[#{k}]", h] }
+            fields.each do |field, value|
+              text = value.to_s
               text.scan(LessonRefs::TOKEN) do |(id)|
                 next if ids.include?(id)
                 add("refs", "ERROR", "ref-unknown", where: loc, line: line_of(lesson, lang, ci),

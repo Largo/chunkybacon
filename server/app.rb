@@ -49,6 +49,12 @@ class ChunkyServer < Roda
   def self.course = Course.cached(LESSONS)
 
   route do |r|
+    # a path that does not unescape to UTF-8 (/en/%ff) is no page here;
+    # r.public would raise on it before any route could say 404
+    unless Rack::Utils.unescape_path(r.path_info).force_encoding(Encoding::UTF_8).valid_encoding?
+      response.status = 404
+      r.halt
+    end
     r.public
     course = self.class.course
 
@@ -162,7 +168,9 @@ class ChunkyServer < Roda
     # cross-origin isolated on demand, as nginx does (nginx/default.conf):
     # ?coi=1, or the TruffleRuby lesson itself - shared memory for its
     # several CPUs (HANDOVER §6z); every other page gets no such header
-    if request.params["coi"] == "1" || id == "truffleruby"
+    # (read from the query string itself: a malformed ?x=%zz elsewhere in
+    # it must not turn the page into an error)
+    if request.query_string.match?(/(?:\A|&)coi=1(?:&|\z)/) || id == "truffleruby"
       response["cross-origin-opener-policy"] = "same-origin"
       response["cross-origin-embedder-policy"] = "credentialless"
     end

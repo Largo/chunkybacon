@@ -22,9 +22,14 @@ HEADER = <<~TEXT
   # file under html/. Paths are relative to this file.
 TEXT
 
-files = Dir.chdir(HTML) { `git ls-files -co --exclude-standard`.split("\n") }
+# -z: names as they are (without it git quotes "café.png", which then is
+# no file); outside a checkout git fails, and an empty list would be written
+listed = Dir.chdir(HTML) { `git ls-files -z -co --exclude-standard` }
+abort "tools/offline_files.rb: git ls-files failed - run it in a git checkout" unless $?.success?
+files = listed.force_encoding(Encoding::UTF_8).split("\0")
            .reject { |path| path.match?(SKIP) || !File.file?(File.join(HTML, path)) }
            .sort
+abort "tools/offline_files.rb: no files found under html/" if files.empty?
 text = HEADER + files.join("\n") + "\n"
 
 if ARGV.include?("--check")

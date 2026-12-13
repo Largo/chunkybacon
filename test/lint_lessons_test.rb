@@ -133,6 +133,17 @@ class LessonLintTest < Minitest::Test
     assert_finds lint(d, only: %w[refs]), "ref-unknown", "arrays[de]"
   end
 
+  # the lighter "hints" are resolved like the rest (html/lesson_refs.rb)
+  def test_a_reference_in_the_lighter_hints_is_checked
+    d = data
+    holder = d["lessons"].flat_map { |l| (l["en"] || {}).fetch("cells", []).map { |c| [l["id"], c] } }
+                         .find { |_, c| c["hints"].is_a?(Array) && !c["hints"].empty? }
+    holder[1]["hints"][0] += " See {{nr:no-such-lesson}} and lesson 3."
+    f = lint(d, only: %w[refs])
+    assert_finds f, "ref-unknown", "#{holder[0]}[en]"
+    assert_finds f, "ref-literal", "#{holder[0]}[en]"
+  end
+
   # a number written out goes stale with the next lesson put in between -
   # in the prose, a hint and a code comment alike
   def test_a_reference_is_written_by_id

@@ -1193,7 +1193,8 @@ shell does the timing, the kernel the guarding:
 - **Kernel** (`run_cell(idx, auto: true)`, `autorun.rb`): the code is stored
   as on ▶, then `AutoRun.runnable?` - it must compile (with the binding's
   locals declared, so `x /2` parses as on ▶), and IRB cells and loops that
-  raise no TracePoint event (`while true; end`, one-line modifier loops) are
+  raise no TracePoint event (`while true; end`, `while true do x = 1 end`,
+  one-line modifier loops) are
   refused outright → outcome `skipped`, output untouched. The run is a
   **rehearsal**: after the run - and after the exercise's check, which may
   read what it wrote (`end_rehearsal` in `finish_cell_run`) - a lesson's

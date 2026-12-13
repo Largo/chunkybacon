@@ -4,8 +4,9 @@
 #
 # - it starts only for code that parses, and not for the loops the time
 #   limit cannot see because they make no TracePoint events at all: a
-#   while/until whose body is empty or only comments, and a one-line
-#   modifier loop (`x += 1 while true`, `begin ... end while`)
+#   while/until whose body is empty or only comments, a while/until on one
+#   line (`while true do x = 1 end` - an assignment makes no event), and a
+#   one-line modifier loop (`x += 1 while true`, `begin ... end while`)
 # - it keeps nothing: files it writes are taken back, the workshop writes
 #   nothing into the project; gems are installed only from the cache and
 #   nothing is fetched from the web
@@ -32,13 +33,17 @@ module AutoRun
   # "x += 1 while true", "end until done" - a loop keyword after something
   # else on its line (not after a `;`, not in a comment)
   MODIFIER_LOOP = /^[^#\n]*[^\s;#][ \t]+(?:while|until)\b/
+  # "while true do x = 1 end", "until done; y = [] end" - a whole loop on
+  # one line; its body may make no event either (a multi-line one makes
+  # :line events)
+  ONE_LINE_LOOP = /\b(?:while|until)\b[^\n#]*?(?:;|\bdo\b)[^\n#]*\bend\b/
 
   class << self
     # +locals+: the binding's local variables - `x /2` parses differently
     # when x is one
     def runnable?(code, locals = [])
       return false if code.strip.empty? || code.include?("show_irb")
-      return false if code.match?(EMPTY_LOOP) || code.match?(MODIFIER_LOOP)
+      return false if [EMPTY_LOOP, MODIFIER_LOOP, ONE_LINE_LOOP].any? { |loop| code.match?(loop) }
 
       RubyVM::InstructionSequence.compile(locals.map { |name| "#{name} = nil\n" }.join + code)
       true
