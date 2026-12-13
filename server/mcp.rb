@@ -70,11 +70,18 @@ module LetsRubyMCP
 
     word = ref.downcase
     c.langs.each do |l|
-      id = c.find(l, word) || c.find(l, URI.decode_uri_component(word))
+      id = c.find(l, word) || c.find(l, decode(word))
       return id if id && c.lesson?(id)
     end
     c.ids.find { |id| c.langs.any? { |l| c.l10n(id, l)&.dig("title").to_s.downcase == word } } ||
       c.ids.find { |id| c.langs.any? { |l| c.l10n(id, l)&.dig("title").to_s.downcase.include?(word) } }
+  end
+
+  # %-decoded, or as it is when it is no valid %-encoding ("100%")
+  def decode(word)
+    URI.decode_uri_component(word)
+  rescue ArgumentError
+    word
   end
 
   def find!(ref) = find(ref) || raise(ArgumentError, "No lesson #{ref.to_s.inspect}. Try search_lessons or list_lessons.")
@@ -414,7 +421,7 @@ module LetsRubyMCP
       s.resources_read_handler do |params|
         uri = params[:uri].to_s
         m = uri.match(%r{\Aletsruby://lesson/([a-z]{2})/([^/]+)\z})
-        id = m && LetsRubyMCP.find(URI.decode_uri_component(m[2]))
+        id = m && LetsRubyMCP.find(LetsRubyMCP.decode(m[2]))
         raise MCP::Server::ResourceNotFoundError.new(uri, params) unless id
 
         [{ uri: uri, mimeType: "text/markdown", text: LetsRubyMCP.lesson_markdown(LetsRubyMCP.lang(m[1]), id) }]
