@@ -452,8 +452,11 @@ SOLUTIONS = {
     "en" => [%(favorite_food = "Chunky Bacon"\nputs "I love \#{favorite_food.upcase}!"), %(favorite_food = "Chunky Bacon"\n"I love \#{favorite_food.upcase}!")]
   },
   "wenn" => {
-    "de" => [%(zahl = 7\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend)],
-    "en" => [%(number = 7\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 7\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend)]
+    "de" => [%(zahl = 7\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend),
+             # "Probier danach andere Zahlen aus": the check follows `zahl`
+             %(zahl = 12\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 3\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend)],
+    "en" => [%(number = 7\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 7\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend),
+             %(number = 12\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 3\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend)]
   },
   "schleifen" => {
     "de" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" })],
@@ -944,16 +947,14 @@ by_length = words.sort_by(&:length)
 p by_length)]
   },
   "rechnen#bonus" => {
-    "de" => [%(fahrenheit = 25 * 9 / 5 + 32
-celsius = ((100 - 32) * 5 / 9.0).round(1)),
-             %(fahrenheit = 25 * 9 / 5 + 32
-celsius = (100 - 32).fdiv(9).*(5).round(1)
-puts celsius)],
-    "en" => [%(fahrenheit = 25 * 9 / 5 + 32
-celsius = ((100 - 32) * 5 / 9.0).round(1)),
-             %(fahrenheit = 25 * 9 / 5 + 32
-celsius = (100 - 32).fdiv(9).*(5).round(1)
-puts celsius)]
+    "de" => [%{((100 - 32) * 5 / 9.0).round(1)},
+             %{puts(((100 - 32) * 5 / 9.0).round(1))},
+             %{((100 - 32) * 5).fdiv(9).round(1)},
+             %{puts ((100 - 32) / 1.8).round(1)}],
+    "en" => [%{((100 - 32) * 5 / 9.0).round(1)},
+             %{puts(((100 - 32) * 5 / 9.0).round(1))},
+             %{((100 - 32) * 5).fdiv(9).round(1)},
+             %{puts ((100 - 32) / 1.8).round(1)}]
   },
   "variablen#bonus" => {
     "de" => [%(a = 1
