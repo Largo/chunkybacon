@@ -38,7 +38,7 @@ module SandboxFS
     def write(path, content)
       store[key(path)] = content.to_s
       FileWatch.written_virtual << key(path) if defined?(FileWatch)
-      content.to_s.length
+      content.to_s.bytesize
     end
 
     def read(path)
@@ -69,6 +69,8 @@ class File
     alias_method :sandbox_orig_write, :write
     alias_method :sandbox_orig_exist?, :exist?
     alias_method :sandbox_orig_delete, :delete
+    alias_method :sandbox_orig_readlines, :readlines
+    alias_method :sandbox_orig_foreach, :foreach
 
     # A relative path is the virtual store's - unless only the real working
     # directory has it: File.binwrite and File.open, what gems write with,
@@ -79,7 +81,31 @@ class File
     end
 
     def write(path, content, *args, **kw)
-      SandboxFS.virtual?(path) ? SandboxFS.write(path, content) : sandbox_orig_write(path, content, *args, **kw)
+      return sandbox_orig_write(path, content, *args, **kw) unless SandboxFS.virtual?(path)
+
+      # mode: "a" appends, as on a disk (File::APPEND as an Integer too)
+      mode = kw[:mode]
+      append = mode.is_a?(Integer) ? mode.anybits?(File::APPEND) : mode.to_s.start_with?("a")
+      if append && SandboxFS.exist?(path)
+        SandboxFS.write(path, SandboxFS.read(path) + content.to_s)
+        content.to_s.bytesize
+      else
+        SandboxFS.write(path, content)
+      end
+    end
+
+    def readlines(path, *args, **kw)
+      return sandbox_orig_readlines(path, *args, **kw) unless path.is_a?(String) && sandboxed?(path)
+
+      SandboxFS.read(path).each_line(*args, chomp: kw.fetch(:chomp, false)).to_a
+    end
+
+    def foreach(path, *args, **kw, &block)
+      return sandbox_orig_foreach(path, *args, **kw, &block) unless path.is_a?(String) && sandboxed?(path)
+      return enum_for(:foreach, path, *args, **kw) unless block
+
+      SandboxFS.read(path).each_line(*args, chomp: kw.fetch(:chomp, false), &block)
+      nil
     end
 
     def exist?(path)

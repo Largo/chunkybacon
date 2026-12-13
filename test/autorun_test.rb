@@ -38,6 +38,11 @@ class AutoRunTest < Minitest::Test
     refute runnable?("x = 0\nx += 1 while true")
     refute runnable?("x = 0\nx += 1 until false")
     refute runnable?("begin\nend while true")
+    refute runnable?("while true do x = 1 end"), "an assignment makes no event"
+    refute runnable?("i = 0; while true do i = 2 end; p i")
+    refute runnable?("while true; x = 1; end")
+    refute runnable?("until false do y = [] end")
+    assert runnable?("x = 0\nwhile x < 3 do\n  x += 1\nend"), "over several lines it makes :line events"
   end
 
   def test_an_irb_cell_does_not
