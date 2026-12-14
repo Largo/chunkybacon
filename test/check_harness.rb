@@ -464,13 +464,13 @@ SOLUTIONS = {
              %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
              %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
              %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" }),
-             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend)],
+             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend), %((1..5).map { puts "Chunky Bacon!" })],
     "en" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
              # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
              %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
              %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
              %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" }),
-             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend)]
+             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend), %((1..5).map { puts "Chunky Bacon!" })]
   },
   "arrays" => {
     "de" => [%(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nputs fruehstueck.sort.join(", ")), %(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nfruehstueck.sort.join(", "))],
@@ -818,7 +818,8 @@ end
 puts grade)]
   },
   "schleifen#bonus" => {
-    "de" => [%(15.times.map { |i| n = i + 1; n % 15 == 0 ? "Speck-Ei" : n % 3 == 0 ? "Speck" : n % 5 == 0 ? "Ei" : n }.join("\n")),
+    "de" => [%((1..15).map { |i| i % 15 == 0 ? "Speck-Ei" : i % 3 == 0 ? "Speck" : i % 5 == 0 ? "Ei" : i }.join("\n")),
+             %(15.times.map { |i| n = i + 1; n % 15 == 0 ? "Speck-Ei" : n % 3 == 0 ? "Speck" : n % 5 == 0 ? "Ei" : n }.join("\n")),
              %((1..15).each do |i|
   if i % 15 == 0
     puts "Speck-Ei"
@@ -837,7 +838,8 @@ end),
   wort += "Ei" if i % 5 == 0
   puts(wort == "" ? i : wort)
 end)],
-    "en" => [%(15.times.map { |i| n = i + 1; n % 15 == 0 ? "bacon-egg" : n % 3 == 0 ? "bacon" : n % 5 == 0 ? "egg" : n }.join("\n")),
+    "en" => [%((1..15).map { |i| i % 15 == 0 ? "bacon-egg" : i % 3 == 0 ? "bacon" : i % 5 == 0 ? "egg" : i }.join("\n")),
+             %(15.times.map { |i| n = i + 1; n % 15 == 0 ? "bacon-egg" : n % 3 == 0 ? "bacon" : n % 5 == 0 ? "egg" : n }.join("\n")),
              %((1..15).each do |i|
   if i % 15 == 0
     puts "bacon-egg"
