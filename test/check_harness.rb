@@ -312,6 +312,15 @@ BROWSER_ONLY = %w[pycall sympy numpy matplotlib sklearn sequel erb activerecord 
 # the Rumale exercise's picture of a seven (its starter defines it too)
 RUMALE_SEVEN = "PIC = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\n"
 
+# Answers that give the right output and must still fail the check (run for
+# every language, after the solutions): "with a loop" is the task's point,
+# and a variable whose name holds a loop word is no loop.
+WRONG = {
+  "schleifen" => [%(steps = "Chunky Bacon!\\n" * 5\nputs steps), %(roadmap = "Chunky Bacon!\\n" * 5\nputs roadmap),
+                  %(# 5.times do\nputs "Chunky Bacon!\\n" * 5)],
+  "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
+}.freeze
+
 # The TruffleRuby lesson's solutions (the same code in de and en), and wrong
 # ones its check must refuse: a step too many, and the largest start
 # instead of the longest chain.
@@ -4773,7 +4782,8 @@ def run_harness(langs)
                              .map { |i| { "code" => cells[i]["code"], "raises" => cells[i]["raises"] } }
     solutions = SOLUTIONS.fetch(key).fetch(SOLUTION_LANG.fetch(lang, lang))
     variants = [["starter", exercise["code"]]] +
-               solutions.each_with_index.map { |s, i| ["solution#{i + 1}", s] }
+               solutions.each_with_index.map { |s, i| ["solution#{i + 1}", s] } +
+               WRONG.fetch(key, []).each_with_index.map { |s, i| ["wrong#{i + 1}", s] }
 
     variants.each do |label, candidate|
       # its own top-level scope, as main.rb's TopLevel.binding: a `using`
@@ -4828,7 +4838,7 @@ def run_harness(langs)
       # a lesson with "spinel" or "funicular": true runs each cell's code as a program (main.rb)
       result, output, error = run_in(bind, cell_source(lesson, candidate))
       downloads = FileWatch.changes_since(watch).map(&:first) | $explicit_downloads
-      if error && label != "starter"
+      if error && label != "starter" && !label.start_with?("wrong")
         puts "FAIL #{lesson["id"]}/#{lang} (#{label}): raised #{error.class}: #{error.message}"
         failures += 1
         next
@@ -4856,6 +4866,11 @@ def run_harness(langs)
       if label == "starter" && passed
         puts "FAIL #{key}/#{lang}: starter code already passes check!"
         failures += 1
+      elsif label.start_with?("wrong")
+        if passed
+          puts "FAIL #{key}/#{lang} (#{label}): passes the check, and must not"
+          failures += 1
+        end
       elsif label != "starter" && !passed
         puts "FAIL #{key}/#{lang} (#{label}): does not pass check"
         failures += 1
