@@ -314,10 +314,11 @@ RUMALE_SEVEN = "PIC = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... .
 
 # Answers that give the right output and must still fail the check (run for
 # every language, after the solutions): "with a loop" is the task's point,
-# and a variable whose name holds a loop word is no loop.
+# and a loop word in a variable's name, a comment or a string is no loop.
 WRONG = {
   "schleifen" => [%(steps = "Chunky Bacon!\\n" * 5\nputs steps), %(roadmap = "Chunky Bacon!\\n" * 5\nputs roadmap),
-                  %(# 5.times do\nputs "Chunky Bacon!\\n" * 5)],
+                  %(# 5.times do\nputs "Chunky Bacon!\\n" * 5), %(puts "Chunky Bacon!\\n" * 5 # for breakfast),
+                  %(note = "5.times do"\nputs "Chunky Bacon!\\n" * 5)],
   "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
 }.freeze
 
