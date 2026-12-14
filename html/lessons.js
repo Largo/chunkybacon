@@ -2487,7 +2487,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le texte entre guillemets s’appelle une <strong>chaîne de caractères</strong> (en anglais <em>string</em>). <code>puts</code> (« put string ») l’écrit sous la cellule, dans la sortie. Pas de ligne <code>=&gt;</code> cette fois : <code>puts</code> lui-même a pour valeur <code>nil</code>, « rien ». Changez le texte et exécutez de nouveau la cellule.</p><p>Une cellule peut contenir plusieurs lignes ; <code>*</code> veut dire « fois ». Avant d’exécuter la suivante : que vous attendez-vous à voir ?</p>"
+            "html": "<p>Le texte entre guillemets s’appelle une <strong>chaîne de caractères</strong> (en anglais <em>string</em>). <code>puts</code> (« put string ») l’écrit sous la cellule, dans la sortie. Pas de ligne <code>=&gt;</code> cette fois : <code>puts</code> lui-même a pour valeur <code>nil</code>, « rien ». Changez le texte et exécutez de nouveau la cellule.</p><p>Une cellule peut contenir plusieurs lignes ; <code>*</code> veut dire « fois ». Avant d’exécuter la suivante : à quoi vous attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -2593,7 +2593,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 3</code>, nicht 3,5. Ruby kennt zwei Arten von Zahlen: <strong>ganze Zahlen</strong> wie <code>7</code> (in Ruby: <code>Integer</code>) und <strong>Kommazahlen</strong> wie <code>3.5</code> (<code>Float</code>) – geschrieben mit einem Punkt, nicht mit einem Komma. Teilst du eine ganze Zahl durch eine ganze Zahl, kommt wieder eine ganze Zahl heraus: Ruby lässt den Rest weg. Mach eine der beiden zur Kommazahl, und du bekommst das genaue Ergebnis:</p>"
+            "html": "<p><code>=&gt; 3</code>, nicht 3,5. Hier treffen zwei Arten von Zahlen aufeinander: <strong>ganze Zahlen</strong> wie <code>7</code> (in Ruby: <code>Integer</code>) und <strong>Kommazahlen</strong> wie <code>3.5</code> (<code>Float</code>) – geschrieben mit einem Punkt, nicht mit einem Komma. Teilst du eine ganze Zahl durch eine ganze Zahl, kommt wieder eine ganze Zahl heraus: Ruby lässt den Rest weg. Mach eine der beiden zur Kommazahl, und das Ergebnis behält seine Nachkommastellen:</p>"
           },
           {
             "t": "c",
@@ -2617,7 +2617,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Schreib die Rechnung in eine Zeile, wie auf Papier, mit <code>*</code> und <code>/</code>. Antwortet Ruby mit 12, dann denk an die Zelle mit 7 geteilt durch 2."
             ],
-            "check": "(result == 12.75 || output.include?(\"12.75\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> ergibt <code>12</code>: Ruby lässt den Rest weg. Mach eine der Zahlen zur Kommazahl: <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2632,7 +2632,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fang mit der Rechnung allein an, mit Klammern um das Minus. Eine Zahl braucht einen Punkt (<code>9.0</code>), sonst lässt Ruby den Rest weg. Danach nimmt <code>round</code> die Zahl der Stellen in Klammern."
             ],
-            "check": "(result == 37.8 || output.include?(\"37.8\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> ergibt <code>37.77777777777778</code>. Setz das Ganze in Klammern und runde: <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2676,7 +2676,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 3</code>, not 3.5. Ruby has two kinds of numbers: <strong>whole numbers</strong> like <code>7</code> (Ruby calls them <code>Integer</code>) and <strong>decimal numbers</strong> like <code>3.5</code> (<code>Float</code>), written with a point. Divide a whole number by a whole number and you get a whole number: Ruby drops the remainder. Make one of the two a decimal number and you get the exact result:</p>"
+            "html": "<p><code>=&gt; 3</code>, not 3.5. Two kinds of numbers meet here: <strong>whole numbers</strong> like <code>7</code> (Ruby calls them <code>Integer</code>) and <strong>decimal numbers</strong> like <code>3.5</code> (<code>Float</code>), written with a point. Divide a whole number by a whole number and you get a whole number: Ruby drops the remainder. Make one of the two a decimal number and the result keeps its decimal places:</p>"
           },
           {
             "t": "c",
@@ -2700,7 +2700,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Write the bill as one line, as you would on paper, with <code>*</code> and <code>/</code>. If Ruby answers 12, think of the cell with 7 divided by 2."
             ],
-            "check": "(result == 12.75 || output.include?(\"12.75\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> gives <code>12</code>: Ruby drops the remainder. Give one of the numbers a decimal point: <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2715,7 +2715,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Start with the calculation alone, with parentheses around the minus. One number needs a decimal point (<code>9.0</code>), or Ruby drops the remainder. Then <code>round</code> takes the number of decimal places in parentheses."
             ],
-            "check": "(result == 37.8 || output.include?(\"37.8\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> gives <code>37.77777777777778</code>. Put parentheses around all of it and round: <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2759,7 +2759,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 3</code>です。3.5ではありません。Rubyには2種類の数があります。<code>7</code>のような<strong>整数</strong>（Rubyでは<code>Integer</code>）と、<code>3.5</code>のように小数点のついた<strong>小数</strong>（<code>Float</code>）です。整数を整数でわると、答えも整数になります。Rubyは余りを捨てるのです。どちらか一方を小数にすると、正確な答えが出ます：</p>"
+            "html": "<p><code>=&gt; 3</code>です。3.5ではありません。ここには2種類の数が出てきます。<code>7</code>のような<strong>整数</strong>（Rubyでは<code>Integer</code>）と、<code>3.5</code>のように小数点のついた<strong>小数</strong>（<code>Float</code>）です。整数を整数でわると、答えも整数になります。Rubyは余りを捨てるのです。どちらか一方を小数にすると、答えも小数になります：</p>"
           },
           {
             "t": "c",
@@ -2783,7 +2783,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "紙に書くみたいに、<code>*</code>と<code>/</code>で計算を1行に書いてみて。答えが12になったら、7わる2のセルを思い出そう。"
             ],
-            "check": "(result == 12.75 || output.include?(\"12.75\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code>だと<code>12</code>になっちゃう。Rubyが余りを捨てるからね。どれか1つの数を小数にしよう：<code>3 * 17 / 4.0</code>。",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2798,7 +2798,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まずは計算だけを書いてみて。ひき算はかっこで囲むよ。どれか1つを小数（<code>9.0</code>）にしないと、Rubyが余りを捨てちゃう。そのあと<code>round</code>に、かっこで桁数を渡してね。"
             ],
-            "check": "(result == 37.8 || output.include?(\"37.8\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code>は<code>37.77777777777778</code>になるよ。全体をかっこで囲んで丸めよう：<code>((100 - 32) * 5 / 9.0).round(1)</code>。",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2842,7 +2842,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 3</code>, et non 3,5. Ruby connaît deux sortes de nombres : les <strong>nombres entiers</strong> comme <code>7</code> (pour Ruby, des <code>Integer</code>) et les <strong>nombres à virgule</strong> comme <code>3.5</code> (des <code>Float</code>), qui s’écrivent avec un point. Divisez un entier par un entier et vous obtenez un entier : Ruby laisse tomber le reste. Dès que l’un des deux est un nombre à virgule, vous obtenez le résultat exact :</p>"
+            "html": "<p><code>=&gt; 3</code>, et non 3,5. Deux sortes de nombres se rencontrent ici : les <strong>nombres entiers</strong> comme <code>7</code> (pour Ruby, des <code>Integer</code>) et les <strong>nombres à virgule</strong> comme <code>3.5</code> (des <code>Float</code>), qui s’écrivent avec un point. Divisez un entier par un entier et vous obtenez un entier : Ruby laisse tomber le reste. Dès que l’un des deux est un nombre à virgule, le résultat garde ses décimales :</p>"
           },
           {
             "t": "c",
@@ -2866,7 +2866,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Écrivez le calcul sur une seule ligne, comme sur le papier, avec <code>*</code> et <code>/</code>. Si Ruby répond 12, repensez à la cellule de 7 divisé par 2."
             ],
-            "check": "(result == 12.75 || output.include?(\"12.75\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> donne <code>12</code> : Ruby laisse tomber le reste. Faites de l’un des nombres un nombre à virgule : <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2881,7 +2881,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Commencez par le calcul seul, avec des parenthèses autour de la soustraction. L’un des nombres a besoin d’un point décimal (<code>9.0</code>), sinon Ruby laisse tomber le reste. Ensuite, <code>round</code> prend le nombre de décimales entre parenthèses."
             ],
-            "check": "(result == 37.8 || output.include?(\"37.8\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> donne <code>37.77777777777778</code>. Mettez le tout entre parenthèses et arrondissez : <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2925,7 +2925,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 3</code>, non 3,5. Ruby conosce due tipi di numeri: i <strong>numeri interi</strong> come <code>7</code> (per Ruby, <code>Integer</code>) e i <strong>numeri decimali</strong> come <code>3.5</code> (<code>Float</code>), che si scrivono con il punto. Se dividi un intero per un intero ottieni un intero: Ruby scarta il resto. Appena uno dei due è un numero decimale, ottieni il risultato esatto:</p>"
+            "html": "<p><code>=&gt; 3</code>, non 3,5. Qui si incontrano due tipi di numeri: i <strong>numeri interi</strong> come <code>7</code> (per Ruby, <code>Integer</code>) e i <strong>numeri decimali</strong> come <code>3.5</code> (<code>Float</code>), che si scrivono con il punto. Se dividi un intero per un intero ottieni un intero: Ruby scarta il resto. Appena uno dei due è un numero decimale, il risultato conserva i decimali:</p>"
           },
           {
             "t": "c",
@@ -2949,7 +2949,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Scrivi il conto su una sola riga, come sulla carta, con <code>*</code> e <code>/</code>. Se Ruby risponde 12, ripensa alla cella con 7 diviso 2."
             ],
-            "check": "(result == 12.75 || output.include?(\"12.75\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> dà <code>12</code>: Ruby scarta il resto. Trasforma uno dei numeri in un numero decimale: <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2964,7 +2964,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comincia dal calcolo da solo, con le parentesi intorno alla sottrazione. Un numero ha bisogno del punto decimale (<code>9.0</code>), altrimenti Ruby scarta il resto. Poi <code>round</code> vuole tra parentesi il numero di decimali."
             ],
-            "check": "(result == 37.8 || output.include?(\"37.8\")) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> dà <code>37.77777777777778</code>. Metti tutto tra parentesi e arrotonda: <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
