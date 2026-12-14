@@ -2605,7 +2605,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # runden: 4\nputs 7.fdiv(2)        # teilen mit Komma: 3.5\nputs 10.even?         # gerade Zahl? true\nputs 2 ** 100         # 2 hoch 100: keine Obergrenze\n1_000_000 + 1         # _ macht grosse Zahlen lesbar"
+            "code": "puts 3.7.round        # runden: 4\n10.even?              # gerade Zahl? true"
           },
           {
             "t": "h",
@@ -2688,7 +2688,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # rounding: 4\nputs 7.fdiv(2)        # dividing with decimals: 3.5\nputs 10.even?         # an even number? true\nputs 2 ** 100         # 2 to the power of 100: no upper limit\n1_000_000 + 1         # _ makes big numbers readable"
+            "code": "puts 3.7.round        # rounding: 4\n10.even?              # an even number? true"
           },
           {
             "t": "h",
@@ -2771,7 +2771,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # 四捨五入：4\nputs 7.fdiv(2)        # 小数でわり算：3.5\nputs 10.even?         # 偶数かな？ true\nputs 2 ** 100         # 2の100乗：上限なし\n1_000_000 + 1         # _ で大きな数が読みやすくなる"
+            "code": "puts 3.7.round        # 四捨五入：4\n10.even?              # 偶数かな？ true"
           },
           {
             "t": "h",
@@ -2854,7 +2854,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # arrondi : 4\nputs 7.fdiv(2)        # division avec décimales : 3.5\nputs 10.even?         # un nombre pair ? true\nputs 2 ** 100         # 2 puissance 100 : pas de limite supérieure\n1_000_000 + 1         # _ rend les grands nombres lisibles"
+            "code": "puts 3.7.round        # arrondi : 4\n10.even?              # un nombre pair ? true"
           },
           {
             "t": "h",
@@ -2937,7 +2937,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # arrotondare: 4\nputs 7.fdiv(2)        # dividere con i decimali: 3.5\nputs 10.even?         # un numero pari? true\nputs 2 ** 100         # 2 elevato alla 100: nessun limite superiore\n1_000_000 + 1         # _ rende leggibili i numeri grandi"
+            "code": "puts 3.7.round        # arrotondare: 4\n10.even?              # un numero pari? true"
           },
           {
             "t": "h",
@@ -4248,7 +4248,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Zahl kann in Ruby selbst zählen: Ruf <code>times</code> an der 5 auf und schreib ein einziges <code>puts</code> in den Block (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "Schreibe <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4263,7 +4263,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Schleife über <code>1..15</code> und darin ein <code>if</code>/<code>elsif</code>/<code>else</code>. Prüf den Fall „beides“ zuerst – sonst gewinnt bei 15 die 3 allein."
             ],
-            "check": "output.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"Speck-Ei\" : i % 3 == 0 ? \"Speck\" : i % 5 == 0 ? \"Ei\" : i.to_s } && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"Speck-Ei\" : i % 3 == 0 ? \"Speck\" : i % 5 == 0 ? \"Ei\" : i.to_s } } && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "<code>(1..15).each do |i|</code>, dann <code>if i % 15 == 0</code> → <code>puts \"Speck-Ei\"</code>, <code>elsif i % 3 == 0</code> → Speck, <code>elsif i % 5 == 0</code> → Ei, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"Speck-Ei\"\n  elsif i % 3 == 0\n    puts \"Speck\"\n  elsif i % 5 == 0\n    puts \"Ei\"\n  else\n    puts i\n  end\nend"
           }
@@ -4331,7 +4331,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Numbers can count for you: call <code>times</code> on 5 and put a single <code>puts</code> inside the block (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "Write <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4346,7 +4346,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A loop over <code>1..15</code> with an <code>if</code>/<code>elsif</code>/<code>else</code> inside. Check the \"both\" case first – otherwise 3 alone wins at 15."
             ],
-            "check": "output.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "<code>(1..15).each do |i|</code>, then <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4414,7 +4414,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Rubyでは数が自分で数えられるよ。5に<code>times</code>を呼んで、ブロック（<code>do</code>…<code>end</code>）の中に<code>puts</code>を1つだけ書いてみて。"
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "<code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>って書いてみて。",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4429,7 +4429,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>1..15</code>のループの中に<code>if</code>/<code>elsif</code>/<code>else</code>を書くよ。「両方」の場合を最初に調べてね。そうしないと15のとき3だけが勝っちゃうよ。"
             ],
-            "check": "output.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "<code>(1..15).each do |i|</code>の中で、<code>if i % 15 == 0</code>なら<code>puts \"bacon-egg\"</code>、<code>elsif i % 3 == 0</code>ならbacon、<code>elsif i % 5 == 0</code>ならegg、<code>else puts i</code>、<code>end</code>、<code>end</code>と2つ閉じるよ。",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4497,7 +4497,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Les nombres savent compter pour vous : appelez <code>times</code> sur 5 et placez un seul <code>puts</code> dans le bloc (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "Écrivez <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4512,7 +4512,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Une boucle sur <code>1..15</code> avec un <code>if</code>/<code>elsif</code>/<code>else</code> à l’intérieur. Testez d’abord le cas « les deux » – sinon c’est le 3 seul qui l’emporte à 15."
             ],
-            "check": "output.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "<code>(1..15).each do |i|</code>, puis <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4580,7 +4580,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "I numeri sanno contare al posto tuo: chiama <code>times</code> su 5 e metti un solo <code>puts</code> dentro il blocco (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "Scrivi <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4595,7 +4595,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un ciclo su <code>1..15</code> con dentro un <code>if</code>/<code>elsif</code>/<code>else</code>. Controlla per primo il caso “entrambi”, altrimenti al 15 vince il 3 da solo."
             ],
-            "check": "output.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } && [\"times\", \"each\", \"while\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && [\"times\", \"each\", \"while\", \"until\", \"upto\", \"downto\", \"step\", \"for \", \"loop\"].any? { |word| code.lines.reject { |line| line.strip.start_with?(\"#\") }.join.include?(word) }",
             "hint": "<code>(1..15).each do |i|</code>, poi <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4667,7 +4667,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> zählt hinauf, <code>downto</code> zählt hinunter. In der Schleife steht ein <code>puts</code> mit einem String mal der Nummer der Zeile."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>5.downto(1) do |zeile|</code>, darin <code>puts \"#\" * zeile</code>, dann <code>end</code>.",
             "solution": "5.downto(1) do |zeile|\n  puts \"#\" * zeile\nend"
           },
@@ -4682,7 +4682,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Die Pyramide oben hat aus den Zeilen 1 bis 4 die Sterne 1, 3, 5 und 7 gemacht, mit <code>2 * zeile - 1</code>. Mach dasselbe in einer Schleife mit <code>upto</code> und zentriere jede Zeile mit <code>center(7)</code>. Eine zweite Schleife mit <code>downto</code> zeichnet die untere Hälfte."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>1.upto(4) do |zeile|</code>, darin zuerst <code>sterne = \"*\" * (2 * zeile - 1)</code>, dann <code>puts sterne.center(7)</code>, und <code>end</code>. Darunter dieselbe Schleife noch einmal, sie beginnt mit <code>3.downto(1) do |zeile|</code>.",
             "solution": "1.upto(4) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend\n3.downto(1) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend"
           }
@@ -4750,7 +4750,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> counts up, and <code>downto</code> counts down. In the loop, one <code>puts</code> with a string times the row's number."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>5.downto(1) do |row|</code>, inside <code>puts \"#\" * row</code>, then <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4765,7 +4765,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The pyramid above made 1, 3, 5 and 7 stars out of the rows 1 to 4, with <code>2 * row - 1</code>. Do the same in a loop with <code>upto</code> and centre each row with <code>center(7)</code>. A second loop with <code>downto</code> draws the lower half."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>1.upto(4) do |row|</code>, inside first <code>stars = \"*\" * (2 * row - 1)</code>, then <code>puts stars.center(7)</code>, and <code>end</code>. Below it the same loop once more, starting with <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4833,7 +4833,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code>は上に数えて、<code>downto</code>は下に数えるよ。ループの中は、文字列に行の番号をかけた<code>puts</code>がひとつ。"
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>5.downto(1) do |row|</code>、中に<code>puts \"#\" * row</code>、それから<code>end</code>だよ。",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4848,7 +4848,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上のピラミッドは、1行目から4行目で星を1、3、5、7個にしたよね。<code>2 * row - 1</code>だよ。同じことを<code>upto</code>のループでやって、各行を<code>center(7)</code>で中央にそろえてみて。下半分は、<code>downto</code>のループをもう1つ。"
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>1.upto(4) do |row|</code>、中でまず<code>stars = \"*\" * (2 * row - 1)</code>、それから<code>puts stars.center(7)</code>、そして<code>end</code>だよ。その下に同じループをもう一度。こんどは<code>3.downto(1) do |row|</code>で始めるんだ。",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4916,7 +4916,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> compte vers le haut, <code>downto</code> vers le bas. Dans la boucle, un seul <code>puts</code> avec une chaîne multipliée par le numéro de la ligne."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>5.downto(1) do |row|</code>, à l’intérieur <code>puts \"#\" * row</code>, puis <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4931,7 +4931,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La pyramide ci-dessus a tiré 1, 3, 5 et 7 étoiles des lignes 1 à 4, avec <code>2 * row - 1</code>. Faites de même dans une boucle avec <code>upto</code> et centrez chaque ligne avec <code>center(7)</code>. Une seconde boucle avec <code>downto</code> dessine la moitié inférieure."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>1.upto(4) do |row|</code>, à l’intérieur d’abord <code>stars = \"*\" * (2 * row - 1)</code>, puis <code>puts stars.center(7)</code>, et <code>end</code>. En dessous, la même boucle une seconde fois, qui commence par <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4999,7 +4999,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> conta in avanti, <code>downto</code> all'indietro. Nel ciclo, un solo <code>puts</code> con una stringa moltiplicata per il numero della riga."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>5.downto(1) do |row|</code>, dentro <code>puts \"#\" * row</code>, poi <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -5014,7 +5014,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La piramide qui sopra ha ricavato 1, 3, 5 e 7 stelle dalle righe da 1 a 4, con <code>2 * row - 1</code>. Fai lo stesso in un ciclo con <code>upto</code> e centra ogni riga con <code>center(7)</code>. Un secondo ciclo con <code>downto</code> disegna la metà inferiore."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|for |loop/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.match?(/times|upto|downto|step|each|map|while|until|for |loop/)",
             "hint": "<code>1.upto(4) do |row|</code>, dentro prima <code>stars = \"*\" * (2 * row - 1)</code>, poi <code>puts stars.center(7)</code>, e <code>end</code>. Sotto, lo stesso ciclo un'altra volta, che comincia con <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -5068,7 +5068,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>join(\", \")</code> klebt die Elemente zu einem String zusammen, mit Komma und Leerzeichen dazwischen. <code>split(\",\")</code> zerlegt einen String an jedem Komma in ein Array.</p><p>Manchmal braucht eine Schleife auch die Position. Mit <code>each_with_index</code> bekommt der Block zwei Parameter, das Element und seine Nummer:</p>"
+            "html": "<p><code>join(\", \")</code> klebt die Elemente zu einem String zusammen, mit Komma und Leerzeichen dazwischen. <code>split(\",\")</code> zerlegt einen String an jedem Komma in ein Array.</p><p>Manchmal braucht eine Schleife auch die Position. Führ die nächste Zelle aus und schau, was ihr Block bekommt:</p>"
           },
           {
             "t": "c",
@@ -5076,7 +5076,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Über die nächste Zelle stolpern fast alle einmal. Sie gibt dem Array einen zweiten Namen, <code>gleich</code>, macht mit <code>dup</code> eine Kopie und hängt nur an <code>gleich</code> Saft an. Wer hat danach Saft? <code>show_objects</code> zeichnet die Antwort:</p>"
+            "html": "<p>Mit <code>each_with_index</code> bekommt der Block zwei Parameter: das Element und seine Nummer.</p><p>Über die nächste Zelle stolpern fast alle einmal. Sie gibt dem Array einen zweiten Namen, <code>gleich</code>, macht mit <code>dup</code> eine Kopie und hängt nur an <code>gleich</code> Saft an. Wer hat danach Saft? <code>show_objects</code> zeichnet die Antwort:</p>"
           },
           {
             "t": "c",
@@ -5163,7 +5163,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>join(\", \")</code> glues the elements into one string, with a comma and a space between them. <code>split(\",\")</code> cuts a string at every comma, into an array.</p><p>Sometimes a loop needs the position as well. With <code>each_with_index</code> the block gets two parameters, the element and its number:</p>"
+            "html": "<p><code>join(\", \")</code> glues the elements into one string, with a comma and a space between them. <code>split(\",\")</code> cuts a string at every comma, into an array.</p><p>Sometimes a loop needs the position as well. Run the next cell and look at what its block gets:</p>"
           },
           {
             "t": "c",
@@ -5171,7 +5171,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The next cell trips up almost everyone once. It gives the array a second name, <code>same</code>, makes a copy with <code>dup</code>, and appends juice to <code>same</code> only. Who has juice afterwards? <code>show_objects</code> draws the answer:</p>"
+            "html": "<p>With <code>each_with_index</code> the block gets two parameters: the element and its number.</p><p>The next cell trips up almost everyone once. It gives the array a second name, <code>same</code>, makes a copy with <code>dup</code>, and appends juice to <code>same</code> only. Who has juice afterwards? <code>show_objects</code> draws the answer:</p>"
           },
           {
             "t": "c",
@@ -5258,7 +5258,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>join(\", \")</code>は、要素のあいだにカンマと空白をはさんで、1つの文字列につなげます。<code>split(\",\")</code>はその逆で、文字列をカンマのところで切り分けて配列にします。</p><p>ループの中で位置も知りたいことがあります。<code>each_with_index</code>を使うと、ブロックは2つの引数、要素とその番号を受け取ります：</p>"
+            "html": "<p><code>join(\", \")</code>は、要素のあいだにカンマと空白をはさんで、1つの文字列につなげます。<code>split(\",\")</code>はその逆で、文字列をカンマのところで切り分けて配列にします。</p><p>ループの中で位置も知りたいことがあります。次のセルを実行して、ブロックが何を受け取るか見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -5266,7 +5266,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>次のセルには、ほとんどの人が一度はつまずきます。配列に<code>same</code>という2つ目の名前をつけ、<code>dup</code>でコピーを作り、<code>same</code>にだけjuiceを追加します。そのあと、juiceが入っているのはどれでしょうか。<code>show_objects</code>が答えを描いてくれます：</p>"
+            "html": "<p><code>each_with_index</code>を使うと、ブロックは2つの引数、要素とその番号を受け取ります。</p><p>次のセルには、ほとんどの人が一度はつまずきます。配列に<code>same</code>という2つ目の名前をつけ、<code>dup</code>でコピーを作り、<code>same</code>にだけjuiceを追加します。そのあと、juiceが入っているのはどれでしょうか。<code>show_objects</code>が答えを描いてくれます：</p>"
           },
           {
             "t": "c",
@@ -5353,7 +5353,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>join(\", \")</code> colle les éléments en une seule chaîne, avec une virgule et un espace entre eux. <code>split(\",\")</code> découpe une chaîne à chaque virgule, en un array.</p><p>Parfois, une boucle a aussi besoin de la position. Avec <code>each_with_index</code>, le bloc reçoit deux paramètres, l’élément et son numéro :</p>"
+            "html": "<p><code>join(\", \")</code> colle les éléments en une seule chaîne, avec une virgule et un espace entre eux. <code>split(\",\")</code> découpe une chaîne à chaque virgule, en un array.</p><p>Parfois, une boucle a aussi besoin de la position. Exécutez la cellule suivante et regardez ce que reçoit son bloc :</p>"
           },
           {
             "t": "c",
@@ -5361,7 +5361,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Presque tout le monde bute une fois sur la cellule suivante. Elle donne à l’array un deuxième nom, <code>same</code>, en fait une copie avec <code>dup</code>, puis ajoute du jus à <code>same</code> seulement. Qui a du jus ensuite ? <code>show_objects</code> dessine la réponse :</p>"
+            "html": "<p>Avec <code>each_with_index</code>, le bloc reçoit deux paramètres : l’élément et son numéro.</p><p>Presque tout le monde bute une fois sur la cellule suivante. Elle donne à l’array un deuxième nom, <code>same</code>, en fait une copie avec <code>dup</code>, puis ajoute du jus à <code>same</code> seulement. Qui a du jus ensuite ? <code>show_objects</code> dessine la réponse :</p>"
           },
           {
             "t": "c",
@@ -5448,7 +5448,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>join(\", \")</code> incolla gli elementi in un'unica stringa, con una virgola e uno spazio tra l'uno e l'altro. <code>split(\",\")</code> taglia una stringa a ogni virgola e ne fa un array.</p><p>A volte a un ciclo serve anche la posizione. Con <code>each_with_index</code> il blocco riceve due parametri, l'elemento e il suo numero:</p>"
+            "html": "<p><code>join(\", \")</code> incolla gli elementi in un'unica stringa, con una virgola e uno spazio tra l'uno e l'altro. <code>split(\",\")</code> taglia una stringa a ogni virgola e ne fa un array.</p><p>A volte a un ciclo serve anche la posizione. Esegui la prossima cella e guarda che cosa riceve il suo blocco:</p>"
           },
           {
             "t": "c",
@@ -5456,7 +5456,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sulla prossima cella quasi tutti inciampano una volta. Dà all'array un secondo nome, <code>same</code>, ne fa una copia con <code>dup</code> e aggiunge il succo solo a <code>same</code>. Chi ha il succo, dopo? <code>show_objects</code> disegna la risposta:</p>"
+            "html": "<p>Con <code>each_with_index</code> il blocco riceve due parametri: l'elemento e il suo numero.</p><p>Sulla prossima cella quasi tutti inciampano una volta. Dà all'array un secondo nome, <code>same</code>, ne fa una copia con <code>dup</code> e aggiunge il succo solo a <code>same</code>. Chi ha il succo, dopo? <code>show_objects</code> disegna la risposta:</p>"
           },
           {
             "t": "c",
@@ -5515,7 +5515,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fünf: 7, 8, 9, 10 und 11. Mit zwei Punkten gehört das Ende dazu, mit dreien nicht, und um 12 ist die Tür der Bäckerei schon zu. <code>size</code> zählt wie <code>length</code>.</p><p>Ein Bereich merkt sich nur seinen Anfang und sein Ende, nicht alles dazwischen. Ein Bereich mit einer Million Zahlen ist darum nicht grösser als <code>1..6</code>, und er beantwortet trotzdem Fragen, die du von Arrays kennst:</p>"
+            "html": "<p>Fünf: 7, 8, 9, 10 und 11. Mit zwei Punkten gehört das Ende dazu, mit dreien nicht, und um 12 ist die Tür der Bäckerei schon zu. <code>size</code> zählt wie <code>length</code>.</p><p>Ein Bereich merkt sich nur seinen Anfang und sein Ende, nicht alles dazwischen. Ein Bereich mit einer Million Zahlen (<code>1_000_000</code>, der <code>_</code> macht die Zahl nur lesbar) ist darum nicht grösser als <code>1..6</code>, und er beantwortet trotzdem Fragen, die du von Arrays kennst:</p>"
           },
           {
             "t": "c",
@@ -5555,7 +5555,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Tag 9, mit 512 Streifen. <code>first(5)</code> hat nur die ersten fünf Zahlen genommen. Verlang von einem endlosen Bereich nie alles: <code>to_a</code> weigert sich mit einem <code>RangeError</code>, und ein <code>each</code> ohne <code>break</code> hört nie auf.</p><p>Ein Bereich hält einen Wert auch in seinen Grenzen. Chunkys Energiebalken geht von 0 bis 100. Er steht bei 80, und der Speck bringt 45 dazu. Was erwartest du: 125?</p>"
+            "html": "<p>Tag 9, mit 512 Streifen. <code>2 ** tag</code> ist 2 hoch <code>tag</code>. <code>first(5)</code> hat nur die ersten fünf Zahlen genommen. Verlang von einem endlosen Bereich nie alles: <code>to_a</code> weigert sich mit einem <code>RangeError</code>, und ein <code>each</code> ohne <code>break</code> hört nie auf.</p><p>Ein Bereich hält einen Wert auch in seinen Grenzen. Chunkys Energiebalken geht von 0 bis 100. Er steht bei 80, und der Speck bringt 45 dazu. Was erwartest du: 125?</p>"
           },
           {
             "t": "c",
@@ -5592,7 +5592,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# erster_tag = ...   # der erste Tag mit 100 Franken oder mehr\n# geh durch (1..) und halte mit break an\n",
             "hints": [
-              "Leg <code>erster_tag = nil</code> vor der Schleife an: Eine Variable, die erst in einem Block entsteht, ist nach dem Block wieder weg. In <code>(1..).each do |tag|</code> prüfst du, ob <code>(1..tag).sum</code> schon 100 erreicht; wenn ja, merk dir den Tag und verlass die Schleife mit <code>break</code>."
+              "Leg <code>erster_tag</code> vor der Schleife an und gib ihm <code>nil</code>: Eine Variable, die erst in einem Block entsteht, ist nach dem Block wieder weg. In der Schleife über den endlosen Bereich prüfst du, ob die Summe bis zu diesem Tag schon 100 erreicht; wenn ja, merk dir den Tag und verlass die Schleife mit <code>break</code>."
             ],
             "check": "erster_tag == 14 && code.include?(\"(1..)\") && code.include?(\"break\")",
             "hint": "<code>erster_tag = nil</code>, dann <code>(1..).each do |tag|</code>, darin <code>if (1..tag).sum &gt;= 100</code> → <code>erster_tag = tag</code> und <code>break</code>, dann zweimal <code>end</code>.",
@@ -5614,7 +5614,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Five: 7, 8, 9, 10 and 11. Two dots include the end, three leave it out, and at 12 the bakery's door is locked. <code>size</code> counts like <code>length</code>.</p><p>A range remembers only its start and its end, not everything in between. So a range of a million numbers is no bigger than <code>1..6</code>, and it still answers questions you know from arrays:</p>"
+            "html": "<p>Five: 7, 8, 9, 10 and 11. Two dots include the end, three leave it out, and at 12 the bakery's door is locked. <code>size</code> counts like <code>length</code>.</p><p>A range remembers only its start and its end, not everything in between. So a range of a million numbers (<code>1_000_000</code>: the <code>_</code> only makes it readable) is no bigger than <code>1..6</code>, and it still answers questions you know from arrays:</p>"
           },
           {
             "t": "c",
@@ -5654,7 +5654,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Day 9, with 512 strips. <code>first(5)</code> took only the first five numbers. Never ask an endless range for everything: <code>to_a</code> refuses with a <code>RangeError</code>, and an <code>each</code> without <code>break</code> never ends.</p><p>A range can also keep a value within limits. Chunky's energy bar goes from 0 to 100. It is at 80, and the bacon adds 45. What do you expect: 125?</p>"
+            "html": "<p>Day 9, with 512 strips. <code>2 ** day</code> is 2 to the power of <code>day</code>. <code>first(5)</code> took only the first five numbers. Never ask an endless range for everything: <code>to_a</code> refuses with a <code>RangeError</code>, and an <code>each</code> without <code>break</code> never ends.</p><p>A range can also keep a value within limits. Chunky's energy bar goes from 0 to 100. It is at 80, and the bacon adds 45. What do you expect: 125?</p>"
           },
           {
             "t": "c",
@@ -5691,7 +5691,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# first_day = ...   # the first day with 100 francs or more\n# walk through (1..) and stop with break\n",
             "hints": [
-              "Create <code>first_day = nil</code> before the loop: a variable that first appears inside a block is gone after the block. Inside <code>(1..).each do |day|</code>, check whether <code>(1..day).sum</code> has reached 100; if it has, remember the day and leave the loop with <code>break</code>."
+              "Create <code>first_day</code> before the loop and give it <code>nil</code>: a variable that first appears inside a block is gone after the block. In the loop over the endless range, check whether the sum up to that day has reached 100; if it has, remember the day and leave the loop with <code>break</code>."
             ],
             "check": "first_day == 14 && code.include?(\"(1..)\") && code.include?(\"break\")",
             "hint": "<code>first_day = nil</code>, then <code>(1..).each do |day|</code>, inside it <code>if (1..day).sum &gt;= 100</code> → <code>first_day = day</code> and <code>break</code>, then <code>end</code> twice.",
@@ -5713,7 +5713,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>5時間です。7、8、9、10、11です。点が2つなら終わりもふくみ、3つならふくみません。12時にはパン屋さんのドアはもう閉まっています。<code>size</code>は<code>length</code>と同じように数えます。</p><p>範囲がおぼえているのは始まりと終わりだけで、そのあいだの全部ではありません。だから、100万個の数の範囲も<code>1..6</code>より大きくはありません。それでも、配列でおなじみの質問に答えられます：</p>"
+            "html": "<p>5時間です。7、8、9、10、11です。点が2つなら終わりもふくみ、3つならふくみません。12時にはパン屋さんのドアはもう閉まっています。<code>size</code>は<code>length</code>と同じように数えます。</p><p>範囲がおぼえているのは始まりと終わりだけで、そのあいだの全部ではありません。だから、100万個の数の範囲（<code>1_000_000</code>の<code>_</code>は読みやすくするだけです）も<code>1..6</code>より大きくはありません。それでも、配列でおなじみの質問に答えられます：</p>"
           },
           {
             "t": "c",
@@ -5753,7 +5753,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>9日目で、512枚です。<code>first(5)</code>は最初の5つだけを取り出しました。終わりのない範囲に、全部をたのんではいけません。<code>to_a</code>は<code>RangeError</code>でことわりますし、<code>break</code>のない<code>each</code>はいつまでも終わりません。</p><p>範囲は、値を枠の中に収めることもできます。Chunkyの元気ゲージは0から100までです。いまは80で、ベーコンで45ふえます。125になると思いますか？</p>"
+            "html": "<p>9日目で、512枚です。<code>2 ** day</code>は2の<code>day</code>乗です。<code>first(5)</code>は最初の5つだけを取り出しました。終わりのない範囲に、全部をたのんではいけません。<code>to_a</code>は<code>RangeError</code>でことわりますし、<code>break</code>のない<code>each</code>はいつまでも終わりません。</p><p>範囲は、値を枠の中に収めることもできます。Chunkyの元気ゲージは0から100までです。いまは80で、ベーコンで45ふえます。125になると思いますか？</p>"
           },
           {
             "t": "c",
@@ -5790,7 +5790,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# first_day = ...   # はじめて100フラン以上になる日\n# (1..) をたどって、break で止める\n",
             "hints": [
-              "ループの前に<code>first_day = nil</code>を作っておこう。ブロックの中ではじめて作った変数は、ブロックが終わると消えてしまうんだ。<code>(1..).each do |day|</code>の中で<code>(1..day).sum</code>が100に届いたかを調べて、届いたらその日をおぼえて<code>break</code>で抜けよう。"
+              "ループの前に<code>first_day</code>を作って、<code>nil</code>を入れておこう。ブロックの中ではじめて作った変数は、ブロックが終わると消えてしまうんだ。終わりのない範囲をたどるループの中で、その日までの合計が100に届いたかを調べて、届いたらその日をおぼえて<code>break</code>で抜けよう。"
             ],
             "check": "first_day == 14 && code.include?(\"(1..)\") && code.include?(\"break\")",
             "hint": "<code>first_day = nil</code>、それから<code>(1..).each do |day|</code>、その中で<code>if (1..day).sum &gt;= 100</code>なら<code>first_day = day</code>と<code>break</code>、最後に<code>end</code>を2つだよ。",
@@ -5812,7 +5812,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cinq : 7, 8, 9, 10 et 11. Avec deux points, la fin fait partie de l’intervalle ; avec trois, non, et à 12 h la porte de la boulangerie est déjà fermée. <code>size</code> compte comme <code>length</code>.</p><p>Un intervalle ne retient que son début et sa fin, pas ce qu’il y a entre les deux. Un intervalle d’un million de nombres n’est donc pas plus gros que <code>1..6</code>, et il répond quand même aux questions que vous connaissez des arrays :</p>"
+            "html": "<p>Cinq : 7, 8, 9, 10 et 11. Avec deux points, la fin fait partie de l’intervalle ; avec trois, non, et à 12 h la porte de la boulangerie est déjà fermée. <code>size</code> compte comme <code>length</code>.</p><p>Un intervalle ne retient que son début et sa fin, pas ce qu’il y a entre les deux. Un intervalle d’un million de nombres (<code>1_000_000</code> : le <code>_</code> ne sert qu’à la lecture) n’est donc pas plus gros que <code>1..6</code>, et il répond quand même aux questions que vous connaissez des arrays :</p>"
           },
           {
             "t": "c",
@@ -5852,7 +5852,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le jour 9, avec 512 tranches. <code>first(5)</code> n’a pris que les cinq premiers nombres. Ne demandez jamais tout à un intervalle infini : <code>to_a</code> refuse avec une <code>RangeError</code>, et un <code>each</code> sans <code>break</code> ne finit jamais.</p><p>Un intervalle peut aussi maintenir une valeur dans des limites. La barre d’énergie de Chunky va de 0 à 100. Elle est à 80, et le bacon en apporte 45. Qu’attendez-vous : 125 ?</p>"
+            "html": "<p>Le jour 9, avec 512 tranches. <code>2 ** day</code>, c’est 2 puissance <code>day</code>. <code>first(5)</code> n’a pris que les cinq premiers nombres. Ne demandez jamais tout à un intervalle infini : <code>to_a</code> refuse avec une <code>RangeError</code>, et un <code>each</code> sans <code>break</code> ne finit jamais.</p><p>Un intervalle peut aussi maintenir une valeur dans des limites. La barre d’énergie de Chunky va de 0 à 100. Elle est à 80, et le bacon en apporte 45. Qu’attendez-vous : 125 ?</p>"
           },
           {
             "t": "c",
@@ -5889,7 +5889,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# first_day = ...   # le premier jour avec 100 francs ou plus\n# parcourez (1..) et arrêtez avec break\n",
             "hints": [
-              "Créez <code>first_day = nil</code> avant la boucle : une variable qui naît dans un bloc disparaît après le bloc. Dans <code>(1..).each do |day|</code>, vérifiez si <code>(1..day).sum</code> a atteint 100 ; si oui, retenez le jour et quittez la boucle avec <code>break</code>."
+              "Créez <code>first_day</code> avant la boucle et donnez-lui <code>nil</code> : une variable qui naît dans un bloc disparaît après le bloc. Dans la boucle sur l’intervalle infini, vérifiez si la somme jusqu’à ce jour a atteint 100 ; si oui, retenez le jour et quittez la boucle avec <code>break</code>."
             ],
             "check": "first_day == 14 && code.include?(\"(1..)\") && code.include?(\"break\")",
             "hint": "<code>first_day = nil</code>, puis <code>(1..).each do |day|</code>, dedans <code>if (1..day).sum &gt;= 100</code> → <code>first_day = day</code> et <code>break</code>, puis deux fois <code>end</code>.",
@@ -5911,7 +5911,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cinque: 7, 8, 9, 10 e 11. Con due punti la fine fa parte dell'intervallo, con tre no, e alle 12 la porta della panetteria è già chiusa. <code>size</code> conta come <code>length</code>.</p><p>Un intervallo ricorda solo il suo inizio e la sua fine, non quello che c'è in mezzo. Perciò un intervallo di un milione di numeri non è più grande di <code>1..6</code>, eppure risponde alle domande che conosci dagli array:</p>"
+            "html": "<p>Cinque: 7, 8, 9, 10 e 11. Con due punti la fine fa parte dell'intervallo, con tre no, e alle 12 la porta della panetteria è già chiusa. <code>size</code> conta come <code>length</code>.</p><p>Un intervallo ricorda solo il suo inizio e la sua fine, non quello che c'è in mezzo. Perciò un intervallo di un milione di numeri (<code>1_000_000</code>: il <code>_</code> serve solo a leggerlo meglio) non è più grande di <code>1..6</code>, eppure risponde alle domande che conosci dagli array:</p>"
           },
           {
             "t": "c",
@@ -5951,7 +5951,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il giorno 9, con 512 fette. <code>first(5)</code> ha preso solo i primi cinque numeri. Non chiedere mai tutto a un intervallo infinito: <code>to_a</code> si rifiuta con un <code>RangeError</code>, e un <code>each</code> senza <code>break</code> non finisce mai.</p><p>Un intervallo sa anche tenere un valore entro dei limiti. La barra dell'energia di Chunky va da 0 a 100. È a 80, e il bacon ne aggiunge 45. Che cosa ti aspetti: 125?</p>"
+            "html": "<p>Il giorno 9, con 512 fette. <code>2 ** day</code> è 2 elevato a <code>day</code>. <code>first(5)</code> ha preso solo i primi cinque numeri. Non chiedere mai tutto a un intervallo infinito: <code>to_a</code> si rifiuta con un <code>RangeError</code>, e un <code>each</code> senza <code>break</code> non finisce mai.</p><p>Un intervallo sa anche tenere un valore entro dei limiti. La barra dell'energia di Chunky va da 0 a 100. È a 80, e il bacon ne aggiunge 45. Che cosa ti aspetti: 125?</p>"
           },
           {
             "t": "c",
@@ -5988,7 +5988,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# first_day = ...   # il primo giorno con 100 franchi o più\n# percorri (1..) e fermati con break\n",
             "hints": [
-              "Crea <code>first_day = nil</code> prima del ciclo: una variabile che nasce dentro un blocco sparisce dopo il blocco. Dentro <code>(1..).each do |day|</code> controlla se <code>(1..day).sum</code> ha raggiunto 100; se sì, ricordati il giorno ed esci dal ciclo con <code>break</code>."
+              "Crea <code>first_day</code> prima del ciclo e dagli <code>nil</code>: una variabile che nasce dentro un blocco sparisce dopo il blocco. Nel ciclo sull'intervallo infinito controlla se la somma fino a quel giorno ha raggiunto 100; se sì, ricordati il giorno ed esci dal ciclo con <code>break</code>."
             ],
             "check": "first_day == 14 && code.include?(\"(1..)\") && code.include?(\"break\")",
             "hint": "<code>first_day = nil</code>, poi <code>(1..).each do |day|</code>, dentro <code>if (1..day).sum &gt;= 100</code> → <code>first_day = day</code> e <code>break</code>, poi due volte <code>end</code>.",
@@ -6430,7 +6430,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Chunky\"</code>. Die geschweiften Klammern bauen einen <strong>Hash</strong>: Paare aus einem <strong>Schlüssel</strong> und einem Wert, und die eckigen Klammern schlagen den Wert zu einem Schlüssel nach. Achte auf den Doppelpunkt: In den geschweiften Klammern steht er hinter dem Schlüssel (<code>name:</code>), sonst überall davor (<code>:name</code>). Ein Name mit Doppelpunkt davor heisst <strong>Symbol</strong> (Lektion {{nr:symbole}}).</p><p>Probier <code>tier[:essen]</code> und dann einen Schlüssel, den es nicht gibt: Du bekommst <code>nil</code>.</p><p>Die nächste Zelle fügt ein Paar hinzu, ersetzt einen Wert und geht den Hash mit <code>each</code> durch. Wie viele Zeilen erwartest du?</p>"
+            "html": "<p><code>\"Chunky\"</code>. Die geschweiften Klammern bauen einen <strong>Hash</strong>: Paare aus einem <strong>Schlüssel</strong> und einem Wert, und die eckigen Klammern schlagen den Wert zu einem Schlüssel nach. Achte auf den Doppelpunkt: In den geschweiften Klammern steht er hinter dem Schlüssel (<code>name:</code>), sonst überall davor (<code>:name</code>). Ein Name mit Doppelpunkt davor heisst <strong>Symbol</strong> (Lektion {{nr:symbole}}). Probier <code>tier[:essen]</code> und dann einen Schlüssel, den es nicht gibt: Du bekommst <code>nil</code>.</p><p>Die nächste Zelle fügt ein Paar hinzu, ersetzt einen Wert und geht den Hash mit <code>each</code> durch. Wie viele Zeilen erwartest du?</p>"
           },
           {
             "t": "c",
@@ -6517,7 +6517,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Chunky\"</code>. Curly braces make a <strong>hash</strong>: pairs of a <strong>key</strong> and a value, and square brackets look a value up by its key. Mind the colon: inside the braces it follows the key (<code>name:</code>), elsewhere it leads (<code>:name</code>). A name with a colon in front is a <strong>symbol</strong> (lesson {{nr:symbole}}).</p><p>Try <code>animal[:food]</code>. A key that doesn't exist gives <code>nil</code>.</p><p>The next cell adds a pair, replaces a value and walks through the hash with <code>each</code>. How many lines do you expect?</p>"
+            "html": "<p><code>\"Chunky\"</code>. Curly braces make a <strong>hash</strong>: pairs of a <strong>key</strong> and a value, and square brackets look a value up by its key. Mind the colon: inside the braces it follows the key (<code>name:</code>), elsewhere it leads (<code>:name</code>). A name with a colon in front is a <strong>symbol</strong> (lesson {{nr:symbole}}). Try <code>animal[:food]</code>. A key that doesn't exist gives <code>nil</code>.</p><p>The next cell adds a pair, replaces a value and walks through the hash with <code>each</code>. How many lines do you expect?</p>"
           },
           {
             "t": "c",
@@ -6604,7 +6604,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Chunky\"</code>です。波かっこで作ったのは<strong>ハッシュ</strong>で、<strong>キー</strong>と値の組が入っています。角かっこは、キーから値を引きます。コロンの位置に気をつけましょう。波かっこの中ではキーのうしろ（<code>name:</code>）、それ以外では前（<code>:name</code>）です。コロンが前についた名前を<strong>シンボル</strong>といいます（レッスン{{nr:symbole}}）。</p><p><code>animal[:food]</code>も試してみましょう。存在しないキーを指定すると、<code>nil</code>が返ってきます。</p><p>次のセルは組を1つ加え、値を1つ置きかえ、<code>each</code>でハッシュをたどります。何行出ると思いますか？</p>"
+            "html": "<p><code>\"Chunky\"</code>です。波かっこで作ったのは<strong>ハッシュ</strong>で、<strong>キー</strong>と値の組が入っています。角かっこは、キーから値を引きます。コロンの位置に気をつけましょう。波かっこの中ではキーのうしろ（<code>name:</code>）、それ以外では前（<code>:name</code>）です。コロンが前についた名前を<strong>シンボル</strong>といいます（レッスン{{nr:symbole}}）。<code>animal[:food]</code>も試してみましょう。存在しないキーを指定すると、<code>nil</code>が返ってきます。</p><p>次のセルは組を1つ加え、値を1つ置きかえ、<code>each</code>でハッシュをたどります。何行出ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -6691,7 +6691,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Chunky\"</code>. Les accolades créent un <strong>hash</strong> : des paires faites d’une <strong>clé</strong> et d’une valeur, et les crochets retrouvent une valeur à partir de sa clé. Regardez bien les deux-points : entre les accolades, ils suivent la clé (<code>name:</code>) ; partout ailleurs, ils la précèdent (<code>:name</code>). Un nom précédé de deux-points s’appelle un <strong>symbole</strong> (leçon {{nr:symbole}}).</p><p>Essayez <code>animal[:food]</code>, puis une clé qui n’existe pas : vous obtenez <code>nil</code>.</p><p>La cellule suivante ajoute une paire, remplace une valeur et parcourt le hash avec <code>each</code>. Combien de lignes attendez-vous ?</p>"
+            "html": "<p><code>\"Chunky\"</code>. Les accolades créent un <strong>hash</strong> : des paires faites d’une <strong>clé</strong> et d’une valeur, et les crochets retrouvent une valeur à partir de sa clé. Regardez bien les deux-points : entre les accolades, ils suivent la clé (<code>name:</code>) ; partout ailleurs, ils la précèdent (<code>:name</code>). Un nom précédé de deux-points s’appelle un <strong>symbole</strong> (leçon {{nr:symbole}}). Essayez <code>animal[:food]</code>, puis une clé qui n’existe pas : vous obtenez <code>nil</code>.</p><p>La cellule suivante ajoute une paire, remplace une valeur et parcourt le hash avec <code>each</code>. Combien de lignes attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -6778,7 +6778,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Chunky\"</code>. Le parentesi graffe creano un <strong>hash</strong>: coppie fatte di una <strong>chiave</strong> e di un valore, e le parentesi quadre cercano un valore a partire dalla sua chiave. Occhio ai due punti: dentro le graffe stanno dopo la chiave (<code>name:</code>), in ogni altro posto davanti (<code>:name</code>). Un nome con i due punti davanti si chiama <strong>simbolo</strong> (lezione {{nr:symbole}}).</p><p>Prova <code>animal[:food]</code>, poi una chiave che non esiste: ottieni <code>nil</code>.</p><p>La prossima cella aggiunge una coppia, sostituisce un valore e percorre l'hash con <code>each</code>. Quante righe ti aspetti?</p>"
+            "html": "<p><code>\"Chunky\"</code>. Le parentesi graffe creano un <strong>hash</strong>: coppie fatte di una <strong>chiave</strong> e di un valore, e le parentesi quadre cercano un valore a partire dalla sua chiave. Occhio ai due punti: dentro le graffe stanno dopo la chiave (<code>name:</code>), in ogni altro posto davanti (<code>:name</code>). Un nome con i due punti davanti si chiama <strong>simbolo</strong> (lezione {{nr:symbole}}). Prova <code>animal[:food]</code>, poi una chiave che non esiste: ottieni <code>nil</code>.</p><p>La prossima cella aggiunge una coppia, sostituisce un valore e percorre l'hash con <code>each</code>. Quante righe ti aspetti?</p>"
           },
           {
             "t": "c",

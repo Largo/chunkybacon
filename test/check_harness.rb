@@ -463,12 +463,14 @@ SOLUTIONS = {
              # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
              %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
              %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
-             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" })],
+             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" }),
+             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend)],
     "en" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
              # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
              %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
              %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
-             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" })]
+             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" }),
+             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend)]
   },
   "arrays" => {
     "de" => [%(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nputs fruehstueck.sort.join(", ")), %(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nfruehstueck.sort.join(", "))],
@@ -506,10 +508,10 @@ SOLUTIONS = {
     "de" => ["5.downto(1) do |zeile|\n  puts \"#\" * zeile\nend",
              "puts (1..5).to_a.reverse.map { |n| \"#\" * n }",
              # "use a loop": while and for count too (lesson schleifen)
-             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"],
+             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "n = 5\nuntil n == 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"],
     "en" => ["5.downto(1) do |row|\n  puts \"#\" * row\nend",
              "puts (1..5).to_a.reverse.map { |n| \"#\" * n }",
-             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"]
+             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "n = 5\nuntil n == 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"]
   },
   "geheimschrift" => {
     "de" => ["def caesar(text, schluessel)\n  text.chars.map { |z| verschieben(z, schluessel) }.join\nend\n\ncaesar(\"hallo, fuchs!\", 1)",
@@ -816,7 +818,8 @@ end
 puts grade)]
   },
   "schleifen#bonus" => {
-    "de" => [%((1..15).each do |i|
+    "de" => [%(15.times.map { |i| n = i + 1; n % 15 == 0 ? "Speck-Ei" : n % 3 == 0 ? "Speck" : n % 5 == 0 ? "Ei" : n }.join("\n")),
+             %((1..15).each do |i|
   if i % 15 == 0
     puts "Speck-Ei"
   elsif i % 3 == 0
@@ -834,7 +837,8 @@ end),
   wort += "Ei" if i % 5 == 0
   puts(wort == "" ? i : wort)
 end)],
-    "en" => [%((1..15).each do |i|
+    "en" => [%(15.times.map { |i| n = i + 1; n % 15 == 0 ? "bacon-egg" : n % 3 == 0 ? "bacon" : n % 5 == 0 ? "egg" : n }.join("\n")),
+             %((1..15).each do |i|
   if i % 15 == 0
     puts "bacon-egg"
   elsif i % 3 == 0
