@@ -840,12 +840,69 @@ class AppTest < Minitest::Test
     assert_equal ["pdf"], find_all("#lessonNav a").map { |a| a.attrs["data-id"] }
     type_search("xyz")
     assert_equal "Keine Lektion passt.", find("#lessonNav .nav-none").text
-    type_search("regex")
-    assert JS.fire(byid("navSearch").wrap, "keydown", "key" => "Enter")
-    assert_equal "tl-parsing", find("#lessonNav a.active").attrs["data-id"]
     assert JS.fire(byid("navSearch").wrap, "keydown", "key" => "Escape")
     assert_equal "", byid("navSearch").props["value"]
     assert_equal lesson_count, find_all("#lessonNav a").length
+    refute JS.fire(byid("navSearch").wrap, "keydown", "key" => "Escape"), "nothing to empty: Escape is the page's"
+  end
+
+  # Enter opens the first lesson found, and the search is over: the field
+  # is empty and the index whole again, the lesson marked in it
+  def test_enter_in_the_search_opens_the_first_hit_and_shows_the_whole_index_again
+    start
+    type_search("regex")
+    assert JS.fire(byid("navSearch").wrap, "keydown", "key" => "Enter")
+    assert_equal "tl-parsing", find("#lessonNav a.active").attrs["data-id"]
+    assert_equal "", byid("navSearch").props["value"]
+    assert_equal lesson_count, find_all("#lessonNav a").length
+    type_search("zzzz")
+    assert JS.fire(byid("navSearch").wrap, "keydown", "key" => "Enter")
+    assert_equal "zzzz", byid("navSearch").props["value"], "nothing found: the search stays"
+    type_search("")
+    assert_equal "tl-parsing", find("#lessonNav a.active").attrs["data-id"]
+  end
+
+  # what a Japanese keyboard types: full-width letters are plain ones
+  # (NFKC through the bridge), in the needle and in the titles
+  def test_search_takes_full_width_letters_for_plain_ones
+    start
+    type_search("Ｒａｉｌｓ")
+    wide = find_all("#lessonNav a").map { |a| a.attrs["data-id"] }
+    type_search("rails")
+    assert_operator wide.length, :>=, 4
+    assert_equal find_all("#lessonNav a").map { |a| a.attrs["data-id"] }, wide
+    byid("langSelect").props["value"] = "ja"
+    JS.fire(byid("langSelect").wrap, "change")
+    # the Japanese titles have full-width signs of their own: "文字列：テキストを扱う"
+    type_search("文字列：")
+    assert_includes find_all("#lessonNav a").map { |a| a.attrs["data-id"] }, "strings"
+    type_search("文字列:")
+    assert_includes find_all("#lessonNav a").map { |a| a.attrs["data-id"] }, "strings"
+    # each text crosses the bridge once, however often the index is drawn
+    asked = calls("plain").map { |c| c[1] }
+    assert_equal asked.uniq, asked
+  end
+
+  def test_the_toggle_is_named_and_labelled_in_the_page_s_language
+    start
+    assert_equal "Lektionen ein- und ausblenden", toggle.attrs["aria-label"]
+    assert_equal "Lektionen", byid("sidebarToggleLabel").text
+    assert_equal "true", byid("sidebarToggleLabel").attrs["aria-hidden"], "the name has it already"
+    switch_to_english
+    assert_equal "Show or hide the lessons", toggle.attrs["aria-label"]
+    assert_equal "Lessons", byid("sidebarToggleLabel").text
+    # the visible word is part of the name (WCAG 2.5.3), in every language
+    ui = window.props["LESSONS"]["ui"]
+    ui.each { |lang, strings| assert_includes strings["navToggle"].downcase, strings["navTitle"].downcase, lang }
+  end
+
+  def test_a_finished_lesson_says_so_to_a_screen_reader
+    start(storage: { "chunky_done" => '["hallo"]' })
+    assert_equal "1Hallo, Welt! (fertig)", find('#lessonNav a[data-id="hallo"]').text
+    assert_equal "sr-only", find('#lessonNav a[data-id="hallo"] .sr-only').attrs["class"]
+    assert_nil find('#lessonNav a[data-id="rechnen"] .sr-only')
+    switch_to_english
+    assert_equal "1Hello, World! (done)", find('#lessonNav a[data-id="hallo"]').text
   end
 
   # ---------- the pager below a lesson, "/" ----------

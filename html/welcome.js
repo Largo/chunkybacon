@@ -93,10 +93,14 @@
     });
   }
 
+  // a finished lesson's tick is CSS: a screen reader hears "(done)" after
+  // the name, as in the course's index (shell/view.rb, nav_link)
   function lessonHtml(at, done) {
     var id = index.ids[at];
-    return '<li><a href="learn#' + escape(id) + '"' + (done.indexOf(id) >= 0 ? ' class="done"' : "") + ">" +
-      '<span class="num">' + (at + 1) + '</span><span class="name">' + escape(index.titles[lang()][at]) + "</span></a></li>";
+    var finished = done.indexOf(id) >= 0;
+    return '<li><a href="learn#' + escape(id) + '"' + (finished ? ' class="done"' : "") + ">" +
+      '<span class="num">' + (at + 1) + '</span><span class="name">' + escape(index.titles[lang()][at]) + "</span>" +
+      (finished ? '<span class="sr-only"> (' + escape(ui("navLessonDone")) + ")</span>" : "") + "</a></li>";
   }
 
   // the parts of the course, folded; one that was open stays open

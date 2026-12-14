@@ -15,12 +15,17 @@ module ChunkyShell
     # +query+: what the search field holds; only the lessons it matches show,
     #   in open groups, or +none+ when there are none
     # +done_text+: "%d of %d done", for the head's count
-    def self.nav_html(course, lang, active_id, done, prefix = "#", closed = [], query = "", none = "", done_text = "%d/%d")
-      needle = query.to_s.strip.downcase
+    # +done_word+: "done", what a screen reader hears after a finished
+    #   lesson's name (the tick is CSS); nil: nothing
+    # +plain+: folds a text for comparing (App#plain: lower case, full-width
+    #   letters as plain ones); nil: lower case only
+    def self.nav_html(course, lang, active_id, done, prefix = "#", closed = [], query = "", none = "", done_text = "%d/%d",
+                      done_word = nil, plain = nil)
+      needle = nav_plain(query.to_s.strip, plain)
       html = "".dup
       nav_groups(course, lang).each do |group|
         key, name, indexes = group
-        shown = needle == "" ? indexes : indexes.select { |idx| nav_match?(course, idx, lang, name, needle) }
+        shown = needle == "" ? indexes : indexes.select { |idx| nav_match?(course, idx, lang, name, needle, plain) }
         next if shown.empty?
 
         finished = indexes.select { |idx| done.include?(course.id(idx)) }.length
@@ -37,7 +42,7 @@ module ChunkyShell
           html << %(<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>)
         end
         html << %(<div class="nav-group-items" id="nav-#{key}">)
-        shown.each { |idx| html << nav_link(course, idx, lang, active_id, done, prefix) }
+        shown.each { |idx| html << nav_link(course, idx, lang, active_id, done, prefix, done_word) }
         html << "</div></section>"
       end
       html << %(<p class="nav-none">#{escape_html(none)}</p>) if html == ""
@@ -55,13 +60,19 @@ module ChunkyShell
       groups
     end
 
-    def self.nav_match?(course, idx, lang, section, needle)
-      course.numbered_title(idx, lang).downcase.include?(needle) || section.to_s.downcase.include?(needle)
+    # +needle+ is folded already (nav_html)
+    def self.nav_match?(course, idx, lang, section, needle, plain = nil)
+      nav_plain(course.numbered_title(idx, lang), plain).include?(needle) || nav_plain(section.to_s, plain).include?(needle)
+    end
+
+    def self.nav_plain(text, plain)
+      plain ? plain.call(text) : text.downcase
     end
 
     # "Gems installieren" as row 13: the number in a badge,
-    # which turns into a tick once the lesson is done
-    def self.nav_link(course, idx, lang, active_id, done, prefix)
+    # which turns into a tick once the lesson is done - and, the tick being
+    # CSS, into +done_word+ for a screen reader: "1 Hello, World! (done)"
+    def self.nav_link(course, idx, lang, active_id, done, prefix, done_word = nil)
       id = course.id(idx)
       number = (idx + 1).to_s
       name = course.title(idx, lang)
@@ -69,8 +80,9 @@ module ChunkyShell
       classes << "active" if id == active_id
       classes << "done" if done.include?(id)
       current = id == active_id ? ' aria-current="page"' : ""
+      said = done_word && done.include?(id) ? %(<span class="sr-only"> (#{escape_html(done_word)})</span>) : ""
       %(<a class="#{classes.join(' ')}" href="#{link(prefix, lang, id)}" data-id="#{id}"#{current}>) +
-        %(<span class="num">#{number}</span><span class="name">#{escape_html(name)}</span></a>)
+        %(<span class="num">#{number}</span><span class="name">#{escape_html(name)}</span>#{said}</a>)
     end
 
     # Below a lesson: the lesson before and the one after, by name, and a

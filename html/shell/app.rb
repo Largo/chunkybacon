@@ -48,6 +48,7 @@ module ChunkyShell
       @hints_shown = {}     # per exercise cell: how many hints are out (reveal_hint)
       @nav_closed = Store.get(NAV_CLOSED_KEY, "").split(",")
       @nav_query = ""       # the index's search field
+      @plain = {}           # texts folded for the search (plain)
       @cell_numbers = {}    # cell index => its number among the code cells
       @refocus = nil        # the cell whose Run button had the keyboard focus
       @refocus_step = false # ... after ⏯: the focus goes to the stepper
@@ -197,7 +198,10 @@ module ChunkyShell
       render_nav
     end
 
-    # Escape empties the field, Enter opens the first lesson that matches
+    # Escape empties the field, Enter opens the first lesson that matches -
+    # and the search has done its work: the field is empty again and the
+    # index whole, with the lesson just opened marked in it (the landing
+    # page's finder leaves for the course at this point).
     def search_key(event)
       key = event.key
       if key == "Escape" && @nav_query != ""
@@ -207,8 +211,21 @@ module ChunkyShell
       elsif key == "Enter"
         event.preventDefault
         first = JSG.d.querySelector("#lessonNav a")
-        select_lesson(first.getAttribute("data-id")) unless first.nil?
+        return if first.nil?
+
+        el("navSearch").value = ""
+        @nav_query = ""
+        select_lesson(first.getAttribute("data-id"))
       end
+    end
+
+    # A text as the search compares it: lower case, and full-width letters
+    # as plain ones - "Ｒａｉｌｓ" from a Japanese keyboard finds "Rails", as
+    # in the landing page's finder (welcome.js, plain). JavaScript's NFKC
+    # through the bridge: PicoRuby has no String#unicode_normalize. Each
+    # text crosses once (the titles at the first search in a language).
+    def plain(text)
+      @plain[text] ||= @bridge.plain(text).to_s
     end
 
     # ---------- the sidebar ----------
@@ -417,8 +434,10 @@ module ChunkyShell
     def render_nav
       active = workshop? ? nil : current_lesson_id
       done = Store.done_ids
+      fold = @nav_query.strip == "" ? nil : lambda { |text| plain(text) }
       el("lessonNav").innerHTML = View.nav_html(@course, @lang, active, done, @router,
-                                                @nav_closed, @nav_query, ui.navNone, ui.navDone)
+                                                @nav_closed, @nav_query, ui.navNone, ui.navDone,
+                                                ui.navLessonDone, fold)
       # the head: how far the whole course is
       finished = @course.ids.select { |id| done.include?(id) }.length
       el("navTitle").textContent = ui.navTitle
@@ -432,6 +451,8 @@ module ChunkyShell
       toggle = el("sidebarToggle")
       toggle.setAttribute("title", ui.navToggle)
       toggle.setAttribute("aria-label", ui.navToggle)
+      # on a phone the icon alone says little: "Lessons" below it (app.css)
+      el("sidebarToggleLabel").textContent = ui.navTitle
       el("sidebar").setAttribute("aria-label", ui.navTitle)
       link = el("workshopLink")
       link.textContent = ui.workshopNav

@@ -358,6 +358,9 @@ body.sidebar-closed .sidebar { display: none; }
   stroke: currentColor;
   stroke-width: 1.6;
 }
+/* "Lessons" below the icon: on a phone only (below), where the index is
+   out of sight and the icon is all there is of it */
+.sidebar-toggle-label { display: none; }
 /* on the squared paper it needs an edge of its own */
 body.sidebar-closed .sidebar-toggle { top: 1.6rem; background: var(--paper); border-color: var(--ink); }
 body.sidebar-closed .sidebar-toggle:hover { background: var(--fat); }
@@ -2824,6 +2827,32 @@ footer a { color: var(--bakelite); }
   .sidebar-toggle:hover, body.sidebar-closed .sidebar-toggle:hover { background: #2c323c; }
   body.sidebar-open .sidebar-toggle { color: var(--ink); }
   body.sidebar-open .sidebar-toggle:hover { background: var(--fat); }
+  /* The drawer put away: the icon says what it opens, in the 3.5rem the
+     masthead leaves it (320px wide included; a longer word is cut with an
+     ellipsis, the button's name has it in full). Out, the drawer's own
+     "Lessons" stands right beside the icon. */
+  body:not(.sidebar-open) .sidebar-toggle {
+    top: 0.45rem;
+    left: 0.2rem;
+    width: 3.2rem;
+    height: 2.9rem;
+    align-content: center;
+    row-gap: 0.2rem;
+    /* the masthead's own colour: no seam on it - and once the page is
+       scrolled and the masthead gone, the button (fixed) is still a button,
+       not a pale icon lying over the lesson's first words */
+    background: var(--cap);
+  }
+  body:not(.sidebar-open) .sidebar-toggle:hover { background: #2c323c; }
+  body:not(.sidebar-open) .sidebar-toggle-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 700 0.6rem/1.1 var(--font-display);
+    letter-spacing: 0.01em;
+  }
   /* visibility follows the slide, so a closed drawer leaves the tab order
      instead of taking the keyboard somewhere nobody can see */
   .sidebar,

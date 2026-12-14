@@ -16,7 +16,7 @@ HTML = File.expand_path("../html", __dir__)
 LESSONS = File.join(HTML, "lessons.js")
 OUT = File.join(HTML, "lesson-index.js")
 # the ui strings that come along (lessons.js "ui")
-UI_KEYS = %w[navSearch navNone navDone navFound].freeze
+UI_KEYS = %w[navSearch navNone navDone navFound navLessonDone].freeze
 
 # lessons.js is window.LESSONS_JSON = JSON.stringify({...}) around plain
 # JSON (server/course.rb reads it the same way)

@@ -24,6 +24,34 @@
       window.addEventListener("hashchange", onward);
     })();
   </script>
+  <script>
+    // The reader's language before the first paint: the page arrives in
+    // German (what a search engine and a browser without JavaScript read),
+    // and pages.js - deferred, so it runs after the first paint - would swap
+    // the text under an English, Japanese, French or Italian reader's eyes
+    // and move everything below it. Nothing is hidden meanwhile; this only
+    // sets <html lang>, which assets/pages.css shows the texts by. The same
+    // choice as pages.js (pick), which runs again and has the last word:
+    // ?lang=, else the course's stored choice, else the browser's languages.
+    (function () {
+      var LANGS = ["de", "en", "ja", "fr", "it"];
+      var want = null;
+      try { want = new URLSearchParams(location.search).get("lang"); } catch (e) { /* an old browser: pages.js */ }
+      if (!want) try { want = (window.localStorage.getItem("chunky_lang") || "").replace(/"/g, ""); } catch (e) { /* no storage */ }
+      if (want) {
+        want = want.slice(0, 2).toLowerCase();
+        if (LANGS.indexOf(want) < 0) want = "de";
+      } else {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "de"];
+        want = "de";
+        for (var i = 0; i < list.length; i++) {
+          var code = String(list[i]).slice(0, 2).toLowerCase();
+          if (LANGS.indexOf(code) >= 0) { want = code; break; }
+        }
+      }
+      document.documentElement.lang = want;
+    })();
+  </script>
   <title data-de="Ruby lernen im Browser – Let&#39;s Ruby" data-en="Learn Ruby in your browser – Let&#39;s Ruby" data-ja="ブラウザでRubyを学ぶ – Let&#39;s Ruby" data-fr="Apprendre Ruby dans votre navigateur – Let&#39;s Ruby" data-it="Imparare Ruby nel browser – Let&#39;s Ruby">Ruby lernen im Browser – Let&#39;s Ruby</title>
   <meta name="description" content="Interaktiver Ruby-Kurs im Browser: 143 Lektionen von den Grundlagen bis Rails, auf Deutsch, Englisch, Japanisch, Französisch und Italienisch. Kein Setup, kein Konto, kein Tracking.">
   <meta name="author" content="Andi Idogawa">
@@ -44,6 +72,12 @@
        and a plain-text overview; the standard way in is /.well-known/ai-catalog.json -->
   <link rel="alternate" type="application/mcp-server-card+json" href="https://letsruby.com/api/mcp/server-card" title="Let's Ruby MCP server">
   <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+  <!-- the two fonts of the first screen, fetched along with the style sheets
+       and not after them: the headline and the lead are set in them from the
+       first paint on most connections, and do not wrap anew (and push the
+       page down) when a font arrives late. fonts.css names the same files. -->
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/pages.css">
   <!-- the table of contents (tools/build_lesson_index.rb), for "Continue"
@@ -184,16 +218,6 @@
           <p data-l="it">Da <code>puts</code> ad array, hash, metodi e classi, fino a Sinatra, Rails e ActiveRecord. Per chi parte da zero, senza conoscenze pregresse.</p>
           <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
         </a>
-        <a class="card main link" href="learn#tl-collections">
-          <div class="count"><span data-l="de">23 Lektionen</span><span data-l="en">23 lessons</span><span data-l="ja">23レッスン</span><span data-l="fr">23 leçons</span><span data-l="it">23 lezioni</span></div>
-          <h3><span data-l="de">Aufbaukurs: timelog</span><span data-l="en">Advanced: timelog</span><span data-l="ja">応用コース：timelog</span><span data-l="fr">Cours avancé : timelog</span><span data-l="it">Corso avanzato: timelog</span></h3>
-          <p data-l="de">Ein durchgehendes Projekt, eine Zeiterfassung: Parsing, Tests, Fehlerbehandlung, CLI, Pattern Matching, Metaprogrammierung, DSLs und eine Web-Oberfläche als Abschluss.</p>
-          <p data-l="en">One project all the way through, a time tracker: parsing, tests, error handling, a CLI, pattern matching, metaprogramming, DSLs and a web front end to finish.</p>
-          <p data-l="ja">ひとつのプロジェクト（作業時間の記録ツール）を最後まで作ります。パース、テスト、エラー処理、CLI、パターンマッチ、メタプログラミング、DSL、そして仕上げにWeb画面。</p>
-          <p data-l="fr">Un seul projet du début à la fin, un outil de suivi du temps : parsing, tests, gestion des erreurs, une CLI, pattern matching, métaprogrammation, DSL et, pour finir, une interface web.</p>
-          <p data-l="it">Un unico progetto dall'inizio alla fine, un programma per registrare le ore di lavoro: parsing, test, gestione degli errori, una CLI, pattern matching, metaprogrammazione, DSL e, per finire, un'interfaccia web.</p>
-          <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
-        </a>
         <a class="card lab link" href="learn#three">
           <div class="count"><span data-l="de">33 Labs</span><span data-l="en">33 labs</span><span data-l="ja">33ラボ</span><span data-l="fr">33 labs</span><span data-l="it">33 lab</span></div>
           <h3><span data-l="de">Ausflüge</span><span data-l="en">Side trips</span><span data-l="ja">寄り道</span><span data-l="fr">Excursions</span><span data-l="it">Escursioni</span></h3>
@@ -222,6 +246,16 @@
           <p data-l="ja">RubyLLMでチャット、ツール、エージェント、構造化出力、テスト、RAG。ブラウザで動く小さな練習用モデルChunky Miniを使うので、APIキーは不要です。</p>
           <p data-l="fr">Chats, outils, agents, réponses structurées, tests et RAG avec RubyLLM – avec Chunky Mini, un petit modèle d'entraînement dans le navigateur. Aucune clé d'API nécessaire.</p>
           <p data-l="it">Chat, tool, agenti, output strutturato, test e RAG con RubyLLM – con Chunky Mini, un piccolo modello di prova nel browser. Nessuna chiave API necessaria.</p>
+          <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
+        </a>
+        <a class="card main link" href="learn#tl-collections">
+          <div class="count"><span data-l="de">23 Lektionen</span><span data-l="en">23 lessons</span><span data-l="ja">23レッスン</span><span data-l="fr">23 leçons</span><span data-l="it">23 lezioni</span></div>
+          <h3><span data-l="de">Aufbaukurs: timelog</span><span data-l="en">Advanced: timelog</span><span data-l="ja">応用コース：timelog</span><span data-l="fr">Cours avancé : timelog</span><span data-l="it">Corso avanzato: timelog</span></h3>
+          <p data-l="de">Ein durchgehendes Projekt, eine Zeiterfassung: Parsing, Tests, Fehlerbehandlung, CLI, Pattern Matching, Metaprogrammierung, DSLs und eine Web-Oberfläche als Abschluss.</p>
+          <p data-l="en">One project all the way through, a time tracker: parsing, tests, error handling, a CLI, pattern matching, metaprogramming, DSLs and a web front end to finish.</p>
+          <p data-l="ja">ひとつのプロジェクト（作業時間の記録ツール）を最後まで作ります。パース、テスト、エラー処理、CLI、パターンマッチ、メタプログラミング、DSL、そして仕上げにWeb画面。</p>
+          <p data-l="fr">Un seul projet du début à la fin, un outil de suivi du temps : parsing, tests, gestion des erreurs, une CLI, pattern matching, métaprogrammation, DSL et, pour finir, une interface web.</p>
+          <p data-l="it">Un unico progetto dall'inizio alla fine, un programma per registrare le ore di lavoro: parsing, test, gestione degli errori, una CLI, pattern matching, metaprogrammazione, DSL e, per finire, un'interfaccia web.</p>
           <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
         </a>
         <a class="card lab link" href="learn#mikro-parser">

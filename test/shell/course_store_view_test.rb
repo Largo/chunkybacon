@@ -211,6 +211,23 @@ end
     assert_equal %(<p class="nav-none">keine</p>), ChunkyShell::View.nav_html(@course, "de", "hallo", [], "#", [], "zzz", "keine")
   end
 
+  # +plain+ folds the needle, the titles and the sections' names alike
+  def test_nav_search_compares_what_plain_makes_of_a_text
+    fold = ->(text) { text.unicode_normalize(:nfkc).downcase }
+    found = ->(query, lang = "de") { ChunkyShell::View.nav_html(@course, lang, "hallo", [], "#", [], query, "keine", "%d/%d", nil, fold) }
+    assert_includes found.("ｍｉｎｉｔｅｓｔ"), %(data-id="tl-minitest")
+    assert_equal 1, found.("ｍｉｎｉｔｅｓｔ").scan("<a ").length
+    assert_equal group_size("pico-blink"), found.("ＰＩＣＯで", "ja").scan("<a ").length, "a section's name"
+    assert_equal %(<p class="nav-none">keine</p>), ChunkyShell::View.nav_html(@course, "de", "hallo", [], "#", [], "ｍｉｎｉｔｅｓｔ", "keine"),
+                 "without it: lower case only"
+  end
+
+  def test_nav_says_done_after_a_finished_lesson
+    html = ChunkyShell::View.nav_html(@course, "en", "rechnen", ["hallo"], "#", [], "", "", "%d/%d", "done <")
+    assert_includes html, %(<span class="name">Hello, World!</span><span class="sr-only"> (done &lt;)</span></a>)
+    assert_equal 1, html.scan("sr-only").length
+  end
+
   def test_lesson_markup_is_what_css_kernel_and_tests_expect
     html = ChunkyShell::View.lesson_html(@course.cells(0, "de"), "Aufgabe", "▶ Ausführen")
     assert_includes html, %(<div class="lessonText"><h2>Hallo, Welt!</h2>)
