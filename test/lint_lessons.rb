@@ -865,7 +865,7 @@ module LessonLint
 
     # the same in the docs, after a ` or a (: `/#spinel`, `/en/variables`,
     # `/ja/変数` - a word that starts with a letter (not `/de/<id>`)
-    DOC_ANCHOR = %r{(?:`|\()/(?:#|(?:de|en|ja|fr|it)/)([a-z\p{Han}\p{Hiragana}\p{Katakana}%][\w\p{Han}\p{Hiragana}\p{Katakana}ー%-]*)}
+    DOC_ANCHOR = %r{(?:`|\()/(?:#|(de|en|ja|fr|it)/)([a-z\p{Han}\p{Hiragana}\p{Katakana}%][\w\p{Han}\p{Hiragana}\p{Katakana}ー%-]*)}
 
     # What a permalink in +lang+ may name (html/shell/router.rb,
     # server/course.rb): a lesson's slug in that language or the workshop's
@@ -903,16 +903,16 @@ module LessonLint
           end
         end
       end
-      # the docs name a page in any language: every language's words count
-      routes = langs.map { |lang| routes(lang) }.reduce(:|) << "workshop"
+      # in the docs too, a permalink is checked in its own language: the
+      # server resolves a slug in no other
       %w[README.md docs/HANDOVER.md docs/OPEN_WORK.md docs/PICORUBY_SHELL.md].each do |doc|
         path = File.join(@root, doc)
         next unless File.exist?(path)
         File.readlines(path, encoding: "UTF-8").each_with_index do |line, n|
-          line.scan(DOC_ANCHOR) do |(target)|
+          line.scan(DOC_ANCHOR) do |(link_lang, target)|
             written = Regexp.last_match[0][1..]   # without the ` or (
             target = decoded(target)
-            next if routes.include?(target)
+            next if (link_lang ? routes(link_lang) : hashes).include?(target)
             add("refs", "WARN", "doc-anchor", where: doc, line: "#{doc}:#{n + 1}",
                 message: "#{written} is no lesson id and no lesson's slug", extra: target)
           end
