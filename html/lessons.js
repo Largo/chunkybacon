@@ -2612,7 +2612,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Schreib die Rechnung in eine Zeile, wie auf Papier, mit <code>*</code> und <code>/</code>. Antwortet Ruby mit 12, dann denk an die Zelle mit 7 geteilt durch 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> ergibt <code>12</code>: Ruby lässt den Rest weg. Mach eine der Zahlen zur Kommazahl: <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2627,7 +2627,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fang mit der Rechnung allein an, mit Klammern um das Minus. Eine Zahl braucht einen Punkt (<code>9.0</code>), sonst lässt Ruby den Rest weg. Danach nimmt <code>round</code> die Zahl der Stellen in Klammern."
             ],
-            "check": "(result == 37.8 || output.match?(/(?<![\\d.])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> ergibt <code>37.77777777777778</code>. Setz das Ganze in Klammern und runde: <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2695,7 +2695,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Write the bill as one line, as you would on paper, with <code>*</code> and <code>/</code>. If Ruby answers 12, think of the cell with 7 divided by 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> gives <code>12</code>: Ruby drops the remainder. Give one of the numbers a decimal point: <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2710,7 +2710,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Start with the calculation alone, with parentheses around the minus. One number needs a decimal point (<code>9.0</code>), or Ruby drops the remainder. Then <code>round</code> takes the number of decimal places in parentheses."
             ],
-            "check": "(result == 37.8 || output.match?(/(?<![\\d.])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> gives <code>37.77777777777778</code>. Put parentheses around all of it and round: <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2778,7 +2778,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "紙に書くみたいに、<code>*</code>と<code>/</code>で計算を1行に書いてみて。答えが12になったら、7わる2のセルを思い出そう。"
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code>だと<code>12</code>になっちゃう。Rubyが余りを捨てるからね。どれか1つの数を小数にしよう：<code>3 * 17 / 4.0</code>。",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2793,7 +2793,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まずは計算だけを書いてみて。ひき算はかっこで囲むよ。どれか1つを小数（<code>9.0</code>）にしないと、Rubyが余りを捨てちゃう。そのあと<code>round</code>に、かっこで桁数を渡してね。"
             ],
-            "check": "(result == 37.8 || output.match?(/(?<![\\d.])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code>は<code>37.77777777777778</code>になるよ。全体をかっこで囲んで丸めよう：<code>((100 - 32) * 5 / 9.0).round(1)</code>。",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2861,7 +2861,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Écrivez le calcul sur une seule ligne, comme sur le papier, avec <code>*</code> et <code>/</code>. Si Ruby répond 12, repensez à la cellule de 7 divisé par 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> donne <code>12</code> : Ruby laisse tomber le reste. Faites de l’un des nombres un nombre à virgule : <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2876,7 +2876,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Commencez par le calcul seul, avec des parenthèses autour de la soustraction. L’un des nombres a besoin d’un point décimal (<code>9.0</code>), sinon Ruby laisse tomber le reste. Ensuite, <code>round</code> prend le nombre de décimales entre parenthèses."
             ],
-            "check": "(result == 37.8 || output.match?(/(?<![\\d.])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> donne <code>37.77777777777778</code>. Mettez le tout entre parenthèses et arrondissez : <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
@@ -2944,7 +2944,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Scrivi il conto su una sola riga, come sulla carta, con <code>*</code> e <code>/</code>. Se Ruby risponde 12, ripensa alla cella con 7 diviso 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>3 * 17 / 4</code> dà <code>12</code>: Ruby scarta il resto. Trasforma uno dei numeri in un numero decimale: <code>3 * 17 / 4.0</code>.",
             "solution": "puts 3 * 17 / 4.0"
           },
@@ -2959,7 +2959,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comincia dal calcolo da solo, con le parentesi intorno alla sottrazione. Un numero ha bisogno del punto decimale (<code>9.0</code>), altrimenti Ruby scarta il resto. Poi <code>round</code> vuole tra parentesi il numero di decimali."
             ],
-            "check": "(result == 37.8 || output.match?(/(?<![\\d.])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 37.8 || output.match?(/(?<![\\d.-])37\\.8(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
             "hint": "<code>(100 - 32) * 5 / 9.0</code> dà <code>37.77777777777778</code>. Metti tutto tra parentesi e arrotonda: <code>((100 - 32) * 5 / 9.0).round(1)</code>.",
             "solution": "((100 - 32) * 5 / 9.0).round(1)"
           }
