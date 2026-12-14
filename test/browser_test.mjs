@@ -1080,8 +1080,10 @@ check('Tab leaves the game, which pauses', !(await page.$eval(snake, g => docume
 await page.click(`${snake} .game-overlay`);
 await page.waitForTimeout(200);
 check('a click plays', await oldGame.evaluate(g => g.running()));
-const oldCalls = JSON.parse(await oldGame.evaluate(g => g.stats())).calls;
 await ranCell(snakeCell);
+// counted after the re-run: a tick between a count taken before it and the
+// click on Run is the old game still playing, as it should
+const oldCalls = JSON.parse(await oldGame.evaluate(g => g.stats())).calls;
 await page.waitForTimeout(600);
 check('a re-run stops the old game', JSON.parse(await oldGame.evaluate(g => g.stats())).calls === oldCalls && !(await oldGame.evaluate(g => g.running())));
 await runExercise();
