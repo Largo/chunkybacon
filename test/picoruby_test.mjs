@@ -7,9 +7,13 @@
 // started anew, the variables gone) while the page stays responsive, a new
 // page starting from scratch - and no worker at all for other lessons.
 // About half a minute.
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+//
+//   BASE=http://127.0.0.1:8011/ node test/picoruby_test.mjs   (the default: the dev server's port)
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures++; };
@@ -19,7 +23,7 @@ async function open(ctx, hash) {
   const page = await ctx.newPage();
   page.on('pageerror', e => { errors.push(e.message); console.log('[pageerror]', e.message); });
   page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); console.log('  [console.error]', m.text().slice(0, 160)); } });
-  await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
+  await page.goto(COURSE + hash, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   return page;

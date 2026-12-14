@@ -4,9 +4,11 @@
 // English and in German (the app is Diner there, Imbiss here).
 //
 //   BASE=http://127.0.0.1:8011/ node rails_test.mjs     (~1 min)
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond, detail = '') => {
@@ -33,7 +35,7 @@ const run = async (lang, words) => {
     await page.click(`#cell-out-${idx} .mb-go`);
   };
 
-  await page.goto(`${BASE}?lang=${lang}#rails`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#rails`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   check(`${lang}: the lesson opens`, /Rails/.test(await page.textContent('#lessonBody h2')));
   const [boot, app, routes, exercise] = await codeCells();
@@ -99,7 +101,7 @@ const runModel = async (lang, words) => {
   const codeCells = () => page.$$eval('.run-cell', (buttons) => buttons.map((b) => b.getAttribute('data-idx')));
   const outHas = (idx, re, timeout) => until(([i, src]) => new RegExp(src).test(document.getElementById(`cell-out-${i}`).innerText), [idx, re.source], timeout);
 
-  await page.goto(`${BASE}?lang=${lang}#activerecord`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#activerecord`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   check(`${lang}: the model lesson opens`, (await page.textContent('#lessonBody h2')).includes('Active Record'));
   const [setup, model, queries, exercise] = await codeCells();
@@ -145,7 +147,7 @@ const runMvc = async (lang, words) => {
   const mbText = (idx) => page.$eval(`#cell-out-${idx} .mb-view`, (view) => view.shadowRoot.querySelector('.mb-page').innerText);
   const mbStatus = (idx) => page.$eval(`#cell-out-${idx} .mb-status`, (el) => el.textContent);
 
-  await page.goto(`${BASE}?lang=${lang}#rails-mvc`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#rails-mvc`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   check(`${lang}: the MVC lesson opens`, (await page.textContent('#lessonBody h2')).includes('MVC'));
   const [boot, db, app, routes, exercise] = await codeCells();
@@ -200,7 +202,7 @@ const runForms = async (lang, words) => {
   const fill = (idx, name, value) => page.$eval(`#cell-out-${idx} .mb-view`, (view, [n, v]) => { view.shadowRoot.querySelector(`input[name="${n}"]`).value = v; }, [name, value]);
   const send = (idx) => page.$eval(`#cell-out-${idx} .mb-view`, (view) => view.shadowRoot.querySelector('input[type=submit]').click());
 
-  await page.goto(`${BASE}?lang=${lang}#rails-forms`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#rails-forms`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   check(`${lang}: the forms lesson opens`, /new|create/i.test(await page.textContent('#lessonBody h2')));
   const [boot, db, app, exercise] = await codeCells();
@@ -263,7 +265,7 @@ const runCrud = async (lang, words) => {
   const clickLink = (idx, text) => page.$eval(`#cell-out-${idx} .mb-view`, (view, t) => [...view.shadowRoot.querySelectorAll('a')].find((a) => a.textContent.trim() === t).click(), text);
   const deleteButtons = (idx) => page.$eval(`#cell-out-${idx} .mb-view`, (view) => [...view.shadowRoot.querySelectorAll('form')].filter((f) => f.querySelector('input[name=_method][value=delete]')).length);
 
-  await page.goto(`${BASE}?lang=${lang}#rails-crud`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#rails-crud`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   const [boot, db, app, routes, exercise] = await codeCells();
   await page.click(`.run-cell[data-idx="${boot}"]`);
@@ -314,7 +316,7 @@ const runAssoc = async (lang, words) => {
   const codeCells = () => page.$$eval('.run-cell', (buttons) => buttons.map((b) => b.getAttribute('data-idx')));
   const outHas = (idx, re, timeout) => until(([i, src]) => new RegExp(src).test(document.getElementById(`cell-out-${i}`).innerText), [idx, re.source], timeout);
 
-  await page.goto(`${BASE}?lang=${lang}#rails-associations`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#rails-associations`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   const [setup, queries, exercise] = await codeCells();
   await page.click(`.run-cell[data-idx="${setup}"]`);
@@ -353,7 +355,7 @@ const runThrough = async (lang, words) => {
   const mbHas = (idx, re) => until(([i, src]) => { const v = document.querySelector(`#cell-out-${i} .mb-view`); return v && v.shadowRoot && new RegExp(src).test(v.shadowRoot.textContent); }, [idx, re.source]);
   const clickLink = (idx, text) => page.$eval(`#cell-out-${idx} .mb-view`, (view, t) => [...view.shadowRoot.querySelectorAll('a')].find((a) => a.textContent.trim() === t).click(), text);
 
-  await page.goto(`${BASE}?lang=${lang}#rails-through`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#rails-through`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   const [boot, data, queries, app, dependent, exercise] = await codeCells();
   await page.click(`.run-cell[data-idx="${boot}"]`);

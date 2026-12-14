@@ -1,6 +1,6 @@
 // Headless smoke test for the notebook UI: demo cells, => results without
 // puts, exercise checks, shared kernel state, errors, i18n, persistence.
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
 const browser = await chromium.launch();

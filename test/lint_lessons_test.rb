@@ -5,6 +5,7 @@
 # baseline test asserts the real file has no unexpected ERROR.
 #   ruby lint_lessons_test.rb
 require "minitest/autorun"
+require "uri"
 require_relative "lint_lessons"
 
 class LessonLintTest < Minitest::Test
@@ -142,6 +143,62 @@ class LessonLintTest < Minitest::Test
     f = lint(d, only: %w[refs])
     assert_finds f, "ref-unknown", "#{holder[0]}[en]"
     assert_finds f, "ref-literal", "#{holder[0]}[en]"
+  end
+
+  # ---- links into the course (check_anchors) ----
+
+  # The targets check_anchors reports when the first prose cell of arrays
+  # in +lang+ links to each of +hrefs+ (one lint for all of them).
+  def bad_links(*hrefs, lang: "en")
+    d = data
+    cell(d, "arrays", lang) { |c| c["html"] }["html"] += hrefs.map { |href| "<p><a href='#{href}'>there</a></p>" }.join
+    found = lint(d, only: %w[refs]).select { |f| f.code == "anchor" }
+    found.each do |f|
+      assert_equal "ERROR", f.severity
+      assert_equal "arrays[#{lang}]", f.where[/\A\S+/]
+    end
+    found.map { |f| f.message[/\Alink to (\S+),/, 1] }   # "#id" or "/fr/word", %-decoded
+  end
+
+  def slug_of(id, lang) = lesson(BASE, id)[lang]["slug"]
+
+  def test_a_link_to_a_lesson_by_id
+    # an id in any language: the server sends /fr/hallo on to the slug
+    assert_equal %w[#gibts-nicht /de/auch-nicht],
+                 bad_links("#hallo", "/#hallo", "/de/hallo", "/fr/hallo", "#werkstatt", "/ja/werkstatt",
+                           "#gibts-nicht", "/de/auch-nicht")
+  end
+
+  def test_a_permalink_names_a_lesson_by_its_slug_in_that_language
+    assert_equal "bonjour-le-monde", slug_of("hallo", "fr")   # what the examples stand on
+    refute_equal slug_of("hallo", "fr"), slug_of("hallo", "en")
+    # the language is the link's, not the cell's: an English page may link to the French one
+    assert_empty bad_links("/fr/bonjour-le-monde", "/en/#{slug_of("hallo", "en")}", "/it/#{slug_of("hallo", "it")}",
+                           "/fr/bonjour-le-monde#top", "/fr/bonjour-le-monde?lang=fr")
+    assert_empty bad_links("/fr/bonjour-le-monde", lang: "fr")
+  end
+
+  def test_a_permalink_to_an_unknown_slug_is_found
+    # no such word; another language's slug; a slug cut short; one with more
+    wrong = %w[/fr/nexiste-pas /en/bonjour-le-monde /fr/bonjour-le-mond /fr/bonjour-le-monde-2]
+    assert_equal wrong, bad_links(*wrong, lang: "fr")
+  end
+
+  def test_a_permalink_to_the_workshop_in_every_language
+    words = BASE["ui"].to_h { |lang, strings| [lang, strings.fetch("workshopSlug")] }
+    assert_equal({ "fr" => "atelier", "it" => "laboratorio", "ja" => "工房" }, words.slice("fr", "it", "ja"))
+    # French's word is none in Italian
+    assert_equal %w[/it/atelier], bad_links(*words.map { |lang, word| "/#{lang}/#{word}" }, "/it/atelier", lang: "it")
+  end
+
+  def test_a_japanese_permalink_is_checked
+    slug = slug_of("variablen", "ja")
+    refute_predicate slug, :ascii_only?, "variablen's Japanese slug is expected to be Japanese"
+    encoded = URI.encode_uri_component(slug)   # as a browser copies it
+    assert_empty bad_links("/ja/#{slug}", "/ja/#{encoded}", "/ja/工房", "/ja/#{encoded}#top", lang: "ja")
+    # no such lesson, written and %-encoded; Japanese's word under /en/
+    assert_equal ["/ja/存在しないレッスン", "/ja/存在しない", "/en/#{slug}"],
+                 bad_links("/ja/存在しないレッスン", "/ja/#{URI.encode_uri_component("存在しない")}", "/en/#{slug}", lang: "ja")
   end
 
   # a number written out goes stale with the next lesson put in between -

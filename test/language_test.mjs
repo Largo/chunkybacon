@@ -1,9 +1,13 @@
 // Headless test for the language the page opens in (shell/bridge.js):
 // ?lang= in the address, then the last choice, then the browser's preferred
 // languages, then English.
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+//
+//   BASE=http://127.0.0.1:8011/ node test/language_test.mjs   (the default: the dev server's port)
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures++; };
@@ -16,7 +20,7 @@ async function visit(languages, path = '#hallo') {
   }, languages);
   const page = await ctx.newPage();
   page.on('pageerror', e => console.log('[pageerror]', e.message));
-  await page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+  await page.goto(COURSE + path, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   return page;
 }
@@ -75,7 +79,7 @@ page = await visit(['en-US'], '?v=1&lang=ja#irb');
 check('?lang= picks the language', (await lang(page)) === 'ja');
 check('?lang= leaves the address, the rest stays', page.url().endsWith('/learn?v=1#irb'));
 check('?lang= is kept as the choice', (await page.evaluate(() => localStorage.getItem('chunky_lang'))) === 'ja');
-await page.goto(BASE + '#hallo', { waitUntil: 'domcontentloaded' });
+await page.goto(COURSE + '#hallo', { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
 check('the next visit without ?lang= stays Japanese', (await lang(page)) === 'ja');
 await page.context().close();

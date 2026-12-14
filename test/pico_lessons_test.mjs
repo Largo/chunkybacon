@@ -26,10 +26,12 @@ import fs from "fs";
 import path from "path";
 import { execFileSync } from "child_process";
 import { fileURLToPath } from "url";
-import { chromium } from "/usr/local/lib/node_modules/playwright/index.mjs";
+import { chromium } from "./playwright.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = process.env.BASE || "http://127.0.0.1:8011/";
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL("learn", BASE).href;
 const SHOTS = process.env.SHOTS || "";
 const langs = process.argv.slice(2).length ? process.argv.slice(2) : ["de", "en"];
 const IDS = ["pico-blink", "pico-sensors", "pico-robot", "pico-epaper", "pico-lcd", "pico-wifi", "pico-ble", "pico-deploy"];
@@ -57,7 +59,7 @@ async function open(ctx, lang, hash) {
     if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(`${hash}/${lang}: ${m.text().slice(0, 200)}`);
   });
   page.on("dialog", d => d.accept());
-  await page.goto(`${BASE}?lang=${lang}${hash}`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${COURSE}?lang=${lang}${hash}`, { waitUntil: "domcontentloaded" });
   await ready(page);
   return page;
 }
@@ -341,7 +343,7 @@ if (!process.env.ONLY || process.env.ONLY === "review") {
   for (const id of ["pico-deploy", "pico-ble", "pico-wifi", "pico-robot"]) {
     const page = await phone.newPage();
     page.on("pageerror", e => errors.push(`phone ${id}: ${e.message}`));
-    await page.goto(`${BASE}?lang=en#${id}`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${COURSE}?lang=en#${id}`, { waitUntil: "domcontentloaded" });
     await ready(page);
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
     check(`review: ${id} fits a 360 px phone`, w <= 362, `${w} px`);
@@ -354,7 +356,7 @@ if (!process.env.ONLY || process.env.ONLY === "review") {
 {
   const ctx = await browser.newContext({ locale: "en-US" });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}?lang=en#picoruby`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${COURSE}?lang=en#picoruby`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   const r = await page.evaluate(() => {
     const num = (document.querySelector('#lessonNav a[data-id="pico-blink"] .num') || {}).textContent || "?";

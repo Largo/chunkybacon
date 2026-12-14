@@ -21,9 +21,11 @@
 //   simulated radio back.
 import fs from "fs";
 import path from "path";
-import { chromium } from "/usr/local/lib/node_modules/playwright/index.mjs";
+import { chromium } from "./playwright.mjs";
 
 const BASE = process.env.BASE || "http://127.0.0.1:8011/";
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL("learn", BASE).href;
 const SHOTS = process.env.SHOTS || "";
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -75,7 +77,7 @@ async function open(lang, hash, mode, { width = 1280, dark = false } = {}) {
   page.on("console", m => {
     if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(`${hash}/${lang}/${mode}: ${m.text().slice(0, 200)}`);
   });
-  await page.goto(`${BASE}?lang=${lang}${hash}`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${COURSE}?lang=${lang}${hash}`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   await page.waitForFunction(() => window.chunkyPicoRuby && window.chunkyPicoRuby.ready && window.chunkyPicoBoard && window.chunkyPicoReal, null, { timeout: 60000 });
   await until(page, () => document.querySelectorAll(".pico-slot").length > 0 &&

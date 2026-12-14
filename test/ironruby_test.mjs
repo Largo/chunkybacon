@@ -10,9 +10,13 @@
 // the variables gone) while the page stays responsive, a new page starting
 // from scratch - and no worker at all for other lessons. Needs
 // html/assets/ironruby/ (tools/vendor_ironruby.rb). About a minute.
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+//
+//   BASE=http://127.0.0.1:8011/ node test/ironruby_test.mjs   (the default: the dev server's port)
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures++; };
@@ -24,7 +28,7 @@ async function open(ctx, hash) {
   // (a missing file is counted by its address below: the 📦 toolchain is optional)
   page.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) { errors.push(m.text()); console.log('  [console.error]', m.text().slice(0, 160)); } });
   page.on('response', r => { if (r.status() >= 400 && !r.url().includes('/compile/toolchain/')) { errors.push(`${r.status()} ${r.url()}`); console.log('  [http]', r.status(), r.url()); } });
-  await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
+  await page.goto(COURSE + hash, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   return page;

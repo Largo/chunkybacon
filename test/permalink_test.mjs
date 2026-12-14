@@ -3,7 +3,7 @@
 // language, reload, old /#hash links, and Ruby running under a permalink.
 //   cd server && bundle exec puma -b tcp://127.0.0.1:8012 config.ru
 //   BASE=http://127.0.0.1:8012/ node permalink_test.mjs
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 
 const BASE = (process.env.BASE || 'http://127.0.0.1:8012/').replace(/\/$/, '');
 const browser = await chromium.launch();

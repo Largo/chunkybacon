@@ -23,6 +23,7 @@ require "prism"
 require "rubygems/package"
 require "optparse"
 require "set"
+require "uri"
 require_relative "../html/lesson_refs"
 require_relative "pico_lint"
 
@@ -855,26 +856,65 @@ module LessonLint
       text.downcase.scan(TOKEN).uniq.select { |t| @token_df[t].between?(1, 4) && !STOP_EN.include?(t) }
     end
 
+    # a link into the course from a lesson's text: "#id" (a static host) or a
+    # permalink, "/fr/bonjour-le-monde" - its language, then the word, which
+    # may be Japanese and may be %-encoded ("/ja/%E5%A4%89%E6%95%B0")
+    ANCHOR = %r{href=['"](?:/(de|en|ja|fr|it)/|/?#)([^'"\s#?]+)(?:[#?][^'"]*)?['"]}
+
+    WORKSHOP_ID = "werkstatt"   # html/shell/support.rb, server/course.rb
+
+    # the same in the docs, after a ` or a (: `/#spinel`, `/en/variables`,
+    # `/ja/変数` - a word that starts with a letter (not `/de/<id>`)
+    DOC_ANCHOR = %r{(?:`|\()/(?:#|(?:de|en|ja|fr|it)/)([a-z\p{Han}\p{Hiragana}\p{Katakana}%][\w\p{Han}\p{Hiragana}\p{Katakana}ー%-]*)}
+
+    # What a permalink in +lang+ may name (html/shell/router.rb,
+    # server/course.rb): a lesson's slug in that language or the workshop's
+    # word there - and every id, the address the course always had, which
+    # the server sends on to the slug.
+    def routes(lang)
+      @routes ||= {}
+      @routes[lang] ||= begin
+        ids = lessons.map { |l| l["id"] }.to_set << WORKSHOP_ID
+        slugs = lessons.filter_map { |l| l.dig(lang, "slug") }
+        ids | slugs | [@src.ui&.dig(lang, "workshopSlug")].compact
+      end
+    end
+
+    def decoded(target)
+      word = URI.decode_uri_component(target)
+      word.valid_encoding? ? word : target
+    rescue ArgumentError
+      target
+    end
+
     def check_anchors
-      ids = lessons.map { |l| l["id"] }.to_set
-      routes = ids | %w[werkstatt workshop] # non-lesson routes the shell knows
+      # "#id" names a lesson by its id (or the workshop's); "workshop" is
+      # what the check always let through
+      hashes = lessons.map { |l| l["id"] }.to_set | [WORKSHOP_ID, "workshop"]
       each_cell do |lesson, _li, lang, cell, ci|
         %w[html hint].each do |f|
-          cell[f].to_s.scan(/href=['"](?:\/(?:de|en|ja|fr|it)\/|\/?#)([\w-]+)['"]/) do |(target)|
-            next if routes.include?(target)
+          cell[f].to_s.scan(ANCHOR) do |(link_lang, target)|
+            target = decoded(target)
+            next if (link_lang ? routes(link_lang) : hashes).include?(target)
             add("refs", "ERROR", "anchor", where: where(lesson, lang, ci), line: line_of(lesson, lang, ci),
-                message: "link to ##{target}, which is no lesson id", extra: target)
+                message: link_lang ? "link to /#{link_lang}/#{target}, which is no lesson's slug in #{link_lang} and no lesson id"
+                                   : "link to ##{target}, which is no lesson id",
+                extra: target)
           end
         end
       end
+      # the docs name a page in any language: every language's words count
+      routes = langs.map { |lang| routes(lang) }.reduce(:|) << "workshop"
       %w[README.md docs/HANDOVER.md docs/OPEN_WORK.md docs/PICORUBY_SHELL.md].each do |doc|
         path = File.join(@root, doc)
         next unless File.exist?(path)
         File.readlines(path, encoding: "UTF-8").each_with_index do |line, n|
-          line.scan(%r{(?:`|\()/(?:#|(?:de|en|ja|fr|it)/)([a-z][\w-]*)}) do |(target)|
+          line.scan(DOC_ANCHOR) do |(target)|
+            written = Regexp.last_match[0][1..]   # without the ` or (
+            target = decoded(target)
             next if routes.include?(target)
             add("refs", "WARN", "doc-anchor", where: doc, line: "#{doc}:#{n + 1}",
-                message: "/##{target} is no lesson id", extra: target)
+                message: "#{written} is no lesson id and no lesson's slug", extra: target)
           end
           # "lesson 45" goes stale with the next lesson put in between: the
           # docs name a lesson by its id (`spinel`)

@@ -12,7 +12,7 @@
 // embeds cells (a small server in this test), evil.test a site that may not
 // frame them. The dev server must let blog.test frame embed.html
 // (FRAME_ANCESTORS; its default is nginx's https://idogawa.com).
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 import http from 'node:http';
 import zlib from 'node:zlib';
 import { readFileSync } from 'node:fs';

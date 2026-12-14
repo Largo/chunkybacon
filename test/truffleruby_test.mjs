@@ -10,9 +10,13 @@
 // ■ Stop on an endless loop (Ctrl-C: the variables stay) while the page
 // stays responsive - and no worker for other lessons. Needs
 // html/assets/truffleruby/ (tools/vendor_truffleruby.rb). About three minutes.
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+//
+//   BASE=http://127.0.0.1:8011/ node test/truffleruby_test.mjs   (the default: the dev server's port)
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures++; };
@@ -24,7 +28,7 @@ async function open(ctx, hash) {
   page.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) { errors.push(m.text()); console.log('  [console.error]', m.text().slice(0, 160)); } });
   // (the legal pages exist only where the operator put them: legal_links.js asks)
   page.on('response', r => { if (r.status() >= 400 && !r.url().includes('/compile/toolchain/') && !/\/(impressum|datenschutz)\.html$/.test(r.url())) { errors.push(`${r.status()} ${r.url()}`); console.log('  [http]', r.status(), r.url()); } });
-  await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
+  await page.goto(COURSE + hash, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   return page;

@@ -1,0 +1,99 @@
+# The checks that need no browser, no secret and no vendored runtime that is
+# not in git: the lesson linter, the generated files (are they current?),
+# the optional server, the page shell and the Ruby unit tests under CRuby.
+# A few minutes. docs/HANDOVER.md §8 lists every test, these and the
+# Playwright ones a person runs against a dev server.
+#
+# Left out on purpose:
+# - test/*.mjs: they need a browser (and most of them a running server)
+# - test/pico_sim_test.rb: one test of it fails on Ruby 3.3 (docs/OPEN_WORK.md)
+# - check_harness.rb, gems_harness.rb, pico_harness.rb, friendly_errors_*.rb:
+#   harnesses, not looked at for this workflow yet
+# - tools/vendor_*.rb --check, tools/build_spinel.rb --check: they compare
+#   with html/assets/..., which the deploy host builds and git does not have
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# a new push to the same branch or pull request ends the run before it
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LC_ALL: C.UTF-8   # the tests read UTF-8 files (lessons.json, the shell's sources)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # 3.3: what these checks were last run on; server/Gemfile.lock's gems
+      # (PLATFORMS ruby, x86_64-linux) install on it
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: server
+
+      # The steps outside server/ run plain `ruby`, without the bundle, and
+      # need two gems a fresh Ruby 3.3 does not have: webrick
+      # (tools/dev_server.rb, for dev_server_test) and a prism newer than the
+      # 0.19 Ruby 3.3 ships - with that one the portability scans of
+      # test/shell/run.rb error, lint_lessons_test fails and the linter
+      # finds 6 warnings where it should find 11. The versions these checks
+      # were run with.
+      - name: Gems for the checks outside the bundle
+        run: gem install --no-document prism:1.9.0 webrick:1.9.2
+
+      # node only turns html/lessons.js into test/lessons.json (gitignored)
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Lesson linter (lessons.js in five languages)
+        run: ruby test/lint_lessons.rb
+
+      - name: Generated files are current
+        run: |
+          ruby tools/build_lesson_index.rb --check
+          ruby tools/build_embed_ui.rb --check
+          ruby tools/offline_files.rb --check
+          ruby tools/lesson_slugs.rb --check
+
+      - name: The optional server and its MCP endpoint
+        working-directory: server
+        run: |
+          bundle exec ruby ../test/server_test.rb
+          bundle exec ruby ../test/mcp_test.rb
+
+      - name: test/lessons.json for the Ruby tests
+        run: node test/make_lessons_json.js
+
+      - name: The page shell under CRuby
+        run: ruby test/shell/run.rb
+
+      - name: Unit tests
+        run: |
+          status=0
+          for name in ansi autorun dev_server earlier_cells funicular game lesson_slugs \
+                      microscope_rb object_graph pico_laptop ruby2d sandbox_sim sim_thread \
+                      spinel_build spinel_rb step_recorder turtle; do
+            echo "::group::test/${name}_test.rb"
+            ruby "test/${name}_test.rb" || { status=1; failed="$failed ${name}_test.rb"; }
+            echo "::endgroup::"
+          done
+          [ "$status" = 0 ] || echo "::error::failed:$failed"
+          exit "$status"
+
+      - name: The linter's own tests (fault injection, about 2 minutes)
+        run: ruby test/lint_lessons_test.rb

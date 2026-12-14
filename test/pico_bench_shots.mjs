@@ -10,10 +10,12 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { chromium } from "/usr/local/lib/node_modules/playwright/index.mjs";
+import { chromium } from "./playwright.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = process.env.BASE || "http://127.0.0.1:8011/";
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL("learn", BASE).href;
 const OUT = process.argv[2] || path.join(ROOT, "tmp/pico-research/shots");
 fs.mkdirSync(OUT, { recursive: true });
 const lessons = ["_bench.json", "_demo.json"].map(f => {
@@ -49,7 +51,7 @@ async function open(ctx, hash) {
   page.on("console", m => {
     if (m.type() === "error" && !/Failed to load resource/.test(m.text())) { errors.push(m.text()); console.log("  [console.error]", m.text().slice(0, 200)); }
   });
-  await page.goto(BASE + hash, { waitUntil: "domcontentloaded" });
+  await page.goto(COURSE + hash, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   await page.waitForFunction(() => window.chunkyPicoRuby && window.chunkyPicoRuby.ready && window.chunkyPicoBoard, null, { timeout: 60000 });
   return page;

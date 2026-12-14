@@ -3,10 +3,14 @@
 // API) and a connected folder. The folder is driven through the origin-
 // private file system: the same API as a folder picked with the File System
 // Access API, without the native picker a test cannot click through.
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+//
+//   BASE=http://127.0.0.1:8011/ node test/progress_test.mjs   (the default: the dev server's port)
+import { chromium } from './playwright.mjs';
 import { readFileSync } from 'node:fs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 
 let failures = 0;
@@ -19,7 +23,7 @@ async function open(ctx, hash = '') {
   const page = await ctx.newPage();
   page.on('pageerror', e => console.log('[pageerror]', e.message));
   page.on('dialog', d => d.accept());
-  await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
+  await page.goto(COURSE + hash, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   await kernelReady(page);
   return page;

@@ -10,9 +10,11 @@
 // About a minute.
 //
 //   BASE=http://127.0.0.1:8011/ node test/funicular_test.mjs
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond, extra) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${cond || extra === undefined ? '' : ' -- ' + extra}`); if (!cond) failures++; };
@@ -22,7 +24,7 @@ async function open(lang) {
   const ctx = await browser.newContext({ locale: lang === 'de' ? 'de-DE' : 'en-US' });
   const page = await ctx.newPage();
   page.on('pageerror', e => { errors.push(e.message); console.log('[pageerror]', e.message); });
-  await page.goto(BASE + `?lang=${lang}#funicular`, { waitUntil: 'domcontentloaded' });
+  await page.goto(COURSE + `?lang=${lang}#funicular`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   await page.waitForSelector('.run-cell', { timeout: 60000 });
   return page;
