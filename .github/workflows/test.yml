@@ -6,7 +6,6 @@
 #
 # Left out on purpose:
 # - test/*.mjs: they need a browser (and most of them a running server)
-# - test/pico_sim_test.rb: one test of it fails on Ruby 3.3 (docs/OPEN_WORK.md)
 # - check_harness.rb, gems_harness.rb, pico_harness.rb, friendly_errors_*.rb:
 #   harnesses, not looked at for this workflow yet
 # - tools/vendor_*.rb --check, tools/build_spinel.rb --check: they compare
@@ -86,7 +85,7 @@ jobs:
         run: |
           status=0
           for name in ansi autorun dev_server earlier_cells funicular game lesson_slugs \
-                      microscope_rb object_graph pico_laptop ruby2d sandbox_sim sim_thread \
+                      microscope_rb object_graph pico_laptop pico_sim ruby2d sandbox_sim sim_thread \
                       spinel_build spinel_rb step_recorder turtle; do
             echo "::group::test/${name}_test.rb"
             ruby "test/${name}_test.rb" || { status=1; failed="$failed ${name}_test.rb"; }

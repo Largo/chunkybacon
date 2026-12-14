@@ -367,16 +367,23 @@ class PicoSimTest < Minitest::Test
       first = res.body.lines.first.strip
       assert_match(/\A\h+\z/, first, "the body starts with a chunk size line")
       assert_raises(JSON::ParserError) { JSON.parse(res.body) }
+      # Chunk sizes count bytes ("°C" is three), so the pieces are cut with
+      # byteslice - as the lessons' dechunk.rb does. With [ ] this failed
+      # on Ruby 3.3: its json 2.7 re-tags a binary String it is given as
+      # UTF-8 in place (the JSON.parse above), [ ] then counts characters,
+      # the second piece comes out one byte long and the JSON is cut off.
       joined = +""
       rest = res.body
       while (nl = rest.index("\r\n"))
         size = rest[0, nl].to_i(16)
         break if size.zero?
 
-        joined << rest[nl + 2, size]
-        rest = rest[(nl + 4 + size)..]
+        joined << rest.byteslice(nl + 2, size)
+        rest = rest.byteslice(nl + 4 + size, rest.bytesize).to_s
       end
-      assert JSON.parse(joined)["current"]
+      current = JSON.parse(joined.force_encoding("UTF-8"))["current"]
+      assert_equal 12.3, current["temperature_2m"]
+      assert_equal "°C", JSON.parse(joined)["current_units"]["temperature_2m"]
     end
   end
 
