@@ -48,6 +48,7 @@ module ChunkyShell
       @hints_shown = {}     # per exercise cell: how many hints are out (reveal_hint)
       @nav_closed = Store.get(NAV_CLOSED_KEY, "").split(",")
       @nav_query = ""       # the index's search field
+      @plain = {}           # texts folded for the search (plain)
       @cell_numbers = {}    # cell index => its number among the code cells
       @refocus = nil        # the cell whose Run button had the keyboard focus
       @refocus_step = false # ... after ⏯: the focus goes to the stepper
@@ -102,6 +103,7 @@ module ChunkyShell
       el("sidebarToggle").addEventListener("click", sync: true) { guard("sidebar") { toggle_sidebar } }
       el("lessonBody").addEventListener("click", sync: true) { |event| guard("run") { body_click(event) } }
       el("chunkyChat").addEventListener("click", sync: true) { |event| guard("next") { chat_click(event) } }
+      el("lessonPager").addEventListener("click", sync: true) { |event| guard("pager") { pager_click(event) } }
       el("gemsList").addEventListener("click", sync: true) { |event| guard("gem chip") { chip_click(event) } }
       el("gemInstallBtn").addEventListener("click", sync: true) { guard("gem install") { typed_install } }
       window = JSG.w
@@ -154,6 +156,31 @@ module ChunkyShell
       select_lesson(id)
     end
 
+    # The pager below a lesson: its links are a lesson's like the index's;
+    # "All lessons" brings up the index.
+    def pager_click(event)
+      return open_index unless event.target.closest(".pager-all").nil?
+
+      nav_click(event)
+    end
+
+    # Brings up the index with the keyboard in its search field: the
+    # sidebar if it was put away, the drawer on a narrow screen. The pager's
+    # "All lessons" and the "/" key.
+    def open_index
+      list = JSG.d.body.classList
+      if narrow?
+        list.add("sidebar-open")
+      elsif body_class?("sidebar-closed")
+        list.remove("sidebar-closed")
+        Store.set(SIDEBAR_KEY, "open")
+      end
+      sidebar_expanded
+      search = el("navSearch")
+      search.focus
+      search.select
+    end
+
     # Folds or unfolds in place, so the head keeps the keyboard focus; the
     # next render_nav draws it the same from @nav_closed.
     def toggle_group(head)
@@ -171,7 +198,10 @@ module ChunkyShell
       render_nav
     end
 
-    # Escape empties the field, Enter opens the first lesson that matches
+    # Escape empties the field, Enter opens the first lesson that matches -
+    # and the search has done its work: the field is empty again and the
+    # index whole, with the lesson just opened marked in it (the landing
+    # page's finder leaves for the course at this point).
     def search_key(event)
       key = event.key
       if key == "Escape" && @nav_query != ""
@@ -181,8 +211,21 @@ module ChunkyShell
       elsif key == "Enter"
         event.preventDefault
         first = JSG.d.querySelector("#lessonNav a")
-        select_lesson(first.getAttribute("data-id")) unless first.nil?
+        return if first.nil?
+
+        el("navSearch").value = ""
+        @nav_query = ""
+        select_lesson(first.getAttribute("data-id"))
       end
+    end
+
+    # A text as the search compares it: lower case, and full-width letters
+    # as plain ones - "Ｒａｉｌｓ" from a Japanese keyboard finds "Rails", as
+    # in the landing page's finder (welcome.js, plain). JavaScript's NFKC
+    # through the bridge: PicoRuby has no String#unicode_normalize. Each
+    # text crosses once (the titles at the first search in a language).
+    def plain(text)
+      @plain[text] ||= @bridge.plain(text).to_s
     end
 
     # ---------- the sidebar ----------
@@ -232,6 +275,9 @@ module ChunkyShell
       return unless body_class?("sidebar-open")
 
       target = event.target
+      # not the click that has just pulled it out (the pager's "All lessons")
+      return unless target.closest(".pager-all").nil?
+
       close_drawer if target.closest("#sidebar").nil? && target.closest("#sidebarToggle").nil?
     end
 
@@ -275,18 +321,33 @@ module ChunkyShell
       go_to_next_lesson
     end
 
-    # Alt+R runs the exercise; Escape puts the cheat sheet or the drawer away
+    # Alt+R runs the exercise; Escape puts the cheat sheet or the drawer
+    # away; "/" goes to the search field of the index - unless it is typed
+    # into an editor or a field
     def hotkey(event)
       if event.key == "Escape"
         return if @cheatsheet&.escape
 
         return close_drawer(true)
       end
+      if event.key == "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !typing?(event.target)
+        event.preventDefault
+        return open_index
+      end
       return unless event.altKey && event.key == "r"
 
       event.preventDefault
       idx = exercise_index
       start_cell_run(idx) if idx
+    end
+
+    # true while the keyboard is in something that takes text: an editor
+    # (CodeMirror's textarea or its editable div), a field, a select
+    def typing?(target)
+      return false if target.nil? || target.tagName.nil?
+      return true if %w[INPUT TEXTAREA SELECT].include?(target.tagName.to_s.upcase)
+
+      target.isContentEditable == true
     end
 
     # ---------- where we are ----------
@@ -373,8 +434,10 @@ module ChunkyShell
     def render_nav
       active = workshop? ? nil : current_lesson_id
       done = Store.done_ids
+      fold = @nav_query.strip == "" ? nil : lambda { |text| plain(text) }
       el("lessonNav").innerHTML = View.nav_html(@course, @lang, active, done, @router,
-                                                @nav_closed, @nav_query, ui.navNone, ui.navDone)
+                                                @nav_closed, @nav_query, ui.navNone, ui.navDone,
+                                                ui.navLessonDone, fold)
       # the head: how far the whole course is
       finished = @course.ids.select { |id| done.include?(id) }.length
       el("navTitle").textContent = ui.navTitle
@@ -388,6 +451,8 @@ module ChunkyShell
       toggle = el("sidebarToggle")
       toggle.setAttribute("title", ui.navToggle)
       toggle.setAttribute("aria-label", ui.navToggle)
+      # on a phone the icon alone says little: "Lessons" below it (app.css)
+      el("sidebarToggleLabel").textContent = ui.navTitle
       el("sidebar").setAttribute("aria-label", ui.navTitle)
       link = el("workshopLink")
       link.textContent = ui.workshopNav
@@ -407,6 +472,7 @@ module ChunkyShell
       @refocus = nil
       JSG.d.body.classList.toggle("in-workshop", workshop?)
       el("reset-code").hidden = workshop?
+      el("lessonPager").innerHTML = workshop? ? "" : pager_html
       @bridge.setState(@lang, workshop? ? "" : current_lesson_id, workshop?)
       return render_workshop if workshop?
 
@@ -475,6 +541,12 @@ module ChunkyShell
       end
       # the benches before the first ▶ (pico_board.js, docs/HANDOVER.md §6r)
       JSG.w.picoBoardPreviews if board
+    end
+
+    # the lesson before and after the current one, and "All lessons"
+    def pager_html
+      View.pager_html(@course, @lang, current_index, @router,
+                      [ui.pagerLabel, ui.pagerPrev, ui.pagerNext, ui.pagerAll])
     end
 
     # The tabs of a Pico lesson's cell (design §2.2): an editor each; a src

@@ -17,11 +17,39 @@
     (function () {
       function onward() {
         var id = location.hash.slice(1);
-        if (!id || ["lehrplan", "teams", "ueber"].indexOf(id) >= 0) return;
+        if (!id || ["lehrplan", "lektionen", "teams", "ueber"].indexOf(id) >= 0) return;
         window.chunkyCourse.then(function (course) { location.replace(course + location.search + location.hash); });
       }
       onward();
       window.addEventListener("hashchange", onward);
+    })();
+  </script>
+  <script>
+    // The reader's language before the first paint: the page arrives in
+    // German (what a search engine and a browser without JavaScript read),
+    // and pages.js - deferred, so it runs after the first paint - would swap
+    // the text under an English, Japanese, French or Italian reader's eyes
+    // and move everything below it. Nothing is hidden meanwhile; this only
+    // sets <html lang>, which assets/pages.css shows the texts by. The same
+    // choice as pages.js (pick), which runs again and has the last word:
+    // ?lang=, else the course's stored choice, else the browser's languages.
+    (function () {
+      var LANGS = ["de", "en", "ja", "fr", "it"];
+      var want = null;
+      try { want = new URLSearchParams(location.search).get("lang"); } catch (e) { /* an old browser: pages.js */ }
+      if (!want) try { want = (window.localStorage.getItem("chunky_lang") || "").replace(/"/g, ""); } catch (e) { /* no storage */ }
+      if (want) {
+        want = want.slice(0, 2).toLowerCase();
+        if (LANGS.indexOf(want) < 0) want = "de";
+      } else {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "de"];
+        want = "de";
+        for (var i = 0; i < list.length; i++) {
+          var code = String(list[i]).slice(0, 2).toLowerCase();
+          if (LANGS.indexOf(code) >= 0) { want = code; break; }
+        }
+      }
+      document.documentElement.lang = want;
     })();
   </script>
   <title data-de="Ruby lernen im Browser – Let&#39;s Ruby" data-en="Learn Ruby in your browser – Let&#39;s Ruby" data-ja="ブラウザでRubyを学ぶ – Let&#39;s Ruby" data-fr="Apprendre Ruby dans votre navigateur – Let&#39;s Ruby" data-it="Imparare Ruby nel browser – Let&#39;s Ruby">Ruby lernen im Browser – Let&#39;s Ruby</title>
@@ -44,9 +72,19 @@
        and a plain-text overview; the standard way in is /.well-known/ai-catalog.json -->
   <link rel="alternate" type="application/mcp-server-card+json" href="https://letsruby.com/api/mcp/server-card" title="Let's Ruby MCP server">
   <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+  <!-- the two fonts of the first screen, fetched along with the style sheets
+       and not after them: the headline and the lead are set in them from the
+       first paint on most connections, and do not wrap anew (and push the
+       page down) when a font arrives late. fonts.css names the same files. -->
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/pages.css">
+  <!-- the table of contents (tools/build_lesson_index.rb), for "Continue"
+       and the lesson finder (welcome.js) -->
+  <script src="lesson-index.js" defer></script>
   <script src="pages.js" defer></script>
+  <script src="welcome.js" defer></script>
   <script src="legal_links.js" defer></script>
 </head>
 <body>
@@ -81,10 +119,29 @@
         <p class="lead" data-l="fr">Un notebook interactif : lisez, exécutez du code, résolvez des exercices – de votre première ligne jusqu'à une application Rails. Rien à installer, pas de compte.</p>
         <p class="lead" data-l="it">Un notebook interattivo: leggere, eseguire codice, risolvere esercizi – dalla prima riga fino a un'applicazione Rails. Niente da installare, nessun account.</p>
         <div class="ctas">
-          <a class="btn primary" id="continue" href="learn" hidden><span data-l="de">Weiterlernen</span><span data-l="en">Continue learning</span><span data-l="ja">続きから学ぶ</span><span data-l="fr">Reprendre le cours</span><span data-l="it">Riprendi il corso</span></a>
-          <a class="btn primary" id="start" href="learn#hallo"><span data-l="de">Kurs starten</span><span data-l="en">Start the course</span><span data-l="ja">コースを始める</span><span data-l="fr">Commencer le cours</span><span data-l="it">Inizia il corso</span></a>
-          <a class="btn ghost" href="#lehrplan"><span data-l="de">Lehrplan ansehen</span><span data-l="en">See the curriculum</span><span data-l="ja">カリキュラムを見る</span><span data-l="fr">Voir le programme</span><span data-l="it">Vedi il programma</span></a>
+          <!-- welcome.js: a learner who has been here gets "Continue" with the
+               lesson's name, and how far the course is; everyone else lesson 1 -->
+          <a class="btn primary resume" id="continue" href="learn" hidden><span class="btn-kicker"><span data-l="de">Weiterlernen</span><span data-l="en">Continue learning</span><span data-l="ja">続きから学ぶ</span><span data-l="fr">Reprendre le cours</span><span data-l="it">Riprendi il corso</span></span><span class="btn-title" id="continueTitle"></span></a>
+          <span class="ctas-break"></span>
+          <a class="btn primary" id="start" href="learn#hallo"><span data-l="de">Mit Lektion 1 beginnen</span><span data-l="en">Begin with lesson 1</span><span data-l="ja">レッスン1から始める</span><span data-l="fr">Commencer par la leçon 1</span><span data-l="it">Inizia dalla lezione 1</span></a>
+          <a class="btn ghost" href="#lektionen"><span data-l="de">Lektion finden</span><span data-l="en">Find a lesson</span><span data-l="ja">レッスンを探す</span><span data-l="fr">Trouver une leçon</span><span data-l="it">Trova una lezione</span></a>
         </div>
+        <p class="so-far" id="soFar" hidden><span class="so-far-bar" aria-hidden="true"><span id="soFarFill"></span></span><span id="soFarText"></span></p>
+        <script>
+          // a learner who has been here: make room for "Continue" and the
+          // progress line before the page is first painted, so nothing below
+          // them jumps when welcome.js fills them in (it has the last word)
+          (function () {
+            try {
+              var done = JSON.parse(localStorage.getItem("chunky_done") || "[]");
+              var current = String(localStorage.getItem("chunky_current") || "").replace(/"/g, "");
+              if (!(done && done.length) && (!current || current === "hallo")) return;
+              document.getElementById("continue").hidden = false;
+              document.getElementById("start").className = "btn ghost";
+              document.getElementById("soFar").hidden = !(done && done.length);
+            } catch (e) { /* no storage: everyone starts at the beginning */ }
+          })();
+        </script>
         <ul class="facts">
           <li><strong>143</strong> <span data-l="de">Lektionen</span><span data-l="en">lessons</span><span data-l="ja">レッスン</span><span data-l="fr">leçons</span><span data-l="it">lezioni</span></li>
           <li><strong>Deutsch · English · 日本語 · Français · Italiano</strong></li>
@@ -161,16 +218,6 @@
           <p data-l="it">Da <code>puts</code> ad array, hash, metodi e classi, fino a Sinatra, Rails e ActiveRecord. Per chi parte da zero, senza conoscenze pregresse.</p>
           <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
         </a>
-        <a class="card main link" href="learn#tl-collections">
-          <div class="count"><span data-l="de">23 Lektionen</span><span data-l="en">23 lessons</span><span data-l="ja">23レッスン</span><span data-l="fr">23 leçons</span><span data-l="it">23 lezioni</span></div>
-          <h3><span data-l="de">Aufbaukurs: timelog</span><span data-l="en">Advanced: timelog</span><span data-l="ja">応用コース：timelog</span><span data-l="fr">Cours avancé : timelog</span><span data-l="it">Corso avanzato: timelog</span></h3>
-          <p data-l="de">Ein durchgehendes Projekt, eine Zeiterfassung: Parsing, Tests, Fehlerbehandlung, CLI, Pattern Matching, Metaprogrammierung, DSLs und eine Web-Oberfläche als Abschluss.</p>
-          <p data-l="en">One project all the way through, a time tracker: parsing, tests, error handling, a CLI, pattern matching, metaprogramming, DSLs and a web front end to finish.</p>
-          <p data-l="ja">ひとつのプロジェクト（作業時間の記録ツール）を最後まで作ります。パース、テスト、エラー処理、CLI、パターンマッチ、メタプログラミング、DSL、そして仕上げにWeb画面。</p>
-          <p data-l="fr">Un seul projet du début à la fin, un outil de suivi du temps : parsing, tests, gestion des erreurs, une CLI, pattern matching, métaprogrammation, DSL et, pour finir, une interface web.</p>
-          <p data-l="it">Un unico progetto dall'inizio alla fine, un programma per registrare le ore di lavoro: parsing, test, gestione degli errori, una CLI, pattern matching, metaprogrammazione, DSL e, per finire, un'interfaccia web.</p>
-          <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
-        </a>
         <a class="card lab link" href="learn#three">
           <div class="count"><span data-l="de">33 Labs</span><span data-l="en">33 labs</span><span data-l="ja">33ラボ</span><span data-l="fr">33 labs</span><span data-l="it">33 lab</span></div>
           <h3><span data-l="de">Ausflüge</span><span data-l="en">Side trips</span><span data-l="ja">寄り道</span><span data-l="fr">Excursions</span><span data-l="it">Escursioni</span></h3>
@@ -201,6 +248,16 @@
           <p data-l="it">Chat, tool, agenti, output strutturato, test e RAG con RubyLLM – con Chunky Mini, un piccolo modello di prova nel browser. Nessuna chiave API necessaria.</p>
           <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
         </a>
+        <a class="card main link" href="learn#tl-collections">
+          <div class="count"><span data-l="de">23 Lektionen</span><span data-l="en">23 lessons</span><span data-l="ja">23レッスン</span><span data-l="fr">23 leçons</span><span data-l="it">23 lezioni</span></div>
+          <h3><span data-l="de">Aufbaukurs: timelog</span><span data-l="en">Advanced: timelog</span><span data-l="ja">応用コース：timelog</span><span data-l="fr">Cours avancé : timelog</span><span data-l="it">Corso avanzato: timelog</span></h3>
+          <p data-l="de">Ein durchgehendes Projekt, eine Zeiterfassung: Parsing, Tests, Fehlerbehandlung, CLI, Pattern Matching, Metaprogrammierung, DSLs und eine Web-Oberfläche als Abschluss.</p>
+          <p data-l="en">One project all the way through, a time tracker: parsing, tests, error handling, a CLI, pattern matching, metaprogramming, DSLs and a web front end to finish.</p>
+          <p data-l="ja">ひとつのプロジェクト（作業時間の記録ツール）を最後まで作ります。パース、テスト、エラー処理、CLI、パターンマッチ、メタプログラミング、DSL、そして仕上げにWeb画面。</p>
+          <p data-l="fr">Un seul projet du début à la fin, un outil de suivi du temps : parsing, tests, gestion des erreurs, une CLI, pattern matching, métaprogrammation, DSL et, pour finir, une interface web.</p>
+          <p data-l="it">Un unico progetto dall'inizio alla fine, un programma per registrare le ore di lavoro: parsing, test, gestione degli errori, una CLI, pattern matching, metaprogrammazione, DSL e, per finire, un'interfaccia web.</p>
+          <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
+        </a>
         <a class="card lab link" href="learn#mikro-parser">
           <div class="count"><span data-l="de">10 Labs</span><span data-l="en">10 labs</span><span data-l="ja">10ラボ</span><span data-l="fr">10 labs</span><span data-l="it">10 lab</span></div>
           <h3><span data-l="de">Experten: Ruby unter dem Mikroskop</span><span data-l="en">Expert: Ruby under the microscope</span><span data-l="ja">エキスパート：顕微鏡で見るRuby</span><span data-l="fr">Expert : Ruby au microscope</span><span data-l="it">Esperti: Ruby al microscopio</span></h3>
@@ -212,9 +269,23 @@
           <span class="go"><span data-l="de">Loslegen</span><span data-l="en">Start here</span><span data-l="ja">ここから始める</span><span data-l="fr">Commencer ici</span><span data-l="it">Inizia qui</span> →</span>
         </a>
       </div>
-      <div class="ctas section-ctas">
-        <a class="btn primary" href="learn#hallo"><span data-l="de">Mit Lektion 1 beginnen</span><span data-l="en">Begin with lesson 1</span><span data-l="ja">レッスン1から始める</span><span data-l="fr">Commencer par la leçon 1</span><span data-l="it">Inizia dalla lezione 1</span></a>
-        <a class="btn ghost" href="learn"><span data-l="de">Alle Lektionen ansehen</span><span data-l="en">Browse all lessons</span><span data-l="ja">すべてのレッスンを見る</span><span data-l="fr">Voir toutes les leçons</span><span data-l="it">Vedi tutte le lezioni</span></a>
+      <!-- every lesson, by part of the course, with a search: welcome.js draws
+           the list from lesson-index.js in the reader's language (and ticks
+           what is done); server/app.rb puts it here in German, as links a
+           search engine reads. Without either, the link into the course. -->
+      <div class="finder" id="lektionen">
+        <h3><span data-l="de">Lektion finden</span><span data-l="en">Find a lesson</span><span data-l="ja">レッスンを探す</span><span data-l="fr">Trouver une leçon</span><span data-l="it">Trova una lezione</span></h3>
+        <p class="intro" data-l="de">Suchen Sie etwas Bestimmtes? Tippen Sie ein Thema ein – Hashes, Rails, Pico – oder klappen Sie einen Teil des Kurses auf.</p>
+        <p class="intro" data-l="en">Looking for something specific? Type a topic – hashes, Rails, Pico – or open a part of the course.</p>
+        <p class="intro" data-l="ja">特定のテーマをお探しですか？「ハッシュ」「Rails」「Pico」のようにキーワードを入力するか、コースの各パートを開いてください。</p>
+        <p class="intro" data-l="fr">Vous cherchez un sujet précis ? Saisissez un thème – hashes, Rails, Pico – ou dépliez une partie du cours.</p>
+        <p class="intro" data-l="it">Cerca un argomento preciso? Digiti un tema – hash, Rails, Pico – oppure apra una parte del corso.</p>
+        <label class="finder-search" id="finderSearchBox" hidden>
+          <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.2"/><path d="M9.2 9.2 12.5 12.5"/></svg>
+          <input id="finderSearch" type="search" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="finder-status" id="finderStatus" role="status"></p>
+        <div id="finderList"><a class="btn ghost" href="learn"><span data-l="de">Alle Lektionen ansehen</span><span data-l="en">Browse all lessons</span><span data-l="ja">すべてのレッスンを見る</span><span data-l="fr">Voir toutes les leçons</span><span data-l="it">Vedi tutte le lezioni</span></a></div>
       </div>
     </div>
   </section>
@@ -345,20 +416,5 @@
   </div>
 </footer>
 
-<script>
-  // a learner who has been here before: "Continue" takes them back to the
-  // lesson they left off at (the course remembers it, storage.js)
-  (function () {
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        if (localStorage.key(i).indexOf("chunky_") === 0) {
-          document.getElementById("continue").hidden = false;
-          document.getElementById("start").className = "btn ghost";
-          return;
-        }
-      }
-    } catch (e) { /* no storage: everyone starts at the beginning */ }
-  })();
-</script>
 </body>
 </html>

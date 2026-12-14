@@ -487,6 +487,8 @@ node picoruby_test.mjs    # the PicoRuby lesson: cells and IRB on PicoRuby.wasm 
 node rails_test.mjs       # the Rails lessons: Rails boots from the cache, views, the log pane, Active Record on SQLite, a form sent (en, de, ja)
 ruby ../tools/vendor_picoruby.rb --check # the PicoRuby runtime is the one PICORUBY_VERSION.txt records
 ruby ../tools/build_embed_ui.rb --check   # html/embed-ui.js has lessons.js's ui strings
+ruby ../tools/build_lesson_index.rb --check   # html/lesson-index.js (the landing page's table of contents) is current
+node jump_test.mjs        # the ways into a lesson: the landing page's Begin/Continue and finder, the pager below a lesson
 BASE=http://127.0.0.1:8012/ node permalink_test.mjs   # permalinks, against the server
 cd ../gem/chunky_bacon && rake test   # the companion gem
 ```

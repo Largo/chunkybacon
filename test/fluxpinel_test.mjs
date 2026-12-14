@@ -4,9 +4,11 @@
 // worker of html/spinel/; the widget is the shell's (html/shell/spinel.rb).
 //
 //   BASE=http://127.0.0.1:8011/ LANGS=en,de node test/fluxpinel_test.mjs   (~1 min)
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const LANGS = (process.env.LANGS || 'en').split(',');
 const manifest = await fetch(new URL('assets/spinel/manifest.json', BASE)).then((r) => (r.ok ? r.json() : null), () => null);
 if (!manifest || !manifest.sizes || !manifest.sizes['fluxpinel.wasm']) {
@@ -62,7 +64,7 @@ for (const lang of LANGS) {
     return box && box.querySelector('.spinel-compare, .spinel-problem');
   };
 
-  await page.goto(`${BASE}?lang=${lang}#fluxpinel`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=${lang}#fluxpinel`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   check(`${lang}: the lesson opens`, (await page.textContent('#lessonBody h2')).includes('Fluxpinel'));
   const cells = await page.$$eval('.cell:not(.exercise) .run-cell', (b) => b.map((x) => x.getAttribute('data-idx')));
@@ -152,7 +154,7 @@ async function fresh(route) {
   if (route) await ctx.route(...route);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => { errors.push(e.message); console.log('[pageerror]', e.message); });
-  await page.goto(`${BASE}?lang=en#fluxpinel`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${COURSE}?lang=en#fluxpinel`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   const first = await page.getAttribute('.cell:not(.exercise) .run-cell', 'data-idx');

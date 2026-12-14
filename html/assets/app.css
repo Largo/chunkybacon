@@ -358,6 +358,9 @@ body.sidebar-closed .sidebar { display: none; }
   stroke: currentColor;
   stroke-width: 1.6;
 }
+/* "Lessons" below the icon: on a phone only (below), where the index is
+   out of sight and the icon is all there is of it */
+.sidebar-toggle-label { display: none; }
 /* on the squared paper it needs an edge of its own */
 body.sidebar-closed .sidebar-toggle { top: 1.6rem; background: var(--paper); border-color: var(--ink); }
 body.sidebar-closed .sidebar-toggle:hover { background: var(--fat); }
@@ -458,6 +461,20 @@ body.sidebar-closed .sidebar-toggle:hover { background: var(--fat); }
 #navSearch:hover { border-color: var(--ink-soft); }
 #navSearch:focus { background: var(--paper); border-color: var(--ink); }
 #navSearch::placeholder { color: var(--ink-soft); opacity: 1; }
+/* "/" goes to the field (shell/app.rb, hotkey): the key shows while the
+   field is empty and elsewhere - not on a touch screen, which has no "/" */
+.nav-search kbd {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  border-color: var(--rule);
+  pointer-events: none;
+}
+#navSearch:focus + kbd, #navSearch:not(:placeholder-shown) + kbd { display: none; }
+@media (hover: none) { .nav-search kbd { display: none; } }
 
 /* ---------- lesson index: one group per course ---------- */
 nav#lessonNav { display: flex; flex-direction: column; }
@@ -2282,6 +2299,77 @@ button.fe-refresh:hover { background: var(--fat); }
 
 /* ---------- buttons: cream means pressable, like every control in that car
    (Bakelite cream); the one strong action is deep Infra Red ---------- */
+/* ---------- below a lesson: the one before, the index, the one after
+   (shell/view.rb, pager_html) ---------- */
+.lesson-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: stretch;
+  margin: 1.6rem 0 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--rule);
+}
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--bakelite);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.pager-link.none { visibility: hidden; }
+.pager-link.next { text-align: right; }
+.pager-link:hover { background: #fff; color: var(--ink); }
+.pager-link:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+.pager-dir {
+  font: 700 0.74rem/1.25 var(--font-print);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pager-name {
+  font: 700 1rem/1.25 var(--font-display);
+  overflow-wrap: anywhere;
+}
+button.pager-all {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: center;
+  padding: 0.45rem 0.95rem;
+  background: transparent;
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+button.pager-all:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.pager-all svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* a phone: the two lessons side by side, the index below them */
+@media (max-width: 620px) {
+  .lesson-pager { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pager-link.prev { grid-area: 1 / 1; }
+  .pager-link.next { grid-area: 1 / 2; }
+  button.pager-all { grid-area: 2 / 1 / 3 / 3; justify-self: center; }
+}
+body.in-workshop #lessonPager { display: none; }
+
 .buttons { margin: 0.7rem 0; display: flex; gap: 0.6rem; }
 button {
   font-family: var(--font-display);
@@ -2739,6 +2827,32 @@ footer a { color: var(--bakelite); }
   .sidebar-toggle:hover, body.sidebar-closed .sidebar-toggle:hover { background: #2c323c; }
   body.sidebar-open .sidebar-toggle { color: var(--ink); }
   body.sidebar-open .sidebar-toggle:hover { background: var(--fat); }
+  /* The drawer put away: the icon says what it opens, in the 3.5rem the
+     masthead leaves it (320px wide included; a longer word is cut with an
+     ellipsis, the button's name has it in full). Out, the drawer's own
+     "Lessons" stands right beside the icon. */
+  body:not(.sidebar-open) .sidebar-toggle {
+    top: 0.45rem;
+    left: 0.2rem;
+    width: 3.2rem;
+    height: 2.9rem;
+    align-content: center;
+    row-gap: 0.2rem;
+    /* the masthead's own colour: no seam on it - and once the page is
+       scrolled and the masthead gone, the button (fixed) is still a button,
+       not a pale icon lying over the lesson's first words */
+    background: var(--cap);
+  }
+  body:not(.sidebar-open) .sidebar-toggle:hover { background: #2c323c; }
+  body:not(.sidebar-open) .sidebar-toggle-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 700 0.6rem/1.1 var(--font-display);
+    letter-spacing: 0.01em;
+  }
   /* visibility follows the slide, so a closed drawer leaves the tab order
      instead of taking the keyboard somewhere nobody can see */
   .sidebar,

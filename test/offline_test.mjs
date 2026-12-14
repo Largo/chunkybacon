@@ -10,7 +10,7 @@
 // 8012) it also opens a permalink offline.
 //
 //   BASE=http://127.0.0.1:8011/ node offline_test.mjs     (BROWSER=firefox|webkit)
-import * as playwright from '/usr/local/lib/node_modules/playwright/index.mjs';
+import * as playwright from './playwright.mjs';
 import http from 'node:http';
 
 const UPSTREAM = new URL(process.env.BASE || 'http://127.0.0.1:8011/');

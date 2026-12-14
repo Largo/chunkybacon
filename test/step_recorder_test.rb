@@ -68,7 +68,18 @@ class StepRecorderTest < Minitest::Test
     assert_equal "8", t[:steps][4][:value]
   end
 
+  def test_numbered_parameters
+    t = record("a = [1, 2].map { _1 * 2 }\n[a]\n")
+    assert_nil t[:steps].find { |s| s[:event] == "recorder-error" }
+    assert_equal "[[2, 4]]", t[:result]
+  end
+
+  # `it` as a block's parameter is Ruby 3.4's (the page's ruby.wasm has it);
+  # on an older Ruby it is a method call and the cell a NameError
+  IT = Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.4")
+
   def test_numbered_parameters_and_it
+    skip "`it` as a block parameter needs Ruby 3.4+, this is #{RUBY_VERSION}" unless IT
     t = record("a = [1, 2].map { _1 * 2 }\nb = [3].map { it + 1 }\n[a, b]\n")
     assert_nil t[:steps].find { |s| s[:event] == "recorder-error" }
     assert_equal "[[2, 4], [4]]", t[:result]

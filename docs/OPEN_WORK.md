@@ -66,7 +66,7 @@ Last updated 2026-11-05.
   one commit each; their `NOTES.md` start with an "Integrated" paragraph
   (what went where, what was left out), the rest of each is the record of
   the prototype:
-  - 07 the lesson linter: `test/lint_lessons.rb` (no CI runs it yet).
+  - 07 the lesson linter: `test/lint_lessons.rb` (CI runs it: `.github/workflows/test.yml`).
   - 10 accessibility: results read out (`#runStatus`), focus kept after a
     run and a lesson change, skip link, modal phone drawer, contrast,
     names for widgets and run buttons.
@@ -189,10 +189,28 @@ Last updated 2026-11-05.
   §6a, §3). It could follow its cell: when a lesson renders, a cell with
   nothing saved could take a key of the same lesson with its fingerprint
   whose own index now holds another cell.
-- No CI runs the tests (`.github/workflows/` has only the gem release).
-  When a tests workflow exists, run `ruby test/lint_lessons.rb` in it
-  (`experiments/07-lesson-linter/NOTES.md`, "Wiring it in"; its `--base`
-  step is gone - references are written by id since 2026-10-16).
+- CI (`.github/workflows/test.yml`, since 2026-12-14) runs the checks that
+  need no browser on every pull request and push to `main`: the linter,
+  the `--check` of the generated files, the server's tests, the shell's,
+  the Ruby unit tests (HANDOVER §8 has the list). Written and run command
+  by command on Ruby 3.3 (in a fresh clone, with only the gems a new
+  Ruby 3.3 has plus the two the workflow installs, prism 1.9.0 and
+  webrick); **the workflow itself has not run on GitHub yet** - look at
+  its first run (`bundler-cache` with the lock's Bundler 4, the action
+  versions). Still open:
+  - the linter's findings depend on the prism it runs on (6 warnings on
+    prism 0.19, 11 on 1.9.0) and it does not say which it has; it could
+    refuse a prism older than the one its tests expect;
+  - no browser test runs in CI (they need Chromium, a dev server and, for
+    several lessons, runtimes the deploy host builds);
+  - `test/pico_sim_test.rb` is left out: on Ruby 3.3.6
+    `test_net_http_chunked_as_picoruby_reads_it` ends in a
+    `JSON::ParserError` (the body arrives cut off). Not looked into -
+    Ruby 3.3 only, or the simulator's chunked reading?
+  - the harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
+    `friendly_errors_*.rb`) are not in it: not tried for CI yet;
+  - CI is on Ruby 3.3, the host on 4.0 (`docker-compose.yml`): a second
+    Ruby in the matrix once someone has run the list on it.
 - Found by the experiments, in today's code (details in their `NOTES.md`):
   the live-run tracer makes code about 36x slower in ruby.wasm, so a cell
   looping over ~100k elements hits the 1 s limit (a lesson can now say
@@ -317,8 +335,14 @@ Last updated 2026-11-05.
 - Browser tests need Playwright from the npx cache and the local redirect
   hook (both outside git):
   `PLAYWRIGHT_DIR=~/AppData/Local/npm-cache/_npx/<hash>/node_modules/playwright BASE=http://127.0.0.1:18021/ node --import ./tmp/playwright_redirect.mjs test/browser_test.mjs`
-  (1.62.1 matches the installed Chromium). Worth moving the hook into
-  `tools/` if it stays needed. The experiments' scripts take
+  (1.62.1 matches the installed Chromium). That line works as before.
+  Since 2026-12-14 `test/*.mjs` import Playwright through
+  `test/playwright.mjs`, which reads `PLAYWRIGHT_DIR` (and
+  `PLAYWRIGHT_PATH`, HANDOVER §8) itself: the tests should run without
+  `--import ./tmp/playwright_redirect.mjs` - **not tried on Windows**; if
+  it holds, the hook is only needed for `tools/measure_load.mjs` and
+  `tools/render_social_cards.mjs`, which could import the helper too.
+  The experiments' scripts take
   `PLAYWRIGHT_DIR` directly, without the hook; `experiments/10-accessibility`
   needs `npm ci` there first (axe-core).
 - Dev server: `PORT=18021 ruby tools/dev_server.rb`. Stopping it as a

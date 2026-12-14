@@ -2,9 +2,13 @@
 // (docs/PICORUBY_SHELL.md): CRuby's wasm cannot be fetched - the header
 // says so and a waiting run is freed -, PicoRuby's wasm cannot be fetched -
 // the spinner says so after 20 s. About 30 s.
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+//
+//   BASE=http://127.0.0.1:8011/ node test/boot_failure_test.mjs   (the default: the dev server's port)
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures++; };
@@ -14,7 +18,7 @@ const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`)
   await ctx.route('**/ruby+stdlib.wasm', route => route.abort());
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error') console.log('  [console.error]', m.text().slice(0, 160)); });
-  await page.goto(BASE + '#hallo');
+  await page.goto(COURSE + '#hallo');
   await page.waitForSelector('#app', { state: 'visible' });
   await page.click('.run-cell[data-idx="1"]');
   await page.waitForFunction(() => window.ChunkyBridge.failed, null, { timeout: 30000 }).catch(() => {});
@@ -29,7 +33,7 @@ const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`)
   const ctx = await browser.newContext({ locale: 'de-DE' });   // the German failure texts
   await ctx.route('**/picoruby.wasm', route => route.abort());
   const page = await ctx.newPage();
-  await page.goto(BASE + '#hallo');
+  await page.goto(COURSE + '#hallo');
   await page.waitForTimeout(21000);
   check('the spinner says the page could not start', (await page.textContent('#spinnerText')).includes('nicht starten'));
   await ctx.close();

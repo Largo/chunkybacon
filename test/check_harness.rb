@@ -312,6 +312,16 @@ BROWSER_ONLY = %w[pycall sympy numpy matplotlib sklearn sequel erb activerecord 
 # the Rumale exercise's picture of a seven (its starter defines it too)
 RUMALE_SEVEN = "PIC = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\n"
 
+# Answers that give the right output and must still fail the check (run for
+# every language, after the solutions): "with a loop" is the task's point,
+# and a loop word in a variable's name, a comment or a string is no loop.
+WRONG = {
+  "schleifen" => [%(steps = "Chunky Bacon!\\n" * 5\nputs steps), %(roadmap = "Chunky Bacon!\\n" * 5\nputs roadmap),
+                  %(# 5.times do\nputs "Chunky Bacon!\\n" * 5), %(puts "Chunky Bacon!\\n" * 5 # for breakfast),
+                  %(note = "5.times do"\nputs "Chunky Bacon!\\n" * 5)],
+  "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
+}.freeze
+
 # The TruffleRuby lesson's solutions (the same code in de and en), and wrong
 # ones its check must refuse: a step too many, and the largest start
 # instead of the longest chain.
@@ -452,12 +462,25 @@ SOLUTIONS = {
     "en" => [%(favorite_food = "Chunky Bacon"\nputs "I love \#{favorite_food.upcase}!"), %(favorite_food = "Chunky Bacon"\n"I love \#{favorite_food.upcase}!")]
   },
   "wenn" => {
-    "de" => [%(zahl = 7\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend)],
-    "en" => [%(number = 7\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 7\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend)]
+    "de" => [%(zahl = 7\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend),
+             # "Probier danach andere Zahlen aus": the check follows `zahl`
+             %(zahl = 12\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 3\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend)],
+    "en" => [%(number = 7\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 7\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend),
+             %(number = 12\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 3\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend)]
   },
   "schleifen" => {
-    "de" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" })],
-    "en" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" })]
+    "de" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
+             # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
+             %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
+             %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
+             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" }),
+             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend), %((1..5).map { puts "Chunky Bacon!" })],
+    "en" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
+             # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
+             %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
+             %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
+             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" }),
+             %(n = 0\nuntil n == 5\n  puts "Chunky Bacon!"\n  n += 1\nend), %((1..5).map { puts "Chunky Bacon!" })]
   },
   "arrays" => {
     "de" => [%(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nputs fruehstueck.sort.join(", ")), %(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nfruehstueck.sort.join(", "))],
@@ -493,9 +516,12 @@ SOLUTIONS = {
   },
   "muster" => {
     "de" => ["5.downto(1) do |zeile|\n  puts \"#\" * zeile\nend",
-             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }"],
+             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }",
+             # "use a loop": while and for count too (lesson schleifen)
+             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "n = 5\nuntil n == 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"],
     "en" => ["5.downto(1) do |row|\n  puts \"#\" * row\nend",
-             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }"]
+             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }",
+             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "n = 5\nuntil n == 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"]
   },
   "geheimschrift" => {
     "de" => ["def caesar(text, schluessel)\n  text.chars.map { |z| verschieben(z, schluessel) }.join\nend\n\ncaesar(\"hallo, fuchs!\", 1)",
@@ -802,7 +828,9 @@ end
 puts grade)]
   },
   "schleifen#bonus" => {
-    "de" => [%((1..15).each do |i|
+    "de" => [%((1..15).map { |i| i % 15 == 0 ? "Speck-Ei" : i % 3 == 0 ? "Speck" : i % 5 == 0 ? "Ei" : i }.join("\n")),
+             %(15.times.map { |i| n = i + 1; n % 15 == 0 ? "Speck-Ei" : n % 3 == 0 ? "Speck" : n % 5 == 0 ? "Ei" : n }.join("\n")),
+             %((1..15).each do |i|
   if i % 15 == 0
     puts "Speck-Ei"
   elsif i % 3 == 0
@@ -820,7 +848,9 @@ end),
   wort += "Ei" if i % 5 == 0
   puts(wort == "" ? i : wort)
 end)],
-    "en" => [%((1..15).each do |i|
+    "en" => [%((1..15).map { |i| i % 15 == 0 ? "bacon-egg" : i % 3 == 0 ? "bacon" : i % 5 == 0 ? "egg" : i }.join("\n")),
+             %(15.times.map { |i| n = i + 1; n % 15 == 0 ? "bacon-egg" : n % 3 == 0 ? "bacon" : n % 5 == 0 ? "egg" : n }.join("\n")),
+             %((1..15).each do |i|
   if i % 15 == 0
     puts "bacon-egg"
   elsif i % 3 == 0
@@ -850,7 +880,10 @@ woerter.each do |wort|
   zaehlung[wort] = zaehlung.fetch(wort, 0) + 1
 end
 haeufigstes = zaehlung.max_by { |wort, anzahl| anzahl }[0]
-p haeufigstes)],
+p haeufigstes),
+             %(woerter = %w[speck ei speck toast ei speck]
+zaehlung = woerter.tally
+haeufigstes = zaehlung.key(zaehlung.values.max))],
     "en" => [%(words = %w[bacon egg bacon toast egg bacon]
 tally = Hash.new(0)
 words.each { |word| tally[word] += 1 }
@@ -861,7 +894,10 @@ words.each do |word|
   tally[word] = tally.fetch(word, 0) + 1
 end
 most_common = tally.max_by { |word, count| count }[0]
-p most_common)]
+p most_common),
+             %(words = %w[bacon egg bacon toast egg bacon]
+tally = words.tally
+most_common = tally.key(tally.values.max))]
   },
   "sortieren#bonus" => {
     "de" => ["karte = %w[Speck Ei Toast Brot Kaffee Tee]\npreise = [1, 3, 4, 7, 12, 18, 25, 40]\n\nnach_laenge = karte.sort_by { |w| [w.length, w] }\nerste_grosse = preise.bsearch { |preis| preis >= 10 }",
@@ -894,9 +930,12 @@ p most_common)]
              "strips = [3, 5, 2, 7]\naverage = strips.sum.fdiv(strips.length)\np average"]
   },
   "muster#bonus" => {
-    "de" => ["[1, 3, 5, 7, 5, 3, 1].each do |n|\n  sterne = \"*\" * n\n  puts sterne.center(7)\nend",
+    "de" => ["1.upto(4) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend\n3.downto(1) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend",
+             # arrays come one lesson later; a learner who knows them may still use one
+             "[1, 3, 5, 7, 5, 3, 1].each do |n|\n  sterne = \"*\" * n\n  puts sterne.center(7)\nend",
              "((1..4).to_a + [3, 2, 1]).map { |z| (\"*\" * (2 * z - 1)).center(7).rstrip }.join(\"\\n\")"],
-    "en" => ["[1, 3, 5, 7, 5, 3, 1].each do |n|\n  stars = \"*\" * n\n  puts stars.center(7)\nend",
+    "en" => ["1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend",
+             "[1, 3, 5, 7, 5, 3, 1].each do |n|\n  stars = \"*\" * n\n  puts stars.center(7)\nend",
              "((1..4).to_a + [3, 2, 1]).map { |r| (\"*\" * (2 * r - 1)).center(7).rstrip }.join(\"\\n\")"]
   },
   "geheimschrift#bonus" => {
@@ -944,16 +983,14 @@ by_length = words.sort_by(&:length)
 p by_length)]
   },
   "rechnen#bonus" => {
-    "de" => [%(fahrenheit = 25 * 9 / 5 + 32
-celsius = ((100 - 32) * 5 / 9.0).round(1)),
-             %(fahrenheit = 25 * 9 / 5 + 32
-celsius = (100 - 32).fdiv(9).*(5).round(1)
-puts celsius)],
-    "en" => [%(fahrenheit = 25 * 9 / 5 + 32
-celsius = ((100 - 32) * 5 / 9.0).round(1)),
-             %(fahrenheit = 25 * 9 / 5 + 32
-celsius = (100 - 32).fdiv(9).*(5).round(1)
-puts celsius)]
+    "de" => [%{((100 - 32) * 5 / 9.0).round(1)},
+             %{puts(((100 - 32) * 5 / 9.0).round(1))},
+             %{((100 - 32) * 5).fdiv(9).round(1)},
+             %{puts ((100 - 32) / 1.8).round(1)}],
+    "en" => [%{((100 - 32) * 5 / 9.0).round(1)},
+             %{puts(((100 - 32) * 5 / 9.0).round(1))},
+             %{((100 - 32) * 5).fdiv(9).round(1)},
+             %{puts ((100 - 32) / 1.8).round(1)}]
   },
   "variablen#bonus" => {
     "de" => [%(a = 1
@@ -4746,7 +4783,8 @@ def run_harness(langs)
                              .map { |i| { "code" => cells[i]["code"], "raises" => cells[i]["raises"] } }
     solutions = SOLUTIONS.fetch(key).fetch(SOLUTION_LANG.fetch(lang, lang))
     variants = [["starter", exercise["code"]]] +
-               solutions.each_with_index.map { |s, i| ["solution#{i + 1}", s] }
+               solutions.each_with_index.map { |s, i| ["solution#{i + 1}", s] } +
+               WRONG.fetch(key, []).each_with_index.map { |s, i| ["wrong#{i + 1}", s] }
 
     variants.each do |label, candidate|
       # its own top-level scope, as main.rb's TopLevel.binding: a `using`
@@ -4801,7 +4839,7 @@ def run_harness(langs)
       # a lesson with "spinel" or "funicular": true runs each cell's code as a program (main.rb)
       result, output, error = run_in(bind, cell_source(lesson, candidate))
       downloads = FileWatch.changes_since(watch).map(&:first) | $explicit_downloads
-      if error && label != "starter"
+      if error && label != "starter" && !label.start_with?("wrong")
         puts "FAIL #{lesson["id"]}/#{lang} (#{label}): raised #{error.class}: #{error.message}"
         failures += 1
         next
@@ -4829,6 +4867,11 @@ def run_harness(langs)
       if label == "starter" && passed
         puts "FAIL #{key}/#{lang}: starter code already passes check!"
         failures += 1
+      elsif label.start_with?("wrong")
+        if passed
+          puts "FAIL #{key}/#{lang} (#{label}): passes the check, and must not"
+          failures += 1
+        end
       elsif label != "starter" && !passed
         puts "FAIL #{key}/#{lang} (#{label}): does not pass check"
         failures += 1

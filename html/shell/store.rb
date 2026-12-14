@@ -21,7 +21,7 @@ module ChunkyShell
       "rechnen" => { 5 => 13 },
       "variablen" => { 5 => 9 },
       "strings" => { 5 => 13 },
-      "wenn" => { 3 => 13 },
+      "wenn" => { 3 => 15 },
       "schleifen" => { 5 => 13 },
       "arrays" => { 7 => 16 },
       "hashes" => { 3 => 14 },

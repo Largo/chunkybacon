@@ -4,9 +4,11 @@
 // html/assets/spinel/ (ruby tools/build_spinel.rb first).
 //
 //   BASE=http://127.0.0.1:8011/ node spinel_test.mjs     (~2 min)
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const manifest = await fetch(new URL('assets/spinel/manifest.json', BASE)).catch(() => null);
 if (!manifest || !manifest.ok) {
   console.log('SKIP html/assets/spinel/ is not built there: ruby tools/build_spinel.rb');
@@ -29,7 +31,7 @@ const out = (idx) => page.evaluate((i) => document.getElementById(`cell-out-${i}
 const until = (fn, arg, timeout = 90000) => page.waitForFunction(fn, arg, { timeout }).then(() => true, () => false);
 const codeCells = () => page.$$eval('.run-cell', (buttons) => buttons.map((b) => b.getAttribute('data-idx')));
 
-await page.goto(`${BASE}?lang=en#spinel`, { waitUntil: 'domcontentloaded' });
+await page.goto(`${COURSE}?lang=en#spinel`, { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('#app', { state: 'visible', timeout: 120000 });
 check('the lesson opens', (await page.textContent('#lessonBody h2')).includes('Spinel'));
 const [fib, cat, refusal, irbCell] = await codeCells();

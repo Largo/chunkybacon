@@ -15,12 +15,17 @@ module ChunkyShell
     # +query+: what the search field holds; only the lessons it matches show,
     #   in open groups, or +none+ when there are none
     # +done_text+: "%d of %d done", for the head's count
-    def self.nav_html(course, lang, active_id, done, prefix = "#", closed = [], query = "", none = "", done_text = "%d/%d")
-      needle = query.to_s.strip.downcase
+    # +done_word+: "done", what a screen reader hears after a finished
+    #   lesson's name (the tick is CSS); nil: nothing
+    # +plain+: folds a text for comparing (App#plain: lower case, full-width
+    #   letters as plain ones); nil: lower case only
+    def self.nav_html(course, lang, active_id, done, prefix = "#", closed = [], query = "", none = "", done_text = "%d/%d",
+                      done_word = nil, plain = nil)
+      needle = nav_plain(query.to_s.strip, plain)
       html = "".dup
       nav_groups(course, lang).each do |group|
         key, name, indexes = group
-        shown = needle == "" ? indexes : indexes.select { |idx| nav_match?(course, idx, lang, name, needle) }
+        shown = needle == "" ? indexes : indexes.select { |idx| nav_match?(course, idx, lang, name, needle, plain) }
         next if shown.empty?
 
         finished = indexes.select { |idx| done.include?(course.id(idx)) }.length
@@ -37,7 +42,7 @@ module ChunkyShell
           html << %(<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>)
         end
         html << %(<div class="nav-group-items" id="nav-#{key}">)
-        shown.each { |idx| html << nav_link(course, idx, lang, active_id, done, prefix) }
+        shown.each { |idx| html << nav_link(course, idx, lang, active_id, done, prefix, done_word) }
         html << "</div></section>"
       end
       html << %(<p class="nav-none">#{escape_html(none)}</p>) if html == ""
@@ -55,13 +60,19 @@ module ChunkyShell
       groups
     end
 
-    def self.nav_match?(course, idx, lang, section, needle)
-      course.numbered_title(idx, lang).downcase.include?(needle) || section.to_s.downcase.include?(needle)
+    # +needle+ is folded already (nav_html)
+    def self.nav_match?(course, idx, lang, section, needle, plain = nil)
+      nav_plain(course.numbered_title(idx, lang), plain).include?(needle) || nav_plain(section.to_s, plain).include?(needle)
+    end
+
+    def self.nav_plain(text, plain)
+      plain ? plain.call(text) : text.downcase
     end
 
     # "Gems installieren" as row 13: the number in a badge,
-    # which turns into a tick once the lesson is done
-    def self.nav_link(course, idx, lang, active_id, done, prefix)
+    # which turns into a tick once the lesson is done - and, the tick being
+    # CSS, into +done_word+ for a screen reader: "1 Hello, World! (done)"
+    def self.nav_link(course, idx, lang, active_id, done, prefix, done_word = nil)
       id = course.id(idx)
       number = (idx + 1).to_s
       name = course.title(idx, lang)
@@ -69,8 +80,34 @@ module ChunkyShell
       classes << "active" if id == active_id
       classes << "done" if done.include?(id)
       current = id == active_id ? ' aria-current="page"' : ""
+      said = done_word && done.include?(id) ? %(<span class="sr-only"> (#{escape_html(done_word)})</span>) : ""
       %(<a class="#{classes.join(' ')}" href="#{link(prefix, lang, id)}" data-id="#{id}"#{current}>) +
-        %(<span class="num">#{number}</span><span class="name">#{escape_html(name)}</span></a>)
+        %(<span class="num">#{number}</span><span class="name">#{escape_html(name)}</span>#{said}</a>)
+    end
+
+    # Below a lesson: the lesson before and the one after, by name, and a
+    # button that brings up the index (App#open_index) - so nobody has to
+    # scroll back up, or find the drawer on a phone, to move on.
+    # +labels+: [the nav's name, "Previous", "Next", "All lessons"]
+    def self.pager_html(course, lang, idx, prefix, labels)
+      html = %(<nav class="lesson-pager" aria-label="#{escape_html(labels[0])}">).dup
+      html << pager_link(course, lang, idx - 1, prefix, "prev", "← #{labels[1]}")
+      html << %(<button type="button" class="pager-all">) +
+              %(<svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M7 3.5v11"/></svg>) +
+              %(#{escape_html(labels[3])}</button>)
+      html << pager_link(course, lang, idx + 1, prefix, "next", "#{labels[2]} →")
+      html << "</nav>"
+    end
+
+    # one side of the pager; an empty box where the course starts or ends,
+    # so the other side keeps its place
+    def self.pager_link(course, lang, idx, prefix, rel, direction)
+      return %(<span class="pager-link #{rel} none"></span>) if idx < 0 || idx >= course.size
+
+      id = course.id(idx)
+      %(<a class="pager-link #{rel}" rel="#{rel}" href="#{link(prefix, lang, id)}" data-id="#{id}">) +
+        %(<span class="pager-dir">#{escape_html(direction)}</span>) +
+        %(<span class="pager-name">#{escape_html(course.numbered_title(idx, lang))}</span></a>)
     end
 
     # +live+: the Live switch for every toolbar (live_html), or "" - not

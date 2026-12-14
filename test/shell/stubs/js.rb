@@ -619,6 +619,7 @@ module JS
         "install" => proc { |name| requests << ["install", name]; props["ChunkyBridge"]["ready"] },
         "shellReady" => proc { requests << ["shellReady"]; nil },
         "saveText" => proc { |name, text| requests << ["saveText", name, text]; nil },
+        "plain" => proc { |text| requests << ["plain", text]; text.to_s.unicode_normalize(:nfkc).downcase },
         "objectUrl" => proc { |url| requests << ["objectUrl", url]; "blob:preview-#{requests.length}" },
         "revokeUrl" => proc { |url| requests << ["revokeUrl", url]; nil },
         "settle" => proc do |promise|

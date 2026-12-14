@@ -151,12 +151,32 @@ class ChunkyServer < Roda
       linked << id if id
       %(href="#{h base_path}#{course.path("de", id)}" data-href="learn#{"##{id}" if id}")
     end
+    # the lesson finder (welcome.js draws it again, in the reader's
+    # language): every lesson a link, so a search engine finds them all
+    html = html.sub(%r{(<div id="finderList">).*?(</div>)}m) { "#{$1}#{finder_html}#{$2}" }
     # each linked lesson's path in every language, for pages.js
     paths = course.langs.to_h { |lang| [lang, linked.uniq.to_h { |id| [id, course.path(lang, id)] }] }
     html.sub('<meta charset="utf-8">') do |charset|
       %(#{charset}\n  <meta name="chunky-permalinks" content="#{h base_path}">) +
         %(\n  <script type="application/json" id="chunky-paths">#{JSON.generate(paths)}</script>)
     end
+  end
+
+  # The parts of the course and their lessons, in German, in the markup of
+  # welcome.js (groupsHtml) - folded, as it draws them. A link keeps its
+  # "learn#id" as data-href: pages.js makes the reader's language of it.
+  def finder_html
+    course = self.class.course
+    course.ids.slice_when { |_, id| course.lesson(id)["section"] }.map do |ids|
+      items = ids.map do |id|
+        %(<li><a href="#{h base_path}#{course.path("de", id)}" data-href="learn##{h id}">) +
+          %(<span class="num">#{course.number(id)}</span><span class="name">#{h course.l10n(id, "de")["title"]}</span></a></li>)
+      end
+      %(<details class="finder-group" data-group="#{h ids.first}"><summary>) +
+        %(<span class="finder-name">#{h course.section("de", ids.first)}</span>) +
+        %(<span class="finder-count">#{ids.size}</span></summary>) +
+        %(<ol class="finder-lessons">#{items.join}</ol></details>)
+    end.join
   end
 
   # index.html, told that it has permalinks and, for a lesson, titled and

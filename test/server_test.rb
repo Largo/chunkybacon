@@ -77,6 +77,34 @@ class ServerTest < Minitest::Test
     ENV.delete("PUBLIC_ORIGIN")
   end
 
+  # the landing page's lesson finder: every lesson of the course a link to
+  # its permalink, by part of the course (welcome.js draws it again in the
+  # reader's language, from html/lesson-index.js)
+  def test_the_landing_page_lists_every_lesson
+    body = get("/").body
+    list = body[%r{<div id="finderList">(.*?)</div>}m, 1]
+    assert_equal IDS, list.scan(/data-href="learn#([^"]+)"/).flatten
+    assert_includes list, %(<a href="/de/methoden" data-href="learn#methoden"><span class="num">#{METHODEN}</span><span class="name">Methoden</span></a>)
+    lessons = COURSE.instance_variable_get(:@lessons)
+    assert_equal lessons.select { |l| l["section"] }.map { |l| l["id"] }, list.scan(/<details class="finder-group" data-group="([^"]+)"/).flatten
+    assert_includes list, %(<span class="finder-name">Grundkurs</span><span class="finder-count">#{IDS.index("three")}</span>)
+  end
+
+  # html/lesson-index.js, the landing page's table of contents, is what
+  # lessons.js says now (the page builds a lesson's permalink from it)
+  def test_the_lesson_index_is_current
+    assert system("ruby", File.expand_path("../tools/build_lesson_index.rb", __dir__), "--check", out: File::NULL),
+           "html/lesson-index.js is stale: run ruby tools/build_lesson_index.rb"
+    index = JSON.parse(File.read(File.expand_path("../html/lesson-index.js", __dir__), encoding: "UTF-8")[/CHUNKY_INDEX = (.*);\s*\z/m, 1])
+    assert_equal IDS, index["ids"]
+    COURSE.langs.each do |lang|
+      IDS.each_with_index do |id, at|
+        assert_equal COURSE.slug(lang, id), index["slugs"][lang][at] || id, "#{lang}/#{id}"
+      end
+    end
+    assert_equal COURSE.numbered_title("en", "methoden"), "#{METHODEN}. #{index['titles']['en'][METHODEN - 1]}"
+  end
+
   # welcome.html counts the lessons by hand: the total (the figure and both
   # descriptions) and each curriculum card's section - from the lesson it
   # links to up to the next section - must match lessons.js
@@ -90,12 +118,32 @@ class ServerTest < Minitest::Test
     starts = lessons.each_index.select { |i| lessons[i]["section"] }
     cards = html.scan(%r{<a class="card [^"]*" href="learn#([^"]+)">\s*<div class="count"><span data-l="de">(\d+) }m)
     assert_equal 6, cards.size
+    # ... in the course's order, as the finder below them and the course's index
+    assert_equal starts.map { |i| IDS[i] }, cards.map(&:first)
     cards.each do |id, count|
       first = IDS.index(id)
       assert_includes starts, first, "#{id} starts a section"
       size = (starts.find { |i| i > first } || IDS.size) - first
       assert_equal size, count.to_i, "the card for #{id}"
     end
+  end
+
+  # The page arrives in German - what a search engine and a browser without
+  # JavaScript read - and a script in the head, before any text is parsed,
+  # sets the reader's language: nothing is painted in German first and then
+  # swapped (pages.js is deferred). It hides nothing and loads nothing.
+  def test_the_landing_page_is_german_until_its_head_script_picks_the_language
+    html = get("/").body
+    assert_includes html, '<html lang="de">'
+    head = html[%r{<head>(.*?)</head>}m, 1]
+    script = head.scan(%r{<script>(.*?)</script>}m).flatten.find { |js| js.include?("document.documentElement.lang =") }
+    refute_nil script, "the head script that sets <html lang>"
+    %w[de en ja fr it].each { |lang| assert_includes script, %("#{lang}") }
+    assert_includes script, "chunky_lang"
+    refute_match(/hidden|display|visibility|opacity/, script.gsub(%r{//.*$}, ""), "it hides nothing")
+    assert_match(/<script src="pages\.js" defer>/, head)
+    body = html[%r{<body>(.*)</body>}m, 1]
+    assert_includes body, '<span data-l="de">Ruby lernen.<br>Direkt im Browser.</span>'
   end
 
   def test_robots_txt_names_the_sitemap

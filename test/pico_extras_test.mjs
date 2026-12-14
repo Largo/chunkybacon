@@ -20,9 +20,11 @@
 //   permission and no getUserMedia fall back to the drawn pictures.
 import fs from "fs";
 import path from "path";
-import { chromium } from "/usr/local/lib/node_modules/playwright/index.mjs";
+import { chromium } from "./playwright.mjs";
 
 const BASE = process.env.BASE || "http://127.0.0.1:8011/";
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL("learn", BASE).href;
 const SHOTS = process.env.SHOTS || "";
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -43,7 +45,7 @@ async function open(ctx, lang, hash, { width = 1280, board = true } = {}) {
   page.on("console", m => {
     if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(`${hash}/${lang}: ${m.text().slice(0, 200)}`);
   });
-  await page.goto(`${BASE}?lang=${lang}${hash}`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${COURSE}?lang=${lang}${hash}`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
   if (board) await page.waitForFunction(() => window.chunkyPicoRuby && window.chunkyPicoRuby.ready && window.chunkyPicoBoard, null, { timeout: 60000 });
   await page.evaluate(() => {
@@ -222,7 +224,7 @@ async function go(page, id) {
   const phone = await browser().newContext({ locale: "en-US", viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
   const small = await phone.newPage();
   small.on("pageerror", e => errors.push(`phone: ${e.message}`));
-  await small.goto(`${BASE}?lang=en#pico-ble`, { waitUntil: "domcontentloaded" });
+  await small.goto(`${COURSE}?lang=en#pico-ble`, { waitUntil: "domcontentloaded" });
   await small.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready && window.chunkyPicoBoard, null, { timeout: 120000 });
   await previewsDone(small);
   check("previews: a 360 px phone gets narrow benches and fits", await small.evaluate(() =>

@@ -6,9 +6,11 @@
 // German and English by default (LANGS=de,en,ja). A few minutes.
 //
 //   BASE=http://127.0.0.1:8011/ node test/microscope_test.mjs
-import { chromium } from '/usr/local/lib/node_modules/playwright/index.mjs';
+import { chromium } from './playwright.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+const COURSE = new URL('learn', BASE).href;
 const LESSONS = ['mikro-parser', 'mikro-yarv', 'mikro-stack', 'mikro-closures', 'mikro-values', 'mikro-shapes', 'mikro-lookup', 'mikro-yjit', 'mikro-zjit', 'mikro-gc'];
 const browser = await chromium.launch();
 let failures = 0;
@@ -24,7 +26,7 @@ for (const lang of (process.env.LANGS || 'de,en').split(',')) {
   page.on('pageerror', e => shellErrors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && /shell|microscope|msc/i.test(m.text())) shellErrors.push(m.text()); });
   for (const id of LESSONS) {
-    await page.goto(BASE + `?lang=${lang}#${id}`, { waitUntil: 'domcontentloaded' });
+    await page.goto(COURSE + `?lang=${lang}#${id}`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.ChunkyBridge && window.ChunkyBridge.ready, null, { timeout: 120000 });
     await page.waitForSelector('.run-cell', { timeout: 60000 });
     const idxs = await page.$$eval('.cell .run-cell', bs => bs.map(b => Number(b.getAttribute('data-idx'))));

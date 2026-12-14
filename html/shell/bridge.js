@@ -279,6 +279,13 @@
     // A Blob URL for a data: URL - the workshop's PDF preview: browsers show
     // a PDF in an iframe from a Blob URL, not from a data: URL. The shell
     // releases it with revokeUrl when the preview goes.
+    // A text as a search compares it: lower case, full-width letters as
+    // plain ones ("Ｒａｉｌｓ" -> "rails"; welcome.js does the same). Here
+    // because PicoRuby has no String#unicode_normalize (shell/app.rb, plain).
+    plain: function (text) {
+      text = String(text == null ? "" : text);
+      return (text.normalize ? text.normalize("NFKC") : text).toLowerCase();
+    },
     objectUrl: function (dataUrl) { return URL.createObjectURL(blobOf(String(dataUrl))); },
     revokeUrl: function (url) { if (url) URL.revokeObjectURL(String(url)); }
   };
