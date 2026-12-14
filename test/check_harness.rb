@@ -459,8 +459,16 @@ SOLUTIONS = {
              %(number = 12\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 3\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend)]
   },
   "schleifen" => {
-    "de" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" })],
-    "en" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" })]
+    "de" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
+             # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
+             %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
+             %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
+             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" })],
+    "en" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
+             # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
+             %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
+             %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),
+             %(5.downto(1) { puts "Chunky Bacon!" }), %(1.step(5) { puts "Chunky Bacon!" })]
   },
   "arrays" => {
     "de" => [%(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nputs fruehstueck.sort.join(", ")), %(fruehstueck = ["Ei", "Brot"]\nfruehstueck << "Speck"\nfruehstueck.sort.join(", "))],
@@ -496,9 +504,12 @@ SOLUTIONS = {
   },
   "muster" => {
     "de" => ["5.downto(1) do |zeile|\n  puts \"#\" * zeile\nend",
-             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }"],
+             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }",
+             # "use a loop": while and for count too (lesson schleifen)
+             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"],
     "en" => ["5.downto(1) do |row|\n  puts \"#\" * row\nend",
-             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }"]
+             "puts (1..5).to_a.reverse.map { |n| \"#\" * n }",
+             "n = 5\nwhile n > 0\n  puts \"#\" * n\n  n -= 1\nend", "for n in [5, 4, 3, 2, 1]\n  puts \"#\" * n\nend"]
   },
   "geheimschrift" => {
     "de" => ["def caesar(text, schluessel)\n  text.chars.map { |z| verschieben(z, schluessel) }.join\nend\n\ncaesar(\"hallo, fuchs!\", 1)",
@@ -853,7 +864,10 @@ woerter.each do |wort|
   zaehlung[wort] = zaehlung.fetch(wort, 0) + 1
 end
 haeufigstes = zaehlung.max_by { |wort, anzahl| anzahl }[0]
-p haeufigstes)],
+p haeufigstes),
+             %(woerter = %w[speck ei speck toast ei speck]
+zaehlung = woerter.tally
+haeufigstes = zaehlung.key(zaehlung.values.max))],
     "en" => [%(words = %w[bacon egg bacon toast egg bacon]
 tally = Hash.new(0)
 words.each { |word| tally[word] += 1 }
@@ -864,7 +878,10 @@ words.each do |word|
   tally[word] = tally.fetch(word, 0) + 1
 end
 most_common = tally.max_by { |word, count| count }[0]
-p most_common)]
+p most_common),
+             %(words = %w[bacon egg bacon toast egg bacon]
+tally = words.tally
+most_common = tally.key(tally.values.max))]
   },
   "sortieren#bonus" => {
     "de" => ["karte = %w[Speck Ei Toast Brot Kaffee Tee]\npreise = [1, 3, 4, 7, 12, 18, 25, 40]\n\nnach_laenge = karte.sort_by { |w| [w.length, w] }\nerste_grosse = preise.bsearch { |preis| preis >= 10 }",
@@ -897,9 +914,12 @@ p most_common)]
              "strips = [3, 5, 2, 7]\naverage = strips.sum.fdiv(strips.length)\np average"]
   },
   "muster#bonus" => {
-    "de" => ["[1, 3, 5, 7, 5, 3, 1].each do |n|\n  sterne = \"*\" * n\n  puts sterne.center(7)\nend",
+    "de" => ["1.upto(4) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend\n3.downto(1) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend",
+             # arrays come one lesson later; a learner who knows them may still use one
+             "[1, 3, 5, 7, 5, 3, 1].each do |n|\n  sterne = \"*\" * n\n  puts sterne.center(7)\nend",
              "((1..4).to_a + [3, 2, 1]).map { |z| (\"*\" * (2 * z - 1)).center(7).rstrip }.join(\"\\n\")"],
-    "en" => ["[1, 3, 5, 7, 5, 3, 1].each do |n|\n  stars = \"*\" * n\n  puts stars.center(7)\nend",
+    "en" => ["1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend",
+             "[1, 3, 5, 7, 5, 3, 1].each do |n|\n  stars = \"*\" * n\n  puts stars.center(7)\nend",
              "((1..4).to_a + [3, 2, 1]).map { |r| (\"*\" * (2 * r - 1)).center(7).rstrip }.join(\"\\n\")"]
   },
   "geheimschrift#bonus" => {

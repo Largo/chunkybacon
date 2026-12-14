@@ -374,11 +374,27 @@ The sidebar itself (`index.html` `#sidebar`, `shell/app.rb`, `app.css`): from
 the top of the window to its foot with its own scroll; head with the course
 count and a bacon progress strip, the workshop, the gems panel (folded, a
 button like the workshop's; open, its chips scroll inside it), a search
-over titles and section names (Enter opens the first hit, Escape empties
-it), the groups with done counts. The fixed
+over titles and section names (Enter opens the first hit and empties the
+field, so the whole index is back with that lesson marked; Escape empties
+it), the groups with done counts. The search compares what `App#plain`
+makes of a text - lower case and NFKC, so full-width letters from a
+Japanese keyboard ("Ｒａｉｌｓ") are plain ones, in the needle and in the
+titles (66 Japanese titles hold a full-width sign of their own). PicoRuby
+has no `String#unicode_normalize`: the text goes through
+`ChunkyBridge.plain` (JavaScript), once per text (`@plain`), and only while
+a search is on. A finished lesson's tick is CSS; `View.nav_link` adds
+`<span class="sr-only"> (done)</span>` (`ui.navLessonDone`) for a screen
+reader. The fixed
 `#sidebarToggle` puts it away on a wide screen (`chunkyui_sidebar`, a view
 setting); at 820 px and below (`App::NARROW`, the same width as in app.css)
 it is a drawer that a lesson, a tap beside it or Escape put away again.
+The toggle's name is `ui.navToggle` (`aria-label`, set by `render_nav`); on
+a phone, with the drawer away, the word `ui.navTitle` ("Lessons",
+`#sidebarToggleLabel`, `aria-hidden`: the name has it) stands below the
+icon - it fits the 3.5rem the masthead leaves it at 320 px in all five
+languages (`test/jump_test.mjs`) - and the button has the masthead's
+colour, so that it is still a button when the page is scrolled and the
+masthead gone (it is fixed; before, a pale icon lay over the text).
 The drawer is modal: opening it moves the focus to the workshop link, and
 while it is out `.column` (header, lesson, footer) is `inert`
 (`App#sidebar_expanded`, also when the window grows past NARROW); the
@@ -4159,6 +4175,10 @@ ways in - all of them one click, none of them needs the course loaded:
   A small inline script right below `#soFar` unhides the two from the same
   keys before the first paint, so the facts below do not jump when
   `welcome.js` (deferred) names the lesson; `welcome.js` has the last word.
+  (What is left: on a phone a long title wraps onto a second line when it
+  arrives - CLS 0.03-0.045 at 390 px in the language whose title is too
+  long for one line (0.045 for `tl-collections` in Japanese), 0.004 where
+  it fits.)
 - **Someone after a topic:** the finder (`#lektionen`, in the curriculum
   section, the hero's *Find a lesson*): every part of the course as a
   `<details>` with its lessons as links (number badges, ticks for what is
@@ -4167,16 +4187,49 @@ ways in - all of them one click, none of them needs the course loaded:
   `View.nav_match?` does in the course. Enter opens the first lesson found,
   Escape empties the field; the count is a `role="status"` line.
   Full-width letters count as plain ones (NFKC: "Ｒａｉｌｓ" from a Japanese
-  keyboard). The search is kept in `history.state` (`remember`), so back
+  keyboard; the course's index does the same, §3). A finished lesson's tick
+  is CSS, so its link ends in `<span class="sr-only"> (done)</span>`
+  (`navLessonDone`), as in the course. The search is kept in `history.state` (`remember`), so back
   from a lesson shows what was found; `pages.js` keeps that state when it
   writes `?lang=`. **A new anchor on this page** (`#lektionen` is one) must
   be added to the list in `welcome.html`'s first script: every other hash
   is taken for an old link to a lesson and sent on to the course.
 
+**The language before the first paint.** The page is German in the HTML
+(`<html lang="de">`: what a search engine and a browser without JavaScript
+read; `assets/pages.css` shows the `[data-l]` texts by `<html lang>`), and
+`pages.js` is deferred - it used to run after the first paint, so an
+English, Japanese, French or Italian reader saw German for a moment and
+then everything below the headline moved (CLS 0.03-0.04 on a desktop for
+fr/it, 0.03-0.15 on a phone for all four). Now a small script in the
+`<head>` sets `<html lang>` before any text is parsed: `?lang=`, else
+`chunky_lang`, else the browser's languages, else German - **the same
+choice as `pages.js`' `pick`; change both** (`pages.js` still runs, sets the
+title and the links, and has the last word; `test/jump_test.mjs` checks the
+head script alone, with `pages.js` kept away). It hides nothing, so a
+browser without JavaScript or with the script blocked shows the German
+page at once. The legal pages have no such script (two languages, short
+pages). Two `<link rel="preload">` fetch the fonts of the first screen
+(Outfit, Atkinson Hyperlegible Next, latin) with the style sheets: with
+`font-display: swap` a late font re-wraps the headline and the lead (0.03
+for English at 1280 px, 0.015 for German on a phone); on a slow line the
+fonts can still come after the first paint. Measured with a
+`PerformanceObserver` for `layout-shift`, deferred scripts held back
+300-400 ms; after: 0.0001 on a desktop, 0 on a phone, in all five languages
+for a first visit. In Chromium's phone emulation every entry has
+`hadRecentInput: true` - a measurement that skips those reads 0 whatever
+the page does.
+
+The curriculum's six cards (`#lehrplan .grid`) are the six parts of the
+course **in the course's order** - Basics, Side trips, Pico, AI, timelog,
+Expert - as the finder below them and the course's index have them (the two
+"main path" courses keep their red edge, `.card.main`);
+`test/server_test.rb` checks the order and the counts against `lessons.js`.
+
 Where the titles come from: `html/lesson-index.js` (`window.CHUNKY_INDEX`,
 ~40 KB), written by `tools/build_lesson_index.rb` from `lessons.js` - ids,
 titles and slugs per language, the sections, and the ui strings `navSearch`,
-`navNone`, `navDone`, `navFound`. **It goes stale** when a title, a slug, a
+`navNone`, `navDone`, `navFound`, `navLessonDone`. **It goes stale** when a title, a slug, a
 section, the order of the lessons or one of those strings changes: rerun the
 tool (`--check` in the test run; `test/server_test.rb` checks it too).
 
@@ -4273,7 +4326,13 @@ ruby step_recorder_test.rb     # ⏯'s recorder: steps, frames, hidden locals, c
 ruby friendly_errors_harness.rb --summary   # 70 beginner mistakes explained by the expected rule, de/en/ja
 ruby friendly_errors_robustness.rb          # explain never raises, never leaves a %{...}
 ruby ../tools/offline_files.rb --check   # the offline copy's file list is current
+# the browser tests: BASE is the site's root (default http://127.0.0.1:8011/, the dev server), the course is BASE + learn;
+# Playwright from somewhere else: PLAYWRIGHT_PATH=/path/to/node_modules/playwright/index.mjs (test/playwright.mjs, below)
 BASE=http://127.0.0.1:8011/ node browser_test.mjs   # Playwright, ~5 min
+node progress_test.mjs                   # progress file, workshop, a connected folder (§6a), ~1 min
+node language_test.mjs                   # which language a visitor gets (§3), ~30 s
+node live_test.mjs                       # live runs (§6b), ~3 min
+node boot_failure_test.mjs               # what the page says when a runtime does not load, ~30 s
 BASE=http://127.0.0.1:8011/ node offline_test.mjs   # offline mode (§6c), ~1 min
 ruby dev_server_test.rb                  # the bridge rule and the embed's headers, dev server and nginx alike (§7)
 ruby ../tools/build_embed_ui.rb --check  # html/embed-ui.js has the current ui strings
@@ -4314,9 +4373,47 @@ The CRuby harnesses exercise the real `browser_gems.rb` with `File.read`
 fetchers and a temp `BrowserGems.root`. They use native nokogiri-pure /
 bigdecimal under CRuby; force the pure BigDecimal with
 `BIGDECIMAL_PURE=1 RUBYLIB=/path/to/bigdecimal-pure/lib`.
-`browser_test.mjs` needs Playwright at `/usr/local/lib/node_modules/playwright`
-and a server with the proxy (a plain `python -m http.server` fails the 4
-proxy-dependent checks).
+The browser tests (`test/*.mjs`) take the site as `BASE` - its root, with
+the slash, by default the dev server's `http://127.0.0.1:8011/`, so
+`node test/progress_test.mjs` is enough beside `ruby tools/dev_server.rb`.
+`/` is the landing page (§7c): a test that wants the course opens
+`BASE` + `learn` (its `COURSE`), never `BASE` alone, which would wait for
+`#app` on the landing page until it times out. `permalink_test.mjs` wants
+the server (port 8012), `offline_test.mjs` and `jump_test.mjs` take either.
+
+Playwright is imported in one place, `test/playwright.mjs`, which every
+`test/*.mjs` that opens a browser imports from (`import { chromium } from './playwright.mjs'`).
+It takes the first of: `PLAYWRIGHT_PATH` (the entry file,
+`.../node_modules/playwright/index.mjs` or `index.js`), `PLAYWRIGHT_DIR`
+(the package's folder), `/usr/local/lib/node_modules/playwright/index.mjs`
+(a global install, what the tests named before), the package `playwright`
+as Node resolves it from `test/`. So on a machine with it elsewhere:
+`PLAYWRIGHT_PATH=/opt/node-tools/node_modules/playwright/index.js node test/jump_test.mjs`.
+`tools/measure_load.mjs` and `tools/render_social_cards.mjs` still name the
+global path. `browser_test.mjs` needs a server with the proxy (a plain
+`python -m http.server` fails the 4 proxy-dependent checks).
+
+**CI** (`.github/workflows/test.yml`, on every pull request and push to
+`main`, Ruby 3.3, read-only token, no secrets): the checks without a
+browser - `lint_lessons.rb`, the `--check` of `build_lesson_index.rb`,
+`build_embed_ui.rb`, `offline_files.rb` and `lesson_slugs.rb`,
+`server_test.rb` and `mcp_test.rb` with the server's bundle,
+`shell/run.rb`, `lint_lessons_test.rb` and the unit tests `ansi`,
+`autorun`, `dev_server`, `earlier_cells`, `funicular`, `game`,
+`lesson_slugs`, `microscope_rb`, `object_graph`, `pico_laptop`, `ruby2d`,
+`sandbox_sim`, `sim_thread`, `spinel_build`, `spinel_rb`, `step_recorder`,
+`turtle` (`*_test.rb`). Not in it: every `*.mjs` (a browser),
+`pico_sim_test.rb` (one test fails on Ruby 3.3, docs/OPEN_WORK.md), the
+harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
+`friendly_errors_*.rb`) and the `vendor_*.rb --check` of runtimes git does
+not have. A new browser-free test file goes into the workflow's list by
+hand. `step_recorder_test.rb` skips its `it` case below Ruby 3.4.
+The steps outside `server/` run plain `ruby`, so the workflow installs the
+two gems they need and a fresh Ruby 3.3 lacks: `webrick`
+(`tools/dev_server.rb`, for `dev_server_test.rb`) and `prism` 1.9.0 - with
+the 0.19 that Ruby 3.3 ships, `shell/run.rb` (the portability scans) and
+`lint_lessons_test.rb` fail and `lint_lessons.rb` reports 6 warnings
+instead of 11, without an error.
 
 Because `html/` is live, develop risky changes in a worktree served by a
 throwaway nginx on localhost:
