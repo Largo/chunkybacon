@@ -53,12 +53,72 @@ class CheatsheetTest < Minitest::Test
     start
     click(button)
     links = find_all("#cheat-strings a.cheat-lesson")
-    assert_equal %w[strings formatieren unicode geheimschrift aehnlich], links.map { |a| a.attrs["data-id"] }
-    assert_equal ["4", *%w[formatieren unicode geheimschrift aehnlich].map { |id| lesson_number(id).to_s }], links.map(&:text)
+    # every lesson that introduces one of its rows, in the course's order
+    assert_equal %w[strings muster arrays mengen formatieren unicode geheimschrift aehnlich], links.map { |a| a.attrs["data-id"] }
+    assert_equal ["4", *%w[muster arrays mengen formatieren unicode geheimschrift aehnlich].map { |id| lesson_number(id).to_s }],
+                 links.map(&:text)
     assert_equal "#strings", links.first.attrs["href"]
     docs = find_all("#cheat-strings .cheat-docs a")
     assert_includes docs.map { |a| a.attrs["href"] }, "https://docs.ruby-lang.org/en/4.0/String.html"
     assert(docs.all? { |a| a.attrs["target"] == "_blank" })
+  end
+
+  # lessons.js: every row names the lesson that introduces it ("l"), or none
+  def test_no_row_stands_before_the_lesson_that_introduces_it
+    start
+    sheet_data.each do |section|
+      at = section["rows"].map { |row| row["l"] ? lesson_number(row["l"]) : Float::INFINITY }
+      assert_equal at.sort, at, "#{section["id"]}: its rows follow the order of their lessons"
+      missing = section["rows"].filter_map { |row| row["l"] } - section["lessons"]
+      assert_empty missing, "#{section["id"]} lists the lessons of its rows"
+      assert_equal section["lessons"].sort_by { |id| lesson_number(id) }, section["lessons"]
+    end
+    basics = sheet_data.find { |s| s["id"] == "basics" }["rows"]
+    assert_equal "hallo", basics.first["l"]
+    assert_equal "module", basics.find { |row| row["c"] == "MAX = 10" }["l"], "constants come with lesson module"
+  end
+
+  def test_rows_stand_under_the_lesson_that_introduces_them
+    start
+    click(button)
+    heads = find_all("#cheat-basics caption a.cheat-from")
+    assert_equal %w[hallo rechnen variablen arrays listen module], heads.map { |a| a.attrs["data-id"] }
+    assert_equal "Lektion 1", heads.first.text
+    assert_equal "Lektion #{lesson_number("module")}", heads.last.text
+    tables = find_all("#cheat-basics table.cheat")
+    assert_equal heads.length, tables.length
+    assert_includes tables.first.html, "puts &quot;Hallo!&quot;"
+    refute_includes tables.first.html, "MAX = 10"
+    assert_includes tables.last.html, "MAX = 10"
+    assert_empty find_all("#cheat-regexp caption"), "one lesson: one plain table"
+    assert_equal "Ausserdem", find_all("#cheat-hashes caption").last.text, "rows no lesson introduces come last"
+    assert_empty JS.console_errors
+  end
+
+  def test_a_lesson_above_its_rows_opens_that_lesson
+    start
+    click(button)
+    assert click(find_all("#cheat-basics caption a.cheat-from")[2])
+    assert_equal "variablen", find("#lessonNav a.active").attrs["data-id"]
+  end
+
+  def test_a_search_keeps_the_lesson_above_what_it_finds
+    start
+    click(button)
+    type("MAX = 10")
+    assert_equal ["module"], find_all("#cheat-basics caption a.cheat-from").map { |a| a.attrs["data-id"] }
+    assert_equal 1, find_all("#cheat-basics tr").length
+  end
+
+  def test_view_groups_rows_by_lesson_only_when_split
+    rows = [["a", "one", "a one", ["x", 3, "#x"]], ["b", "two", "b two", ["y", 7, "#y"]], ["c", "three", "c three", nil]]
+    plain = ChunkyShell::Cheatsheet.tables_html(rows, false, "Lesson", "Also")
+    assert_equal 1, plain.scan("<table").length
+    refute_includes plain, "<caption>"
+    split = ChunkyShell::Cheatsheet.tables_html(rows, true, "Lesson", "Also")
+    assert_equal 3, split.scan("<table").length
+    assert_includes split, %(<caption><a class="cheat-from" href="#y" data-id="y">Lesson 7</a></caption>)
+    assert_includes split, "<caption>Also</caption>"
   end
 
   def test_a_lesson_number_opens_that_lesson_and_keeps_a_docked_sheet

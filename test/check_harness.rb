@@ -312,6 +312,183 @@ BROWSER_ONLY = %w[pycall sympy numpy matplotlib sklearn sequel erb activerecord 
 # the Rumale exercise's picture of a seven (its starter defines it too)
 RUMALE_SEVEN = "PIC = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\n"
 
+# Lessons iteratoren to regex: the answer typed in instead of worked out
+# (a comment that names the method does not make it one), and answers that
+# miss the task's point. Each stands in English and in German; the other
+# language's names do not exist in a lesson, so there it fails anyway.
+LIST_WRONG = {
+  "iteratoren" => [<<~'RUBY', <<~'RUBY'],
+    scores = [72, 45, 88, 91, 30, 60]
+    # passed = scores.select { ... }
+    passed = [72, 88, 91, 60]
+    with_bonus = [77, 93, 96, 65]   # map
+  RUBY
+    punkte = [72, 45, 88, 91, 30, 60]
+    # bestanden = punkte.select { ... }
+    bestanden = [72, 88, 91, 60]
+    mit_bonus = [77, 93, 96, 65]   # map
+  RUBY
+  "iteratoren#bonus" => [<<~'RUBY', <<~'RUBY'],
+    words = ["bacon", "egg", "coffee", "milk", "pancakes"]
+    initials = "becmp"
+    longest = "pancakes"
+    by_length = ["egg", "milk", "bacon", "coffee", "pancakes"]   # map
+  RUBY
+    woerter = ["Speck", "Ei", "Kaffee", "Brot", "Honigbrot"]
+    initialen = "SEKBH"
+    laengstes = "Honigbrot"
+    nach_laenge = ["Ei", "Brot", "Speck", "Kaffee", "Honigbrot"]   # map
+  RUBY
+  # 55 typed in; clamped once at the end (100) instead of after every step
+  "reduce" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    events = [30, 40, -90, 20, 25]
+    energy = 55   # reduce, clamp
+  RUBY
+    ereignisse = [30, 40, -90, 20, 25]
+    energie = 55   # reduce, clamp
+  RUBY
+    events = [30, 40, -90, 20, 25]
+    energy = events.reduce(50) { |e, change| e + change }.clamp(0..100)
+  RUBY
+    ereignisse = [30, 40, -90, 20, 25]
+    energie = ereignisse.reduce(50) { |e, aenderung| e + aenderung }.clamp(0..100)
+  RUBY
+  "reduce#bonus" => [<<~'RUBY', <<~'RUBY'],
+    recipes = {
+      "pancakes" => { "egg" => 2, "milk" => 3, "flour" => 2 },
+      "omelette" => { "egg" => 3, "cheese" => 1 }
+    }
+    week = ["pancakes", "omelette", "pancakes"]
+    shopping = { "egg" => 7, "milk" => 6, "flour" => 4, "cheese" => 1 }   # each_with_object
+  RUBY
+    rezepte = {
+      "Pfannkuchen" => { "Ei" => 2, "Milch" => 3, "Mehl" => 2 },
+      "Omelett" => { "Ei" => 3, "Käse" => 1 }
+    }
+    woche = ["Pfannkuchen", "Omelett", "Pfannkuchen"]
+    einkauf = { "Ei" => 7, "Milch" => 6, "Mehl" => 4, "Käse" => 1 }   # each_with_object
+  RUBY
+  "listen" => [<<~'RUBY', <<~'RUBY'],
+    days = %w[Mon Tue Wed Thu Fri Sat Sun]
+    steps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]
+    per_day = days.zip(steps).to_h
+    changes = [1900, -300, 3200, -5500, 8500, -4600]   # each_cons
+    top_two = steps.max(2)
+  RUBY
+    tage = %w[Mo Di Mi Do Fr Sa So]
+    schritte = [4200, 6100, 5800, 9000, 3500, 12000, 7400]
+    pro_tag = tage.zip(schritte).to_h
+    aenderungen = [1900, -300, 3200, -5500, 8500, -4600]   # each_cons
+    top_zwei = schritte.max(2)
+  RUBY
+  "listen#bonus" => [<<~'RUBY', <<~'RUBY'],
+    sizzle = "ssssizzzzle"
+    secret = "1c1h3u1n1k1y"
+    packed = "4s1i4z1l1e"   # chunk_while
+    unpacked = "chuuunky"   # each_slice
+  RUBY
+    zischen = "zzzzischhhh"
+    geheim = "1c1h3u1n1k1y"
+    gepackt = "4z1i1s1c4h"   # chunk_while
+    entpackt = "chuuunky"    # each_slice
+  RUBY
+  "symbole" => [<<~'RUBY', <<~'RUBY'],
+    menu = { bacon: 4.5, egg: 1.2 }
+    order = ["bacon", "toast", "egg"]
+    total = 5.7             # to_sym
+    missing = ["toast"]
+  RUBY
+    karte = { speck: 4.5, ei: 1.2 }
+    bestellung = ["speck", "toast", "ei"]
+    summe = 5.7         # to_sym
+    fehlt = ["toast"]
+  RUBY
+  "symbole#bonus" => [<<~'RUBY', <<~'RUBY'],
+    words = %w[bacon egg banana eel apple]
+    groups = { "b" => ["bacon", "banana"], "e" => ["egg", "eel"], "a" => ["apple"] }
+    # for every word: groups[its first letter] ||= [] and then add the word
+  RUBY
+    woerter = %w[Speck Ei Senf Essig Apfel]
+    gruppen = { "S" => ["Speck", "Senf"], "E" => ["Ei", "Essig"], "A" => ["Apfel"] }
+    # für jedes Wort: gruppen[sein erster Buchstabe] ||= [] und dann das Wort dazu
+  RUBY
+  # typed in; the tie the wrong way round (Isi before Chunky); and no tie
+  # rule at all, largest first or smallest first and turned round: the two
+  # ties stand in the hash so that neither comes out in alphabetical order
+  "sortieren" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    ranking = ["Chunky", "Isi", "Kaz", "Mo", "Bo"]   # sort_by
+    last_place = "Bo"                                # min_by
+  RUBY
+    punkte = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    rangliste = ["Chunky", "Isi", "Kaz", "Mo", "Bo"]   # sort_by
+    letzter = "Bo"                                     # min_by
+  RUBY
+    scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    ranking = scores.sort_by { |name, points| [points, name] }.reverse.map(&:first)
+    last_place = scores.min_by { |name, points| points }.first
+  RUBY
+    punkte = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    rangliste = punkte.sort_by { |name, p| [p, name] }.reverse.map(&:first)
+    letzter = punkte.min_by { |name, p| p }.first
+  RUBY
+    scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    ranking = scores.sort_by { |name, points| -points }.map { |name, points| name }
+    last_place = scores.min_by { |name, points| points }.first
+  RUBY
+    punkte = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    rangliste = punkte.sort_by { |name, p| -p }.map { |name, p| name }
+    letzter = punkte.min_by { |name, p| p }.first
+  RUBY
+    scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    ranking = scores.sort_by { |name, points| points }.reverse.map { |name, points| name }
+    last_place = scores.min_by { |name, points| points }.first
+  RUBY
+    punkte = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+    rangliste = punkte.sort_by { |name, p| p }.reverse.map { |name, p| name }
+    letzter = punkte.min_by { |name, p| p }.first
+  RUBY
+  # "with bsearch" is the bonus's point: find gives 12 too
+  "sortieren#bonus" => [<<~'RUBY', <<~'RUBY'],
+    menu = %w[bacon egg toast jam coffee tea]
+    prices = [1, 3, 4, 7, 12, 18, 25, 40]
+    sorted_words = menu.sort_by { |w| [w.length, w] }
+    first_big = prices.find { |price| price >= 10 }   # with bsearch
+  RUBY
+    karte = %w[Speck Ei Toast Brot Kaffee Tee]
+    preise = [1, 3, 4, 7, 12, 18, 25, 40]
+    nach_laenge = karte.sort_by { |w| [w.length, w] }
+    erste_grosse = preise.find { |preis| preis >= 10 }   # mit bsearch
+  RUBY
+  # typed in; and capitals not ignored (1 note instead of 2)
+  "regex" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    notes = ["Breakfast at 07:45: Bacon", "Snack at 10:15: apple", "Lunch at 12:30: bacon and egg", "Evening: not hungry"]
+    times = ["07:45", "10:15", "12:30"]   # scan(/\d\d:\d\d/)
+    bacon_days = 2                        # match?(/bacon/i)
+  RUBY
+    notizen = ["Frühstück um 07:45: Speck", "Znüni um 10:15: Apfel", "Mittag um 12:30: speck und Ei", "Abend: kein Hunger"]
+    zeiten = ["07:45", "10:15", "12:30"]   # scan(/\d\d:\d\d/)
+    speck_tage = 2                         # match?(/speck/i)
+  RUBY
+    notes = ["Breakfast at 07:45: Bacon", "Snack at 10:15: apple", "Lunch at 12:30: bacon and egg", "Evening: not hungry"]
+    times = notes.join(" ").scan(/\d\d:\d\d/)
+    bacon_days = notes.count { |note| note.match?(/bacon/) }
+  RUBY
+    notizen = ["Frühstück um 07:45: Speck", "Znüni um 10:15: Apfel", "Mittag um 12:30: speck und Ei", "Abend: kein Hunger"]
+    zeiten = notizen.join(" ").scan(/\d\d:\d\d/)
+    speck_tage = notizen.count { |notiz| notiz.match?(/speck/) }
+  RUBY
+  "regex#bonus" => [<<~'RUBY', <<~'RUBY']
+    report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
+    pairs = [["Chunky", "3"], ["Kaz", "12"], ["Isi", "7"]]   # scan
+    total = 22
+  RUBY
+    bericht = "Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen"
+    paare = [["Chunky", "3"], ["Kaz", "12"], ["Isi", "7"]]   # scan
+    gesamt = 22
+  RUBY
+}.freeze
+
 # Answers that give the right output and must still fail the check (run for
 # every language, after the solutions): "with a loop" is the task's point,
 # and a loop word in a variable's name, a comment or a string is no loop.
@@ -320,7 +497,7 @@ WRONG = {
                   %(# 5.times do\nputs "Chunky Bacon!\\n" * 5), %(puts "Chunky Bacon!\\n" * 5 # for breakfast),
                   %(note = "5.times do"\nputs "Chunky Bacon!\\n" * 5)],
   "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
-}.freeze
+}.merge(LIST_WRONG).freeze
 
 # The TruffleRuby lesson's solutions (the same code in de and en), and wrong
 # ones its check must refuse: a step too many, and the largest start
@@ -497,10 +674,10 @@ SOLUTIONS = {
              %(scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { _1 >= 60 }\nwith_bonus = passed.map { |s| s + 5 }\np with_bonus)]
   },
   "sortieren" => {
-    "de" => ["punkte = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\nrangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }\nletzter = punkte.min_by { |name, p| p }.first",
-             "punkte = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\nrangliste = punkte.sort { |(n1, p1), (n2, p2)| [p2, n1] <=> [p1, n2] }.map(&:first)\nletzter = punkte.min_by { |_, pkt| pkt }[0]\np rangliste"],
-    "en" => ["scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first",
-             "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\nranking = scores.sort { |(n1, p1), (n2, p2)| [p2, n1] <=> [p1, n2] }.map(&:first)\nlast_place = scores.min_by { |_, pts| pts }[0]\np ranking"]
+    "de" => ["punkte = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nrangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }\nletzter = punkte.min_by { |name, p| p }.first",
+             "punkte = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\nrangliste = punkte.sort { |(n1, p1), (n2, p2)| [p2, n1] <=> [p1, n2] }.map(&:first)\nletzter = punkte.min_by { |_, pkt| pkt }[0]\np rangliste"],
+    "en" => ["scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first",
+             "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\nranking = scores.sort { |(n1, p1), (n2, p2)| [p2, n1] <=> [p1, n2] }.map(&:first)\nlast_place = scores.min_by { |_, pts| pts }[0]\np ranking"]
   },
   "zeit" => {
     "de" => ["require \"date\"\nveroeffentlicht = Date.new(1995, 12, 21)\n\nwochentag = %w[Sonntag Montag Dienstag Mittwoch Donnerstag Freitag Samstag][veroeffentlicht.wday]\ntage_bis = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).to_i",
@@ -4383,6 +4560,360 @@ end
 show_browser DinerApp, "/bacon")]
   }
 }
+
+# Lessons iteratoren to regex: more answers their checks must accept (other
+# constructs than the one the lesson shows), added to SOLUTIONS above. A
+# check there asks for the result; its text guard only refuses a typed-in
+# answer (WRONG).
+MORE_SOLUTIONS = {
+  "iteratoren" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      scores = [72, 45, 88, 91, 30, 60]
+      passed = scores.filter { |s| s >= 60 }
+      with_bonus = passed.collect { |s| s + 5 }
+    RUBY
+      scores = [72, 45, 88, 91, 30, 60]
+      # passed = scores.select { ... }
+      passed = scores.reject { |s| s < 60 }
+      with_bonus = scores.filter_map { |s| s + 5 if s >= 60 }
+    RUBY
+      scores = [72, 45, 88, 91, 30, 60]
+      passed, failed = scores.partition { |s| s >= 60 }
+      with_bonus = []
+      passed.each { |s| with_bonus << s + 5 }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      punkte = [72, 45, 88, 91, 30, 60]
+      bestanden = punkte.filter { |p| p >= 60 }
+      mit_bonus = bestanden.collect { |p| p + 5 }
+    RUBY
+      punkte = [72, 45, 88, 91, 30, 60]
+      # bestanden = punkte.select { ... }
+      bestanden = punkte.reject { |p| p < 60 }
+      mit_bonus = punkte.filter_map { |p| p + 5 if p >= 60 }
+    RUBY
+      punkte = [72, 45, 88, 91, 30, 60]
+      bestanden, durchgefallen = punkte.partition { |p| p >= 60 }
+      mit_bonus = []
+      bestanden.each { |p| mit_bonus << p + 5 }
+    RUBY
+  },
+  "iteratoren#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      words = ["bacon", "egg", "coffee", "milk", "pancakes"]
+      initials = words.sum("") { |w| w[0] }
+      longest = words.max_by(&:length)
+      by_length = words.sort_by(&:size)
+    RUBY
+      words = ["bacon", "egg", "coffee", "milk", "pancakes"]
+      initials = words.map(&:chr).join   # the first letters, as one string: "becmp"
+      longest = words.sort_by(&:length).last
+      by_length = words.sort { |a, b| a.length <=> b.length }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      woerter = ["Speck", "Ei", "Kaffee", "Brot", "Honigbrot"]
+      initialen = woerter.sum("") { |w| w[0] }
+      laengstes = woerter.max_by(&:length)
+      nach_laenge = woerter.sort_by(&:size)
+    RUBY
+      woerter = ["Speck", "Ei", "Kaffee", "Brot", "Honigbrot"]
+      initialen = woerter.map(&:chr).join   # die Anfangsbuchstaben als ein String: "SEKBH"
+      laengstes = woerter.sort_by(&:length).last
+      nach_laenge = woerter.sort { |a, b| a.length <=> b.length }
+    RUBY
+  },
+  "reduce" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      events = [30, 40, -90, 20, 25]
+      energy = events.reduce(50) { |e, change| [[e + change, 0].max, 100].min }
+    RUBY
+      events = [30, 40, -90, 20, 25]
+      energy = events.inject(50) do |e, change|
+        e += change
+        e = 100 if e > 100
+        e = 0 if e < 0
+        e
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      ereignisse = [30, 40, -90, 20, 25]
+      energie = ereignisse.reduce(50) { |e, aenderung| [[e + aenderung, 0].max, 100].min }
+    RUBY
+      ereignisse = [30, 40, -90, 20, 25]
+      energie = ereignisse.inject(50) do |e, aenderung|
+        e += aenderung
+        e = 100 if e > 100
+        e = 0 if e < 0
+        e
+      end
+    RUBY
+  },
+  "reduce#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      recipes = {
+        "pancakes" => { "egg" => 2, "milk" => 3, "flour" => 2 },
+        "omelette" => { "egg" => 3, "cheese" => 1 }
+      }
+      week = ["pancakes", "omelette", "pancakes"]
+      shopping = Hash.new(0)
+      week.each do |dish|
+        recipes[dish].each { |item, amount| shopping[item] += amount }
+      end
+    RUBY
+      recipes = {
+        "pancakes" => { "egg" => 2, "milk" => 3, "flour" => 2 },
+        "omelette" => { "egg" => 3, "cheese" => 1 }
+      }
+      week = ["pancakes", "omelette", "pancakes"]
+      shopping = week.reduce({}) { |list, dish| list.merge(recipes[dish]) { |_, a, b| a + b } }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      rezepte = {
+        "Pfannkuchen" => { "Ei" => 2, "Milch" => 3, "Mehl" => 2 },
+        "Omelett" => { "Ei" => 3, "Käse" => 1 }
+      }
+      woche = ["Pfannkuchen", "Omelett", "Pfannkuchen"]
+      einkauf = Hash.new(0)
+      woche.each do |gericht|
+        rezepte[gericht].each { |zutat, menge| einkauf[zutat] += menge }
+      end
+    RUBY
+      rezepte = {
+        "Pfannkuchen" => { "Ei" => 2, "Milch" => 3, "Mehl" => 2 },
+        "Omelett" => { "Ei" => 3, "Käse" => 1 }
+      }
+      woche = ["Pfannkuchen", "Omelett", "Pfannkuchen"]
+      einkauf = woche.reduce({}) { |liste, gericht| liste.merge(rezepte[gericht]) { |_, a, b| a + b } }
+    RUBY
+  },
+  "listen" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      days = %w[Mon Tue Wed Thu Fri Sat Sun]
+      steps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]
+      per_day = Hash[days.zip(steps)]
+      changes = (1...steps.size).map { |i| steps[i] - steps[i - 1] }   # [1900, -300, ...]
+      top_two = steps.sort.reverse.first(2)
+    RUBY
+      days = %w[Mon Tue Wed Thu Fri Sat Sun]
+      steps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]
+      per_day = days.each_with_index.to_h { |day, i| [day, steps[i]] }
+      changes = steps[1..].zip(steps).map { |after, before| after - before }
+      top_two = steps.max(2)
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      tage = %w[Mo Di Mi Do Fr Sa So]
+      schritte = [4200, 6100, 5800, 9000, 3500, 12000, 7400]
+      pro_tag = Hash[tage.zip(schritte)]
+      aenderungen = (1...schritte.size).map { |i| schritte[i] - schritte[i - 1] }   # [1900, -300, ...]
+      top_zwei = schritte.sort.reverse.first(2)
+    RUBY
+      tage = %w[Mo Di Mi Do Fr Sa So]
+      schritte = [4200, 6100, 5800, 9000, 3500, 12000, 7400]
+      pro_tag = tage.each_with_index.to_h { |tag, i| [tag, schritte[i]] }
+      aenderungen = schritte[1..].zip(schritte).map { |nach, vor| nach - vor }
+      top_zwei = schritte.max(2)
+    RUBY
+  },
+  "listen#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      sizzle = "ssssizzzzle"
+      secret = "1c1h3u1n1k1y"
+      packed = sizzle.chars.slice_when { |a, b| a != b }.map { |run| "#{run.size}#{run.first}" }.join
+      unpacked = secret.scan(/(\d)(\D)/).map { |count, letter| letter * count.to_i }.join
+    RUBY
+      sizzle = "ssssizzzzle"
+      secret = "1c1h3u1n1k1y"
+      packed = sizzle.gsub(/(.)\1*/) { |run| "#{run.size}#{run[0]}" }   # "4s1i4z1l1e"
+      unpacked = secret.gsub(/(\d)(.)/) { $2 * $1.to_i }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      zischen = "zzzzischhhh"
+      geheim = "1c1h3u1n1k1y"
+      gepackt = zischen.chars.slice_when { |a, b| a != b }.map { |folge| "#{folge.size}#{folge.first}" }.join
+      entpackt = geheim.scan(/(\d)(\D)/).map { |anzahl, zeichen| zeichen * anzahl.to_i }.join
+    RUBY
+      zischen = "zzzzischhhh"
+      geheim = "1c1h3u1n1k1y"
+      gepackt = zischen.gsub(/(.)\1*/) { |folge| "#{folge.size}#{folge[0]}" }   # "4z1i1s1c4h"
+      entpackt = geheim.gsub(/(\d)(.)/) { $2 * $1.to_i }
+    RUBY
+  },
+  "symbole" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      menu = { bacon: 4.5, egg: 1.2 }
+      order = ["bacon", "toast", "egg"]
+      total = order.sum { |dish| menu.fetch(dish.to_sym, 0) }
+      missing = order.reject { |dish| menu.key?(dish.to_sym) }
+    RUBY
+      menu = { bacon: 4.5, egg: 1.2 }
+      order = ["bacon", "toast", "egg"]
+      by_name = menu.transform_keys(&:to_s)
+      total = order.sum { |dish| by_name[dish] || 0 }
+      missing = order - by_name.keys
+    RUBY
+      menu = { bacon: 4.5, egg: 1.2 }
+      order = ["bacon", "toast", "egg"]
+      total = 0
+      missing = []
+      order.each do |dish|
+        price = menu[dish.to_sym]
+        if price
+          total += price
+        else
+          missing << dish
+        end
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      karte = { speck: 4.5, ei: 1.2 }
+      bestellung = ["speck", "toast", "ei"]
+      summe = bestellung.sum { |gericht| karte.fetch(gericht.to_sym, 0) }
+      fehlt = bestellung.reject { |gericht| karte.key?(gericht.to_sym) }
+    RUBY
+      karte = { speck: 4.5, ei: 1.2 }
+      bestellung = ["speck", "toast", "ei"]
+      nach_name = karte.transform_keys(&:to_s)
+      summe = bestellung.sum { |gericht| nach_name[gericht] || 0 }
+      fehlt = bestellung - nach_name.keys
+    RUBY
+      karte = { speck: 4.5, ei: 1.2 }
+      bestellung = ["speck", "toast", "ei"]
+      summe = 0
+      fehlt = []
+      bestellung.each do |gericht|
+        preis = karte[gericht.to_sym]
+        if preis
+          summe += preis
+        else
+          fehlt << gericht
+        end
+      end
+    RUBY
+  },
+  "symbole#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      words = %w[bacon egg banana eel apple]
+      groups = {}
+      # for every word: groups[its first letter] ||= [] and then add the word
+      groups = words.group_by { |word| word[0] }
+    RUBY
+      words = %w[bacon egg banana eel apple]
+      groups = {}
+      words.each do |word|
+        letter = word[0]
+        groups[letter] = [] unless groups.key?(letter)
+        groups[letter] << word
+      end
+    RUBY
+      words = %w[bacon egg banana eel apple]
+      groups = Hash.new { |hash, key| hash[key] = [] }
+      words.each { |word| groups[word[0]] << word }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      woerter = %w[Speck Ei Senf Essig Apfel]
+      gruppen = {}
+      # für jedes Wort: gruppen[sein erster Buchstabe] ||= [] und dann das Wort dazu
+      gruppen = woerter.group_by { |wort| wort[0] }
+    RUBY
+      woerter = %w[Speck Ei Senf Essig Apfel]
+      gruppen = {}
+      woerter.each do |wort|
+        buchstabe = wort[0]
+        gruppen[buchstabe] = [] unless gruppen.key?(buchstabe)
+        gruppen[buchstabe] << wort
+      end
+    RUBY
+      woerter = %w[Speck Ei Senf Essig Apfel]
+      gruppen = Hash.new { |hash, key| hash[key] = [] }
+      woerter.each { |wort| gruppen[wort[0]] << wort }
+    RUBY
+  },
+  "sortieren" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+      ranking = scores.keys.sort_by { |name| [-scores[name], name] }
+      last_place = ranking.last
+    RUBY
+      scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+      ranking = scores.sort_by { |name, points| [-points, name] }.to_h.keys
+      last_place = scores.key(scores.values.min)
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      punkte = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+      rangliste = punkte.keys.sort_by { |name| [-punkte[name], name] }
+      letzter = rangliste.last
+    RUBY
+      punkte = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+      rangliste = punkte.sort_by { |name, p| [-p, name] }.to_h.keys
+      letzter = punkte.key(punkte.values.min)
+    RUBY
+  },
+  "sortieren#bonus" => {
+    "en" => [<<~'RUBY'],
+      menu = %w[bacon egg toast jam coffee tea]
+      prices = [1, 3, 4, 7, 12, 18, 25, 40]
+      sorted_words = menu.min_by(menu.size) { |w| [w.length, w] }
+      first_big = prices[prices.bsearch_index { |price| price >= 10 }]
+    RUBY
+    "de" => [<<~'RUBY']
+      karte = %w[Speck Ei Toast Brot Kaffee Tee]
+      preise = [1, 3, 4, 7, 12, 18, 25, 40]
+      nach_laenge = karte.min_by(karte.size) { |w| [w.length, w] }
+      erste_grosse = preise[preise.bsearch_index { |preis| preis >= 10 }]
+    RUBY
+  },
+  "regex" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      notes = ["Breakfast at 07:45: Bacon", "Snack at 10:15: apple", "Lunch at 12:30: bacon and egg", "Evening: not hungry"]
+      times = notes.map { |note| note[/\d\d:\d\d/] }.compact
+      bacon_days = notes.count { |note| note.downcase.include?("bacon") }
+    RUBY
+      notes = ["Breakfast at 07:45: Bacon", "Snack at 10:15: apple", "Lunch at 12:30: bacon and egg", "Evening: not hungry"]
+      times = notes.join.scan(%r{\d+:\d+})
+      bacon_days = notes.grep(/bacon/i).size
+    RUBY
+      notes = ["Breakfast at 07:45: Bacon", "Snack at 10:15: apple", "Lunch at 12:30: bacon and egg", "Evening: not hungry"]
+      times = notes.join("\n").scan(Regexp.new("[0-9]{2}:[0-9]{2}"))
+      bacon_days = notes.count { |note| note.match?(Regexp.new("bacon", Regexp::IGNORECASE)) }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      notizen = ["Frühstück um 07:45: Speck", "Znüni um 10:15: Apfel", "Mittag um 12:30: speck und Ei", "Abend: kein Hunger"]
+      zeiten = notizen.map { |notiz| notiz[/\d\d:\d\d/] }.compact
+      speck_tage = notizen.count { |notiz| notiz.downcase.include?("speck") }
+    RUBY
+      notizen = ["Frühstück um 07:45: Speck", "Znüni um 10:15: Apfel", "Mittag um 12:30: speck und Ei", "Abend: kein Hunger"]
+      zeiten = notizen.join.scan(%r{\d+:\d+})
+      speck_tage = notizen.grep(/speck/i).size
+    RUBY
+      notizen = ["Frühstück um 07:45: Speck", "Znüni um 10:15: Apfel", "Mittag um 12:30: speck und Ei", "Abend: kein Hunger"]
+      zeiten = notizen.join("\n").scan(Regexp.new("[0-9]{2}:[0-9]{2}"))
+      speck_tage = notizen.count { |notiz| notiz.match?(Regexp.new("speck", Regexp::IGNORECASE)) }
+    RUBY
+  },
+  "regex#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
+      pairs = report.split(", ").map { |part| part.match(/(\w+): (\d+)/).captures }
+      total = pairs.sum { |_, number| number.to_i }
+    RUBY
+      report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
+      pairs = report.scan(/\w+: \d+/).map { |hit| hit.split(": ") }
+      total = pairs.map(&:last).map(&:to_i).sum
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      bericht = "Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen"
+      paare = bericht.split(", ").map { |teil| teil.match(/(\w+): (\d+)/).captures }
+      gesamt = paare.sum { |_, zahl| zahl.to_i }
+    RUBY
+      bericht = "Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen"
+      paare = bericht.scan(/\w+: \d+/).map { |treffer| treffer.split(": ") }
+      gesamt = paare.map(&:last).map(&:to_i).sum
+    RUBY
+  }
+}.freeze
+MORE_SOLUTIONS.each do |key, by_lang|
+  by_lang.each { |lang, more| SOLUTIONS.fetch(key).fetch(lang).concat(more) }
+end
 
 def run_in(bind, code)
   old_stdout = $stdout

@@ -7,7 +7,11 @@
 # drawer and goes away with × or Escape. Open or shut is a view setting,
 # restored on wide screens only.
 #
-# Sections hold the code once and the texts per language. The rows are read
+# Sections hold the code once and the texts per language. A row names the
+# lesson that introduces it ("l"); a section's rows stand in the order of
+# those lessons, each lesson's rows under its number, so nothing reads as if
+# an earlier lesson had taught it (rows without "l": last, under "Also").
+# The rows are read
 # through the bridge once per language and kept as Ruby values, so typing
 # in the search field filters plain Ruby arrays.
 module ChunkyShell
@@ -121,6 +125,7 @@ module ChunkyShell
       return jump(chip.getAttribute("data-cheat")) unless chip.nil?
 
       link = target.closest("a.cheat-lesson")
+      link = target.closest("a.cheat-from") if link.nil?
       return if link.nil?
       return if event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button != 0
 
@@ -164,11 +169,14 @@ module ChunkyShell
       @drawn = state
       sections = sections_for(@app.lang)
       el("cheatToc").innerHTML = Cheatsheet.toc_html(sections, @query)
-      el("cheatBody").innerHTML = Cheatsheet.body_html(sections, @query, t("cheatLessons"), t("cheatDocs"), t("cheatNone"))
+      el("cheatBody").innerHTML = Cheatsheet.body_html(sections, @query, t("cheatLessons"), t("cheatDocs"), t("cheatNone"), t("cheatMore"))
     end
 
     # The sections in one language as Ruby values:
-    # {id:, title:, lessons: [[id, number, href]], docs: [[label, url]], rows: [[code, html, haystack]]}
+    # {id:, title:, lessons: [[id, number, href]], docs: [[label, url]],
+    #  rows: [[code, html, haystack, lesson]], split:}
+    # A row's lesson is [id, number, href], nil without one; split: the rows
+    # come from more than one lesson, so each group gets its lesson's number.
     def sections_for(lang)
       cached = @cache[lang]
       return cached unless cached.nil?
@@ -177,11 +185,10 @@ module ChunkyShell
     end
 
     def section_data(section, lang)
-      course = @app.course
       lessons = []
       section.lessons.to_a.each do |id|
-        idx = course.index(id.to_s)
-        lessons << [id.to_s, idx + 1, @app.href(id.to_s)] unless idx.nil?
+        lesson = lesson_ref(id.to_s)
+        lessons << lesson unless lesson.nil?
       end
       docs = section.docs.to_a.map do |doc|
         [(doc[lang] || doc.en).to_s, (lang == "ja" ? doc.urlJa : doc.url).to_s]
@@ -189,10 +196,25 @@ module ChunkyShell
       rows = section.rows.to_a.map do |row|
         code = row.c.to_s
         html = (row[lang] || row.en).to_s
-        [code, html, "#{code} #{html}".downcase]
+        from = row["l"]
+        [code, html, "#{code} #{html}".downcase, from.nil? ? nil : lesson_ref(from.to_s)]
       end
+      split = false
+      rows.each { |row| split = true unless Cheatsheet.origin(row) == Cheatsheet.origin(rows[0]) }
       title = section.title
-      { id: section.id.to_s, title: (title[lang] || title.en).to_s, lessons: lessons, docs: docs, rows: rows }
+      { id: section.id.to_s, title: (title[lang] || title.en).to_s, lessons: lessons, docs: docs, rows: rows,
+        split: split }
+    end
+
+    # [id, number, href] of a lesson of this course, else nil
+    def lesson_ref(id)
+      idx = @app.course.index(id)
+      idx.nil? ? nil : [id, idx + 1, @app.href(id)]
+    end
+
+    # the id of the lesson that introduces +row+, nil without one
+    def self.origin(row)
+      row[3].nil? ? nil : row[3][0]
     end
 
     # the rows of +section+ that +needle+ (lowercase) finds - all of them
@@ -228,8 +250,35 @@ module ChunkyShell
       html
     end
 
-    # +lessons+: "Lektion"; +docs+: "Doku"; +none+: what an empty search says
-    def self.body_html(sections, query, lessons, docs, none)
+    # The rows as tables: one per lesson, in the rows' order, each headed by
+    # its lesson's number - one plain table when all rows have the same origin.
+    def self.tables_html(rows, split, lessons, more)
+      unless split
+        html = %(<table class="cheat"><tbody>).dup
+        rows.each { |row| html << row_html(row) }
+        return html << "</tbody></table>"
+      end
+
+      html = "".dup
+      rows.each_with_index do |row, i|
+        if i == 0 || origin(row) != origin(rows[i - 1])
+          html << "</tbody></table>" unless i == 0
+          from = row[3]
+          head = if from.nil?
+                   escape_html(more)
+                 else
+                   %(<a class="cheat-from" href="#{escape_html(from[2])}" data-id="#{from[0]}">#{escape_html(lessons)} #{from[1]}</a>)
+                 end
+          html << %(<table class="cheat"><caption>#{head}</caption><tbody>)
+        end
+        html << row_html(row)
+      end
+      html << "</tbody></table>"
+    end
+
+    # +lessons+: "Lektion"; +docs+: "Doku"; +none+: what an empty search
+    # says; +more+: "Ausserdem", over the rows no lesson introduces
+    def self.body_html(sections, query, lessons, docs, none, more = "")
       needle = query.to_s.strip.downcase
       html = "".dup
       sections.each do |section|
@@ -244,9 +293,7 @@ module ChunkyShell
           end
           html << %(<span class="cheat-lessons">#{escape_html(lessons)} #{links.join(", ")}</span>)
         end
-        html << %(</h3><table class="cheat"><tbody>)
-        rows.each { |row| html << row_html(row) }
-        html << "</tbody></table>"
+        html << "</h3>" << tables_html(rows, section[:split], lessons, more)
         unless section[:docs].empty?
           links = section[:docs].map do |doc|
             %(<a href="#{escape_html(doc[1])}" target="_blank" rel="noopener">#{escape_html(doc[0])}</a>)
