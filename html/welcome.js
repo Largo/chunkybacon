@@ -176,6 +176,8 @@
     // Enter opens the first lesson found, Escape empties the field - as in
     // the course's index
     search.addEventListener("keydown", function (event) {
+      // an IME confirms its text with Enter too: that is no "open the first hit"
+      if (event.isComposing || event.keyCode === 229) return;
       if (event.key === "Enter") {
         var first = by("finderList").querySelector("ol.found a");
         if (first) { event.preventDefault(); location.href = first.href; }
