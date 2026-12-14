@@ -13,25 +13,18 @@
 //   import { chromium, devices } from './playwright.mjs';
 //   PLAYWRIGHT_PATH=/opt/node-tools/node_modules/playwright/index.js node test/jump_test.mjs
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const GLOBAL = '/usr/local/lib/node_modules/playwright/index.mjs';
 // an absolute path as an import specifier: a file: URL (on Windows, "C:\..." is none)
 const specifier = (path) => pathToFileURL(resolve(path)).href;
 const notFound = (error) => error && (error.code === 'ERR_MODULE_NOT_FOUND' || error.code === 'MODULE_NOT_FOUND');
-// is this candidate there at all? A file by its path; the package by
-// resolving its name, without loading it
-async function present(place) {
-  if (place === 'playwright') {
-    try { import.meta.resolve(place); return true; } catch (error) { if (notFound(error)) return false; throw error; }
-  }
-  // GLOBAL may be redirected by a resolve hook: only a failed import can tell
-  if (place === GLOBAL && !existsSync(GLOBAL)) {
-    try { await import(place); return true; } catch (error) { if (notFound(error)) return false; throw error; }
-  }
-  return existsSync(place.startsWith('file:') ? fileURLToPath(place) : place);
-}
+// A candidate is absent when the import that failed is the one written here:
+// Node names the importing file in the message. A "not found" raised from
+// inside a candidate (a missing dependency, also behind a resolve hook that
+// redirects the global path) is that installation's own error and is shown.
+const SELF = fileURLToPath(import.meta.url);
+const absent = (error) => notFound(error) && String(error.message).includes(`imported from ${SELF}`);
 
 async function find() {
   const { PLAYWRIGHT_PATH, PLAYWRIGHT_DIR } = process.env;
@@ -41,10 +34,12 @@ async function find() {
   // redirects it (node --import ./tmp/playwright_redirect.mjs) still sees it
   const places = [PLAYWRIGHT_DIR && specifier(join(PLAYWRIGHT_DIR, 'index.mjs')), GLOBAL, 'playwright'].filter(Boolean);
   for (const place of places) {
-    // absent is one thing, broken another: a candidate that is there is
-    // loaded, and what its loading raises (a missing dependency) is shown
-    if (!(await present(place))) { tried.push(place); continue; }
-    return import(place);
+    try {
+      return await import(place);
+    } catch (error) {
+      if (!absent(error)) throw error;
+      tried.push(place);
+    }
   }
   throw new Error(`Playwright not found (tried ${tried.join(', ')}).\n` +
     'Set PLAYWRIGHT_PATH to its entry file, e.g. PLAYWRIGHT_PATH=/path/to/node_modules/playwright/index.mjs');
