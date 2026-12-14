@@ -393,8 +393,15 @@ a phone, with the drawer away, the word `ui.navTitle` ("Lessons",
 `#sidebarToggleLabel`, `aria-hidden`: the name has it) stands below the
 icon - it fits the 3.5rem the masthead leaves it at 320 px in all five
 languages (`test/jump_test.mjs`) - and the button has the masthead's
-colour, so that it is still a button when the page is scrolled and the
-masthead gone (it is fixed; before, a pale icon lay over the text).
+colour. **The button covers no text**: at 820 px and below the masthead is
+`position: sticky` (z-index 20, under the drawer's 30 and its scrim's 25)
+and stays under the fixed button when the page is scrolled - before, the
+button lay over the lesson's first words; `html` has `scroll-padding-top:
+4.5rem` there, so what the page scrolls to stops below the masthead. On a
+wide window with the index put away, `main` gets the same 4.25rem on the
+left as the masthead (`body.sidebar-closed main`), or scrolled text ran
+under the button. `test/phone_a11y_test.mjs` looks for text under the
+button at several scroll positions, phone and wide.
 The drawer is modal: opening it moves the focus to the workshop link, and
 while it is out `.column` (header, lesson, footer) is `inert`
 (`App#sidebar_expanded`, also when the window grows past NARROW); the
@@ -542,9 +549,17 @@ in `pycall.rb`: `show_plot(fig)` (a matplotlib figure, §6d).
 
 **The cheat sheet** is `lessons.js` `cheatsheet`: an array of sections,
 `{id, lessons: [lesson ids], title: {de, en, ja}, docs: [{de, en, ja, url,
-urlJa}], rows: [{c: code, de, en, ja}]}`. The code (`c`) is shared by all
-languages and shown as escaped text; the explanations are the course's own
-html (`<code>` inside). The header's `#cheatBtn` opens it as `#cheatsheet`,
+urlJa}], rows: [{c: code, l: lesson id, de, en, ja}]}`. The code (`c`) is
+shared by all languages and shown as escaped text; the explanations are the
+course's own html (`<code>` inside). `l` ties a row to the lesson that
+introduces it (the first that shows or explains it; a later lesson of the
+section where the first use is only in passing). A section's rows stand in
+the order of those lessons, and `lessons` lists each of them in the course's
+order; the sheet draws one table per lesson under "Lektion n", so no row
+reads as if an earlier lesson had taught it. A row no lesson introduces has
+no `l` and comes last, under `ui.cheatMore` ("Ausserdem"; seven rows,
+2026-12). `cheatsheet_test.rb` checks order and lists; a new row needs its
+`l` and its place. The header's `#cheatBtn` opens it as `#cheatsheet`,
 an aside beside the layout (`shell/cheatsheet.rb`, the CSS under "the cheat
 sheet" in app.css):
 
@@ -4220,6 +4235,53 @@ for a first visit. In Chromium's phone emulation every entry has
 `hadRecentInput: true` - a measurement that skips those reads 0 whatever
 the page does.
 
+**A returning learner's "Continue"** names the lesson, and a long title
+takes two or three lines on a phone: filled in by the deferred `welcome.js`
+it pushed everything below it down (CLS 0.05-0.06 at 390 px in all five
+languages with the scripts 800-900 ms late; with fast scripts nothing is
+painted in between and the measurement reads 0). So for this learner only
+(`chunky_done` or `chunky_current` set) an inline script in the hero
+`document.write`s `lesson-index.js` and `welcome.js` as parser-blocking
+scripts before the buttons; `welcome.js`, run that early (no `#finderList`
+yet), only hands over `window.chunkyDrawResume`, which a second inline
+script calls once the buttons exist - the title is there at the first
+paint. `welcome.js` then runs again, deferred, as for everyone. The price:
+this learner's hero waits for the two files (~50 KB, cached from the first
+visit). A first visitor gets neither script early. After: CLS 0 in all five
+languages, scripts at once or 900 ms late (`test/phone_a11y_test.mjs`).
+
+**Fallback fonts with the web fonts' measures**
+(`assets/fonts/fonts.css`, end): `"Outfit Fallback"`, `"Atkinson
+Hyperlegible Next Fallback"` and `"... Mono Fallback"` are `local()` Arial
+(Liberation Sans, Arimo) and Menlo (DejaVu Sans Mono) with `size-adjust`,
+`ascent-override` and `descent-override`, named right after the web font in
+the stacks of `app.css` and `pages.css`. Until a late web font arrives the
+text has nearly its width, so the swap re-wraps little. Measured in
+Chromium on Linux (Liberation Sans / DejaVu Sans Mono; the stack without
+the fallbacks ends in Inter there), fonts 1.5 s late, returning learner:
+landing page at 360-430 px in five languages, mean CLS 0.033 -> 0.002,
+worst 0.26 -> 0.015; a lesson at 390 px 0.06 -> 0.0003 (mean). That is
+not "no shift anywhere": the fallback's width is right to about 1%, and a
+paragraph whose line is full to the last word still breaks anew. A second
+measurement (`hallo`, `rechnen`, `strings` in en and de at 390 px, new
+visitor): mean 0.124 -> 0.028, five of six at 0.0004 or less, and the
+English `hallo` 0.32 -> 0.17 (one paragraph, six lines become five). Over
+eight lessons in en/de/fr/it at 390 and 1280 px, 10 of 664 paragraphs take a
+different number of lines with the fallback; 98.5% is the `size-adjust`
+with the fewest (97% 34, 98% 19, 99% 12). **Not
+measured on a real phone**: iOS has Arial; Android has none of the four
+`local()` fonts, so there the stack goes on to the system font as before.
+Lesson paragraphs are capped in `em`, not `ch` (`.lessonText p`): a `ch` is
+the "0" of the font that is there, and with the fallback the paragraphs
+were 100 px narrower until the web font came. What is left on a wide
+window (about 0.012) is not a font: `#kernelStatus` in the masthead goes
+away when Ruby is ready and the masthead loses a line.
+
+**The landmarks' names** (`<nav aria-label>` twice, the language buttons'
+group) were German in every language. They carry `data-aria-<lang>`, and
+`pages.js` (`set`) writes the page's language into `aria-label`; the legal
+pages have two languages, the landing page five.
+
 The curriculum's six cards (`#lehrplan .grid`) are the six parts of the
 course **in the course's order** - Basics, Side trips, Pico, AI, timelog,
 Expert - as the finder below them and the course's index have them (the two
@@ -4339,6 +4401,8 @@ ruby ../tools/build_embed_ui.rb --check  # html/embed-ui.js has the current ui s
 ruby ../tools/build_lesson_index.rb --check  # html/lesson-index.js is lessons.js's table of contents (§7c)
 BASE=http://127.0.0.1:8011/ node jump_test.mjs   # the ways into a lesson: landing page, finder, pager, "/" (§7c), ~1 min;
                                                  # BASE=http://127.0.0.1:8012/ PERMALINKS=1 against the server
+BASE=http://127.0.0.1:8011/ node phone_a11y_test.mjs  # phone: "Continue" shifts nothing, the lessons' button covers no text;
+                                                 # the landing page's landmarks in five languages (§7c)
 ruby ../tools/build_spinel.rb --check   # html/assets/spinel/ is the pinned build (§6n)
 BASE=http://127.0.0.1:8011/ node spinel_test.mjs   # lesson `spinel` in a browser: the cells, IRB, the exercise, ~2 min (§6n)
 BASE=http://127.0.0.1:8011/ LANGS=en,de node fluxpinel_test.mjs   # lesson `fluxpinel` on fluxpinel.wasm, ~1 min a language (§6n2)
@@ -4400,10 +4464,9 @@ browser - `lint_lessons.rb`, the `--check` of `build_lesson_index.rb`,
 `server_test.rb` and `mcp_test.rb` with the server's bundle,
 `shell/run.rb`, `lint_lessons_test.rb` and the unit tests `ansi`,
 `autorun`, `dev_server`, `earlier_cells`, `funicular`, `game`,
-`lesson_slugs`, `microscope_rb`, `object_graph`, `pico_laptop`, `ruby2d`,
+`lesson_slugs`, `microscope_rb`, `object_graph`, `pico_laptop`, `pico_sim`, `ruby2d`,
 `sandbox_sim`, `sim_thread`, `spinel_build`, `spinel_rb`, `step_recorder`,
-`turtle` (`*_test.rb`). Not in it: every `*.mjs` (a browser),
-`pico_sim_test.rb` (one test fails on Ruby 3.3, docs/OPEN_WORK.md), the
+`turtle` (`*_test.rb`). Not in it: every `*.mjs` (a browser), the
 harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
 `friendly_errors_*.rb`) and the `vendor_*.rb --check` of runtimes git does
 not have. A new browser-free test file goes into the workflow's list by

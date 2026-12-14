@@ -4,7 +4,7 @@ What is unfinished, what state it is in, and where the context for it lives.
 `docs/HANDOVER.md` explains how everything works; this file lists what is in
 flight. Keep it short and current: tick items off, delete finished sections.
 
-Last updated 2026-11-05.
+Last updated 2026-12-14.
 
 ## Where the context is defined
 
@@ -180,6 +180,17 @@ Last updated 2026-11-05.
   before the re-run fails it (1 run in 2 on 2026-10-08; it passed on the
   next). Pause the game first, or compare after the re-run settles.
 
+- Layout shifts left after 2026-12-14 (HANDOVER §7c, the fallback fonts):
+  the fallbacks' measures are for Arial / Liberation Sans and Menlo /
+  DejaVu Sans Mono and were measured in Chromium on Linux only - Android
+  has none of these fonts (a Roboto fallback would need its own numbers,
+  measured on a device), and no real phone was tried. With the fallbacks
+  about 1.5% of a lesson's paragraphs still break anew at the swap (the
+  English `hallo` at 390 px: CLS 0.17, before 0.32). On a wide window the
+  course's masthead loses a line when `#kernelStatus` goes away (CLS about
+  0.012 at 1280 px, 0.027 at 820 px - the same cause, and the same before
+  the fonts were touched; at 390 px nothing moves, CLS 0).
+  `test/phone_a11y_test.mjs` is not in CI (no browser test is).
 - A re-run of a cell with `DB = Sequel.sqlite` reassigns a constant; the
   cell shows only its result (`=> [:eintraege]`), no warning (checked
   2026-10-05). The file step uses a local variable.
@@ -203,10 +214,6 @@ Last updated 2026-11-05.
     refuse a prism older than the one its tests expect;
   - no browser test runs in CI (they need Chromium, a dev server and, for
     several lessons, runtimes the deploy host builds);
-  - `test/pico_sim_test.rb` is left out: on Ruby 3.3.6
-    `test_net_http_chunked_as_picoruby_reads_it` ends in a
-    `JSON::ParserError` (the body arrives cut off). Not looked into -
-    Ruby 3.3 only, or the simulator's chunked reading?
   - the harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
     `friendly_errors_*.rb`) are not in it: not tried for CI yet;
   - CI is on Ruby 3.3, the host on 4.0 (`docker-compose.yml`): a second

@@ -92,12 +92,12 @@
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/brand/letsruby-mark.svg" alt="">Let&#39;s Ruby</a>
-    <nav class="topnav" aria-label="Seite">
+    <nav class="topnav" aria-label="Seite" data-aria-de="Seite" data-aria-en="Site" data-aria-ja="サイト" data-aria-fr="Site" data-aria-it="Sito">
       <a href="#lehrplan"><span data-l="de">Lehrplan</span><span data-l="en">Curriculum</span><span data-l="ja">カリキュラム</span><span data-l="fr">Programme</span><span data-l="it">Programma</span></a>
       <a href="#teams"><span data-l="de">Für Teams</span><span data-l="en">For teams</span><span data-l="ja">チーム向け</span><span data-l="fr">Pour les équipes</span><span data-l="it">Per i team</span></a>
       <a href="#ueber"><span data-l="de">Über</span><span data-l="en">About</span><span data-l="ja">概要</span><span data-l="fr">À propos</span><span data-l="it">Info</span></a>
       <a href="learn"><span data-l="de">Zum Kurs</span><span data-l="en">Course</span><span data-l="ja">コースへ</span><span data-l="fr">Le cours</span><span data-l="it">Il corso</span></a>
-      <span class="langs"><button type="button" data-set="de" lang="de">DE</button><button type="button" data-set="en" lang="en">EN</button><button type="button" data-set="ja" lang="ja">日本語</button><button type="button" data-set="fr" lang="fr">FR</button><button type="button" data-set="it" lang="it">IT</button></span>
+      <span class="langs" role="group" aria-label="Sprache" data-aria-de="Sprache" data-aria-en="Language" data-aria-ja="言語" data-aria-fr="Langue" data-aria-it="Lingua"><button type="button" data-set="de" lang="de">DE</button><button type="button" data-set="en" lang="en">EN</button><button type="button" data-set="ja" lang="ja">日本語</button><button type="button" data-set="fr" lang="fr">FR</button><button type="button" data-set="it" lang="it">IT</button></span>
     </nav>
   </div>
 </header>
@@ -118,6 +118,25 @@
         <p class="lead" data-l="ja">読んで、コードを動かして、課題を解く。インタラクティブなノートブックで、最初の1行からRailsアプリケーションまで学べます。インストールもアカウントも不要です。</p>
         <p class="lead" data-l="fr">Un notebook interactif : lisez, exécutez du code, résolvez des exercices – de votre première ligne jusqu'à une application Rails. Rien à installer, pas de compte.</p>
         <p class="lead" data-l="it">Un notebook interattivo: leggere, eseguire codice, risolvere esercizi – dalla prima riga fino a un'applicazione Rails. Niente da installare, nessun account.</p>
+        <script>
+          // A learner who has been here gets "Continue" with the lesson's
+          // name, and the name must be there at the first paint: a long
+          // title takes two lines on a phone, and one that arrived with the
+          // deferred scripts pushed everything below it down. So for this
+          // learner only, the table of contents and welcome.js are read
+          // here, in the parser's way and before the buttons exist (the
+          // browser fetches each file once; welcome.js run this early only
+          // hands over chunkyDrawResume, and runs again, deferred).
+          (function () {
+            try {
+              var done = JSON.parse(localStorage.getItem("chunky_done") || "[]");
+              var current = String(localStorage.getItem("chunky_current") || "").replace(/"/g, "");
+              if (!(done && done.length) && (!current || current === "hallo")) return;
+              window.chunkyReturning = { done: !!(done && done.length) };
+              document.write('<script src="lesson-index.js"><\/script><script src="welcome.js"><\/script>');
+            } catch (e) { /* no storage: everyone starts at the beginning */ }
+          })();
+        </script>
         <div class="ctas">
           <!-- welcome.js: a learner who has been here gets "Continue" with the
                lesson's name, and how far the course is; everyone else lesson 1 -->
@@ -128,18 +147,17 @@
         </div>
         <p class="so-far" id="soFar" hidden><span class="so-far-bar" aria-hidden="true"><span id="soFarFill"></span></span><span id="soFarText"></span></p>
         <script>
-          // a learner who has been here: make room for "Continue" and the
-          // progress line before the page is first painted, so nothing below
-          // them jumps when welcome.js fills them in (it has the last word)
+          // ... and here they are filled in, before the page is first
+          // painted, so nothing below them jumps (welcome.js, deferred, has
+          // the last word). Without the two scripts there is still room for
+          // "Continue" and the progress line.
           (function () {
-            try {
-              var done = JSON.parse(localStorage.getItem("chunky_done") || "[]");
-              var current = String(localStorage.getItem("chunky_current") || "").replace(/"/g, "");
-              if (!(done && done.length) && (!current || current === "hallo")) return;
-              document.getElementById("continue").hidden = false;
-              document.getElementById("start").className = "btn ghost";
-              document.getElementById("soFar").hidden = !(done && done.length);
-            } catch (e) { /* no storage: everyone starts at the beginning */ }
+            var returning = window.chunkyReturning;
+            if (!returning) return;
+            document.getElementById("continue").hidden = false;
+            document.getElementById("start").className = "btn ghost";
+            document.getElementById("soFar").hidden = !returning.done;
+            if (window.chunkyDrawResume) window.chunkyDrawResume();
           })();
         </script>
         <ul class="facts">
@@ -403,7 +421,7 @@
 
 <footer class="sitefoot">
   <div class="wrap">
-    <nav aria-label="Rechtliches">
+    <nav aria-label="Rechtliches" data-aria-de="Rechtliches" data-aria-en="Legal" data-aria-ja="法的情報" data-aria-fr="Informations légales" data-aria-it="Informazioni legali">
       <a href="impressum.html"><span data-l="de">Impressum</span><span data-l="en">Legal notice</span><span data-l="ja">運営者情報</span><span data-l="fr">Mentions légales</span><span data-l="it">Note legali</span></a>
       <a href="datenschutz.html"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span><span data-l="ja">プライバシー</span><span data-l="fr">Confidentialité</span><span data-l="it">Privacy</span></a>
       <a href="https://github.com/Largo/chunkybacon">GitHub</a>

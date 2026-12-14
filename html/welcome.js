@@ -10,6 +10,10 @@
 //
 // Links are written as "learn#<id>"; pages.js turns them into the course's
 // address in the page's language (learn?lang=en#id, or the permalink).
+//
+// The script runs once, deferred - and for a returning learner a first time
+// while the page is still being read, to hand "Continue" its drawing (see
+// the end).
 (function () {
   "use strict";
   var index = window.CHUNKY_INDEX;
@@ -195,6 +199,13 @@
   }
 
   function draw() { drawResume(); drawFinder(); relink(); }
+
+  // Read before the page's buttons exist (welcome.html does that for a
+  // returning learner): nothing to draw yet. The page calls
+  // chunkyDrawResume once "Continue" is there, so the lesson's name is in
+  // it at the first paint. The deferred run does the rest - the finder, the
+  // links in the page's language, the listeners.
+  if (!by("finderList")) { window.chunkyDrawResume = drawResume; return; }
 
   wireFinder();
   draw();

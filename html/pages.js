@@ -44,6 +44,12 @@
     document.documentElement.lang = lang;
     var title = document.querySelector("title[data-" + lang + "]");
     if (title) document.title = title.getAttribute("data-" + lang);
+    // what only a screen reader hears - the names of the navigation
+    // landmarks and of the language buttons - in the page's language too:
+    // <nav aria-label="Seite" data-aria-de="Seite" data-aria-en="Site" ...>
+    document.querySelectorAll("[data-aria-" + lang + "]").forEach(function (el) {
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang));
+    });
     document.dispatchEvent(new CustomEvent("chunky-lang", { detail: lang }));
     relink();
   }
