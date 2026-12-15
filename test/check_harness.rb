@@ -650,6 +650,7 @@ SOLUTIONS = {
   },
   "schleifen" => {
     "de" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
+             %(# let's print the message\n5.times { puts 'Chunky Bacon!' }),
              # "exactly five times": the loops the lesson showed (and for); a comment naming one is no loop
              %((1..5).each { puts "Chunky Bacon!" }), %(1.upto(5) { |i| puts "Chunky Bacon!" }),
              %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i += 1\nend), %(for i in 1..5\n  puts "Chunky Bacon!"\nend),

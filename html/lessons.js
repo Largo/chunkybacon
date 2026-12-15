@@ -4253,7 +4253,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Zahl kann in Ruby selbst zählen: Ruf <code>times</code> an der 5 auf und schreib ein einziges <code>puts</code> in den Block (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Schreibe <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4268,7 +4268,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Schleife über <code>1..15</code> und darin ein <code>if</code>/<code>elsif</code>/<code>else</code>. Prüf den Fall „beides“ zuerst – sonst gewinnt bei 15 die 3 allein."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"Speck-Ei\" : i % 3 == 0 ? \"Speck\" : i % 5 == 0 ? \"Ei\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"Speck-Ei\" : i % 3 == 0 ? \"Speck\" : i % 5 == 0 ? \"Ei\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, dann <code>if i % 15 == 0</code> → <code>puts \"Speck-Ei\"</code>, <code>elsif i % 3 == 0</code> → Speck, <code>elsif i % 5 == 0</code> → Ei, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"Speck-Ei\"\n  elsif i % 3 == 0\n    puts \"Speck\"\n  elsif i % 5 == 0\n    puts \"Ei\"\n  else\n    puts i\n  end\nend"
           }
@@ -4336,7 +4336,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Numbers can count for you: call <code>times</code> on 5 and put a single <code>puts</code> inside the block (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Write <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4351,7 +4351,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A loop over <code>1..15</code> with an <code>if</code>/<code>elsif</code>/<code>else</code> inside. Check the \"both\" case first – otherwise 3 alone wins at 15."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, then <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4419,7 +4419,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Rubyでは数が自分で数えられるよ。5に<code>times</code>を呼んで、ブロック（<code>do</code>…<code>end</code>）の中に<code>puts</code>を1つだけ書いてみて。"
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>って書いてみて。",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4434,7 +4434,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>1..15</code>のループの中に<code>if</code>/<code>elsif</code>/<code>else</code>を書くよ。「両方」の場合を最初に調べてね。そうしないと15のとき3だけが勝っちゃうよ。"
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>の中で、<code>if i % 15 == 0</code>なら<code>puts \"bacon-egg\"</code>、<code>elsif i % 3 == 0</code>ならbacon、<code>elsif i % 5 == 0</code>ならegg、<code>else puts i</code>、<code>end</code>、<code>end</code>と2つ閉じるよ。",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4502,7 +4502,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Les nombres savent compter pour vous : appelez <code>times</code> sur 5 et placez un seul <code>puts</code> dans le bloc (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Écrivez <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4517,7 +4517,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Une boucle sur <code>1..15</code> avec un <code>if</code>/<code>elsif</code>/<code>else</code> à l’intérieur. Testez d’abord le cas « les deux » – sinon c’est le 3 seul qui l’emporte à 15."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, puis <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4585,7 +4585,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "I numeri sanno contare al posto tuo: chiama <code>times</code> su 5 e metti un solo <code>puts</code> dentro il blocco (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Scrivi <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4600,7 +4600,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un ciclo su <code>1..15</code> con dentro un <code>if</code>/<code>elsif</code>/<code>else</code>. Controlla per primo il caso “entrambi”, altrimenti al 15 vince il 3 da solo."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, poi <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4672,7 +4672,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> zählt hinauf, <code>downto</code> zählt hinunter. In der Schleife steht ein <code>puts</code> mit einem String mal der Nummer der Zeile."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |zeile|</code>, darin <code>puts \"#\" * zeile</code>, dann <code>end</code>.",
             "solution": "5.downto(1) do |zeile|\n  puts \"#\" * zeile\nend"
           },
@@ -4687,7 +4687,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Die Pyramide oben hat aus den Zeilen 1 bis 4 die Sterne 1, 3, 5 und 7 gemacht, mit <code>2 * zeile - 1</code>. Mach dasselbe in einer Schleife mit <code>upto</code> und zentriere jede Zeile mit <code>center(7)</code>. Eine zweite Schleife mit <code>downto</code> zeichnet die untere Hälfte."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |zeile|</code>, darin zuerst <code>sterne = \"*\" * (2 * zeile - 1)</code>, dann <code>puts sterne.center(7)</code>, und <code>end</code>. Darunter dieselbe Schleife noch einmal, sie beginnt mit <code>3.downto(1) do |zeile|</code>.",
             "solution": "1.upto(4) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend\n3.downto(1) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend"
           }
@@ -4755,7 +4755,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> counts up, and <code>downto</code> counts down. In the loop, one <code>puts</code> with a string times the row's number."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>, inside <code>puts \"#\" * row</code>, then <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4770,7 +4770,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The pyramid above made 1, 3, 5 and 7 stars out of the rows 1 to 4, with <code>2 * row - 1</code>. Do the same in a loop with <code>upto</code> and centre each row with <code>center(7)</code>. A second loop with <code>downto</code> draws the lower half."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>, inside first <code>stars = \"*\" * (2 * row - 1)</code>, then <code>puts stars.center(7)</code>, and <code>end</code>. Below it the same loop once more, starting with <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4838,7 +4838,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code>は上に数えて、<code>downto</code>は下に数えるよ。ループの中は、文字列に行の番号をかけた<code>puts</code>がひとつ。"
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>、中に<code>puts \"#\" * row</code>、それから<code>end</code>だよ。",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4853,7 +4853,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上のピラミッドは、1行目から4行目で星を1、3、5、7個にしたよね。<code>2 * row - 1</code>だよ。同じことを<code>upto</code>のループでやって、各行を<code>center(7)</code>で中央にそろえてみて。下半分は、<code>downto</code>のループをもう1つ。"
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>、中でまず<code>stars = \"*\" * (2 * row - 1)</code>、それから<code>puts stars.center(7)</code>、そして<code>end</code>だよ。その下に同じループをもう一度。こんどは<code>3.downto(1) do |row|</code>で始めるんだ。",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4921,7 +4921,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> compte vers le haut, <code>downto</code> vers le bas. Dans la boucle, un seul <code>puts</code> avec une chaîne multipliée par le numéro de la ligne."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>, à l’intérieur <code>puts \"#\" * row</code>, puis <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4936,7 +4936,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La pyramide ci-dessus a tiré 1, 3, 5 et 7 étoiles des lignes 1 à 4, avec <code>2 * row - 1</code>. Faites de même dans une boucle avec <code>upto</code> et centrez chaque ligne avec <code>center(7)</code>. Une seconde boucle avec <code>downto</code> dessine la moitié inférieure."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>, à l’intérieur d’abord <code>stars = \"*\" * (2 * row - 1)</code>, puis <code>puts stars.center(7)</code>, et <code>end</code>. En dessous, la même boucle une seconde fois, qui commence par <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -5004,7 +5004,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> conta in avanti, <code>downto</code> all'indietro. Nel ciclo, un solo <code>puts</code> con una stringa moltiplicata per il numero della riga."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>, dentro <code>puts \"#\" * row</code>, poi <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -5019,7 +5019,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La piramide qui sopra ha ricavato 1, 3, 5 e 7 stelle dalle righe da 1 a 4, con <code>2 * row - 1</code>. Fai lo stesso in un ciclo con <code>upto</code> e centra ogni riga con <code>center(7)</code>. Un secondo ciclo con <code>downto</code> disegna la metà inferiore."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>, dentro prima <code>stars = \"*\" * (2 * row - 1)</code>, poi <code>puts stars.center(7)</code>, e <code>end</code>. Sotto, lo stesso ciclo un'altra volta, che comincia con <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -9272,7 +9272,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Das <code>sort_by</code> eines Hashs bekommt <code>|name, p|</code> als Blockparameter. Gib aus dem Block ein Array zurück – zuerst <code>-p</code>, dann <code>name</code> – und behalte mit <code>map</code> nur die Namen."
             ],
-            "check": "rangliste == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && letzter == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "rangliste == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && letzter == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>rangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }</code> und <code>letzter = punkte.min_by { |name, p| p }.first</code> – <code>min_by</code> auf einem Hash gibt ein Paar <code>[name, punkte]</code>.",
             "solution": "punkte = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nrangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }\nletzter = punkte.min_by { |name, p| p }.first"
           },
@@ -9371,7 +9371,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A hash's <code>sort_by</code> gets <code>|name, points|</code> as block parameters. Return an array from the block – <code>-points</code> first, then <code>name</code> – and use <code>map</code> to keep only the names."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> and <code>last_place = scores.min_by { |name, points| points }.first</code> – <code>min_by</code> on a hash gives a pair <code>[name, points]</code>.",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
@@ -9470,7 +9470,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ハッシュの<code>sort_by</code>は、ブロック引数に<code>|name, points|</code>をもらうよ。ブロックから配列を返して（先に<code>-points</code>、次に<code>name</code>）、<code>map</code>で名前だけ残してみて。"
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code>、それから<code>last_place = scores.min_by { |name, points| points }.first</code>だよ。ハッシュの<code>min_by</code>はペア<code>[name, points]</code>を返すからね。",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
@@ -9569,7 +9569,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Le <code>sort_by</code> d’un hash reçoit <code>|name, points|</code> comme paramètres de bloc. Renvoyez un array depuis le bloc – <code>-points</code> d’abord, puis <code>name</code> – et utilisez <code>map</code> pour ne garder que les noms."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> et <code>last_place = scores.min_by { |name, points| points }.first</code> – <code>min_by</code> sur un hash donne une paire <code>[name, points]</code>.",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
@@ -9668,7 +9668,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Il <code>sort_by</code> di un hash riceve <code>|name, points|</code> come parametri del blocco. Restituisci dal blocco un array (prima <code>-points</code>, poi <code>name</code>) e usa <code>map</code> per tenere solo i nomi."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> e <code>last_place = scores.min_by { |name, points| points }.first</code>: <code>min_by</code> su un hash dà una coppia <code>[name, points]</code>.",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
