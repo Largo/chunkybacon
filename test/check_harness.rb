@@ -4624,7 +4624,10 @@ MORE_SOLUTIONS = {
     RUBY
   },
   "reduce" => {
-    "en" => [<<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      events = [30, 40, -90, 20, 25]
+      energy = events.tap { |e| puts "events: #{e}" }.reduce(50) { |a, c| (a + c).clamp(0..100) }
+    RUBY
       events = [30, 40, -90, 20, 25]
       energy = events.reduce(50) { |e, change| [[e + change, 0].max, 100].min }
     RUBY
@@ -4792,7 +4795,11 @@ MORE_SOLUTIONS = {
     RUBY
   },
   "symbole#bonus" => {
-    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      words = %w[bacon egg banana eel apple]
+      groups = { "b" => [], "e" => [], "a" => [] }
+      words.each { |word| groups[word[0]] << word }
+    RUBY
       words = %w[bacon egg banana eel apple]
       groups = {}
       # for every word: groups[its first letter] ||= [] and then add the word
