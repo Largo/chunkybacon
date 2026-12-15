@@ -9272,7 +9272,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Das <code>sort_by</code> eines Hashs bekommt <code>|name, p|</code> als Blockparameter. Gib aus dem Block ein Array zurück – zuerst <code>-p</code>, dann <code>name</code> – und behalte mit <code>map</code> nur die Namen."
             ],
-            "check": "rangliste == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && letzter == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "rangliste == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && letzter == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>rangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }</code> und <code>letzter = punkte.min_by { |name, p| p }.first</code> – <code>min_by</code> auf einem Hash gibt ein Paar <code>[name, punkte]</code>.",
             "solution": "punkte = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nrangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }\nletzter = punkte.min_by { |name, p| p }.first"
           },
@@ -9371,7 +9371,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A hash's <code>sort_by</code> gets <code>|name, points|</code> as block parameters. Return an array from the block – <code>-points</code> first, then <code>name</code> – and use <code>map</code> to keep only the names."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> and <code>last_place = scores.min_by { |name, points| points }.first</code> – <code>min_by</code> on a hash gives a pair <code>[name, points]</code>.",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
@@ -9470,7 +9470,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ハッシュの<code>sort_by</code>は、ブロック引数に<code>|name, points|</code>をもらうよ。ブロックから配列を返して（先に<code>-points</code>、次に<code>name</code>）、<code>map</code>で名前だけ残してみて。"
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code>、それから<code>last_place = scores.min_by { |name, points| points }.first</code>だよ。ハッシュの<code>min_by</code>はペア<code>[name, points]</code>を返すからね。",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
@@ -9569,7 +9569,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Le <code>sort_by</code> d’un hash reçoit <code>|name, points|</code> comme paramètres de bloc. Renvoyez un array depuis le bloc – <code>-points</code> d’abord, puis <code>name</code> – et utilisez <code>map</code> pour ne garder que les noms."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> et <code>last_place = scores.min_by { |name, points| points }.first</code> – <code>min_by</code> sur un hash donne une paire <code>[name, points]</code>.",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
@@ -9668,7 +9668,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Il <code>sort_by</code> di un hash riceve <code>|name, points|</code> come parametri del blocco. Restituisci dal blocco un array (prima <code>-points</code>, poi <code>name</code>) e usa <code>map</code> per tenere solo i nomi."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> e <code>last_place = scores.min_by { |name, points| points }.first</code>: <code>min_by</code> su un hash dà una coppia <code>[name, points]</code>.",
             "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },

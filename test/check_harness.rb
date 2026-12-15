@@ -4850,7 +4850,11 @@ MORE_SOLUTIONS = {
     RUBY
   },
   "sortieren" => {
-    "en" => [<<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
+      ranking = scores.tap { puts '# scores' }.sort_by { |name, points| [-points, name] }.map(&:first)
+      last_place = ranking.last
+    RUBY
       scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }
       ranking = scores.keys.sort_by { |name| [-scores[name], name] }
       last_place = ranking.last
