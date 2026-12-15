@@ -340,9 +340,12 @@ LIST_WRONG = {
     nach_laenge = ["Ei", "Brot", "Speck", "Kaffee", "Honigbrot"]   # map
   RUBY
   # 55 typed in; clamped once at the end (100) instead of after every step
-  "reduce" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+  "reduce" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
     events = [30, 40, -90, 20, 25]
     energy = 55   # reduce, clamp
+  RUBY
+    events = [30, 40, -90, 20, 25]
+    energy = 55 #{}.reduce
   RUBY
     ereignisse = [30, 40, -90, 20, 25]
     energie = 55   # reduce, clamp
@@ -4624,7 +4627,10 @@ MORE_SOLUTIONS = {
     RUBY
   },
   "reduce" => {
-    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      events = [30, 40, -90, 20, 25]
+      energy = events.tap { puts "# events" }.reduce(50) { |e, c| (e + c).clamp(0..100) }
+    RUBY
       events = [30, 40, -90, 20, 25]
       energy = events.tap { |e| puts "events: #{e}" }.reduce(50) { |a, c| (a + c).clamp(0..100) }
     RUBY
@@ -4743,7 +4749,13 @@ MORE_SOLUTIONS = {
     RUBY
   },
   "symbole" => {
-    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      menu = { bacon: 4.5, egg: 1.2 }
+      order = ["bacon", "toast", "egg"]
+      menu = menu.map { |key, price| ["#{key}", price] }.to_h
+      total = order.sum { |dish| menu[dish] || 0 }
+      missing = order.select { |dish| menu[dish].nil? }
+    RUBY
       menu = { bacon: 4.5, egg: 1.2 }
       order = ["bacon", "toast", "egg"]
       total = order.sum { |dish| menu.fetch(dish.to_sym, 0) }
@@ -4899,7 +4911,12 @@ MORE_SOLUTIONS = {
     RUBY
   },
   "regex#bonus" => {
-    "en" => [<<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
+      pairs = []
+      report.gsub(/(\w+): (\d+)/) { pairs << [$1, $2]; "" }
+      total = pairs.sum { |name, number| number.to_i }
+    RUBY
       report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
       pairs = report.split(", ").map { |part| part.match(/(\w+): (\d+)/).captures }
       total = pairs.sum { |_, number| number.to_i }
