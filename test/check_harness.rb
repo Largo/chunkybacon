@@ -1521,7 +1521,8 @@ puts best)]
     "de" => ["zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\n\nfolgen = zischen.chars.chunk_while { |a, b| a == b }\ngepackt = folgen.map { |folge| \"\#{folge.size}\#{folge.first}\" }.join\npaare = geheim.chars.each_slice(2)\nentpackt = paare.map { |anzahl, zeichen| zeichen * anzahl.to_i }.join",
              "zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\ngruppen = zischen.chars.chunk { |z| z }\ngepackt = gruppen.map { |z, folge| \"\#{folge.size}\#{z}\" }.join\nentpackt = geheim.chars.each_slice(2).sum(\"\") { |n, z| z * n.to_i }\np gepackt, entpackt"],
     "en" => ["sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"\#{run.size}\#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join",
-             "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\ngroups = sizzle.chars.chunk { |ch| ch }\npacked = groups.map { |ch, run| \"\#{run.size}\#{ch}\" }.join\nunpacked = secret.chars.each_slice(2).sum(\"\") { |n, ch| ch * n.to_i }\np packed, unpacked"]
+             "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\ngroups = sizzle.chars.chunk { |ch| ch }\npacked = groups.map { |ch, run| \"\#{run.size}\#{ch}\" }.join\nunpacked = secret.chars.each_slice(2).sum(\"\") { |n, ch| ch * n.to_i }\np packed, unpacked",
+             "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\npacked = sizzle.chars.chunk { |ch| ch }.map { |ch, run| \"\#{run.size}\#{ch}\" }.join\nunpacked = secret.chars.each_slice(2).sum(\"\") { |n, ch| ch * n.to_i }\np unpacked == \"chuuunky\""]
   },
   "unicode#bonus" => {
     "de" => ["gerichte = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n            \"Crêpe mit Speck\", \"Jalapeño-Pizza\"]\n\nslugs = gerichte.map do |gericht|\n  gericht.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend",

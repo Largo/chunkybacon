@@ -7362,7 +7362,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> holt aus jedem Wort das erste Zeichen (<code>wort[0]</code>) – <code>join</code> klebt sie zusammen. <code>max_by</code> und <code>sort_by</code> bekommen im Block, worauf es ankommt: die Länge."
             ],
-            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && !code.gsub(/#.*/, \"\").include?(\"SEKBH\")",
+            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && !code.gsub(/#.*/, \"\").match?(/\\binitialen\\s*=\\s*[\"']SEKBH[\"']/)",
             "hint": "<code>initialen = woerter.map { |wort| wort[0] }.join</code>, <code>laengstes = woerter.max_by { |wort| wort.length }</code> und <code>nach_laenge = woerter.sort_by { |wort| wort.length }</code>.",
             "solution": "woerter = [\"Speck\", \"Ei\", \"Kaffee\", \"Brot\", \"Honigbrot\"]\ninitialen = woerter.map { |wort| wort[0] }.join\nlaengstes = woerter.max_by { |wort| wort.length }\nnach_laenge = woerter.sort_by { |wort| wort.length }"
           }
@@ -7453,7 +7453,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> takes the first character out of every word (<code>word[0]</code>) – <code>join</code> glues them together. <code>max_by</code> and <code>sort_by</code> get what matters in their block: the length."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").include?(\"becmp\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").match?(/\\binitials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> and <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7544,7 +7544,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code>で各単語の最初の文字（<code>word[0]</code>）を取り出して、<code>join</code>でくっつけるよ。<code>max_by</code>と<code>sort_by</code>には、ブロックで何に注目するかを渡すんだ。ここでは長さだね。"
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").include?(\"becmp\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").match?(/\\binitials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>、<code>longest = words.max_by { |word| word.length }</code>、<code>by_length = words.sort_by { |word| word.length }</code>だよ。",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7635,7 +7635,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> extrait le premier caractère de chaque mot (<code>word[0]</code>) – <code>join</code> les colle ensemble. <code>max_by</code> et <code>sort_by</code> reçoivent dans leur bloc ce qui compte : la longueur."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").include?(\"becmp\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").match?(/\\binitials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> et <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7726,7 +7726,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> prende il primo carattere di ogni parola (<code>word[0]</code>), <code>join</code> li incolla insieme. <code>max_by</code> e <code>sort_by</code> ricevono nel loro blocco ciò che conta: la lunghezza."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").include?(\"becmp\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/#.*/, \"\").match?(/\\binitials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> e <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -8316,7 +8316,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Drei Werkzeuge, je eine Zeile: <code>zip</code> und dann <code>to_h</code>; <code>each_cons(2)</code> und dann <code>map</code> mit den beiden Nachbarn; und <code>max</code> mit einer Zahl."
             ],
-            "check": "pro_tag == { \"Mo\" => 4200, \"Di\" => 6100, \"Mi\" => 5800, \"Do\" => 9000, \"Fr\" => 3500, \"Sa\" => 12000, \"So\" => 7400 } && aenderungen == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_zwei) && !code.gsub(/#.*/, \"\").match?(/5500|4600/)",
+            "check": "pro_tag == { \"Mo\" => 4200, \"Di\" => 6100, \"Mi\" => 5800, \"Do\" => 9000, \"Fr\" => 3500, \"Sa\" => 12000, \"So\" => 7400 } && aenderungen == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_zwei) && !code.gsub(/#.*/, \"\").match?(/\\baenderungen\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>pro_tag = tage.zip(schritte).to_h</code>, <code>aenderungen = schritte.each_cons(2).map { |vor, nach| nach - vor }</code> und <code>top_zwei = schritte.max(2)</code>.",
             "solution": "tage = %w[Mo Di Mi Do Fr Sa So]\nschritte = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\npro_tag = tage.zip(schritte).to_h\naenderungen = schritte.each_cons(2).map { |vor, nach| nach - vor }\ntop_zwei = schritte.max(2)"
           },
@@ -8331,7 +8331,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Packen: <code>zischen.chars</code>, dann <code>chunk_while { |a, b| a == b }</code>; jede Folge wird zu ihrer Länge plus ihrem Buchstaben, und <code>join</code> klebt alles zusammen. Auspacken: <code>geheim.chars.each_slice(2)</code> gibt Paare wie <code>[\"3\", \"u\"]</code> – wiederhol den Buchstaben <code>to_i</code>-mal."
             ],
-            "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/4z1i1s1c4h|chuuunky/)",
+            "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/\\b(?:gepackt|entpackt)\\s*=\\s*[\"'](?:4z1i1s1c4h|chuuunky)[\"']/)",
             "hint": "<code>gepackt = zischen.chars.chunk_while { |a, b| a == b }.map { |folge| \"#{folge.size}#{folge.first}\" }.join</code> und <code>entpackt = geheim.chars.each_slice(2).map { |anzahl, zeichen| zeichen * anzahl.to_i }.join</code>.",
             "solution": "zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\n\nfolgen = zischen.chars.chunk_while { |a, b| a == b }\ngepackt = folgen.map { |folge| \"#{folge.size}#{folge.first}\" }.join\npaare = geheim.chars.each_slice(2)\nentpackt = paare.map { |anzahl, zeichen| zeichen * anzahl.to_i }.join"
           }
@@ -8415,7 +8415,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Three tools, one line each: <code>zip</code> and then <code>to_h</code>; <code>each_cons(2)</code> and then <code>map</code> with the two neighbours; and <code>max</code> with a number."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/5500|4600/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/\\bchanges\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> and <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8430,7 +8430,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Packing: <code>sizzle.chars</code>, then <code>chunk_while { |a, b| a == b }</code>; every run becomes its size plus its letter, and <code>join</code> glues them together. Unpacking: <code>secret.chars.each_slice(2)</code> gives pairs like <code>[\"3\", \"u\"]</code> – repeat the letter <code>to_i</code> times."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/4s1i4z1l1e|chuuunky/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/\\b(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> and <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8514,7 +8514,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "道具3つで、1行ずつだよ。<code>zip</code>してから<code>to_h</code>。<code>each_cons(2)</code>してから、となり同士で<code>map</code>。それから、数をつけた<code>max</code>だね。"
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/5500|4600/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/\\bchanges\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>、<code>changes = steps.each_cons(2).map { |before, after| after - before }</code>、<code>top_two = steps.max(2)</code>だよ。",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8529,7 +8529,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まとめるほうは、<code>sizzle.chars</code>のあとに<code>chunk_while { |a, b| a == b }</code>。連続を1つずつ、その長さと文字にして、<code>join</code>でつなげよう。戻すほうは、<code>secret.chars.each_slice(2)</code>で<code>[\"3\", \"u\"]</code>のようなペアが手に入るから、文字を<code>to_i</code>回くり返すんだ。"
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/4s1i4z1l1e|chuuunky/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/\\b(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code>と<code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>だよ。",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8613,7 +8613,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trois outils, une ligne chacun : <code>zip</code> puis <code>to_h</code> ; <code>each_cons(2)</code> puis <code>map</code> avec les deux voisins ; et <code>max</code> avec un nombre."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/5500|4600/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/\\bchanges\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> et <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8628,7 +8628,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Compresser : <code>sizzle.chars</code>, puis <code>chunk_while { |a, b| a == b }</code> ; chaque série devient sa taille suivie de sa lettre, et <code>join</code> colle le tout. Décompresser : <code>secret.chars.each_slice(2)</code> donne des paires comme <code>[\"3\", \"u\"]</code> – répétez la lettre <code>to_i</code> fois."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/4s1i4z1l1e|chuuunky/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/\\b(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> et <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8712,7 +8712,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tre strumenti, una riga ciascuno: <code>zip</code> e poi <code>to_h</code>; <code>each_cons(2)</code> e poi <code>map</code> con i due vicini; e <code>max</code> con un numero."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/5500|4600/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/#.*/, \"\").match?(/\\bchanges\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> e <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8727,7 +8727,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comprimere: <code>sizzle.chars</code>, poi <code>chunk_while { |a, b| a == b }</code>; ogni sequenza diventa la sua lunghezza più la sua lettera, e <code>join</code> le incolla insieme. Decomprimere: <code>secret.chars.each_slice(2)</code> dà coppie come <code>[\"3\", \"u\"]</code>: ripeti la lettera <code>to_i</code> volte."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/4s1i4z1l1e|chuuunky/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/#.*/, \"\").match?(/\\b(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> e <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8774,7 +8774,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Methode auf nil aufzurufen, scheitert. Lektion {{nr:reduce}} hat die Meldung gezeigt: <code>undefined method '+' for nil</code>. Der <strong>Safe-Navigation-Operator</strong> <code>&amp;.</code> ruft die Methode nur auf, wenn etwas da ist. Sonst ist der ganze Ausdruck nil, und <code>||</code> kann ihn auffangen. Isi steht nicht im Hash: Was erwartest du von den letzten beiden Zeilen?</p>"
+            "html": "<p>Eine Methode aufzurufen, die nil nicht hat, scheitert. Lektion {{nr:reduce}} hat die Meldung gezeigt: <code>undefined method '+' for nil</code>. Der <strong>Safe-Navigation-Operator</strong> <code>&amp;.</code> ruft die Methode nur auf, wenn etwas da ist. Sonst ist der ganze Ausdruck nil, und <code>||</code> kann ihn auffangen. Isi steht nicht im Hash: Was erwartest du von den letzten beiden Zeilen?</p>"
           },
           {
             "t": "c",
@@ -8821,7 +8821,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>wort[0]</code> ist der erste Buchstabe. <code>gruppen[wort[0]] ||= []</code> legt nur beim ersten Mal ein leeres Array hin; danach hängt <code>&lt;&lt;</code> das Wort an."
             ],
-            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && code.gsub(/#.*/, \"\").scan(\"Senf\").length == 1",
+            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && !code.gsub(/#.*/, \"\").match?(/\\bgruppen\\s*=\\s*\\{\\s*[\"']/)",
             "hint": "<code>woerter.each do |wort|</code>, darin <code>gruppen[wort[0]] ||= []</code> und <code>gruppen[wort[0]] &lt;&lt; wort</code>, dann <code>end</code>.",
             "solution": "woerter = %w[Speck Ei Senf Essig Apfel]\ngruppen = {}\n\nwoerter.each do |wort|\n  gruppen[wort[0]] ||= []\n  gruppen[wort[0]] << wort\nend"
           }
@@ -8865,7 +8865,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Calling a method on nil fails. Lesson {{nr:reduce}} showed the message: <code>undefined method '+' for nil</code>. The <strong>safe navigation operator</strong> <code>&amp;.</code> calls the method only when there is something there. Otherwise the whole expression is nil, and <code>||</code> can catch it. Isi is not in the hash: what do you expect from the last two lines?</p>"
+            "html": "<p>Calling a method that nil does not have fails. Lesson {{nr:reduce}} showed the message: <code>undefined method '+' for nil</code>. The <strong>safe navigation operator</strong> <code>&amp;.</code> calls the method only when there is something there. Otherwise the whole expression is nil, and <code>||</code> can catch it. Isi is not in the hash: what do you expect from the last two lines?</p>"
           },
           {
             "t": "c",
@@ -8912,7 +8912,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> is the first letter. <code>groups[word[0]] ||= []</code> puts an empty array there only the first time; after that, <code>&lt;&lt;</code> adds the word."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.gsub(/#.*/, \"\").scan(\"banana\").length == 1",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/#.*/, \"\").match?(/\\bgroups\\s*=\\s*\\{\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, inside <code>groups[word[0]] ||= []</code> and <code>groups[word[0]] &lt;&lt; word</code>, then <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -8956,7 +8956,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>nilに対してメソッドを呼ぶと失敗します。レッスン{{nr:reduce}}で見たメッセージ、<code>undefined method '+' for nil</code>です。<strong>ぼっち演算子</strong>（safe navigation operator）<code>&amp;.</code>は、何かあるときだけメソッドを呼びます。なければ式全体がnilになり、それを<code>||</code>で受け止められます。Isiはハッシュにいません。最後の2行は何を返すと思いますか？</p>"
+            "html": "<p>nilが持っていないメソッドを呼ぶと失敗します。レッスン{{nr:reduce}}で見たメッセージ、<code>undefined method '+' for nil</code>です。<strong>ぼっち演算子</strong>（safe navigation operator）<code>&amp;.</code>は、何かあるときだけメソッドを呼びます。なければ式全体がnilになり、それを<code>||</code>で受け止められます。Isiはハッシュにいません。最後の2行は何を返すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -9003,7 +9003,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code>が最初の文字だよ。<code>groups[word[0]] ||= []</code>は最初の1回だけ空の配列を置いて、そのあとは<code>&lt;&lt;</code>で単語を追加するんだ。"
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.gsub(/#.*/, \"\").scan(\"banana\").length == 1",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/#.*/, \"\").match?(/\\bgroups\\s*=\\s*\\{\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>、中に<code>groups[word[0]] ||= []</code>と<code>groups[word[0]] &lt;&lt; word</code>、それから<code>end</code>だよ。",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9047,7 +9047,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Appeler une méthode sur nil échoue. La leçon {{nr:reduce}} a montré le message : <code>undefined method '+' for nil</code>. L’<strong>opérateur de navigation sûre</strong> <code>&amp;.</code> n’appelle la méthode que s’il y a quelque chose. Sinon, toute l’expression vaut nil, et <code>||</code> peut la rattraper. Isi n’est pas dans le hash : qu’attendez-vous des deux dernières lignes ?</p>"
+            "html": "<p>Appeler une méthode que nil n’a pas échoue. La leçon {{nr:reduce}} a montré le message : <code>undefined method '+' for nil</code>. L’<strong>opérateur de navigation sûre</strong> <code>&amp;.</code> n’appelle la méthode que s’il y a quelque chose. Sinon, toute l’expression vaut nil, et <code>||</code> peut la rattraper. Isi n’est pas dans le hash : qu’attendez-vous des deux dernières lignes ?</p>"
           },
           {
             "t": "c",
@@ -9094,7 +9094,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> est la première lettre. <code>groups[word[0]] ||= []</code> n’y place un array vide que la première fois ; ensuite, <code>&lt;&lt;</code> ajoute le mot."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.gsub(/#.*/, \"\").scan(\"banana\").length == 1",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/#.*/, \"\").match?(/\\bgroups\\s*=\\s*\\{\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, à l’intérieur <code>groups[word[0]] ||= []</code> et <code>groups[word[0]] &lt;&lt; word</code>, puis <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9138,7 +9138,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chiamare un metodo su nil fallisce. La lezione {{nr:reduce}} ha mostrato il messaggio: <code>undefined method '+' for nil</code>. L'<strong>operatore di navigazione sicura</strong> <code>&amp;.</code> chiama il metodo solo se c'è qualcosa. Altrimenti l'intera espressione è nil, e <code>||</code> può intercettarla. Isi non è nell'hash: che cosa ti aspetti dalle ultime due righe?</p>"
+            "html": "<p>Chiamare un metodo che nil non ha fallisce. La lezione {{nr:reduce}} ha mostrato il messaggio: <code>undefined method '+' for nil</code>. L'<strong>operatore di navigazione sicura</strong> <code>&amp;.</code> chiama il metodo solo se c'è qualcosa. Altrimenti l'intera espressione è nil, e <code>||</code> può intercettarla. Isi non è nell'hash: che cosa ti aspetti dalle ultime due righe?</p>"
           },
           {
             "t": "c",
@@ -9185,7 +9185,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> è l'iniziale. <code>groups[word[0]] ||= []</code> ci mette un array vuoto solo la prima volta; dopo, <code>&lt;&lt;</code> aggiunge la parola."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.gsub(/#.*/, \"\").scan(\"banana\").length == 1",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/#.*/, \"\").match?(/\\bgroups\\s*=\\s*\\{\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, dentro <code>groups[word[0]] ||= []</code> e <code>groups[word[0]] &lt;&lt; word</code>, poi <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9256,7 +9256,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In einer langen <em>sortierten</em> Liste geht es schneller, so, wie du in einem Wörterbuch suchst: in der Mitte aufschlagen, schauen, ob dein Wort davor oder danach kommt, die falsche Hälfte vergessen, wiederholen. Das ist <code>bsearch</code>, die binäre Suche. Sie findet das erste Element, für das der Block <code>true</code> sagt. Die Liste in der nächsten Zelle hat zehntausend Zahlen. Wie viele Blicke erwartest du?</p>"
+            "html": "<p>In einer langen <em>sortierten</em> Liste geht es schneller, so, wie du in einem Wörterbuch suchst: in der Mitte aufschlagen, schauen, ob dein Wort davor oder danach kommt, die falsche Hälfte vergessen, wiederholen. Das ist <code>bsearch</code>, die binäre Suche. Sie findet das erste Element, für das der Block <code>true</code> sagt, solange er für alles davor <code>false</code> und ab dort <code>true</code> sagt. Die Liste in der nächsten Zelle hat zehntausend Zahlen. Wie viele Blicke erwartest du?</p>"
           },
           {
             "t": "c",
@@ -9355,7 +9355,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In a long <em>sorted</em> list there is a faster way, the one you use with a dictionary: open it in the middle, check whether your word comes before or after, forget the wrong half, repeat. That is <code>bsearch</code>, binary search. It finds the first element for which the block says <code>true</code>. The list in the next cell has ten thousand numbers. How many looks do you expect?</p>"
+            "html": "<p>In a long <em>sorted</em> list there is a faster way, the one you use with a dictionary: open it in the middle, check whether your word comes before or after, forget the wrong half, repeat. That is <code>bsearch</code>, binary search. It finds the first element for which the block says <code>true</code>, as long as it says <code>false</code> for everything before it and <code>true</code> from there on. The list in the next cell has ten thousand numbers. How many looks do you expect?</p>"
           },
           {
             "t": "c",
@@ -9454,7 +9454,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>長くて<em>並べかえずみ</em>のリストなら、もっと速い方法があります。辞書を引くときと同じです。真ん中を開き、探している言葉が前か後ろかを確かめ、ちがう半分を忘れて、またくり返します。これが<code>bsearch</code>、二分探索です。ブロックが<code>true</code>を返す最初の要素を見つけます。次のセルのリストには1万個の数があります。何回見れば見つかると思いますか？</p>"
+            "html": "<p>長くて<em>並べかえずみ</em>のリストなら、もっと速い方法があります。辞書を引くときと同じです。真ん中を開き、探している言葉が前か後ろかを確かめ、ちがう半分を忘れて、またくり返します。これが<code>bsearch</code>、二分探索です。ブロックが<code>true</code>を返す最初の要素を見つけます。ただし、それより前ではすべて<code>false</code>、そこから先はすべて<code>true</code>になるブロックに限ります。次のセルのリストには1万個の数があります。何回見れば見つかると思いますか？</p>"
           },
           {
             "t": "c",
@@ -9553,7 +9553,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dans une longue liste <em>triée</em>, il y a plus rapide : la méthode du dictionnaire. On l’ouvre au milieu, on regarde si le mot cherché vient avant ou après, on oublie la mauvaise moitié, et on recommence. C’est <code>bsearch</code>, la recherche binaire. Elle trouve le premier élément pour lequel le bloc dit <code>true</code>. La liste de la cellule suivante contient dix mille nombres. Combien de coups d’œil attendez-vous ?</p>"
+            "html": "<p>Dans une longue liste <em>triée</em>, il y a plus rapide : la méthode du dictionnaire. On l’ouvre au milieu, on regarde si le mot cherché vient avant ou après, on oublie la mauvaise moitié, et on recommence. C’est <code>bsearch</code>, la recherche binaire. Elle trouve le premier élément pour lequel le bloc dit <code>true</code>, à condition qu’il dise <code>false</code> pour tout ce qui précède et <code>true</code> à partir de là. La liste de la cellule suivante contient dix mille nombres. Combien de coups d’œil attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -9652,7 +9652,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In un lungo elenco <em>ordinato</em> c'è un modo più veloce, quello che usi con un dizionario: lo apri a metà, guardi se la tua parola viene prima o dopo, dimentichi la metà sbagliata, ripeti. È <code>bsearch</code>, la ricerca binaria. Trova il primo elemento per cui il blocco dice <code>true</code>. L'elenco della prossima cella ha diecimila numeri. Quante occhiate ti aspetti?</p>"
+            "html": "<p>In un lungo elenco <em>ordinato</em> c'è un modo più veloce, quello che usi con un dizionario: lo apri a metà, guardi se la tua parola viene prima o dopo, dimentichi la metà sbagliata, ripeti. È <code>bsearch</code>, la ricerca binaria. Trova il primo elemento per cui il blocco dice <code>true</code>, purché dica <code>false</code> per tutto ciò che viene prima e <code>true</code> da lì in poi. L'elenco della prossima cella ha diecimila numeri. Quante occhiate ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -55024,11 +55024,11 @@ window.LESSONS_JSON = JSON.stringify({
         {
           "c": "sorted.bsearch { |x| x >= 10 }",
           "l": "sortieren",
-          "de": "binäre Suche in einer sortierten Liste: das erste Element, für das der Block <code>true</code> sagt",
-          "en": "binary search in a sorted list: the first element for which the block says <code>true</code>",
-          "ja": "並べかえ済みのリストを二分探索：ブロックが<code>true</code>を返す最初の要素",
-          "fr": "recherche dichotomique dans une liste triée : le premier élément pour lequel le bloc renvoie <code>true</code>",
-          "it": "ricerca binaria in una lista ordinata: il primo elemento per cui il blocco dice <code>true</code>"
+          "de": "binäre Suche in einer sortierten Liste: das erste Element, für das der Block <code>true</code> sagt (davor überall <code>false</code>, ab dort <code>true</code>)",
+          "en": "binary search in a sorted list: the first element for which the block says <code>true</code> (<code>false</code> everywhere before it, <code>true</code> from there on)",
+          "ja": "並べかえ済みのリストを二分探索：ブロックが<code>true</code>を返す最初の要素（それより前はすべて<code>false</code>、そこから先は<code>true</code>）",
+          "fr": "recherche dichotomique dans une liste triée : le premier élément pour lequel le bloc renvoie <code>true</code> (<code>false</code> partout avant, <code>true</code> à partir de là)",
+          "it": "ricerca binaria in una lista ordinata: il primo elemento per cui il blocco dice <code>true</code> (<code>false</code> ovunque prima, <code>true</code> da lì in poi)"
         },
         {
           "c": "a <=> b",
@@ -55331,7 +55331,8 @@ window.LESSONS_JSON = JSON.stringify({
         "knobeln",
         "backtracking",
         "tl-methods",
-        "tl-blocks"
+        "tl-blocks",
+        "tl-pattern"
       ],
       "title": {
         "de": "Methoden & Blöcke",
@@ -55484,7 +55485,8 @@ window.LESSONS_JSON = JSON.stringify({
           "en": "a one-line method",
           "ja": "1行メソッド",
           "fr": "une méthode sur une ligne",
-          "it": "un metodo su una riga"
+          "it": "un metodo su una riga",
+          "l": "tl-pattern"
         }
       ]
     },
@@ -55497,7 +55499,8 @@ window.LESSONS_JSON = JSON.stringify({
         "module",
         "operatoren",
         "tl-classes",
-        "tl-mixins"
+        "tl-mixins",
+        "mikro-lookup"
       ],
       "title": {
         "de": "Klassen & Module",
@@ -55704,7 +55707,8 @@ window.LESSONS_JSON = JSON.stringify({
           "en": "class method: <code>Fox.create</code>",
           "ja": "クラスメソッド：<code>Fox.create</code>",
           "fr": "méthode de classe : <code>Fox.create</code>",
-          "it": "metodo di classe: <code>Fox.create</code>"
+          "it": "metodo di classe: <code>Fox.create</code>",
+          "l": "mikro-lookup"
         }
       ]
     },
