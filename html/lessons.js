@@ -7347,7 +7347,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fülle zuerst den <code>select</code>-Block so, dass nur Punktzahlen ab 60 übrig bleiben, und ruf dann auf <code>bestanden</code> die Methode <code>map</code> auf, um jede Zahl zu erhöhen."
             ],
-            "check": "bestanden == [72, 88, 91, 60] && mit_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
+            "check": "bestanden == [72, 88, 91, 60] && mit_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>bestanden = punkte.select { |punkt| punkt &gt;= 60 }</code> und danach <code>mit_bonus = bestanden.map { |punkt| punkt + 5 }</code>.",
             "solution": "punkte = [72, 45, 88, 91, 30, 60]\nbestanden = punkte.select { |punkt| punkt >= 60 }\nmit_bonus = bestanden.map { |punkt| punkt + 5 }"
           },
@@ -7438,7 +7438,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First fill the <code>select</code> block so only scores of 60 or more stay, then call <code>map</code> on <code>passed</code> to add the bonus to each one."
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code> and then <code>with_bonus = passed.map { |score| score + 5 }</code>.",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },
@@ -7529,7 +7529,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず<code>select</code>のブロックで60以上の点数だけ残るようにして、それから<code>passed</code>に<code>map</code>を呼んで、1つ1つにボーナスをたしてみて。"
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code>、それから<code>with_bonus = passed.map { |score| score + 5 }</code>だよ。",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },
@@ -7620,7 +7620,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remplissez d’abord le bloc de <code>select</code> pour que seules les notes de 60 ou plus restent, puis appelez <code>map</code> sur <code>passed</code> pour ajouter le bonus à chacune."
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code> puis <code>with_bonus = passed.map { |score| score + 5 }</code>.",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },
@@ -7711,7 +7711,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima completa il blocco di <code>select</code> in modo che restino solo i punteggi di 60 o più, poi richiama <code>map</code> su <code>passed</code> per aggiungere il bonus a ciascuno."
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code> e poi <code>with_bonus = passed.map { |score| score + 5 }</code>.",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },

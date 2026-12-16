@@ -4576,7 +4576,17 @@ show_browser DinerApp, "/bacon")]
 # answer (WRONG).
 MORE_SOLUTIONS = {
   "iteratoren" => {
-    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      scores = [72, 45, 88, 91, 30, 60]
+      passed = scores.dup
+      passed.delete_if { |score| score < 60 }
+      with_bonus = passed.map { |score| score + 5 }
+    RUBY
+      scores = [72, 45, 88, 91, 30, 60]
+      passed = scores.dup
+      passed.keep_if { |score| score >= 60 }
+      with_bonus = passed.map { |score| score + 5 }
+    RUBY
       scores = [72, 45, 88, 91, 30, 60]
       passed = scores.filter { |s| s >= 60 }
       with_bonus = passed.collect { |s| s + 5 }
