@@ -7362,7 +7362,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> holt aus jedem Wort das erste Zeichen (<code>wort[0]</code>) – <code>join</code> klebt sie zusammen. <code>max_by</code> und <code>sort_by</code> bekommen im Block, worauf es ankommt: die Länge."
             ],
-            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*initialen\\s*=\\s*[\"']SEKBH[\"']/)",
+            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initialen\\s*=\\s*[\"']SEKBH[\"']/)",
             "hint": "<code>initialen = woerter.map { |wort| wort[0] }.join</code>, <code>laengstes = woerter.max_by { |wort| wort.length }</code> und <code>nach_laenge = woerter.sort_by { |wort| wort.length }</code>.",
             "solution": "woerter = [\"Speck\", \"Ei\", \"Kaffee\", \"Brot\", \"Honigbrot\"]\ninitialen = woerter.map { |wort| wort[0] }.join\nlaengstes = woerter.max_by { |wort| wort.length }\nnach_laenge = woerter.sort_by { |wort| wort.length }"
           }
@@ -7453,7 +7453,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> takes the first character out of every word (<code>word[0]</code>) – <code>join</code> glues them together. <code>max_by</code> and <code>sort_by</code> get what matters in their block: the length."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> and <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7544,7 +7544,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code>で各単語の最初の文字（<code>word[0]</code>）を取り出して、<code>join</code>でくっつけるよ。<code>max_by</code>と<code>sort_by</code>には、ブロックで何に注目するかを渡すんだ。ここでは長さだね。"
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>、<code>longest = words.max_by { |word| word.length }</code>、<code>by_length = words.sort_by { |word| word.length }</code>だよ。",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7635,7 +7635,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> extrait le premier caractère de chaque mot (<code>word[0]</code>) – <code>join</code> les colle ensemble. <code>max_by</code> et <code>sort_by</code> reçoivent dans leur bloc ce qui compte : la longueur."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> et <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7726,7 +7726,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> prende il primo carattere di ogni parola (<code>word[0]</code>), <code>join</code> li incolla insieme. <code>max_by</code> e <code>sort_by</code> ricevono nel loro blocco ciò che conta: la lunghezza."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> e <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -8316,7 +8316,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Drei Werkzeuge, je eine Zeile: <code>zip</code> und dann <code>to_h</code>; <code>each_cons(2)</code> und dann <code>map</code> mit den beiden Nachbarn; und <code>max</code> mit einer Zahl."
             ],
-            "check": "pro_tag == { \"Mo\" => 4200, \"Di\" => 6100, \"Mi\" => 5800, \"Do\" => 9000, \"Fr\" => 3500, \"Sa\" => 12000, \"So\" => 7400 } && aenderungen == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_zwei) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*aenderungen\\s*=\\s*\\[\\s*-?\\d/)",
+            "check": "pro_tag == { \"Mo\" => 4200, \"Di\" => 6100, \"Mi\" => 5800, \"Do\" => 9000, \"Fr\" => 3500, \"Sa\" => 12000, \"So\" => 7400 } && aenderungen == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_zwei) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*aenderungen\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>pro_tag = tage.zip(schritte).to_h</code>, <code>aenderungen = schritte.each_cons(2).map { |vor, nach| nach - vor }</code> und <code>top_zwei = schritte.max(2)</code>.",
             "solution": "tage = %w[Mo Di Mi Do Fr Sa So]\nschritte = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\npro_tag = tage.zip(schritte).to_h\naenderungen = schritte.each_cons(2).map { |vor, nach| nach - vor }\ntop_zwei = schritte.max(2)"
           },
@@ -8331,7 +8331,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Packen: <code>zischen.chars</code>, dann <code>chunk_while { |a, b| a == b }</code>; jede Folge wird zu ihrer Länge plus ihrem Buchstaben, und <code>join</code> klebt alles zusammen. Auspacken: <code>geheim.chars.each_slice(2)</code> gibt Paare wie <code>[\"3\", \"u\"]</code> – wiederhol den Buchstaben <code>to_i</code>-mal."
             ],
-            "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:gepackt|entpackt)\\s*=\\s*[\"'](?:4z1i1s1c4h|chuuunky)[\"']/)",
+            "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:gepackt|entpackt)\\s*=\\s*[\"'](?:4z1i1s1c4h|chuuunky)[\"']/)",
             "hint": "<code>gepackt = zischen.chars.chunk_while { |a, b| a == b }.map { |folge| \"#{folge.size}#{folge.first}\" }.join</code> und <code>entpackt = geheim.chars.each_slice(2).map { |anzahl, zeichen| zeichen * anzahl.to_i }.join</code>.",
             "solution": "zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\n\nfolgen = zischen.chars.chunk_while { |a, b| a == b }\ngepackt = folgen.map { |folge| \"#{folge.size}#{folge.first}\" }.join\npaare = geheim.chars.each_slice(2)\nentpackt = paare.map { |anzahl, zeichen| zeichen * anzahl.to_i }.join"
           }
@@ -8415,7 +8415,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Three tools, one line each: <code>zip</code> and then <code>to_h</code>; <code>each_cons(2)</code> and then <code>map</code> with the two neighbours; and <code>max</code> with a number."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> and <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8430,7 +8430,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Packing: <code>sizzle.chars</code>, then <code>chunk_while { |a, b| a == b }</code>; every run becomes its size plus its letter, and <code>join</code> glues them together. Unpacking: <code>secret.chars.each_slice(2)</code> gives pairs like <code>[\"3\", \"u\"]</code> – repeat the letter <code>to_i</code> times."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> and <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8514,7 +8514,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "道具3つで、1行ずつだよ。<code>zip</code>してから<code>to_h</code>。<code>each_cons(2)</code>してから、となり同士で<code>map</code>。それから、数をつけた<code>max</code>だね。"
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>、<code>changes = steps.each_cons(2).map { |before, after| after - before }</code>、<code>top_two = steps.max(2)</code>だよ。",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8529,7 +8529,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まとめるほうは、<code>sizzle.chars</code>のあとに<code>chunk_while { |a, b| a == b }</code>。連続を1つずつ、その長さと文字にして、<code>join</code>でつなげよう。戻すほうは、<code>secret.chars.each_slice(2)</code>で<code>[\"3\", \"u\"]</code>のようなペアが手に入るから、文字を<code>to_i</code>回くり返すんだ。"
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code>と<code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>だよ。",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8613,7 +8613,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trois outils, une ligne chacun : <code>zip</code> puis <code>to_h</code> ; <code>each_cons(2)</code> puis <code>map</code> avec les deux voisins ; et <code>max</code> avec un nombre."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> et <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8628,7 +8628,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Compresser : <code>sizzle.chars</code>, puis <code>chunk_while { |a, b| a == b }</code> ; chaque série devient sa taille suivie de sa lettre, et <code>join</code> colle le tout. Décompresser : <code>secret.chars.each_slice(2)</code> donne des paires comme <code>[\"3\", \"u\"]</code> – répétez la lettre <code>to_i</code> fois."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> et <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8712,7 +8712,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tre strumenti, una riga ciascuno: <code>zip</code> e poi <code>to_h</code>; <code>each_cons(2)</code> e poi <code>map</code> con i due vicini; e <code>max</code> con un numero."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> e <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8727,7 +8727,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comprimere: <code>sizzle.chars</code>, poi <code>chunk_while { |a, b| a == b }</code>; ogni sequenza diventa la sua lunghezza più la sua lettera, e <code>join</code> le incolla insieme. Decomprimere: <code>secret.chars.each_slice(2)</code> dà coppie come <code>[\"3\", \"u\"]</code>: ripeti la lettera <code>to_i</code> volte."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> e <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8806,7 +8806,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Mach aus jedem Gericht mit <code>to_sym</code> ein Symbol, bevor du es in <code>karte</code> nachschlägst. Ein Gericht, das fehlt, ergibt nil – <code>|| 0</code> macht daraus 0. Für die fehlenden: <code>select</code> die Gerichte, deren Preis <code>nil?</code> ist."
             ],
-            "check": "summe.round(2) == 5.7 && fehlt == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:summe\\s*=\\s*5\\.7|fehlt\\s*=\\s*\\[\\s*[\"']toast)/)",
+            "check": "summe.round(2) == 5.7 && fehlt == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:summe\\s*=\\s*5\\.7|fehlt\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>summe = bestellung.sum { |gericht| karte[gericht.to_sym] || 0 }</code> und <code>fehlt = bestellung.select { |gericht| karte[gericht.to_sym].nil? }</code>.",
             "solution": "karte = { speck: 4.5, ei: 1.2 }\nbestellung = [\"speck\", \"toast\", \"ei\"]\n\nsumme = bestellung.sum { |gericht| karte[gericht.to_sym] || 0 }\nfehlt = bestellung.select { |gericht| karte[gericht.to_sym].nil? }"
           },
@@ -8821,7 +8821,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>wort[0]</code> ist der erste Buchstabe. <code>gruppen[wort[0]] ||= []</code> legt nur beim ersten Mal ein leeres Array hin; danach hängt <code>&lt;&lt;</code> das Wort an."
             ],
-            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*gruppen\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*gruppen\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>woerter.each do |wort|</code>, darin <code>gruppen[wort[0]] ||= []</code> und <code>gruppen[wort[0]] &lt;&lt; wort</code>, dann <code>end</code>.",
             "solution": "woerter = %w[Speck Ei Senf Essig Apfel]\ngruppen = {}\n\nwoerter.each do |wort|\n  gruppen[wort[0]] ||= []\n  gruppen[wort[0]] << wort\nend"
           }
@@ -8897,7 +8897,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Turn each dish into a symbol with <code>to_sym</code> before you look it up in <code>menu</code>. A dish that isn't there gives nil – <code>|| 0</code> turns that into 0. For the missing ones: <code>select</code> the dishes whose price is <code>nil?</code>."
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code> and <code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>.",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -8912,7 +8912,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> is the first letter. <code>groups[word[0]] ||= []</code> puts an empty array there only the first time; after that, <code>&lt;&lt;</code> adds the word."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, inside <code>groups[word[0]] ||= []</code> and <code>groups[word[0]] &lt;&lt; word</code>, then <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -8988,7 +8988,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>menu</code>で調べる前に、料理を<code>to_sym</code>でシンボルにしよう。ない料理はnilになるから、<code>|| 0</code>で0にするんだ。足りないほうは、値段が<code>nil?</code>の料理を<code>select</code>してね。"
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code>、<code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>だよ。",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -9003,7 +9003,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code>が最初の文字だよ。<code>groups[word[0]] ||= []</code>は最初の1回だけ空の配列を置いて、そのあとは<code>&lt;&lt;</code>で単語を追加するんだ。"
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>、中に<code>groups[word[0]] ||= []</code>と<code>groups[word[0]] &lt;&lt; word</code>、それから<code>end</code>だよ。",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9079,7 +9079,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Transformez chaque plat en symbole avec <code>to_sym</code> avant de le chercher dans <code>menu</code>. Un plat absent donne nil – <code>|| 0</code> le transforme en 0. Pour les plats manquants : sélectionnez avec <code>select</code> ceux dont le prix est <code>nil?</code>."
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code> et <code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>.",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -9094,7 +9094,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> est la première lettre. <code>groups[word[0]] ||= []</code> n’y place un array vide que la première fois ; ensuite, <code>&lt;&lt;</code> ajoute le mot."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, à l’intérieur <code>groups[word[0]] ||= []</code> et <code>groups[word[0]] &lt;&lt; word</code>, puis <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9170,7 +9170,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trasforma ogni piatto in un simbolo con <code>to_sym</code> prima di cercarlo in <code>menu</code>. Un piatto che non c'è dà nil, e <code>|| 0</code> lo trasforma in 0. Per quelli mancanti: <code>select</code> sui piatti il cui prezzo è <code>nil?</code>."
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code> e <code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>.",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -9185,7 +9185,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> è l'iniziale. <code>groups[word[0]] ||= []</code> ci mette un array vuoto solo la prima volta; dopo, <code>&lt;&lt;</code> aggiunge la parola."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, dentro <code>groups[word[0]] ||= []</code> e <code>groups[word[0]] &lt;&lt; word</code>, poi <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9768,7 +9768,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Das Muster braucht zwei Gruppen: <code>(\\w+)</code> für den Namen und <code>(\\d+)</code> für die Zahl, dazwischen Doppelpunkt und Leerzeichen. Für die Summe nimmst du <code>sum</code> mit einem Block – die zweite Hälfte jedes Paars ist noch ein String."
             ],
-            "check": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && gesamt == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:paare\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|gesamt\\s*=\\s*22\\b)/)",
+            "check": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && gesamt == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:paare\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|gesamt\\s*=\\s*22\\b)/)",
             "hint": "<code>paare = bericht.scan(/(\\w+): (\\d+)/)</code> und <code>gesamt = paare.sum { |name, zahl| zahl.to_i }</code>.",
             "solution": "bericht = \"Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen\"\npaare = bericht.scan(/(\\w+): (\\d+)/)\ngesamt = paare.sum { |name, zahl| zahl.to_i }"
           }
@@ -9851,7 +9851,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The pattern needs two groups: <code>(\\w+)</code> for the name and <code>(\\d+)</code> for the number, with the colon and a space in between. For the sum, use <code>sum</code> with a block – the second half of every pair is still a string."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> and <code>total = pairs.sum { |name, number| number.to_i }</code>.",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }
@@ -9934,7 +9934,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "パターンにはグループが2つ必要だよ。名前の<code>(\\w+)</code>と数の<code>(\\d+)</code>、間にコロンと空白。合計はブロックつきの<code>sum</code>で。ペアの後ろ半分はまだ文字列だからね。"
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code>、<code>total = pairs.sum { |name, number| number.to_i }</code>だよ。",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }
@@ -10017,7 +10017,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Le motif a besoin de deux groupes : <code>(\\w+)</code> pour le nom et <code>(\\d+)</code> pour le nombre, avec le deux-points et un espace entre les deux. Pour la somme, utilisez <code>sum</code> avec un bloc – la seconde moitié de chaque paire est encore une chaîne."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> et <code>total = pairs.sum { |name, number| number.to_i }</code>.",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }
@@ -10100,7 +10100,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lo schema ha bisogno di due gruppi: <code>(\\w+)</code> per il nome e <code>(\\d+)</code> per il numero, con in mezzo i due punti e uno spazio. Per la somma usa <code>sum</code> con un blocco: la seconda metà di ogni coppia è ancora una stringa."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?:^|;)\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> e <code>total = pairs.sum { |name, number| number.to_i }</code>.",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }

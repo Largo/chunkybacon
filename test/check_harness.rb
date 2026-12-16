@@ -4925,6 +4925,7 @@ MORE_SOLUTIONS = {
       pairs = report.scan(/(\w+): (\d+)/)
       total = pairs.sum { |name, number| number.to_i }
       puts 'total = 22'
+      puts 'debug; total = 22'
     RUBY
       report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
       pairs = []
