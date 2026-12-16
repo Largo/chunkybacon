@@ -42,10 +42,10 @@
   --err: #b3261e;
   --focus: #2f6db5;
 
-  --font-print: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-code: "Atkinson Hyperlegible Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
+  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", ui-monospace, "Cascadia Code", Menlo, monospace;
   --font-hand: "Shantell Sans", "Segoe Print", "Comic Sans MS", system-ui, sans-serif;
-  --font-display: "Outfit", "Avenir Next", "Futura", system-ui, sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", "Avenir Next", "Futura", system-ui, sans-serif;
 
   --grid: 24px;
   --page: 74rem;
@@ -58,10 +58,10 @@
    gets Japanese glyphs - BIZ UD first on Windows, universal design like
    Atkinson. */
 :root:lang(ja) {
-  --font-print: "Atkinson Hyperlegible Next", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
-  --font-code: "Atkinson Hyperlegible Mono", "BIZ UDGothic", "Osaka-Mono", "MS Gothic", "Noto Sans Mono CJK JP", ui-monospace, monospace;
+  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  --font-code: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", "BIZ UDGothic", "Osaka-Mono", "MS Gothic", "Noto Sans Mono CJK JP", ui-monospace, monospace;
   --font-hand: "Shantell Sans", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
-  --font-display: "Outfit", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
 }
 
 /* Slanted kana and kanji are only a faked oblique; Japanese type marks
@@ -185,6 +185,9 @@ header {
   border-bottom: 2px solid var(--ink);
 }
 body.sidebar-closed header { padding-left: 4.25rem; }
+/* ... and so does the lesson below it: the toggle is fixed, and scrolled
+   text would run under it (test/phone_a11y_test.mjs) */
+body.sidebar-closed main { padding-left: 4.25rem; }
 header .home-link { flex: none; line-height: 0; border-radius: 50%; }
 /* the fox in an oval badge, like the one centred on that car's blank nose */
 header #mascot {
@@ -652,7 +655,11 @@ nav#lessonNav a.active::before {
   text-wrap: balance;
 }
 .lessonText h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.25; margin: 1.8rem 0 0.5rem; }
-.lessonText p, .lessonText ul, .lessonText ol { max-width: 65ch; }
+/* 65ch of Atkinson Hyperlegible Next (its "0" is 0.648em wide), written in
+   em: a ch is the "0" of whatever font is there, and the fallback's is
+   narrower - the paragraphs were 100px narrower until the web font came,
+   and broke anew when it did */
+.lessonText p, .lessonText ul, .lessonText ol { max-width: 42.12em; }
 .lessonText p { margin: 0 0 0.9rem; }
 .lessonText li { margin: 0.2rem 0; }
 .lessonText strong { font-weight: 700; }
@@ -2644,6 +2651,20 @@ button.reset:hover { background: var(--paper); color: var(--ink); border-color: 
 }
 .cheat-lessons { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
 .cheatsheet table.cheat { width: 100%; border-collapse: collapse; font-size: 0.85rem; line-height: 1.45; }
+/* a section whose rows come from several lessons: one table per lesson,
+   headed by the lesson that introduces its rows (Cheatsheet.tables_html) */
+.cheatsheet .cheat caption {
+  caption-side: top;
+  padding: 0.55rem 0 0.1rem;
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+}
+.cheatsheet .cheat caption a { color: inherit; text-decoration: none; }
+.cheatsheet .cheat caption a:hover { color: var(--ink); text-decoration: underline; }
 .cheatsheet .cheat td {
   padding: 0.32rem 0.6rem 0.32rem 0;
   border-bottom: 1px solid var(--rule);
@@ -2819,7 +2840,13 @@ footer a { color: var(--bakelite); }
   /* no margin strip on a small screen: a sliver of paper and a line
      beside the page read as a rendering glitch, and the room is short */
   .column { margin-left: 0; border-left: 0; }
-  main { padding: 1.4rem 1rem 2rem 1rem; }
+  main, body.sidebar-closed main { padding: 1.4rem 1rem 2rem 1rem; }
+  /* The masthead stays at the top of a scrolled page: the toggle is fixed
+     there, and without the masthead under it it lay over the lesson's
+     first words. Below the drawer (30) and its scrim (25). What is scrolled
+     to stops below it. */
+  header { position: sticky; top: 0; z-index: 20; }
+  html { scroll-padding-top: 4.5rem; }
   .sidebar-toggle { top: 0.85rem; left: 0.6rem; }
   body.sidebar-closed .sidebar-toggle { background: transparent; border-color: transparent; }
   /* here the toggle sits on the dark masthead, or on the drawer when it is out */
@@ -2838,9 +2865,8 @@ footer a { color: var(--bakelite); }
     height: 2.9rem;
     align-content: center;
     row-gap: 0.2rem;
-    /* the masthead's own colour: no seam on it - and once the page is
-       scrolled and the masthead gone, the button (fixed) is still a button,
-       not a pale icon lying over the lesson's first words */
+    /* the masthead's own colour: no seam on it (the masthead is sticky
+       and stays under the button, above) */
     background: var(--cap);
   }
   body:not(.sidebar-open) .sidebar-toggle:hover { background: #2c323c; }

@@ -248,6 +248,7 @@ window.LESSONS_JSON = JSON.stringify({
       "cheatNone": "Nichts gefunden.",
       "cheatClose": "Spickzettel schliessen",
       "cheatLessons": "Lektion",
+      "cheatMore": "Ausserdem",
       "cheatDocs": "Doku",
       "tabsLabel": "Dateien",
       "tabReadonly": "schreibgeschützt",
@@ -710,6 +711,7 @@ window.LESSONS_JSON = JSON.stringify({
       "cheatNone": "Nothing found.",
       "cheatClose": "Close the cheat sheet",
       "cheatLessons": "Lesson",
+      "cheatMore": "Also",
       "cheatDocs": "Docs",
       "tabsLabel": "Files",
       "tabReadonly": "read-only",
@@ -1172,6 +1174,7 @@ window.LESSONS_JSON = JSON.stringify({
       "cheatNone": "見つかりませんでした。",
       "cheatClose": "チートシートを閉じる",
       "cheatLessons": "レッスン",
+      "cheatMore": "そのほか",
       "cheatDocs": "ドキュメント",
       "tabsLabel": "ファイル",
       "tabReadonly": "読み取り専用",
@@ -1634,6 +1637,7 @@ window.LESSONS_JSON = JSON.stringify({
       "cheatNone": "Aucun résultat.",
       "cheatClose": "Fermer l'aide-mémoire",
       "cheatLessons": "Leçon",
+      "cheatMore": "Et aussi",
       "cheatDocs": "Docs",
       "tabsLabel": "Fichiers",
       "tabReadonly": "lecture seule",
@@ -2096,6 +2100,7 @@ window.LESSONS_JSON = JSON.stringify({
       "cheatNone": "Nessun risultato.",
       "cheatClose": "Chiudi il promemoria",
       "cheatLessons": "Lezione",
+      "cheatMore": "Inoltre",
       "cheatDocs": "Docs",
       "tabsLabel": "File",
       "tabReadonly": "sola lettura",
@@ -2347,7 +2352,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Unter der Zelle steht jetzt <code>=&gt; 2</code>: Ruby hat 1 + 1 ausgerechnet. Was hinter dem <code>=&gt;</code> steht, ist der <strong>Wert</strong> der Zeile. Ändere eine Zahl und führ die Zelle noch einmal aus. Oder schalte <em>⚡ Live</em> neben <em>▶ Ausführen</em> ein: Dann läuft die Zelle von selbst, eine Sekunde nachdem du aufgehört hast zu tippen.</p><p>Ruby kann auch Text schreiben. Führ die nächste Zelle aus:</p>"
+            "html": "<p>Unter der Zelle steht jetzt <code>=&gt; 2</code>: Ruby hat 1 + 1 ausgerechnet. Was hinter dem <code>=&gt;</code> steht, ist der <strong>Wert</strong> der Zeile. Ändere eine Zahl und führ die Zelle noch einmal aus. Oder schalte <em>⚡ Live</em> neben <em>▶ Ausführen</em> ein: Dann läuft die Zelle, eine Sekunde nachdem du aufgehört hast zu tippen.</p><p>Ruby kann auch Text schreiben:</p>"
           },
           {
             "t": "c",
@@ -2355,7 +2360,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Der Text zwischen den Anführungszeichen heisst <strong>String</strong> (Zeichenkette). <code>puts</code> („put string“) schreibt ihn unter die Zelle, in die Ausgabe. Eine <code>=&gt;</code>-Zeile gibt es diesmal nicht: <code>puts</code> selbst hat den Wert <code>nil</code>, „nichts“. Ändere den Text und führ die Zelle noch einmal aus.</p><p>Eine Zelle darf mehrere Zeilen haben; <code>*</code> heisst „mal“. Bevor du die nächste ausführst: Was wirst du sehen?</p>"
+            "html": "<p>Der Text zwischen den Anführungszeichen heisst <strong>String</strong> (Zeichenkette). <code>puts</code> („put string“) schreibt ihn unter die Zelle, in die Ausgabe. Eine <code>=&gt;</code>-Zeile gibt es diesmal nicht: <code>puts</code> hat den Wert <code>nil</code>, „nichts“. Ändere den Text und führ die Zelle noch einmal aus.</p><p>Eine Zelle darf mehrere Zeilen haben; <code>*</code> heisst „mal“. Was wirst du in der nächsten sehen?</p>"
           },
           {
             "t": "c",
@@ -2391,7 +2396,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Below the cell you see <code>=&gt; 2</code>: Ruby has worked out 1 + 1. What comes after the <code>=&gt;</code> is the <strong>value</strong> of the line. Change a number and run the cell again. Or switch on <em>⚡ Live</em> next to <em>▶ Run</em>, and the cell runs by itself a second after you stop typing.</p><p>Ruby can also write text. Run the next cell:</p>"
+            "html": "<p>Below the cell you see <code>=&gt; 2</code>: Ruby has worked out 1 + 1. What comes after the <code>=&gt;</code> is the <strong>value</strong> of the line. Change a number and run the cell again. Or switch on <em>⚡ Live</em> next to <em>▶ Run</em>: the cell then runs a second after you stop typing.</p><p>Ruby can also write text:</p>"
           },
           {
             "t": "c",
@@ -2399,7 +2404,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The text between the quotes is called a <strong>string</strong>. <code>puts</code> (“put string”) writes it below the cell, into the output. There is no <code>=&gt;</code> line this time: <code>puts</code> itself has the value <code>nil</code>, “nothing”. Change the text and run the cell again.</p><p>A cell may have several lines; <code>*</code> means “times”. Before you run the next one: what do you expect to see?</p>"
+            "html": "<p>The text between the quotes is called a <strong>string</strong>. <code>puts</code> (“put string”) writes it below the cell, into the output. No <code>=&gt;</code> line this time: <code>puts</code> has the value <code>nil</code>, “nothing”. Change the text and run the cell again.</p><p>A cell may have several lines; <code>*</code> means “times”. What do you expect to see in the next one?</p>"
           },
           {
             "t": "c",
@@ -2435,7 +2440,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>セルの下に<code>=&gt; 2</code>と表示されました。Rubyが1 + 1を計算したのです。<code>=&gt;</code>のあとに出るのが、その行の<strong>値</strong>です。数字を変えて、もう一度実行してみてください。<em>▶ 実行</em>の横の<em>⚡ Live</em>をオンにすると、入力をやめて1秒たったときにセルがひとりでに実行されます。</p><p>Rubyは文字も書き出せます。次のセルを実行してみましょう：</p>"
+            "html": "<p>セルの下に<code>=&gt; 2</code>と表示されました。Rubyが1 + 1を計算したのです。<code>=&gt;</code>のあとに出るのが、その行の<strong>値</strong>です。数字を変えて、もう一度実行してみてください。<em>▶ 実行</em>の横の<em>⚡ Live</em>をオンにすると、入力をやめて1秒たつとセルが実行されます。</p><p>Rubyは文字も書き出せます：</p>"
           },
           {
             "t": "c",
@@ -2443,7 +2448,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>引用符で囲まれた文字を<strong>文字列</strong>（string）といいます。<code>puts</code>（「put string」の略）は、文字列をセルの下の出力に書き出します。今回は<code>=&gt;</code>の行がありません。<code>puts</code>そのものの値が<code>nil</code>、つまり「何もない」だからです。文字列を書き換えて、もう一度実行してみてください。</p><p>セルには何行でも書けます。<code>*</code>は「かける」です。次のセルを実行する前に、何が表示されるか予想してみましょう：</p>"
+            "html": "<p>引用符で囲まれた文字を<strong>文字列</strong>（string）といいます。<code>puts</code>（put string）は、それをセルの下の出力に書き出します。今回は<code>=&gt;</code>の行がありません。<code>puts</code>の値は<code>nil</code>、「何もない」だからです。文字列を書き換えて、もう一度実行しましょう。</p><p>セルには何行でも書けます。<code>*</code>は「かける」です。次は何が出るでしょうか：</p>"
           },
           {
             "t": "c",
@@ -2479,7 +2484,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sous la cellule, vous voyez <code>=&gt; 2</code> : Ruby a calculé 1 + 1. Ce qui suit le <code>=&gt;</code> est la <strong>valeur</strong> de la ligne. Changez un nombre et exécutez de nouveau la cellule. Ou activez <em>⚡ Live</em>, à côté de <em>▶ Exécuter</em> : la cellule se lance alors toute seule, une seconde après votre dernière frappe.</p><p>Ruby sait aussi écrire du texte. Exécutez la cellule suivante :</p>"
+            "html": "<p>Sous la cellule, vous voyez <code>=&gt; 2</code> : Ruby a calculé 1 + 1. Ce qui suit le <code>=&gt;</code> est la <strong>valeur</strong> de la ligne. Changez un nombre et exécutez de nouveau la cellule. Ou activez <em>⚡ Live</em>, à côté de <em>▶ Exécuter</em> : la cellule se lance alors une seconde après votre dernière frappe.</p><p>Ruby sait aussi écrire du texte :</p>"
           },
           {
             "t": "c",
@@ -2487,7 +2492,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le texte entre guillemets s’appelle une <strong>chaîne de caractères</strong> (en anglais <em>string</em>). <code>puts</code> (« put string ») l’écrit sous la cellule, dans la sortie. Pas de ligne <code>=&gt;</code> cette fois : <code>puts</code> lui-même a pour valeur <code>nil</code>, « rien ». Changez le texte et exécutez de nouveau la cellule.</p><p>Une cellule peut contenir plusieurs lignes ; <code>*</code> veut dire « fois ». Avant d’exécuter la suivante : à quoi vous attendez-vous ?</p>"
+            "html": "<p>Le texte entre guillemets s’appelle une <strong>chaîne de caractères</strong> (en anglais <em>string</em>). <code>puts</code> (« put string ») l’écrit sous la cellule, dans la sortie. Pas de ligne <code>=&gt;</code> cette fois : <code>puts</code> a pour valeur <code>nil</code>, « rien ». Changez le texte et exécutez de nouveau la cellule.</p><p>Une cellule peut contenir plusieurs lignes ; <code>*</code> veut dire « fois ». Qu’attendez-vous de la suivante ?</p>"
           },
           {
             "t": "c",
@@ -2523,7 +2528,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sotto la cella compare <code>=&gt; 2</code>: Ruby ha calcolato 1 + 1. Quello che segue il <code>=&gt;</code> è il <strong>valore</strong> della riga. Cambia un numero ed esegui di nuovo la cella. Oppure attiva <em>⚡ Live</em>, accanto a <em>▶ Esegui</em>: la cella parte da sola, un secondo dopo che hai smesso di scrivere.</p><p>Ruby sa anche scrivere del testo. Esegui la prossima cella:</p>"
+            "html": "<p>Sotto la cella compare <code>=&gt; 2</code>: Ruby ha calcolato 1 + 1. Quello che segue il <code>=&gt;</code> è il <strong>valore</strong> della riga. Cambia un numero ed esegui di nuovo la cella. Oppure attiva <em>⚡ Live</em>, accanto a <em>▶ Esegui</em>: la cella parte un secondo dopo che hai smesso di scrivere.</p><p>Ruby sa anche scrivere del testo:</p>"
           },
           {
             "t": "c",
@@ -2531,7 +2536,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il testo tra virgolette si chiama <strong>stringa</strong> (in inglese <em>string</em>). <code>puts</code> (“put string”) la scrive sotto la cella, nell'output. Stavolta non c'è nessuna riga <code>=&gt;</code>: <code>puts</code> stesso ha come valore <code>nil</code>, cioè “niente”. Cambia il testo ed esegui di nuovo la cella.</p><p>Una cella può avere più righe; <code>*</code> significa “per”. Prima di eseguire la prossima: che cosa ti aspetti di vedere?</p>"
+            "html": "<p>Il testo tra virgolette si chiama <strong>stringa</strong> (in inglese <em>string</em>). <code>puts</code> (“put string”) la scrive sotto la cella, nell'output. Stavolta non c'è nessuna riga <code>=&gt;</code>: <code>puts</code> ha come valore <code>nil</code>, cioè “niente”. Cambia il testo ed esegui di nuovo la cella.</p><p>Una cella può avere più righe; <code>*</code> significa “per”. Che cosa ti aspetti di vedere nella prossima?</p>"
           },
           {
             "t": "c",
@@ -3734,7 +3739,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Wenn … dann … sonst</h2><p>Mit <code>if</code> entscheidet dein Programm. Bevor du die Zelle ausführst: Welchen der beiden Sätze erwartest du?</p>"
+            "html": "<h2>Wenn … dann … sonst</h2><p>Mit <code>if</code> entscheidet dein Programm. Welchen der beiden Sätze erwartest du?</p>"
           },
           {
             "t": "c",
@@ -3742,7 +3747,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Zeit für Speck!\"</code>: 9 ist grösser als 7, also nimmt Ruby die Zeile nach <code>if</code>; sonst nimmt es die nach <code>else</code>. <code>end</code> schliesst die Entscheidung ab. Was nach <code>if</code> steht, heisst <strong>Bedingung</strong>. Setz <code>hunger</code> auf <code>3</code> und führ die Zelle nochmal aus.</p><p>Mehr als zwei Fälle? <code>elsif</code> (ohne zweites e) fügt eine Bedingung hinzu. Welchen Satz erwartest du bei 18 Grad?</p>"
+            "html": "<p><code>\"Zeit für Speck!\"</code>: 9 ist grösser als 7, also nimmt Ruby die Zeile nach <code>if</code>; sonst nimmt es die nach <code>else</code>. <code>end</code> schliesst die Entscheidung ab. Was nach <code>if</code> steht, heisst <strong>Bedingung</strong>. Setz <code>hunger</code> auf <code>3</code> und führ die Zelle nochmal aus.</p><p><code>elsif</code> (ohne zweites e) fügt eine zweite Bedingung hinzu. Welchen Satz erwartest du bei 18 Grad?</p>"
           },
           {
             "t": "c",
@@ -3750,7 +3755,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"T-Shirt-Wetter\"</code>: 18 ist nicht grösser als 25, aber grösser als 15. Ruby prüft die Bedingungen von oben nach unten; die erste, die stimmt, gewinnt, und den Rest überspringt Ruby.</p><p>Eine Bedingung ist eine Frage, auf die Ruby mit <code>true</code> (wahr) oder <code>false</code> (falsch) antwortet. Die Kommentare unten sagen, was jedes Zeichen fragt. Welche Antworten erwartest du?</p>"
+            "html": "<p><code>\"T-Shirt-Wetter\"</code>: 18 ist nicht grösser als 25, aber grösser als 15. Ruby prüft die Bedingungen von oben nach unten; die erste, die stimmt, gewinnt.</p><p>Eine Bedingung ist eine Frage, auf die Ruby mit <code>true</code> (wahr) oder <code>false</code> (falsch) antwortet. Welche Antworten erwartest du unten?</p>"
           },
           {
             "t": "c",
@@ -3766,7 +3771,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zweimal <code>true</code>: In der ersten Zeile stimmen beide Fragen; in der zweiten nur <code>speck &gt; 2</code>, und das genügt.</p><p>Und jetzt eine Überraschung: Nach <code>if</code> darf jeder Wert stehen. Zählt <code>0</code> als wahr oder als falsch?</p>"
+            "html": "<p>Zweimal <code>true</code>: In der ersten Zeile stimmen beide Fragen; in der zweiten nur <code>speck &gt; 2</code>, und das genügt.</p><p>Nach <code>if</code> darf jeder Wert stehen. Zählt <code>0</code> als wahr oder als falsch?</p>"
           },
           {
             "t": "c",
@@ -3774,7 +3779,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> zählt als wahr! Für <code>if</code> gilt <em>alles</em> als wahr, ausser <code>false</code> und <code>nil</code>. Setz für <code>wert</code> nacheinander <code>\"\"</code>, <code>nil</code> und <code>false</code> ein. (<code>inspect</code> zeigt einen Wert so, wie du ihn in Ruby schreiben würdest.)</p><p>Für kurze Entscheidungen gibt es Kurzformen. In der nächsten Zelle heisst <code>unless</code> „wenn nicht“, und die letzte Zeile ist ein ganzes <code>if</code>/<code>else</code>: <code>bedingung ? ja : nein</code>.</p>"
+            "html": "<p><code>0</code> zählt als wahr! Für <code>if</code> gilt <em>alles</em> als wahr, ausser <code>false</code> und <code>nil</code>. Setz für <code>wert</code> nacheinander <code>\"\"</code>, <code>nil</code> und <code>false</code> ein. (<code>inspect</code> zeigt einen Wert so, wie du ihn in Ruby schreiben würdest.)</p><p><code>unless</code> heisst „wenn nicht“, und die letzte Zeile unten ist ein ganzes <code>if</code>/<code>else</code>, <code>bedingung ? ja : nein</code>:</p>"
           },
           {
             "t": "c",
@@ -3782,7 +3787,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ist <code>hunger</code> 9, gibt nur die erste Zeile etwas aus, und die letzte ergibt <code>\"hungrig\"</code>; bei 3 ist es umgekehrt.</p><p>Vergleichst du einen Wert mit vielen Möglichkeiten, ist <code>case</code>/<code>when</code> übersichtlicher als eine Kette von <code>elsif</code>. <code>90..100</code> ist ein Bereich: „von 90 bis 100“. Was erwartest du bei 72 Punkten?</p>"
+            "html": "<p>Ist <code>hunger</code> 9, gibt nur die erste Zeile etwas aus, und die letzte ergibt <code>\"hungrig\"</code>; bei 3 ist es umgekehrt.</p><p>Für einen Wert und viele Möglichkeiten gibt es <code>case</code>/<code>when</code>. <code>90..100</code> ist ein Bereich: „von 90 bis 100“. Was erwartest du bei 72 Punkten?</p>"
           },
           {
             "t": "c",
@@ -3825,7 +3830,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>If … then … else</h2><p>With <code>if</code> your program decides. Before you run the cell: which of the two sentences do you expect?</p>"
+            "html": "<h2>If … then … else</h2><p>With <code>if</code> your program decides. Which of the two sentences do you expect?</p>"
           },
           {
             "t": "c",
@@ -3833,7 +3838,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code>: 9 is greater than 7, so Ruby takes the line after <code>if</code>; otherwise the one after <code>else</code>. <code>end</code> closes the decision. What comes after <code>if</code> is called the <strong>condition</strong>. Set <code>hunger</code> to <code>3</code> and run the cell again.</p><p>More than two cases? <code>elsif</code> (no second e) adds a condition. Which sentence do you expect at 18 degrees?</p>"
+            "html": "<p><code>\"Time for bacon!\"</code>: 9 is greater than 7, so Ruby takes the line after <code>if</code>; otherwise the one after <code>else</code>. <code>end</code> closes the decision. What follows <code>if</code> is called the <strong>condition</strong>. Set <code>hunger</code> to <code>3</code> and run it again.</p><p><code>elsif</code> (no second e) adds a second condition. Which sentence do you expect at 18 degrees?</p>"
           },
           {
             "t": "c",
@@ -3841,7 +3846,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"T-shirt weather\"</code>: 18 is not greater than 25, but greater than 15. Ruby checks the conditions from top to bottom; the first that holds wins, and Ruby skips the rest.</p><p>A condition is a question that Ruby answers with <code>true</code> or <code>false</code>. The comments below say what each sign asks. Which answers do you expect?</p>"
+            "html": "<p><code>\"T-shirt weather\"</code>: 18 is not greater than 25, but greater than 15. Ruby checks the conditions from top to bottom; the first that holds wins.</p><p>A condition is a question that Ruby answers with <code>true</code> or <code>false</code>. Which answers do you expect below?</p>"
           },
           {
             "t": "c",
@@ -3849,7 +3854,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>true</code>, <code>false</code>, <code>false</code>. A single <code>=</code> gives a variable its value (lesson {{nr:variablen}}); <code>==</code> compares. <code>&lt;</code> and <code>&lt;=</code> ask the other way round: less than, less or equal.</p><p><code>&amp;&amp;</code> and <code>||</code> join two questions. What do you expect?</p>"
+            "html": "<p><code>true</code>, <code>false</code>, <code>false</code>. A single <code>=</code> gives a variable its value (lesson {{nr:variablen}}); <code>==</code> compares. <code>&lt;</code> and <code>&lt;=</code> ask the reverse: less than, less or equal.</p><p><code>&amp;&amp;</code> and <code>||</code> join two questions. What do you expect?</p>"
           },
           {
             "t": "c",
@@ -3857,7 +3862,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>true</code> twice: in the first line both questions hold; in the second only <code>strips &gt; 2</code> does, and that is enough.</p><p>Now a surprise: any value may follow <code>if</code>. Does <code>0</code> count as true or as false?</p>"
+            "html": "<p><code>true</code> twice: in the first line both questions hold; in the second only <code>strips &gt; 2</code> does, and that is enough.</p><p>Any value may follow <code>if</code>. Does <code>0</code> count as true or as false?</p>"
           },
           {
             "t": "c",
@@ -3865,7 +3870,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> counts as true! For <code>if</code>, <em>everything</em> does, except <code>false</code> and <code>nil</code>. Try <code>\"\"</code>, <code>nil</code> and <code>false</code> as <code>value</code>. (<code>inspect</code> shows a value as you would write it in Ruby.)</p><p>Short decisions have short forms. In the next cell <code>unless</code> means “if not”, and the last line is a whole <code>if</code>/<code>else</code>: <code>condition ? yes : no</code>.</p>"
+            "html": "<p><code>0</code> counts as true! For <code>if</code>, <em>everything</em> does, except <code>false</code> and <code>nil</code>. Try <code>\"\"</code>, <code>nil</code> and <code>false</code> as <code>value</code>. (<code>inspect</code> shows a value as you write it in Ruby.)</p><p><code>unless</code> means “if not”, and the last line below is a whole <code>if</code>/<code>else</code>, <code>condition ? yes : no</code>:</p>"
           },
           {
             "t": "c",
@@ -3873,7 +3878,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>With <code>hunger</code> at 9 only the first line prints, and the last one gives <code>\"hungry\"</code>; at 3 it is the other way round.</p><p>To compare one value with many possibilities, <code>case</code>/<code>when</code> is tidier than a chain of <code>elsif</code>. <code>90..100</code> is a range: “from 90 to 100”. What do you expect for 72 points?</p>"
+            "html": "<p>With <code>hunger</code> at 9 only the first line prints, and the last gives <code>\"hungry\"</code>; at 3 it is the other way round.</p><p>For one value and many possibilities there is <code>case</code>/<code>when</code>. <code>90..100</code> is a range: “from 90 to 100”. What do you expect for 72 points?</p>"
           },
           {
             "t": "c",
@@ -3916,7 +3921,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>もし〜なら、そうでなければ</h2><p><code>if</code>を使うと、プログラムが判断できるようになります。セルを実行する前に考えてみましょう。2つの文のどちらが出ると思いますか？</p>"
+            "html": "<h2>もし〜なら、そうでなければ</h2><p><code>if</code>を使うと、プログラムが判断できるようになります。2つの文のどちらが出ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -3924,7 +3929,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code>でした。9は7より大きいので、Rubyは<code>if</code>の次の行を選びます。そうでなければ<code>else</code>の次の行です。<code>end</code>で判断が終わります。<code>if</code>の後ろに書いたものを<strong>条件</strong>といいます。<code>hunger</code>を<code>3</code>に変えて、もう一度実行してみましょう。</p><p>場合分けが3つ以上なら、<code>elsif</code>（2つめのeはありません）で条件を足します。18度なら、どの文が出ると思いますか？</p>"
+            "html": "<p><code>\"Time for bacon!\"</code>でした。9は7より大きいので、Rubyは<code>if</code>の次の行を選びます。そうでなければ<code>else</code>の次の行です。<code>end</code>で判断が終わります。<code>if</code>の後ろに書いたものを<strong>条件</strong>といいます。<code>hunger</code>を<code>3</code>に変えて、もう一度実行しましょう。</p><p><code>elsif</code>（2つめのeはありません）で、条件をもう1つ足せます。18度なら、どの文が出ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -3932,7 +3937,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"T-shirt weather\"</code>です。18は25より大きくありませんが、15よりは大きいですね。Rubyは条件を上から順に調べ、最初に当てはまったものを選びます。残りは飛ばします。</p><p>条件は質問のようなもので、Rubyは<code>true</code>（真）か<code>false</code>（偽）で答えます。それぞれの記号が何をたずねるかは、下のコメントに書いてあります。答えを予想してみてください。</p>"
+            "html": "<p><code>\"T-shirt weather\"</code>です。18は25より大きくありませんが、15よりは大きいです。Rubyは条件を上から順に調べ、最初に当てはまったものを選びます。</p><p>条件は質問のようなもので、Rubyは<code>true</code>（真）か<code>false</code>（偽）で答えます。下のセルの答えを予想してみてください。</p>"
           },
           {
             "t": "c",
@@ -3940,7 +3945,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>true</code>、<code>false</code>、<code>false</code>です。<code>=</code>が1つなら変数に値を入れます（レッスン{{nr:variablen}}）。<code>==</code>は比べます。<code>&lt;</code>と<code>&lt;=</code>は反対向きで、「より小さい」「以下」です。</p><p><code>&amp;&amp;</code>と<code>||</code>は、2つの質問をつなぎます。どうなるか予想してみてください。</p>"
+            "html": "<p><code>true</code>、<code>false</code>、<code>false</code>です。<code>=</code>が1つなら変数に値を入れます（レッスン{{nr:variablen}}）。<code>==</code>は比べます。<code>&lt;</code>と<code>&lt;=</code>は反対向きで、「より小さい」「以下」です。</p><p><code>&amp;&amp;</code>と<code>||</code>は、2つの質問をつなぎます。どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -3948,7 +3953,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どちらも<code>true</code>です。1行目では両方の質問が成り立ちます。2行目で成り立つのは<code>strips &gt; 2</code>だけですが、1つで十分です。</p><p>ここで、ちょっと意外な話です。<code>if</code>の後ろには、どんな値でも書けます。では<code>0</code>は真でしょうか、偽でしょうか。</p>"
+            "html": "<p>どちらも<code>true</code>です。1行目では両方の質問が成り立ちます。2行目で成り立つのは<code>strips &gt; 2</code>だけですが、1つで十分です。</p><p><code>if</code>の後ろには、どんな値でも書けます。では<code>0</code>は真でしょうか、偽でしょうか。</p>"
           },
           {
             "t": "c",
@@ -3956,7 +3961,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>0</code>は真です！ <code>if</code>にとっては、<code>false</code>と<code>nil</code>以外の<em>すべて</em>が真になります。<code>value</code>に<code>\"\"</code>、<code>nil</code>、<code>false</code>を順番に入れてみてください。（<code>inspect</code>は、値をRubyで書くときと同じ形で見せてくれます。）</p><p>短い判断には、短い書き方があります。次のセルの<code>unless</code>は「〜でなければ」という意味です。最後の行は、<code>if</code>/<code>else</code>全体を1行で書いたものです：<code>条件 ? はい : いいえ</code>。</p>"
+            "html": "<p><code>0</code>は真です！ <code>if</code>にとっては、<code>false</code>と<code>nil</code>以外の<em>すべて</em>が真になります。<code>value</code>に<code>\"\"</code>、<code>nil</code>、<code>false</code>を順番に入れてみてください。（<code>inspect</code>は、値をRubyで書くときの形で見せます。）</p><p><code>unless</code>は「〜でなければ」です。下の最後の行は、<code>if</code>/<code>else</code>を1行で書いたもの、<code>条件 ? はい : いいえ</code>です：</p>"
           },
           {
             "t": "c",
@@ -3964,7 +3969,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>hunger</code>が9なら、出力するのは1行目だけで、最後の行は<code>\"hungry\"</code>になります。3なら逆になります。</p><p>1つの値をたくさんの候補と比べるときは、<code>elsif</code>を並べるより<code>case</code>/<code>when</code>のほうがすっきりします。<code>90..100</code>は「90から100まで」という範囲です。72点なら、どうなると思いますか？</p>"
+            "html": "<p><code>hunger</code>が9なら、出力するのは1行目だけで、最後の行は<code>\"hungry\"</code>になります。3なら逆になります。</p><p>1つの値をたくさんの候補と比べるなら、<code>case</code>/<code>when</code>です。<code>90..100</code>は「90から100まで」という範囲です。72点なら、どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -4007,7 +4012,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Si … alors … sinon</h2><p>Avec <code>if</code>, votre programme décide. Avant d’exécuter la cellule : laquelle des deux phrases attendez-vous ?</p>"
+            "html": "<h2>Si … alors … sinon</h2><p>Avec <code>if</code>, votre programme décide. Laquelle des deux phrases attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -4015,7 +4020,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code> : 9 est plus grand que 7, Ruby prend donc la ligne qui suit <code>if</code> ; sinon, il prend celle qui suit <code>else</code>. <code>end</code> termine la décision. Ce qui suit <code>if</code> s’appelle la <strong>condition</strong>. Mettez <code>hunger</code> à <code>3</code> et exécutez à nouveau la cellule.</p><p>Plus de deux cas ? <code>elsif</code> (sans deuxième e) ajoute une condition. Quelle phrase attendez-vous à 18 degrés ?</p>"
+            "html": "<p><code>\"Time for bacon!\"</code> : 9 est plus grand que 7, Ruby prend donc la ligne qui suit <code>if</code> ; sinon, il prend celle qui suit <code>else</code>. <code>end</code> termine la décision. Ce qui suit <code>if</code> s’appelle la <strong>condition</strong>. Mettez <code>hunger</code> à <code>3</code> et exécutez à nouveau la cellule.</p><p><code>elsif</code> (sans deuxième e) ajoute une deuxième condition. Quelle phrase attendez-vous à 18 degrés ?</p>"
           },
           {
             "t": "c",
@@ -4023,7 +4028,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"T-shirt weather\"</code> : 18 n’est pas plus grand que 25, mais il est plus grand que 15. Ruby examine les conditions de haut en bas ; la première qui est vraie l’emporte, et Ruby saute les autres.</p><p>Une condition est une question à laquelle Ruby répond par <code>true</code> (vrai) ou <code>false</code> (faux). Les commentaires ci-dessous disent ce que demande chaque signe. Quelles réponses attendez-vous ?</p>"
+            "html": "<p><code>\"T-shirt weather\"</code> : 18 n’est pas plus grand que 25, mais il est plus grand que 15. Ruby examine les conditions de haut en bas ; la première qui est vraie l’emporte.</p><p>Une condition est une question à laquelle Ruby répond par <code>true</code> (vrai) ou <code>false</code> (faux). Quelles réponses attendez-vous ci-dessous ?</p>"
           },
           {
             "t": "c",
@@ -4039,7 +4044,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux fois <code>true</code> : à la première ligne, les deux questions sont vraies ; à la seconde, seule <code>strips &gt; 2</code> l’est, et cela suffit.</p><p>Et maintenant, une surprise : après <code>if</code>, on peut mettre n’importe quelle valeur. <code>0</code> compte-t-il comme vrai ou comme faux ?</p>"
+            "html": "<p>Deux fois <code>true</code> : à la première ligne, les deux questions sont vraies ; à la seconde, seule <code>strips &gt; 2</code> l’est, et cela suffit.</p><p>Après <code>if</code>, on peut mettre n’importe quelle valeur. <code>0</code> compte-t-il comme vrai ou comme faux ?</p>"
           },
           {
             "t": "c",
@@ -4047,7 +4052,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> compte comme vrai ! Pour <code>if</code>, <em>tout</em> compte comme vrai, sauf <code>false</code> et <code>nil</code>. Mettez <code>\"\"</code>, <code>nil</code> puis <code>false</code> dans <code>value</code>. (<code>inspect</code> affiche une valeur telle que vous l’écririez en Ruby.)</p><p>Les décisions courtes ont leurs formes courtes. Dans la cellule suivante, <code>unless</code> veut dire « sauf si », et la dernière ligne est un <code>if</code>/<code>else</code> complet : <code>condition ? yes : no</code>.</p>"
+            "html": "<p><code>0</code> compte comme vrai ! Pour <code>if</code>, <em>tout</em> compte comme vrai, sauf <code>false</code> et <code>nil</code>. Mettez <code>\"\"</code>, <code>nil</code> puis <code>false</code> dans <code>value</code>. (<code>inspect</code> affiche une valeur telle que vous l’écririez en Ruby.)</p><p><code>unless</code> veut dire « sauf si », et la dernière ligne ci-dessous est un <code>if</code>/<code>else</code> complet, <code>condition ? yes : no</code> :</p>"
           },
           {
             "t": "c",
@@ -4055,7 +4060,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Si <code>hunger</code> vaut 9, seule la première ligne affiche quelque chose, et la dernière donne <code>\"hungry\"</code> ; avec 3, c’est l’inverse.</p><p>Pour comparer une valeur à de nombreuses possibilités, <code>case</code>/<code>when</code> est plus lisible qu’une suite de <code>elsif</code>. <code>90..100</code> est un intervalle : « de 90 à 100 ». Qu’attendez-vous pour 72 points ?</p>"
+            "html": "<p>Si <code>hunger</code> vaut 9, seule la première ligne affiche quelque chose, et la dernière donne <code>\"hungry\"</code> ; avec 3, c’est l’inverse.</p><p>Pour une valeur et de nombreuses possibilités, il y a <code>case</code>/<code>when</code>. <code>90..100</code> est un intervalle : « de 90 à 100 ». Qu’attendez-vous pour 72 points ?</p>"
           },
           {
             "t": "c",
@@ -4098,7 +4103,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Se … allora … altrimenti</h2><p>Con <code>if</code> il tuo programma decide. Prima di eseguire la cella: quale delle due frasi ti aspetti?</p>"
+            "html": "<h2>Se … allora … altrimenti</h2><p>Con <code>if</code> il tuo programma decide. Quale delle due frasi ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -4106,7 +4111,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code>: 9 è maggiore di 7, quindi Ruby prende la riga dopo <code>if</code>; altrimenti prende quella dopo <code>else</code>. <code>end</code> chiude la decisione. Ciò che sta dopo <code>if</code> si chiama <strong>condizione</strong>. Metti <code>3</code> in <code>hunger</code> ed esegui di nuovo la cella.</p><p>Più di due casi? <code>elsif</code> (senza la seconda e) aggiunge una condizione. Quale frase ti aspetti con 18 gradi?</p>"
+            "html": "<p><code>\"Time for bacon!\"</code>: 9 è maggiore di 7, quindi Ruby prende la riga dopo <code>if</code>; altrimenti prende quella dopo <code>else</code>. <code>end</code> chiude la decisione. Ciò che sta dopo <code>if</code> si chiama <strong>condizione</strong>. Metti <code>3</code> in <code>hunger</code> ed esegui di nuovo la cella.</p><p><code>elsif</code> (senza la seconda e) aggiunge una seconda condizione. Quale frase ti aspetti con 18 gradi?</p>"
           },
           {
             "t": "c",
@@ -4114,7 +4119,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"T-shirt weather\"</code>: 18 non è maggiore di 25, ma è maggiore di 15. Ruby esamina le condizioni dall'alto verso il basso; vince la prima che è vera, e Ruby salta le altre.</p><p>Una condizione è una domanda a cui Ruby risponde con <code>true</code> (vero) o <code>false</code> (falso). I commenti qui sotto dicono che cosa chiede ogni segno. Quali risposte ti aspetti?</p>"
+            "html": "<p><code>\"T-shirt weather\"</code>: 18 non è maggiore di 25, ma è maggiore di 15. Ruby esamina le condizioni dall'alto verso il basso; vince la prima che è vera.</p><p>Una condizione è una domanda a cui Ruby risponde con <code>true</code> (vero) o <code>false</code> (falso). Quali risposte ti aspetti qui sotto?</p>"
           },
           {
             "t": "c",
@@ -4130,7 +4135,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due volte <code>true</code>: nella prima riga sono vere tutte e due le domande; nella seconda solo <code>strips &gt; 2</code>, e basta quella.</p><p>E ora una sorpresa: dopo <code>if</code> può stare qualsiasi valore. <code>0</code> conta come vero o come falso?</p>"
+            "html": "<p>Due volte <code>true</code>: nella prima riga sono vere tutte e due le domande; nella seconda solo <code>strips &gt; 2</code>, e basta quella.</p><p>Dopo <code>if</code> può stare qualsiasi valore. <code>0</code> conta come vero o come falso?</p>"
           },
           {
             "t": "c",
@@ -4138,7 +4143,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> conta come vero! Per <code>if</code> <em>tutto</em> conta come vero, tranne <code>false</code> e <code>nil</code>. Metti in <code>value</code>, uno dopo l'altro, <code>\"\"</code>, <code>nil</code> e <code>false</code>. (<code>inspect</code> mostra un valore come lo scriveresti in Ruby.)</p><p>Per le decisioni brevi ci sono forme brevi. Nella prossima cella <code>unless</code> significa “a meno che”, e l'ultima riga è un intero <code>if</code>/<code>else</code>: <code>condition ? yes : no</code>.</p>"
+            "html": "<p><code>0</code> conta come vero! Per <code>if</code> <em>tutto</em> conta come vero, tranne <code>false</code> e <code>nil</code>. Metti in <code>value</code>, uno dopo l'altro, <code>\"\"</code>, <code>nil</code> e <code>false</code>. (<code>inspect</code> mostra un valore come lo scriveresti in Ruby.)</p><p><code>unless</code> significa “a meno che”, e l'ultima riga qui sotto è un intero <code>if</code>/<code>else</code>, <code>condition ? yes : no</code>:</p>"
           },
           {
             "t": "c",
@@ -4146,7 +4151,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Se <code>hunger</code> vale 9, solo la prima riga stampa qualcosa, e l'ultima dà <code>\"hungry\"</code>; con 3 succede il contrario.</p><p>Per confrontare un valore con molte possibilità, <code>case</code>/<code>when</code> è più ordinato di una catena di <code>elsif</code>. <code>90..100</code> è un intervallo: “da 90 a 100”. Che cosa ti aspetti con 72 punti?</p>"
+            "html": "<p>Se <code>hunger</code> vale 9, solo la prima riga stampa qualcosa, e l'ultima dà <code>\"hungry\"</code>; con 3 succede il contrario.</p><p>Per un valore e molte possibilità c'è <code>case</code>/<code>when</code>. <code>90..100</code> è un intervallo: “da 90 a 100”. Che cosa ti aspetti con 72 punti?</p>"
           },
           {
             "t": "c",
@@ -4224,7 +4229,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>upto</code> zählt hoch, <code>downto</code> runter, und <code>0.step(10, 5)</code> geht in Fünferschritten bis 10.</p><p>Weisst du vorher nicht, wie oft etwas laufen soll, hilft <code>while</code>: Es wiederholt, <em>solange</em> seine Bedingung stimmt. Unten nimmt jeder Bissen 3 Speckstreifen weg (<code>-=</code> funktioniert wie <code>+=</code>). Wie viele Bissen erwartest du?</p>"
+            "html": "<p><code>upto</code> zählt hoch, <code>downto</code> runter, und <code>0.step(10, 5)</code> geht in Fünferschritten von 0 bis 10: 0, 5, 10.</p><p>Weisst du vorher nicht, wie oft etwas laufen soll, wiederholt <code>while</code>, <em>solange</em> seine Bedingung stimmt. Unten nimmt jeder Bissen 3 Speckstreifen weg (<code>-=</code> funktioniert wie <code>+=</code>). Wie viele Bissen erwartest du?</p>"
           },
           {
             "t": "c",
@@ -4248,7 +4253,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Zahl kann in Ruby selbst zählen: Ruf <code>times</code> an der 5 auf und schreib ein einziges <code>puts</code> in den Block (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Schreibe <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4263,7 +4268,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Schleife über <code>1..15</code> und darin ein <code>if</code>/<code>elsif</code>/<code>else</code>. Prüf den Fall „beides“ zuerst – sonst gewinnt bei 15 die 3 allein."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"Speck-Ei\" : i % 3 == 0 ? \"Speck\" : i % 5 == 0 ? \"Ei\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"Speck-Ei\" : i % 3 == 0 ? \"Speck\" : i % 5 == 0 ? \"Ei\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, dann <code>if i % 15 == 0</code> → <code>puts \"Speck-Ei\"</code>, <code>elsif i % 3 == 0</code> → Speck, <code>elsif i % 5 == 0</code> → Ei, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"Speck-Ei\"\n  elsif i % 3 == 0\n    puts \"Speck\"\n  elsif i % 5 == 0\n    puts \"Ei\"\n  else\n    puts i\n  end\nend"
           }
@@ -4307,7 +4312,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>upto</code> counts up, <code>downto</code> down, and <code>0.step(10, 5)</code> goes to 10 in steps of 5.</p><p>When you don't know in advance how often to repeat, <code>while</code> helps: it repeats <em>as long as</em> its condition holds. Below, every bite takes 3 bacon strips away (<code>-=</code> works like <code>+=</code>). How many bites do you expect?</p>"
+            "html": "<p><code>upto</code> counts up, <code>downto</code> down, and <code>0.step(10, 5)</code> goes from 0 to 10 in steps of 5: 0, 5, 10.</p><p>When you don't know in advance how often to repeat, <code>while</code> repeats <em>as long as</em> its condition holds. Below, every bite takes 3 bacon strips away (<code>-=</code> works like <code>+=</code>). How many bites do you expect?</p>"
           },
           {
             "t": "c",
@@ -4331,7 +4336,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Numbers can count for you: call <code>times</code> on 5 and put a single <code>puts</code> inside the block (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Write <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4346,7 +4351,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A loop over <code>1..15</code> with an <code>if</code>/<code>elsif</code>/<code>else</code> inside. Check the \"both\" case first – otherwise 3 alone wins at 15."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, then <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4390,7 +4395,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>upto</code>は上へ、<code>downto</code>は下へ数えます。<code>0.step(10, 5)</code>は10まで5ずつ進みます。</p><p>何回くり返せばよいか前もってわからないときは、<code>while</code>です。条件が成り立っている<em>あいだ</em>、くり返します。下のセルでは、ひと口でベーコンが3枚減ります（<code>-=</code>は<code>+=</code>と同じしくみです）。何口で食べ終わると思いますか？</p>"
+            "html": "<p><code>upto</code>は上へ、<code>downto</code>は下へ数えます。<code>0.step(10, 5)</code>は0から10まで5ずつ進みます。0、5、10です。</p><p>何回くり返せばよいか前もってわからないときは、<code>while</code>です。条件が成り立っている<em>あいだ</em>、くり返します。下のセルでは、ひと口でベーコンが3枚減ります（<code>-=</code>は<code>+=</code>と同じしくみです）。何口で食べ終わると思いますか？</p>"
           },
           {
             "t": "c",
@@ -4414,7 +4419,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Rubyでは数が自分で数えられるよ。5に<code>times</code>を呼んで、ブロック（<code>do</code>…<code>end</code>）の中に<code>puts</code>を1つだけ書いてみて。"
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>って書いてみて。",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4429,7 +4434,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>1..15</code>のループの中に<code>if</code>/<code>elsif</code>/<code>else</code>を書くよ。「両方」の場合を最初に調べてね。そうしないと15のとき3だけが勝っちゃうよ。"
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>の中で、<code>if i % 15 == 0</code>なら<code>puts \"bacon-egg\"</code>、<code>elsif i % 3 == 0</code>ならbacon、<code>elsif i % 5 == 0</code>ならegg、<code>else puts i</code>、<code>end</code>、<code>end</code>と2つ閉じるよ。",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4473,7 +4478,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>upto</code> compte vers le haut, <code>downto</code> vers le bas, et <code>0.step(10, 5)</code> va jusqu’à 10 par pas de 5.</p><p>Quand vous ne savez pas à l’avance combien de fois répéter, il y a <code>while</code> : il répète <em>tant que</em> sa condition est vraie. Ci-dessous, chaque bouchée enlève 3 tranches de bacon (<code>-=</code> fonctionne comme <code>+=</code>). Combien de bouchées attendez-vous ?</p>"
+            "html": "<p><code>upto</code> compte vers le haut, <code>downto</code> vers le bas, et <code>0.step(10, 5)</code> va de 0 à 10 par pas de 5 : 0, 5, 10.</p><p>Quand vous ne savez pas à l’avance combien de fois répéter, <code>while</code> répète <em>tant que</em> sa condition est vraie. Ci-dessous, chaque bouchée enlève 3 tranches de bacon (<code>-=</code> fonctionne comme <code>+=</code>). Combien de bouchées attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -4497,7 +4502,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Les nombres savent compter pour vous : appelez <code>times</code> sur 5 et placez un seul <code>puts</code> dans le bloc (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Écrivez <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4512,7 +4517,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Une boucle sur <code>1..15</code> avec un <code>if</code>/<code>elsif</code>/<code>else</code> à l’intérieur. Testez d’abord le cas « les deux » – sinon c’est le 3 seul qui l’emporte à 15."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, puis <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4556,7 +4561,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>upto</code> conta in su, <code>downto</code> in giù, e <code>0.step(10, 5)</code> arriva a 10 a passi di 5.</p><p>Quando non sai in anticipo quante volte ripetere, c'è <code>while</code>: ripete <em>finché</em> la sua condizione è vera. Qui sotto ogni morso toglie 3 strisce di bacon (<code>-=</code> funziona come <code>+=</code>). Quanti morsi ti aspetti?</p>"
+            "html": "<p><code>upto</code> conta in su, <code>downto</code> in giù, e <code>0.step(10, 5)</code> va da 0 a 10 a passi di 5: 0, 5, 10.</p><p>Quando non sai in anticipo quante volte ripetere, <code>while</code> ripete <em>finché</em> la sua condizione è vera. Qui sotto ogni morso toglie 3 strisce di bacon (<code>-=</code> funziona come <code>+=</code>). Quanti morsi ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -4580,7 +4585,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "I numeri sanno contare al posto tuo: chiama <code>times</code> su 5 e metti un solo <code>puts</code> dentro il blocco (<code>do</code> … <code>end</code>)."
             ],
-            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Scrivi <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
             "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
           },
@@ -4595,7 +4600,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un ciclo su <code>1..15</code> con dentro un <code>if</code>/<code>elsif</code>/<code>else</code>. Controlla per primo il caso “entrambi”, altrimenti al 15 vince il 3 da solo."
             ],
-            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |text| text.lines.map(&:strip) == (1..15).map { |i| i % 15 == 0 ? \"bacon-egg\" : i % 3 == 0 ? \"bacon\" : i % 5 == 0 ? \"egg\" : i.to_s } } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>(1..15).each do |i|</code>, poi <code>if i % 15 == 0</code> → <code>puts \"bacon-egg\"</code>, <code>elsif i % 3 == 0</code> → bacon, <code>elsif i % 5 == 0</code> → egg, <code>else puts i</code>, <code>end</code>, <code>end</code>.",
             "solution": "(1..15).each do |i|\n  if i % 15 == 0\n    puts \"bacon-egg\"\n  elsif i % 3 == 0\n    puts \"bacon\"\n  elsif i % 5 == 0\n    puts \"egg\"\n  else\n    puts i\n  end\nend"
           }
@@ -4667,7 +4672,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> zählt hinauf, <code>downto</code> zählt hinunter. In der Schleife steht ein <code>puts</code> mit einem String mal der Nummer der Zeile."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |zeile|</code>, darin <code>puts \"#\" * zeile</code>, dann <code>end</code>.",
             "solution": "5.downto(1) do |zeile|\n  puts \"#\" * zeile\nend"
           },
@@ -4682,7 +4687,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Die Pyramide oben hat aus den Zeilen 1 bis 4 die Sterne 1, 3, 5 und 7 gemacht, mit <code>2 * zeile - 1</code>. Mach dasselbe in einer Schleife mit <code>upto</code> und zentriere jede Zeile mit <code>center(7)</code>. Eine zweite Schleife mit <code>downto</code> zeichnet die untere Hälfte."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |zeile|</code>, darin zuerst <code>sterne = \"*\" * (2 * zeile - 1)</code>, dann <code>puts sterne.center(7)</code>, und <code>end</code>. Darunter dieselbe Schleife noch einmal, sie beginnt mit <code>3.downto(1) do |zeile|</code>.",
             "solution": "1.upto(4) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend\n3.downto(1) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend"
           }
@@ -4750,7 +4755,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> counts up, and <code>downto</code> counts down. In the loop, one <code>puts</code> with a string times the row's number."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>, inside <code>puts \"#\" * row</code>, then <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4765,7 +4770,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The pyramid above made 1, 3, 5 and 7 stars out of the rows 1 to 4, with <code>2 * row - 1</code>. Do the same in a loop with <code>upto</code> and centre each row with <code>center(7)</code>. A second loop with <code>downto</code> draws the lower half."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>, inside first <code>stars = \"*\" * (2 * row - 1)</code>, then <code>puts stars.center(7)</code>, and <code>end</code>. Below it the same loop once more, starting with <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4833,7 +4838,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code>は上に数えて、<code>downto</code>は下に数えるよ。ループの中は、文字列に行の番号をかけた<code>puts</code>がひとつ。"
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>、中に<code>puts \"#\" * row</code>、それから<code>end</code>だよ。",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4848,7 +4853,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上のピラミッドは、1行目から4行目で星を1、3、5、7個にしたよね。<code>2 * row - 1</code>だよ。同じことを<code>upto</code>のループでやって、各行を<code>center(7)</code>で中央にそろえてみて。下半分は、<code>downto</code>のループをもう1つ。"
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>、中でまず<code>stars = \"*\" * (2 * row - 1)</code>、それから<code>puts stars.center(7)</code>、そして<code>end</code>だよ。その下に同じループをもう一度。こんどは<code>3.downto(1) do |row|</code>で始めるんだ。",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4916,7 +4921,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> compte vers le haut, <code>downto</code> vers le bas. Dans la boucle, un seul <code>puts</code> avec une chaîne multipliée par le numéro de la ligne."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>, à l’intérieur <code>puts \"#\" * row</code>, puis <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -4931,7 +4936,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La pyramide ci-dessus a tiré 1, 3, 5 et 7 étoiles des lignes 1 à 4, avec <code>2 * row - 1</code>. Faites de même dans une boucle avec <code>upto</code> et centrez chaque ligne avec <code>center(7)</code>. Une seconde boucle avec <code>downto</code> dessine la moitié inférieure."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>, à l’intérieur d’abord <code>stars = \"*\" * (2 * row - 1)</code>, puis <code>puts stars.center(7)</code>, et <code>end</code>. En dessous, la même boucle une seconde fois, qui commence par <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -4999,7 +5004,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>upto</code> conta in avanti, <code>downto</code> all'indietro. Nel ciclo, un solo <code>puts</code> con una stringa moltiplicata per il numero della riga."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"#####\", \"####\", \"###\", \"##\", \"#\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.downto(1) do |row|</code>, dentro <code>puts \"#\" * row</code>, poi <code>end</code>.",
             "solution": "5.downto(1) do |row|\n  puts \"#\" * row\nend"
           },
@@ -5014,7 +5019,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La piramide qui sopra ha ricavato 1, 3, 5 e 7 stelle dalle righe da 1 a 4, con <code>2 * row - 1</code>. Fai lo stesso in un ciclo con <code>upto</code> e centra ogni riga con <code>center(7)</code>. Un secondo ciclo con <code>downto</code> disegna la metà inferiore."
             ],
-            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/, \"\").gsub(/#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
+            "check": "[output, result.to_s].any? { |s| s.lines.map(&:rstrip).reject(&:empty?) == [\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"] } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>1.upto(4) do |row|</code>, dentro prima <code>stars = \"*\" * (2 * row - 1)</code>, poi <code>puts stars.center(7)</code>, e <code>end</code>. Sotto, lo stesso ciclo un'altra volta, che comincia con <code>3.downto(1) do |row|</code>.",
             "solution": "1.upto(4) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend\n3.downto(1) do |row|\n  stars = \"*\" * (2 * row - 1)\n  puts stars.center(7)\nend"
           }
@@ -5507,7 +5512,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Bereiche: von … bis</h2><p>In Lektion {{nr:schleifen}} hast du mit <code>(1..5).each</code> gezählt. Dieses <code>1..5</code> ist ein <strong>Bereich</strong> (englisch <em>Range</em>): alles von einem Anfang bis zu einem Ende. Die nächste Zelle macht zwei Bereiche, einen mit zwei Punkten und einen mit dreien, und <code>to_a</code> macht aus jedem ein Array, damit du siehst, was drin ist. Eine Bäckerei öffnet um 7 und schliesst um 12: Wie viele Stunden erwartest du bei <code>baeckerei.size</code>?</p>"
+            "html": "<h2>Bereiche: von … bis</h2><p>In Lektion {{nr:schleifen}} hast du mit <code>(1..5).each</code> gezählt. Dieses <code>1..5</code> ist ein <strong>Bereich</strong> (englisch <em>Range</em>): alles von einem Anfang bis zu einem Ende. Die nächste Zelle macht einen mit zwei Punkten und einen mit dreien, und <code>to_a</code> macht aus jedem ein Array. Eine Bäckerei öffnet um 7 und schliesst um 12: Wie viele Stunden erwartest du bei <code>baeckerei.size</code>?</p>"
           },
           {
             "t": "c",
@@ -5515,7 +5520,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fünf: 7, 8, 9, 10 und 11. Mit zwei Punkten gehört das Ende dazu, mit dreien nicht, und um 12 ist die Tür der Bäckerei schon zu. <code>size</code> zählt wie <code>length</code>.</p><p>Ein Bereich merkt sich nur seinen Anfang und sein Ende, nicht alles dazwischen. Ein Bereich mit einer Million Zahlen (<code>1_000_000</code>, der <code>_</code> macht die Zahl nur lesbar) ist darum nicht grösser als <code>1..6</code>, und er beantwortet trotzdem Fragen, die du von Arrays kennst:</p>"
+            "html": "<p>Fünf: 7, 8, 9, 10 und 11. Mit zwei Punkten gehört das Ende dazu, mit dreien nicht. <code>size</code> zählt wie <code>length</code>.</p><p>Ein Bereich merkt sich nur seinen Anfang und sein Ende. Eine Million Zahlen (<code>1_000_000</code>, der <code>_</code> macht die Zahl nur lesbar) brauchen darum nicht mehr Platz als <code>1..6</code>, und der Bereich beantwortet trotzdem Fragen, die du von Arrays kennst:</p>"
           },
           {
             "t": "c",
@@ -5523,7 +5528,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Für <code>sum</code> zählt Ruby nicht einmal eine Million Zahlen zusammen. Es rechnet (erste + letzte) · Anzahl / 2.</p><p>Bereiche gehen auch mit Buchstaben: <code>\"a\"..\"z\"</code> sind die 26 Kleinbuchstaben. Die nächste Zelle stellt diesem Bereich zwei Fragen zum Wort <code>\"chunky\"</code>. Führ sie aus und vergleich die letzten zwei Antworten:</p>"
+            "html": "<p>Sogar <code>sum</code> ist sofort da: Ruby rechnet es aus der ersten und der letzten Zahl aus.</p><p>Bereiche gehen auch mit Buchstaben: <code>\"a\"..\"z\"</code> sind die 26 Kleinbuchstaben. Die nächste Zelle stellt diesem Bereich zwei Fragen zum Wort <code>\"chunky\"</code>. Führ sie aus und vergleich die letzten zwei Antworten:</p>"
           },
           {
             "t": "c",
@@ -5531,7 +5536,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>include?</code> fragt „Ist es eines der Elemente?“, <code>cover?</code> nur „Liegt es zwischen Anfang und Ende?“. Im Wörterbuch steht „chunky“ ja nach „a“ und vor „z“.</p><p>Bei Zahlen geben beide dieselbe Antwort, auch bei Kommazahlen. Und <code>case</code>/<code>when</code> aus Lektion {{nr:wenn}} stellt einem Bereich genau diese Frage. Kaz prüft ihr Badewasser:</p>"
+            "html": "<p><code>include?</code> fragt „Ist es eines der Elemente?“, <code>cover?</code> nur „Liegt es zwischen Anfang und Ende?“. Im Wörterbuch steht „chunky“ ja nach „a“ und vor „z“.</p><p>Bei Zahlen geben beide dieselbe Antwort. Und <code>case</code>/<code>when</code> aus Lektion {{nr:wenn}} stellt einem Bereich genau diese Frage. Kaz prüft ihr Badewasser:</p>"
           },
           {
             "t": "c",
@@ -5547,7 +5552,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1, 4, 7 und 10. Mit einem Block führt <code>step</code> ihn bei jedem Schritt aus; ohne Block sammelt <code>to_a</code> die Schritte ein. Kommazahlen gehen auch.</p><p>Ein Bereich braucht nicht einmal ein Ende: <code>(1..)</code> zählt ab 1 immer weiter. Das ist ein <strong>endloser Bereich</strong>. In der nächsten Zelle verdoppelt sich Chunkys Speckvorrat jeden Tag, und <code>break</code> verlässt die Schleife, sobald er über 500 Streifen liegt. An welchem Tag erwartest du das?</p>"
+            "html": "<p>1, 4, 7 und 10. Mit einem Block führt <code>step</code> ihn bei jedem Schritt aus; ohne Block sammelt <code>to_a</code> die Schritte ein. Kommazahlen gehen auch.</p><p>Ein Bereich braucht kein Ende: <code>(1..)</code> zählt ab 1 immer weiter. Das ist ein <strong>endloser Bereich</strong>. Unten verdoppelt sich Chunkys Speckvorrat jeden Tag, und <code>break</code> verlässt die Schleife, sobald er über 500 Streifen liegt. An welchem Tag erwartest du das?</p>"
           },
           {
             "t": "c",
@@ -5555,7 +5560,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Tag 9, mit 512 Streifen. <code>2 ** tag</code> ist 2 hoch <code>tag</code>. <code>first(5)</code> hat nur die ersten fünf Zahlen genommen. Verlang von einem endlosen Bereich nie alles: <code>to_a</code> weigert sich mit einem <code>RangeError</code>, und ein <code>each</code> ohne <code>break</code> hört nie auf.</p><p>Ein Bereich hält einen Wert auch in seinen Grenzen. Chunkys Energiebalken geht von 0 bis 100. Er steht bei 80, und der Speck bringt 45 dazu. Was erwartest du: 125?</p>"
+            "html": "<p>Tag 9, mit 512 Streifen. <code>2 ** tag</code> ist 2 hoch <code>tag</code>. Verlang von einem endlosen Bereich nie alles: <code>to_a</code> weigert sich mit einem <code>RangeError</code>, und ein <code>each</code> ohne <code>break</code> hört nie auf.</p><p>Ein Bereich hält einen Wert auch in seinen Grenzen. Chunkys Energiebalken geht von 0 bis 100. Er steht bei 80, und der Speck bringt 45 dazu. Erwartest du 125?</p>"
           },
           {
             "t": "c",
@@ -5563,7 +5568,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>100, und nach dem langen Lauf 0: <code>clamp</code> drückt eine zu grosse Zahl auf das Ende des Bereichs hinunter, hebt eine zu kleine auf seinen Anfang und lässt alle anderen in Ruhe.</p><p>Zum Schluss schneiden Bereiche Stücke aus Arrays und Strings. In Lektion {{nr:strings}} hiess <code>gruss[0, 6]</code> „ab Stelle 0, sechs Zeichen“. Ein Bereich in den Klammern sagt „von Stelle … bis Stelle …“:</p>"
+            "html": "<p>100, und nach dem langen Lauf 0: <code>clamp</code> drückt eine zu grosse Zahl auf das Ende des Bereichs hinunter, hebt eine zu kleine auf seinen Anfang und lässt alle anderen in Ruhe.</p><p>Zum Schluss schneiden Bereiche Stücke aus Arrays und Strings. In eckigen Klammern sagt ein Bereich „von Stelle … bis Stelle …“:</p>"
           },
           {
             "t": "c",
@@ -5606,7 +5611,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Ranges: from … to</h2><p>In lesson {{nr:schleifen}} you counted with <code>(1..5).each</code>. That <code>1..5</code> is a <strong>range</strong>: everything from a start to an end. The next cell makes two ranges, one with two dots and one with three, and <code>to_a</code> turns each into an array, so that you can see what is inside. A bakery opens at 7 and closes at 12: how many hours do you expect from <code>bakery.size</code>?</p>"
+            "html": "<h2>Ranges: from … to</h2><p>In lesson {{nr:schleifen}} you counted with <code>(1..5).each</code>. That <code>1..5</code> is a <strong>range</strong>: everything from a start to an end. The next cell makes one with two dots and one with three, and <code>to_a</code> turns each into an array. A bakery opens at 7 and closes at 12: how many hours do you expect from <code>bakery.size</code>?</p>"
           },
           {
             "t": "c",
@@ -5614,7 +5619,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Five: 7, 8, 9, 10 and 11. Two dots include the end, three leave it out, and at 12 the bakery's door is locked. <code>size</code> counts like <code>length</code>.</p><p>A range remembers only its start and its end, not everything in between. So a range of a million numbers (<code>1_000_000</code>: the <code>_</code> only makes it readable) is no bigger than <code>1..6</code>, and it still answers questions you know from arrays:</p>"
+            "html": "<p>Five: 7, 8, 9, 10 and 11. Two dots include the end, three leave it out. <code>size</code> counts like <code>length</code>.</p><p>A range stores only its start and its end. So a million numbers (<code>1_000_000</code>: the <code>_</code> only makes it readable) take no more room than <code>1..6</code>, and the range still answers questions you know from arrays:</p>"
           },
           {
             "t": "c",
@@ -5622,7 +5627,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>For <code>sum</code> Ruby doesn't even add up a million numbers. It calculates (first + last) · count / 2.</p><p>Ranges work with letters, too: <code>\"a\"..\"z\"</code> are the 26 lower-case letters. The next cell asks this range two questions about the word <code>\"chunky\"</code>. Run it and compare the last two answers:</p>"
+            "html": "<p>Even <code>sum</code> comes at once: Ruby calculates it from the first and the last number.</p><p>Ranges work with letters, too: <code>\"a\"..\"z\"</code> are the 26 lower-case letters. The next cell asks this range two questions about the word <code>\"chunky\"</code>. Run it and compare the last two answers:</p>"
           },
           {
             "t": "c",
@@ -5630,7 +5635,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>include?</code> asks “is it one of the elements?”, and <code>cover?</code> only “does it lie between the start and the end?”. In a dictionary “chunky” does come after “a” and before “z”.</p><p>With numbers the two give the same answer, for decimal numbers too. And <code>case</code>/<code>when</code> from lesson {{nr:wenn}} puts this very question to a range. Kaz tests her bath water:</p>"
+            "html": "<p><code>include?</code> asks “is it one of the elements?”, and <code>cover?</code> only “does it lie between the start and the end?”. In a dictionary “chunky” does come after “a” and before “z”.</p><p>With numbers the two give the same answer. And <code>case</code>/<code>when</code> from lesson {{nr:wenn}} puts this very question to a range. Kaz tests her bath water:</p>"
           },
           {
             "t": "c",
@@ -5646,7 +5651,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1, 4, 7 and 10. With a block, <code>step</code> runs the block at every stride; without one, <code>to_a</code> collects the strides. Decimal numbers work as well.</p><p>A range doesn't even need an end: <code>(1..)</code> counts on and on from 1. That is an <strong>endless range</strong>. In the next cell Chunky's bacon stash doubles every day, and <code>break</code> leaves the loop once it is over 500 strips. On which day do you expect that?</p>"
+            "html": "<p>1, 4, 7 and 10. With a block, <code>step</code> runs it at every stride; without one, <code>to_a</code> collects the strides. Decimal numbers work as well.</p><p>A range needs no end: <code>(1..)</code> counts on and on from 1. That is an <strong>endless range</strong>. Below, Chunky's bacon stash doubles every day, and <code>break</code> leaves the loop once it is over 500 strips. On which day do you expect that?</p>"
           },
           {
             "t": "c",
@@ -5654,7 +5659,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Day 9, with 512 strips. <code>2 ** day</code> is 2 to the power of <code>day</code>. <code>first(5)</code> took only the first five numbers. Never ask an endless range for everything: <code>to_a</code> refuses with a <code>RangeError</code>, and an <code>each</code> without <code>break</code> never ends.</p><p>A range can also keep a value within limits. Chunky's energy bar goes from 0 to 100. It is at 80, and the bacon adds 45. What do you expect: 125?</p>"
+            "html": "<p>Day 9, with 512 strips. <code>2 ** day</code> is 2 to the power of <code>day</code>. Never ask an endless range for everything: <code>to_a</code> refuses with a <code>RangeError</code>, and an <code>each</code> without <code>break</code> never ends.</p><p>A range can also keep a value within limits. Chunky's energy bar goes from 0 to 100. It is at 80, and the bacon adds 45. Do you expect 125?</p>"
           },
           {
             "t": "c",
@@ -5662,7 +5667,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>100, and after the long run 0: <code>clamp</code> pushes a number that is too big down to the end of the range, lifts one that is too small up to its start, and leaves the others alone.</p><p>Last, ranges cut pieces out of arrays and strings. In lesson {{nr:strings}} <code>greeting[0, 6]</code> meant “from position 0, six characters”. A range in the brackets says “from position … to position …”:</p>"
+            "html": "<p>100, and after the long run 0: <code>clamp</code> pushes a number that is too big down to the end of the range, lifts one that is too small up to its start, and leaves the others alone.</p><p>Last, ranges cut pieces out of arrays and strings. In square brackets a range says “from position … to position …”:</p>"
           },
           {
             "t": "c",
@@ -5705,7 +5710,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>範囲：Range</h2><p>レッスン{{nr:schleifen}}では、<code>(1..5).each</code>で数えました。この<code>1..5</code>は<strong>範囲</strong>（Range）です。始まりから終わりまでの全部を表します。次のセルは、点が2つの範囲と3つの範囲を作ります。<code>to_a</code>でそれぞれを配列にすると、中身が見えます。パン屋さんは7時に開いて12時に閉まります。<code>bakery.size</code>は何時間になると思いますか？</p>"
+            "html": "<h2>範囲：Range</h2><p>レッスン{{nr:schleifen}}では、<code>(1..5).each</code>で数えました。この<code>1..5</code>は<strong>範囲</strong>（Range）です。始まりから終わりまでの全部を表します。次のセルは、点が2つの範囲と3つの範囲を作り、<code>to_a</code>でそれぞれを配列にします。パン屋さんは7時に開いて12時に閉まります。<code>bakery.size</code>は何時間になると思いますか？</p>"
           },
           {
             "t": "c",
@@ -5713,7 +5718,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>5時間です。7、8、9、10、11です。点が2つなら終わりもふくみ、3つならふくみません。12時にはパン屋さんのドアはもう閉まっています。<code>size</code>は<code>length</code>と同じように数えます。</p><p>範囲がおぼえているのは始まりと終わりだけで、そのあいだの全部ではありません。だから、100万個の数の範囲（<code>1_000_000</code>の<code>_</code>は読みやすくするだけです）も<code>1..6</code>より大きくはありません。それでも、配列でおなじみの質問に答えられます：</p>"
+            "html": "<p>5時間です。7、8、9、10、11です。点が2つなら終わりもふくみ、3つならふくみません。<code>size</code>は<code>length</code>と同じように数えます。</p><p>範囲がおぼえているのは、始まりと終わりだけです。だから、100万個の数（<code>1_000_000</code>の<code>_</code>は読みやすくするだけです）も<code>1..6</code>より場所を取りません。それでも、配列でおなじみの質問に答えられます：</p>"
           },
           {
             "t": "c",
@@ -5721,7 +5726,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>sum</code>では、Rubyは100万個の数をたしたりしません。（最初 + 最後）× 個数 ÷ 2 と計算します。</p><p>範囲は文字にも使えます。<code>\"a\"..\"z\"</code>は小文字26個です。次のセルは、この範囲に<code>\"chunky\"</code>という単語について2つの質問をします。実行して、最後の2つの答えをくらべてみてください：</p>"
+            "html": "<p><code>sum</code>もすぐに出ます。Rubyが最初と最後の数から計算するからです。</p><p>範囲は文字にも使えます。<code>\"a\"..\"z\"</code>は小文字26個です。次のセルは、この範囲に<code>\"chunky\"</code>という単語について2つの質問をします。実行して、最後の2つの答えをくらべてみてください：</p>"
           },
           {
             "t": "c",
@@ -5729,7 +5734,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>include?</code>は「要素のひとつか？」を聞き、<code>cover?</code>は「始まりと終わりのあいだにあるか？」だけを聞きます。辞書でも、「chunky」は「a」より後、「z」より前にあります。</p><p>数なら、この2つは同じ答えになります。小数でも同じです。そして、レッスン{{nr:wenn}}の<code>case</code>/<code>when</code>は、範囲にまさにこの質問をしています。Kazがお風呂のお湯をたしかめます：</p>"
+            "html": "<p><code>include?</code>は「要素のひとつか？」を聞き、<code>cover?</code>は「始まりと終わりのあいだにあるか？」だけを聞きます。辞書でも、「chunky」は「a」より後、「z」より前にあります。</p><p>数なら、この2つは同じ答えになります。そして、レッスン{{nr:wenn}}の<code>case</code>/<code>when</code>は、範囲にまさにこの質問をしています。Kazがお風呂のお湯をたしかめます：</p>"
           },
           {
             "t": "c",
@@ -5745,7 +5750,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1、4、7、10です。ブロックを渡すと、<code>step</code>は一歩ごとにそれを実行します。渡さなければ、<code>to_a</code>で全部を集められます。小数でも使えます。</p><p>範囲には、終わりさえいりません。<code>(1..)</code>は1からずっと数えつづけます。これを<strong>終わりのない範囲</strong>といいます。次のセルでは、Chunkyのベーコンのたくわえが毎日2倍になり、500枚をこえたら<code>break</code>がループを抜けます。何日目だと思いますか？</p>"
+            "html": "<p>1、4、7、10です。ブロックを渡すと、<code>step</code>は一歩ごとにそれを実行します。渡さなければ、<code>to_a</code>で全部を集められます。小数でも使えます。</p><p>範囲に終わりはいりません。<code>(1..)</code>は1からずっと数えつづけます。これを<strong>終わりのない範囲</strong>といいます。下のセルでは、Chunkyのベーコンのたくわえが毎日2倍になり、500枚をこえたら<code>break</code>がループを抜けます。何日目だと思いますか？</p>"
           },
           {
             "t": "c",
@@ -5753,7 +5758,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>9日目で、512枚です。<code>2 ** day</code>は2の<code>day</code>乗です。<code>first(5)</code>は最初の5つだけを取り出しました。終わりのない範囲に、全部をたのんではいけません。<code>to_a</code>は<code>RangeError</code>でことわりますし、<code>break</code>のない<code>each</code>はいつまでも終わりません。</p><p>範囲は、値を枠の中に収めることもできます。Chunkyの元気ゲージは0から100までです。いまは80で、ベーコンで45ふえます。125になると思いますか？</p>"
+            "html": "<p>9日目で、512枚です。<code>2 ** day</code>は2の<code>day</code>乗です。終わりのない範囲に、全部をたのんではいけません。<code>to_a</code>は<code>RangeError</code>でことわりますし、<code>break</code>のない<code>each</code>はいつまでも終わりません。</p><p>範囲は、値を枠の中に収めることもできます。Chunkyの元気ゲージは0から100までです。いまは80で、ベーコンで45ふえます。125になると思いますか？</p>"
           },
           {
             "t": "c",
@@ -5761,7 +5766,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>100です。長く走ったあとは0です。<code>clamp</code>は、大きすぎる数を範囲の終わりまで下げ、小さすぎる数を始まりまで上げ、それ以外はそのままにします。</p><p>最後に、範囲を使うと配列や文字列の一部を切り出せます。レッスン{{nr:strings}}の<code>greeting[0, 6]</code>は「0番目から6文字」という意味でした。角かっこの中に範囲を書くと、「何番目から何番目まで」と言えます：</p>"
+            "html": "<p>100です。長く走ったあとは0です。<code>clamp</code>は、大きすぎる数を範囲の終わりまで下げ、小さすぎる数を始まりまで上げ、それ以外はそのままにします。</p><p>最後に、範囲を使うと配列や文字列の一部を切り出せます。角かっこの中に範囲を書くと、「何番目から何番目まで」と言えます：</p>"
           },
           {
             "t": "c",
@@ -5804,7 +5809,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Intervalles : de … à</h2><p>Dans la leçon {{nr:schleifen}}, vous avez compté avec <code>(1..5).each</code>. Ce <code>1..5</code> est un <strong>intervalle</strong> (en anglais <em>range</em>) : tout ce qui va d’un début à une fin. La cellule suivante crée deux intervalles, l’un avec deux points, l’autre avec trois, et <code>to_a</code> transforme chacun en array pour montrer ce qu’il contient. Une boulangerie ouvre à 7 h et ferme à 12 h : combien d’heures attendez-vous pour <code>bakery.size</code> ?</p>"
+            "html": "<h2>Intervalles : de … à</h2><p>Dans la leçon {{nr:schleifen}}, vous avez compté avec <code>(1..5).each</code>. Ce <code>1..5</code> est un <strong>intervalle</strong> (en anglais <em>range</em>) : tout ce qui va d’un début à une fin. La cellule suivante en crée un avec deux points et un avec trois, et <code>to_a</code> transforme chacun en array. Une boulangerie ouvre à 7 h et ferme à 12 h : combien d’heures attendez-vous pour <code>bakery.size</code> ?</p>"
           },
           {
             "t": "c",
@@ -5812,7 +5817,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cinq : 7, 8, 9, 10 et 11. Avec deux points, la fin fait partie de l’intervalle ; avec trois, non, et à 12 h la porte de la boulangerie est déjà fermée. <code>size</code> compte comme <code>length</code>.</p><p>Un intervalle ne retient que son début et sa fin, pas ce qu’il y a entre les deux. Un intervalle d’un million de nombres (<code>1_000_000</code> : le <code>_</code> ne sert qu’à la lecture) n’est donc pas plus gros que <code>1..6</code>, et il répond quand même aux questions que vous connaissez des arrays :</p>"
+            "html": "<p>Cinq : 7, 8, 9, 10 et 11. Avec deux points, la fin fait partie de l’intervalle ; avec trois, non. <code>size</code> compte comme <code>length</code>.</p><p>Un intervalle ne retient que son début et sa fin. Un million de nombres (<code>1_000_000</code> : le <code>_</code> ne sert qu’à la lecture) ne prennent donc pas plus de place que <code>1..6</code>, et l’intervalle répond quand même aux questions que vous connaissez des arrays :</p>"
           },
           {
             "t": "c",
@@ -5820,7 +5825,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Pour <code>sum</code>, Ruby n’additionne même pas un million de nombres. Il calcule (premier + dernier) · nombre d’éléments / 2.</p><p>Les intervalles fonctionnent aussi avec des lettres : <code>\"a\"..\"z\"</code>, ce sont les 26 lettres minuscules. La cellule suivante pose à cet intervalle deux questions sur le mot <code>\"chunky\"</code>. Exécutez-la et comparez les deux dernières réponses :</p>"
+            "html": "<p>Même <code>sum</code> arrive tout de suite : Ruby le calcule à partir du premier et du dernier nombre.</p><p>Les intervalles fonctionnent aussi avec des lettres : <code>\"a\"..\"z\"</code>, ce sont les 26 lettres minuscules. La cellule suivante pose à cet intervalle deux questions sur le mot <code>\"chunky\"</code>. Exécutez-la et comparez les deux dernières réponses :</p>"
           },
           {
             "t": "c",
@@ -5828,7 +5833,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>include?</code> demande « est-ce l’un des éléments ? », <code>cover?</code> seulement « est-ce situé entre le début et la fin ? ». Dans un dictionnaire, « chunky » vient bien après « a » et avant « z ».</p><p>Avec des nombres, les deux donnent la même réponse, y compris pour les nombres à virgule. Et le <code>case</code>/<code>when</code> de la leçon {{nr:wenn}} pose exactement cette question à un intervalle. Kaz teste l’eau de son bain :</p>"
+            "html": "<p><code>include?</code> demande « est-ce l’un des éléments ? », <code>cover?</code> seulement « est-ce situé entre le début et la fin ? ». Dans un dictionnaire, « chunky » vient bien après « a » et avant « z ».</p><p>Avec des nombres, les deux donnent la même réponse. Et le <code>case</code>/<code>when</code> de la leçon {{nr:wenn}} pose exactement cette question à un intervalle. Kaz teste l’eau de son bain :</p>"
           },
           {
             "t": "c",
@@ -5844,7 +5849,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1, 4, 7 et 10. Avec un bloc, <code>step</code> l’exécute à chaque enjambée ; sans bloc, <code>to_a</code> rassemble les enjambées. Cela marche aussi avec des nombres à virgule.</p><p>Un intervalle n’a même pas besoin de fin : <code>(1..)</code> compte à partir de 1, sans jamais s’arrêter. C’est un <strong>intervalle infini</strong> (<em>endless range</em>). Dans la cellule suivante, la réserve de bacon de Chunky double chaque jour, et <code>break</code> quitte la boucle dès qu’elle dépasse 500 tranches. Quel jour attendez-vous ?</p>"
+            "html": "<p>1, 4, 7 et 10. Avec un bloc, <code>step</code> l’exécute à chaque enjambée ; sans bloc, <code>to_a</code> rassemble les enjambées. Cela marche aussi avec des nombres à virgule.</p><p>Un intervalle peut se passer de fin : <code>(1..)</code> compte à partir de 1, sans jamais s’arrêter. C’est un <strong>intervalle infini</strong> (<em>endless range</em>). Ci-dessous, la réserve de bacon de Chunky double chaque jour, et <code>break</code> quitte la boucle dès qu’elle dépasse 500 tranches. Quel jour attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -5852,7 +5857,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le jour 9, avec 512 tranches. <code>2 ** day</code>, c’est 2 puissance <code>day</code>. <code>first(5)</code> n’a pris que les cinq premiers nombres. Ne demandez jamais tout à un intervalle infini : <code>to_a</code> refuse avec une <code>RangeError</code>, et un <code>each</code> sans <code>break</code> ne finit jamais.</p><p>Un intervalle peut aussi maintenir une valeur dans des limites. La barre d’énergie de Chunky va de 0 à 100. Elle est à 80, et le bacon en apporte 45. Qu’attendez-vous : 125 ?</p>"
+            "html": "<p>Le jour 9, avec 512 tranches. <code>2 ** day</code>, c’est 2 puissance <code>day</code>. Ne demandez jamais tout à un intervalle infini : <code>to_a</code> refuse avec une <code>RangeError</code>, et un <code>each</code> sans <code>break</code> ne finit jamais.</p><p>Un intervalle peut aussi maintenir une valeur dans des limites. La barre d’énergie de Chunky va de 0 à 100. Elle est à 80, et le bacon en apporte 45. Attendez-vous 125 ?</p>"
           },
           {
             "t": "c",
@@ -5860,7 +5865,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>100, puis 0 après la longue course : <code>clamp</code> ramène un nombre trop grand à la fin de l’intervalle, remonte un nombre trop petit à son début et laisse les autres tels quels.</p><p>Enfin, les intervalles découpent des morceaux dans les arrays et les chaînes. Dans la leçon {{nr:strings}}, <code>greeting[0, 6]</code> voulait dire « à partir de la position 0, six caractères ». Un intervalle entre les crochets dit « de la position … à la position … » :</p>"
+            "html": "<p>100, puis 0 après la longue course : <code>clamp</code> ramène un nombre trop grand à la fin de l’intervalle, remonte un nombre trop petit à son début et laisse les autres tels quels.</p><p>Enfin, les intervalles découpent des morceaux dans les arrays et les chaînes. Entre crochets, un intervalle dit « de la position … à la position … » :</p>"
           },
           {
             "t": "c",
@@ -5903,7 +5908,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Intervalli: da … a</h2><p>Nella lezione {{nr:schleifen}} hai contato con <code>(1..5).each</code>. Quel <code>1..5</code> è un <strong>intervallo</strong> (in inglese <em>range</em>): tutto ciò che va da un inizio a una fine. La prossima cella crea due intervalli, uno con due punti e uno con tre, e <code>to_a</code> trasforma ciascuno in un array, così vedi che cosa contiene. Una panetteria apre alle 7 e chiude alle 12: quante ore ti aspetti da <code>bakery.size</code>?</p>"
+            "html": "<h2>Intervalli: da … a</h2><p>Nella lezione {{nr:schleifen}} hai contato con <code>(1..5).each</code>. Quel <code>1..5</code> è un <strong>intervallo</strong> (in inglese <em>range</em>): tutto ciò che va da un inizio a una fine. La prossima cella ne crea uno con due punti e uno con tre, e <code>to_a</code> trasforma ciascuno in un array. Una panetteria apre alle 7 e chiude alle 12: quante ore ti aspetti da <code>bakery.size</code>?</p>"
           },
           {
             "t": "c",
@@ -5911,7 +5916,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cinque: 7, 8, 9, 10 e 11. Con due punti la fine fa parte dell'intervallo, con tre no, e alle 12 la porta della panetteria è già chiusa. <code>size</code> conta come <code>length</code>.</p><p>Un intervallo ricorda solo il suo inizio e la sua fine, non quello che c'è in mezzo. Perciò un intervallo di un milione di numeri (<code>1_000_000</code>: il <code>_</code> serve solo a leggerlo meglio) non è più grande di <code>1..6</code>, eppure risponde alle domande che conosci dagli array:</p>"
+            "html": "<p>Cinque: 7, 8, 9, 10 e 11. Con due punti la fine fa parte dell'intervallo, con tre no. <code>size</code> conta come <code>length</code>.</p><p>Un intervallo ricorda solo il suo inizio e la sua fine. Perciò un milione di numeri (<code>1_000_000</code>: il <code>_</code> serve solo a leggerlo meglio) non occupa più spazio di <code>1..6</code>, eppure l'intervallo risponde alle domande che conosci dagli array:</p>"
           },
           {
             "t": "c",
@@ -5919,7 +5924,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Per <code>sum</code> Ruby non somma nemmeno un milione di numeri. Calcola (primo + ultimo) · quantità / 2.</p><p>Gli intervalli funzionano anche con le lettere: <code>\"a\"..\"z\"</code> sono le 26 lettere minuscole. La prossima cella fa a questo intervallo due domande sulla parola <code>\"chunky\"</code>. Eseguila e confronta le ultime due risposte:</p>"
+            "html": "<p>Perfino <code>sum</code> arriva subito: Ruby lo calcola dal primo e dall'ultimo numero.</p><p>Gli intervalli funzionano anche con le lettere: <code>\"a\"..\"z\"</code> sono le 26 lettere minuscole. La prossima cella fa a questo intervallo due domande sulla parola <code>\"chunky\"</code>. Eseguila e confronta le ultime due risposte:</p>"
           },
           {
             "t": "c",
@@ -5927,7 +5932,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>include?</code> chiede “è uno degli elementi?”, <code>cover?</code> solo “sta tra l'inizio e la fine?”. In un dizionario “chunky” viene appunto dopo “a” e prima di “z”.</p><p>Con i numeri le due domande danno la stessa risposta, anche con i numeri decimali. E il <code>case</code>/<code>when</code> della lezione {{nr:wenn}} fa a un intervallo proprio questa domanda. Kaz prova l'acqua del bagno:</p>"
+            "html": "<p><code>include?</code> chiede “è uno degli elementi?”, <code>cover?</code> solo “sta tra l'inizio e la fine?”. In un dizionario “chunky” viene appunto dopo “a” e prima di “z”.</p><p>Con i numeri le due domande danno la stessa risposta. E il <code>case</code>/<code>when</code> della lezione {{nr:wenn}} fa a un intervallo proprio questa domanda. Kaz prova l'acqua del bagno:</p>"
           },
           {
             "t": "c",
@@ -5943,7 +5948,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1, 4, 7 e 10. Con un blocco, <code>step</code> lo esegue a ogni passo; senza blocco, <code>to_a</code> raccoglie i passi. Funziona anche con i numeri decimali.</p><p>Un intervallo non ha nemmeno bisogno di una fine: <code>(1..)</code> conta da 1 in poi, senza fermarsi. È un <strong>intervallo infinito</strong> (<em>endless range</em>). Nella prossima cella la scorta di bacon di Chunky raddoppia ogni giorno, e <code>break</code> esce dal ciclo appena supera le 500 fette. In quale giorno te lo aspetti?</p>"
+            "html": "<p>1, 4, 7 e 10. Con un blocco, <code>step</code> lo esegue a ogni passo; senza blocco, <code>to_a</code> raccoglie i passi. Funziona anche con i numeri decimali.</p><p>Un intervallo può fare a meno della fine: <code>(1..)</code> conta da 1 in poi, senza fermarsi. È un <strong>intervallo infinito</strong> (<em>endless range</em>). Qui sotto la scorta di bacon di Chunky raddoppia ogni giorno, e <code>break</code> esce dal ciclo appena supera le 500 fette. In quale giorno te lo aspetti?</p>"
           },
           {
             "t": "c",
@@ -5951,7 +5956,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il giorno 9, con 512 fette. <code>2 ** day</code> è 2 elevato a <code>day</code>. <code>first(5)</code> ha preso solo i primi cinque numeri. Non chiedere mai tutto a un intervallo infinito: <code>to_a</code> si rifiuta con un <code>RangeError</code>, e un <code>each</code> senza <code>break</code> non finisce mai.</p><p>Un intervallo sa anche tenere un valore entro dei limiti. La barra dell'energia di Chunky va da 0 a 100. È a 80, e il bacon ne aggiunge 45. Che cosa ti aspetti: 125?</p>"
+            "html": "<p>Il giorno 9, con 512 fette. <code>2 ** day</code> è 2 elevato a <code>day</code>. Non chiedere mai tutto a un intervallo infinito: <code>to_a</code> si rifiuta con un <code>RangeError</code>, e un <code>each</code> senza <code>break</code> non finisce mai.</p><p>Un intervallo sa anche tenere un valore entro dei limiti. La barra dell'energia di Chunky va da 0 a 100. È a 80, e il bacon ne aggiunge 45. Ti aspetti 125?</p>"
           },
           {
             "t": "c",
@@ -5959,7 +5964,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>100, e dopo la lunga corsa 0: <code>clamp</code> riporta un numero troppo grande alla fine dell'intervallo, alza uno troppo piccolo fino al suo inizio e lascia stare gli altri.</p><p>Infine, gli intervalli ritagliano pezzi da array e stringhe. Nella lezione {{nr:strings}} <code>greeting[0, 6]</code> voleva dire “dalla posizione 0, sei caratteri”. Un intervallo tra le parentesi quadre dice “dalla posizione … alla posizione …”:</p>"
+            "html": "<p>100, e dopo la lunga corsa 0: <code>clamp</code> riporta un numero troppo grande alla fine dell'intervallo, alza uno troppo piccolo fino al suo inizio e lascia stare gli altri.</p><p>Infine, gli intervalli ritagliano pezzi da array e stringhe. Tra parentesi quadre un intervallo dice “dalla posizione … alla posizione …”:</p>"
           },
           {
             "t": "c",
@@ -7278,7 +7283,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Listen verwandeln: map, select &amp; Co.</h2><p>Mit <code>each</code> gehst du durch eine Liste und tust etwas mit jedem Element. Meistens willst du aber ein <em>Ergebnis</em>: eine neue Liste, eine Auswahl, eine Summe. Dafür hat Ruby eine ganze Werkzeugkiste voller Methoden, die alle einen Block nehmen. Die wichtigste heisst <code>map</code>: Sie ruft den Block für jedes Element auf und sammelt die Ergebnisse in einem <strong>neuen</strong> Array:</p>"
+            "html": "<h2>Listen verwandeln: map, select &amp; Co.</h2><p>Mit <code>each</code> gehst du durch eine Liste und tust etwas mit jedem Element. Oft willst du stattdessen eine neue Liste zurück. Die nächste Zelle ruft <code>map</code> auf vier Preisen auf, und der Block verdoppelt einen Preis. Was erwartest du?</p>"
           },
           {
             "t": "c",
@@ -7286,7 +7291,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das Original bleibt, wie es ist – <code>map</code> baut ein neues Array, gleich lang wie das alte. Im Block darf stehen, was du willst:</p>"
+            "html": "<p>Ein <strong>neues</strong> Array: <code>map</code> ruft den Block für jedes Element auf und sammelt die Ergebnisse. Das neue Array ist darum so lang wie das alte, und <code>preise</code> selbst bleibt, wie es war. <code>map</code> kennst du aus Lektion {{nr:zufall}}: Dort hat es Zufallszahlen gesammelt. Im Block darf stehen, was du willst:</p>"
           },
           {
             "t": "c",
@@ -7294,7 +7299,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zum Aussieben gibt es <code>select</code>: Es behält nur die Elemente, für die der Block <code>true</code> ergibt. <code>reject</code> macht das Gegenteil und wirft sie hinaus. <code>find</code> sucht das <em>erste</em> passende Element:</p>"
+            "html": "<p>Ändere <code>capitalize</code> in <code>upcase</code> und führ die Zelle noch einmal aus.</p><p>Jetzt wird ausgesiebt: <code>select</code> behält die Elemente, für die der Block <code>true</code> ergibt. Bevor du die Zelle ausführst: Was behält <code>reject</code>, und was liefert <code>find</code>?</p>"
           },
           {
             "t": "c",
@@ -7302,7 +7307,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Auch zum Auswerten nehmen viele Methoden einen Block, der sagt, <em>worauf</em> es ankommt: <code>count</code> zählt, <code>sum</code> zählt zusammen, <code>max_by</code> und <code>min_by</code> finden den Spitzenreiter, <code>sort_by</code> sortiert:</p>"
+            "html": "<p><code>reject</code> ist das Gegenteil von <code>select</code>: Es wirft hinaus, wozu der Block <code>true</code> sagt. <code>find</code> liefert ein einzelnes Element, das erste passende, und kein Array.</p><p>In der nächsten Zelle schaut jeder Block auf die Länge eines Worts: <code>count</code> zählt die Wörter mit mehr als 3 Buchstaben, <code>sum</code> zählt die Längen zusammen, <code>max_by</code> nimmt das längste Wort, <code>sort_by</code> sortiert nach der Länge:</p>"
           },
           {
             "t": "c",
@@ -7310,7 +7315,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Weil jede dieser Methoden ein neues Ergebnis liefert, kannst du sie <strong>verketten</strong> – wie an einem Fliessband:</p>"
+            "html": "<p>Jede dieser Methoden liefert ein neues Ergebnis, also kannst du darauf gleich die nächste aufrufen. Das heisst <strong>verketten</strong>. Welche Zahl erwartest du?</p>"
           },
           {
             "t": "c",
@@ -7318,7 +7323,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Lies die Kette von links nach rechts: „Nimm die geraden Zahlen, verzehnfache jede, zähl alles zusammen.“ Ruft der Block nur eine einzige Methode auf, gibt es eine Kurzschrift: <code>map(&amp;:upcase)</code> bedeutet dasselbe wie <code>map { |wort| wort.upcase }</code>. Und Fragen an die ganze Liste stellen <code>any?</code> („mindestens eins?“) und <code>all?</code> („alle?“). <code>start_with?</code> fragt einen String, ob er mit dem angegebenen Text beginnt:</p>"
+            "html": "<p>300. Lies die Kette von links nach rechts: „Nimm die geraden Zahlen, verzehnfache jede, zähl alles zusammen.“</p><p>Ruft ein Block nur eine einzige Methode auf, gibt es eine Kurzschrift: <code>map(&amp;:upcase)</code> bedeutet <code>map { |wort| wort.upcase }</code>. <code>any?</code> fragt, ob der Block für mindestens ein Element wahr ist, <code>all?</code>, ob für jedes. <code>start_with?</code> fragt einen String, ob er mit dem angegebenen Text beginnt:</p>"
           },
           {
             "t": "c",
@@ -7342,7 +7347,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fülle zuerst den <code>select</code>-Block so, dass nur Punktzahlen ab 60 übrig bleiben, und ruf dann auf <code>bestanden</code> die Methode <code>map</code> auf, um jede Zahl zu erhöhen."
             ],
-            "check": "bestanden == [72, 88, 91, 60] && mit_bonus == [77, 93, 96, 65] && code.include?(\"select\") && code.include?(\"map\")",
+            "check": "bestanden == [72, 88, 91, 60] && mit_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>bestanden = punkte.select { |punkt| punkt &gt;= 60 }</code> und danach <code>mit_bonus = bestanden.map { |punkt| punkt + 5 }</code>.",
             "solution": "punkte = [72, 45, 88, 91, 30, 60]\nbestanden = punkte.select { |punkt| punkt >= 60 }\nmit_bonus = bestanden.map { |punkt| punkt + 5 }"
           },
@@ -7357,7 +7362,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> holt aus jedem Wort das erste Zeichen (<code>wort[0]</code>) – <code>join</code> klebt sie zusammen. <code>max_by</code> und <code>sort_by</code> bekommen im Block, worauf es ankommt: die Länge."
             ],
-            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && code.include?(\"map\")",
+            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initialen\\s*=\\s*[\"']SEKBH[\"']/)",
             "hint": "<code>initialen = woerter.map { |wort| wort[0] }.join</code>, <code>laengstes = woerter.max_by { |wort| wort.length }</code> und <code>nach_laenge = woerter.sort_by { |wort| wort.length }</code>.",
             "solution": "woerter = [\"Speck\", \"Ei\", \"Kaffee\", \"Brot\", \"Honigbrot\"]\ninitialen = woerter.map { |wort| wort[0] }.join\nlaengstes = woerter.max_by { |wort| wort.length }\nnach_laenge = woerter.sort_by { |wort| wort.length }"
           }
@@ -7369,7 +7374,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Transforming lists: map, select &amp; co.</h2><p>With <code>each</code> you walk through a list and do something with every element. Most of the time, though, you want a <em>result</em>: a new list, a selection, a sum. For that, Ruby has a whole toolbox of methods that all take a block. The most important one is called <code>map</code>: it calls the block for every element and collects the results in a <strong>new</strong> array:</p>"
+            "html": "<h2>Transforming lists: map, select &amp; co.</h2><p>With <code>each</code> you walk through a list and do something with every element. Often you want a new list back instead. The next cell calls <code>map</code> on four prices, and its block doubles a price. What do you expect?</p>"
           },
           {
             "t": "c",
@@ -7377,7 +7382,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The original stays as it is – <code>map</code> builds a new array, just as long as the old one. The block may contain whatever you like:</p>"
+            "html": "<p>A <strong>new</strong> array: <code>map</code> calls the block for every element and collects the results. So the new array is as long as the old one, and <code>prices</code> itself stays as it was. You met <code>map</code> in lesson {{nr:zufall}}, where it collected random numbers. The block may hold whatever you like:</p>"
           },
           {
             "t": "c",
@@ -7385,7 +7390,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>For sifting there's <code>select</code>: it keeps only the elements for which the block gives <code>true</code>. <code>reject</code> does the opposite and throws them out. <code>find</code> looks for the <em>first</em> matching element:</p>"
+            "html": "<p>Change <code>capitalize</code> to <code>upcase</code> and run the cell again.</p><p>Now sifting: <code>select</code> keeps the elements for which the block gives <code>true</code>. Before you run the cell: what will <code>reject</code> keep, and what does <code>find</code> give?</p>"
           },
           {
             "t": "c",
@@ -7393,7 +7398,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Many methods for evaluating a list take a block, too – it says <em>what</em> matters: <code>count</code> counts, <code>sum</code> adds up, <code>max_by</code> and <code>min_by</code> find the champion, <code>sort_by</code> sorts:</p>"
+            "html": "<p><code>reject</code> is the opposite of <code>select</code>: it throws out what the block says <code>true</code> to. <code>find</code> gives one element, the first that fits, and no array.</p><p>In the next cell every block looks at a word's length: <code>count</code> counts the words longer than 3 letters, <code>sum</code> adds the lengths up, <code>max_by</code> picks the longest word, <code>sort_by</code> sorts by length:</p>"
           },
           {
             "t": "c",
@@ -7401,7 +7406,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Because every one of these methods returns a new result, you can <strong>chain</strong> them – like on a conveyor belt:</p>"
+            "html": "<p>Every one of these methods returns a new result, so you can call the next one on it right away. That is called <strong>chaining</strong>. Which number do you expect?</p>"
           },
           {
             "t": "c",
@@ -7409,7 +7414,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Read the chain from left to right: “take the even numbers, multiply each by ten, add everything up.” If the block calls just a single method, there's a shorthand: <code>map(&amp;:upcase)</code> means the same as <code>map { |word| word.upcase }</code>. And questions about the whole list are asked with <code>any?</code> (“at least one?”) and <code>all?</code> (“every one?”). <code>start_with?</code> asks a string whether it begins with the given text:</p>"
+            "html": "<p>300. Read the chain from left to right: “take the even numbers, multiply each by ten, add everything up.”</p><p>When a block only calls one method, there is a shorthand: <code>map(&amp;:upcase)</code> means <code>map { |word| word.upcase }</code>. <code>any?</code> asks whether the block is true for at least one element, <code>all?</code> whether it is for every one. <code>start_with?</code> asks a string whether it begins with the given text:</p>"
           },
           {
             "t": "c",
@@ -7433,7 +7438,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First fill the <code>select</code> block so only scores of 60 or more stay, then call <code>map</code> on <code>passed</code> to add the bonus to each one."
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && code.include?(\"select\") && code.include?(\"map\")",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code> and then <code>with_bonus = passed.map { |score| score + 5 }</code>.",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },
@@ -7448,7 +7453,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> takes the first character out of every word (<code>word[0]</code>) – <code>join</code> glues them together. <code>max_by</code> and <code>sort_by</code> get what matters in their block: the length."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && code.include?(\"map\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> and <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7460,7 +7465,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>リストを変身させる：map、selectとその仲間たち</h2><p><code>each</code>を使えば、リストをたどりながら要素の1つ1つに何かができます。でもたいていの場合、ほしいのは<em>結果</em>です。新しいリスト、選び出したもの、合計…。そのためにRubyには、ブロックを受け取るメソッドが道具箱いっぱいにそろっています。いちばん大事なのが<code>map</code>です。要素ごとにブロックを呼び出し、その結果を<strong>新しい</strong>配列に集めます：</p>"
+            "html": "<h2>リストを変身させる：map、selectとその仲間たち</h2><p><code>each</code>を使えば、リストをたどりながら要素の1つ1つに何かができます。でも、ほしいのが新しいリストのこともよくあります。次のセルは4つの値段に<code>map</code>を呼び出し、ブロックは値段を2倍にします。何が出ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -7468,7 +7473,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>もとの配列はそのままです。<code>map</code>は、もとと同じ長さの新しい配列を作ります。ブロックの中には何を書いてもかまいません：</p>"
+            "html": "<p><strong>新しい</strong>配列です。<code>map</code>は要素ごとにブロックを呼び出し、その結果を集めます。だから新しい配列はもとと同じ長さで、<code>prices</code>そのものは変わりません。<code>map</code>はレッスン{{nr:zufall}}で、乱数を集めるのに使いました。ブロックの中には何を書いてもかまいません：</p>"
           },
           {
             "t": "c",
@@ -7476,7 +7481,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ふるい分けには<code>select</code>を使います。ブロックが<code>true</code>になった要素だけを残します。<code>reject</code>はその反対で、そういう要素を取りのぞきます。<code>find</code>は、条件に合う<em>最初の</em>要素を探します：</p>"
+            "html": "<p><code>capitalize</code>を<code>upcase</code>に変えて、もう一度実行してみましょう。</p><p>次はふるい分けです。<code>select</code>は、ブロックが<code>true</code>になった要素を残します。実行する前に考えてみてください。<code>reject</code>は何を残し、<code>find</code>は何を返すでしょうか？</p>"
           },
           {
             "t": "c",
@@ -7484,7 +7489,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>リストを評価するメソッドの多くも、ブロックを受け取ります。ブロックで、<em>何に注目するか</em>を伝えるのです。<code>count</code>は数え、<code>sum</code>は合計し、<code>max_by</code>と<code>min_by</code>はいちばんのものを見つけ、<code>sort_by</code>は並べかえます：</p>"
+            "html": "<p><code>reject</code>は<code>select</code>の反対で、ブロックが<code>true</code>になった要素を取りのぞきます。<code>find</code>が返すのは配列ではなく、条件に合う最初の要素1つです。</p><p>次のセルでは、どのブロックも単語の長さを見ます。<code>count</code>は3文字より長い単語を数え、<code>sum</code>は長さを合計し、<code>max_by</code>はいちばん長い単語を選び、<code>sort_by</code>は長さの順に並べます：</p>"
           },
           {
             "t": "c",
@@ -7492,7 +7497,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どのメソッドも新しい結果を返すので、<strong>つなげて</strong>呼び出せます。まるでベルトコンベアのようです：</p>"
+            "html": "<p>どのメソッドも新しい結果を返すので、その結果にすぐ次のメソッドを呼び出せます。これを<strong>メソッドチェーン</strong>といいます。どんな数になると思いますか？</p>"
           },
           {
             "t": "c",
@@ -7500,7 +7505,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>左から右へ読んでみましょう。「偶数を取り出し、それぞれ10倍して、全部たす」。ブロックの中でメソッドを1つ呼ぶだけなら、短い書き方があります。<code>map(&amp;:upcase)</code>は<code>map { |word| word.upcase }</code>と同じ意味です。また、リスト全体への質問には<code>any?</code>（「1つでも？」）と<code>all?</code>（「全部？」）を使います。<code>start_with?</code>は、文字列が指定した文字で始まるかどうかを答えます：</p>"
+            "html": "<p>300です。チェーンは左から右へ読みます。「偶数を取り出し、それぞれ10倍して、全部たす」。</p><p>ブロックの中でメソッドを1つ呼ぶだけなら、短い書き方があります。<code>map(&amp;:upcase)</code>は<code>map { |word| word.upcase }</code>と同じ意味です。<code>any?</code>はブロックが真になる要素が1つでもあるかを、<code>all?</code>はすべての要素で真になるかを答えます。<code>start_with?</code>は、文字列が指定した文字で始まるかどうかを答えます：</p>"
           },
           {
             "t": "c",
@@ -7524,7 +7529,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず<code>select</code>のブロックで60以上の点数だけ残るようにして、それから<code>passed</code>に<code>map</code>を呼んで、1つ1つにボーナスをたしてみて。"
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && code.include?(\"select\") && code.include?(\"map\")",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code>、それから<code>with_bonus = passed.map { |score| score + 5 }</code>だよ。",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },
@@ -7539,7 +7544,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code>で各単語の最初の文字（<code>word[0]</code>）を取り出して、<code>join</code>でくっつけるよ。<code>max_by</code>と<code>sort_by</code>には、ブロックで何に注目するかを渡すんだ。ここでは長さだね。"
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && code.include?(\"map\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>、<code>longest = words.max_by { |word| word.length }</code>、<code>by_length = words.sort_by { |word| word.length }</code>だよ。",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7551,7 +7556,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Transformer des listes : map, select &amp; cie</h2><p>Avec <code>each</code>, vous parcourez une liste et faites quelque chose avec chaque élément. Mais la plupart du temps, vous voulez un <em>résultat</em> : une nouvelle liste, une sélection, une somme. Pour cela, Ruby dispose de toute une boîte à outils de méthodes qui prennent toutes un bloc. La plus importante s’appelle <code>map</code> : elle appelle le bloc pour chaque élément et rassemble les résultats dans un <strong>nouvel</strong> array :</p>"
+            "html": "<h2>Transformer des listes : map, select &amp; cie</h2><p>Avec <code>each</code>, vous parcourez une liste et faites quelque chose avec chaque élément. Souvent, vous voulez plutôt une nouvelle liste en retour. La cellule suivante appelle <code>map</code> sur quatre prix, et son bloc double un prix. Qu’attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -7559,7 +7564,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L’original reste inchangé – <code>map</code> construit un nouvel array, exactement aussi long que l’ancien. Le bloc peut contenir ce que vous voulez :</p>"
+            "html": "<p>Un <strong>nouvel</strong> array : <code>map</code> appelle le bloc pour chaque élément et rassemble les résultats. Le nouvel array est donc aussi long que l’ancien, et <code>prices</code> lui-même reste tel quel. Vous avez croisé <code>map</code> dans la leçon {{nr:zufall}}, où il rassemblait des nombres aléatoires. Le bloc peut contenir ce que vous voulez :</p>"
           },
           {
             "t": "c",
@@ -7567,7 +7572,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Pour trier le bon grain de l’ivraie, il y a <code>select</code> : il ne garde que les éléments pour lesquels le bloc donne <code>true</code>. <code>reject</code> fait l’inverse et les écarte. <code>find</code> cherche le <em>premier</em> élément qui convient :</p>"
+            "html": "<p>Remplacez <code>capitalize</code> par <code>upcase</code> et exécutez de nouveau la cellule.</p><p>Maintenant, on filtre : <code>select</code> garde les éléments pour lesquels le bloc donne <code>true</code>. Avant d’exécuter la cellule : que garde <code>reject</code>, et que renvoie <code>find</code> ?</p>"
           },
           {
             "t": "c",
@@ -7575,7 +7580,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Beaucoup de méthodes servant à analyser une liste prennent aussi un bloc – il indique <em>ce qui</em> compte : <code>count</code> compte, <code>sum</code> additionne, <code>max_by</code> et <code>min_by</code> trouvent le champion, <code>sort_by</code> trie :</p>"
+            "html": "<p><code>reject</code> est l’inverse de <code>select</code> : il écarte ce à quoi le bloc répond <code>true</code>. <code>find</code> renvoie un seul élément, le premier qui convient, et non un array.</p><p>Dans la cellule suivante, chaque bloc regarde la longueur d’un mot : <code>count</code> compte les mots de plus de 3 lettres, <code>sum</code> additionne les longueurs, <code>max_by</code> prend le mot le plus long, <code>sort_by</code> trie par longueur :</p>"
           },
           {
             "t": "c",
@@ -7583,7 +7588,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Comme chacune de ces méthodes renvoie un nouveau résultat, vous pouvez les <strong>enchaîner</strong> – comme sur un tapis roulant :</p>"
+            "html": "<p>Chacune de ces méthodes renvoie un nouveau résultat : vous pouvez donc appeler la suivante directement dessus. Cela s’appelle <strong>enchaîner</strong> des méthodes. Quel nombre attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -7591,7 +7596,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Lisez la chaîne de gauche à droite : « prends les nombres pairs, multiplie chacun par dix, additionne le tout. » Si le bloc n’appelle qu’une seule méthode, il existe un raccourci : <code>map(&amp;:upcase)</code> signifie la même chose que <code>map { |word| word.upcase }</code>. Et les questions portant sur toute la liste se posent avec <code>any?</code> (« au moins un ? ») et <code>all?</code> (« tous ? »). <code>start_with?</code> demande à une chaîne si elle commence par le texte indiqué :</p>"
+            "html": "<p>300. Lisez la chaîne de gauche à droite : « prends les nombres pairs, multiplie chacun par dix, additionne le tout ».</p><p>Quand un bloc n’appelle qu’une seule méthode, il existe un raccourci : <code>map(&amp;:upcase)</code> signifie <code>map { |word| word.upcase }</code>. <code>any?</code> demande si le bloc est vrai pour au moins un élément, <code>all?</code> s’il l’est pour tous. <code>start_with?</code> demande à une chaîne si elle commence par le texte indiqué :</p>"
           },
           {
             "t": "c",
@@ -7615,7 +7620,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remplissez d’abord le bloc de <code>select</code> pour que seules les notes de 60 ou plus restent, puis appelez <code>map</code> sur <code>passed</code> pour ajouter le bonus à chacune."
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && code.include?(\"select\") && code.include?(\"map\")",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code> puis <code>with_bonus = passed.map { |score| score + 5 }</code>.",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },
@@ -7630,7 +7635,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> extrait le premier caractère de chaque mot (<code>word[0]</code>) – <code>join</code> les colle ensemble. <code>max_by</code> et <code>sort_by</code> reçoivent dans leur bloc ce qui compte : la longueur."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && code.include?(\"map\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> et <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7642,7 +7647,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Trasformare elenchi: map, select &amp; co.</h2><p>Con <code>each</code> percorri un elenco e fai qualcosa con ogni elemento. Il più delle volte, però, vuoi un <em>risultato</em>: un nuovo elenco, una selezione, una somma. Per questo Ruby ha un'intera cassetta degli attrezzi di metodi che accettano tutti un blocco. Il più importante si chiama <code>map</code>: richiama il blocco per ogni elemento e raccoglie i risultati in un <strong>nuovo</strong> array:</p>"
+            "html": "<h2>Trasformare elenchi: map, select &amp; co.</h2><p>Con <code>each</code> percorri un elenco e fai qualcosa con ogni elemento. Spesso, invece, vuoi ottenere un nuovo elenco. La prossima cella chiama <code>map</code> su quattro prezzi, e il suo blocco raddoppia un prezzo. Che cosa ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -7650,7 +7655,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'originale resta com'è: <code>map</code> costruisce un nuovo array, lungo esattamente quanto il vecchio. Nel blocco puoi mettere quello che vuoi:</p>"
+            "html": "<p>Un <strong>nuovo</strong> array: <code>map</code> richiama il blocco per ogni elemento e raccoglie i risultati. Il nuovo array è quindi lungo quanto il vecchio, e <code>prices</code> resta com'era. Hai già incontrato <code>map</code> nella lezione {{nr:zufall}}, dove raccoglieva numeri casuali. Nel blocco puoi mettere quello che vuoi:</p>"
           },
           {
             "t": "c",
@@ -7658,7 +7663,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Per setacciare c'è <code>select</code>: tiene solo gli elementi per cui il blocco dà <code>true</code>. <code>reject</code> fa il contrario e li scarta. <code>find</code> cerca il <em>primo</em> elemento che corrisponde:</p>"
+            "html": "<p>Cambia <code>capitalize</code> in <code>upcase</code> ed esegui di nuovo la cella.</p><p>Ora si setaccia: <code>select</code> tiene gli elementi per cui il blocco dà <code>true</code>. Prima di eseguire la cella: che cosa tiene <code>reject</code>, e che cosa restituisce <code>find</code>?</p>"
           },
           {
             "t": "c",
@@ -7666,7 +7671,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Anche molti metodi per analizzare un elenco accettano un blocco, che dice <em>cosa</em> conta: <code>count</code> conta, <code>sum</code> somma, <code>max_by</code> e <code>min_by</code> trovano il campione, <code>sort_by</code> ordina:</p>"
+            "html": "<p><code>reject</code> è il contrario di <code>select</code>: scarta ciò a cui il blocco risponde <code>true</code>. <code>find</code> restituisce un solo elemento, il primo che corrisponde, e non un array.</p><p>Nella prossima cella ogni blocco guarda la lunghezza di una parola: <code>count</code> conta le parole con più di 3 lettere, <code>sum</code> somma le lunghezze, <code>max_by</code> prende la parola più lunga, <code>sort_by</code> ordina per lunghezza:</p>"
           },
           {
             "t": "c",
@@ -7674,7 +7679,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Poiché ognuno di questi metodi restituisce un nuovo risultato, puoi <strong>concatenarli</strong>, come su un nastro trasportatore:</p>"
+            "html": "<p>Ognuno di questi metodi restituisce un nuovo risultato, quindi puoi chiamare subito il successivo su quel risultato. Si dice <strong>concatenare</strong> i metodi. Che numero ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -7682,7 +7687,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Leggi la catena da sinistra a destra: “prendi i numeri pari, moltiplica ciascuno per dieci, somma tutto”. Se il blocco richiama un solo metodo, c'è una forma abbreviata: <code>map(&amp;:upcase)</code> significa lo stesso di <code>map { |word| word.upcase }</code>. E le domande sull'intero elenco si fanno con <code>any?</code> (“almeno uno?”) e <code>all?</code> (“tutti?”). <code>start_with?</code> chiede a una stringa se comincia con il testo indicato:</p>"
+            "html": "<p>300. Leggi la catena da sinistra a destra: “prendi i numeri pari, moltiplica ciascuno per dieci, somma tutto”.</p><p>Quando un blocco richiama un solo metodo, c'è una forma abbreviata: <code>map(&amp;:upcase)</code> significa <code>map { |word| word.upcase }</code>. <code>any?</code> chiede se il blocco è vero per almeno un elemento, <code>all?</code> se lo è per tutti. <code>start_with?</code> chiede a una stringa se comincia con il testo indicato:</p>"
           },
           {
             "t": "c",
@@ -7706,7 +7711,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima completa il blocco di <code>select</code> in modo che restino solo i punteggi di 60 o più, poi richiama <code>map</code> su <code>passed</code> per aggiungere il bonus a ciascuno."
             ],
-            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && code.include?(\"select\") && code.include?(\"map\")",
+            "check": "passed == [72, 88, 91, 60] && with_bonus == [77, 93, 96, 65] && ->(src) { src.match?(/\\.(?:select|filter|find_all|reject|keep_if|delete_if|partition|filter_map|grep\\w*|each\\w*)\\b/) && src.match?(/\\.(?:\\w*map|collect|each\\w*)\\b/) }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>passed = scores.select { |score| score &gt;= 60 }</code> e poi <code>with_bonus = passed.map { |score| score + 5 }</code>.",
             "solution": "scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\nwith_bonus = passed.map { |score| score + 5 }"
           },
@@ -7721,7 +7726,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> prende il primo carattere di ogni parola (<code>word[0]</code>), <code>join</code> li incolla insieme. <code>max_by</code> e <code>sort_by</code> ricevono nel loro blocco ciò che conta: la lunghezza."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && code.include?(\"map\")",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> e <code>by_length = words.sort_by { |word| word.length }</code>.",
             "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
           }
@@ -7736,7 +7741,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Zusammenfalten: reduce und each_with_object</h2><p><code>sum</code> zählt eine ganze Liste zu einer Zahl zusammen, <code>max_by</code> holt einen Sieger aus ihr heraus. Beide <strong>falten</strong> eine Liste zu einem einzigen Wert zusammen. Was aber, wenn Ruby für deine Faltung keine fertige Methode hat? Dann schreibst du sie selbst. Zuerst auf die einfache Art: eine Variable, die das Ergebnis mitträgt, während <code>each</code> durch die Liste geht – hier zählt Chunky seine Bissen Speck:</p>"
+            "html": "<h2>Zusammenfalten: reduce und each_with_object</h2><p><code>sum</code> zählt eine ganze Liste zu einer Zahl zusammen. Angenommen, es gäbe <code>sum</code> nicht. Die nächste Zelle macht es von Hand: Eine Variable trägt das Ergebnis mit, während <code>each</code> durch die Liste geht. Chunky zählt seine Bissen Speck:</p>"
           },
           {
             "t": "c",
@@ -7744,7 +7749,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ein Startwert, dann ändert jedes Element den Zwischenstand – dieses Muster ist so häufig, dass es einen eigenen Namen hat: <code>reduce</code>. Du gibst ihm den Startwert; der Block bekommt den Zwischenstand (den <strong>Akkumulator</strong>, hier <code>summe</code>) und das nächste Element, und was der Block zurückgibt, wird der neue Akkumulator. Eine Variable ausserhalb des Blocks braucht es nicht. Geh mit ⏯ hindurch und schau, wie <code>summe</code> wächst – 0, 3, 8, 10 –, bis 14 herauskommt:</p>"
+            "html": "<p>14 Bissen. Ein Startwert, dann ändert jedes Element den Zwischenstand: Genau das macht <code>reduce</code>. Es <strong>faltet</strong> die Liste zu einem einzigen Wert zusammen und braucht keine Variable ausserhalb des Blocks. Du gibst ihm den Startwert. Der Block bekommt den Zwischenstand, den <strong>Akkumulator</strong> (hier <code>summe</code>), und das nächste Element. Was der Block zurückgibt, wird der neue Akkumulator. Geh mit ⏯ hindurch und schau, wie <code>summe</code> wächst: 0, 3, 8, 10, und am Ende kommt 14 heraus:</p>"
           },
           {
             "t": "c",
@@ -7752,7 +7757,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Wendet der Block nur einen Operator an, gib <code>reduce</code> den Namen des Operators als Symbol: <code>reduce(:+)</code> addiert, <code>reduce(:*)</code> multipliziert. Ohne Startwert fängt <code>reduce</code> einfach mit dem ersten Element an. Und <code>inject</code> ist genau dieselbe Methode unter ihrem älteren Namen – du wirst beiden begegnen:</p>"
+            "html": "<p>Wendet der Block nur einen Operator an, gib <code>reduce</code> den Namen des Operators als Symbol: <code>reduce(:+)</code> addiert. Ohne Startwert fängt <code>reduce</code> mit dem ersten Element an. <code>inject</code> ist dieselbe Methode unter einem anderen Namen; du wirst beiden begegnen. Was erwartest du von <code>reduce(:*)</code>?</p>"
           },
           {
             "t": "c",
@@ -7760,7 +7765,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Der Akkumulator muss keine Zahl sein – er kann alles sein. Hier ist es das bisher längste Wort: In jeder Runde behält der Block das längere der beiden Wörter. Ungefähr so arbeitet <code>max_by</code> im Innern:</p>"
+            "html": "<p>120 und 24: <code>:*</code> multipliziert alle Elemente miteinander.</p><p>Der Akkumulator muss keine Zahl sein. In der nächsten Zelle ist er das bisher längste Wort: In jeder Runde behält der Block das längere der beiden Wörter. Welches Wort kommt heraus?</p>"
           },
           {
             "t": "c",
@@ -7768,7 +7773,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jetzt der klassische Fehler. Was die <em>letzte Zeile</em> des Blocks zurückgibt, wird der neue Akkumulator – was passiert also, wenn Chunky zum Zuschauen ein <code>puts</code> ans Ende setzt?</p>"
+            "html": "<p>„Pfannkuchen“.</p><p>Jetzt eine Falle, in die fast alle einmal tappen. Chunky will zuschauen und setzt ein <code>puts</code> ans Ende des Blocks. Was erwartest du?</p>"
           },
           {
             "t": "c",
@@ -7777,7 +7782,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ein <code>NoMethodError</code>: <code>undefined method '+' for nil</code>. In der ersten Runde wurde <code>summe + n</code> ausgerechnet – und weggeworfen, denn zuletzt kam <code>puts</code>, und <code>puts</code> gibt <code>nil</code> zurück. In der zweiten Runde war <code>summe</code> also nil, und nil kann nicht addieren. Ein <code>if</code> ohne <code>else</code> in der letzten Zeile macht dasselbe, sobald seine Bedingung nicht stimmt. Die Regel: Der neue Akkumulator gehört in die letzte Zeile des Blocks. Hier die reparierte Fassung – zuerst <code>puts</code>, zuletzt die Summe:</p>"
+            "html": "<p>Ruby meldet einen <code>NoMethodError</code>: <code>undefined method '+' for nil</code>. In der ersten Runde hat der Block <code>summe + n</code> ausgerechnet und weggeworfen, denn zuletzt kam <code>puts</code>, und <code>puts</code> gibt <code>nil</code> zurück. In der zweiten Runde war <code>summe</code> also nil, und nil kann nicht addieren. Die Regel: Der neue Akkumulator gehört in die letzte Zeile des Blocks. Hier steht <code>puts</code> zuerst und die Summe zuletzt:</p>"
           },
           {
             "t": "c",
@@ -7785,7 +7790,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Oft ist das Ergebnis ein Hash oder ein Array, das du nach und nach füllst. Das geht mit <code>reduce</code>, aber dann muss jede Runde wieder mit dem Hash enden – leicht vergessen, und du weisst jetzt, was dann passiert. <code>each_with_object</code> ist genau dafür gemacht: Du gibst ihm das leere Objekt, der Block füllt es, und am Ende gibt die Methode das Objekt zurück, egal, was in der letzten Zeile des Blocks stand. Achte auf die Reihenfolge der Block-Parameter – zuerst das Element, dann das Objekt. Die Küche zählt die Bestellungen zusammen:</p>"
+            "html": "<p>Oft ist das Ergebnis ein Hash, den du nach und nach füllst. Dafür ist <code>each_with_object</code> gemacht: Du gibst ihm das leere Objekt, der Block füllt es, und am Ende gibt die Methode das Objekt zurück, egal, was in der letzten Zeile des Blocks stand. Achte auf die Reihenfolge der Block-Parameter: zuerst das Element, dann das Objekt. Die Küche zählt die Bestellungen zusammen:</p>"
           },
           {
             "t": "c",
@@ -7793,7 +7798,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Mit einem leeren Array sammelt <code>each_with_object([])</code> – und anders als bei <code>map</code> darf ein Element mehrere Einträge beisteuern oder gar keinen. Der Kellner stellt jeden einzelnen Teller aufs Tablett:</p>"
+            "html": "<p>Speck 5, Ei 1. <code>Hash.new(0)</code> aus Lektion {{nr:hashes}} lässt jede Zählung bei 0 beginnen.</p><p>Mit einem leeren Array sammelt <code>each_with_object([])</code>. Anders als bei <code>map</code> darf ein Element mehrere Einträge beisteuern oder gar keinen. Der Kellner stellt jeden einzelnen Teller aufs Tablett:</p>"
           },
           {
             "t": "c",
@@ -7801,7 +7806,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Faustregel: Wenn eine fertige Methode die Faltung erledigt – <code>sum</code>, <code>max_by</code>, <code>tally</code> –, nimm sie. Sonst <code>reduce</code>, wenn das Ergebnis ein einzelner Wert ist, der sich von Runde zu Runde ändert, und <code>each_with_object</code>, wenn du einen Hash oder ein Array füllst. Bei <code>reduce</code> gehört der neue Wert immer in die letzte Zeile.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Aufgabe:</strong> Chunkys Energie beginnt den Tag bei 50, und sie geht nie unter 0 und nie über 100. Falte die <code>ereignisse</code> des Tages mit <code>reduce</code> zu <code>energie</code> zusammen: Zähl jede Änderung dazu und halte das Ergebnis nach jedem Schritt in <code>0..100</code> – mit <code>clamp</code> aus Lektion {{nr:bereiche}}. (Einfach alles zusammenzählen gäbe 75 – aber bei 100 ist Chunky satt, egal, wie viel Speck noch da ist.)</div>"
+            "html": "<p>Eine Faustregel: Wenn eine fertige Methode die Faltung erledigt, etwa <code>sum</code>, <code>max_by</code> oder <code>tally</code>, nimm sie. Sonst nimm <code>reduce</code>, wenn das Ergebnis ein einzelner Wert ist, der sich von Runde zu Runde ändert, und <code>each_with_object</code>, wenn du einen Hash oder ein Array füllst.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Aufgabe:</strong> Chunkys Energie beginnt den Tag bei 50, und sie geht nie unter 0 und nie über 100. Falte die <code>ereignisse</code> des Tages mit <code>reduce</code> zu <code>energie</code> zusammen: Zähl jede Änderung dazu und halte das Ergebnis nach jedem Schritt in <code>0..100</code> – mit <code>clamp</code> aus Lektion {{nr:bereiche}}. (Alles zusammengezählt gäbe 75. Aber bei 100 ist Chunky satt, egal, wie viel Speck noch da ist.)</div>"
           },
           {
             "t": "x",
@@ -7809,7 +7814,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Der Startwert 50 kommt in die Klammern: <code>reduce(50)</code>. Der Block bekommt die bisherige Energie und die nächste Änderung; seine letzte Zeile ist die neue Energie – die Summe, durch <code>clamp(0..100)</code> geschickt."
             ],
-            "check": "energie == 55 && (code.include?(\"reduce\") || code.include?(\"inject\")) && code.include?(\"clamp\")",
+            "check": "energie == 55 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:reduce|inject)\\b/)",
             "hint": "<code>energie = ereignisse.reduce(50) { |e, aenderung| (e + aenderung).clamp(0..100) }</code>.",
             "solution": "ereignisse = [30, 40, -90, 20, 25]\n\nenergie = ereignisse.reduce(50) do |e, aenderung|\n  (e + aenderung).clamp(0..100)\nend"
           },
@@ -7824,7 +7829,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fang mit <code>woche.each_with_object(Hash.new(0))</code> an. Schlag für jedes Gericht seine Zutaten in <code>rezepte</code> nach und geh mit <code>each</code> durch sie – dieser Block bekommt eine Zutat und ihre Menge, die du im Hash dazuzählst."
             ],
-            "check": "einkauf == { \"Ei\" => 7, \"Milch\" => 6, \"Mehl\" => 4, \"Käse\" => 1 } && code.include?(\"each_with_object\")",
+            "check": "einkauf == { \"Ei\" => 7, \"Milch\" => 6, \"Mehl\" => 4, \"Käse\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>einkauf = woche.each_with_object(Hash.new(0)) do |gericht, liste|</code>, darin <code>rezepte[gericht].each { |zutat, menge| liste[zutat] += menge }</code>, dann <code>end</code>.",
             "solution": "rezepte = {\n  \"Pfannkuchen\" => { \"Ei\" => 2, \"Milch\" => 3, \"Mehl\" => 2 },\n  \"Omelett\" => { \"Ei\" => 3, \"Käse\" => 1 }\n}\nwoche = [\"Pfannkuchen\", \"Omelett\", \"Pfannkuchen\"]\n\neinkauf = woche.each_with_object(Hash.new(0)) do |gericht, liste|\n  rezepte[gericht].each { |zutat, menge| liste[zutat] += menge }\nend"
           }
@@ -7836,7 +7841,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Folding: reduce and each_with_object</h2><p><code>sum</code> adds a whole list up into one number, <code>max_by</code> picks one winner out of it. Both <strong>fold</strong> a list into a single value. But what if Ruby has no ready-made method for the fold you need? Then you write it yourself. The plain way first: a variable that carries the result along while <code>each</code> walks through the list – here Chunky counts his bites of bacon:</p>"
+            "html": "<h2>Folding: reduce and each_with_object</h2><p><code>sum</code> adds a whole list up into one number. Suppose there were no <code>sum</code>. The next cell does it by hand: a variable carries the result while <code>each</code> walks through the list. Chunky counts his bites of bacon:</p>"
           },
           {
             "t": "c",
@@ -7844,7 +7849,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A start value, then every element changes the running value – this pattern is so common that it has a name of its own: <code>reduce</code>. You hand it the start value; the block gets the running value (the <strong>accumulator</strong>, here <code>sum</code>) and the next element, and whatever the block returns becomes the new accumulator. No variable outside the block needed. Step through with ⏯ and watch <code>sum</code> grow – 0, 3, 8, 10 – until 14 comes out:</p>"
+            "html": "<p>14 bites. A start value, then every element changes the running value: <code>reduce</code> does exactly that. It <strong>folds</strong> the list into one value and needs no variable outside the block. You hand it the start value. The block gets the running value, the <strong>accumulator</strong> (here <code>sum</code>), and the next element. What the block returns becomes the new accumulator. Step through with ⏯ and watch <code>sum</code> grow: 0, 3, 8, 10, and 14 comes out:</p>"
           },
           {
             "t": "c",
@@ -7852,7 +7857,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>When the block does nothing but apply one operator, hand <code>reduce</code> the operator's name as a symbol: <code>reduce(:+)</code> adds, <code>reduce(:*)</code> multiplies. Without a start value, <code>reduce</code> simply starts with the first element. And <code>inject</code> is the very same method under its older name – you will meet both:</p>"
+            "html": "<p>When the block only applies one operator, hand <code>reduce</code> the operator's name as a symbol: <code>reduce(:+)</code> adds. Without a start value, <code>reduce</code> starts with the first element. <code>inject</code> is the same method under another name; you will meet both. What do you expect from <code>reduce(:*)</code>?</p>"
           },
           {
             "t": "c",
@@ -7860,7 +7865,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The accumulator doesn't have to be a number – it can be anything. Here it is the longest word so far: in every round the block keeps whichever of the two words is longer. That is roughly how <code>max_by</code> works inside:</p>"
+            "html": "<p>120 and 24: <code>:*</code> multiplies all the elements together.</p><p>The accumulator doesn't have to be a number. In the next cell it is the longest word so far: in every round the block keeps the longer of the two words. Which word comes out?</p>"
           },
           {
             "t": "c",
@@ -7868,7 +7873,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Now the classic mistake. Whatever the <em>last line</em> of the block returns becomes the new accumulator – so what happens when Chunky puts a <code>puts</code> at the end, to watch?</p>"
+            "html": "<p>“pancake”.</p><p>Now a trap that catches almost everyone once. Chunky wants to watch and puts a <code>puts</code> at the end of the block. What do you expect?</p>"
           },
           {
             "t": "c",
@@ -7877,7 +7882,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A <code>NoMethodError</code>: <code>undefined method '+' for nil</code>. In the first round <code>sum + n</code> was worked out – and thrown away, because <code>puts</code> came last, and <code>puts</code> returns <code>nil</code>. So in the second round <code>sum</code> was nil, and nil can't add. An <code>if</code> without <code>else</code> on the last line does the same whenever its condition is false. The rule: the new accumulator goes on the block's last line. Here is the repaired version – <code>puts</code> first, the sum last:</p>"
+            "html": "<p>Ruby says <code>NoMethodError</code>: <code>undefined method '+' for nil</code>. In the first round the block worked out <code>sum + n</code> and threw it away, because <code>puts</code> came last, and <code>puts</code> returns <code>nil</code>. So in the second round <code>sum</code> was nil, and nil can't add. The rule: the new accumulator goes on the block's last line. Here <code>puts</code> comes first and the sum last:</p>"
           },
           {
             "t": "c",
@@ -7885,7 +7890,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Often the result is a hash or an array that you fill bit by bit. You can do that with <code>reduce</code>, but then every round must end with the hash again – easy to forget, and now you know what happens then. <code>each_with_object</code> is made for this: you hand it the empty object, the block fills it, and at the end the method returns the object, whatever the block's last line was. Mind the order of the block's parameters – the element first, then the object. The kitchen adds up the orders:</p>"
+            "html": "<p>Often the result is a hash that you fill bit by bit. <code>each_with_object</code> is made for that: you hand it the empty object, the block fills it, and at the end the method returns the object, whatever the block's last line was. Mind the order of the block's parameters: the element first, then the object. The kitchen adds up the orders:</p>"
           },
           {
             "t": "c",
@@ -7893,7 +7898,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>With an empty array, <code>each_with_object([])</code> collects – and unlike with <code>map</code>, one element may add several entries, or none at all. The waiter puts every single plate on the tray:</p>"
+            "html": "<p>Bacon 5, egg 1. <code>Hash.new(0)</code> from lesson {{nr:hashes}} starts every count at 0.</p><p>With an empty array, <code>each_with_object([])</code> collects. Unlike with <code>map</code>, one element may add several entries, or none. The waiter puts every single plate on the tray:</p>"
           },
           {
             "t": "c",
@@ -7901,7 +7906,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A rule of thumb: if a ready-made method does the fold – <code>sum</code>, <code>max_by</code>, <code>tally</code> – take it. If not, take <code>reduce</code> when the result is one value that changes from round to round, and <code>each_with_object</code> when you fill a hash or an array. With <code>reduce</code>, the new value always goes on the last line.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Task:</strong> Chunky's energy starts the day at 50, and it never goes below 0 or above 100. Fold the day's <code>events</code> into <code>energy</code> with <code>reduce</code>: add each change, and after every step keep the result within <code>0..100</code> – with <code>clamp</code> from lesson {{nr:bereiche}}. (Simply adding everything up would give 75 – but at 100 Chunky is full, however much bacon is left.)</div>"
+            "html": "<p>A rule of thumb: if a ready-made method does the fold, such as <code>sum</code>, <code>max_by</code> or <code>tally</code>, take it. If not, take <code>reduce</code> when the result is one value that changes from round to round, and <code>each_with_object</code> when you fill a hash or an array.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Task:</strong> Chunky's energy starts the day at 50, and it never goes below 0 or above 100. Fold the day's <code>events</code> into <code>energy</code> with <code>reduce</code>: add each change, and after every step keep the result within <code>0..100</code> – with <code>clamp</code> from lesson {{nr:bereiche}}. (Adding everything up would give 75. But at 100 Chunky is full, however much bacon is left.)</div>"
           },
           {
             "t": "x",
@@ -7909,7 +7914,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The start value 50 goes in the brackets: <code>reduce(50)</code>. The block gets the energy so far and the next change; its last line is the new energy – the sum, put through <code>clamp(0..100)</code>."
             ],
-            "check": "energy == 55 && (code.include?(\"reduce\") || code.include?(\"inject\")) && code.include?(\"clamp\")",
+            "check": "energy == 55 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:reduce|inject)\\b/)",
             "hint": "<code>energy = events.reduce(50) { |e, change| (e + change).clamp(0..100) }</code>.",
             "solution": "events = [30, 40, -90, 20, 25]\n\nenergy = events.reduce(50) do |e, change|\n  (e + change).clamp(0..100)\nend"
           },
@@ -7924,7 +7929,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Start with <code>week.each_with_object(Hash.new(0))</code>. For every dish, look up its ingredients in <code>recipes</code> and walk through them with <code>each</code> – that block gets an ingredient and its amount, which you add to the hash."
             ],
-            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.include?(\"each_with_object\")",
+            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>, inside it <code>recipes[dish].each { |item, amount| list[item] += amount }</code>, then <code>end</code>.",
             "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
           }
@@ -7936,7 +7941,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>畳み込み：reduceとeach_with_object</h2><p><code>sum</code>はリスト全体をたして1つの数にし、<code>max_by</code>はその中から勝者を1つ選びます。どちらも、リストを1つの値に<strong>畳み込んで</strong>います。でも、必要な畳み込みのためのメソッドがRubyに用意されていなかったら？ そのときは自分で書きます。まずは素朴なやり方です。<code>each</code>がリストをたどるあいだ、結果を運んでいく変数を1つ使います。ここではChunkyが、ベーコンを何口食べたかを数えます：</p>"
+            "html": "<h2>畳み込み：reduceとeach_with_object</h2><p><code>sum</code>はリスト全体をたして1つの数にします。もし<code>sum</code>がなかったら、どうしますか。次のセルは手作業でやります。<code>each</code>がリストをたどるあいだ、変数が結果を運んでいきます。Chunkyが、ベーコンを何口食べたかを数えます：</p>"
           },
           {
             "t": "c",
@@ -7944,7 +7949,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>初期値から始めて、要素ごとに途中経過を変えていくパターンはとてもよく出てくるので、専用の名前がついています。<code>reduce</code>です。初期値を渡すと、ブロックは途中経過（<strong>アキュムレータ</strong>、ここでは<code>sum</code>）と次の要素を受け取り、ブロックが返したものが新しいアキュムレータになります。ブロックの外に変数はいりません。⏯で1ステップずつ実行して、<code>sum</code>が0、3、8、10と増えていき、最後に14が出てくる様子を見てみましょう：</p>"
+            "html": "<p>14口です。初期値から始めて、要素ごとに途中経過を変えていきます。それをそのままやってくれるのが<code>reduce</code>です。リストを1つの値に<strong>畳み込む</strong>メソッドで、ブロックの外に変数はいりません。まず初期値を渡します。ブロックは途中経過（<strong>アキュムレータ</strong>、ここでは<code>sum</code>）と次の要素を受け取り、ブロックが返したものが新しいアキュムレータになります。⏯で1ステップずつ実行して、<code>sum</code>が0、3、8、10と増え、最後に14が出てくる様子を見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -7952,7 +7957,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ブロックが演算子を1つ使うだけなら、その演算子の名前をシンボルで<code>reduce</code>に渡せます。<code>reduce(:+)</code>はたし算、<code>reduce(:*)</code>はかけ算です。初期値がなければ、<code>reduce</code>は最初の要素から始めます。そして<code>inject</code>は、まったく同じメソッドの古いほうの名前です。どちらにも出会うでしょう：</p>"
+            "html": "<p>ブロックが演算子を1つ使うだけなら、その演算子の名前をシンボルで<code>reduce</code>に渡せます。<code>reduce(:+)</code>はたし算です。初期値がなければ、<code>reduce</code>は最初の要素から始めます。<code>inject</code>は同じメソッドの別名で、どちらもよく見かけます。<code>reduce(:*)</code>は何を返すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -7960,7 +7965,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>アキュムレータは、数でなくてもかまいません。何でもいいのです。ここでは、それまででいちばん長い単語です。ブロックは毎回、2つの単語のうち長いほうを残します。<code>max_by</code>も、中ではだいたいこうして動いています：</p>"
+            "html": "<p>120と24です。<code>:*</code>はすべての要素をかけ合わせます。</p><p>アキュムレータは数でなくてもかまいません。次のセルでは、そこまででいちばん長い単語です。ブロックは毎周、2つの単語のうち長いほうを残します。どの単語が出てくるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -7968,7 +7973,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ここで、よくあるまちがいを見てみましょう。ブロックの<em>最後の行</em>が返すものが、新しいアキュムレータになります。では、Chunkyが様子を見ようとして、最後に<code>puts</code>を書いたらどうなるでしょう？</p>"
+            "html": "<p>「pancake」です。</p><p>次は、ほとんどの人が一度は引っかかる落とし穴です。Chunkyは様子を見たくて、ブロックの最後に<code>puts</code>を置きました。どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -7977,7 +7982,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NoMethodError</code>です。<code>undefined method '+' for nil</code>。1周目では<code>sum + n</code>が計算されましたが、捨てられてしまいました。最後に来たのは<code>puts</code>で、<code>puts</code>は<code>nil</code>を返すからです。だから2周目の<code>sum</code>はnilで、nilはたし算ができません。最後の行が<code>else</code>のない<code>if</code>でも、条件が成り立たないときに同じことが起きます。ルールはこうです。新しいアキュムレータは、ブロックの最後の行に書きます。直したものがこちらです。先に<code>puts</code>、最後に合計を書きます：</p>"
+            "html": "<p>Rubyは<code>NoMethodError</code>を出しました。<code>undefined method '+' for nil</code>です。1周目でブロックは<code>sum + n</code>を計算しましたが、その値は捨てられました。最後に来たのが<code>puts</code>で、<code>puts</code>は<code>nil</code>を返すからです。だから2周目の<code>sum</code>はnilになり、nilはたし算ができません。ルールはこうです。新しいアキュムレータはブロックの最後の行に書きます。次のセルでは<code>puts</code>が先、合計が最後です：</p>"
           },
           {
             "t": "c",
@@ -7985,7 +7990,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>結果が、少しずつ埋めていくハッシュや配列のこともよくあります。<code>reduce</code>でもできますが、そのときは毎周ハッシュで終わらなければなりません。忘れやすいですし、忘れたらどうなるかは、もう知っていますね。<code>each_with_object</code>は、まさにそのためのメソッドです。空のオブジェクトを渡すと、ブロックがそれを埋め、最後にメソッドがそのオブジェクトを返します。ブロックの最後の行が何であってもかまいません。ブロック引数の順番に気をつけてください。先が要素、あとがオブジェクトです。キッチンで注文を集計します：</p>"
+            "html": "<p>結果が、少しずつ埋めていくハッシュのこともよくあります。<code>each_with_object</code>はそのためのメソッドです。空のオブジェクトを渡すと、ブロックがそれを埋め、最後にメソッドがそのオブジェクトを返します。ブロックの最後の行が何であってもかまいません。ブロック引数の順番に気をつけてください。先が要素、あとがオブジェクトです。キッチンで注文を集計します：</p>"
           },
           {
             "t": "c",
@@ -7993,7 +7998,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>空の配列を渡した<code>each_with_object([])</code>は、集めるのに使います。<code>map</code>とちがって、1つの要素からいくつ追加してもいいですし、1つも追加しなくてもかまいません。ウェイターが、お皿を1枚ずつトレーにのせます：</p>"
+            "html": "<p>ベーコンが5、たまごが1です。レッスン{{nr:hashes}}の<code>Hash.new(0)</code>のおかげで、どの数も0から始まります。</p><p>空の配列を渡すと、<code>each_with_object([])</code>は集める道具になります。<code>map</code>と違って、1つの要素からいくつ追加してもよく、1つも追加しなくてもかまいません。ウェイターがお皿を1枚ずつトレイにのせます：</p>"
           },
           {
             "t": "c",
@@ -8001,7 +8006,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>目安はこうです。<code>sum</code>、<code>max_by</code>、<code>tally</code>のように、できあいのメソッドで畳み込めるなら、それを使いましょう。そうでなければ、結果が周ごとに変わる1つの値なら<code>reduce</code>、ハッシュや配列を埋めるなら<code>each_with_object</code>です。<code>reduce</code>では、新しい値をいつも最後の行に書きます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/reduce.html' target='_blank'>Enumerable#reduce</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/inject.html' target='_blank'>Enumerable#inject</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_with_object.html' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>課題：</strong>Chunkyの元気は1日の始まりに50で、0より下にも100より上にもなりません。<code>reduce</code>を使って、その日の<code>events</code>を<code>energy</code>に畳み込みましょう。変化を1つずつたして、1歩ごとに結果を<code>0..100</code>の中に収めます。レッスン{{nr:bereiche}}の<code>clamp</code>を使いましょう（全部をただたすと75になります。でも、ベーコンがどれだけ残っていても、100でChunkyはおなかいっぱいです）。</div>"
+            "html": "<p>目安はこうです。<code>sum</code>、<code>max_by</code>、<code>tally</code>のように、できあいのメソッドで畳み込めるなら、それを使いましょう。そうでなければ、結果が周ごとに変わる1つの値なら<code>reduce</code>、ハッシュや配列を埋めるなら<code>each_with_object</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/reduce.html' target='_blank'>Enumerable#reduce</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/inject.html' target='_blank'>Enumerable#inject</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_with_object.html' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>課題：</strong>Chunkyの元気は1日の始まりに50で、0より下にも100より上にもなりません。<code>reduce</code>を使って、その日の<code>events</code>を<code>energy</code>に畳み込みましょう。変化を1つずつたして、1歩ごとに結果を<code>0..100</code>の中に収めます。レッスン{{nr:bereiche}}の<code>clamp</code>を使いましょう（全部をたすと75になります。でも、ベーコンがどれだけ残っていても、100でChunkyはおなかいっぱいです）。</div>"
           },
           {
             "t": "x",
@@ -8009,7 +8014,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "初期値の50は、かっこの中に書くよ。<code>reduce(50)</code>だね。ブロックは、それまでの元気と次の変化を受け取るんだ。最後の行が新しい元気になるよ。合計を<code>clamp(0..100)</code>に通したものだね。"
             ],
-            "check": "energy == 55 && (code.include?(\"reduce\") || code.include?(\"inject\")) && code.include?(\"clamp\")",
+            "check": "energy == 55 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:reduce|inject)\\b/)",
             "hint": "<code>energy = events.reduce(50) { |e, change| (e + change).clamp(0..100) }</code>だよ。",
             "solution": "events = [30, 40, -90, 20, 25]\n\nenergy = events.reduce(50) do |e, change|\n  (e + change).clamp(0..100)\nend"
           },
@@ -8024,7 +8029,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>week.each_with_object(Hash.new(0))</code>から始めよう。料理ごとに<code>recipes</code>で材料を調べて、<code>each</code>でたどるんだ。そのブロックは材料と量を受け取るから、それをハッシュにたしていこう。"
             ],
-            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.include?(\"each_with_object\")",
+            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>、中に<code>recipes[dish].each { |item, amount| list[item] += amount }</code>、それから<code>end</code>だよ。",
             "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
           }
@@ -8036,7 +8041,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Replier une liste : reduce et each_with_object</h2><p><code>sum</code> additionne toute une liste en un seul nombre, <code>max_by</code> en choisit un gagnant. Tous deux <strong>replient</strong> (en anglais <em>fold</em>) une liste en une seule valeur. Mais que faire si Ruby n’a pas de méthode toute prête pour le repli dont vous avez besoin ? Alors vous l’écrivez vous-même. D’abord la manière simple : une variable qui transporte le résultat pendant que <code>each</code> parcourt la liste – ici, Chunky compte ses bouchées de bacon :</p>"
+            "html": "<h2>Replier une liste : reduce et each_with_object</h2><p><code>sum</code> additionne toute une liste en un seul nombre. Supposons que <code>sum</code> n’existe pas. La cellule suivante le fait à la main : une variable transporte le résultat pendant que <code>each</code> parcourt la liste. Chunky compte ses bouchées de bacon :</p>"
           },
           {
             "t": "c",
@@ -8044,7 +8049,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une valeur de départ, puis chaque élément modifie la valeur courante – ce schéma est si courant qu’il a son propre nom : <code>reduce</code>. Vous lui donnez la valeur de départ ; le bloc reçoit la valeur courante (l’<strong>accumulateur</strong>, ici <code>sum</code>) et l’élément suivant, et ce que le bloc renvoie devient le nouvel accumulateur. Plus besoin de variable en dehors du bloc. Avancez pas à pas avec ⏯ et regardez <code>sum</code> grandir – 0, 3, 8, 10 – jusqu’à ce que 14 en sorte :</p>"
+            "html": "<p>14 bouchées. Une valeur de départ, puis chaque élément modifie la valeur courante : c’est exactement ce que fait <code>reduce</code>. Il <strong>replie</strong> (en anglais <em>fold</em>) la liste en une seule valeur, sans variable en dehors du bloc. Vous lui donnez la valeur de départ. Le bloc reçoit la valeur courante, l’<strong>accumulateur</strong> (ici <code>sum</code>), et l’élément suivant. Ce que le bloc renvoie devient le nouvel accumulateur. Avancez pas à pas avec ⏯ et regardez <code>sum</code> grandir : 0, 3, 8, 10, et 14 à la fin :</p>"
           },
           {
             "t": "c",
@@ -8052,7 +8057,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quand le bloc ne fait qu’appliquer un opérateur, donnez à <code>reduce</code> le nom de l’opérateur sous forme de symbole : <code>reduce(:+)</code> additionne, <code>reduce(:*)</code> multiplie. Sans valeur de départ, <code>reduce</code> commence simplement par le premier élément. Et <code>inject</code> est exactement la même méthode sous son ancien nom – vous croiserez les deux :</p>"
+            "html": "<p>Quand le bloc ne fait qu’appliquer un opérateur, donnez à <code>reduce</code> le nom de l’opérateur sous forme de symbole : <code>reduce(:+)</code> additionne. Sans valeur de départ, <code>reduce</code> commence par le premier élément. <code>inject</code> est la même méthode sous un autre nom ; vous croiserez les deux. Qu’attendez-vous de <code>reduce(:*)</code> ?</p>"
           },
           {
             "t": "c",
@@ -8060,7 +8065,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L’accumulateur n’est pas forcément un nombre – il peut être n’importe quoi. Ici, c’est le mot le plus long jusqu’à présent : à chaque tour, le bloc garde le plus long des deux mots. C’est à peu près ainsi que <code>max_by</code> fonctionne à l’intérieur :</p>"
+            "html": "<p>120 et 24 : <code>:*</code> multiplie tous les éléments entre eux.</p><p>L’accumulateur n’est pas forcément un nombre. Dans la cellule suivante, c’est le mot le plus long jusque-là : à chaque tour, le bloc garde le plus long des deux mots. Quel mot en sort ?</p>"
           },
           {
             "t": "c",
@@ -8068,7 +8073,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Voici maintenant l’erreur classique. Ce que renvoie la <em>dernière ligne</em> du bloc devient le nouvel accumulateur – alors que se passe-t-il quand Chunky met un <code>puts</code> à la fin, pour observer ?</p>"
+            "html": "<p>« pancake ».</p><p>Voici maintenant un piège dans lequel presque tout le monde tombe une fois. Chunky veut suivre le calcul et place un <code>puts</code> à la fin du bloc. Qu’attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -8077,7 +8082,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une <code>NoMethodError</code> : <code>undefined method '+' for nil</code>. Au premier tour, <code>sum + n</code> a été calculé – puis jeté, parce que <code>puts</code> venait en dernier, et <code>puts</code> renvoie <code>nil</code>. Au deuxième tour, <code>sum</code> valait donc nil, et nil ne sait pas additionner. Un <code>if</code> sans <code>else</code> sur la dernière ligne fait la même chose chaque fois que sa condition est fausse. La règle : le nouvel accumulateur va sur la dernière ligne du bloc. Voici la version réparée – <code>puts</code> d’abord, la somme en dernier :</p>"
+            "html": "<p>Ruby annonce une <code>NoMethodError</code> : <code>undefined method '+' for nil</code>. Au premier tour, le bloc a calculé <code>sum + n</code>, puis l’a jeté, car <code>puts</code> venait en dernier, et <code>puts</code> renvoie <code>nil</code>. Au deuxième tour, <code>sum</code> valait donc nil, et nil ne sait pas additionner. La règle : le nouvel accumulateur va sur la dernière ligne du bloc. Ici, <code>puts</code> vient d’abord et la somme en dernier :</p>"
           },
           {
             "t": "c",
@@ -8085,7 +8090,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Souvent, le résultat est un hash ou un array que vous remplissez petit à petit. C’est possible avec <code>reduce</code>, mais alors chaque tour doit se terminer de nouveau par le hash – facile à oublier, et vous savez maintenant ce qui se passe dans ce cas. <code>each_with_object</code> est fait pour cela : vous lui donnez l’objet vide, le bloc le remplit, et à la fin la méthode renvoie l’objet, quelle que soit la dernière ligne du bloc. Attention à l’ordre des paramètres du bloc – l’élément d’abord, puis l’objet. La cuisine additionne les commandes :</p>"
+            "html": "<p>Souvent, le résultat est un hash que vous remplissez petit à petit. <code>each_with_object</code> est fait pour cela : vous lui donnez l’objet vide, le bloc le remplit, et à la fin la méthode renvoie l’objet, quelle que soit la dernière ligne du bloc. Attention à l’ordre des paramètres du bloc : l’élément d’abord, puis l’objet. La cuisine additionne les commandes :</p>"
           },
           {
             "t": "c",
@@ -8093,7 +8098,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Avec un array vide, <code>each_with_object([])</code> collecte – et contrairement à <code>map</code>, un élément peut ajouter plusieurs entrées, ou aucune. Le serveur pose chaque assiette sur le plateau :</p>"
+            "html": "<p>Bacon 5, œuf 1. <code>Hash.new(0)</code>, vu dans la leçon {{nr:hashes}}, fait partir chaque compte de 0.</p><p>Avec un array vide, <code>each_with_object([])</code> collecte. Contrairement à <code>map</code>, un élément peut ajouter plusieurs entrées, ou aucune. Le serveur pose chaque assiette sur le plateau :</p>"
           },
           {
             "t": "c",
@@ -8101,7 +8106,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une règle simple : si une méthode toute prête fait le repli – <code>sum</code>, <code>max_by</code>, <code>tally</code> – prenez-la. Sinon, prenez <code>reduce</code> quand le résultat est une seule valeur qui change d’un tour à l’autre, et <code>each_with_object</code> quand vous remplissez un hash ou un array. Avec <code>reduce</code>, la nouvelle valeur va toujours sur la dernière ligne.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Exercice :</strong> L’énergie de Chunky commence la journée à 50, et elle ne descend jamais sous 0 ni ne dépasse 100. Repliez les <code>events</code> de la journée en <code>energy</code> avec <code>reduce</code> : ajoutez chaque changement, et après chaque étape gardez le résultat dans <code>0..100</code> – avec <code>clamp</code> de la leçon {{nr:bereiche}}. (Tout additionner simplement donnerait 75 – mais à 100, Chunky est rassasié, peu importe le bacon qui reste.)</div>"
+            "html": "<p>Une règle pratique : si une méthode toute prête fait le repli, comme <code>sum</code>, <code>max_by</code> ou <code>tally</code>, prenez-la. Sinon, prenez <code>reduce</code> quand le résultat est une seule valeur qui change d’un tour à l’autre, et <code>each_with_object</code> quand vous remplissez un hash ou un array.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Exercice :</strong> L’énergie de Chunky commence la journée à 50, et elle ne descend jamais sous 0 ni ne dépasse 100. Repliez les <code>events</code> de la journée en <code>energy</code> avec <code>reduce</code> : ajoutez chaque changement, et après chaque étape gardez le résultat dans <code>0..100</code> – avec <code>clamp</code> de la leçon {{nr:bereiche}}. (Tout additionner donnerait 75. Mais à 100, Chunky est rassasié, peu importe le bacon qui reste.)</div>"
           },
           {
             "t": "x",
@@ -8109,7 +8114,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La valeur de départ 50 va entre les parenthèses : <code>reduce(50)</code>. Le bloc reçoit l’énergie jusqu’ici et le changement suivant ; sa dernière ligne est la nouvelle énergie – la somme, passée par <code>clamp(0..100)</code>."
             ],
-            "check": "energy == 55 && (code.include?(\"reduce\") || code.include?(\"inject\")) && code.include?(\"clamp\")",
+            "check": "energy == 55 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:reduce|inject)\\b/)",
             "hint": "<code>energy = events.reduce(50) { |e, change| (e + change).clamp(0..100) }</code>.",
             "solution": "events = [30, 40, -90, 20, 25]\n\nenergy = events.reduce(50) do |e, change|\n  (e + change).clamp(0..100)\nend"
           },
@@ -8124,7 +8129,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Commencez par <code>week.each_with_object(Hash.new(0))</code>. Pour chaque plat, cherchez ses ingrédients dans <code>recipes</code> et parcourez-les avec <code>each</code> – ce bloc reçoit un ingrédient et sa quantité, que vous ajoutez au hash."
             ],
-            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.include?(\"each_with_object\")",
+            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>, dedans <code>recipes[dish].each { |item, amount| list[item] += amount }</code>, puis <code>end</code>.",
             "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
           }
@@ -8136,7 +8141,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Ripiegare un elenco: reduce e each_with_object</h2><p><code>sum</code> somma un intero elenco in un solo numero, <code>max_by</code> ne sceglie un vincitore. Entrambi <strong>ripiegano</strong> (in inglese <em>fold</em>) un elenco in un unico valore. Ma se Ruby non ha un metodo pronto per il ripiegamento che ti serve? Allora lo scrivi tu. Prima il modo semplice: una variabile che si porta dietro il risultato mentre <code>each</code> percorre l'elenco. Qui Chunky conta i suoi bocconi di bacon:</p>"
+            "html": "<h2>Ripiegare un elenco: reduce e each_with_object</h2><p><code>sum</code> somma un intero elenco in un solo numero. Supponi che <code>sum</code> non esista. La prossima cella lo fa a mano: una variabile si porta dietro il risultato mentre <code>each</code> percorre l'elenco. Chunky conta i suoi bocconi di bacon:</p>"
           },
           {
             "t": "c",
@@ -8144,7 +8149,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un valore iniziale, poi ogni elemento modifica il valore corrente: questo schema è così comune che ha un nome tutto suo, <code>reduce</code>. Gli passi il valore iniziale; il blocco riceve il valore corrente (l'<strong>accumulatore</strong>, qui <code>sum</code>) e l'elemento successivo, e ciò che il blocco restituisce diventa il nuovo accumulatore. Nessuna variabile fuori dal blocco. Avanza passo passo con ⏯ e guarda <code>sum</code> che cresce (0, 3, 8, 10) finché non esce 14:</p>"
+            "html": "<p>14 bocconi. Un valore iniziale, poi ogni elemento modifica il valore corrente: è proprio quello che fa <code>reduce</code>. <strong>Ripiega</strong> (in inglese <em>fold</em>) l'elenco in un unico valore, senza variabili fuori dal blocco. Gli passi il valore iniziale. Il blocco riceve il valore corrente, l'<strong>accumulatore</strong> (qui <code>sum</code>), e l'elemento successivo. Ciò che il blocco restituisce diventa il nuovo accumulatore. Avanza passo passo con ⏯ e guarda <code>sum</code> che cresce: 0, 3, 8, 10, e alla fine esce 14:</p>"
           },
           {
             "t": "c",
@@ -8152,7 +8157,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quando il blocco non fa altro che applicare un operatore, passa a <code>reduce</code> il nome dell'operatore come simbolo: <code>reduce(:+)</code> somma, <code>reduce(:*)</code> moltiplica. Senza valore iniziale, <code>reduce</code> parte semplicemente dal primo elemento. E <code>inject</code> è esattamente lo stesso metodo con il suo nome più vecchio: li incontrerai tutti e due:</p>"
+            "html": "<p>Quando il blocco applica soltanto un operatore, passa a <code>reduce</code> il nome dell'operatore come simbolo: <code>reduce(:+)</code> somma. Senza valore iniziale, <code>reduce</code> parte dal primo elemento. <code>inject</code> è lo stesso metodo con un altro nome: li incontrerai entrambi. Che cosa ti aspetti da <code>reduce(:*)</code>?</p>"
           },
           {
             "t": "c",
@@ -8160,7 +8165,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'accumulatore non deve per forza essere un numero: può essere qualsiasi cosa. Qui è la parola più lunga trovata finora: a ogni giro il blocco tiene la più lunga delle due parole. È più o meno così che funziona <code>max_by</code> al suo interno:</p>"
+            "html": "<p>120 e 24: <code>:*</code> moltiplica tutti gli elementi tra loro.</p><p>L'accumulatore non deve per forza essere un numero. Nella prossima cella è la parola più lunga trovata finora: a ogni giro il blocco tiene la più lunga delle due parole. Quale parola esce?</p>"
           },
           {
             "t": "c",
@@ -8168,7 +8173,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ora l'errore classico. Ciò che restituisce l'<em>ultima riga</em> del blocco diventa il nuovo accumulatore: allora che cosa succede quando Chunky mette un <code>puts</code> alla fine, per guardare?</p>"
+            "html": "<p>“pancake”.</p><p>Ora una trappola in cui quasi tutti cadono una volta. Chunky vuole seguire il calcolo e mette un <code>puts</code> alla fine del blocco. Che cosa ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -8177,7 +8182,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un <code>NoMethodError</code>: <code>undefined method '+' for nil</code>. Al primo giro <code>sum + n</code> è stato calcolato, e poi buttato via, perché <code>puts</code> veniva per ultimo, e <code>puts</code> restituisce <code>nil</code>. Così al secondo giro <code>sum</code> era nil, e nil non sa sommare. Un <code>if</code> senza <code>else</code> sull'ultima riga fa lo stesso ogni volta che la sua condizione è falsa. La regola: il nuovo accumulatore va sull'ultima riga del blocco. Ecco la versione riparata, prima <code>puts</code>, la somma per ultima:</p>"
+            "html": "<p>Ruby segnala un <code>NoMethodError</code>: <code>undefined method '+' for nil</code>. Al primo giro il blocco ha calcolato <code>sum + n</code> e l'ha buttato via, perché per ultimo veniva <code>puts</code>, e <code>puts</code> restituisce <code>nil</code>. Al secondo giro <code>sum</code> era quindi nil, e nil non sa sommare. La regola: il nuovo accumulatore va sull'ultima riga del blocco. Qui <code>puts</code> viene prima e la somma per ultima:</p>"
           },
           {
             "t": "c",
@@ -8185,7 +8190,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spesso il risultato è un hash o un array che riempi un po' alla volta. Puoi farlo con <code>reduce</code>, ma allora ogni giro deve finire di nuovo con l'hash: facile da dimenticare, e ora sai che cosa succede in quel caso. <code>each_with_object</code> è fatto apposta: gli passi l'oggetto vuoto, il blocco lo riempie, e alla fine il metodo restituisce l'oggetto, qualunque sia l'ultima riga del blocco. Attenzione all'ordine dei parametri del blocco: prima l'elemento, poi l'oggetto. La cucina somma le ordinazioni:</p>"
+            "html": "<p>Spesso il risultato è un hash che riempi un po' alla volta. <code>each_with_object</code> è fatto apposta: gli passi l'oggetto vuoto, il blocco lo riempie, e alla fine il metodo restituisce l'oggetto, qualunque sia l'ultima riga del blocco. Attenzione all'ordine dei parametri del blocco: prima l'elemento, poi l'oggetto. La cucina somma le ordinazioni:</p>"
           },
           {
             "t": "c",
@@ -8193,7 +8198,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Con un array vuoto, <code>each_with_object([])</code> raccoglie, e a differenza di <code>map</code> un elemento può aggiungere più voci, o nessuna. Il cameriere mette ogni singolo piatto sul vassoio:</p>"
+            "html": "<p>Bacon 5, uovo 1. <code>Hash.new(0)</code>, dalla lezione {{nr:hashes}}, fa partire ogni conteggio da 0.</p><p>Con un array vuoto, <code>each_with_object([])</code> raccoglie. A differenza di <code>map</code>, un elemento può aggiungere più voci, oppure nessuna. Il cameriere mette ogni singolo piatto sul vassoio:</p>"
           },
           {
             "t": "c",
@@ -8201,7 +8206,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Una regola pratica: se un metodo pronto fa il ripiegamento (<code>sum</code>, <code>max_by</code>, <code>tally</code>), usalo. Altrimenti usa <code>reduce</code> quando il risultato è un unico valore che cambia da un giro all'altro, e <code>each_with_object</code> quando riempi un hash o un array. Con <code>reduce</code> il nuovo valore va sempre sull'ultima riga.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Esercizio:</strong> L'energia di Chunky comincia la giornata a 50, e non scende mai sotto 0 né sale sopra 100. Ripiega gli <code>events</code> della giornata in <code>energy</code> con <code>reduce</code>: aggiungi ogni variazione, e dopo ogni passo tieni il risultato entro <code>0..100</code>, con <code>clamp</code> dalla lezione {{nr:bereiche}}. (Sommare semplicemente tutto darebbe 75, ma a 100 Chunky è sazio, per quanto bacon sia rimasto.)</div>"
+            "html": "<p>Una regola pratica: se un metodo pronto fa il ripiegamento, come <code>sum</code>, <code>max_by</code> o <code>tally</code>, usalo. Altrimenti usa <code>reduce</code> quando il risultato è un unico valore che cambia da un giro all'altro, e <code>each_with_object</code> quando riempi un hash o un array.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-reduce' target='_blank'>Enumerable#reduce</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-inject' target='_blank'>Enumerable#inject</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_with_object' target='_blank'>Enumerable#each_with_object</a></div><div class='task'><strong>Esercizio:</strong> L'energia di Chunky comincia la giornata a 50, e non scende mai sotto 0 né sale sopra 100. Ripiega gli <code>events</code> della giornata in <code>energy</code> con <code>reduce</code>: aggiungi ogni variazione, e dopo ogni passo tieni il risultato entro <code>0..100</code>, con <code>clamp</code> dalla lezione {{nr:bereiche}}. (Sommando tutto si arriverebbe a 75, ma a 100 Chunky è sazio, per quanto bacon sia rimasto.)</div>"
           },
           {
             "t": "x",
@@ -8209,7 +8214,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Il valore iniziale 50 va tra le parentesi: <code>reduce(50)</code>. Il blocco riceve l'energia fin qui e la variazione successiva; la sua ultima riga è la nuova energia: la somma, passata per <code>clamp(0..100)</code>."
             ],
-            "check": "energy == 55 && (code.include?(\"reduce\") || code.include?(\"inject\")) && code.include?(\"clamp\")",
+            "check": "energy == 55 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:reduce|inject)\\b/)",
             "hint": "<code>energy = events.reduce(50) { |e, change| (e + change).clamp(0..100) }</code>.",
             "solution": "events = [30, 40, -90, 20, 25]\n\nenergy = events.reduce(50) do |e, change|\n  (e + change).clamp(0..100)\nend"
           },
@@ -8224,7 +8229,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comincia con <code>week.each_with_object(Hash.new(0))</code>. Per ogni piatto cerca i suoi ingredienti in <code>recipes</code> e percorrili con <code>each</code>: quel blocco riceve un ingrediente e la sua quantità, che aggiungi all'hash."
             ],
-            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.include?(\"each_with_object\")",
+            "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>, dentro <code>recipes[dish].each { |item, amount| list[item] += amount }</code>, poi <code>end</code>.",
             "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
           }
@@ -8239,7 +8244,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Mehr Werkzeug für Listen</h2><p>Die grossen Werkzeuge für Listen kennst du schon: <code>map</code>, <code>select</code>, <code>sort_by</code>, <code>reduce</code>. Diese Lektion leert den Rest der Werkzeugkiste – kleine Methoden, die dir jede eine Schleife mit Zähler oder Hilfsvariable ersparen. Die erste funktioniert wie ein Reissverschluss: <code>zip</code> legt zwei Listen nebeneinander und verbindet sie Element für Element zu Paaren. <code>to_h</code> macht dann aus den Paaren einen Hash:</p>"
+            "html": "<h2>Mehr Werkzeug für Listen</h2><p>Die grossen Werkzeuge für Listen kennst du: <code>map</code>, <code>select</code>, <code>reduce</code>. Diese Lektion bringt kleine dazu, und jedes erspart dir eine Schleife mit Zähler. Das erste funktioniert wie ein Reissverschluss. Was macht <code>zip</code> wohl aus den Namen und den Punkten?</p>"
           },
           {
             "t": "c",
@@ -8247,7 +8252,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_with_index</code> aus Lektion {{nr:arrays}} zählt die Positionen ab 0 – darum hast du dort <code>i + 1</code> geschrieben. <code>each.with_index(1)</code> fängt zu zählen an, wo du willst:</p>"
+            "html": "<p>Paare: <code>zip</code> verbindet zwei Listen Element für Element, und <code>to_h</code> macht aus den Paaren einen Hash.</p><p><code>each_with_index</code> aus Lektion {{nr:arrays}} zählt ab 0, darum hast du dort <code>i + 1</code> geschrieben. <code>each.with_index(1)</code> fängt an, wo du willst:</p>"
           },
           {
             "t": "c",
@@ -8255,7 +8260,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das Kleinste und das Grösste auf einmal? <code>minmax</code>. Die zwei Grössten? <code>max(2)</code> – und <code>min(2)</code> gibt die zwei Kleinsten. Und <code>max_by(2)</code> holt die zwei heraus, für die der Block am meisten ergibt – hier die zwei besten Paare aus Name und Punkten: ein Siegerpodest, ohne die ganze Liste zu sortieren:</p>"
+            "html": "<p>Ändere die 1 in 10 und führ die Zelle noch einmal aus.</p><p><code>minmax</code> liefert das Kleinste und das Grösste auf einmal, <code>max(2)</code> die zwei Grössten. <code>max_by(2)</code> holt die zwei heraus, für die der Block am meisten ergibt. Was erwartest du von der letzten Zeile?</p>"
           },
           {
             "t": "c",
@@ -8263,7 +8268,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>partition</code> teilt eine Liste in einem Zug auf zwei Haufen auf: die Elemente, für die der Block <code>true</code> sagt, und den Rest – <code>select</code> und <code>reject</code> auf einmal. Es gibt die beiden Haufen als Array aus zwei Arrays zurück, und <code>bestanden, durchgefallen = …</code> fängt sie gleich in zwei Variablen auf. Die Testpunkte aus Lektion {{nr:iteratoren}}, mit map, select und Co.:</p>"
+            "html": "<p>Die zwei besten Paare aus Name und Punkten: ein Siegerpodest, ohne die ganze Liste zu sortieren.</p><p><code>partition</code> teilt eine Liste auf zwei Haufen auf: die Elemente, für die der Block <code>true</code> sagt, und den Rest. Es gibt beide Haufen in einem Array zurück, und <code>bestanden, durchgefallen = …</code> fängt sie in zwei Variablen auf:</p>"
           },
           {
             "t": "c",
@@ -8271,7 +8276,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> schneidet eine Liste in Stücke zu <code>n</code> – die Zeilen einer Tabelle, die Seiten einer langen Liste, Viererteams. Das letzte Stück bekommt, was übrig bleibt:</p>"
+            "html": "<p><code>each_slice(n)</code> schneidet eine Liste in Stücke zu <code>n</code>: die Zeilen einer Tabelle, Viererteams. Das Alphabet hat 26 Buchstaben. Wie viele bekommt die letzte Zeile?</p>"
           },
           {
             "t": "c",
@@ -8279,7 +8284,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Auch <code>each_cons(2)</code> verteilt Stücke, aber sie überlappen sich: jedes Element zusammen mit seinem Nachbarn – das erste mit dem zweiten, das zweite mit dem dritten und so weiter. Genau das brauchst du für Änderungen von einem Tag zum nächsten. Ohne Block reicht es die Paare weiter – an <code>to_a</code>, um sie anzuschauen, oder gleich an <code>map</code>:</p>"
+            "html": "<p>Fünf: Das letzte Stück bekommt, was übrig bleibt.</p><p>Auch <code>each_cons(2)</code> verteilt Stücke, aber sie überlappen sich: jedes Element zusammen mit seinem Nachbarn. Das brauchst du für Änderungen von einem Tag zum nächsten. Ohne Block reicht es die Paare weiter, an <code>to_a</code> oder gleich an <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -8287,7 +8292,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Manchmal haben die Stücke keine feste Grösse, aber du erkennst, wo eines aufhört. <code>chunk_while</code> hält Nachbarn zusammen, solange der Block <code>true</code> sagt; <code>slice_when</code> schneidet überall, wo der Block <code>true</code> sagt – dasselbe, von der anderen Seite gesehen. An diesen Tagen im Monat war Chunky am See. Welche Tage waren am Stück?</p>"
+            "html": "<p>Fünf Tage, vier Änderungen.</p><p>Manchmal haben die Stücke keine feste Grösse, aber du erkennst, wo eines aufhört. <code>chunk_while</code> hält Nachbarn zusammen, solange der Block <code>true</code> sagt. <code>slice_when</code> schneidet überall, wo der Block <code>true</code> sagt: dasselbe, von der anderen Seite gesehen. An diesen Tagen im Monat war Chunky am See. Welche Tage waren am Stück?</p>"
           },
           {
             "t": "c",
@@ -8295,7 +8300,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>„1-3, 7-8, 12“ – so, wie es in einem Kalender stünde; bei einem einzelnen Tag lässt <code>uniq</code> nur eine Zahl übrig. Das letzte Werkzeug: Gibt der Block von <code>map</code> für jedes Element ein Array zurück, bekommst du eine Liste von Listen. <code>flat_map</code> macht gleich eine einzige, flache Liste daraus – hier alle Wörter aller Sätze:</p>"
+            "html": "<p>„1-3, 7-8, 12“, so, wie es in einem Kalender stünde. Bei einem einzelnen Tag lässt <code>uniq</code> nur eine Zahl übrig.</p><p>Das letzte Werkzeug: Gibt der Block von <code>map</code> für jedes Element ein Array zurück, bekommst du eine Liste von Listen. <code>flat_map</code> macht eine einzige, flache Liste daraus, hier alle Wörter aller Sätze:</p>"
           },
           {
             "t": "c",
@@ -8311,7 +8316,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Drei Werkzeuge, je eine Zeile: <code>zip</code> und dann <code>to_h</code>; <code>each_cons(2)</code> und dann <code>map</code> mit den beiden Nachbarn; und <code>max</code> mit einer Zahl."
             ],
-            "check": "pro_tag == { \"Mo\" => 4200, \"Di\" => 6100, \"Mi\" => 5800, \"Do\" => 9000, \"Fr\" => 3500, \"Sa\" => 12000, \"So\" => 7400 } && aenderungen == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_zwei) && code.include?(\"zip\") && code.include?(\"each_cons\")",
+            "check": "pro_tag == { \"Mo\" => 4200, \"Di\" => 6100, \"Mi\" => 5800, \"Do\" => 9000, \"Fr\" => 3500, \"Sa\" => 12000, \"So\" => 7400 } && aenderungen == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_zwei) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*aenderungen\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>pro_tag = tage.zip(schritte).to_h</code>, <code>aenderungen = schritte.each_cons(2).map { |vor, nach| nach - vor }</code> und <code>top_zwei = schritte.max(2)</code>.",
             "solution": "tage = %w[Mo Di Mi Do Fr Sa So]\nschritte = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\npro_tag = tage.zip(schritte).to_h\naenderungen = schritte.each_cons(2).map { |vor, nach| nach - vor }\ntop_zwei = schritte.max(2)"
           },
@@ -8326,7 +8331,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Packen: <code>zischen.chars</code>, dann <code>chunk_while { |a, b| a == b }</code>; jede Folge wird zu ihrer Länge plus ihrem Buchstaben, und <code>join</code> klebt alles zusammen. Auspacken: <code>geheim.chars.each_slice(2)</code> gibt Paare wie <code>[\"3\", \"u\"]</code> – wiederhol den Buchstaben <code>to_i</code>-mal."
             ],
-            "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && (code.include?(\"chunk\") || code.include?(\"slice_when\")) && code.include?(\"each_slice\")",
+            "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:gepackt|entpackt)\\s*=\\s*[\"'](?:4z1i1s1c4h|chuuunky)[\"']/)",
             "hint": "<code>gepackt = zischen.chars.chunk_while { |a, b| a == b }.map { |folge| \"#{folge.size}#{folge.first}\" }.join</code> und <code>entpackt = geheim.chars.each_slice(2).map { |anzahl, zeichen| zeichen * anzahl.to_i }.join</code>.",
             "solution": "zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\n\nfolgen = zischen.chars.chunk_while { |a, b| a == b }\ngepackt = folgen.map { |folge| \"#{folge.size}#{folge.first}\" }.join\npaare = geheim.chars.each_slice(2)\nentpackt = paare.map { |anzahl, zeichen| zeichen * anzahl.to_i }.join"
           }
@@ -8338,7 +8343,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>More tools for lists</h2><p>The big tools for lists you know already: <code>map</code>, <code>select</code>, <code>sort_by</code>, <code>reduce</code>. This lesson empties the rest of the toolbox – small methods that each save you a loop with a counter or a helper variable. The first one works like a zipper: <code>zip</code> lays two lists side by side and joins them, element by element, into pairs. <code>to_h</code> then makes a hash out of the pairs:</p>"
+            "html": "<h2>More tools for lists</h2><p>You know the big tools for lists: <code>map</code>, <code>select</code>, <code>reduce</code>. This lesson adds small ones, and each saves you a loop with a counter. The first works like a zipper. What do you expect <code>zip</code> to make of the names and the points?</p>"
           },
           {
             "t": "c",
@@ -8346,7 +8351,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_with_index</code> from lesson {{nr:arrays}} counts the positions from 0 – that is why you wrote <code>i + 1</code> there. <code>each.with_index(1)</code> starts counting wherever you like:</p>"
+            "html": "<p>Pairs: <code>zip</code> joins two lists element by element, and <code>to_h</code> makes a hash of the pairs.</p><p><code>each_with_index</code> from lesson {{nr:arrays}} counts from 0, so you wrote <code>i + 1</code> there. <code>each.with_index(1)</code> starts where you say:</p>"
           },
           {
             "t": "c",
@@ -8354,7 +8359,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The smallest and the largest at once? <code>minmax</code>. The two largest? <code>max(2)</code> – and <code>min(2)</code> gives the two smallest. And <code>max_by(2)</code> picks the two for which the block gives the most – here the two best pairs of name and score: a podium without sorting the whole list:</p>"
+            "html": "<p>Change the 1 to 10 and run the cell again.</p><p><code>minmax</code> gives the smallest and the largest at once, <code>max(2)</code> the two largest. <code>max_by(2)</code> picks the two for which the block gives the most. What do you expect from the last line?</p>"
           },
           {
             "t": "c",
@@ -8362,7 +8367,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>partition</code> splits a list into two piles in one go: the elements for which the block says <code>true</code>, and the rest – <code>select</code> and <code>reject</code> at once. It returns the two piles as an array of two arrays, and <code>passed, failed = …</code> catches them in two variables at once. The test scores from lesson {{nr:iteratoren}}, with map, select and co.:</p>"
+            "html": "<p>The two best pairs of name and score: a podium, without sorting the whole list.</p><p><code>partition</code> splits a list into two piles: the elements for which the block says <code>true</code>, and the rest. It returns both piles in one array, and <code>passed, failed = …</code> catches them in two variables:</p>"
           },
           {
             "t": "c",
@@ -8370,7 +8375,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> cuts a list into pieces of <code>n</code> – the rows of a table, the pages of a long list, teams of four. The last piece gets whatever is left over:</p>"
+            "html": "<p><code>each_slice(n)</code> cuts a list into pieces of <code>n</code>: the rows of a table, teams of four. The alphabet has 26 letters. How many will the last row have?</p>"
           },
           {
             "t": "c",
@@ -8378,7 +8383,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_cons(2)</code> hands out pieces too, but they overlap: every element together with its neighbour – the first with the second, the second with the third, and so on. That is just what you need for changes from one day to the next. Without a block it passes the pairs on – to <code>to_a</code>, to look at them, or straight to <code>map</code>:</p>"
+            "html": "<p>Five: the last piece gets what is left over.</p><p><code>each_cons(2)</code> hands out pieces too, but they overlap: every element together with its neighbour. That is what changes from one day to the next need. Without a block it passes the pairs on, to <code>to_a</code> or straight to <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -8386,7 +8391,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sometimes the pieces have no fixed size, but you can tell where one ends. <code>chunk_while</code> keeps neighbours together as long as the block says <code>true</code>; <code>slice_when</code> cuts wherever the block says <code>true</code> – the same thing, seen from the other side. Chunky went to the lake on these days of the month. Which days were in a row?</p>"
+            "html": "<p>Five days, four changes.</p><p>Sometimes the pieces have no fixed size, but you can tell where one ends. <code>chunk_while</code> keeps neighbours together as long as the block says <code>true</code>. <code>slice_when</code> cuts wherever the block says <code>true</code>: the same thing, seen from the other side. Chunky went to the lake on these days of the month. Which days were in a row?</p>"
           },
           {
             "t": "c",
@@ -8394,7 +8399,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“1-3, 7-8, 12” – the way a calendar would put it; for a single day, <code>uniq</code> leaves just one number. The last tool: when the block of <code>map</code> returns an array for every element, you get a list of lists. <code>flat_map</code> makes one flat list out of it straight away – here every word of every sentence:</p>"
+            "html": "<p>“1-3, 7-8, 12”, the way a calendar would put it. For a single day, <code>uniq</code> leaves one number.</p><p>The last tool: when the block of <code>map</code> returns an array for every element, you get a list of lists. <code>flat_map</code> makes one flat list of it, here every word of every sentence:</p>"
           },
           {
             "t": "c",
@@ -8410,7 +8415,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Three tools, one line each: <code>zip</code> and then <code>to_h</code>; <code>each_cons(2)</code> and then <code>map</code> with the two neighbours; and <code>max</code> with a number."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && code.include?(\"zip\") && code.include?(\"each_cons\")",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> and <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8425,7 +8430,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Packing: <code>sizzle.chars</code>, then <code>chunk_while { |a, b| a == b }</code>; every run becomes its size plus its letter, and <code>join</code> glues them together. Unpacking: <code>secret.chars.each_slice(2)</code> gives pairs like <code>[\"3\", \"u\"]</code> – repeat the letter <code>to_i</code> times."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && (code.include?(\"chunk\") || code.include?(\"slice_when\")) && code.include?(\"each_slice\")",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> and <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8437,7 +8442,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>配列の便利な道具</h2><p>リストのための大きな道具は、もう知っています。<code>map</code>、<code>select</code>、<code>sort_by</code>、<code>reduce</code>です。このレッスンでは、道具箱の残りを全部取り出します。どれも、カウンターや補助の変数を使ったループを書かずにすませてくれる、小さなメソッドです。最初のものはファスナーのように働きます。<code>zip</code>は2つのリストを横に並べ、要素ごとにペアにします。それから<code>to_h</code>で、ペアからハッシュを作れます：</p>"
+            "html": "<h2>配列の便利な道具</h2><p>リストのための大きな道具は、もう知っています。<code>map</code>、<code>select</code>、<code>reduce</code>です。このレッスンでは小さな道具を足します。どれも、カウンターを使ったループを書かずにすませてくれます。最初の道具はファスナーのように働きます。<code>zip</code>は名前と点数から何を作ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -8445,7 +8450,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>レッスン{{nr:arrays}}の<code>each_with_index</code>は、位置を0から数えます。だからそこでは<code>i + 1</code>と書きました。<code>each.with_index(1)</code>なら、好きな数から数えはじめられます：</p>"
+            "html": "<p>ペアです。<code>zip</code>は2つのリストを要素ごとに組み合わせ、<code>to_h</code>はペアからハッシュを作ります。</p><p>レッスン{{nr:arrays}}の<code>each_with_index</code>は0から数えるので、あのときは<code>i + 1</code>と書きました。<code>each.with_index(1)</code>なら、好きな数から数え始められます：</p>"
           },
           {
             "t": "c",
@@ -8453,7 +8458,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>いちばん小さいものと大きいものを一度に知りたい？ それなら<code>minmax</code>です。大きいほうから2つなら<code>max(2)</code>、小さいほうから2つなら<code>min(2)</code>です。<code>max_by(2)</code>は、ブロックの値がいちばん大きい2つを取り出します。ここでは、名前と点数のペアの上位2つです。リスト全体を並べかえなくても、表彰台ができます：</p>"
+            "html": "<p>1を10に変えて、もう一度実行してみましょう。</p><p><code>minmax</code>はいちばん小さいものと大きいものを一度に返し、<code>max(2)</code>は大きいほうから2つを返します。<code>max_by(2)</code>は、ブロックの値がいちばん大きい2つを取り出します。最後の行は何を返すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -8461,7 +8466,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>partition</code>は、リストを一度に2つの山に分けます。ブロックが<code>true</code>を返す要素と、残りです。<code>select</code>と<code>reject</code>を同時にするようなものです。2つの山は、2つの配列が入った配列として返ってくるので、<code>passed, failed = …</code>で2つの変数に一度に受け取れます。レッスン{{nr:iteratoren}}のmapやselectで使った、テストの点数です：</p>"
+            "html": "<p>名前と点数のペアの上位2つです。リスト全体を並べかえなくても、表彰台ができます。</p><p><code>partition</code>はリストを2つの山に分けます。ブロックが<code>true</code>を返した要素と、残りです。2つの山を1つの配列に入れて返すので、<code>passed, failed = …</code>と書けば2つの変数で受け取れます：</p>"
           },
           {
             "t": "c",
@@ -8469,7 +8474,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code>は、リストを<code>n</code>個ずつに切り分けます。表の行、長いリストのページ、4人ずつのチームなどです。最後のひと切れには、残ったものが入ります：</p>"
+            "html": "<p><code>each_slice(n)</code>はリストを<code>n</code>個ずつに切り分けます。表の行や、4人ずつのチームを作るときに使えます。アルファベットは26文字です。最後の行は何文字になるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -8477,7 +8482,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_cons(2)</code>も切り分けますが、切れはしが重なります。どの要素も、となりの要素といっしょです。1番目と2番目、2番目と3番目、という具合です。ある日から次の日への変化を調べるのに、まさにぴったりです。ブロックを渡さなければ、ペアを先へ渡します。<code>to_a</code>に渡して中身を見たり、そのまま<code>map</code>に渡したりできます：</p>"
+            "html": "<p>5文字です。最後の切れはしには、残ったぶんが入ります。</p><p><code>each_cons(2)</code>も切り分けますが、切れはしが重なります。どの要素も、となりの要素と組になります。前の日からの変化を調べるのにぴったりです。ブロックなしで呼ぶと、ペアを<code>to_a</code>や<code>map</code>にそのまま渡せます：</p>"
           },
           {
             "t": "c",
@@ -8485,7 +8490,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>切れはしの大きさは決まっていないけれど、どこで終わるかはわかる、ということもあります。<code>chunk_while</code>は、ブロックが<code>true</code>を返すあいだ、となり同士をひとまとめにします。<code>slice_when</code>は、ブロックが<code>true</code>を返すところで切ります。同じことを反対側から見たものです。Chunkyは、月のこの日に湖へ行きました。連続していたのはどの日でしょう？</p>"
+            "html": "<p>5日ぶんで、変化は4つです。</p><p>切れはしの大きさは決まっていないけれど、どこで終わるかはわかる、ということもあります。<code>chunk_while</code>は、ブロックが<code>true</code>を返すあいだ、となり同士をひとまとめにします。<code>slice_when</code>は、ブロックが<code>true</code>を返すところで切ります。同じことを反対側から見たものです。Chunkyは、月のこの日に湖へ行きました。連続していたのはどの日でしょうか？</p>"
           },
           {
             "t": "c",
@@ -8493,7 +8498,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“1-3, 7-8, 12”。カレンダーならこう書くでしょう。1日だけのときは、<code>uniq</code>で数が1つだけ残ります。最後の道具です。<code>map</code>のブロックが要素ごとに配列を返すと、リストのリストになります。<code>flat_map</code>は、それをすぐに1つの平らなリストにします。ここでは、すべての文のすべての単語です：</p>"
+            "html": "<p>「1-3, 7-8, 12」。カレンダーならこう書くでしょう。1日だけのときは、<code>uniq</code>で数が1つだけ残ります。</p><p>最後の道具です。<code>map</code>のブロックが要素ごとに配列を返すと、リストのリストになります。<code>flat_map</code>は、それを1つの平らなリストにします。ここでは、すべての文のすべての単語です：</p>"
           },
           {
             "t": "c",
@@ -8509,7 +8514,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "道具3つで、1行ずつだよ。<code>zip</code>してから<code>to_h</code>。<code>each_cons(2)</code>してから、となり同士で<code>map</code>。それから、数をつけた<code>max</code>だね。"
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && code.include?(\"zip\") && code.include?(\"each_cons\")",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>、<code>changes = steps.each_cons(2).map { |before, after| after - before }</code>、<code>top_two = steps.max(2)</code>だよ。",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8524,7 +8529,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まとめるほうは、<code>sizzle.chars</code>のあとに<code>chunk_while { |a, b| a == b }</code>。連続を1つずつ、その長さと文字にして、<code>join</code>でつなげよう。戻すほうは、<code>secret.chars.each_slice(2)</code>で<code>[\"3\", \"u\"]</code>のようなペアが手に入るから、文字を<code>to_i</code>回くり返すんだ。"
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && (code.include?(\"chunk\") || code.include?(\"slice_when\")) && code.include?(\"each_slice\")",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code>と<code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>だよ。",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8536,7 +8541,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Encore des outils pour les listes</h2><p>Les grands outils pour les listes, vous les connaissez déjà : <code>map</code>, <code>select</code>, <code>sort_by</code>, <code>reduce</code>. Cette leçon vide le reste de la boîte à outils – de petites méthodes qui vous épargnent chacune une boucle avec un compteur ou une variable auxiliaire. La première fonctionne comme une fermeture éclair : <code>zip</code> pose deux listes côte à côte et les assemble, élément par élément, en paires. <code>to_h</code> fait ensuite un hash à partir des paires :</p>"
+            "html": "<h2>Encore des outils pour les listes</h2><p>Les grands outils pour les listes, vous les connaissez : <code>map</code>, <code>select</code>, <code>reduce</code>. Cette leçon en ajoute de petits, qui vous épargnent chacun une boucle avec un compteur. Le premier fonctionne comme une fermeture éclair. Que fera <code>zip</code> des noms et des points, à votre avis ?</p>"
           },
           {
             "t": "c",
@@ -8544,7 +8549,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_with_index</code>, de la leçon {{nr:arrays}}, compte les positions à partir de 0 – c’est pour cela que vous y avez écrit <code>i + 1</code>. <code>each.with_index(1)</code> commence à compter où vous voulez :</p>"
+            "html": "<p>Des paires : <code>zip</code> assemble deux listes élément par élément, et <code>to_h</code> fait un hash à partir des paires.</p><p><code>each_with_index</code>, vu dans la leçon {{nr:arrays}}, compte à partir de 0 ; c’est pourquoi vous y avez écrit <code>i + 1</code>. <code>each.with_index(1)</code> commence là où vous le dites :</p>"
           },
           {
             "t": "c",
@@ -8552,7 +8557,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le plus petit et le plus grand d’un coup ? <code>minmax</code>. Les deux plus grands ? <code>max(2)</code> – et <code>min(2)</code> donne les deux plus petits. Et <code>max_by(2)</code> choisit les deux pour lesquels le bloc donne le plus – ici les deux meilleures paires de nom et de score : un podium sans trier toute la liste :</p>"
+            "html": "<p>Remplacez le 1 par 10 et exécutez de nouveau la cellule.</p><p><code>minmax</code> donne le plus petit et le plus grand d’un coup, <code>max(2)</code> les deux plus grands. <code>max_by(2)</code> choisit les deux pour lesquels le bloc donne le plus. Qu’attendez-vous de la dernière ligne ?</p>"
           },
           {
             "t": "c",
@@ -8560,7 +8565,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>partition</code> sépare une liste en deux tas d’un seul coup : les éléments pour lesquels le bloc dit <code>true</code>, et le reste – <code>select</code> et <code>reject</code> à la fois. Elle renvoie les deux tas sous forme d’un array de deux arrays, et <code>passed, failed = …</code> les attrape dans deux variables en même temps. Les notes d’examen de la leçon {{nr:iteratoren}}, avec map, select et cie :</p>"
+            "html": "<p>Les deux meilleures paires de nom et de score : un podium, sans trier toute la liste.</p><p><code>partition</code> répartit une liste en deux tas : les éléments pour lesquels le bloc dit <code>true</code>, et les autres. Il renvoie les deux tas dans un seul array, et <code>passed, failed = …</code> les récupère dans deux variables :</p>"
           },
           {
             "t": "c",
@@ -8568,7 +8573,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> découpe une liste en morceaux de <code>n</code> – les lignes d’un tableau, les pages d’une longue liste, des équipes de quatre. Le dernier morceau reçoit ce qui reste :</p>"
+            "html": "<p><code>each_slice(n)</code> découpe une liste en morceaux de <code>n</code> : les lignes d’un tableau, des équipes de quatre. L’alphabet compte 26 lettres. Combien la dernière ligne en aura-t-elle ?</p>"
           },
           {
             "t": "c",
@@ -8576,7 +8581,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_cons(2)</code> distribue aussi des morceaux, mais ils se chevauchent : chaque élément avec son voisin – le premier avec le deuxième, le deuxième avec le troisième, et ainsi de suite. C’est exactement ce qu’il faut pour les variations d’un jour à l’autre. Sans bloc, il transmet les paires – à <code>to_a</code>, pour les regarder, ou directement à <code>map</code> :</p>"
+            "html": "<p>Cinq : le dernier morceau reçoit ce qui reste.</p><p><code>each_cons(2)</code> distribue aussi des morceaux, mais ils se chevauchent : chaque élément avec son voisin. C’est ce qu’il faut pour les changements d’un jour à l’autre. Sans bloc, il transmet les paires, à <code>to_a</code> ou directement à <code>map</code> :</p>"
           },
           {
             "t": "c",
@@ -8584,7 +8589,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Parfois, les morceaux n’ont pas de taille fixe, mais on voit où l’un se termine. <code>chunk_while</code> garde les voisins ensemble tant que le bloc dit <code>true</code> ; <code>slice_when</code> coupe là où le bloc dit <code>true</code> – la même chose, vue de l’autre côté. Chunky est allé au lac ces jours-là du mois. Quels jours se suivaient ?</p>"
+            "html": "<p>Cinq jours, quatre changements.</p><p>Parfois, les morceaux n’ont pas de taille fixe, mais on voit où l’un se termine. <code>chunk_while</code> garde les voisins ensemble tant que le bloc dit <code>true</code>. <code>slice_when</code> coupe là où le bloc dit <code>true</code> : la même chose, vue de l’autre côté. Chunky est allé au lac ces jours-là du mois. Quels jours se suivaient ?</p>"
           },
           {
             "t": "c",
@@ -8592,7 +8597,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>« 1-3, 7-8, 12 » – comme l’écrirait un calendrier ; pour un seul jour, <code>uniq</code> ne laisse qu’un nombre. Le dernier outil : quand le bloc de <code>map</code> renvoie un array pour chaque élément, vous obtenez une liste de listes. <code>flat_map</code> en fait directement une seule liste plate – ici chaque mot de chaque phrase :</p>"
+            "html": "<p>« 1-3, 7-8, 12 », comme l’écrirait un calendrier. Pour un seul jour, <code>uniq</code> ne laisse qu’un nombre.</p><p>Le dernier outil : quand le bloc de <code>map</code> renvoie un array pour chaque élément, vous obtenez une liste de listes. <code>flat_map</code> en fait une seule liste plate, ici chaque mot de chaque phrase :</p>"
           },
           {
             "t": "c",
@@ -8608,7 +8613,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trois outils, une ligne chacun : <code>zip</code> puis <code>to_h</code> ; <code>each_cons(2)</code> puis <code>map</code> avec les deux voisins ; et <code>max</code> avec un nombre."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && code.include?(\"zip\") && code.include?(\"each_cons\")",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> et <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8623,7 +8628,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Compresser : <code>sizzle.chars</code>, puis <code>chunk_while { |a, b| a == b }</code> ; chaque série devient sa taille suivie de sa lettre, et <code>join</code> colle le tout. Décompresser : <code>secret.chars.each_slice(2)</code> donne des paires comme <code>[\"3\", \"u\"]</code> – répétez la lettre <code>to_i</code> fois."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && (code.include?(\"chunk\") || code.include?(\"slice_when\")) && code.include?(\"each_slice\")",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> et <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8635,7 +8640,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Altri strumenti per gli elenchi</h2><p>I grandi strumenti per gli elenchi li conosci già: <code>map</code>, <code>select</code>, <code>sort_by</code>, <code>reduce</code>. Questa lezione svuota il resto della cassetta degli attrezzi: piccoli metodi che ti risparmiano ciascuno un ciclo con un contatore o una variabile d'appoggio. Il primo funziona come una cerniera lampo: <code>zip</code> mette due elenchi uno accanto all'altro e li unisce, elemento per elemento, in coppie. Poi <code>to_h</code> fa un hash con le coppie:</p>"
+            "html": "<h2>Altri strumenti per gli elenchi</h2><p>I grandi strumenti per gli elenchi li conosci: <code>map</code>, <code>select</code>, <code>reduce</code>. Questa lezione ne aggiunge di piccoli, e ognuno ti risparmia un ciclo con un contatore. Il primo funziona come una cerniera lampo. Secondo te, che cosa fa <code>zip</code> con i nomi e i punti?</p>"
           },
           {
             "t": "c",
@@ -8643,7 +8648,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_with_index</code> della lezione {{nr:arrays}} conta le posizioni da 0: per questo lì hai scritto <code>i + 1</code>. <code>each.with_index(1)</code> comincia a contare da dove vuoi tu:</p>"
+            "html": "<p>Coppie: <code>zip</code> unisce due elenchi elemento per elemento, e <code>to_h</code> fa un hash con le coppie.</p><p><code>each_with_index</code>, dalla lezione {{nr:arrays}}, conta da 0: per questo lì hai scritto <code>i + 1</code>. <code>each.with_index(1)</code> comincia da dove dici tu:</p>"
           },
           {
             "t": "c",
@@ -8651,7 +8656,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il più piccolo e il più grande in un colpo solo? <code>minmax</code>. I due più grandi? <code>max(2)</code>, e <code>min(2)</code> dà i due più piccoli. E <code>max_by(2)</code> sceglie i due per cui il blocco dà di più, qui le due migliori coppie di nome e punteggio: un podio senza ordinare tutto l'elenco:</p>"
+            "html": "<p>Cambia l'1 in 10 ed esegui di nuovo la cella.</p><p><code>minmax</code> dà il più piccolo e il più grande in un colpo solo, <code>max(2)</code> i due più grandi. <code>max_by(2)</code> sceglie i due per cui il blocco dà di più. Che cosa ti aspetti dall'ultima riga?</p>"
           },
           {
             "t": "c",
@@ -8659,7 +8664,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>partition</code> divide un elenco in due mucchi in un colpo solo: gli elementi per cui il blocco dice <code>true</code>, e il resto. È <code>select</code> e <code>reject</code> insieme. Restituisce i due mucchi come un array di due array, e <code>passed, failed = …</code> li prende in due variabili in una volta. I punteggi dei test della lezione {{nr:iteratoren}}, con map, select &amp; co.:</p>"
+            "html": "<p>Le due migliori coppie di nome e punteggio: un podio, senza ordinare tutto l'elenco.</p><p><code>partition</code> divide un elenco in due mucchi: gli elementi per cui il blocco dice <code>true</code>, e gli altri. Restituisce i due mucchi in un solo array, e <code>passed, failed = …</code> li raccoglie in due variabili:</p>"
           },
           {
             "t": "c",
@@ -8667,7 +8672,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> taglia un elenco in pezzi da <code>n</code>: le righe di una tabella, le pagine di un lungo elenco, squadre da quattro. L'ultimo pezzo riceve quello che avanza:</p>"
+            "html": "<p><code>each_slice(n)</code> taglia un elenco in pezzi da <code>n</code>: le righe di una tabella, squadre da quattro. L'alfabeto ha 26 lettere. Quante ne avrà l'ultima riga?</p>"
           },
           {
             "t": "c",
@@ -8675,7 +8680,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Anche <code>each_cons(2)</code> distribuisce pezzi, ma si sovrappongono: ogni elemento insieme al suo vicino, il primo con il secondo, il secondo con il terzo e così via. È proprio quello che serve per le variazioni da un giorno all'altro. Senza blocco passa avanti le coppie: a <code>to_a</code>, per guardarle, o direttamente a <code>map</code>:</p>"
+            "html": "<p>Cinque: l'ultimo pezzo prende quello che avanza.</p><p>Anche <code>each_cons(2)</code> distribuisce pezzi, ma si sovrappongono: ogni elemento insieme al suo vicino. È quello che serve per le variazioni da un giorno all'altro. Senza blocco passa le coppie a <code>to_a</code> o direttamente a <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -8683,7 +8688,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A volte i pezzi non hanno una grandezza fissa, ma si capisce dove finisce uno. <code>chunk_while</code> tiene insieme i vicini finché il blocco dice <code>true</code>; <code>slice_when</code> taglia dove il blocco dice <code>true</code>: la stessa cosa, vista dall'altra parte. Chunky è andato al lago in questi giorni del mese. Quali giorni erano di fila?</p>"
+            "html": "<p>Cinque giorni, quattro variazioni.</p><p>A volte i pezzi non hanno una grandezza fissa, ma si capisce dove finisce uno. <code>chunk_while</code> tiene insieme i vicini finché il blocco dice <code>true</code>. <code>slice_when</code> taglia dove il blocco dice <code>true</code>: la stessa cosa, vista dall'altra parte. Chunky è andato al lago in questi giorni del mese. Quali giorni erano di fila?</p>"
           },
           {
             "t": "c",
@@ -8691,7 +8696,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“1-3, 7-8, 12”, come lo scriverebbe un calendario; per un giorno solo, <code>uniq</code> lascia un unico numero. L'ultimo strumento: quando il blocco di <code>map</code> restituisce un array per ogni elemento, ottieni un elenco di elenchi. <code>flat_map</code> ne fa subito un unico elenco piatto, qui ogni parola di ogni frase:</p>"
+            "html": "<p>“1-3, 7-8, 12”, come lo scriverebbe un calendario. Per un giorno solo, <code>uniq</code> lascia un unico numero.</p><p>L'ultimo strumento: quando il blocco di <code>map</code> restituisce un array per ogni elemento, ottieni un elenco di elenchi. <code>flat_map</code> ne fa un unico elenco piatto, qui ogni parola di ogni frase:</p>"
           },
           {
             "t": "c",
@@ -8707,7 +8712,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tre strumenti, una riga ciascuno: <code>zip</code> e poi <code>to_h</code>; <code>each_cons(2)</code> e poi <code>map</code> con i due vicini; e <code>max</code> con un numero."
             ],
-            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && code.include?(\"zip\") && code.include?(\"each_cons\")",
+            "check": "per_day == { \"Mon\" => 4200, \"Tue\" => 6100, \"Wed\" => 5800, \"Thu\" => 9000, \"Fri\" => 3500, \"Sat\" => 12000, \"Sun\" => 7400 } && changes == [1900, -300, 3200, -5500, 8500, -4600] && [[12000, 9000], [9000, 12000]].include?(top_two) && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*changes\\s*=\\s*\\[\\s*-?\\d/)",
             "hint": "<code>per_day = days.zip(steps).to_h</code>, <code>changes = steps.each_cons(2).map { |before, after| after - before }</code> e <code>top_two = steps.max(2)</code>.",
             "solution": "days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n\nper_day = days.zip(steps).to_h\nchanges = steps.each_cons(2).map { |before, after| after - before }\ntop_two = steps.max(2)"
           },
@@ -8722,7 +8727,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comprimere: <code>sizzle.chars</code>, poi <code>chunk_while { |a, b| a == b }</code>; ogni sequenza diventa la sua lunghezza più la sua lettera, e <code>join</code> le incolla insieme. Decomprimere: <code>secret.chars.each_slice(2)</code> dà coppie come <code>[\"3\", \"u\"]</code>: ripeti la lettera <code>to_i</code> volte."
             ],
-            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && (code.include?(\"chunk\") || code.include?(\"slice_when\")) && code.include?(\"each_slice\")",
+            "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> e <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
             "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
           }
@@ -8737,7 +8742,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>nil, true und Symbole</h2><p>Drei kleine Werte begegnen dir in Ruby überall. Der erste ist <code>nil</code> – „nichts“. Du bekommst es, wann immer es keine Antwort gibt: ein Schlüssel, den der Hash nicht hat, eine Stelle hinter dem Ende eines Arrays, ein <code>find</code>, das nichts findet:</p>"
+            "html": "<h2>nil, true und Symbole</h2><p>Manchmal gibt es keine Antwort: ein Schlüssel, den der Hash nicht hat, eine Stelle hinter dem Ende eines Arrays, ein <code>find</code>, das nichts findet. Was sagt Ruby dann wohl?</p>"
           },
           {
             "t": "c",
@@ -8745,7 +8750,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code> ist ein echtes Objekt mit eigenen Methoden. <code>nil?</code> fragt, ob etwas nil ist, und <code>to_s</code>, <code>to_a</code> und <code>to_i</code> machen daraus einen leeren String, ein leeres Array und 0:</p>"
+            "html": "<p>Dreimal <code>nil</code>: Rubys Wort für „nichts“. Die letzte Zeile zeigt, dass nil ein Wert wie jeder andere ist, mit einer eigenen Klasse. Methoden hat es auch: <code>nil?</code> fragt, ob etwas nil ist, und <code>to_s</code>, <code>to_a</code> und <code>to_i</code> machen aus nil einen leeren String, ein leeres Array und 0:</p>"
           },
           {
             "t": "c",
@@ -8753,7 +8758,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In einem <code>if</code> gelten nur zwei Werte als falsch: <code>false</code> und <code>nil</code>. <em>Alles</em> andere gilt als wahr – sogar <code>0</code>, der leere String und das leere Array, anders als in vielen anderen Sprachen:</p>"
+            "html": "<p>Ein <code>if</code> braucht wahr oder falsch, aber du kannst ihm jeden Wert geben. Welche der sechs Werte in der nächsten Zelle gelten wohl als wahr?</p>"
           },
           {
             "t": "c",
@@ -8761,7 +8766,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zwei Abkürzungen kümmern sich um nil. <code>a || b</code> liefert einen Ersatz: Es ist <code>a</code>, ausser <code>a</code> ist nil oder false – dann ist es <code>b</code>. Und <code>||=</code> weist nur zu, wenn die Variable noch leer ist, praktisch für „einmal setzen“:</p>"
+            "html": "<p>Nur zwei Werte gelten als falsch: <code>false</code> und <code>nil</code>. <em>Alles</em> andere gilt als wahr, sogar <code>0</code>, der leere String und das leere Array.</p><p>Darauf bauen zwei Abkürzungen. <code>a || b</code> liefert einen Ersatz: Es ist <code>a</code>, ausser <code>a</code> ist nil oder false; dann ist es <code>b</code>. Und <code>||=</code> weist nur zu, wenn die Variable noch nil oder false ist:</p>"
           },
           {
             "t": "c",
@@ -8769,7 +8774,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Methode auf nil aufzurufen ist der häufigste Fehler überhaupt: <code>undefined method 'upcase' for nil</code>. Der <strong>Safe-Navigation-Operator</strong> <code>&amp;.</code> ruft die Methode nur auf, wenn etwas da ist; sonst ist der ganze Ausdruck einfach nil – und <code>||</code> kann ihn auffangen:</p>"
+            "html": "<p>Eine Methode aufzurufen, die nil nicht hat, scheitert. Lektion {{nr:reduce}} hat die Meldung gezeigt: <code>undefined method '+' for nil</code>. Der <strong>Safe-Navigation-Operator</strong> <code>&amp;.</code> ruft die Methode nur auf, wenn etwas da ist. Sonst ist der ganze Ausdruck nil, und <code>||</code> kann ihn auffangen. Isi steht nicht im Hash: Was erwartest du von den letzten beiden Zeilen?</p>"
           },
           {
             "t": "c",
@@ -8777,7 +8782,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und Symbole? <code>:speck</code> sieht aus wie ein String ohne Anführungszeichen, und in gewisser Weise ist es einer: ein Name. Aber ein Symbol gibt es nur einmal – jedes <code>:speck</code> in deinem Programm ist genau dasselbe Objekt, und es lässt sich nie ändern. <code>to_s</code> und <code>to_sym</code> wandeln zwischen beiden um:</p>"
+            "html": "<p><code>nil</code> und <code>\"NICHTS\"</code>, und kein Fehler.</p><p>Jetzt zu den Symbolen. Du benutzt sie seit Lektion {{nr:hashes}} als Schlüssel von Hashes. <code>:speck</code> sieht aus wie ein String ohne Anführungszeichen, und in gewisser Weise ist es einer: ein Name. Die Kommentare sagen, was es unterscheidet:</p>"
           },
           {
             "t": "c",
@@ -8785,7 +8790,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Darum sind Symbole die liebsten Schlüssel von Hashes: Sie sind Namen, kein Text. Daten von aussen – aus einer Datei, aus dem Netz – kommen aber mit Strings als Schlüssel. <code>transform_keys(&amp;:to_sym)</code> macht Symbole daraus:</p>"
+            "html": "<p>Ein Symbol gibt es nur einmal: Jedes <code>:speck</code> in deinem Programm ist genau dasselbe Objekt, und es ändert sich nie. <code>to_s</code> und <code>to_sym</code> wandeln zwischen Symbol und String um.</p><p>Das passt zu Hash-Schlüsseln: Sie sind Namen, kein Text. Daten von aussen, aus einer Datei oder aus dem Netz, kommen aber mit Strings als Schlüssel. <code>transform_keys(&amp;:to_sym)</code> macht Symbole daraus:</p>"
           },
           {
             "t": "c",
@@ -8801,7 +8806,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Mach aus jedem Gericht mit <code>to_sym</code> ein Symbol, bevor du es in <code>karte</code> nachschlägst. Ein Gericht, das fehlt, ergibt nil – <code>|| 0</code> macht daraus 0. Für die fehlenden: <code>select</code> die Gerichte, deren Preis <code>nil?</code> ist."
             ],
-            "check": "summe.round(2) == 5.7 && fehlt == [\"toast\"] && code.include?(\"to_sym\")",
+            "check": "summe.round(2) == 5.7 && fehlt == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:summe\\s*=\\s*5\\.7|fehlt\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>summe = bestellung.sum { |gericht| karte[gericht.to_sym] || 0 }</code> und <code>fehlt = bestellung.select { |gericht| karte[gericht.to_sym].nil? }</code>.",
             "solution": "karte = { speck: 4.5, ei: 1.2 }\nbestellung = [\"speck\", \"toast\", \"ei\"]\n\nsumme = bestellung.sum { |gericht| karte[gericht.to_sym] || 0 }\nfehlt = bestellung.select { |gericht| karte[gericht.to_sym].nil? }"
           },
@@ -8816,7 +8821,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>wort[0]</code> ist der erste Buchstabe. <code>gruppen[wort[0]] ||= []</code> legt nur beim ersten Mal ein leeres Array hin; danach hängt <code>&lt;&lt;</code> das Wort an."
             ],
-            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && code.include?(\"||=\")",
+            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*gruppen\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>woerter.each do |wort|</code>, darin <code>gruppen[wort[0]] ||= []</code> und <code>gruppen[wort[0]] &lt;&lt; wort</code>, dann <code>end</code>.",
             "solution": "woerter = %w[Speck Ei Senf Essig Apfel]\ngruppen = {}\n\nwoerter.each do |wort|\n  gruppen[wort[0]] ||= []\n  gruppen[wort[0]] << wort\nend"
           }
@@ -8828,7 +8833,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>nil, true and symbols</h2><p>Three small values turn up everywhere in Ruby. The first is <code>nil</code> – “nothing”. You get it whenever there is no answer: a hash key that doesn't exist, a position past the end of an array, a <code>find</code> that finds nothing:</p>"
+            "html": "<h2>nil, true and symbols</h2><p>Sometimes there is no answer: a hash key that doesn't exist, a position past the end of an array, a <code>find</code> that finds nothing. What do you expect Ruby to say then?</p>"
           },
           {
             "t": "c",
@@ -8836,7 +8841,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code> is a real object with methods of its own. <code>nil?</code> asks whether something is nil, and <code>to_s</code>, <code>to_a</code> and <code>to_i</code> turn it into an empty string, an empty array and 0:</p>"
+            "html": "<p><code>nil</code>, three times: Ruby's word for “nothing”. The last line shows that nil is a value like any other, with a class of its own. It has methods too: <code>nil?</code> asks whether something is nil, and <code>to_s</code>, <code>to_a</code> and <code>to_i</code> turn nil into an empty string, an empty array and 0:</p>"
           },
           {
             "t": "c",
@@ -8844,7 +8849,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In an <code>if</code> only two values count as false: <code>false</code> and <code>nil</code>. <em>Everything</em> else counts as true – even <code>0</code>, the empty string and the empty array, unlike in many other languages:</p>"
+            "html": "<p>An <code>if</code> needs true or false, but you can hand it any value. Which of the six values in the next cell do you expect to count as true?</p>"
           },
           {
             "t": "c",
@@ -8852,7 +8857,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Two shortcuts deal with nil. <code>a || b</code> gives a fallback: it is <code>a</code>, unless <code>a</code> is nil or false – then it is <code>b</code>. And <code>||=</code> assigns only when the variable is still empty, which is handy for “set it once”:</p>"
+            "html": "<p>Only two values count as false: <code>false</code> and <code>nil</code>. <em>Everything</em> else counts as true, even <code>0</code>, the empty string and the empty array.</p><p>Two shortcuts build on that. <code>a || b</code> gives a fallback: it is <code>a</code>, unless <code>a</code> is nil or false; then it is <code>b</code>. And <code>||=</code> assigns only when the variable is still nil or false:</p>"
           },
           {
             "t": "c",
@@ -8860,7 +8865,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Calling a method on nil is the most common error there is: <code>undefined method 'upcase' for nil</code>. The <strong>safe navigation operator</strong> <code>&amp;.</code> only calls the method when there is something there; otherwise the whole expression is simply nil – and <code>||</code> can catch it:</p>"
+            "html": "<p>Calling a method that nil does not have fails. Lesson {{nr:reduce}} showed the message: <code>undefined method '+' for nil</code>. The <strong>safe navigation operator</strong> <code>&amp;.</code> calls the method only when there is something there. Otherwise the whole expression is nil, and <code>||</code> can catch it. Isi is not in the hash: what do you expect from the last two lines?</p>"
           },
           {
             "t": "c",
@@ -8868,7 +8873,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And symbols? <code>:bacon</code> looks like a string without quotes, and in a way it is one: a name. But a symbol exists only once – every <code>:bacon</code> in your program is the very same object, and it can never be changed. <code>to_s</code> and <code>to_sym</code> convert between the two:</p>"
+            "html": "<p><code>nil</code> and <code>\"NOTHING\"</code>, and no error.</p><p>Now symbols. You have used them as hash keys since lesson {{nr:hashes}}. <code>:bacon</code> looks like a string without quotes, and in a way it is one: a name. The comments say what makes it different:</p>"
           },
           {
             "t": "c",
@@ -8876,7 +8881,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That makes symbols the favourite keys of hashes: they are names, not text. But data from outside – a file, the web – comes with strings as keys. <code>transform_keys(&amp;:to_sym)</code> turns them into symbols:</p>"
+            "html": "<p>A symbol exists only once: every <code>:bacon</code> in your program is the very same object, and it never changes. <code>to_s</code> and <code>to_sym</code> convert between symbol and string.</p><p>That suits hash keys: they are names, not text. But data from outside, from a file or the web, comes with strings as keys. <code>transform_keys(&amp;:to_sym)</code> turns them into symbols:</p>"
           },
           {
             "t": "c",
@@ -8892,7 +8897,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Turn each dish into a symbol with <code>to_sym</code> before you look it up in <code>menu</code>. A dish that isn't there gives nil – <code>|| 0</code> turns that into 0. For the missing ones: <code>select</code> the dishes whose price is <code>nil?</code>."
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && code.include?(\"to_sym\")",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code> and <code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>.",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -8907,7 +8912,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> is the first letter. <code>groups[word[0]] ||= []</code> puts an empty array there only the first time; after that, <code>&lt;&lt;</code> adds the word."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.include?(\"||=\")",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, inside <code>groups[word[0]] ||= []</code> and <code>groups[word[0]] &lt;&lt; word</code>, then <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -8919,7 +8924,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>nil、trueとシンボル</h2><p>Rubyでは、3つの小さな値がいたるところに出てきます。1つめは<code>nil</code>、つまり「なにもない」です。答えがないときには、いつでもこれが返ってきます。ハッシュにないキー、配列の終わりより先の位置、何も見つからなかった<code>find</code>などです：</p>"
+            "html": "<h2>nil、trueとシンボル</h2><p>答えがないこともあります。ハッシュにないキー、配列の終わりより先の位置、何も見つからない<code>find</code>。そんなとき、Rubyは何を返すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -8927,7 +8932,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code>は、自分のメソッドを持った本物のオブジェクトです。<code>nil?</code>はnilかどうかを聞き、<code>to_s</code>、<code>to_a</code>、<code>to_i</code>はそれを空の文字列、空の配列、0に変えます：</p>"
+            "html": "<p>3回とも<code>nil</code>です。Rubyで「何もない」を表す値です。最後の行からわかるように、nilもほかの値と同じで、自分のクラスを持っています。メソッドもあります。<code>nil?</code>はnilかどうかを答え、<code>to_s</code>、<code>to_a</code>、<code>to_i</code>はnilを空の文字列、空の配列、0に変えます：</p>"
           },
           {
             "t": "c",
@@ -8935,7 +8940,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>if</code>の中で偽になる値は、<code>false</code>と<code>nil</code>の2つだけです。それ以外は<em>すべて</em>真になります。多くのほかの言語とちがって、<code>0</code>も空の文字列も空の配列も真です：</p>"
+            "html": "<p><code>if</code>に必要なのは真か偽ですが、どんな値でも渡せます。次のセルの6つの値のうち、真として扱われるのはどれだと思いますか？</p>"
           },
           {
             "t": "c",
@@ -8943,7 +8948,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>nilを扱う近道が2つあります。<code>a || b</code>は代わりの値をくれます。<code>a</code>がnilかfalseでなければ<code>a</code>、そうなら<code>b</code>です。そして<code>||=</code>は、変数がまだ空のときだけ代入します。「一度だけ入れる」のに便利です：</p>"
+            "html": "<p>偽として扱われる値は<code>false</code>と<code>nil</code>の2つだけです。それ以外は<em>すべて</em>真です。<code>0</code>も、空の文字列も、空の配列も真になります。</p><p>これを使った短い書き方が2つあります。<code>a || b</code>は代わりの値を用意します。ふつうは<code>a</code>ですが、<code>a</code>がnilかfalseのときは<code>b</code>になります。<code>||=</code>は、変数がまだnilかfalseのときだけ代入します：</p>"
           },
           {
             "t": "c",
@@ -8951,7 +8956,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>nilに対してメソッドを呼ぶのは、いちばんよくあるエラーです。<code>undefined method 'upcase' for nil</code>。<strong>ぼっち演算子</strong>（safe navigation operator）<code>&amp;.</code>は、何かあるときだけメソッドを呼びます。なければ式全体がただのnilになり、それを<code>||</code>で受け止められます：</p>"
+            "html": "<p>nilが持っていないメソッドを呼ぶと失敗します。レッスン{{nr:reduce}}で見たメッセージ、<code>undefined method '+' for nil</code>です。<strong>ぼっち演算子</strong>（safe navigation operator）<code>&amp;.</code>は、何かあるときだけメソッドを呼びます。なければ式全体がnilになり、それを<code>||</code>で受け止められます。Isiはハッシュにいません。最後の2行は何を返すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -8959,7 +8964,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ではシンボルは？<code>:bacon</code>は引用符のない文字列のように見えますし、ある意味ではそのとおり、名前です。でもシンボルは1つしか存在しません。プログラムのどの<code>:bacon</code>もまったく同じオブジェクトで、決して変えられません。<code>to_s</code>と<code>to_sym</code>で、たがいに変換できます：</p>"
+            "html": "<p><code>nil</code>と<code>\"NOTHING\"</code>です。エラーにはなりません。</p><p>次はシンボルです。レッスン{{nr:hashes}}から、ハッシュのキーとして使ってきました。<code>:bacon</code>はクォートのない文字列のように見えますし、ある意味ではそのとおりで、名前を表します。文字列との違いはコメントに書いてあります：</p>"
           },
           {
             "t": "c",
@@ -8967,7 +8972,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>だからシンボルは、ハッシュのキーとして人気があります。文字ではなく名前だからです。でも外から来るデータ（ファイルやウェブ）は、キーが文字列です。<code>transform_keys(&amp;:to_sym)</code>でシンボルにできます：</p>"
+            "html": "<p>シンボルは1つしか存在しません。プログラムの中の<code>:bacon</code>はどれもまったく同じオブジェクトで、変わることがありません。<code>to_s</code>と<code>to_sym</code>で、シンボルと文字列を変換できます。</p><p>だからハッシュのキーに向いています。キーは名前であって、文章ではないからです。でも、ファイルやウェブなど外から来るデータは、キーが文字列になっています。<code>transform_keys(&amp;:to_sym)</code>でシンボルに変えられます：</p>"
           },
           {
             "t": "c",
@@ -8983,7 +8988,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>menu</code>で調べる前に、料理を<code>to_sym</code>でシンボルにしよう。ない料理はnilになるから、<code>|| 0</code>で0にするんだ。足りないほうは、値段が<code>nil?</code>の料理を<code>select</code>してね。"
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && code.include?(\"to_sym\")",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code>、<code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>だよ。",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -8998,7 +9003,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code>が最初の文字だよ。<code>groups[word[0]] ||= []</code>は最初の1回だけ空の配列を置いて、そのあとは<code>&lt;&lt;</code>で単語を追加するんだ。"
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.include?(\"||=\")",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>、中に<code>groups[word[0]] ||= []</code>と<code>groups[word[0]] &lt;&lt; word</code>、それから<code>end</code>だよ。",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9010,7 +9015,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>nil, true et les symboles</h2><p>Trois petites valeurs apparaissent partout en Ruby. La première est <code>nil</code> – « rien ». Vous l’obtenez chaque fois qu’il n’y a pas de réponse : une clé de hash qui n’existe pas, une position au-delà de la fin d’un array, un <code>find</code> qui ne trouve rien :</p>"
+            "html": "<h2>nil, true et les symboles</h2><p>Parfois, il n’y a pas de réponse : une clé que le hash n’a pas, une position au-delà de la fin d’un array, un <code>find</code> qui ne trouve rien. Que répond Ruby dans ce cas, à votre avis ?</p>"
           },
           {
             "t": "c",
@@ -9018,7 +9023,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code> est un véritable objet, avec ses propres méthodes. <code>nil?</code> demande si quelque chose est nil, et <code>to_s</code>, <code>to_a</code> et <code>to_i</code> le transforment en chaîne vide, en array vide et en 0 :</p>"
+            "html": "<p>Trois fois <code>nil</code> : le mot de Ruby pour « rien ». La dernière ligne montre que nil est une valeur comme les autres, avec sa propre classe. Il a aussi des méthodes : <code>nil?</code> demande si quelque chose est nil, et <code>to_s</code>, <code>to_a</code> et <code>to_i</code> transforment nil en chaîne vide, en array vide et en 0 :</p>"
           },
           {
             "t": "c",
@@ -9026,7 +9031,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dans un <code>if</code>, seules deux valeurs comptent comme fausses : <code>false</code> et <code>nil</code>. <em>Tout</em> le reste compte comme vrai – même <code>0</code>, la chaîne vide et l’array vide, contrairement à beaucoup d’autres langages :</p>"
+            "html": "<p>Un <code>if</code> a besoin de vrai ou de faux, mais vous pouvez lui donner n’importe quelle valeur. Parmi les six valeurs de la cellule suivante, lesquelles compteront comme vraies, à votre avis ?</p>"
           },
           {
             "t": "c",
@@ -9034,7 +9039,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux raccourcis permettent de gérer nil. <code>a || b</code> fournit une valeur de repli : c’est <code>a</code>, sauf si <code>a</code> est nil ou false – alors c’est <code>b</code>. Et <code>||=</code> n’affecte que si la variable est encore vide, ce qui est pratique pour « définir une seule fois » :</p>"
+            "html": "<p>Seules deux valeurs comptent comme fausses : <code>false</code> et <code>nil</code>. <em>Tout</em> le reste compte comme vrai, même <code>0</code>, la chaîne vide et l’array vide.</p><p>Deux raccourcis s’appuient là-dessus. <code>a || b</code> fournit une valeur de secours : c’est <code>a</code>, sauf si <code>a</code> est nil ou false ; dans ce cas, c’est <code>b</code>. Et <code>||=</code> n’affecte que si la variable vaut encore nil ou false :</p>"
           },
           {
             "t": "c",
@@ -9042,7 +9047,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Appeler une méthode sur nil est l’erreur la plus courante qui soit : <code>undefined method 'upcase' for nil</code>. L’<strong>opérateur de navigation sûre</strong> <code>&amp;.</code> n’appelle la méthode que s’il y a quelque chose ; sinon, toute l’expression vaut simplement nil – et <code>||</code> peut la rattraper :</p>"
+            "html": "<p>Appeler une méthode que nil n’a pas échoue. La leçon {{nr:reduce}} a montré le message : <code>undefined method '+' for nil</code>. L’<strong>opérateur de navigation sûre</strong> <code>&amp;.</code> n’appelle la méthode que s’il y a quelque chose. Sinon, toute l’expression vaut nil, et <code>||</code> peut la rattraper. Isi n’est pas dans le hash : qu’attendez-vous des deux dernières lignes ?</p>"
           },
           {
             "t": "c",
@@ -9050,7 +9055,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et les symboles ? <code>:bacon</code> ressemble à une chaîne sans guillemets, et d’une certaine manière c’en est une : un nom. Mais un symbole n’existe qu’une seule fois – chaque <code>:bacon</code> de votre programme est exactement le même objet, et il ne peut jamais être modifié. <code>to_s</code> et <code>to_sym</code> convertissent de l’un à l’autre :</p>"
+            "html": "<p><code>nil</code> et <code>\"NOTHING\"</code>, et aucune erreur.</p><p>Passons aux symboles. Vous les utilisez comme clés de hash depuis la leçon {{nr:hashes}}. <code>:bacon</code> ressemble à une chaîne sans guillemets, et d’une certaine manière c’en est une : un nom. Les commentaires disent ce qui le distingue :</p>"
           },
           {
             "t": "c",
@@ -9058,7 +9063,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>C’est pourquoi les symboles sont les clés préférées des hashes : ce sont des noms, pas du texte. Mais les données venant de l’extérieur – un fichier, le web – arrivent avec des chaînes comme clés. <code>transform_keys(&amp;:to_sym)</code> les transforme en symboles :</p>"
+            "html": "<p>Un symbole n’existe qu’une fois : chaque <code>:bacon</code> de votre programme est exactement le même objet, et il ne change jamais. <code>to_s</code> et <code>to_sym</code> convertissent entre symbole et chaîne.</p><p>Cela convient aux clés de hash : ce sont des noms, pas du texte. Mais les données venues de l’extérieur, d’un fichier ou du web, arrivent avec des chaînes comme clés. <code>transform_keys(&amp;:to_sym)</code> en fait des symboles :</p>"
           },
           {
             "t": "c",
@@ -9074,7 +9079,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Transformez chaque plat en symbole avec <code>to_sym</code> avant de le chercher dans <code>menu</code>. Un plat absent donne nil – <code>|| 0</code> le transforme en 0. Pour les plats manquants : sélectionnez avec <code>select</code> ceux dont le prix est <code>nil?</code>."
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && code.include?(\"to_sym\")",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code> et <code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>.",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -9089,7 +9094,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> est la première lettre. <code>groups[word[0]] ||= []</code> n’y place un array vide que la première fois ; ensuite, <code>&lt;&lt;</code> ajoute le mot."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.include?(\"||=\")",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, à l’intérieur <code>groups[word[0]] ||= []</code> et <code>groups[word[0]] &lt;&lt; word</code>, puis <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9101,7 +9106,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>nil, true e i simboli</h2><p>Tre piccoli valori spuntano ovunque in Ruby. Il primo è <code>nil</code>, “niente”. Lo ottieni ogni volta che non c'è una risposta: una chiave di hash che non esiste, una posizione oltre la fine di un array, un <code>find</code> che non trova nulla:</p>"
+            "html": "<h2>nil, true e i simboli</h2><p>A volte non c'è una risposta: una chiave che l'hash non ha, una posizione oltre la fine di un array, un <code>find</code> che non trova niente. Secondo te, che cosa risponde Ruby in questi casi?</p>"
           },
           {
             "t": "c",
@@ -9109,7 +9114,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code> è un vero oggetto, con metodi propri. <code>nil?</code> chiede se qualcosa è nil, e <code>to_s</code>, <code>to_a</code> e <code>to_i</code> lo trasformano in una stringa vuota, in un array vuoto e in 0:</p>"
+            "html": "<p>Tre volte <code>nil</code>: la parola di Ruby per “niente”. L'ultima riga mostra che nil è un valore come gli altri, con una classe tutta sua. Ha anche dei metodi: <code>nil?</code> chiede se qualcosa è nil, e <code>to_s</code>, <code>to_a</code> e <code>to_i</code> trasformano nil in una stringa vuota, un array vuoto e 0:</p>"
           },
           {
             "t": "c",
@@ -9117,7 +9122,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In un <code>if</code> solo due valori contano come falsi: <code>false</code> e <code>nil</code>. <em>Tutto</em> il resto conta come vero, perfino <code>0</code>, la stringa vuota e l'array vuoto, a differenza di molti altri linguaggi:</p>"
+            "html": "<p>Un <code>if</code> ha bisogno di vero o falso, ma puoi dargli qualsiasi valore. Secondo te, quali dei sei valori della prossima cella valgono come veri?</p>"
           },
           {
             "t": "c",
@@ -9125,7 +9130,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due scorciatoie si occupano di nil. <code>a || b</code> fornisce un valore di riserva: vale <code>a</code>, a meno che <code>a</code> sia nil o false, e allora vale <code>b</code>. E <code>||=</code> assegna solo se la variabile è ancora vuota, comodo per “impostalo una volta sola”:</p>"
+            "html": "<p>Solo due valori valgono come falsi: <code>false</code> e <code>nil</code>. <em>Tutto</em> il resto vale come vero, perfino <code>0</code>, la stringa vuota e l'array vuoto.</p><p>Su questo si basano due scorciatoie. <code>a || b</code> dà un valore di riserva: è <code>a</code>, a meno che <code>a</code> sia nil o false; in quel caso è <code>b</code>. E <code>||=</code> assegna solo se la variabile è ancora nil o false:</p>"
           },
           {
             "t": "c",
@@ -9133,7 +9138,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chiamare un metodo su nil è l'errore più comune che ci sia: <code>undefined method 'upcase' for nil</code>. L'<strong>operatore di navigazione sicura</strong> <code>&amp;.</code> chiama il metodo solo se c'è qualcosa; altrimenti l'intera espressione è semplicemente nil, e <code>||</code> può intercettarla:</p>"
+            "html": "<p>Chiamare un metodo che nil non ha fallisce. La lezione {{nr:reduce}} ha mostrato il messaggio: <code>undefined method '+' for nil</code>. L'<strong>operatore di navigazione sicura</strong> <code>&amp;.</code> chiama il metodo solo se c'è qualcosa. Altrimenti l'intera espressione è nil, e <code>||</code> può intercettarla. Isi non è nell'hash: che cosa ti aspetti dalle ultime due righe?</p>"
           },
           {
             "t": "c",
@@ -9141,7 +9146,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E i simboli? <code>:bacon</code> sembra una stringa senza virgolette, e in un certo senso lo è: un nome. Ma un simbolo esiste una volta sola: ogni <code>:bacon</code> nel tuo programma è lo stesso identico oggetto, e non può mai essere modificato. <code>to_s</code> e <code>to_sym</code> convertono dall'uno all'altro:</p>"
+            "html": "<p><code>nil</code> e <code>\"NOTHING\"</code>, e nessun errore.</p><p>Ora i simboli. Li usi come chiavi degli hash dalla lezione {{nr:hashes}}. <code>:bacon</code> sembra una stringa senza virgolette, e in un certo senso lo è: un nome. I commenti dicono che cosa lo distingue:</p>"
           },
           {
             "t": "c",
@@ -9149,7 +9154,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Per questo i simboli sono le chiavi preferite degli hash: sono nomi, non testo. Ma i dati che arrivano dall'esterno (un file, il web) hanno stringhe come chiavi. <code>transform_keys(&amp;:to_sym)</code> le trasforma in simboli:</p>"
+            "html": "<p>Un simbolo esiste una volta sola: ogni <code>:bacon</code> nel tuo programma è esattamente lo stesso oggetto, e non cambia mai. <code>to_s</code> e <code>to_sym</code> convertono tra simbolo e stringa.</p><p>Per questo va bene come chiave di un hash: le chiavi sono nomi, non testo. Ma i dati che arrivano da fuori, da un file o dal web, hanno stringhe come chiavi. <code>transform_keys(&amp;:to_sym)</code> le trasforma in simboli:</p>"
           },
           {
             "t": "c",
@@ -9165,7 +9170,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trasforma ogni piatto in un simbolo con <code>to_sym</code> prima di cercarlo in <code>menu</code>. Un piatto che non c'è dà nil, e <code>|| 0</code> lo trasforma in 0. Per quelli mancanti: <code>select</code> sui piatti il cui prezzo è <code>nil?</code>."
             ],
-            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && code.include?(\"to_sym\")",
+            "check": "total.round(2) == 5.7 && missing == [\"toast\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:total\\s*=\\s*5\\.7|missing\\s*=\\s*\\[\\s*[\"']toast)/)",
             "hint": "<code>total = order.sum { |dish| menu[dish.to_sym] || 0 }</code> e <code>missing = order.select { |dish| menu[dish.to_sym].nil? }</code>.",
             "solution": "menu = { bacon: 4.5, egg: 1.2 }\norder = [\"bacon\", \"toast\", \"egg\"]\n\ntotal = order.sum { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }"
           },
@@ -9180,7 +9185,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> è l'iniziale. <code>groups[word[0]] ||= []</code> ci mette un array vuoto solo la prima volta; dopo, <code>&lt;&lt;</code> aggiunge la parola."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && code.include?(\"||=\")",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
             "hint": "<code>words.each do |word|</code>, dentro <code>groups[word[0]] ||= []</code> e <code>groups[word[0]] &lt;&lt; word</code>, poi <code>end</code>.",
             "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
           }
@@ -9195,7 +9200,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Sortieren und suchen</h2><p>Listen kommen selten in der Reihenfolge, die du brauchst: die Bestenliste, der Einkaufszettel von A bis Z, das günstigste Angebot zuerst. Ruby sortiert mit <code>sort</code> – Zahlen nach Grösse, Strings nach dem Alphabet –, und <code>reverse</code> dreht das Ergebnis um:</p>"
+            "html": "<h2>Sortieren und suchen</h2><p>Listen kommen selten in der Reihenfolge, die du brauchst: die Bestenliste, der Einkaufszettel von A bis Z. Ruby sortiert mit <code>sort</code>, und <code>reverse</code> dreht das Ergebnis um. Führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -9203,7 +9208,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vorsicht bei Strings: Ruby vergleicht sie Buchstabe für Buchstabe nach ihrem Zeichencode, und jeder Grossbuchstabe kommt vor jedem Kleinbuchstaben. So landet <code>\"Zebra\"</code> vor <code>\"apfel\"</code>. <code>sort_by</code> sortiert nach dem, was der Block zurückgibt – hier das Wort in Kleinbuchstaben:</p>"
+            "html": "<p>Zahlen nach der Grösse, Strings nach dem Alphabet. Wirklich? Die nächste Zelle mischt Gross- und Kleinbuchstaben. Wo landet <code>\"Zebra\"</code> wohl?</p>"
           },
           {
             "t": "c",
@@ -9211,7 +9216,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>sort_by</code> ist das Werkzeug für jeden Tag: Wörter nach ihrer Länge, Leute nach ihrem Alter, alles nach allem. Hier sind vier Füchse und wie viele Streifen Speck jeder gegessen hat, nach dem Alter sortiert:</p>"
+            "html": "<p>Vor <code>\"apfel\"</code>: Ruby vergleicht Strings Zeichen für Zeichen nach ihrem Zeichencode, und die Grossbuchstaben A bis Z kommen vor den Kleinbuchstaben a bis z. <code>sort_by</code> sortiert nach dem, was der Block zurückgibt, hier nach dem Wort in Kleinbuchstaben.</p><p>Vier Füchse und wie viele Streifen Speck jeder gegessen hat, nach dem Alter sortiert:</p>"
           },
           {
             "t": "c",
@@ -9219,7 +9224,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Wer hat am meisten Speck gegessen? Dafür musst du nicht die ganze Liste sortieren – <code>max_by</code> und <code>min_by</code> nennen den Sieger sofort, und <code>max_by(2)</code> die zwei Besten:</p>"
+            "html": "<p>Ändere <code>:alter</code> in <code>:streifen</code> und führ die Zelle noch einmal aus.</p><p>Wer hat am meisten Speck gegessen? Dafür musst du nicht die ganze Liste sortieren: <code>max_by</code> und <code>min_by</code> nennen den Sieger sofort, und <code>max_by(2)</code> die ersten zwei:</p>"
           },
           {
             "t": "c",
@@ -9227,7 +9232,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hm: Chunky und Isi haben beide 12 Streifen gegessen, und <code>max_by</code> hat einfach den ersten genommen. Für eine faire Rangliste gibt der Block ein <em>Array</em> zurück. Ruby vergleicht Arrays Element für Element, das zweite zählt also nur, wenn die ersten gleich sind. Die meisten Streifen zuerst – das Minus dreht diese Reihenfolge um –, dann nach dem Namen:</p>"
+            "html": "<p>Chunky und Isi haben beide 12 Streifen gegessen, und <code>max_by</code> hat den ersten der beiden genannt. Für eine faire Rangliste gibt der Block ein <em>Array</em> zurück. Ruby vergleicht Arrays Element für Element, das zweite zählt also nur, wenn die ersten gleich sind. Die meisten Streifen zuerst (das Minus dreht diese Reihenfolge um), dann nach dem Namen:</p>"
           },
           {
             "t": "c",
@@ -9235,11 +9240,11 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hinter jedem Vergleich steckt ein kleiner Operator, das <em>Raumschiff</em> <code>&lt;=&gt;</code>. Es antwortet <code>-1</code>, wenn die linke Seite zuerst kommt, <code>0</code>, wenn beide gleich sind, und <code>1</code>, wenn die rechte zuerst kommt. Gib <code>sort</code> einen Block, und du benutzt es selbst – <code>b &lt;=&gt; a</code> statt <code>a &lt;=&gt; b</code> sortiert rückwärts:</p>"
+            "html": "<p>Hinter jedem Vergleich steckt ein Operator, <code>&lt;=&gt;</code>, das <strong>Raumschiff</strong>. Es antwortet <code>-1</code>, wenn die linke Seite zuerst kommt, <code>0</code>, wenn beide gleich sind, und <code>1</code>, wenn die rechte zuerst kommt. Was erwartest du von den ersten drei Zeilen? In der vierten bekommt <code>sort</code> einen Block mit <code>b &lt;=&gt; a</code> statt <code>a &lt;=&gt; b</code>: Das sortiert rückwärts.</p>"
           },
           {
             "t": "c",
-            "code": "p 3 <=> 7\np 7 <=> 7\np \"Ei\" <=> \"Speck\"\n[5, 3, 9, 1].sort { |a, b| b <=> a }"
+            "code": "p 3 <=> 7\np 7 <=> 7\np \"Speck\" <=> \"Ei\"\n[5, 3, 9, 1].sort { |a, b| b <=> a }"
           },
           {
             "t": "h",
@@ -9251,7 +9256,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In einer langen <em>sortierten</em> Liste geht es viel schneller – so, wie du in einem Wörterbuch suchst: in der Mitte aufschlagen, schauen, ob dein Wort davor oder danach kommt, die falsche Hälfte vergessen, wiederholen. Das ist <code>bsearch</code>, die binäre Suche. Sie findet das erste Element, für das der Block <code>true</code> sagt. Zehntausend Zahlen brauchen etwa vierzehn Blicke, eine Million bräuchte zwanzig:</p>"
+            "html": "<p>In einer langen <em>sortierten</em> Liste geht es schneller, so, wie du in einem Wörterbuch suchst: in der Mitte aufschlagen, schauen, ob dein Wort davor oder danach kommt, die falsche Hälfte vergessen, wiederholen. Das ist <code>bsearch</code>, die binäre Suche. Sie findet das erste Element, für das der Block <code>true</code> sagt, solange er für alles davor <code>false</code> und ab dort <code>true</code> sagt. Die Liste in der nächsten Zelle hat zehntausend Zahlen. Wie viele Blicke erwartest du?</p>"
           },
           {
             "t": "c",
@@ -9259,17 +9264,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Darum halten Datenbanken und Suchmaschinen ihre Daten sortiert. Die Lektion {{nr:iteratoren}} (map, select &amp; Co.) hat die Methoden gezeigt, aus denen Sortieren gebaut ist; <code>sort_by</code> mit einem Array als Schlüssel ist der Trick, den du am häufigsten brauchen wirst.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Aufgabe:</strong> <code>punkte</code> enthält die Punkte von fünf Füchsen. Schreib ihre Namen in <code>rangliste</code>: die meisten Punkte zuerst, bei Gleichstand nach dem Alphabet. Nenne dann in <code>letzter</code> den Fuchs mit den wenigsten Punkten – mit <code>min_by</code>.</div>"
+            "html": "<p>Weniger als fünfzehn Blicke für zehntausend Zahlen: Jeder Blick halbiert, was übrig ist. <code>find</code> hätte 6667 Zahlen angeschaut. (Das <code>;</code> trennt zwei Anweisungen in einer Zeile.)</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Aufgabe:</strong> <code>punkte</code> enthält die Punkte von fünf Füchsen. Schreib ihre Namen in <code>rangliste</code>: die meisten Punkte zuerst, bei Gleichstand nach dem Alphabet. Nenne dann in <code>letzter</code> den Fuchs mit den wenigsten Punkten – mit <code>min_by</code>.</div>"
           },
           {
             "t": "x",
-            "code": "punkte = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\n# rangliste = ...   # die Namen: meiste Punkte zuerst, bei Gleichstand nach dem Alphabet\n# letzter = ...     # der Name mit den wenigsten Punkten\n",
+            "code": "punkte = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\n# rangliste = ...   # die Namen: meiste Punkte zuerst, bei Gleichstand nach dem Alphabet\n# letzter = ...     # der Name mit den wenigsten Punkten\n",
             "hints": [
               "Das <code>sort_by</code> eines Hashs bekommt <code>|name, p|</code> als Blockparameter. Gib aus dem Block ein Array zurück – zuerst <code>-p</code>, dann <code>name</code> – und behalte mit <code>map</code> nur die Namen."
             ],
-            "check": "rangliste == [\"Chunky\", \"Isi\", \"Mo\", \"Kaz\", \"Bo\"] && letzter == \"Bo\" && code.include?(\"sort\") && code.include?(\"min_by\")",
+            "check": "rangliste == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && letzter == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>rangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }</code> und <code>letzter = punkte.min_by { |name, p| p }.first</code> – <code>min_by</code> auf einem Hash gibt ein Paar <code>[name, punkte]</code>.",
-            "solution": "punkte = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\nrangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }\nletzter = punkte.min_by { |name, p| p }.first"
+            "solution": "punkte = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nrangliste = punkte.sort_by { |name, p| [-p, name] }.map { |name, p| name }\nletzter = punkte.min_by { |name, p| p }.first"
           },
           {
             "t": "h",
@@ -9282,7 +9287,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Wieder zwei Schlüssel, wie bei der Rangliste: zuerst die Länge, dann das Wort selbst. Bei <code>bsearch</code> fragt der Block: „Ist dieser Preis schon gross genug?“"
             ],
-            "check": "nach_laenge == [\"Ei\", \"Tee\", \"Brot\", \"Speck\", \"Toast\", \"Kaffee\"] && erste_grosse == 12 && code.include?(\"bsearch\")",
+            "check": "nach_laenge == [\"Ei\", \"Tee\", \"Brot\", \"Speck\", \"Toast\", \"Kaffee\"] && erste_grosse == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
             "hint": "<code>nach_laenge = karte.sort_by { |w| [w.length, w] }</code> und <code>erste_grosse = preise.bsearch { |preis| preis &gt;= 10 }</code>.",
             "solution": "karte = %w[Speck Ei Toast Brot Kaffee Tee]\npreise = [1, 3, 4, 7, 12, 18, 25, 40]\n\nnach_laenge = karte.sort_by { |w| [w.length, w] }\nerste_grosse = preise.bsearch { |preis| preis >= 10 }"
           }
@@ -9294,7 +9299,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Sorting and searching</h2><p>Lists rarely arrive in the order you need: the high score table, the shopping list from A to Z, the cheapest offer first. Ruby sorts with <code>sort</code> – numbers by size, strings alphabetically – and <code>reverse</code> turns the result round:</p>"
+            "html": "<h2>Sorting and searching</h2><p>Lists rarely arrive in the order you need: the high score table, the shopping list from A to Z. Ruby sorts with <code>sort</code>, and <code>reverse</code> turns the result round. Run the cell:</p>"
           },
           {
             "t": "c",
@@ -9302,7 +9307,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Careful with strings: Ruby compares them letter by letter by their character code, and every capital letter comes before every small one. So <code>\"Zebra\"</code> lands before <code>\"apple\"</code>. <code>sort_by</code> sorts by whatever the block returns – here the word in lowercase:</p>"
+            "html": "<p>Numbers by size, strings by the alphabet. Or do they? The next cell mixes capital and small letters. Where do you expect <code>\"Zebra\"</code> to land?</p>"
           },
           {
             "t": "c",
@@ -9310,7 +9315,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>sort_by</code> is the everyday tool: words by their length, people by their age, anything by anything. Here are four foxes and how many strips of bacon each of them ate, sorted by age:</p>"
+            "html": "<p>Before <code>\"apple\"</code>: Ruby compares strings character by character by their code, and the capital letters A to Z come before the small letters a to z. <code>sort_by</code> sorts by what the block returns, here the word in small letters.</p><p>Four foxes and how many strips of bacon each ate, sorted by age:</p>"
           },
           {
             "t": "c",
@@ -9318,7 +9323,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Who ate the most bacon? You don't need to sort the whole list for that – <code>max_by</code> and <code>min_by</code> name the winner straight away, and <code>max_by(2)</code> the top two:</p>"
+            "html": "<p>Change <code>:age</code> to <code>:strips</code> and run the cell again.</p><p>Who ate the most bacon? You don't need to sort the whole list for that: <code>max_by</code> and <code>min_by</code> name the winner straight away, and <code>max_by(2)</code> the top two:</p>"
           },
           {
             "t": "c",
@@ -9326,7 +9331,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hm: Chunky and Isi both ate 12 strips, and <code>max_by</code> simply took the first. For a fair leaderboard the block returns an <em>array</em>. Ruby compares arrays element by element, so the second element only counts when the first ones are equal. Most strips first – the minus sign turns that order round – then by name:</p>"
+            "html": "<p>Chunky and Isi both ate 12 strips, and <code>max_by</code> named the first of the two. For a fair leaderboard the block returns an <em>array</em>. Ruby compares arrays element by element, so the second element only counts when the first ones are equal. Most strips first (the minus sign turns that order round), then by name:</p>"
           },
           {
             "t": "c",
@@ -9334,7 +9339,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Behind every comparison sits one small operator, the <em>spaceship</em> <code>&lt;=&gt;</code>. It answers <code>-1</code> when the left side comes first, <code>0</code> when both are equal and <code>1</code> when the right one comes first. Give <code>sort</code> a block and you use it yourself – <code>b &lt;=&gt; a</code> instead of <code>a &lt;=&gt; b</code> sorts backwards:</p>"
+            "html": "<p>Behind every comparison sits one operator, <code>&lt;=&gt;</code>, the <strong>spaceship</strong>. It answers <code>-1</code> when the left side comes first, <code>0</code> when both are equal and <code>1</code> when the right side comes first. What do you expect from the first three lines? In the fourth, <code>sort</code> gets a block with <code>b &lt;=&gt; a</code> instead of <code>a &lt;=&gt; b</code>: that sorts backwards.</p>"
           },
           {
             "t": "c",
@@ -9350,7 +9355,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In a long <em>sorted</em> list there is a much faster way – the one you use with a dictionary: open it in the middle, check whether your word comes before or after, forget the wrong half, repeat. That is <code>bsearch</code>, binary search. It finds the first element for which the block says <code>true</code>. Ten thousand numbers take about fourteen looks; a million would take twenty:</p>"
+            "html": "<p>In a long <em>sorted</em> list there is a faster way, the one you use with a dictionary: open it in the middle, check whether your word comes before or after, forget the wrong half, repeat. That is <code>bsearch</code>, binary search. It finds the first element for which the block says <code>true</code>, as long as it says <code>false</code> for everything before it and <code>true</code> from there on. The list in the next cell has ten thousand numbers. How many looks do you expect?</p>"
           },
           {
             "t": "c",
@@ -9358,17 +9363,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That is also why databases and search engines keep their data sorted. Lesson {{nr:iteratoren}} (map, select &amp; co.) showed the methods that sorting is made of; <code>sort_by</code> with an array as key is the trick you will use most.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Task:</strong> <code>scores</code> holds the points of five foxes. Put their names into <code>ranking</code>: most points first, and with a tie in alphabetical order. Then name the fox with the fewest points in <code>last_place</code> – with <code>min_by</code>.</div>"
+            "html": "<p>Fewer than fifteen looks for ten thousand numbers: every look halves what is left. <code>find</code> would have looked at 6667 numbers. (The <code>;</code> separates two instructions on one line.)</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Task:</strong> <code>scores</code> holds the points of five foxes. Put their names into <code>ranking</code>: most points first, and with a tie in alphabetical order. Then name the fox with the fewest points in <code>last_place</code> – with <code>min_by</code>.</div>"
           },
           {
             "t": "x",
-            "code": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\n# ranking = ...      # the names: most points first, a tie alphabetically\n# last_place = ...   # the name with the fewest points\n",
+            "code": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\n# ranking = ...      # the names: most points first, a tie alphabetically\n# last_place = ...   # the name with the fewest points\n",
             "hints": [
               "A hash's <code>sort_by</code> gets <code>|name, points|</code> as block parameters. Return an array from the block – <code>-points</code> first, then <code>name</code> – and use <code>map</code> to keep only the names."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Mo\", \"Kaz\", \"Bo\"] && last_place == \"Bo\" && code.include?(\"sort\") && code.include?(\"min_by\")",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> and <code>last_place = scores.min_by { |name, points| points }.first</code> – <code>min_by</code> on a hash gives a pair <code>[name, points]</code>.",
-            "solution": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
+            "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
           {
             "t": "h",
@@ -9381,7 +9386,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two keys again, as with the leaderboard: the length first, then the word itself. For <code>bsearch</code> the block asks “is this price already big enough?”."
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code> and <code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>.",
             "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
           }
@@ -9393,7 +9398,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>並べかえと検索</h2><p>リストが必要な順番で届くことはめったにありません。ハイスコアの表、AからZの買い物リスト、いちばん安い品物を先に。Rubyは<code>sort</code>で並べかえます。数は大きさの順、文字列はアルファベット順です。<code>reverse</code>で結果を逆にできます：</p>"
+            "html": "<h2>並べかえと検索</h2><p>リストが、ほしい順番で届くことはめったにありません。ランキング表も、AからZまで並べた買い物リストもそうです。Rubyでは<code>sort</code>で並べかえ、<code>reverse</code>で結果を逆にします。セルを実行してみましょう：</p>"
           },
           {
             "t": "c",
@@ -9401,7 +9406,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>文字列には注意が必要です。Rubyは文字列を1文字ずつ文字コードで比べるので、大文字はすべての小文字より前に来ます。そのため<code>\"Zebra\"</code>が<code>\"apple\"</code>より前になります。<code>sort_by</code>は、ブロックが返すもので並べかえます。ここでは小文字にした単語です：</p>"
+            "html": "<p>数は小さい順、文字列はアルファベット順です。でも、本当にそうでしょうか。次のセルには大文字と小文字が混ざっています。<code>\"Zebra\"</code>はどこに来ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -9409,7 +9414,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>sort_by</code>は毎日使う道具です。単語を長さで、人を年齢で、なんでもなんででも並べかえられます。ここに4匹のキツネと、それぞれが食べたベーコンの枚数があります。年齢順に並べてみましょう：</p>"
+            "html": "<p><code>\"apple\"</code>より前です。Rubyは文字列を1文字ずつ文字コードで比べ、大文字のAからZは小文字のaからzより前に来ます。<code>sort_by</code>はブロックが返す値で並べかえます。ここでは小文字にした単語です。</p><p>4匹のキツネと、それぞれが食べたベーコンの枚数を、年齢順に並べます：</p>"
           },
           {
             "t": "c",
@@ -9417,7 +9422,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>いちばんたくさんベーコンを食べたのはだれでしょう？そのためにリスト全体を並べかえる必要はありません。<code>max_by</code>と<code>min_by</code>は勝者をすぐに教えてくれますし、<code>max_by(2)</code>なら上位2つを返します：</p>"
+            "html": "<p><code>:age</code>を<code>:strips</code>に変えて、もう一度実行してみましょう。</p><p>ベーコンをいちばん食べたのはだれでしょう。それを知るのに、リスト全体を並べかえる必要はありません。<code>max_by</code>と<code>min_by</code>はすぐに1位を教えてくれ、<code>max_by(2)</code>は上位2つを返します：</p>"
           },
           {
             "t": "c",
@@ -9425,7 +9430,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>おや、ChunkyとIsiはどちらも12枚食べていて、<code>max_by</code>は単に最初のほうを選びました。公平なランキングにするには、ブロックが<em>配列</em>を返すようにします。Rubyは配列を要素ごとに比べるので、2番目の要素は1番目が等しいときだけ効きます。枚数の多い順（マイナス記号で順番が逆になります）、次に名前の順です：</p>"
+            "html": "<p>ChunkyとIsiはどちらも12枚食べましたが、<code>max_by</code>は先にいたほうを返しました。公平なランキングにするには、ブロックで<em>配列</em>を返します。Rubyは配列を要素ごとに比べるので、2番目の要素は1番目が等しいときだけ効きます。まず枚数の多い順（マイナスで順番が逆になります）、次に名前の順です：</p>"
           },
           {
             "t": "c",
@@ -9433,7 +9438,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どの比較の裏にも、小さな演算子がひとつあります。<em>宇宙船演算子</em><code>&lt;=&gt;</code>です。左が先なら<code>-1</code>、等しければ<code>0</code>、右が先なら<code>1</code>を返します。<code>sort</code>にブロックを渡すと、自分でこれを使えます。<code>a &lt;=&gt; b</code>のかわりに<code>b &lt;=&gt; a</code>と書くと逆順になります：</p>"
+            "html": "<p>どの比較の裏にも、演算子が1つあります。<code>&lt;=&gt;</code>、<strong>宇宙船演算子</strong>です。左が先なら<code>-1</code>、等しければ<code>0</code>、右が先なら<code>1</code>を返します。最初の3行は何を返すと思いますか？ 4行目では<code>sort</code>にブロックを渡し、<code>a &lt;=&gt; b</code>のかわりに<code>b &lt;=&gt; a</code>と書いています。これで逆順になります。</p>"
           },
           {
             "t": "c",
@@ -9449,7 +9454,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>長い<em>並べかえ済みの</em>リストなら、ずっと速い方法があります。辞書を引くときと同じです。まん中を開いて、探している単語が前か後ろかを見て、違うほうの半分は忘れ、それをくり返します。これが<code>bsearch</code>、二分探索です。ブロックが<code>true</code>と言う最初の要素を見つけます。1万個の数なら約14回、100万個でも20回ほどで済みます：</p>"
+            "html": "<p>長くて<em>並べかえずみ</em>のリストなら、もっと速い方法があります。辞書を引くときと同じです。真ん中を開き、探している言葉が前か後ろかを確かめ、ちがう半分を忘れて、またくり返します。これが<code>bsearch</code>、二分探索です。ブロックが<code>true</code>を返す最初の要素を見つけます。ただし、それより前ではすべて<code>false</code>、そこから先はすべて<code>true</code>になるブロックに限ります。次のセルのリストには1万個の数があります。何回見れば見つかると思いますか？</p>"
           },
           {
             "t": "c",
@@ -9457,17 +9462,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>データベースや検索エンジンがデータを並べかえて持っているのは、このためです。レッスン{{nr:iteratoren}}（map、selectなど）では、並べかえの材料になるメソッドを見ました。キーに配列を使う<code>sort_by</code>は、いちばんよく使う技になるでしょう。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/sort.html' target='_blank'>Array#sort</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/sort_by.html' target='_blank'>Enumerable#sort_by</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/max_by.html' target='_blank'>Enumerable#max_by</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/bsearch.html' target='_blank'>Array#bsearch</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>課題：</strong><code>scores</code>には5匹のキツネの点数が入っています。名前を<code>ranking</code>に入れましょう。点数の多い順で、同点ならアルファベット順です。それから、いちばん点数の少ないキツネの名前を<code>min_by</code>で<code>last_place</code>に入れてください。</div>"
+            "html": "<p>1万個の数でも、見るのは15回より少なくてすみます。1回見るたびに、残りが半分になるからです。<code>find</code>なら6667個の数を見ていたところです（<code>;</code>は、1行に2つの命令を並べる区切りです）。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/sort.html' target='_blank'>Array#sort</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/sort_by.html' target='_blank'>Enumerable#sort_by</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/max_by.html' target='_blank'>Enumerable#max_by</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/bsearch.html' target='_blank'>Array#bsearch</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>課題：</strong><code>scores</code>には5匹のキツネの点数が入っています。名前を<code>ranking</code>に入れましょう。点数の多い順で、同点ならアルファベット順です。それから、いちばん点数の少ないキツネの名前を<code>min_by</code>で<code>last_place</code>に入れてください。</div>"
           },
           {
             "t": "x",
-            "code": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\n# ranking = ...      # 名前を点数の多い順に。同点ならアルファベット順\n# last_place = ...   # いちばん点数の少ない名前\n",
+            "code": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\n# ranking = ...      # 名前を点数の多い順に。同点ならアルファベット順\n# last_place = ...   # いちばん点数の少ない名前\n",
             "hints": [
               "ハッシュの<code>sort_by</code>は、ブロック引数に<code>|name, points|</code>をもらうよ。ブロックから配列を返して（先に<code>-points</code>、次に<code>name</code>）、<code>map</code>で名前だけ残してみて。"
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Mo\", \"Kaz\", \"Bo\"] && last_place == \"Bo\" && code.include?(\"sort\") && code.include?(\"min_by\")",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code>、それから<code>last_place = scores.min_by { |name, points| points }.first</code>だよ。ハッシュの<code>min_by</code>はペア<code>[name, points]</code>を返すからね。",
-            "solution": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
+            "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
           {
             "t": "h",
@@ -9480,7 +9485,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ランキングと同じで、キーは2つ。まず長さ、次に単語そのもの。<code>bsearch</code>のブロックは「この値段はもう十分大きい？」って聞くんだ。"
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code>、<code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>だよ。",
             "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
           }
@@ -9492,7 +9497,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Trier et chercher</h2><p>Les listes arrivent rarement dans l’ordre dont vous avez besoin : le tableau des meilleurs scores, la liste de courses de A à Z, l’offre la moins chère en premier. Ruby trie avec <code>sort</code> – les nombres par taille, les chaînes par ordre alphabétique – et <code>reverse</code> inverse le résultat :</p>"
+            "html": "<h2>Trier et chercher</h2><p>Les listes arrivent rarement dans l’ordre voulu : le tableau des meilleurs scores, la liste de courses de A à Z. Ruby trie avec <code>sort</code>, et <code>reverse</code> retourne le résultat. Exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -9500,7 +9505,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Attention avec les chaînes : Ruby les compare lettre par lettre selon leur code de caractère, et toutes les majuscules passent avant toutes les minuscules. <code>\"Zebra\"</code> se retrouve donc avant <code>\"apple\"</code>. <code>sort_by</code> trie selon ce que renvoie le bloc – ici le mot en minuscules :</p>"
+            "html": "<p>Les nombres par ordre de grandeur, les chaînes par ordre alphabétique. Vraiment ? La cellule suivante mélange majuscules et minuscules. Où <code>\"Zebra\"</code> va-t-il se placer, à votre avis ?</p>"
           },
           {
             "t": "c",
@@ -9508,7 +9513,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>sort_by</code> est l’outil de tous les jours : des mots par longueur, des personnes par âge, n’importe quoi selon n’importe quoi. Voici quatre renards et le nombre de tranches de bacon que chacun a mangées, triés par âge :</p>"
+            "html": "<p>Avant <code>\"apple\"</code> : Ruby compare les chaînes caractère par caractère, selon leur code, et les majuscules A à Z viennent avant les minuscules a à z. <code>sort_by</code> trie d’après ce que renvoie le bloc, ici le mot en minuscules.</p><p>Voici quatre renards et le nombre de tranches de bacon que chacun a mangées, triés par âge :</p>"
           },
           {
             "t": "c",
@@ -9516,7 +9521,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Qui a mangé le plus de bacon ? Pas besoin de trier toute la liste pour cela – <code>max_by</code> et <code>min_by</code> désignent directement le gagnant, et <code>max_by(2)</code> les deux premiers :</p>"
+            "html": "<p>Remplacez <code>:age</code> par <code>:strips</code> et exécutez de nouveau la cellule.</p><p>Qui a mangé le plus de bacon ? Inutile de trier toute la liste pour cela : <code>max_by</code> et <code>min_by</code> désignent tout de suite le gagnant, et <code>max_by(2)</code> les deux premiers :</p>"
           },
           {
             "t": "c",
@@ -9524,7 +9529,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hum : Chunky et Isi ont tous deux mangé 12 tranches, et <code>max_by</code> a simplement pris le premier. Pour un classement équitable, le bloc renvoie un <em>array</em>. Ruby compare les arrays élément par élément, donc le deuxième élément ne compte que lorsque les premiers sont égaux. Le plus de tranches d’abord – le signe moins inverse cet ordre – puis par nom :</p>"
+            "html": "<p>Chunky et Isi ont tous deux mangé 12 tranches, et <code>max_by</code> a désigné le premier des deux. Pour un classement équitable, le bloc renvoie un <em>array</em>. Ruby compare les arrays élément par élément : le deuxième élément ne compte que si les premiers sont égaux. Le plus de tranches d’abord (le signe moins inverse cet ordre), puis par nom :</p>"
           },
           {
             "t": "c",
@@ -9532,7 +9537,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Derrière chaque comparaison se cache un petit opérateur, le <em>vaisseau spatial</em> (<em>spaceship</em>) <code>&lt;=&gt;</code>. Il répond <code>-1</code> quand le côté gauche vient en premier, <code>0</code> quand les deux sont égaux et <code>1</code> quand c’est le côté droit qui vient en premier. Donnez un bloc à <code>sort</code> et vous l’utilisez vous-même – <code>b &lt;=&gt; a</code> au lieu de <code>a &lt;=&gt; b</code> trie à l’envers :</p>"
+            "html": "<p>Derrière chaque comparaison se cache un opérateur, <code>&lt;=&gt;</code>, le <strong>vaisseau spatial</strong> (<em>spaceship</em>). Il répond <code>-1</code> quand le côté gauche vient en premier, <code>0</code> quand les deux sont égaux et <code>1</code> quand c’est le côté droit. Qu’attendez-vous des trois premières lignes ? Dans la quatrième, <code>sort</code> reçoit un bloc avec <code>b &lt;=&gt; a</code> au lieu de <code>a &lt;=&gt; b</code> : cela trie à l’envers.</p>"
           },
           {
             "t": "c",
@@ -9548,7 +9553,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dans une longue liste <em>triée</em>, il existe une méthode bien plus rapide – celle qu’on utilise avec un dictionnaire : l’ouvrir au milieu, regarder si le mot cherché vient avant ou après, oublier la mauvaise moitié, recommencer. C’est <code>bsearch</code>, la recherche dichotomique. Elle trouve le premier élément pour lequel le bloc dit <code>true</code>. Dix mille nombres demandent environ quatorze coups d’œil ; un million en demanderait vingt :</p>"
+            "html": "<p>Dans une longue liste <em>triée</em>, il y a plus rapide : la méthode du dictionnaire. On l’ouvre au milieu, on regarde si le mot cherché vient avant ou après, on oublie la mauvaise moitié, et on recommence. C’est <code>bsearch</code>, la recherche binaire. Elle trouve le premier élément pour lequel le bloc dit <code>true</code>, à condition qu’il dise <code>false</code> pour tout ce qui précède et <code>true</code> à partir de là. La liste de la cellule suivante contient dix mille nombres. Combien de coups d’œil attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -9556,17 +9561,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>C’est aussi pour cela que les bases de données et les moteurs de recherche gardent leurs données triées. La leçon {{nr:iteratoren}} (map, select &amp; cie) a présenté les méthodes dont le tri est fait ; <code>sort_by</code> avec un array comme clé est l’astuce que vous utiliserez le plus.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Exercice :</strong> <code>scores</code> contient les points de cinq renards. Mettez leurs noms dans <code>ranking</code> : le plus de points d’abord et, en cas d’égalité, par ordre alphabétique. Désignez ensuite dans <code>last_place</code> le renard qui a le moins de points – avec <code>min_by</code>.</div>"
+            "html": "<p>Moins de quinze coups d’œil pour dix mille nombres : chaque coup d’œil divise le reste par deux. <code>find</code> aurait regardé 6667 nombres. (Le <code>;</code> sépare deux instructions sur une même ligne.)</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Exercice :</strong> <code>scores</code> contient les points de cinq renards. Mettez leurs noms dans <code>ranking</code> : le plus de points d’abord et, en cas d’égalité, par ordre alphabétique. Désignez ensuite dans <code>last_place</code> le renard qui a le moins de points – avec <code>min_by</code>.</div>"
           },
           {
             "t": "x",
-            "code": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\n# ranking = ...      # les noms : le plus de points d'abord, égalité par ordre alphabétique\n# last_place = ...   # le nom qui a le moins de points\n",
+            "code": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\n# ranking = ...      # les noms : le plus de points d'abord, égalité par ordre alphabétique\n# last_place = ...   # le nom qui a le moins de points\n",
             "hints": [
               "Le <code>sort_by</code> d’un hash reçoit <code>|name, points|</code> comme paramètres de bloc. Renvoyez un array depuis le bloc – <code>-points</code> d’abord, puis <code>name</code> – et utilisez <code>map</code> pour ne garder que les noms."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Mo\", \"Kaz\", \"Bo\"] && last_place == \"Bo\" && code.include?(\"sort\") && code.include?(\"min_by\")",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> et <code>last_place = scores.min_by { |name, points| points }.first</code> – <code>min_by</code> sur un hash donne une paire <code>[name, points]</code>.",
-            "solution": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
+            "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
           {
             "t": "h",
@@ -9579,7 +9584,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "De nouveau deux clés, comme pour le classement : d’abord la longueur, puis le mot lui-même. Pour <code>bsearch</code>, le bloc demande « ce prix est-il déjà assez grand ? »."
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code> et <code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>.",
             "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
           }
@@ -9591,7 +9596,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Ordinare e cercare</h2><p>Gli elenchi arrivano raramente nell'ordine che ti serve: la classifica dei punteggi, la lista della spesa dalla A alla Z, l'offerta più economica per prima. Ruby ordina con <code>sort</code> (i numeri per grandezza, le stringhe in ordine alfabetico) e <code>reverse</code> capovolge il risultato:</p>"
+            "html": "<h2>Ordinare e cercare</h2><p>Gli elenchi arrivano di rado nell'ordine che ti serve: la classifica dei punteggi, la lista della spesa dalla A alla Z. Ruby ordina con <code>sort</code>, e <code>reverse</code> capovolge il risultato. Esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -9599,7 +9604,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Attenzione con le stringhe: Ruby le confronta lettera per lettera in base al codice del carattere, e ogni lettera maiuscola viene prima di ogni minuscola. Così <code>\"Zebra\"</code> finisce prima di <code>\"apple\"</code>. <code>sort_by</code> ordina in base a ciò che restituisce il blocco, qui la parola in minuscolo:</p>"
+            "html": "<p>I numeri in ordine di grandezza, le stringhe in ordine alfabetico. Davvero? La prossima cella mescola maiuscole e minuscole. Secondo te, dove finisce <code>\"Zebra\"</code>?</p>"
           },
           {
             "t": "c",
@@ -9607,7 +9612,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>sort_by</code> è l'attrezzo di tutti i giorni: parole per lunghezza, persone per età, qualsiasi cosa in base a qualsiasi cosa. Ecco quattro volpi e quante strisce di bacon ha mangiato ciascuna, ordinate per età:</p>"
+            "html": "<p>Prima di <code>\"apple\"</code>: Ruby confronta le stringhe carattere per carattere in base al loro codice, e le maiuscole dalla A alla Z vengono prima delle minuscole dalla a alla z. <code>sort_by</code> ordina in base a ciò che restituisce il blocco, qui la parola in minuscolo.</p><p>Quattro volpi e quante strisce di bacon ha mangiato ciascuna, ordinate per età:</p>"
           },
           {
             "t": "c",
@@ -9615,7 +9620,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chi ha mangiato più bacon? Per saperlo non serve ordinare l'intero elenco: <code>max_by</code> e <code>min_by</code> indicano subito il vincitore, e <code>max_by(2)</code> i primi due:</p>"
+            "html": "<p>Cambia <code>:age</code> in <code>:strips</code> ed esegui di nuovo la cella.</p><p>Chi ha mangiato più bacon? Per saperlo non serve ordinare tutto l'elenco: <code>max_by</code> e <code>min_by</code> indicano subito il vincitore, e <code>max_by(2)</code> i primi due:</p>"
           },
           {
             "t": "c",
@@ -9623,7 +9628,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Uhm: Chunky e Isi hanno mangiato entrambi 12 strisce, e <code>max_by</code> ha semplicemente preso la prima. Per una classifica equa il blocco restituisce un <em>array</em>. Ruby confronta gli array elemento per elemento, quindi il secondo elemento conta solo quando i primi sono uguali. Prima chi ha più strisce (il segno meno capovolge quell'ordine), poi per nome:</p>"
+            "html": "<p>Chunky e Isi hanno mangiato entrambi 12 strisce, e <code>max_by</code> ha indicato il primo dei due. Per una classifica equa il blocco restituisce un <em>array</em>. Ruby confronta gli array elemento per elemento, quindi il secondo elemento conta solo quando i primi sono uguali. Prima chi ha più strisce (il segno meno inverte quest'ordine), poi per nome:</p>"
           },
           {
             "t": "c",
@@ -9631,7 +9636,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dietro ogni confronto c'è un piccolo operatore, l'<em>astronave</em> (<em>spaceship</em>) <code>&lt;=&gt;</code>. Risponde <code>-1</code> quando viene prima il lato sinistro, <code>0</code> quando sono uguali e <code>1</code> quando viene prima quello destro. Se dai un blocco a <code>sort</code>, lo usi tu stesso: <code>b &lt;=&gt; a</code> invece di <code>a &lt;=&gt; b</code> ordina al contrario:</p>"
+            "html": "<p>Dietro ogni confronto c'è un operatore, <code>&lt;=&gt;</code>, l'<strong>astronave</strong> (<em>spaceship</em>). Risponde <code>-1</code> quando viene prima il lato sinistro, <code>0</code> quando sono uguali e <code>1</code> quando viene prima quello destro. Che cosa ti aspetti dalle prime tre righe? Nella quarta <code>sort</code> riceve un blocco con <code>b &lt;=&gt; a</code> invece di <code>a &lt;=&gt; b</code>: così ordina al contrario.</p>"
           },
           {
             "t": "c",
@@ -9647,7 +9652,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In un lungo elenco <em>ordinato</em> c'è un modo molto più veloce, quello che usi con un dizionario: lo apri a metà, controlli se la tua parola viene prima o dopo, dimentichi la metà sbagliata, ripeti. È <code>bsearch</code>, la ricerca binaria. Trova il primo elemento per cui il blocco dice <code>true</code>. Diecimila numeri richiedono circa quattordici controlli; un milione ne richiederebbe venti:</p>"
+            "html": "<p>In un lungo elenco <em>ordinato</em> c'è un modo più veloce, quello che usi con un dizionario: lo apri a metà, guardi se la tua parola viene prima o dopo, dimentichi la metà sbagliata, ripeti. È <code>bsearch</code>, la ricerca binaria. Trova il primo elemento per cui il blocco dice <code>true</code>, purché dica <code>false</code> per tutto ciò che viene prima e <code>true</code> da lì in poi. L'elenco della prossima cella ha diecimila numeri. Quante occhiate ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -9655,17 +9660,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>È anche per questo che database e motori di ricerca tengono i loro dati ordinati. La lezione {{nr:iteratoren}} (map, select &amp; co.) ha mostrato i metodi di cui è fatto l'ordinamento; <code>sort_by</code> con un array come chiave è il trucco che userai più spesso.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Esercizio:</strong> <code>scores</code> contiene i punti di cinque volpi. Metti i loro nomi in <code>ranking</code>: prima chi ha più punti, e a parità di punti in ordine alfabetico. Poi indica in <code>last_place</code> la volpe con meno punti, usando <code>min_by</code>.</div>"
+            "html": "<p>Meno di quindici occhiate per diecimila numeri: ogni occhiata dimezza quello che resta. <code>find</code> avrebbe guardato 6667 numeri. (Il <code>;</code> separa due istruzioni sulla stessa riga.)</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sort' target='_blank'>Array#sort</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-sort_by' target='_blank'>Enumerable#sort_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-max_by' target='_blank'>Enumerable#max_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-bsearch' target='_blank'>Array#bsearch</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable (&lt;=&gt;)</a></div><div class='task'><strong>Esercizio:</strong> <code>scores</code> contiene i punti di cinque volpi. Metti i loro nomi in <code>ranking</code>: prima chi ha più punti, e a parità di punti in ordine alfabetico. Poi indica in <code>last_place</code> la volpe con meno punti, usando <code>min_by</code>.</div>"
           },
           {
             "t": "x",
-            "code": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\n# ranking = ...      # i nomi: prima chi ha più punti, a parità in ordine alfabetico\n# last_place = ...   # il nome con meno punti\n",
+            "code": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\n# ranking = ...      # i nomi: prima chi ha più punti, a parità in ordine alfabetico\n# last_place = ...   # il nome con meno punti\n",
             "hints": [
               "Il <code>sort_by</code> di un hash riceve <code>|name, points|</code> come parametri del blocco. Restituisci dal blocco un array (prima <code>-points</code>, poi <code>name</code>) e usa <code>map</code> per tenere solo i nomi."
             ],
-            "check": "ranking == [\"Chunky\", \"Isi\", \"Mo\", \"Kaz\", \"Bo\"] && last_place == \"Bo\" && code.include?(\"sort\") && code.include?(\"min_by\")",
+            "check": "ranking == [\"Chunky\", \"Isi\", \"Kaz\", \"Mo\", \"Bo\"] && last_place == \"Bo\" && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:sort|sort_by|min_by|max_by|min|max|minmax\\w*|group_by)\\b/)",
             "hint": "<code>ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }</code> e <code>last_place = scores.min_by { |name, points| points }.first</code>: <code>min_by</code> su un hash dà una coppia <code>[name, points]</code>.",
-            "solution": "scores = { \"Chunky\" => 42, \"Kaz\" => 17, \"Isi\" => 42, \"Bo\" => 8, \"Mo\" => 23 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
+            "solution": "scores = { \"Isi\" => 42, \"Kaz\" => 17, \"Chunky\" => 42, \"Bo\" => 8, \"Mo\" => 17 }\n\nranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\nlast_place = scores.min_by { |name, points| points }.first"
           },
           {
             "t": "h",
@@ -9678,7 +9683,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Di nuovo due chiavi, come per la classifica: prima la lunghezza, poi la parola stessa. Per <code>bsearch</code> il blocco chiede “questo prezzo è già abbastanza alto?”."
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code> e <code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>.",
             "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
           }
@@ -9692,7 +9697,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Muster im Text: reguläre Ausdrücke</h2><p>Mit <code>include?</code> findest du ein Wort, das du genau kennst. Oft weisst du aber nur, <em>wie etwas aussieht</em>: „eine Zahl“, „eine Uhrzeit“, „ein Wort, das mit S beginnt“. Dafür gibt es <strong>reguläre Ausdrücke</strong> (kurz: Regex): Muster zwischen zwei Schrägstrichen. <code>match?</code> fragt, ob das Muster irgendwo im Text passt:</p>"
+            "html": "<h2>Muster im Text: reguläre Ausdrücke</h2><p>Mit <code>include?</code> findest du ein Wort, das du genau kennst. Oft weisst du aber nur, <em>wie etwas aussieht</em>: „eine Zahl“, „eine Uhrzeit“. Die nächste Zelle stellt drei Fragen an einen Satz. Die dritte benutzt <code>\\d</code>, das für eine beliebige Ziffer steht. Was erwartest du?</p>"
           },
           {
             "t": "c",
@@ -9700,7 +9705,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>/Speck/</code> passt auf genau dieses Wort – so weit nichts Neues. Spannend wird es mit den <strong>Platzhaltern</strong>: <code>\\d</code> steht für eine Ziffer, <code>\\w</code> für ein Wortzeichen (Buchstabe, Ziffer oder <code>_</code>), <code>\\s</code> für Leerraum und <code>.</code> für ein beliebiges Zeichen. Dahinter sagt ein <strong>Mengenzeichen</strong>, wie oft: <code>+</code> heisst „eins oder mehr“, <code>*</code> „beliebig viele, auch keins“, <code>?</code> „keins oder eins“, <code>{2}</code> „genau zwei“. <code>scan</code> sammelt alle Fundstellen in einem Array:</p>"
+            "html": "<p>Dreimal <code>true</code>. Was zwischen den zwei Schrägstrichen steht, ist ein <strong>regulärer Ausdruck</strong> (kurz: Regex): ein Muster. <code>match?</code> fragt, ob das Muster irgendwo im Text passt. <code>/Speck/</code> passt auf genau dieses Wort; <code>\\d</code> ist ein <strong>Platzhalter</strong> und passt auf jede Ziffer.</p><p><code>scan</code> sammelt alle Fundstellen in einem Array. Das zweite Muster hat zusätzlich ein <code>+</code>, das heisst „eins oder mehr“. Was ändert sich?</p>"
           },
           {
             "t": "c",
@@ -9708,7 +9713,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Siehst du den Unterschied? <code>/\\d/</code> findet jede Ziffer einzeln, <code>/\\d+/</code> fasst zusammenhängende Ziffern zu einer Zahl zusammen. Die Fundstellen sind Strings. In Lektion {{nr:iteratoren}} hast du gelernt, Listen zu verwandeln – so machst du Zahlen daraus und rechnest weiter:</p>"
+            "html": "<p><code>/\\d/</code> findet jede Ziffer einzeln, <code>/\\d+/</code> fasst benachbarte Ziffern zu einer Zahl zusammen. Ein Zeichen wie <code>+</code>, das sagt, wie oft, ist ein <strong>Mengenzeichen</strong>. Die Fundstellen sind Strings. Mit <code>map</code> aus Lektion {{nr:iteratoren}} machst du Zahlen daraus und rechnest weiter:</p>"
           },
           {
             "t": "c",
@@ -9716,7 +9721,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eckige Klammern bilden eine <strong>Zeichenklasse</strong>: <code>[aeiou]</code> passt auf einen Vokal, <code>[A-Z]</code> auf einen Grossbuchstaben, <code>[^0-9]</code> auf alles ausser Ziffern. <code>^</code> ganz vorne verankert das Muster am Zeilenanfang, <code>$</code> am Ende. Und ein <code>i</code> hinter dem schliessenden Schrägstrich macht die Suche unempfindlich für Gross- und Kleinschreibung:</p>"
+            "html": "<p>22 Streifen in drei Tagen.</p><p>Eckige Klammern bilden eine <strong>Zeichenklasse</strong>: <code>[aeiou]</code> passt auf einen Vokal, <code>[A-E]</code> auf einen der Buchstaben A bis E. Ein <code>^</code> ganz vorne im Muster bindet es an den Zeilenanfang. Und ein <code>i</code> hinter dem schliessenden Schrägstrich lässt die Suche Gross- und Kleinschreibung übersehen:</p>"
           },
           {
             "t": "c",
@@ -9724,7 +9729,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Oft willst du nicht nur wissen, <em>ob</em> etwas passt, sondern <em>was</em>. <code>match</code> liefert ein <code>MatchData</code>-Objekt. Runde Klammern bilden <strong>Gruppen</strong>, und mit <code>(?&lt;name&gt;…)</code> gibst du einer Gruppe einen Namen, über den du sie herausholst. Passt nichts, kommt <code>nil</code> zurück – praktisch für <code>if</code>. Für eine einzelne Fundstelle geht es noch kürzer: <code>text[/muster/]</code> liefert den ersten Treffer oder <code>nil</code>:</p>"
+            "html": "<p>Oft willst du nicht nur wissen, <em>ob</em> etwas passt, sondern <em>was</em>. <code>match</code> liefert ein <code>MatchData</code>-Objekt, oder <code>nil</code>, wenn nichts passt. Runde Klammern bilden <strong>Gruppen</strong>, und <code>(?&lt;name&gt;…)</code> gibt einer Gruppe einen Namen, über den du sie herausholst. <code>\\w</code> steht für einen Buchstaben (<code>a-z</code>, <code>A-Z</code>, keine Umlaute), eine Ziffer oder <code>_</code>. Für eine einzelne Fundstelle geht es kürzer: <code>text[/muster/]</code> liefert den ersten Treffer oder <code>nil</code>:</p>"
           },
           {
             "t": "c",
@@ -9732,7 +9737,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zum Ersetzen gibt es <code>sub</code> (die erste Fundstelle) und <code>gsub</code> (alle): Statt eines festen Worts geben sie ein Muster an. So räumst du zum Beispiel wild gesetzte Leerzeichen auf:</p>"
+            "html": "<p>Zum Ersetzen gibt es <code>sub</code> (die erste Fundstelle) und <code>gsub</code> (alle). In Lektion {{nr:strings}} bekam <code>sub</code> ein festes Wort; beide nehmen auch ein Muster. <code>\\s</code> steht für Leerraum, etwa ein Leerzeichen, und <code>*</code> heisst „beliebig viele, auch keins“. So räumst du wild gesetzte Leerzeichen auf:</p>"
           },
           {
             "t": "c",
@@ -9740,7 +9745,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Reguläre Ausdrücke sehen auf den ersten Blick aus, als wäre eine Katze über die Tastatur gelaufen. Der Trick: Bau sie Stück für Stück auf und prüfe jedes Stück mit <code>match?</code> oder <code>scan</code>, bis das Muster alles findet, was es soll – und nichts anderes. Die wichtigsten Zeichen stehen auf dem <button type='button' class='cheat-link' data-cheat='regexp'>📋 Spickzettel</button>. Im Aufbaukurs, Lektion {{nr:tl-parsing}} (Text parsen), zerlegt ein Regex mit benannten Gruppen die Zeilen einer Zeiterfassung.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Aufgabe:</strong> Unten stehen Chunkys Notizen. Lege zwei Variablen an: <code>zeiten</code> – alle Uhrzeiten aus allen Notizen, als Strings wie <code>\"07:45\"</code> (mit <code>scan</code>) – und <code>speck_tage</code> – wie viele Notizen „Speck“ nennen, gross oder klein geschrieben (mit <code>count</code> und <code>match?</code>). Erwartet sind <code>[\"07:45\", \"10:15\", \"12:30\"]</code> und <code>2</code>.</div>"
+            "html": "<p>Ein regulärer Ausdruck sieht auf den ersten Blick aus, als wäre eine Katze über die Tastatur gelaufen. Bau ihn Stück für Stück auf und prüfe jedes Stück mit <code>match?</code> oder <code>scan</code>, bis das Muster alles findet, was es soll, und nichts anderes. Der <button type='button' class='cheat-link' data-cheat='regexp'>📋 Spickzettel</button> zeigt die Zeichen dieser Lektion und ein paar mehr, etwa <code>.</code>, <code>?</code> und <code>{2}</code>. Im Aufbaukurs zerlegt Lektion {{nr:tl-parsing}} (Text parsen) mit benannten Gruppen die Zeilen einer Zeiterfassung.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Aufgabe:</strong> Unten stehen Chunkys Notizen. Lege zwei Variablen an: <code>zeiten</code> – alle Uhrzeiten aus allen Notizen, als Strings wie <code>\"07:45\"</code> (mit <code>scan</code>) – und <code>speck_tage</code> – wie viele Notizen „Speck“ nennen, gross oder klein geschrieben (mit <code>count</code> und <code>match?</code>). Erwartet sind <code>[\"07:45\", \"10:15\", \"12:30\"]</code> und <code>2</code>.</div>"
           },
           {
             "t": "x",
@@ -9748,7 +9753,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Für <code>zeiten</code>: Hol dir mit <code>scan</code> und einem Muster aus <code>\\d</code> und Doppelpunkt die Uhrzeiten aus allen Notizen. Für <code>speck_tage</code>: <code>count</code> mit einem Block, in dem <code>match?</code> und die Option <code>i</code> stecken."
             ],
-            "check": "zeiten == [\"07:45\", \"10:15\", \"12:30\"] && speck_tage == 2 && code.scan(\"/\").length >= 4",
+            "check": "zeiten == [\"07:45\", \"10:15\", \"12:30\"] && speck_tage == 2 && ->(src) { src.scan(\"/\").length >= 2 || src.include?(\"%r\") || src.include?(\"Regexp\") }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>zeiten = notizen.join(\" \").scan(/\\d\\d:\\d\\d/)</code> – oder <code>notizen.flat_map { |notiz| notiz.scan(/\\d\\d:\\d\\d/) }</code>. Und <code>speck_tage = notizen.count { |notiz| notiz.match?(/speck/i) }</code>.",
             "solution": "notizen = [\"Frühstück um 07:45: Speck\", \"Znüni um 10:15: Apfel\", \"Mittag um 12:30: speck und Ei\", \"Abend: kein Hunger\"]\nzeiten = notizen.join(\" \").scan(/\\d\\d:\\d\\d/)\nspeck_tage = notizen.count { |notiz| notiz.match?(/speck/i) }"
           },
@@ -9763,7 +9768,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Das Muster braucht zwei Gruppen: <code>(\\w+)</code> für den Namen und <code>(\\d+)</code> für die Zahl, dazwischen Doppelpunkt und Leerzeichen. Für die Summe nimmst du <code>sum</code> mit einem Block – die zweite Hälfte jedes Paars ist noch ein String."
             ],
-            "check": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && gesamt == 22 && code.include?(\"scan\")",
+            "check": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && gesamt == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:paare\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|gesamt\\s*=\\s*22\\b)/)",
             "hint": "<code>paare = bericht.scan(/(\\w+): (\\d+)/)</code> und <code>gesamt = paare.sum { |name, zahl| zahl.to_i }</code>.",
             "solution": "bericht = \"Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen\"\npaare = bericht.scan(/(\\w+): (\\d+)/)\ngesamt = paare.sum { |name, zahl| zahl.to_i }"
           }
@@ -9775,7 +9780,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Patterns in text: regular expressions</h2><p>With <code>include?</code> you find a word you know exactly. Often, though, you only know <em>what something looks like</em>: “a number”, “a time”, “a word starting with S”. That is what <strong>regular expressions</strong> (regex for short) are for: patterns between two slashes. <code>match?</code> asks whether the pattern fits anywhere in the text:</p>"
+            "html": "<h2>Patterns in text: regular expressions</h2><p>With <code>include?</code> you find a word you know exactly. Often you only know <em>what something looks like</em>: “a number”, “a time”. The next cell asks three questions about one sentence. The third uses <code>\\d</code>, which stands for any digit. What do you expect?</p>"
           },
           {
             "t": "c",
@@ -9783,7 +9788,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>/bacon/</code> matches exactly that word – nothing new so far. It gets interesting with the <strong>placeholders</strong>: <code>\\d</code> stands for a digit, <code>\\w</code> for a word character (letter, digit or <code>_</code>), <code>\\s</code> for whitespace and <code>.</code> for any character. A <strong>quantifier</strong> after it says how often: <code>+</code> means “one or more”, <code>*</code> “any number, even none”, <code>?</code> “none or one”, <code>{2}</code> “exactly two”. <code>scan</code> collects every match in an array:</p>"
+            "html": "<p>Three times <code>true</code>. What stands between the two slashes is a <strong>regular expression</strong> (regex for short): a pattern. <code>match?</code> asks whether the pattern fits anywhere in the text. <code>/bacon/</code> fits exactly that word; <code>\\d</code> is a <strong>placeholder</strong> and fits any digit.</p><p><code>scan</code> collects every match in an array. The second pattern adds a <code>+</code>, which means “one or more”. What changes?</p>"
           },
           {
             "t": "c",
@@ -9791,7 +9796,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>See the difference? <code>/\\d/</code> finds every digit on its own, <code>/\\d+/</code> joins neighbouring digits into one number. The matches are strings. Lesson {{nr:iteratoren}} was about transforming lists – that is how you turn them into numbers and go on calculating:</p>"
+            "html": "<p><code>/\\d/</code> finds every digit on its own, <code>/\\d+/</code> joins neighbouring digits into one number. A sign like <code>+</code> that says how often is a <strong>quantifier</strong>. The matches are strings. With <code>map</code> from lesson {{nr:iteratoren}} you turn them into numbers and go on calculating:</p>"
           },
           {
             "t": "c",
@@ -9799,7 +9804,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Square brackets form a <strong>character class</strong>: <code>[aeiou]</code> matches a vowel, <code>[A-Z]</code> a capital letter, <code>[^0-9]</code> anything but a digit. A <code>^</code> at the front anchors the pattern to the start of the line, <code>$</code> to its end. And an <code>i</code> after the closing slash makes the search ignore case:</p>"
+            "html": "<p>22 strips in three days.</p><p>Square brackets form a <strong>character class</strong>: <code>[aeiou]</code> fits one vowel, <code>[A-C]</code> one of the letters A to C. A <code>^</code> at the front of a pattern ties it to the start of the line. An <code>i</code> after the closing slash makes the search ignore capitals:</p>"
           },
           {
             "t": "c",
@@ -9807,7 +9812,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Often you want to know not just <em>whether</em> something matches, but <em>what</em>. <code>match</code> returns a <code>MatchData</code> object. Round brackets form <strong>groups</strong>, and with <code>(?&lt;name&gt;…)</code> you give a group a name to fetch it by. If nothing matches, you get <code>nil</code> – handy for <code>if</code>. For a single match there is an even shorter way: <code>text[/pattern/]</code> returns the first match or <code>nil</code>:</p>"
+            "html": "<p>Often you want to know not only <em>whether</em> something fits, but <em>what</em>. <code>match</code> returns a <code>MatchData</code> object, or <code>nil</code> when nothing fits. Round brackets form <strong>groups</strong>, and <code>(?&lt;name&gt;…)</code> gives a group a name to fetch it by. <code>\\w</code> stands for a letter (<code>a-z</code>, <code>A-Z</code>, no accents), a digit or <code>_</code>. For a single match: <code>text[/pattern/]</code> gives the first match or <code>nil</code>:</p>"
           },
           {
             "t": "c",
@@ -9815,7 +9820,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>For replacing there are <code>sub</code> (the first match) and <code>gsub</code> (all of them): instead of a fixed word, they take a pattern. That is how you tidy up stray spaces, for instance:</p>"
+            "html": "<p>For replacing there are <code>sub</code> (the first match) and <code>gsub</code> (all of them). Lesson {{nr:strings}} gave <code>sub</code> a fixed word; both take a pattern too. <code>\\s</code> stands for whitespace, such as a blank, and <code>*</code> means “any number, even none”. That tidies up stray blanks:</p>"
           },
           {
             "t": "c",
@@ -9823,7 +9828,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>At first sight, regular expressions look as if a cat had walked across the keyboard. The trick: build them piece by piece and test each piece with <code>match?</code> or <code>scan</code>, until the pattern finds everything it should – and nothing else. The most important characters are on the <button type='button' class='cheat-link' data-cheat='regexp'>📋 Cheat sheet</button>. In the advanced course, lesson {{nr:tl-parsing}} (parsing text), a regex with named groups takes apart the lines of a time tracker.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Task:</strong> Below are Chunky's notes. Create two variables: <code>times</code> – every time of day from all the notes, as strings like <code>\"07:45\"</code> (with <code>scan</code>) – and <code>bacon_days</code> – how many notes mention bacon, in capitals or not (with <code>count</code> and <code>match?</code>). Expected are <code>[\"07:45\", \"10:15\", \"12:30\"]</code> and <code>2</code>.</div>"
+            "html": "<p>A regular expression can look as if a cat had walked across the keyboard. Build it piece by piece and test each piece with <code>match?</code> or <code>scan</code>, until the pattern finds everything it should and nothing else. The <button type='button' class='cheat-link' data-cheat='regexp'>📋 Cheat sheet</button> lists the signs of this lesson and a few more, such as <code>.</code>, <code>?</code> and <code>{2}</code>. In the advanced course, lesson {{nr:tl-parsing}} (parsing text) takes apart the lines of a time tracker with named groups.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Task:</strong> Below are Chunky's notes. Create two variables: <code>times</code> – every time of day from all the notes, as strings like <code>\"07:45\"</code> (with <code>scan</code>) – and <code>bacon_days</code> – how many notes mention bacon, in capitals or not (with <code>count</code> and <code>match?</code>). Expected are <code>[\"07:45\", \"10:15\", \"12:30\"]</code> and <code>2</code>.</div>"
           },
           {
             "t": "x",
@@ -9831,7 +9836,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "For <code>times</code>, use <code>scan</code> with a pattern of <code>\\d</code> and a colon across all the notes. For <code>bacon_days</code>, use <code>count</code> with a block that calls <code>match?</code> – the <code>i</code> flag ignores case."
             ],
-            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && code.scan(\"/\").length >= 4",
+            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && ->(src) { src.scan(\"/\").length >= 2 || src.include?(\"%r\") || src.include?(\"Regexp\") }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>times = notes.join(\" \").scan(/\\d\\d:\\d\\d/)</code> – or <code>notes.flat_map { |note| note.scan(/\\d\\d:\\d\\d/) }</code>. And <code>bacon_days = notes.count { |note| note.match?(/bacon/i) }</code>.",
             "solution": "notes = [\"Breakfast at 07:45: Bacon\", \"Snack at 10:15: apple\", \"Lunch at 12:30: bacon and egg\", \"Evening: not hungry\"]\ntimes = notes.join(\" \").scan(/\\d\\d:\\d\\d/)\nbacon_days = notes.count { |note| note.match?(/bacon/i) }"
           },
@@ -9846,7 +9851,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The pattern needs two groups: <code>(\\w+)</code> for the name and <code>(\\d+)</code> for the number, with the colon and a space in between. For the sum, use <code>sum</code> with a block – the second half of every pair is still a string."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && code.include?(\"scan\")",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> and <code>total = pairs.sum { |name, number| number.to_i }</code>.",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }
@@ -9858,7 +9863,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>テキストの中のパターン：正規表現</h2><p><code>include?</code>を使えば、はっきりわかっている単語を見つけられます。でも、「数字」「時刻」「Sで始まる単語」のように、<em>どんな形をしているか</em>しかわからないことも多いものです。そのためにあるのが<strong>正規表現</strong>（Regex）です。2つのスラッシュの間に書くパターンです。<code>match?</code>は、テキストのどこかにそのパターンが合うかどうかを答えます：</p>"
+            "html": "<h2>テキストの中のパターン：正規表現</h2><p><code>include?</code>を使えば、はっきりわかっている単語を見つけられます。でも、「数字」「時刻」のように、<em>どんな形をしているか</em>しかわからないことも多いものです。次のセルは、1つの文に3つの質問をします。3つ目に出てくる<code>\\d</code>は、数字1つを表します。どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -9866,7 +9871,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>/bacon/</code>はその単語そのものに合います。ここまでは新しいことはありません。おもしろいのは<strong>特別な文字</strong>です。<code>\\d</code>は数字1つ、<code>\\w</code>は単語の文字（英数字か<code>_</code>）、<code>\\s</code>は空白、<code>.</code>は任意の1文字を表します。その後ろに<strong>回数</strong>を書けます。<code>+</code>は「1回以上」、<code>*</code>は「0回以上」、<code>?</code>は「0回か1回」、<code>{2}</code>は「ちょうど2回」です。<code>scan</code>は、合った部分をすべて配列に集めます：</p>"
+            "html": "<p>3つとも<code>true</code>です。2つのスラッシュの間に書いたものが<strong>正規表現</strong>（Regex）で、パターンを表します。<code>match?</code>は、テキストのどこかにそのパターンが合うかどうかを答えます。<code>/bacon/</code>はその単語そのものに合い、<strong>特別な文字</strong>の<code>\\d</code>はどの数字にも合います。</p><p><code>scan</code>は、合った部分をすべて配列に集めます。2つ目のパターンには<code>+</code>がついています。「1回以上」という意味です。何が変わるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -9874,7 +9879,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>違いがわかりますか？<code>/\\d/</code>は数字を1つずつ見つけ、<code>/\\d+/</code>は続いている数字をまとめて1つの数にします。見つかったものは文字列です。レッスン{{nr:iteratoren}}ではリストを変身させる方法を学びました。そのやり方で数に変えて、計算を続けられます：</p>"
+            "html": "<p><code>/\\d/</code>は数字を1つずつ見つけ、<code>/\\d+/</code>はとなり合った数字を1つの数にまとめます。<code>+</code>は<strong>回数</strong>を表す記号です。合った部分は文字列です。レッスン{{nr:iteratoren}}の<code>map</code>で数に変えれば、そのまま計算できます：</p>"
           },
           {
             "t": "c",
@@ -9882,7 +9887,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>角かっこは<strong>文字クラス</strong>を作ります。<code>[aeiou]</code>は母音1つ、<code>[A-Z]</code>は大文字1つ、<code>[^0-9]</code>は数字以外の1文字に合います。先頭の<code>^</code>はパターンを行頭に、<code>$</code>は行末に固定します。そして、閉じるスラッシュの後ろの<code>i</code>は、大文字と小文字を区別しないようにします：</p>"
+            "html": "<p>3日で22枚です。</p><p>角かっこは<strong>文字クラス</strong>を作ります。<code>[aeiou]</code>は母音1つに、<code>[A-C]</code>はAからCまでの文字のどれか1つに合います。パターンの先頭の<code>^</code>は、パターンを行頭に固定します。そして、閉じるスラッシュの後ろの<code>i</code>は、大文字と小文字を区別しないようにします：</p>"
           },
           {
             "t": "c",
@@ -9890,7 +9895,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>合うかどうかだけでなく、<em>何が</em>合ったのかを知りたいこともよくあります。<code>match</code>は<code>MatchData</code>オブジェクトを返します。丸かっこは<strong>グループ</strong>を作り、<code>(?&lt;name&gt;…)</code>と書けばグループに名前をつけて、その名前で取り出せます。何も合わなければ<code>nil</code>が返るので、<code>if</code>と組み合わせるのに便利です。1か所だけ取り出すなら、もっと短い書き方もあります。<code>text[/pattern/]</code>は最初に合った部分か<code>nil</code>を返します：</p>"
+            "html": "<p>合うかどうかだけでなく、<em>何が</em>合ったのかを知りたいこともよくあります。<code>match</code>は<code>MatchData</code>オブジェクトを返し、何も合わなければ<code>nil</code>を返します。丸かっこは<strong>グループ</strong>を作り、<code>(?&lt;name&gt;…)</code>と書けばグループに名前をつけて、その名前で取り出せます。<code>\\w</code>は英字（<code>a-z</code>、<code>A-Z</code>）か数字か<code>_</code>を表します。1か所だけ取り出すなら、もっと短い書き方があります。<code>text[/pattern/]</code>は最初に合った部分か<code>nil</code>を返します：</p>"
           },
           {
             "t": "c",
@@ -9898,7 +9903,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>置き換えには<code>sub</code>（最初の1か所）と<code>gsub</code>（すべて）を使います。決まった単語ではなく、パターンを渡せるのです。たとえば、ばらばらに入った空白をこうして整えられます：</p>"
+            "html": "<p>置きかえには<code>sub</code>（最初の1か所）と<code>gsub</code>（すべて）を使います。レッスン{{nr:strings}}では<code>sub</code>に決まった単語を渡しましたが、どちらにもパターンを渡せます。<code>\\s</code>はスペースなどの空白を表し、<code>*</code>は「0回以上」という意味です。これで、ばらばらに入った空白を片づけられます：</p>"
           },
           {
             "t": "c",
@@ -9906,7 +9911,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>正規表現は、はじめて見ると猫がキーボードの上を歩いたあとのように見えます。コツは、少しずつ組み立てて、1つ1つを<code>match?</code>や<code>scan</code>で確かめることです。見つけたいものをすべて見つけ、それ以外は見つけないパターンになるまで続けます。大事な文字は<button type='button' class='cheat-link' data-cheat='regexp'>📋 チートシート</button>にまとまっています。応用コースのレッスン{{nr:tl-parsing}}（テキストのパース）では、名前つきグループを持つ正規表現が、時間記録アプリの行を分解します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fregexp.html' target='_blank'>正規表現</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/MatchData.html' target='_blank'>MatchData</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/scan.html' target='_blank'>String#scan</a></div><div class='task'><strong>課題：</strong>下にChunkyのメモがあります。変数を2つ作りましょう。<code>times</code>には、すべてのメモの中の時刻を<code>\"07:45\"</code>のような文字列で（<code>scan</code>で）、<code>bacon_days</code>には、大文字でも小文字でもbaconが出てくるメモの数を（<code>count</code>と<code>match?</code>で）入れます。答えは<code>[\"07:45\", \"10:15\", \"12:30\"]</code>と<code>2</code>になるはずです。</div>"
+            "html": "<p>正規表現は、はじめて見ると猫がキーボードの上を歩いたあとのように見えます。少しずつ組み立てて、1つ1つを<code>match?</code>や<code>scan</code>で確かめましょう。見つけたいものをすべて見つけ、それ以外は見つけないパターンになるまで続けます。<button type='button' class='cheat-link' data-cheat='regexp'>📋 チートシート</button>には、このレッスンの記号のほかに、<code>.</code>、<code>?</code>、<code>{2}</code>なども載っています。応用コースのレッスン{{nr:tl-parsing}}（テキストのパース）では、名前つきグループを使って時間記録アプリの行を分解します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fregexp.html' target='_blank'>正規表現</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/MatchData.html' target='_blank'>MatchData</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/scan.html' target='_blank'>String#scan</a></div><div class='task'><strong>課題：</strong>下にChunkyのメモがあります。変数を2つ作りましょう。<code>times</code>には、すべてのメモの中の時刻を<code>\"07:45\"</code>のような文字列で（<code>scan</code>で）、<code>bacon_days</code>には、大文字でも小文字でもbaconが出てくるメモの数を（<code>count</code>と<code>match?</code>で）入れます。答えは<code>[\"07:45\", \"10:15\", \"12:30\"]</code>と<code>2</code>になるはずです。</div>"
           },
           {
             "t": "x",
@@ -9914,7 +9919,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>times</code>は、<code>\\d</code>とコロンのパターンで全部のメモに<code>scan</code>をかけてみて。<code>bacon_days</code>は<code>count</code>のブロックの中で<code>match?</code>を使い、<code>i</code>オプションで大文字小文字を無視するんだよ。"
             ],
-            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && code.scan(\"/\").length >= 4",
+            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && ->(src) { src.scan(\"/\").length >= 2 || src.include?(\"%r\") || src.include?(\"Regexp\") }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>times = notes.join(\" \").scan(/\\d\\d:\\d\\d/)</code>、または<code>notes.flat_map { |note| note.scan(/\\d\\d:\\d\\d/) }</code>。そして<code>bacon_days = notes.count { |note| note.match?(/bacon/i) }</code>だよ。",
             "solution": "notes = [\"Breakfast at 07:45: Bacon\", \"Snack at 10:15: apple\", \"Lunch at 12:30: bacon and egg\", \"Evening: not hungry\"]\ntimes = notes.join(\" \").scan(/\\d\\d:\\d\\d/)\nbacon_days = notes.count { |note| note.match?(/bacon/i) }"
           },
@@ -9929,7 +9934,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "パターンにはグループが2つ必要だよ。名前の<code>(\\w+)</code>と数の<code>(\\d+)</code>、間にコロンと空白。合計はブロックつきの<code>sum</code>で。ペアの後ろ半分はまだ文字列だからね。"
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && code.include?(\"scan\")",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code>、<code>total = pairs.sum { |name, number| number.to_i }</code>だよ。",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }
@@ -9941,7 +9946,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Des motifs dans le texte : les expressions régulières</h2><p>Avec <code>include?</code>, vous trouvez un mot que vous connaissez exactement. Mais souvent, vous savez seulement <em>à quoi ressemble quelque chose</em> : « un nombre », « une heure », « un mot qui commence par S ». C’est à cela que servent les <strong>expressions régulières</strong> (regex en abrégé) : des motifs entre deux barres obliques. <code>match?</code> demande si le motif correspond quelque part dans le texte :</p>"
+            "html": "<h2>Des motifs dans le texte : les expressions régulières</h2><p>Avec <code>include?</code>, vous trouvez un mot que vous connaissez exactement. Mais souvent, vous savez seulement <em>à quoi ressemble quelque chose</em> : « un nombre », « une heure ». La cellule suivante pose trois questions à une phrase. La troisième utilise <code>\\d</code>, qui représente n’importe quel chiffre. Qu’attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -9949,7 +9954,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>/bacon/</code> correspond exactement à ce mot – rien de nouveau jusqu’ici. Cela devient intéressant avec les <strong>jokers</strong> : <code>\\d</code> représente un chiffre, <code>\\w</code> un caractère de mot (lettre, chiffre ou <code>_</code>), <code>\\s</code> un espace blanc et <code>.</code> n’importe quel caractère. Un <strong>quantificateur</strong> placé après indique combien de fois : <code>+</code> signifie « une fois ou plus », <code>*</code> « un nombre quelconque de fois, même zéro », <code>?</code> « zéro ou une fois », <code>{2}</code> « exactement deux fois ». <code>scan</code> rassemble toutes les correspondances dans un array :</p>"
+            "html": "<p>Trois fois <code>true</code>. Ce qui se trouve entre les deux barres obliques est une <strong>expression régulière</strong> (regex en abrégé) : un motif. <code>match?</code> demande si le motif correspond quelque part dans le texte. <code>/bacon/</code> correspond exactement à ce mot ; <code>\\d</code> est un <strong>joker</strong> et correspond à n’importe quel chiffre.</p><p><code>scan</code> rassemble toutes les correspondances dans un array. Le second motif ajoute un <code>+</code>, qui signifie « une fois ou plus ». Qu’est-ce qui change ?</p>"
           },
           {
             "t": "c",
@@ -9957,7 +9962,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vous voyez la différence ? <code>/\\d/</code> trouve chaque chiffre isolément, <code>/\\d+/</code> regroupe les chiffres voisins en un seul nombre. Les correspondances sont des chaînes. La leçon {{nr:iteratoren}} portait sur la transformation de listes – c’est ainsi que vous les transformez en nombres pour continuer à calculer :</p>"
+            "html": "<p><code>/\\d/</code> trouve chaque chiffre séparément, <code>/\\d+/</code> réunit les chiffres voisins en un seul nombre. Un signe comme <code>+</code>, qui dit combien de fois, est un <strong>quantificateur</strong>. Les correspondances sont des chaînes. Avec <code>map</code>, vu dans la leçon {{nr:iteratoren}}, vous en faites des nombres et continuez à calculer :</p>"
           },
           {
             "t": "c",
@@ -9965,7 +9970,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les crochets forment une <strong>classe de caractères</strong> : <code>[aeiou]</code> correspond à une voyelle, <code>[A-Z]</code> à une majuscule, <code>[^0-9]</code> à tout sauf un chiffre. Un <code>^</code> au début ancre le motif au début de la ligne, <code>$</code> à sa fin. Et un <code>i</code> après la barre oblique fermante fait ignorer la casse à la recherche :</p>"
+            "html": "<p>22 tranches en trois jours.</p><p>Les crochets forment une <strong>classe de caractères</strong> : <code>[aeiou]</code> correspond à une voyelle, <code>[A-C]</code> à l’une des lettres de A à C. Un <code>^</code> au début du motif l’attache au début de la ligne. Un <code>i</code> après la barre oblique fermante fait ignorer les majuscules à la recherche :</p>"
           },
           {
             "t": "c",
@@ -9973,7 +9978,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Souvent, vous voulez savoir non seulement <em>si</em> quelque chose correspond, mais aussi <em>quoi</em>. <code>match</code> renvoie un objet <code>MatchData</code>. Les parenthèses forment des <strong>groupes</strong>, et avec <code>(?&lt;name&gt;…)</code> vous donnez à un groupe un nom pour le récupérer. Si rien ne correspond, vous obtenez <code>nil</code> – pratique pour un <code>if</code>. Pour une seule correspondance, il existe un moyen encore plus court : <code>text[/pattern/]</code> renvoie la première correspondance ou <code>nil</code> :</p>"
+            "html": "<p>Souvent, vous voulez savoir non seulement <em>si</em> quelque chose correspond, mais aussi <em>quoi</em>. <code>match</code> renvoie un objet <code>MatchData</code>, ou <code>nil</code> si rien ne correspond. Les parenthèses forment des <strong>groupes</strong>, et <code>(?&lt;name&gt;…)</code> donne à un groupe un nom pour le récupérer. <code>\\w</code> représente une lettre (<code>a-z</code>, <code>A-Z</code>, sans accent), un chiffre ou <code>_</code>. Plus court, pour une seule correspondance : <code>text[/pattern/]</code> renvoie la première correspondance ou <code>nil</code> :</p>"
           },
           {
             "t": "c",
@@ -9981,7 +9986,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Pour remplacer, il y a <code>sub</code> (la première correspondance) et <code>gsub</code> (toutes) : au lieu d’un mot fixe, ils acceptent un motif. C’est ainsi que l’on nettoie par exemple des espaces mal placés :</p>"
+            "html": "<p>Pour remplacer, il y a <code>sub</code> (la première correspondance) et <code>gsub</code> (toutes). Dans la leçon {{nr:strings}}, <code>sub</code> recevait un mot fixe ; les deux acceptent aussi un motif. <code>\\s</code> représente un blanc, par exemple une espace, et <code>*</code> signifie « un nombre quelconque de fois, même zéro ». De quoi ranger des espaces placées n’importe comment :</p>"
           },
           {
             "t": "c",
@@ -9989,7 +9994,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>À première vue, les expressions régulières ont l’air d’avoir été tapées par un chat qui se promenait sur le clavier. L’astuce : construisez-les morceau par morceau et testez chaque morceau avec <code>match?</code> ou <code>scan</code>, jusqu’à ce que le motif trouve tout ce qu’il doit trouver – et rien d’autre. Les caractères les plus importants figurent dans l’<button type='button' class='cheat-link' data-cheat='regexp'>📋 Aide-mémoire</button>. Dans le cours avancé, la leçon {{nr:tl-parsing}} (analyser du texte) utilise une regex avec des groupes nommés pour décortiquer les lignes d’un relevé d’heures.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Exercice :</strong> Ci-dessous, les notes de Chunky. Créez deux variables : <code>times</code> – toutes les heures de la journée tirées de l’ensemble des notes, sous forme de chaînes comme <code>\"07:45\"</code> (avec <code>scan</code>) – et <code>bacon_days</code> – combien de notes mentionnent le bacon, avec ou sans majuscule (avec <code>count</code> et <code>match?</code>). Résultats attendus : <code>[\"07:45\", \"10:15\", \"12:30\"]</code> et <code>2</code>.</div>"
+            "html": "<p>À première vue, une expression régulière a l’air d’avoir été tapée par un chat qui se promenait sur le clavier. Construisez-la morceau par morceau et testez chaque morceau avec <code>match?</code> ou <code>scan</code>, jusqu’à ce que le motif trouve tout ce qu’il doit trouver, et rien d’autre. L’<button type='button' class='cheat-link' data-cheat='regexp'>📋 Aide-mémoire</button> réunit les signes de cette leçon et quelques autres, comme <code>.</code>, <code>?</code> et <code>{2}</code>. Dans le cours avancé, la leçon {{nr:tl-parsing}} (analyser du texte) décortique les lignes d’un relevé d’heures avec des groupes nommés.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Exercice :</strong> Ci-dessous, les notes de Chunky. Créez deux variables : <code>times</code> – toutes les heures de la journée tirées de l’ensemble des notes, sous forme de chaînes comme <code>\"07:45\"</code> (avec <code>scan</code>) – et <code>bacon_days</code> – combien de notes mentionnent le bacon, avec ou sans majuscule (avec <code>count</code> et <code>match?</code>). Résultats attendus : <code>[\"07:45\", \"10:15\", \"12:30\"]</code> et <code>2</code>.</div>"
           },
           {
             "t": "x",
@@ -9997,7 +10002,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Pour <code>times</code>, utilisez <code>scan</code> sur l’ensemble des notes avec un motif fait de <code>\\d</code> et d’un deux-points. Pour <code>bacon_days</code>, utilisez <code>count</code> avec un bloc qui appelle <code>match?</code> – l’option <code>i</code> ignore la casse."
             ],
-            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && code.scan(\"/\").length >= 4",
+            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && ->(src) { src.scan(\"/\").length >= 2 || src.include?(\"%r\") || src.include?(\"Regexp\") }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>times = notes.join(\" \").scan(/\\d\\d:\\d\\d/)</code> – ou <code>notes.flat_map { |note| note.scan(/\\d\\d:\\d\\d/) }</code>. Et <code>bacon_days = notes.count { |note| note.match?(/bacon/i) }</code>.",
             "solution": "notes = [\"Breakfast at 07:45: Bacon\", \"Snack at 10:15: apple\", \"Lunch at 12:30: bacon and egg\", \"Evening: not hungry\"]\ntimes = notes.join(\" \").scan(/\\d\\d:\\d\\d/)\nbacon_days = notes.count { |note| note.match?(/bacon/i) }"
           },
@@ -10012,7 +10017,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Le motif a besoin de deux groupes : <code>(\\w+)</code> pour le nom et <code>(\\d+)</code> pour le nombre, avec le deux-points et un espace entre les deux. Pour la somme, utilisez <code>sum</code> avec un bloc – la seconde moitié de chaque paire est encore une chaîne."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && code.include?(\"scan\")",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> et <code>total = pairs.sum { |name, number| number.to_i }</code>.",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }
@@ -10024,7 +10029,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Schemi nel testo: le espressioni regolari</h2><p>Con <code>include?</code> trovi una parola che conosci esattamente. Spesso, però, sai solo <em>che aspetto ha qualcosa</em>: “un numero”, “un orario”, “una parola che inizia con la S”. A questo servono le <strong>espressioni regolari</strong> (in breve regex): schemi scritti tra due barre. <code>match?</code> chiede se lo schema corrisponde in qualche punto del testo:</p>"
+            "html": "<h2>Schemi nel testo: le espressioni regolari</h2><p>Con <code>include?</code> trovi una parola che conosci esattamente. Spesso, però, sai solo <em>che aspetto ha qualcosa</em>: “un numero”, “un orario”. La prossima cella fa tre domande a una frase. La terza usa <code>\\d</code>, che sta per una cifra qualsiasi. Che cosa ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -10032,7 +10037,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>/bacon/</code> corrisponde esattamente a quella parola: niente di nuovo, finora. Diventa interessante con i <strong>segnaposto</strong>: <code>\\d</code> sta per una cifra, <code>\\w</code> per un carattere di parola (lettera, cifra o <code>_</code>), <code>\\s</code> per uno spazio bianco e <code>.</code> per un carattere qualsiasi. Un <strong>quantificatore</strong> subito dopo dice quante volte: <code>+</code> significa “uno o più”, <code>*</code> “quanti se ne vuole, anche nessuno”, <code>?</code> “nessuno o uno”, <code>{2}</code> “esattamente due”. <code>scan</code> raccoglie tutte le corrispondenze in un array:</p>"
+            "html": "<p>Tre volte <code>true</code>. Ciò che sta tra le due barre è un'<strong>espressione regolare</strong> (in breve regex): uno schema. <code>match?</code> chiede se lo schema corrisponde in qualche punto del testo. <code>/bacon/</code> corrisponde esattamente a quella parola; <code>\\d</code> è un <strong>segnaposto</strong> e corrisponde a qualsiasi cifra.</p><p><code>scan</code> raccoglie tutte le corrispondenze in un array. Il secondo schema aggiunge un <code>+</code>, che significa “uno o più”. Che cosa cambia?</p>"
           },
           {
             "t": "c",
@@ -10040,7 +10045,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vedi la differenza? <code>/\\d/</code> trova ogni cifra da sola, <code>/\\d+/</code> unisce le cifre vicine in un unico numero. Le corrispondenze sono stringhe. La lezione {{nr:iteratoren}} parlava di come trasformare gli elenchi: è così che le trasformi in numeri e continui a fare i conti:</p>"
+            "html": "<p><code>/\\d/</code> trova ogni cifra da sola, <code>/\\d+/</code> unisce le cifre vicine in un solo numero. Un segno come <code>+</code>, che dice quante volte, è un <strong>quantificatore</strong>. Le corrispondenze sono stringhe. Con <code>map</code>, dalla lezione {{nr:iteratoren}}, le trasformi in numeri e continui a calcolare:</p>"
           },
           {
             "t": "c",
@@ -10048,7 +10053,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le parentesi quadre formano una <strong>classe di caratteri</strong>: <code>[aeiou]</code> corrisponde a una vocale, <code>[A-Z]</code> a una lettera maiuscola, <code>[^0-9]</code> a qualsiasi cosa tranne una cifra. Un <code>^</code> all'inizio ancora lo schema all'inizio della riga, <code>$</code> alla sua fine. E una <code>i</code> dopo la barra di chiusura fa sì che la ricerca ignori maiuscole e minuscole:</p>"
+            "html": "<p>22 strisce in tre giorni.</p><p>Le parentesi quadre formano una <strong>classe di caratteri</strong>: <code>[aeiou]</code> corrisponde a una vocale, <code>[A-C]</code> a una delle lettere dalla A alla C. Un <code>^</code> all'inizio dello schema lo lega all'inizio della riga. E una <code>i</code> dopo la barra di chiusura fa sì che la ricerca ignori maiuscole e minuscole:</p>"
           },
           {
             "t": "c",
@@ -10056,7 +10061,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spesso vuoi sapere non solo <em>se</em> qualcosa corrisponde, ma <em>cosa</em>. <code>match</code> restituisce un oggetto <code>MatchData</code>. Le parentesi tonde formano dei <strong>gruppi</strong>, e con <code>(?&lt;name&gt;…)</code> dai a un gruppo un nome con cui recuperarlo. Se non c'è corrispondenza ottieni <code>nil</code>, comodo per un <code>if</code>. Per una sola corrispondenza c'è un modo ancora più breve: <code>text[/pattern/]</code> restituisce la prima corrispondenza oppure <code>nil</code>:</p>"
+            "html": "<p>Spesso vuoi sapere non solo <em>se</em> qualcosa corrisponde, ma <em>cosa</em>. <code>match</code> restituisce un oggetto <code>MatchData</code>, oppure <code>nil</code> se non c'è corrispondenza. Le parentesi tonde formano dei <strong>gruppi</strong>, e <code>(?&lt;name&gt;…)</code> dà a un gruppo un nome con cui recuperarlo. <code>\\w</code> sta per una lettera (<code>a-z</code>, <code>A-Z</code>, senza accento), una cifra o <code>_</code>. Per una sola corrispondenza c'è un modo più breve: <code>text[/pattern/]</code> restituisce la prima corrispondenza oppure <code>nil</code>:</p>"
           },
           {
             "t": "c",
@@ -10064,7 +10069,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Per sostituire ci sono <code>sub</code> (la prima corrispondenza) e <code>gsub</code> (tutte): invece di una parola fissa accettano uno schema. Così, per esempio, metti in ordine gli spazi di troppo:</p>"
+            "html": "<p>Per sostituire ci sono <code>sub</code> (la prima corrispondenza) e <code>gsub</code> (tutte). Nella lezione {{nr:strings}} <code>sub</code> riceveva una parola fissa; entrambi accettano anche uno schema. <code>\\s</code> sta per uno spazio bianco, e <code>*</code> significa “quanti se ne vuole, anche nessuno”. Così metti in ordine gli spazi sparsi a caso:</p>"
           },
           {
             "t": "c",
@@ -10072,7 +10077,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A prima vista le espressioni regolari sembrano scritte da un gatto che ha camminato sulla tastiera. Il trucco: costruiscile pezzo per pezzo e prova ogni pezzo con <code>match?</code> o <code>scan</code>, finché lo schema non trova tutto ciò che deve, e nient'altro. I caratteri più importanti sono nel <button type='button' class='cheat-link' data-cheat='regexp'>📋 Promemoria</button>. Nel corso avanzato, nella lezione {{nr:tl-parsing}} (analizzare il testo), una regex con gruppi con nome smonta le righe di un registro delle ore.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Esercizio:</strong> Qui sotto ci sono gli appunti di Chunky. Crea due variabili: <code>times</code>, tutti gli orari presenti negli appunti, come stringhe del tipo <code>\"07:45\"</code> (con <code>scan</code>), e <code>bacon_days</code>, quanti appunti nominano il bacon, maiuscolo o no (con <code>count</code> e <code>match?</code>). Il risultato atteso è <code>[\"07:45\", \"10:15\", \"12:30\"]</code> e <code>2</code>.</div>"
+            "html": "<p>A prima vista un'espressione regolare sembra scritta da un gatto che ha camminato sulla tastiera. Costruiscila pezzo per pezzo e prova ogni pezzo con <code>match?</code> o <code>scan</code>, finché lo schema non trova tutto ciò che deve, e nient'altro. Il <button type='button' class='cheat-link' data-cheat='regexp'>📋 Promemoria</button> raccoglie i segni di questa lezione e qualche altro, come <code>.</code>, <code>?</code> e <code>{2}</code>. Nel corso avanzato, la lezione {{nr:tl-parsing}} (analizzare il testo) smonta le righe di un registro delle ore con gruppi con nome.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Regexp.html' target='_blank'>Regexp</a> · <a href='https://docs.ruby-lang.org/en/4.0/MatchData.html' target='_blank'>MatchData</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-scan' target='_blank'>String#scan</a></div><div class='task'><strong>Esercizio:</strong> Qui sotto ci sono gli appunti di Chunky. Crea due variabili: <code>times</code>, tutti gli orari presenti negli appunti, come stringhe del tipo <code>\"07:45\"</code> (con <code>scan</code>), e <code>bacon_days</code>, quanti appunti nominano il bacon, maiuscolo o no (con <code>count</code> e <code>match?</code>). Il risultato atteso è <code>[\"07:45\", \"10:15\", \"12:30\"]</code> e <code>2</code>.</div>"
           },
           {
             "t": "x",
@@ -10080,7 +10085,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Per <code>times</code> usa <code>scan</code> su tutti gli appunti con uno schema fatto di <code>\\d</code> e dei due punti. Per <code>bacon_days</code> usa <code>count</code> con un blocco che chiama <code>match?</code>; il flag <code>i</code> ignora maiuscole e minuscole."
             ],
-            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && code.scan(\"/\").length >= 4",
+            "check": "times == [\"07:45\", \"10:15\", \"12:30\"] && bacon_days == 2 && ->(src) { src.scan(\"/\").length >= 2 || src.include?(\"%r\") || src.include?(\"Regexp\") }.call(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\"))",
             "hint": "<code>times = notes.join(\" \").scan(/\\d\\d:\\d\\d/)</code>, oppure <code>notes.flat_map { |note| note.scan(/\\d\\d:\\d\\d/) }</code>. E <code>bacon_days = notes.count { |note| note.match?(/bacon/i) }</code>.",
             "solution": "notes = [\"Breakfast at 07:45: Bacon\", \"Snack at 10:15: apple\", \"Lunch at 12:30: bacon and egg\", \"Evening: not hungry\"]\ntimes = notes.join(\" \").scan(/\\d\\d:\\d\\d/)\nbacon_days = notes.count { |note| note.match?(/bacon/i) }"
           },
@@ -10095,7 +10100,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lo schema ha bisogno di due gruppi: <code>(\\w+)</code> per il nome e <code>(\\d+)</code> per il numero, con in mezzo i due punti e uno spazio. Per la somma usa <code>sum</code> con un blocco: la seconda metà di ogni coppia è ancora una stringa."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && code.include?(\"scan\")",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> e <code>total = pairs.sum { |name, number| number.to_i }</code>.",
             "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
           }
@@ -53639,7 +53644,11 @@ window.LESSONS_JSON = JSON.stringify({
       "id": "basics",
       "lessons": [
         "hallo",
-        "variablen"
+        "rechnen",
+        "variablen",
+        "arrays",
+        "listen",
+        "module"
       ],
       "title": {
         "de": "Grundlagen",
@@ -53680,6 +53689,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "puts \"Hallo!\"",
+          "l": "hallo",
           "de": "Text ausgeben, mit Zeilenumbruch",
           "en": "print text, with a line break",
           "ja": "テキストを改行つきで出力",
@@ -53687,15 +53697,17 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "stampare testo, con un a capo"
         },
         {
-          "c": "p value",
-          "de": "einen Wert so zeigen, wie Ruby ihn sieht – mit Anführungszeichen, Klammern, <code>nil</code>",
-          "en": "show a value the way Ruby sees it – with quotes, brackets, <code>nil</code>",
-          "ja": "値をRubyから見た形で表示（引用符、かっこ、<code>nil</code>も）",
-          "fr": "afficher une valeur telle que Ruby la voit – avec guillemets, crochets, <code>nil</code>",
-          "it": "mostrare un valore come lo vede Ruby – con virgolette, parentesi, <code>nil</code>"
+          "c": "nil",
+          "l": "hallo",
+          "de": "„nichts“ – zum Beispiel ein Wert, den es nicht gibt",
+          "en": "“nothing” – a value that isn't there, for example",
+          "ja": "「何もない」。たとえば存在しない値",
+          "fr": "« rien » – une valeur absente, par exemple",
+          "it": "“niente” – per esempio un valore che non c'è"
         },
         {
           "c": "# a comment",
+          "l": "rechnen",
           "de": "Kommentar: Ruby ignoriert den Rest der Zeile",
           "en": "comment: Ruby ignores the rest of the line",
           "ja": "コメント：行の残りをRubyは無視する",
@@ -53704,6 +53716,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "x = 5",
+          "l": "variablen",
           "de": "Variable anlegen oder ändern",
           "en": "create or change a variable",
           "ja": "変数を作る・変える",
@@ -53712,6 +53725,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "x += 1",
+          "l": "variablen",
           "de": "Kurzform für <code>x = x + 1</code> (auch <code>-=</code>, <code>*=</code>, <code>/=</code>)",
           "en": "short for <code>x = x + 1</code> (also <code>-=</code>, <code>*=</code>, <code>/=</code>)",
           "ja": "<code>x = x + 1</code>の短縮形（<code>-=</code>、<code>*=</code>、<code>/=</code>も）",
@@ -53719,7 +53733,26 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "forma breve di <code>x = x + 1</code> (anche <code>-=</code>, <code>*=</code>, <code>/=</code>)"
         },
         {
+          "c": "x.class",
+          "l": "variablen",
+          "de": "die Klasse eines Werts: <code>Integer</code>, <code>String</code> …",
+          "en": "the class of a value: <code>Integer</code>, <code>String</code> …",
+          "ja": "値のクラス：<code>Integer</code>、<code>String</code>など",
+          "fr": "la classe d'une valeur : <code>Integer</code>, <code>String</code> …",
+          "it": "la classe di un valore: <code>Integer</code>, <code>String</code> …"
+        },
+        {
+          "c": "p value",
+          "l": "arrays",
+          "de": "einen Wert so zeigen, wie Ruby ihn sieht – mit Anführungszeichen, Klammern, <code>nil</code>",
+          "en": "show a value the way Ruby sees it – with quotes, brackets, <code>nil</code>",
+          "ja": "値をRubyから見た形で表示（引用符、かっこ、<code>nil</code>も）",
+          "fr": "afficher une valeur telle que Ruby la voit – avec guillemets, crochets, <code>nil</code>",
+          "it": "mostrare un valore come lo vede Ruby – con virgolette, parentesi, <code>nil</code>"
+        },
+        {
           "c": "a, b = 1, 2",
+          "l": "listen",
           "de": "zwei Variablen auf einmal",
           "en": "two variables at once",
           "ja": "2つの変数に一度に代入",
@@ -53728,27 +53761,12 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "MAX = 10",
+          "l": "module",
           "de": "Konstante: Name mit Grossbuchstaben am Anfang",
           "en": "constant: a name starting with a capital letter",
           "ja": "定数：大文字で始まる名前",
           "fr": "constante : un nom qui commence par une majuscule",
           "it": "costante: un nome che inizia con una lettera maiuscola"
-        },
-        {
-          "c": "x.class",
-          "de": "die Klasse eines Werts: <code>Integer</code>, <code>String</code> …",
-          "en": "the class of a value: <code>Integer</code>, <code>String</code> …",
-          "ja": "値のクラス：<code>Integer</code>、<code>String</code>など",
-          "fr": "la classe d'une valeur : <code>Integer</code>, <code>String</code> …",
-          "it": "la classe di un valore: <code>Integer</code>, <code>String</code> …"
-        },
-        {
-          "c": "nil",
-          "de": "„nichts“ – zum Beispiel ein Wert, den es nicht gibt",
-          "en": "“nothing” – a value that isn't there, for example",
-          "ja": "「何もない」。たとえば存在しない値",
-          "fr": "« rien » – une valeur absente, par exemple",
-          "it": "“niente” – per esempio un valore che non c'è"
         }
       ]
     },
@@ -53756,8 +53774,13 @@ window.LESSONS_JSON = JSON.stringify({
       "id": "numbers",
       "lessons": [
         "rechnen",
+        "variablen",
+        "bereiche",
+        "zufall",
         "zahlensysteme",
         "brueche",
+        "fehler",
+        "backtracking",
         "bigdecimal"
       ],
       "title": {
@@ -53799,6 +53822,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "+  -  *  /",
+          "l": "rechnen",
           "de": "rechnen – Punkt vor Strich, Klammern zuerst",
           "en": "arithmetic – times and divide first, parentheses before all",
           "ja": "四則演算。かけ算・わり算が先、かっこが最優先",
@@ -53807,6 +53831,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "7 / 2",
+          "l": "rechnen",
           "de": "→ <code>3</code>: zwei ganze Zahlen teilen ganzzahlig",
           "en": "→ <code>3</code>: two whole numbers divide as whole numbers",
           "ja": "→ <code>3</code>：整数どうしのわり算は整数",
@@ -53815,6 +53840,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "7 / 2.0",
+          "l": "rechnen",
           "de": "→ <code>3.5</code>: mit einem Float genau (oder <code>7.fdiv(2)</code>)",
           "en": "→ <code>3.5</code>: exact with a Float (or <code>7.fdiv(2)</code>)",
           "ja": "→ <code>3.5</code>：Floatがあれば正確（<code>7.fdiv(2)</code>でも）",
@@ -53823,6 +53849,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "17 % 5",
+          "l": "rechnen",
           "de": "→ <code>2</code>: der Rest einer Division",
           "en": "→ <code>2</code>: the remainder of a division",
           "ja": "→ <code>2</code>：わり算の余り",
@@ -53830,15 +53857,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "→ <code>2</code>: il resto di una divisione"
         },
         {
-          "c": "2 ** 10",
-          "de": "→ <code>1024</code>: hoch",
-          "en": "→ <code>1024</code>: to the power of",
-          "ja": "→ <code>1024</code>：べき乗",
-          "fr": "→ <code>1024</code> : puissance",
-          "it": "→ <code>1024</code>: elevamento a potenza"
-        },
-        {
           "c": "3.14159.round(2)",
+          "l": "rechnen",
           "de": "→ <code>3.14</code>: runden (ohne Argument: auf eine ganze Zahl)",
           "en": "→ <code>3.14</code>: round (without an argument: to a whole number)",
           "ja": "→ <code>3.14</code>：四捨五入（引数なしなら整数に）",
@@ -53846,23 +53866,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "→ <code>3.14</code>: arrotondare (senza argomento: a un intero)"
         },
         {
-          "c": "\"42\".to_i",
-          "de": "→ <code>42</code>: Text zu ganzer Zahl (<code>to_f</code>: zu Kommazahl)",
-          "en": "→ <code>42</code>: text to a whole number (<code>to_f</code>: to a decimal)",
-          "ja": "→ <code>42</code>：文字列を整数に（<code>to_f</code>なら小数に）",
-          "fr": "→ <code>42</code> : texte en nombre entier (<code>to_f</code> : en nombre à virgule)",
-          "it": "→ <code>42</code>: da testo a numero intero (<code>to_f</code>: a numero decimale)"
-        },
-        {
-          "c": "42.to_s",
-          "de": "→ <code>\"42\"</code>: Zahl zu Text",
-          "en": "→ <code>\"42\"</code>: number to text",
-          "ja": "→ <code>\"42\"</code>：数を文字列に",
-          "fr": "→ <code>\"42\"</code> : nombre en texte",
-          "it": "→ <code>\"42\"</code>: da numero a testo"
-        },
-        {
           "c": "10.even?",
+          "l": "rechnen",
           "de": "gerade? (auch <code>odd?</code>, <code>zero?</code>, <code>positive?</code>)",
           "en": "even? (also <code>odd?</code>, <code>zero?</code>, <code>positive?</code>)",
           "ja": "偶数？（<code>odd?</code>、<code>zero?</code>、<code>positive?</code>も）",
@@ -53870,15 +53875,26 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "pari? (anche <code>odd?</code>, <code>zero?</code>, <code>positive?</code>)"
         },
         {
-          "c": "rand(1..6)",
-          "de": "eine Zufallszahl von 1 bis 6",
-          "en": "a random number from 1 to 6",
-          "ja": "1から6までの乱数",
-          "fr": "un nombre aléatoire de 1 à 6",
-          "it": "un numero casuale da 1 a 6"
+          "c": "\"42\".to_i",
+          "l": "variablen",
+          "de": "→ <code>42</code>: Text zu ganzer Zahl (<code>to_f</code>: zu Kommazahl)",
+          "en": "→ <code>42</code>: text to a whole number (<code>to_f</code>: to a decimal)",
+          "ja": "→ <code>42</code>：文字列を整数に（<code>to_f</code>なら小数に）",
+          "fr": "→ <code>42</code> : texte en nombre entier (<code>to_f</code> : en nombre à virgule)",
+          "it": "→ <code>42</code>: da testo a numero intero (<code>to_f</code>: a numero decimale)"
+        },
+        {
+          "c": "2 ** 10",
+          "l": "bereiche",
+          "de": "→ <code>1024</code>: hoch",
+          "en": "→ <code>1024</code>: to the power of",
+          "ja": "→ <code>1024</code>：べき乗",
+          "fr": "→ <code>1024</code> : puissance",
+          "it": "→ <code>1024</code>: elevamento a potenza"
         },
         {
           "c": "1_000_000",
+          "l": "bereiche",
           "de": "Unterstriche machen grosse Zahlen lesbar",
           "en": "underscores make big numbers readable",
           "ja": "アンダースコアで大きな数を読みやすく",
@@ -53886,23 +53902,17 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "i trattini bassi rendono leggibili i numeri grandi"
         },
         {
-          "c": "1/3r",
-          "de": "ein exakter Bruch (<code>Rational</code>)",
-          "en": "an exact fraction (<code>Rational</code>)",
-          "ja": "正確な分数（<code>Rational</code>）",
-          "fr": "une fraction exacte (<code>Rational</code>)",
-          "it": "una frazione esatta (<code>Rational</code>)"
-        },
-        {
-          "c": "BigDecimal(\"0.1\")",
-          "de": "exakte Dezimalzahl – für Geld (<code>require \"bigdecimal\"</code>)",
-          "en": "an exact decimal – for money (<code>require \"bigdecimal\"</code>)",
-          "ja": "正確な10進小数。お金に（<code>require \"bigdecimal\"</code>）",
-          "fr": "un nombre décimal exact – pour l'argent (<code>require \"bigdecimal\"</code>)",
-          "it": "un decimale esatto – per i soldi (<code>require \"bigdecimal\"</code>)"
+          "c": "rand(1..6)",
+          "l": "zufall",
+          "de": "eine Zufallszahl von 1 bis 6",
+          "en": "a random number from 1 to 6",
+          "ja": "1から6までの乱数",
+          "fr": "un nombre aléatoire de 1 à 6",
+          "it": "un numero casuale da 1 a 6"
         },
         {
           "c": "255.to_s(2)   \"ff\".to_i(16)",
+          "l": "zahlensysteme",
           "de": "→ <code>\"11111111\"</code>, <code>255</code>: in einer anderen Basis schreiben und lesen",
           "en": "→ <code>\"11111111\"</code>, <code>255</code>: write and read in another base",
           "ja": "→ <code>\"11111111\"</code>、<code>255</code>：別の基数で書く・読む",
@@ -53911,6 +53921,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "0b1010   0o17   0xff",
+          "l": "zahlensysteme",
           "de": "binär, oktal, hexadezimal geschrieben: <code>10</code>, <code>15</code>, <code>255</code>",
           "en": "written in binary, octal, hex: <code>10</code>, <code>15</code>, <code>255</code>",
           "ja": "2進数・8進数・16進数で書いた数：<code>10</code>、<code>15</code>、<code>255</code>",
@@ -53919,6 +53930,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a & b   a | b   a ^ b   1 << 4",
+          "l": "zahlensysteme",
           "de": "bitweise UND, ODER, XOR, schieben (<code>n[0]</code>: das unterste Bit)",
           "en": "bitwise AND, OR, XOR, shift (<code>n[0]</code>: the lowest bit)",
           "ja": "ビットごとのAND・OR・XOR・シフト（<code>n[0]</code>は最下位ビット）",
@@ -53926,7 +53938,17 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "AND, OR, XOR bit a bit, scorrimento (<code>n[0]</code>: il bit più basso)"
         },
         {
+          "c": "1/3r",
+          "l": "brueche",
+          "de": "ein exakter Bruch (<code>Rational</code>)",
+          "en": "an exact fraction (<code>Rational</code>)",
+          "ja": "正確な分数（<code>Rational</code>）",
+          "fr": "une fraction exacte (<code>Rational</code>)",
+          "it": "una frazione esatta (<code>Rational</code>)"
+        },
+        {
           "c": "135.divmod(60)",
+          "l": "brueche",
           "de": "→ <code>[2, 15]</code>: wie oft und was übrig bleibt (<code>h, m = …</code> nimmt es auseinander)",
           "en": "→ <code>[2, 15]</code>: how many times, and what is left (<code>h, m = …</code> takes it apart)",
           "ja": "→ <code>[2, 15]</code>：商と余り（<code>h, m = …</code>で分けて受け取る）",
@@ -53935,6 +53957,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "12.gcd(18)   12.lcm(18)",
+          "l": "brueche",
           "de": "→ <code>6</code>, <code>36</code>: grösster gemeinsamer Teiler, kleinstes gemeinsames Vielfaches",
           "en": "→ <code>6</code>, <code>36</code>: greatest common divisor, least common multiple",
           "ja": "→ <code>6</code>、<code>36</code>：最大公約数と最小公倍数",
@@ -53943,6 +53966,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "3.7.floor   3.2.ceil   23.ceildiv(8)",
+          "l": "brueche",
           "de": "→ <code>3</code>, <code>4</code>, <code>3</code>: abrunden, aufrunden, teilen und aufrunden",
           "en": "→ <code>3</code>, <code>4</code>, <code>3</code>: round down, round up, divide and round up",
           "ja": "→ <code>3</code>、<code>4</code>、<code>3</code>：切り捨て、切り上げ、わって切り上げ",
@@ -53950,12 +53974,31 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "→ <code>3</code>, <code>4</code>, <code>3</code>: arrotondare per difetto, per eccesso, dividere e arrotondare per eccesso"
         },
         {
+          "c": "42.to_s",
+          "l": "fehler",
+          "de": "→ <code>\"42\"</code>: Zahl zu Text",
+          "en": "→ <code>\"42\"</code>: number to text",
+          "ja": "→ <code>\"42\"</code>：数を文字列に",
+          "fr": "→ <code>\"42\"</code> : nombre en texte",
+          "it": "→ <code>\"42\"</code>: da numero a testo"
+        },
+        {
           "c": "(-2).abs",
+          "l": "backtracking",
           "de": "→ <code>2</code>: der Betrag, ohne Vorzeichen",
           "en": "→ <code>2</code>: the absolute value, without the sign",
           "ja": "→ <code>2</code>：絶対値（符号をとった数）",
           "fr": "→ <code>2</code> : la valeur absolue, sans le signe",
           "it": "→ <code>2</code>: il valore assoluto, senza segno"
+        },
+        {
+          "c": "BigDecimal(\"0.1\")",
+          "l": "bigdecimal",
+          "de": "exakte Dezimalzahl – für Geld (<code>require \"bigdecimal\"</code>)",
+          "en": "an exact decimal – for money (<code>require \"bigdecimal\"</code>)",
+          "ja": "正確な10進小数。お金に（<code>require \"bigdecimal\"</code>）",
+          "fr": "un nombre décimal exact – pour l'argent (<code>require \"bigdecimal\"</code>)",
+          "it": "un decimale esatto – per i soldi (<code>require \"bigdecimal\"</code>)"
         }
       ]
     },
@@ -53963,6 +54006,9 @@ window.LESSONS_JSON = JSON.stringify({
       "id": "strings",
       "lessons": [
         "strings",
+        "muster",
+        "arrays",
+        "mengen",
         "formatieren",
         "unicode",
         "geheimschrift",
@@ -54007,6 +54053,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "\"Hi, #{name}!\"",
+          "l": "strings",
           "de": "Interpolation: Ruby setzt den Wert ein – nur in doppelten Anführungszeichen",
           "en": "interpolation: Ruby inserts the value – double quotes only",
           "ja": "式展開：値を埋め込む（ダブルクォートのみ）",
@@ -54015,6 +54062,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "'Hi, #{name}!'",
+          "l": "strings",
           "de": "einfache Anführungszeichen: der Text bleibt, wie er ist",
           "en": "single quotes: the text stays exactly as written",
           "ja": "シングルクォート：書いたとおりのまま",
@@ -54023,6 +54071,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "\"a\" + \"b\"",
+          "l": "strings",
           "de": "zusammenfügen → <code>\"ab\"</code> (<code>\"ab\" * 3</code> wiederholt)",
           "en": "join → <code>\"ab\"</code> (<code>\"ab\" * 3</code> repeats)",
           "ja": "連結 → <code>\"ab\"</code>（<code>\"ab\" * 3</code>でくり返し）",
@@ -54030,15 +54079,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "concatenare → <code>\"ab\"</code> (<code>\"ab\" * 3</code> ripete)"
         },
         {
-          "c": "\"line 1\\nline 2\"",
-          "de": "<code>\\n</code> ist ein Zeilenumbruch, <code>\\t</code> ein Tabulator",
-          "en": "<code>\\n</code> is a line break, <code>\\t</code> a tab",
-          "ja": "<code>\\n</code>は改行、<code>\\t</code>はタブ",
-          "fr": "<code>\\n</code> est un saut de ligne, <code>\\t</code> une tabulation",
-          "it": "<code>\\n</code> è un a capo, <code>\\t</code> una tabulazione"
-        },
-        {
           "c": "s.length",
+          "l": "strings",
           "de": "Anzahl Zeichen",
           "en": "number of characters",
           "ja": "文字数",
@@ -54047,6 +54089,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.upcase",
+          "l": "strings",
           "de": "GROSS (auch <code>downcase</code>, <code>capitalize</code>, <code>swapcase</code>)",
           "en": "UPPER CASE (also <code>downcase</code>, <code>capitalize</code>, <code>swapcase</code>)",
           "ja": "大文字に（<code>downcase</code>、<code>capitalize</code>、<code>swapcase</code>も）",
@@ -54054,15 +54097,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "MAIUSCOLO (anche <code>downcase</code>, <code>capitalize</code>, <code>swapcase</code>)"
         },
         {
-          "c": "s.strip",
-          "de": "Leerzeichen am Anfang und Ende entfernen",
-          "en": "remove spaces at the start and end",
-          "ja": "前後の空白を取りのぞく",
-          "fr": "supprimer les espaces au début et à la fin",
-          "it": "togliere gli spazi all'inizio e alla fine"
-        },
-        {
           "c": "s.include?(\"ab\")",
+          "l": "strings",
           "de": "kommt das vor? (auch <code>start_with?</code>, <code>end_with?</code>)",
           "en": "does it occur? (also <code>start_with?</code>, <code>end_with?</code>)",
           "ja": "含む？（<code>start_with?</code>、<code>end_with?</code>も）",
@@ -54071,6 +54107,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.sub(\"a\", \"b\")",
+          "l": "strings",
           "de": "das erste Vorkommen ersetzen (<code>gsub</code>: alle)",
           "en": "replace the first occurrence (<code>gsub</code>: all of them)",
           "ja": "最初の1つを置き換え（<code>gsub</code>はすべて）",
@@ -54078,15 +54115,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "sostituire la prima occorrenza (<code>gsub</code>: tutte)"
         },
         {
-          "c": "s.split(\",\")",
-          "de": "zerlegen → Array (<code>split</code> ohne Argument: an Leerzeichen)",
-          "en": "cut → array (<code>split</code> without an argument: at spaces)",
-          "ja": "分割して配列に（引数なしなら空白で）",
-          "fr": "découper → array (<code>split</code> sans argument : aux espaces)",
-          "it": "dividere → array (<code>split</code> senza argomento: agli spazi)"
-        },
-        {
           "c": "s[0]   s[-1]   s[0, 3]",
+          "l": "strings",
           "de": "erstes Zeichen, letztes, drei ab Stelle 0",
           "en": "first character, last one, three from position 0",
           "ja": "最初の文字、最後の文字、0番目から3文字",
@@ -54095,6 +54125,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.reverse",
+          "l": "strings",
           "de": "rückwärts",
           "en": "backwards",
           "ja": "逆順",
@@ -54102,15 +54133,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "al contrario"
         },
         {
-          "c": "s.chars",
-          "de": "→ Array der einzelnen Zeichen",
-          "en": "→ array of the single characters",
-          "ja": "→ 1文字ずつの配列",
-          "fr": "→ array des caractères un par un",
-          "it": "→ array dei singoli caratteri"
-        },
-        {
           "c": "s.center(20, \"*\")",
+          "l": "muster",
           "de": "zentrieren (auch <code>ljust</code>, <code>rjust</code>)",
           "en": "center (also <code>ljust</code>, <code>rjust</code>)",
           "ja": "中央寄せ（<code>ljust</code>、<code>rjust</code>も）",
@@ -54118,7 +54142,44 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "centrare (anche <code>ljust</code>, <code>rjust</code>)"
         },
         {
+          "c": "s.split(\",\")",
+          "l": "arrays",
+          "de": "zerlegen → Array (<code>split</code> ohne Argument: an Leerzeichen)",
+          "en": "cut → array (<code>split</code> without an argument: at spaces)",
+          "ja": "分割して配列に（引数なしなら空白で）",
+          "fr": "découper → array (<code>split</code> sans argument : aux espaces)",
+          "it": "dividere → array (<code>split</code> senza argomento: agli spazi)"
+        },
+        {
+          "c": "s.chars",
+          "l": "mengen",
+          "de": "→ Array der einzelnen Zeichen",
+          "en": "→ array of the single characters",
+          "ja": "→ 1文字ずつの配列",
+          "fr": "→ array des caractères un par un",
+          "it": "→ array dei singoli caratteri"
+        },
+        {
+          "c": "\"line 1\\nline 2\"",
+          "l": "formatieren",
+          "de": "<code>\\n</code> ist ein Zeilenumbruch, <code>\\t</code> ein Tabulator",
+          "en": "<code>\\n</code> is a line break, <code>\\t</code> a tab",
+          "ja": "<code>\\n</code>は改行、<code>\\t</code>はタブ",
+          "fr": "<code>\\n</code> est un saut de ligne, <code>\\t</code> une tabulation",
+          "it": "<code>\\n</code> è un a capo, <code>\\t</code> una tabulazione"
+        },
+        {
+          "c": "s.strip",
+          "l": "formatieren",
+          "de": "Leerzeichen am Anfang und Ende entfernen",
+          "en": "remove spaces at the start and end",
+          "ja": "前後の空白を取りのぞく",
+          "fr": "supprimer les espaces au début et à la fin",
+          "it": "togliere gli spazi all'inizio e alla fine"
+        },
+        {
           "c": "format(\"%.2f\", 3.14159)",
+          "l": "formatieren",
           "de": "→ <code>\"3.14\"</code>: Zahlen formatieren",
           "en": "→ <code>\"3.14\"</code>: formatting numbers",
           "ja": "→ <code>\"3.14\"</code>：数を整形",
@@ -54127,6 +54188,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "text = <<~TEXT\n  several\n  lines\nTEXT",
+          "l": "formatieren",
           "de": "Heredoc: Text über mehrere Zeilen",
           "en": "heredoc: text over several lines",
           "ja": "ヒアドキュメント：複数行の文字列",
@@ -54134,23 +54196,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "heredoc: testo su più righe"
         },
         {
-          "c": "\"a\".ord   97.chr",
-          "de": "Zeichen → Zahl / Zahl → Zeichen",
-          "en": "character → number / number → character",
-          "ja": "文字→数／数→文字",
-          "fr": "caractère → nombre / nombre → caractère",
-          "it": "carattere → numero / numero → carattere"
-        },
-        {
-          "c": "s.tr(\"a-z\", \"n-za-m\")",
-          "de": "Zeichen vertauschen (hier ROT13)",
-          "en": "swap characters (here ROT13)",
-          "ja": "文字を置きかえる（ここではROT13）",
-          "fr": "échanger des caractères (ici ROT13)",
-          "it": "scambiare caratteri (qui ROT13)"
-        },
-        {
           "c": "\"Grüezi\".bytesize",
+          "l": "unicode",
           "de": "→ <code>7</code>: Bytes in UTF-8 (<code>length</code>: 6 Zeichen)",
           "en": "→ <code>7</code>: bytes in UTF-8 (<code>length</code>: 6 characters)",
           "ja": "→ <code>7</code>：UTF-8でのバイト数（<code>length</code>は6文字）",
@@ -54159,6 +54206,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.grapheme_clusters",
+          "l": "unicode",
           "de": "→ die Zeichen, wie ein Mensch sie sieht: <code>\"🇨🇭\"</code> ist eins, nicht zwei",
           "en": "→ the characters as a person sees them: <code>\"🇨🇭\"</code> is one, not two",
           "ja": "→ 人に見えるとおりの文字：<code>\"🇨🇭\"</code>は2つでなく1つ",
@@ -54167,6 +54215,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.unicode_normalize",
+          "l": "unicode",
           "de": "gleich aussehenden Text gleich machen (<code>:nfd</code>: Buchstabe und Akzent getrennt)",
           "en": "make equal-looking text equal (<code>:nfd</code>: letter and accent apart)",
           "ja": "見た目が同じ文字列を同じ形に（<code>:nfd</code>なら文字とアクセントを分ける）",
@@ -54174,7 +54223,26 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "rendere uguali testi che sembrano uguali (<code>:nfd</code>: lettera e accento separati)"
         },
         {
+          "c": "\"a\".ord   97.chr",
+          "l": "geheimschrift",
+          "de": "Zeichen → Zahl / Zahl → Zeichen",
+          "en": "character → number / number → character",
+          "ja": "文字→数／数→文字",
+          "fr": "caractère → nombre / nombre → caractère",
+          "it": "carattere → numero / numero → carattere"
+        },
+        {
+          "c": "s.tr(\"a-z\", \"n-za-m\")",
+          "l": "geheimschrift",
+          "de": "Zeichen vertauschen (hier ROT13)",
+          "en": "swap characters (here ROT13)",
+          "ja": "文字を置きかえる（ここではROT13）",
+          "fr": "échanger des caractères (ici ROT13)",
+          "it": "scambiare caratteri (qui ROT13)"
+        },
+        {
           "c": "a.chars.zip(b.chars).count { |x, y| x != y }",
+          "l": "aehnlich",
           "de": "an wie vielen Stellen sich zwei gleich lange Wörter unterscheiden (Hamming-Abstand)",
           "en": "in how many places two words of the same length differ (Hamming distance)",
           "ja": "同じ長さの2つの単語がちがう位置の数（ハミング距離）",
@@ -54183,6 +54251,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "DidYouMean::SpellChecker.new(dictionary: words).correct(s)",
+          "l": "aehnlich",
           "de": "die ähnlichsten Wörter, wie Rubys „Meintest du?“ – <code>[]</code>, wenn keins nah genug ist",
           "en": "the most similar words, like Ruby's “Did you mean?” – <code>[]</code> when none is close enough",
           "ja": "いちばん似ている単語。Rubyの「もしかして？」と同じ。近いものがなければ<code>[]</code>",
@@ -54195,7 +54264,8 @@ window.LESSONS_JSON = JSON.stringify({
       "id": "conditions",
       "lessons": [
         "wenn",
-        "symbole"
+        "symbole",
+        "sortieren"
       ],
       "title": {
         "de": "Vergleiche & Entscheidungen",
@@ -54227,6 +54297,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "==   !=   <   >   <=   >=",
+          "l": "wenn",
           "de": "gleich, ungleich, kleiner, grösser, kleiner/grösser oder gleich",
           "en": "equal, not equal, less, greater, less/greater or equal",
           "ja": "等しい、等しくない、小さい、大きい、以下、以上",
@@ -54235,6 +54306,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "&&   ||   !",
+          "l": "wenn",
           "de": "und, oder, nicht",
           "en": "and, or, not",
           "ja": "かつ、または、否定",
@@ -54243,6 +54315,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "if x > 10\n  \"big\"\nelsif x > 5\n  \"medium\"\nelse\n  \"small\"\nend",
+          "l": "wenn",
           "de": "Entscheidung mit mehreren Fällen – die erste passende Bedingung gewinnt",
           "en": "a decision with several cases – the first condition that holds wins",
           "ja": "複数の場合分け。最初に当てはまった条件が選ばれる",
@@ -54251,6 +54324,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "puts \"hi\" if x > 5",
+          "l": "wenn",
           "de": "<code>if</code> hinter der Zeile (auch mit <code>unless</code>)",
           "en": "<code>if</code> after the line (also with <code>unless</code>)",
           "ja": "行の後ろの<code>if</code>（<code>unless</code>も）",
@@ -54259,6 +54333,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "x > 5 ? \"big\" : \"small\"",
+          "l": "wenn",
           "de": "<code>if</code>/<code>else</code> in einer Zeile",
           "en": "<code>if</code>/<code>else</code> in one line",
           "ja": "<code>if</code>/<code>else</code>を1行で",
@@ -54267,6 +54342,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "case points\nwhen 90..100 then \"top\"\nwhen 50..89 then \"pass\"\nelse \"again\"\nend",
+          "l": "wenn",
           "de": "einen Wert mit vielen Möglichkeiten vergleichen – auch mit Bereichen und Klassen",
           "en": "compare one value with many possibilities – ranges and classes too",
           "ja": "1つの値をたくさんの候補と比べる。範囲やクラスも使える",
@@ -54275,6 +54351,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "nil   false",
+          "l": "wenn",
           "de": "das einzig Falsche – <code>0</code> und <code>\"\"</code> sind wahr!",
           "en": "the only false things – <code>0</code> and <code>\"\"</code> are true!",
           "ja": "偽になるのはこの2つだけ。<code>0</code>や<code>\"\"</code>は真！",
@@ -54283,6 +54360,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "x.nil?",
+          "l": "symbole",
           "de": "ist es <code>nil</code>? (auch <code>empty?</code> für leere Strings, Arrays, Hashes)",
           "en": "is it <code>nil</code>? (also <code>empty?</code> for empty strings, arrays, hashes)",
           "ja": "<code>nil</code>か？（空の文字列・配列・ハッシュには<code>empty?</code>）",
@@ -54291,6 +54369,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "x ||= 5",
+          "l": "symbole",
           "de": "setzt <code>x</code> nur, wenn es noch <code>nil</code> oder <code>false</code> ist",
           "en": "sets <code>x</code> only if it's still <code>nil</code> or <code>false</code>",
           "ja": "<code>x</code>が<code>nil</code>か<code>false</code>のときだけ代入",
@@ -54299,6 +54378,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "fox&.name",
+          "l": "symbole",
           "de": "ruft <code>name</code> nur auf, wenn <code>fox</code> nicht <code>nil</code> ist",
           "en": "calls <code>name</code> only if <code>fox</code> isn't <code>nil</code>",
           "ja": "<code>fox</code>が<code>nil</code>でないときだけ<code>name</code>を呼ぶ",
@@ -54307,6 +54387,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a <=> b",
+          "l": "sortieren",
           "de": "der Raumschiff-Operator: <code>-1</code>, <code>0</code> oder <code>1</code> – kleiner, gleich, grösser",
           "en": "the spaceship operator: <code>-1</code>, <code>0</code> or <code>1</code> – smaller, equal, greater",
           "ja": "宇宙船演算子：<code>-1</code>、<code>0</code>、<code>1</code>（小さい・等しい・大きい）",
@@ -54320,7 +54401,8 @@ window.LESSONS_JSON = JSON.stringify({
       "lessons": [
         "schleifen",
         "muster",
-        "bereiche"
+        "bereiche",
+        "enumeratoren"
       ],
       "title": {
         "de": "Schleifen",
@@ -54361,6 +54443,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "3.times { |i| puts i }",
+          "l": "schleifen",
           "de": "dreimal; <code>i</code> ist 0, 1, 2",
           "en": "three times; <code>i</code> is 0, 1, 2",
           "ja": "3回。<code>i</code>は0、1、2",
@@ -54369,6 +54452,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "3.times do |i|\n  puts i\nend",
+          "l": "schleifen",
           "de": "dasselbe als <code>do</code> … <code>end</code> – für Blöcke über mehrere Zeilen",
           "en": "the same with <code>do</code> … <code>end</code> – for blocks over several lines",
           "ja": "同じことを<code>do</code> … <code>end</code>で。複数行のブロック向き",
@@ -54377,6 +54461,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "(1..5).each { |n| puts n }",
+          "l": "schleifen",
           "de": "1 bis 5 (<code>1...5</code>: ohne die 5)",
           "en": "1 to 5 (<code>1...5</code>: without the 5)",
           "ja": "1から5まで（<code>1...5</code>なら5を含まない）",
@@ -54385,6 +54470,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "1.upto(3) { |n| puts n }",
+          "l": "schleifen",
           "de": "hochzählen (auch <code>3.downto(1)</code>)",
           "en": "count up (also <code>3.downto(1)</code>)",
           "ja": "数え上げる（<code>3.downto(1)</code>も）",
@@ -54393,6 +54479,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "0.step(10, 5) { |n| puts n }",
+          "l": "schleifen",
           "de": "in Schritten: 0, 5, 10",
           "en": "in steps: 0, 5, 10",
           "ja": "ステップごと：0、5、10",
@@ -54401,6 +54488,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "while x < 10\n  x += 3\nend",
+          "l": "schleifen",
           "de": "wiederholen, solange die Bedingung stimmt (auch <code>until</code>)",
           "en": "repeat as long as the condition holds (also <code>until</code>)",
           "ja": "条件が成り立つあいだくり返す（<code>until</code>も）",
@@ -54408,15 +54496,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "ripetere finché la condizione è vera (anche <code>until</code>)"
         },
         {
-          "c": "loop do\n  break if done?\nend",
-          "de": "endlos – bis <code>break</code>",
-          "en": "endless – until <code>break</code>",
-          "ja": "<code>break</code>するまで無限にくり返す",
-          "fr": "sans fin – jusqu'à <code>break</code>",
-          "it": "senza fine – fino a <code>break</code>"
-        },
-        {
           "c": "next   break",
+          "l": "schleifen",
           "de": "zur nächsten Runde springen / die Schleife verlassen",
           "en": "jump to the next round / leave the loop",
           "ja": "次の周へ進む／ループを抜ける",
@@ -54425,6 +54506,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "5.times { |row| 5.times { |col| … } }",
+          "l": "muster",
           "de": "zwei Schleifen ineinander: ein Gitter aus Zeilen und Spalten",
           "en": "two loops inside each other: a grid of rows and columns",
           "ja": "ループを2つ重ねる：行と列のマス目",
@@ -54433,6 +54515,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "(1..).first(3)",
+          "l": "bereiche",
           "de": "→ <code>[1, 2, 3]</code>: ein endloser Bereich – nimm nur, was du brauchst (<code>each</code> nur mit <code>break</code>)",
           "en": "→ <code>[1, 2, 3]</code>: an endless range – take only what you need (<code>each</code> only with <code>break</code>)",
           "ja": "→ <code>[1, 2, 3]</code>：終わりのない範囲。必要なぶんだけ取る（<code>each</code>は<code>break</code>とセットで）",
@@ -54441,11 +54524,21 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "(18..24).include?(20.5)   n.clamp(0..100)",
+          "l": "bereiche",
           "de": "liegt der Wert im Bereich? (auch <code>cover?</code>, <code>when 18..24</code>) / <code>n</code> in die Grenzen 0 bis 100 holen",
           "en": "is the value in the range? (also <code>cover?</code>, <code>when 18..24</code>) / bring <code>n</code> within the limits 0 to 100",
           "ja": "値は範囲の中？（<code>cover?</code>、<code>when 18..24</code>も）／<code>n</code>を0から100の枠に収める",
           "fr": "la valeur est-elle dans le range ? (aussi <code>cover?</code>, <code>when 18..24</code>) / ramener <code>n</code> entre les limites 0 et 100",
           "it": "il valore è nel range? (anche <code>cover?</code>, <code>when 18..24</code>) / riportare <code>n</code> entro i limiti da 0 a 100"
+        },
+        {
+          "c": "loop do\n  break if done?\nend",
+          "l": "enumeratoren",
+          "de": "endlos – bis <code>break</code>",
+          "en": "endless – until <code>break</code>",
+          "ja": "<code>break</code>するまで無限にくり返す",
+          "fr": "sans fin – jusqu'à <code>break</code>",
+          "it": "senza fine – fino a <code>break</code>"
         }
       ]
     },
@@ -54456,6 +54549,7 @@ window.LESSONS_JSON = JSON.stringify({
         "bereiche",
         "zufall",
         "mengen",
+        "listen",
         "gitter",
         "kombinatorik",
         "stapel",
@@ -54483,6 +54577,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "a = [1, 2, 3]",
+          "l": "arrays",
           "de": "ein Array",
           "en": "an array",
           "ja": "配列",
@@ -54491,6 +54586,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "%w[fox cat owl]",
+          "l": "arrays",
           "de": "→ <code>[\"fox\", \"cat\", \"owl\"]</code>: Array aus Wörtern",
           "en": "→ <code>[\"fox\", \"cat\", \"owl\"]</code>: an array of words",
           "ja": "→ <code>[\"fox\", \"cat\", \"owl\"]</code>：単語の配列",
@@ -54499,6 +54595,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a[0]   a[-1]   a.first(2)",
+          "l": "arrays",
           "de": "erstes Element, letztes, die ersten zwei (gezählt ab 0)",
           "en": "first element, last one, the first two (counting from 0)",
           "ja": "最初の要素、最後の要素、最初の2つ（0から数える）",
@@ -54507,6 +54604,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a << 4",
+          "l": "arrays",
           "de": "hinten anhängen (auch <code>push</code>; <code>unshift</code>: vorne)",
           "en": "append at the end (also <code>push</code>; <code>unshift</code>: at the front)",
           "ja": "末尾に追加（<code>push</code>も。先頭は<code>unshift</code>）",
@@ -54514,12 +54612,193 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "aggiungere in fondo (anche <code>push</code>; <code>unshift</code>: all'inizio)"
         },
         {
+          "c": "a.length",
+          "l": "arrays",
+          "de": "Anzahl Elemente (auch <code>size</code>, <code>count</code>)",
+          "en": "number of elements (also <code>size</code>, <code>count</code>)",
+          "ja": "要素の数（<code>size</code>、<code>count</code>も）",
+          "fr": "nombre d'éléments (aussi <code>size</code>, <code>count</code>)",
+          "it": "numero di elementi (anche <code>size</code>, <code>count</code>)"
+        },
+        {
+          "c": "a.include?(2)",
+          "l": "arrays",
+          "de": "enthalten?",
+          "en": "in there?",
+          "ja": "含まれている？",
+          "fr": "présent ?",
+          "it": "è presente?"
+        },
+        {
+          "c": "a.sort   a.reverse   a.uniq",
+          "l": "arrays",
+          "de": "sortiert, umgedreht, ohne Doppelte – neue Arrays (mit <code>!</code>: ändert <code>a</code> selbst)",
+          "en": "sorted, reversed, without duplicates – new arrays (with <code>!</code>: changes <code>a</code> itself)",
+          "ja": "並べかえ、逆順、重複なし。新しい配列を返す（<code>!</code>つきは<code>a</code>そのものを変更）",
+          "fr": "trié, inversé, sans doublons – de nouveaux arrays (avec <code>!</code> : modifie <code>a</code> lui-même)",
+          "it": "ordinato, invertito, senza duplicati – nuovi array (con <code>!</code>: modifica <code>a</code> stesso)"
+        },
+        {
+          "c": "a.sum   a.min   a.max",
+          "l": "arrays",
+          "de": "Summe, kleinstes, grösstes",
+          "en": "sum, smallest, largest",
+          "ja": "合計、最小、最大",
+          "fr": "somme, plus petit, plus grand",
+          "it": "somma, minimo, massimo"
+        },
+        {
+          "c": "a.join(\", \")",
+          "l": "arrays",
+          "de": "zu einem String verbinden",
+          "en": "join into one string",
+          "ja": "つなげて1つの文字列に",
+          "fr": "réunir en une seule chaîne",
+          "it": "unire in una sola stringa"
+        },
+        {
+          "c": "a.each_with_index { |x, i| }",
+          "l": "arrays",
+          "de": "durchlaufen, mit Position",
+          "en": "walk through, with the position",
+          "ja": "位置つきでたどる",
+          "fr": "parcourir, avec la position",
+          "it": "scorrere, con la posizione"
+        },
+        {
+          "c": "a[1..3]   a[2..]   a[-2..]",
+          "l": "bereiche",
+          "de": "Stücke: Stelle 1 bis 3, ab Stelle 2 bis zum Schluss, die letzten zwei (auch bei Strings)",
+          "en": "pieces: positions 1 to 3, from position 2 to the end, the last two (strings too)",
+          "ja": "一部を切り出す：1番目から3番目、2番目から最後まで、最後の2つ（文字列でも）",
+          "fr": "des morceaux : positions 1 à 3, de la position 2 jusqu'à la fin, les deux derniers (aussi pour les chaînes)",
+          "it": "pezzi: posizioni da 1 a 3, dalla posizione 2 alla fine, gli ultimi due (anche per le stringhe)"
+        },
+        {
+          "c": "Set[1, 2, 2]   a.to_set",
+          "l": "mengen",
+          "de": "→ <code>Set[1, 2]</code>: eine Menge – jedes Element nur einmal, ohne Reihenfolge",
+          "en": "→ <code>Set[1, 2]</code>: a set – every element only once, no order",
+          "ja": "→ <code>Set[1, 2]</code>：集合。どの要素も1回だけで、順番はない",
+          "fr": "→ <code>Set[1, 2]</code> : un ensemble – chaque élément une seule fois, sans ordre",
+          "it": "→ <code>Set[1, 2]</code>: un insieme – ogni elemento una volta sola, senza ordine"
+        },
+        {
+          "c": "s & t   s | t   s - t",
+          "l": "mengen",
+          "de": "in beiden / in mindestens einer / nur in <code>s</code> (auch <code>s.subset?(t)</code>)",
+          "en": "in both / in at least one / only in <code>s</code> (also <code>s.subset?(t)</code>)",
+          "ja": "両方にある／少なくとも一方にある／<code>s</code>だけにある（<code>s.subset?(t)</code>も）",
+          "fr": "dans les deux / dans au moins un / seulement dans <code>s</code> (aussi <code>s.subset?(t)</code>)",
+          "it": "in entrambi / in almeno uno / solo in <code>s</code> (anche <code>s.subset?(t)</code>)"
+        },
+        {
+          "c": "s.add?(x)",
+          "l": "mengen",
+          "de": "hinzufügen – <code>nil</code>, wenn <code>x</code> schon drin war",
+          "en": "add – <code>nil</code> if <code>x</code> was in already",
+          "ja": "加える。<code>x</code>がもう入っていたら<code>nil</code>",
+          "fr": "ajouter – <code>nil</code> si <code>x</code> y était déjà",
+          "it": "aggiungere – <code>nil</code> se <code>x</code> c'era già"
+        },
+        {
+          "c": "[1, 2].zip([3, 4])",
+          "l": "listen",
+          "de": "→ <code>[[1, 3], [2, 4]]</code>: paarweise zusammenfügen",
+          "en": "→ <code>[[1, 3], [2, 4]]</code>: pair up",
+          "ja": "→ <code>[[1, 3], [2, 4]]</code>：ペアにする",
+          "fr": "→ <code>[[1, 3], [2, 4]]</code> : former des paires",
+          "it": "→ <code>[[1, 3], [2, 4]]</code>: accoppiare"
+        },
+        {
+          "c": "grid[row][col]",
+          "l": "gitter",
+          "de": "ein Feld eines Gitters (Array von Zeilen): zuerst die Zeile, dann die Spalte",
+          "en": "a cell of a grid (an array of rows): the row first, then the column",
+          "ja": "グリッド（行の配列）のマス：先に行、次に列",
+          "fr": "une case d'une grille (un array de lignes) : d'abord la ligne, puis la colonne",
+          "it": "una cella di una griglia (un array di righe): prima la riga, poi la colonna"
+        },
+        {
+          "c": "Array.new(3) { Array.new(3, 0) }",
+          "l": "gitter",
+          "de": "ein 3 × 3-Gitter mit eigenen Zeilen (<code>Array.new(3, zeile)</code>: dreimal <em>dieselbe</em> Zeile)",
+          "en": "a 3 × 3 grid with rows of their own (<code>Array.new(3, row)</code>: the <em>same</em> row three times)",
+          "ja": "3 × 3のグリッド、行はそれぞれ別（<code>Array.new(3, row)</code>だと<em>同じ</em>行が3回）",
+          "fr": "une grille de 3 × 3 dont chaque ligne est la sienne (<code>Array.new(3, row)</code> : la <em>même</em> ligne trois fois)",
+          "it": "una griglia 3 × 3 con righe tutte sue (<code>Array.new(3, row)</code>: la <em>stessa</em> riga tre volte)"
+        },
+        {
+          "c": "grid.transpose",
+          "l": "gitter",
+          "de": "Zeilen und Spalten tauschen (<code>.map(&amp;:reverse)</code> dazu: um 90° drehen)",
+          "en": "swap rows and columns (add <code>.map(&amp;:reverse)</code>: turn by 90°)",
+          "ja": "行と列を入れかえる（<code>.map(&amp;:reverse)</code>をつけると90°回転）",
+          "fr": "échanger lignes et colonnes (en ajoutant <code>.map(&amp;:reverse)</code> : tourner de 90°)",
+          "it": "scambiare righe e colonne (aggiungendo <code>.map(&amp;:reverse)</code>: ruotare di 90°)"
+        },
+        {
+          "c": "a.product(b)",
+          "l": "kombinatorik",
+          "de": "jedes mit jedem: alle Paare <code>[x, y]</code> aus <code>a</code> und <code>b</code>",
+          "en": "every with every: all pairs <code>[x, y]</code> from <code>a</code> and <code>b</code>",
+          "ja": "すべてとすべて：<code>a</code>と<code>b</code>からできる組<code>[x, y]</code>全部",
+          "fr": "chacun avec chacun : toutes les paires <code>[x, y]</code> de <code>a</code> et <code>b</code>",
+          "it": "ognuno con ognuno: tutte le coppie <code>[x, y]</code> da <code>a</code> e <code>b</code>"
+        },
+        {
+          "c": "a.combination(2)   a.permutation",
+          "l": "kombinatorik",
+          "de": "alle Auswahlen von 2 (Reihenfolge egal) / alle Reihenfolgen",
+          "en": "every choice of 2 (order doesn't matter) / every order",
+          "ja": "2つの選び方すべて（順番は関係ない）／すべての並び順",
+          "fr": "chaque choix de 2 (l'ordre ne compte pas) / chaque ordre",
+          "it": "ogni scelta di 2 (l'ordine non conta) / ogni ordine"
+        },
+        {
+          "c": "a.repeated_permutation(3).size",
+          "l": "kombinatorik",
+          "de": "Reihenfolgen mit Wiederholung; <code>size</code> zählt, ohne sie zu bauen",
+          "en": "orders with repetition; <code>size</code> counts them without building them",
+          "ja": "重複ありの並び順。<code>size</code>は作らずに数える",
+          "fr": "ordres avec répétition ; <code>size</code> les compte sans les construire",
+          "it": "ordini con ripetizione; <code>size</code> li conta senza costruirli"
+        },
+        {
           "c": "a.pop   a.shift",
+          "l": "stapel",
           "de": "letztes / erstes Element herausnehmen",
           "en": "take out the last / first element",
           "ja": "最後／最初の要素を取り出す",
           "fr": "retirer le dernier / premier élément",
           "it": "togliere l'ultimo / il primo elemento"
+        },
+        {
+          "c": "st.push(x)   st.pop   st.last",
+          "l": "stapel",
+          "de": "Stapel: oben drauf, oben weg, oben nachschauen – wer zuletzt kam, geht zuerst (LIFO)",
+          "en": "stack: put on top, take off the top, peek at the top – last in, first out (LIFO)",
+          "ja": "スタック：上にのせる、上から取る、上を見る。後入れ先出し（LIFO）",
+          "fr": "pile : poser dessus, retirer du dessus, regarder le dessus – dernier entré, premier sorti (LIFO)",
+          "it": "pila: mettere in cima, togliere dalla cima, guardare la cima – l'ultimo che entra è il primo che esce (LIFO)"
+        },
+        {
+          "c": "q.push(x)   q.shift",
+          "l": "stapel",
+          "de": "Warteschlange: hinten anstellen, vorne dran – wer zuerst kam, zuerst (FIFO)",
+          "en": "queue: join at the back, served at the front – first in, first out (FIFO)",
+          "ja": "キュー：後ろに並び、前から出る。先入れ先出し（FIFO）",
+          "fr": "file : se mettre au bout, être servi devant – premier entré, premier sorti (FIFO)",
+          "it": "coda: mettersi in fondo, essere serviti davanti – il primo che entra è il primo che esce (FIFO)"
+        },
+        {
+          "c": "grid.map(&:dup)",
+          "l": "labyrinth",
+          "de": "ein Array von Strings kopieren, Zeile für Zeile – <code>dup</code> allein teilt die Strings",
+          "en": "copy an array of strings row by row – <code>dup</code> alone shares the strings",
+          "ja": "文字列の配列を1行ずつコピー。<code>dup</code>だけでは中の文字列は共有のまま",
+          "fr": "copier un array de chaînes ligne par ligne – <code>dup</code> seul partage les chaînes",
+          "it": "copiare un array di stringhe riga per riga – <code>dup</code> da solo condivide le stringhe"
         },
         {
           "c": "a.delete(2)",
@@ -54530,178 +54809,19 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "rimuovere tutti gli elementi con questo valore"
         },
         {
-          "c": "a.length",
-          "de": "Anzahl Elemente (auch <code>size</code>, <code>count</code>)",
-          "en": "number of elements (also <code>size</code>, <code>count</code>)",
-          "ja": "要素の数（<code>size</code>、<code>count</code>も）",
-          "fr": "nombre d'éléments (aussi <code>size</code>, <code>count</code>)",
-          "it": "numero di elementi (anche <code>size</code>, <code>count</code>)"
-        },
-        {
-          "c": "a.include?(2)",
-          "de": "enthalten?",
-          "en": "in there?",
-          "ja": "含まれている？",
-          "fr": "présent ?",
-          "it": "è presente?"
-        },
-        {
-          "c": "a.sort   a.reverse   a.uniq",
-          "de": "sortiert, umgedreht, ohne Doppelte – neue Arrays (mit <code>!</code>: ändert <code>a</code> selbst)",
-          "en": "sorted, reversed, without duplicates – new arrays (with <code>!</code>: changes <code>a</code> itself)",
-          "ja": "並べかえ、逆順、重複なし。新しい配列を返す（<code>!</code>つきは<code>a</code>そのものを変更）",
-          "fr": "trié, inversé, sans doublons – de nouveaux arrays (avec <code>!</code> : modifie <code>a</code> lui-même)",
-          "it": "ordinato, invertito, senza duplicati – nuovi array (con <code>!</code>: modifica <code>a</code> stesso)"
-        },
-        {
-          "c": "a.sum   a.min   a.max",
-          "de": "Summe, kleinstes, grösstes",
-          "en": "sum, smallest, largest",
-          "ja": "合計、最小、最大",
-          "fr": "somme, plus petit, plus grand",
-          "it": "somma, minimo, massimo"
-        },
-        {
-          "c": "a.join(\", \")",
-          "de": "zu einem String verbinden",
-          "en": "join into one string",
-          "ja": "つなげて1つの文字列に",
-          "fr": "réunir en une seule chaîne",
-          "it": "unire in una sola stringa"
-        },
-        {
-          "c": "a.each_with_index { |x, i| }",
-          "de": "durchlaufen, mit Position",
-          "en": "walk through, with the position",
-          "ja": "位置つきでたどる",
-          "fr": "parcourir, avec la position",
-          "it": "scorrere, con la posizione"
-        },
-        {
           "c": "[[1, 2], [3]].flatten",
           "de": "→ <code>[1, 2, 3]</code>: verschachtelte Arrays glätten",
           "en": "→ <code>[1, 2, 3]</code>: flatten nested arrays",
           "ja": "→ <code>[1, 2, 3]</code>：入れ子を平らに",
           "fr": "→ <code>[1, 2, 3]</code> : aplatir des arrays imbriqués",
           "it": "→ <code>[1, 2, 3]</code>: appiattire array annidati"
-        },
-        {
-          "c": "[1, 2].zip([3, 4])",
-          "de": "→ <code>[[1, 3], [2, 4]]</code>: paarweise zusammenfügen",
-          "en": "→ <code>[[1, 3], [2, 4]]</code>: pair up",
-          "ja": "→ <code>[[1, 3], [2, 4]]</code>：ペアにする",
-          "fr": "→ <code>[[1, 3], [2, 4]]</code> : former des paires",
-          "it": "→ <code>[[1, 3], [2, 4]]</code>: accoppiare"
-        },
-        {
-          "c": "a[1..3]   a[2..]   a[-2..]",
-          "de": "Stücke: Stelle 1 bis 3, ab Stelle 2 bis zum Schluss, die letzten zwei (auch bei Strings)",
-          "en": "pieces: positions 1 to 3, from position 2 to the end, the last two (strings too)",
-          "ja": "一部を切り出す：1番目から3番目、2番目から最後まで、最後の2つ（文字列でも）",
-          "fr": "des morceaux : positions 1 à 3, de la position 2 jusqu'à la fin, les deux derniers (aussi pour les chaînes)",
-          "it": "pezzi: posizioni da 1 a 3, dalla posizione 2 alla fine, gli ultimi due (anche per le stringhe)"
-        },
-        {
-          "c": "Set[1, 2, 2]   a.to_set",
-          "de": "→ <code>Set[1, 2]</code>: eine Menge – jedes Element nur einmal, ohne Reihenfolge",
-          "en": "→ <code>Set[1, 2]</code>: a set – every element only once, no order",
-          "ja": "→ <code>Set[1, 2]</code>：集合。どの要素も1回だけで、順番はない",
-          "fr": "→ <code>Set[1, 2]</code> : un ensemble – chaque élément une seule fois, sans ordre",
-          "it": "→ <code>Set[1, 2]</code>: un insieme – ogni elemento una volta sola, senza ordine"
-        },
-        {
-          "c": "s & t   s | t   s - t",
-          "de": "in beiden / in mindestens einer / nur in <code>s</code> (auch <code>s.subset?(t)</code>)",
-          "en": "in both / in at least one / only in <code>s</code> (also <code>s.subset?(t)</code>)",
-          "ja": "両方にある／少なくとも一方にある／<code>s</code>だけにある（<code>s.subset?(t)</code>も）",
-          "fr": "dans les deux / dans au moins un / seulement dans <code>s</code> (aussi <code>s.subset?(t)</code>)",
-          "it": "in entrambi / in almeno uno / solo in <code>s</code> (anche <code>s.subset?(t)</code>)"
-        },
-        {
-          "c": "s.add?(x)",
-          "de": "hinzufügen – <code>nil</code>, wenn <code>x</code> schon drin war",
-          "en": "add – <code>nil</code> if <code>x</code> was in already",
-          "ja": "加える。<code>x</code>がもう入っていたら<code>nil</code>",
-          "fr": "ajouter – <code>nil</code> si <code>x</code> y était déjà",
-          "it": "aggiungere – <code>nil</code> se <code>x</code> c'era già"
-        },
-        {
-          "c": "grid[row][col]",
-          "de": "ein Feld eines Gitters (Array von Zeilen): zuerst die Zeile, dann die Spalte",
-          "en": "a cell of a grid (an array of rows): the row first, then the column",
-          "ja": "グリッド（行の配列）のマス：先に行、次に列",
-          "fr": "une case d'une grille (un array de lignes) : d'abord la ligne, puis la colonne",
-          "it": "una cella di una griglia (un array di righe): prima la riga, poi la colonna"
-        },
-        {
-          "c": "Array.new(3) { Array.new(3, 0) }",
-          "de": "ein 3 × 3-Gitter mit eigenen Zeilen (<code>Array.new(3, zeile)</code>: dreimal <em>dieselbe</em> Zeile)",
-          "en": "a 3 × 3 grid with rows of their own (<code>Array.new(3, row)</code>: the <em>same</em> row three times)",
-          "ja": "3 × 3のグリッド、行はそれぞれ別（<code>Array.new(3, row)</code>だと<em>同じ</em>行が3回）",
-          "fr": "une grille de 3 × 3 dont chaque ligne est la sienne (<code>Array.new(3, row)</code> : la <em>même</em> ligne trois fois)",
-          "it": "una griglia 3 × 3 con righe tutte sue (<code>Array.new(3, row)</code>: la <em>stessa</em> riga tre volte)"
-        },
-        {
-          "c": "grid.transpose",
-          "de": "Zeilen und Spalten tauschen (<code>.map(&amp;:reverse)</code> dazu: um 90° drehen)",
-          "en": "swap rows and columns (add <code>.map(&amp;:reverse)</code>: turn by 90°)",
-          "ja": "行と列を入れかえる（<code>.map(&amp;:reverse)</code>をつけると90°回転）",
-          "fr": "échanger lignes et colonnes (en ajoutant <code>.map(&amp;:reverse)</code> : tourner de 90°)",
-          "it": "scambiare righe e colonne (aggiungendo <code>.map(&amp;:reverse)</code>: ruotare di 90°)"
-        },
-        {
-          "c": "a.product(b)",
-          "de": "jedes mit jedem: alle Paare <code>[x, y]</code> aus <code>a</code> und <code>b</code>",
-          "en": "every with every: all pairs <code>[x, y]</code> from <code>a</code> and <code>b</code>",
-          "ja": "すべてとすべて：<code>a</code>と<code>b</code>からできる組<code>[x, y]</code>全部",
-          "fr": "chacun avec chacun : toutes les paires <code>[x, y]</code> de <code>a</code> et <code>b</code>",
-          "it": "ognuno con ognuno: tutte le coppie <code>[x, y]</code> da <code>a</code> e <code>b</code>"
-        },
-        {
-          "c": "a.combination(2)   a.permutation",
-          "de": "alle Auswahlen von 2 (Reihenfolge egal) / alle Reihenfolgen",
-          "en": "every choice of 2 (order doesn't matter) / every order",
-          "ja": "2つの選び方すべて（順番は関係ない）／すべての並び順",
-          "fr": "chaque choix de 2 (l'ordre ne compte pas) / chaque ordre",
-          "it": "ogni scelta di 2 (l'ordine non conta) / ogni ordine"
-        },
-        {
-          "c": "a.repeated_permutation(3).size",
-          "de": "Reihenfolgen mit Wiederholung; <code>size</code> zählt, ohne sie zu bauen",
-          "en": "orders with repetition; <code>size</code> counts them without building them",
-          "ja": "重複ありの並び順。<code>size</code>は作らずに数える",
-          "fr": "ordres avec répétition ; <code>size</code> les compte sans les construire",
-          "it": "ordini con ripetizione; <code>size</code> li conta senza costruirli"
-        },
-        {
-          "c": "st.push(x)   st.pop   st.last",
-          "de": "Stapel: oben drauf, oben weg, oben nachschauen – wer zuletzt kam, geht zuerst (LIFO)",
-          "en": "stack: put on top, take off the top, peek at the top – last in, first out (LIFO)",
-          "ja": "スタック：上にのせる、上から取る、上を見る。後入れ先出し（LIFO）",
-          "fr": "pile : poser dessus, retirer du dessus, regarder le dessus – dernier entré, premier sorti (LIFO)",
-          "it": "pila: mettere in cima, togliere dalla cima, guardare la cima – l'ultimo che entra è il primo che esce (LIFO)"
-        },
-        {
-          "c": "q.push(x)   q.shift",
-          "de": "Warteschlange: hinten anstellen, vorne dran – wer zuerst kam, zuerst (FIFO)",
-          "en": "queue: join at the back, served at the front – first in, first out (FIFO)",
-          "ja": "キュー：後ろに並び、前から出る。先入れ先出し（FIFO）",
-          "fr": "file : se mettre au bout, être servi devant – premier entré, premier sorti (FIFO)",
-          "it": "coda: mettersi in fondo, essere serviti davanti – il primo che entra è il primo che esce (FIFO)"
-        },
-        {
-          "c": "grid.map(&:dup)",
-          "de": "ein Array von Strings kopieren, Zeile für Zeile – <code>dup</code> allein teilt die Strings",
-          "en": "copy an array of strings row by row – <code>dup</code> alone shares the strings",
-          "ja": "文字列の配列を1行ずつコピー。<code>dup</code>だけでは中の文字列は共有のまま",
-          "fr": "copier un array de chaînes ligne par ligne – <code>dup</code> seul partage les chaînes",
-          "it": "copiare un array di stringhe riga per riga – <code>dup</code> da solo condivide le stringhe"
         }
       ]
     },
     {
       "id": "enumerable",
       "lessons": [
+        "zufall",
         "iteratoren",
         "reduce",
         "listen",
@@ -54732,6 +54852,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "a.map { |x| x * 2 }",
+          "l": "zufall",
           "de": "jedes Element umwandeln → neues Array",
           "en": "transform every element → a new array",
           "ja": "要素をすべて変換して新しい配列に",
@@ -54740,6 +54861,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.select { |x| x > 2 }",
+          "l": "iteratoren",
           "de": "behalten, was passt (auch <code>filter</code>; <code>reject</code>: das Gegenteil)",
           "en": "keep what matches (also <code>filter</code>; <code>reject</code>: the opposite)",
           "ja": "条件に合うものを残す（<code>filter</code>も。反対は<code>reject</code>）",
@@ -54748,6 +54870,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.find { |x| x > 2 }",
+          "l": "iteratoren",
           "de": "das erste passende Element",
           "en": "the first matching element",
           "ja": "条件に合う最初の要素",
@@ -54756,6 +54879,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.count { |x| x.even? }",
+          "l": "iteratoren",
           "de": "zählen, wie viele passen",
           "en": "count how many match",
           "ja": "条件に合う数を数える",
@@ -54764,6 +54888,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.sum { |x| x.price }",
+          "l": "iteratoren",
           "de": "zusammenzählen, was der Block liefert",
           "en": "add up what the block returns",
           "ja": "ブロックの値を合計",
@@ -54772,6 +54897,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.sort_by { |w| w.length }",
+          "l": "iteratoren",
           "de": "sortieren nach (auch <code>min_by</code>, <code>max_by</code>)",
           "en": "sort by (also <code>min_by</code>, <code>max_by</code>)",
           "ja": "〜で並べかえ（<code>min_by</code>、<code>max_by</code>も）",
@@ -54779,15 +54905,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "ordinare per (anche <code>min_by</code>, <code>max_by</code>)"
         },
         {
-          "c": "a.sort_by { |f| [-f.points, f.name] }",
-          "de": "nach mehreren Schlüsseln sortieren: zuerst absteigend nach Punkten, bei Gleichstand nach dem Namen",
-          "en": "sort by several keys: points descending first, a tie by name",
-          "ja": "複数のキーで並べかえ：まず点数の多い順、同点なら名前順",
-          "fr": "trier selon plusieurs clés : d'abord les points en ordre décroissant, à égalité par nom",
-          "it": "ordinare per più chiavi: prima i punti in ordine decrescente, a parità per nome"
-        },
-        {
           "c": "a.max_by { |f| f.points }   a.min_by(2) { … }",
+          "l": "iteratoren",
           "de": "das Element mit dem grössten / die zwei mit den kleinsten Werten",
           "en": "the element with the largest value / the two with the smallest",
           "ja": "値がいちばん大きい要素／いちばん小さい2つ",
@@ -54795,23 +54914,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "l'elemento con il valore più grande / i due con il più piccolo"
         },
         {
-          "c": "sorted.bsearch { |x| x >= 10 }",
-          "de": "binäre Suche in einer sortierten Liste: das erste Element, für das der Block <code>true</code> sagt",
-          "en": "binary search in a sorted list: the first element for which the block says <code>true</code>",
-          "ja": "並べかえ済みのリストを二分探索：ブロックが<code>true</code>を返す最初の要素",
-          "fr": "recherche dichotomique dans une liste triée : le premier élément pour lequel le bloc renvoie <code>true</code>",
-          "it": "ricerca binaria in una lista ordinata: il primo elemento per cui il blocco dice <code>true</code>"
-        },
-        {
-          "c": "a <=> b",
-          "de": "Raumschiff: -1, 0 oder 1 – worauf <code>sort</code> beruht",
-          "en": "spaceship: -1, 0 or 1 – what <code>sort</code> is built on",
-          "ja": "宇宙船演算子：-1、0、1。<code>sort</code>の土台",
-          "fr": "spaceship : -1, 0 ou 1 – la base de <code>sort</code>",
-          "it": "spaceship: -1, 0 o 1 – la base di <code>sort</code>"
-        },
-        {
           "c": "a.any? { |x| x > 2 }",
+          "l": "iteratoren",
           "de": "mindestens eins? (<code>all?</code>: alle? <code>none?</code>: keins?)",
           "en": "at least one? (<code>all?</code>: every one? <code>none?</code>: none?)",
           "ja": "1つでも？（<code>all?</code>は全部？、<code>none?</code>は1つもない？）",
@@ -54819,47 +54923,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "almeno uno? (<code>all?</code>: tutti? <code>none?</code>: nessuno?)"
         },
         {
-          "c": "a.group_by { |w| w.length }",
-          "de": "in Gruppen sortieren → Hash",
-          "en": "sort into groups → a hash",
-          "ja": "グループに分けてハッシュに",
-          "fr": "répartir en groupes → un hash",
-          "it": "suddividere in gruppi → un hash"
-        },
-        {
-          "c": "a.tally",
-          "de": "Vorkommen zählen → Hash: <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
-          "en": "count occurrences → a hash: <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
-          "ja": "出現回数を数えてハッシュに：<code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
-          "fr": "compter les occurrences → un hash : <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
-          "it": "contare le occorrenze → un hash: <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>"
-        },
-        {
-          "c": "a.partition(&:even?)",
-          "de": "→ <code>[gerade, ungerade]</code>: in zwei Arrays teilen",
-          "en": "→ <code>[even, odd]</code>: split into two arrays",
-          "ja": "→ <code>[偶数, 奇数]</code>：2つの配列に分ける",
-          "fr": "→ <code>[even, odd]</code> : séparer en deux arrays",
-          "it": "→ <code>[even, odd]</code>: dividere in due array"
-        },
-        {
-          "c": "a.each_slice(2).to_a",
-          "de": "in Stücke zu 2 schneiden",
-          "en": "cut into pieces of 2",
-          "ja": "2つずつに切り分ける",
-          "fr": "découper en morceaux de 2",
-          "it": "tagliare in pezzi da 2"
-        },
-        {
-          "c": "a.reduce(:+)",
-          "de": "alles zu einem Wert zusammenfassen (auch <code>inject</code>)",
-          "en": "combine everything into one value (also <code>inject</code>)",
-          "ja": "すべてを1つの値にまとめる（<code>inject</code>も）",
-          "fr": "combiner le tout en une seule valeur (aussi <code>inject</code>)",
-          "it": "combinare tutto in un solo valore (anche <code>inject</code>)"
-        },
-        {
           "c": "a.map(&:upcase)",
+          "l": "iteratoren",
           "de": "Kurzform für <code>map { |x| x.upcase }</code>",
           "en": "short for <code>map { |x| x.upcase }</code>",
           "ja": "<code>map { |x| x.upcase }</code>の短縮形",
@@ -54868,6 +54933,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.select { |x| x.even? }.map { |x| x * 10 }.sum",
+          "l": "iteratoren",
           "de": "verketten – von links nach rechts lesen",
           "en": "chaining – read from left to right",
           "ja": "つなげて呼ぶ。左から右へ読む",
@@ -54875,7 +54941,17 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "concatenazione – si legge da sinistra a destra"
         },
         {
+          "c": "a.reduce(:+)",
+          "l": "reduce",
+          "de": "alles zu einem Wert zusammenfassen (auch <code>inject</code>)",
+          "en": "combine everything into one value (also <code>inject</code>)",
+          "ja": "すべてを1つの値にまとめる（<code>inject</code>も）",
+          "fr": "combiner le tout en une seule valeur (aussi <code>inject</code>)",
+          "it": "combinare tutto in un solo valore (anche <code>inject</code>)"
+        },
+        {
           "c": "a.reduce(0) { |sum, x| sum + x }",
+          "l": "reduce",
           "de": "falten mit Startwert: Was der Block zurückgibt, ist der neue Zwischenstand – also gehört er in die letzte Zeile",
           "en": "fold with a start value: what the block returns is the new running value – so it goes on the last line",
           "ja": "初期値つきで畳み込む。ブロックが返す値が次の途中経過なので、最後の行に書く",
@@ -54884,6 +54960,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.each_with_object({}) { |x, h| h[x] = x.size }",
+          "l": "reduce",
           "de": "einen Hash (mit <code>[]</code>: ein Array) füllen – am Ende kommt das Objekt zurück",
           "en": "fill a hash (with <code>[]</code>: an array) – the object comes back at the end",
           "ja": "ハッシュ（<code>[]</code>なら配列）を埋める。最後にそのオブジェクトが返る",
@@ -54891,7 +54968,26 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "riempire un hash (con <code>[]</code>: un array) – l'oggetto torna alla fine"
         },
         {
+          "c": "a.partition(&:even?)",
+          "l": "listen",
+          "de": "→ <code>[gerade, ungerade]</code>: in zwei Arrays teilen",
+          "en": "→ <code>[even, odd]</code>: split into two arrays",
+          "ja": "→ <code>[偶数, 奇数]</code>：2つの配列に分ける",
+          "fr": "→ <code>[even, odd]</code> : séparer en deux arrays",
+          "it": "→ <code>[even, odd]</code>: dividere in due array"
+        },
+        {
+          "c": "a.each_slice(2).to_a",
+          "l": "listen",
+          "de": "in Stücke zu 2 schneiden",
+          "en": "cut into pieces of 2",
+          "ja": "2つずつに切り分ける",
+          "fr": "découper en morceaux de 2",
+          "it": "tagliare in pezzi da 2"
+        },
+        {
           "c": "a.each_cons(2).map { |x, y| y - x }",
+          "l": "listen",
           "de": "Nachbarn paarweise: hier die Änderung von einem Element zum nächsten",
           "en": "neighbours in pairs: here the change from one element to the next",
           "ja": "となり同士のペア。ここでは1つ前の要素からの変化",
@@ -54900,6 +54996,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.chunk_while { |x, y| y == x + 1 }",
+          "l": "listen",
           "de": "Folgen zusammenhalten: <code>[1, 2, 3, 7, 8]</code> → <code>[[1, 2, 3], [7, 8]]</code> (<code>slice_when</code>: schneiden, wo der Block <code>true</code> sagt)",
           "en": "keep runs together: <code>[1, 2, 3, 7, 8]</code> → <code>[[1, 2, 3], [7, 8]]</code> (<code>slice_when</code>: cut where the block says <code>true</code>)",
           "ja": "連続をまとめる：<code>[1, 2, 3, 7, 8]</code> → <code>[[1, 2, 3], [7, 8]]</code>（<code>slice_when</code>はブロックが<code>true</code>のところで切る）",
@@ -54908,6 +55005,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.minmax   a.max(2)",
+          "l": "listen",
           "de": "→ <code>[kleinstes, grösstes]</code> / die zwei grössten (auch <code>min(2)</code>)",
           "en": "→ <code>[smallest, largest]</code> / the two largest (also <code>min(2)</code>)",
           "ja": "→ <code>[最小, 最大]</code>／大きいほうから2つ（<code>min(2)</code>も）",
@@ -54915,7 +55013,44 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "→ <code>[smallest, largest]</code> / i due più grandi (anche <code>min(2)</code>)"
         },
         {
+          "c": "a.sort_by { |f| [-f.points, f.name] }",
+          "l": "sortieren",
+          "de": "nach mehreren Schlüsseln sortieren: zuerst absteigend nach Punkten, bei Gleichstand nach dem Namen",
+          "en": "sort by several keys: points descending first, a tie by name",
+          "ja": "複数のキーで並べかえ：まず点数の多い順、同点なら名前順",
+          "fr": "trier selon plusieurs clés : d'abord les points en ordre décroissant, à égalité par nom",
+          "it": "ordinare per più chiavi: prima i punti in ordine decrescente, a parità per nome"
+        },
+        {
+          "c": "sorted.bsearch { |x| x >= 10 }",
+          "l": "sortieren",
+          "de": "binäre Suche in einer sortierten Liste: das erste Element, für das der Block <code>true</code> sagt (davor überall <code>false</code>, ab dort <code>true</code>)",
+          "en": "binary search in a sorted list: the first element for which the block says <code>true</code> (<code>false</code> everywhere before it, <code>true</code> from there on)",
+          "ja": "並べかえ済みのリストを二分探索：ブロックが<code>true</code>を返す最初の要素（それより前はすべて<code>false</code>、そこから先は<code>true</code>）",
+          "fr": "recherche dichotomique dans une liste triée : le premier élément pour lequel le bloc renvoie <code>true</code> (<code>false</code> partout avant, <code>true</code> à partir de là)",
+          "it": "ricerca binaria in una lista ordinata: il primo elemento per cui il blocco dice <code>true</code> (<code>false</code> ovunque prima, <code>true</code> da lì in poi)"
+        },
+        {
+          "c": "a <=> b",
+          "l": "sortieren",
+          "de": "Raumschiff: -1, 0 oder 1 – worauf <code>sort</code> beruht",
+          "en": "spaceship: -1, 0 or 1 – what <code>sort</code> is built on",
+          "ja": "宇宙船演算子：-1、0、1。<code>sort</code>の土台",
+          "fr": "spaceship : -1, 0 ou 1 – la base de <code>sort</code>",
+          "it": "spaceship: -1, 0 o 1 – la base di <code>sort</code>"
+        },
+        {
+          "c": "a.index { |x| x > 3 }",
+          "l": "sortieren",
+          "de": "die Stelle des ersten Elements, das passt (<code>nil</code>: keins)",
+          "en": "the position of the first element that matches (<code>nil</code>: none)",
+          "ja": "条件に合う最初の要素の位置（なければ<code>nil</code>）",
+          "fr": "la position du premier élément qui correspond (<code>nil</code> : aucun)",
+          "it": "la posizione del primo elemento che corrisponde (<code>nil</code>: nessuno)"
+        },
+        {
           "c": "e = list.each\ne.next",
+          "l": "enumeratoren",
           "de": "ohne Block: ein Enumerator – <code>next</code> gibt ein Element nach dem anderen (danach <code>StopIteration</code>)",
           "en": "without a block: an Enumerator – <code>next</code> gives one element after the other (then <code>StopIteration</code>)",
           "ja": "ブロックなしならEnumerator。<code>next</code>で1つずつ取り出す（最後のあとは<code>StopIteration</code>）",
@@ -54924,6 +55059,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "dice = Enumerator.new do |y|\n  loop { y << rand(1..6) }\nend",
+          "l": "enumeratoren",
           "de": "eine eigene endlose Liste: <code>y &lt;&lt;</code> gibt den nächsten Wert heraus – <code>dice.first(3)</code>",
           "en": "an endless list of your own: <code>y &lt;&lt;</code> hands out the next value – <code>dice.first(3)</code>",
           "ja": "自分で作る終わりのない列。<code>y &lt;&lt;</code>で次の値を差し出す。<code>dice.first(3)</code>",
@@ -54932,6 +55068,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "(1..).lazy.select(&:even?).first(3)",
+          "l": "enumeratoren",
           "de": "→ <code>[2, 4, 6]</code>: <code>lazy</code> rechnet nur so viel, wie <code>first</code> verlangt – auch auf endlosen Listen",
           "en": "→ <code>[2, 4, 6]</code>: <code>lazy</code> computes only as much as <code>first</code> asks for – endless lists too",
           "ja": "→ <code>[2, 4, 6]</code>：<code>lazy</code>は<code>first</code>がほしがる分だけ計算する。終わりのない列でも",
@@ -54939,15 +55076,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "→ <code>[2, 4, 6]</code>: <code>lazy</code> calcola solo quanto chiede <code>first</code> – anche per le liste senza fine"
         },
         {
-          "c": "a.index { |x| x > 3 }",
-          "de": "die Stelle des ersten Elements, das passt (<code>nil</code>: keins)",
-          "en": "the position of the first element that matches (<code>nil</code>: none)",
-          "ja": "条件に合う最初の要素の位置（なければ<code>nil</code>）",
-          "fr": "la position du premier élément qui correspond (<code>nil</code> : aucun)",
-          "it": "la posizione del primo elemento che corrisponde (<code>nil</code>: nessuno)"
-        },
-        {
           "c": "a.insert(1, x)   a.delete_at(1)",
+          "l": "sortierverfahren",
           "de": "an Stelle 1 einfügen (die anderen rücken nach) / die Stelle 1 herausnehmen",
           "en": "slip in at position 1 (the others move along) / take out position 1",
           "ja": "位置1に差しこむ（ほかはずれる）／位置1を取りのぞく",
@@ -54956,11 +55086,30 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.drop(1)",
+          "l": "sortierverfahren",
           "de": "alle ausser dem ersten – das Gegenstück zu <code>first(1)</code>",
           "en": "all but the first – the counterpart of <code>first(1)</code>",
           "ja": "最初の1つ以外すべて。<code>first(1)</code>の反対",
           "fr": "tous sauf le premier – le pendant de <code>first(1)</code>",
           "it": "tutti tranne il primo – il contrario di <code>first(1)</code>"
+        },
+        {
+          "c": "a.tally",
+          "l": "markov",
+          "de": "Vorkommen zählen → Hash: <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
+          "en": "count occurrences → a hash: <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
+          "ja": "出現回数を数えてハッシュに：<code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
+          "fr": "compter les occurrences → un hash : <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>",
+          "it": "contare le occorrenze → un hash: <code>{\"a\" =&gt; 2, \"b\" =&gt; 1}</code>"
+        },
+        {
+          "c": "a.group_by { |w| w.length }",
+          "l": "tl-collections",
+          "de": "in Gruppen sortieren → Hash",
+          "en": "sort into groups → a hash",
+          "ja": "グループに分けてハッシュに",
+          "fr": "répartir en groupes → un hash",
+          "it": "suddividere in gruppi → un hash"
         }
       ]
     },
@@ -54968,7 +55117,10 @@ window.LESSONS_JSON = JSON.stringify({
       "id": "hashes",
       "lessons": [
         "hashes",
+        "iteratoren",
         "symbole",
+        "sortieren",
+        "brueche",
         "markov"
       ],
       "title": {
@@ -55001,6 +55153,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "h = { name: \"Chunky\", age: 3 }",
+          "l": "hashes",
           "de": "ein Hash mit Symbolen als Schlüssel",
           "en": "a hash with symbols as keys",
           "ja": "シンボルをキーにしたハッシュ",
@@ -55009,6 +55162,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "{ \"egg\" => 1.2 }",
+          "l": "hashes",
           "de": "andere Schlüssel, etwa Strings, mit <code>=&gt;</code>",
           "en": "other keys, strings for example, with <code>=&gt;</code>",
           "ja": "文字列などほかのキーは<code>=&gt;</code>で",
@@ -55016,15 +55170,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "altre chiavi, per esempio stringhe, con <code>=&gt;</code>"
         },
         {
-          "c": ":name.to_s   \"name\".to_sym",
-          "de": "Symbol → String / String → Symbol",
-          "en": "symbol → string / string → symbol",
-          "ja": "シンボル→文字列／文字列→シンボル",
-          "fr": "symbole → chaîne / chaîne → symbole",
-          "it": "simbolo → stringa / stringa → simbolo"
-        },
-        {
           "c": "h[:name]",
+          "l": "hashes",
           "de": "lesen – <code>nil</code>, wenn es den Schlüssel nicht gibt",
           "en": "read – <code>nil</code> if the key doesn't exist",
           "ja": "読む（キーがなければ<code>nil</code>）",
@@ -55033,6 +55180,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "h[:color] = \"orange\"",
+          "l": "hashes",
           "de": "setzen oder ändern",
           "en": "set or change",
           "ja": "設定・変更",
@@ -55041,6 +55189,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "h.fetch(:name, \"?\")",
+          "l": "hashes",
           "de": "lesen mit Ersatzwert – ohne Ersatzwert ein <code>KeyError</code>, wenn er fehlt",
           "en": "read with a fallback – without one, a <code>KeyError</code> if missing",
           "ja": "代わりの値つきで読む（なければ<code>KeyError</code>）",
@@ -55049,6 +55198,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "h.key?(:name)",
+          "l": "hashes",
           "de": "gibt es den Schlüssel?",
           "en": "is the key there?",
           "ja": "そのキーはある？",
@@ -55057,6 +55207,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "h.keys   h.values",
+          "l": "hashes",
           "de": "alle Schlüssel / alle Werte",
           "en": "all keys / all values",
           "ja": "すべてのキー／すべての値",
@@ -55065,6 +55216,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "h.each { |key, value| }",
+          "l": "hashes",
           "de": "alle Paare durchlaufen",
           "en": "walk through all pairs",
           "ja": "すべての組をたどる",
@@ -55073,6 +55225,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "h.delete(:age)",
+          "l": "hashes",
           "de": "Eintrag entfernen",
           "en": "remove an entry",
           "ja": "項目を削除",
@@ -55080,7 +55233,17 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "rimuovere una voce"
         },
         {
+          "c": "Hash.new(0)",
+          "l": "hashes",
+          "de": "zum Zählen: fehlende Schlüssel liefern <code>0</code>",
+          "en": "for counting: missing keys give <code>0</code>",
+          "ja": "数える用：ないキーは<code>0</code>",
+          "fr": "pour compter : les clés absentes donnent <code>0</code>",
+          "it": "per contare: le chiavi mancanti danno <code>0</code>"
+        },
+        {
           "c": "h.select { |k, v| v > 1 }",
+          "l": "iteratoren",
           "de": "Paare auswählen → wieder ein Hash",
           "en": "pick pairs → a hash again",
           "ja": "組を選ぶ。結果もハッシュ",
@@ -55088,15 +55251,17 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "scegliere coppie → di nuovo un hash"
         },
         {
-          "c": "h.transform_values { |v| v * 2 }",
-          "de": "alle Werte umwandeln",
-          "en": "transform every value",
-          "ja": "すべての値を変換",
-          "fr": "transformer chaque valeur",
-          "it": "trasformare ogni valore"
+          "c": ":name.to_s   \"name\".to_sym",
+          "l": "symbole",
+          "de": "Symbol → String / String → Symbol",
+          "en": "symbol → string / string → symbol",
+          "ja": "シンボル→文字列／文字列→シンボル",
+          "fr": "symbole → chaîne / chaîne → symbole",
+          "it": "simbolo → stringa / stringa → simbolo"
         },
         {
           "c": "h.transform_keys(&:to_sym)",
+          "l": "symbole",
           "de": "String-Schlüssel (aus einer Datei, aus dem Netz) zu Symbolen",
           "en": "string keys (from a file, from the web) to symbols",
           "ja": "文字列のキー（ファイルやウェブから）をシンボルに",
@@ -55105,6 +55270,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "h.sort_by { |k, v| v }",
+          "l": "sortieren",
           "de": "nach Werten sortieren → Array von Paaren (<code>.to_h</code> macht wieder einen Hash)",
           "en": "sort by value → array of pairs (<code>.to_h</code> makes a hash again)",
           "ja": "値で並べかえて組の配列に（<code>.to_h</code>でハッシュに戻る）",
@@ -55112,20 +55278,31 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "ordinare per valore → array di coppie (<code>.to_h</code> lo rende di nuovo un hash)"
         },
         {
-          "c": "Hash.new(0)",
-          "de": "zum Zählen: fehlende Schlüssel liefern <code>0</code>",
-          "en": "for counting: missing keys give <code>0</code>",
-          "ja": "数える用：ないキーは<code>0</code>",
-          "fr": "pour compter : les clés absentes donnent <code>0</code>",
-          "it": "per contare: le chiavi mancanti danno <code>0</code>"
+          "c": "h.transform_values { |v| v * 2 }",
+          "l": "brueche",
+          "de": "alle Werte umwandeln",
+          "en": "transform every value",
+          "ja": "すべての値を変換",
+          "fr": "transformer chaque valeur",
+          "it": "trasformare ogni valore"
         },
         {
           "c": "Hash.new { |h, k| h[k] = [] }",
+          "l": "markov",
           "de": "jeder neue Schlüssel bekommt ein eigenes leeres Array",
           "en": "every new key gets an empty array of its own",
           "ja": "新しいキーごとに専用の空配列",
           "fr": "chaque nouvelle clé reçoit son propre array vide",
           "it": "ogni nuova chiave riceve un proprio array vuoto"
+        },
+        {
+          "c": "Hash.new([])",
+          "l": "markov",
+          "de": "Falle: <em>ein</em> Array für alle fehlenden Schlüssel, und <code>&lt;&lt;</code> speichert nichts – nimm die Block-Form",
+          "en": "a trap: <em>one</em> array shared by every missing key, and <code>&lt;&lt;</code> stores nothing – use the block form",
+          "ja": "わな：ないキー全部で<em>1つの</em>配列を共有し、<code>&lt;&lt;</code>では何も保存されない。ブロックをわたす書き方を使う",
+          "fr": "un piège : <em>un seul</em> array partagé par toutes les clés absentes, et <code>&lt;&lt;</code> n'enregistre rien – utilisez la forme avec bloc",
+          "it": "una trappola: <em>un solo</em> array condiviso da tutte le chiavi mancanti, e <code>&lt;&lt;</code> non salva niente – usa la forma con il blocco"
         },
         {
           "c": "h.dig(:a, :b)",
@@ -55142,14 +55319,6 @@ window.LESSONS_JSON = JSON.stringify({
           "ja": "2つのハッシュを合わせる",
           "fr": "fusionner deux hashes",
           "it": "unire due hash"
-        },
-        {
-          "c": "Hash.new([])",
-          "de": "Falle: <em>ein</em> Array für alle fehlenden Schlüssel, und <code>&lt;&lt;</code> speichert nichts – nimm die Block-Form",
-          "en": "a trap: <em>one</em> array shared by every missing key, and <code>&lt;&lt;</code> stores nothing – use the block form",
-          "ja": "わな：ないキー全部で<em>1つの</em>配列を共有し、<code>&lt;&lt;</code>では何も保存されない。ブロックをわたす書き方を使う",
-          "fr": "un piège : <em>un seul</em> array partagé par toutes les clés absentes, et <code>&lt;&lt;</code> n'enregistre rien – utilisez la forme avec bloc",
-          "it": "una trappola: <em>un solo</em> array condiviso da tutte le chiavi mancanti, e <code>&lt;&lt;</code> non salva niente – usa la forma con il blocco"
         }
       ]
     },
@@ -55162,7 +55331,8 @@ window.LESSONS_JSON = JSON.stringify({
         "knobeln",
         "backtracking",
         "tl-methods",
-        "tl-blocks"
+        "tl-blocks",
+        "tl-pattern"
       ],
       "title": {
         "de": "Methoden & Blöcke",
@@ -55203,6 +55373,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "def greet(name)\n  \"Hi, #{name}!\"\nend",
+          "l": "methoden",
           "de": "eine Methode – die letzte Zeile ist der Rückgabewert",
           "en": "a method – the last line is the return value",
           "ja": "メソッド。最後の行が戻り値",
@@ -55211,6 +55382,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "def greet(name, word = \"Hi\")",
+          "l": "methoden",
           "de": "Parameter mit Standardwert",
           "en": "a parameter with a default value",
           "ja": "デフォルト値つきの引数",
@@ -55218,23 +55390,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "un parametro con un valore predefinito"
         },
         {
-          "c": "def add(project:, hours: 0)",
-          "de": "Keyword-Argumente: <code>add(project: \"X\")</code>",
-          "en": "keyword arguments: <code>add(project: \"X\")</code>",
-          "ja": "キーワード引数：<code>add(project: \"X\")</code>",
-          "fr": "arguments nommés : <code>add(project: \"X\")</code>",
-          "it": "argomenti con nome: <code>add(project: \"X\")</code>"
-        },
-        {
-          "c": "def total(*numbers)",
-          "de": "beliebig viele Argumente, als Array",
-          "en": "any number of arguments, as an array",
-          "ja": "任意の数の引数を配列で",
-          "fr": "un nombre quelconque d'arguments, sous forme d'array",
-          "it": "un numero qualsiasi di argomenti, come array"
-        },
-        {
           "c": "return \"none\" if list.empty?",
+          "l": "methoden",
           "de": "eine Methode vorzeitig verlassen",
           "en": "leave a method early",
           "ja": "途中でメソッドを抜ける",
@@ -55242,23 +55399,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "uscire prima da un metodo"
         },
         {
-          "c": "def square(x) = x * x",
-          "de": "einzeilige Methode",
-          "en": "a one-line method",
-          "ja": "1行メソッド",
-          "fr": "une méthode sur une ligne",
-          "it": "un metodo su una riga"
-        },
-        {
-          "c": "def fact(n)\n  return 1 if n <= 1\n  n * fact(n - 1)\nend",
-          "de": "Rekursion: die Methode ruft sich selbst auf, bis zum Basisfall",
-          "en": "recursion: the method calls itself, down to the base case",
-          "ja": "再帰：基本ケースまで、メソッドが自分自身を呼び出す",
-          "fr": "récursion : la méthode s'appelle elle-même, jusqu'au cas de base",
-          "it": "ricorsione: il metodo chiama sé stesso, fino al caso base"
-        },
-        {
           "c": "empty?   sort!",
+          "l": "methoden",
           "de": "Konvention: <code>?</code> beantwortet eine Frage, <code>!</code> verändert das Objekt (oder ist sonst gefährlich)",
           "en": "convention: <code>?</code> answers a question, <code>!</code> changes the object (or is risky otherwise)",
           "ja": "慣習：<code>?</code>は質問に答え、<code>!</code>はオブジェクトを変える（または危険）",
@@ -55267,6 +55409,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "def twice\n  yield\n  yield\nend",
+          "l": "bloecke",
           "de": "<code>yield</code> ruft den Block auf, den die Methode bekommt (<code>block_given?</code>: gibt es einen?)",
           "en": "<code>yield</code> calls the block the method was given (<code>block_given?</code>: is there one?)",
           "ja": "<code>yield</code>は受け取ったブロックを呼ぶ（<code>block_given?</code>：ブロックはある？）",
@@ -55274,15 +55417,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "<code>yield</code> chiama il blocco passato al metodo (<code>block_given?</code>: ce n'è uno?)"
         },
         {
-          "c": "double = ->(x) { x * 2 }",
-          "de": "ein Lambda – aufrufen mit <code>double.call(3)</code> oder <code>double.(3)</code>",
-          "en": "a lambda – call it with <code>double.call(3)</code> or <code>double.(3)</code>",
-          "ja": "ラムダ。<code>double.call(3)</code>か<code>double.(3)</code>で呼ぶ",
-          "fr": "une lambda – à appeler avec <code>double.call(3)</code> ou <code>double.(3)</code>",
-          "it": "una lambda – si chiama con <code>double.call(3)</code> o <code>double.(3)</code>"
-        },
-        {
           "c": "answer = yield(dish, price)",
+          "l": "bloecke",
           "de": "dem Block Werte mitgeben – was der Block ergibt, liefert <code>yield</code> zurück",
           "en": "hand the block values – <code>yield</code> returns what the block gives",
           "ja": "ブロックに値を渡す。ブロックの結果が<code>yield</code>の値になる",
@@ -55291,6 +55427,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "def for_all(&block)\n  names.map(&block)\nend",
+          "l": "bloecke",
           "de": "den Block als Parameter auffangen und an eine andere Methode weiterreichen",
           "en": "catch the block as a parameter and pass it on to another method",
           "ja": "ブロックを引数で受け取って、別のメソッドにそのまま渡す",
@@ -55298,12 +55435,58 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "prendere il blocco come parametro e passarlo a un altro metodo"
         },
         {
+          "c": "def fact(n)\n  return 1 if n <= 1\n  n * fact(n - 1)\nend",
+          "l": "rekursion",
+          "de": "Rekursion: die Methode ruft sich selbst auf, bis zum Basisfall",
+          "en": "recursion: the method calls itself, down to the base case",
+          "ja": "再帰：基本ケースまで、メソッドが自分自身を呼び出す",
+          "fr": "récursion : la méthode s'appelle elle-même, jusqu'au cas de base",
+          "it": "ricorsione: il metodo chiama sé stesso, fino al caso base"
+        },
+        {
           "c": "placed << x\nfound = search(placed)\nreturn found if found\nplaced.pop",
+          "l": "backtracking",
           "de": "Backtracking: probieren, weitersuchen, zurücknehmen – passt nichts, heisst <code>nil</code> Sackgasse",
           "en": "backtracking: try, search on, take it back – if nothing fits, <code>nil</code> means dead end",
           "ja": "バックトラッキング：試す、探しつづける、取りのぞく。何も合わなければ<code>nil</code>で行き止まり",
           "fr": "backtracking : essayer, chercher plus loin, revenir en arrière – si rien ne va, <code>nil</code> veut dire impasse",
           "it": "backtracking: provare, cercare oltre, tornare indietro – se niente va bene, <code>nil</code> vuol dire vicolo cieco"
+        },
+        {
+          "c": "def add(project:, hours: 0)",
+          "l": "tl-methods",
+          "de": "Keyword-Argumente: <code>add(project: \"X\")</code>",
+          "en": "keyword arguments: <code>add(project: \"X\")</code>",
+          "ja": "キーワード引数：<code>add(project: \"X\")</code>",
+          "fr": "arguments nommés : <code>add(project: \"X\")</code>",
+          "it": "argomenti con nome: <code>add(project: \"X\")</code>"
+        },
+        {
+          "c": "def total(*numbers)",
+          "l": "tl-methods",
+          "de": "beliebig viele Argumente, als Array",
+          "en": "any number of arguments, as an array",
+          "ja": "任意の数の引数を配列で",
+          "fr": "un nombre quelconque d'arguments, sous forme d'array",
+          "it": "un numero qualsiasi di argomenti, come array"
+        },
+        {
+          "c": "double = ->(x) { x * 2 }",
+          "l": "tl-blocks",
+          "de": "ein Lambda – aufrufen mit <code>double.call(3)</code> oder <code>double.(3)</code>",
+          "en": "a lambda – call it with <code>double.call(3)</code> or <code>double.(3)</code>",
+          "ja": "ラムダ。<code>double.call(3)</code>か<code>double.(3)</code>で呼ぶ",
+          "fr": "une lambda – à appeler avec <code>double.call(3)</code> ou <code>double.(3)</code>",
+          "it": "una lambda – si chiama con <code>double.call(3)</code> o <code>double.(3)</code>"
+        },
+        {
+          "c": "def square(x) = x * x",
+          "de": "einzeilige Methode",
+          "en": "a one-line method",
+          "ja": "1行メソッド",
+          "fr": "une méthode sur une ligne",
+          "it": "un metodo su una riga",
+          "l": "tl-pattern"
         }
       ]
     },
@@ -55316,7 +55499,8 @@ window.LESSONS_JSON = JSON.stringify({
         "module",
         "operatoren",
         "tl-classes",
-        "tl-mixins"
+        "tl-mixins",
+        "mikro-lookup"
       ],
       "title": {
         "de": "Klassen & Module",
@@ -55356,103 +55540,8 @@ window.LESSONS_JSON = JSON.stringify({
       ],
       "rows": [
         {
-          "c": "class Fox\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\nend",
-          "de": "eine Klasse: <code>initialize</code> läuft bei <code>Fox.new(\"Kaz\")</code>",
-          "en": "a class: <code>initialize</code> runs on <code>Fox.new(\"Kaz\")</code>",
-          "ja": "クラス。<code>Fox.new(\"Kaz\")</code>で<code>initialize</code>が動く",
-          "fr": "une classe : <code>initialize</code> s'exécute lors de <code>Fox.new(\"Kaz\")</code>",
-          "it": "una classe: <code>initialize</code> viene eseguito con <code>Fox.new(\"Kaz\")</code>"
-        },
-        {
-          "c": "@name",
-          "de": "Instanzvariable: gehört zum einzelnen Objekt",
-          "en": "instance variable: belongs to the single object",
-          "ja": "インスタンス変数：個々のオブジェクトのもの",
-          "fr": "variable d'instance : appartient à l'objet individuel",
-          "it": "variabile d'istanza: appartiene al singolo oggetto"
-        },
-        {
-          "c": "attr_reader   attr_writer   attr_accessor",
-          "de": "von aussen lesbar / schreibbar / beides",
-          "en": "readable / writable / both from outside",
-          "ja": "外から読める／書ける／両方",
-          "fr": "lisible / modifiable / les deux depuis l'extérieur",
-          "it": "leggibile / scrivibile / entrambi dall'esterno"
-        },
-        {
-          "c": "def to_s",
-          "de": "so sieht das Objekt als Text aus (<code>puts</code>, Interpolation)",
-          "en": "how the object looks as text (<code>puts</code>, interpolation)",
-          "ja": "テキストにしたときの見え方（<code>puts</code>、式展開）",
-          "fr": "l'aspect de l'objet sous forme de texte (<code>puts</code>, interpolation)",
-          "it": "come appare l'oggetto come testo (<code>puts</code>, interpolazione)"
-        },
-        {
-          "c": "def self.create",
-          "de": "Klassenmethode: <code>Fox.create</code>",
-          "en": "class method: <code>Fox.create</code>",
-          "ja": "クラスメソッド：<code>Fox.create</code>",
-          "fr": "méthode de classe : <code>Fox.create</code>",
-          "it": "metodo di classe: <code>Fox.create</code>"
-        },
-        {
-          "c": "private",
-          "de": "die Methoden darunter sind nur von innen aufrufbar",
-          "en": "the methods below it can only be called from inside",
-          "ja": "これより下のメソッドは内側からだけ呼べる",
-          "fr": "les méthodes qui suivent ne peuvent être appelées que de l'intérieur",
-          "it": "i metodi che seguono si possono chiamare solo dall'interno"
-        },
-        {
-          "c": "class RedFox < Fox",
-          "de": "Vererbung: <code>RedFox</code> erbt alles von <code>Fox</code>",
-          "en": "inheritance: <code>RedFox</code> inherits everything from <code>Fox</code>",
-          "ja": "継承：<code>RedFox</code>は<code>Fox</code>のすべてを受け継ぐ",
-          "fr": "héritage : <code>RedFox</code> hérite de tout ce qu'a <code>Fox</code>",
-          "it": "ereditarietà: <code>RedFox</code> eredita tutto da <code>Fox</code>"
-        },
-        {
-          "c": "super",
-          "de": "dieselbe Methode der Elternklasse aufrufen",
-          "en": "call the same method of the parent class",
-          "ja": "親クラスの同じメソッドを呼ぶ",
-          "fr": "appeler la même méthode de la classe parente",
-          "it": "chiamare lo stesso metodo della classe genitore"
-        },
-        {
-          "c": "module Loud\n  def shout = \"HEY\"\nend",
-          "de": "ein Modul: Methoden zum Einmischen (oder ein Namensraum)",
-          "en": "a module: methods to mix in (or a namespace)",
-          "ja": "モジュール：混ぜ込むメソッド（または名前空間）",
-          "fr": "un module : des méthodes à inclure (ou un espace de noms)",
-          "it": "un modulo: metodi da includere (o un namespace)"
-        },
-        {
-          "c": "include Loud",
-          "de": "das Modul in eine Klasse einmischen",
-          "en": "mix the module into a class",
-          "ja": "モジュールをクラスに混ぜ込む",
-          "fr": "inclure le module dans une classe",
-          "it": "includere il modulo in una classe"
-        },
-        {
-          "c": "include Comparable",
-          "de": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> geschenkt",
-          "en": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> for free",
-          "ja": "+ <code>def &lt;=&gt;(other)</code>で<code>&lt;</code>、<code>&gt;</code>、<code>between?</code>、<code>clamp</code>がもらえる",
-          "fr": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> offerts",
-          "it": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> in omaggio"
-        },
-        {
-          "c": "include Enumerable",
-          "de": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; Co. geschenkt",
-          "en": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; co. for free",
-          "ja": "+ <code>def each</code>で<code>map</code>、<code>select</code>などがもらえる",
-          "fr": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; cie offerts",
-          "it": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; co. in omaggio"
-        },
-        {
           "c": "Point = Data.define(:x, :y)",
+          "l": "struct",
           "de": "unveränderliches Wertobjekt: <code>Point.new(x: 1, y: 2)</code> (veränderlich: <code>Struct</code>)",
           "en": "an immutable value object: <code>Point.new(x: 1, y: 2)</code> (mutable: <code>Struct</code>)",
           "ja": "変更できない値オブジェクト：<code>Point.new(x: 1, y: 2)</code>（変更できるのは<code>Struct</code>）",
@@ -55461,6 +55550,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "coin.with(value: 5)",
+          "l": "struct",
           "de": "eine geänderte Kopie eines Data-Objekts (das Original bleibt)",
           "en": "a changed copy of a Data object (the original stays)",
           "ja": "Dataオブジェクトを変更したコピー（元はそのまま）",
@@ -55468,15 +55558,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "una copia modificata di un oggetto Data (l'originale resta)"
         },
         {
-          "c": "fox.is_a?(Fox)   Fox.ancestors",
-          "de": "gehört das Objekt zu dieser Klasse? / die ganze Ahnenreihe",
-          "en": "is the object of this class? / the whole family line",
-          "ja": "このクラスのオブジェクト？／先祖の列",
-          "fr": "l'objet est-il de cette classe ? / toute la lignée",
-          "it": "l'oggetto è di questa classe? / tutta la linea di discendenza"
-        },
-        {
           "c": "Snack = Struct.new(:name, :price)",
+          "l": "struct",
           "de": "eine kleine Klasse mit Feldern in einer Zeile; die Felder lassen sich ändern",
           "en": "a small class with fields in one line; the fields can be changed",
           "ja": "フィールドを持つ小さなクラスを1行で。フィールドは変更できる",
@@ -55484,7 +55567,98 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "una piccola classe con campi in una riga; i campi si possono modificare"
         },
         {
+          "c": "class Fox\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\nend",
+          "l": "klassen",
+          "de": "eine Klasse: <code>initialize</code> läuft bei <code>Fox.new(\"Kaz\")</code>",
+          "en": "a class: <code>initialize</code> runs on <code>Fox.new(\"Kaz\")</code>",
+          "ja": "クラス。<code>Fox.new(\"Kaz\")</code>で<code>initialize</code>が動く",
+          "fr": "une classe : <code>initialize</code> s'exécute lors de <code>Fox.new(\"Kaz\")</code>",
+          "it": "una classe: <code>initialize</code> viene eseguito con <code>Fox.new(\"Kaz\")</code>"
+        },
+        {
+          "c": "@name",
+          "l": "klassen",
+          "de": "Instanzvariable: gehört zum einzelnen Objekt",
+          "en": "instance variable: belongs to the single object",
+          "ja": "インスタンス変数：個々のオブジェクトのもの",
+          "fr": "variable d'instance : appartient à l'objet individuel",
+          "it": "variabile d'istanza: appartiene al singolo oggetto"
+        },
+        {
+          "c": "attr_reader   attr_writer   attr_accessor",
+          "l": "klassen",
+          "de": "von aussen lesbar / schreibbar / beides",
+          "en": "readable / writable / both from outside",
+          "ja": "外から読める／書ける／両方",
+          "fr": "lisible / modifiable / les deux depuis l'extérieur",
+          "it": "leggibile / scrivibile / entrambi dall'esterno"
+        },
+        {
+          "c": "def to_s",
+          "l": "klassen",
+          "de": "so sieht das Objekt als Text aus (<code>puts</code>, Interpolation)",
+          "en": "how the object looks as text (<code>puts</code>, interpolation)",
+          "ja": "テキストにしたときの見え方（<code>puts</code>、式展開）",
+          "fr": "l'aspect de l'objet sous forme de texte (<code>puts</code>, interpolation)",
+          "it": "come appare l'oggetto come testo (<code>puts</code>, interpolazione)"
+        },
+        {
+          "c": "class RedFox < Fox",
+          "l": "vererbung",
+          "de": "Vererbung: <code>RedFox</code> erbt alles von <code>Fox</code>",
+          "en": "inheritance: <code>RedFox</code> inherits everything from <code>Fox</code>",
+          "ja": "継承：<code>RedFox</code>は<code>Fox</code>のすべてを受け継ぐ",
+          "fr": "héritage : <code>RedFox</code> hérite de tout ce qu'a <code>Fox</code>",
+          "it": "ereditarietà: <code>RedFox</code> eredita tutto da <code>Fox</code>"
+        },
+        {
+          "c": "super",
+          "l": "vererbung",
+          "de": "dieselbe Methode der Elternklasse aufrufen",
+          "en": "call the same method of the parent class",
+          "ja": "親クラスの同じメソッドを呼ぶ",
+          "fr": "appeler la même méthode de la classe parente",
+          "it": "chiamare lo stesso metodo della classe genitore"
+        },
+        {
+          "c": "fox.is_a?(Fox)   Fox.ancestors",
+          "l": "vererbung",
+          "de": "gehört das Objekt zu dieser Klasse? / die ganze Ahnenreihe",
+          "en": "is the object of this class? / the whole family line",
+          "ja": "このクラスのオブジェクト？／先祖の列",
+          "fr": "l'objet est-il de cette classe ? / toute la lignée",
+          "it": "l'oggetto è di questa classe? / tutta la linea di discendenza"
+        },
+        {
+          "c": "module Loud\n  def shout = \"HEY\"\nend",
+          "l": "module",
+          "de": "ein Modul: Methoden zum Einmischen (oder ein Namensraum)",
+          "en": "a module: methods to mix in (or a namespace)",
+          "ja": "モジュール：混ぜ込むメソッド（または名前空間）",
+          "fr": "un module : des méthodes à inclure (ou un espace de noms)",
+          "it": "un modulo: metodi da includere (o un namespace)"
+        },
+        {
+          "c": "include Loud",
+          "l": "module",
+          "de": "das Modul in eine Klasse einmischen",
+          "en": "mix the module into a class",
+          "ja": "モジュールをクラスに混ぜ込む",
+          "fr": "inclure le module dans une classe",
+          "it": "includere il modulo in una classe"
+        },
+        {
+          "c": "include Comparable",
+          "l": "module",
+          "de": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> geschenkt",
+          "en": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> for free",
+          "ja": "+ <code>def &lt;=&gt;(other)</code>で<code>&lt;</code>、<code>&gt;</code>、<code>between?</code>、<code>clamp</code>がもらえる",
+          "fr": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> offerts",
+          "it": "+ <code>def &lt;=&gt;(other)</code> → <code>&lt;</code>, <code>&gt;</code>, <code>between?</code>, <code>clamp</code> in omaggio"
+        },
+        {
           "c": "def +(other)\n  Hop.new(x + other.x, y + other.y)\nend",
+          "l": "operatoren",
           "de": "ein eigener Operator: <code>a + b</code> ruft <code>a.+(b)</code> auf – gib ein neues Objekt zurück",
           "en": "an operator of your own: <code>a + b</code> calls <code>a.+(b)</code> – return a new object",
           "ja": "自分の演算子：<code>a + b</code>は<code>a.+(b)</code>の呼び出し。新しいオブジェクトを返す",
@@ -55493,6 +55667,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "alias eql? ==\ndef hash = [x, y].hash",
+          "l": "operatoren",
           "de": "zum eigenen <code>==</code>: damit gleiche Objekte auch als Hash-Schlüssel und für <code>uniq</code> gleich sind",
           "en": "goes with your own <code>==</code>: so that equal objects are equal as hash keys and for <code>uniq</code> too",
           "ja": "自分の<code>==</code>とセットで。等しいオブジェクトが、ハッシュのキーや<code>uniq</code>でも等しくなる",
@@ -55501,11 +55676,39 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "def inspect",
+          "l": "operatoren",
           "de": "so zeigen <code>p</code> und die <code>=&gt;</code>-Zeile das Objekt (für <code>puts</code>: <code>to_s</code>)",
           "en": "how <code>p</code> and the <code>=&gt;</code> line show the object (for <code>puts</code>: <code>to_s</code>)",
           "ja": "<code>p</code>や<code>=&gt;</code>の行での見え方（<code>puts</code>用は<code>to_s</code>）",
           "fr": "comment <code>p</code> et la ligne <code>=&gt;</code> montrent l'objet (pour <code>puts</code> : <code>to_s</code>)",
           "it": "come <code>p</code> e la riga <code>=&gt;</code> mostrano l'oggetto (per <code>puts</code>: <code>to_s</code>)"
+        },
+        {
+          "c": "private",
+          "l": "tl-classes",
+          "de": "die Methoden darunter sind nur von innen aufrufbar",
+          "en": "the methods below it can only be called from inside",
+          "ja": "これより下のメソッドは内側からだけ呼べる",
+          "fr": "les méthodes qui suivent ne peuvent être appelées que de l'intérieur",
+          "it": "i metodi che seguono si possono chiamare solo dall'interno"
+        },
+        {
+          "c": "include Enumerable",
+          "l": "tl-mixins",
+          "de": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; Co. geschenkt",
+          "en": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; co. for free",
+          "ja": "+ <code>def each</code>で<code>map</code>、<code>select</code>などがもらえる",
+          "fr": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; cie offerts",
+          "it": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; co. in omaggio"
+        },
+        {
+          "c": "def self.create",
+          "de": "Klassenmethode: <code>Fox.create</code>",
+          "en": "class method: <code>Fox.create</code>",
+          "ja": "クラスメソッド：<code>Fox.create</code>",
+          "fr": "méthode de classe : <code>Fox.create</code>",
+          "it": "metodo di classe: <code>Fox.create</code>",
+          "l": "mikro-lookup"
         }
       ]
     },
@@ -55514,6 +55717,7 @@ window.LESSONS_JSON = JSON.stringify({
       "lessons": [
         "fehler",
         "ausnahmen",
+        "tl-objects",
         "tl-errors"
       ],
       "title": {
@@ -55545,39 +55749,8 @@ window.LESSONS_JSON = JSON.stringify({
       ],
       "rows": [
         {
-          "c": "begin\n  10 / 0\nrescue ZeroDivisionError => e\n  puts e.message\nensure\n  puts \"always\"\nend",
-          "de": "einen Fehler abfangen; <code>ensure</code> läuft immer",
-          "en": "catch an error; <code>ensure</code> always runs",
-          "ja": "エラーを受け止める。<code>ensure</code>は必ず実行",
-          "fr": "intercepter une erreur ; <code>ensure</code> s'exécute toujours",
-          "it": "intercettare un errore; <code>ensure</code> viene sempre eseguito"
-        },
-        {
-          "c": "raise ArgumentError, \"too big\"",
-          "de": "selbst einen Fehler auslösen",
-          "en": "raise an error yourself",
-          "ja": "自分でエラーを発生させる",
-          "fr": "lever soi-même une erreur",
-          "it": "sollevare un errore da sé"
-        },
-        {
-          "c": "class TimelogError < StandardError; end",
-          "de": "eine eigene Fehlerklasse – immer von <code>StandardError</code> erben",
-          "en": "an error class of your own – always inherit from <code>StandardError</code>",
-          "ja": "自分のエラークラス。必ず<code>StandardError</code>を継承",
-          "fr": "votre propre classe d'erreur – héritez toujours de <code>StandardError</code>",
-          "it": "una tua classe di errore – eredita sempre da <code>StandardError</code>"
-        },
-        {
-          "c": "retry",
-          "de": "in <code>rescue</code>: den <code>begin</code>-Block nochmal versuchen",
-          "en": "inside <code>rescue</code>: try the <code>begin</code> block again",
-          "ja": "<code>rescue</code>の中で<code>begin</code>ブロックをやり直す",
-          "fr": "dans <code>rescue</code> : réessayer le bloc <code>begin</code>",
-          "it": "dentro <code>rescue</code>: riprovare il blocco <code>begin</code>"
-        },
-        {
           "c": "NameError",
+          "l": "fehler",
           "de": "unbekannter Name – Tippfehler? Zelle nicht ausgeführt?",
           "en": "unknown name – a typo? a cell not run yet?",
           "ja": "知らない名前。打ち間違い？ セルを実行していない？",
@@ -55586,6 +55759,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "NoMethodError",
+          "l": "fehler",
           "de": "die Methode gibt es für dieses Objekt nicht – oft ist es <code>nil</code>",
           "en": "the method doesn't exist for this object – often it's <code>nil</code>",
           "ja": "そのオブジェクトにメソッドがない。<code>nil</code>のことが多い",
@@ -55594,6 +55768,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "TypeError",
+          "l": "fehler",
           "de": "falsche Art von Wert, etwa String + Zahl",
           "en": "the wrong kind of value, string + number for example",
           "ja": "値の種類が違う。文字列 + 数など",
@@ -55602,6 +55777,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "ArgumentError",
+          "l": "fehler",
           "de": "zu viele oder zu wenige Argumente, oder ein unbrauchbarer Wert",
           "en": "too many or too few arguments, or an unusable value",
           "ja": "引数が多すぎる・少なすぎる、または使えない値",
@@ -55610,6 +55786,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "ZeroDivisionError",
+          "l": "fehler",
           "de": "eine ganze Zahl durch 0 geteilt",
           "en": "a whole number divided by 0",
           "ja": "整数を0でわった",
@@ -55618,6 +55795,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "KeyError",
+          "l": "fehler",
           "de": "<code>fetch</code> mit einem fehlenden Schlüssel",
           "en": "<code>fetch</code> with a missing key",
           "ja": "ないキーで<code>fetch</code>した",
@@ -55625,15 +55803,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "<code>fetch</code> con una chiave mancante"
         },
         {
-          "c": "FrozenError",
-          "de": "ein eingefrorenes Objekt verändert",
-          "en": "changed a frozen object",
-          "ja": "凍結されたオブジェクトを変えようとした",
-          "fr": "modification d'un objet gelé",
-          "it": "modificato un oggetto congelato"
-        },
-        {
           "c": "SyntaxError",
+          "l": "fehler",
           "de": "Ruby versteht den Code nicht – fehlt ein <code>end</code>, eine Klammer, ein Anführungszeichen?",
           "en": "Ruby doesn't understand the code – a missing <code>end</code>, bracket or quote?",
           "ja": "Rubyがコードを理解できない。<code>end</code>、かっこ、引用符の書き忘れ？",
@@ -55641,7 +55812,35 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "Ruby non capisce il codice – manca un <code>end</code>, una parentesi o una virgoletta?"
         },
         {
+          "c": "begin\n  10 / 0\nrescue ZeroDivisionError => e\n  puts e.message\nensure\n  puts \"always\"\nend",
+          "l": "ausnahmen",
+          "de": "einen Fehler abfangen; <code>ensure</code> läuft immer",
+          "en": "catch an error; <code>ensure</code> always runs",
+          "ja": "エラーを受け止める。<code>ensure</code>は必ず実行",
+          "fr": "intercepter une erreur ; <code>ensure</code> s'exécute toujours",
+          "it": "intercettare un errore; <code>ensure</code> viene sempre eseguito"
+        },
+        {
+          "c": "raise ArgumentError, \"too big\"",
+          "l": "ausnahmen",
+          "de": "selbst einen Fehler auslösen",
+          "en": "raise an error yourself",
+          "ja": "自分でエラーを発生させる",
+          "fr": "lever soi-même une erreur",
+          "it": "sollevare un errore da sé"
+        },
+        {
+          "c": "retry",
+          "l": "ausnahmen",
+          "de": "in <code>rescue</code>: den <code>begin</code>-Block nochmal versuchen",
+          "en": "inside <code>rescue</code>: try the <code>begin</code> block again",
+          "ja": "<code>rescue</code>の中で<code>begin</code>ブロックをやり直す",
+          "fr": "dans <code>rescue</code> : réessayer le bloc <code>begin</code>",
+          "it": "dentro <code>rescue</code>: riprovare il blocco <code>begin</code>"
+        },
+        {
           "c": "Integer(\"42\")   Integer(\"bacon\", exception: false)",
+          "l": "ausnahmen",
           "de": "→ <code>42</code> / <code>nil</code>: strenger als <code>to_i</code> – ohne <code>exception: false</code> gibt <code>\"bacon\"</code> einen <code>ArgumentError</code>",
           "en": "→ <code>42</code> / <code>nil</code>: stricter than <code>to_i</code> – without <code>exception: false</code>, <code>\"bacon\"</code> raises an <code>ArgumentError</code>",
           "ja": "→ <code>42</code>／<code>nil</code>：<code>to_i</code>よりきびしい。<code>exception: false</code>がなければ<code>\"bacon\"</code>は<code>ArgumentError</code>",
@@ -55650,6 +55849,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "def parse(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend",
+          "l": "ausnahmen",
           "de": "<code>rescue</code> direkt in der Methode – ohne <code>begin</code>",
           "en": "<code>rescue</code> right in the method – no <code>begin</code> needed",
           "ja": "メソッドの中に直接<code>rescue</code>。<code>begin</code>はいらない",
@@ -55658,17 +55858,37 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "rescue ArgumentError => e\n  p e.class, e.message",
+          "l": "ausnahmen",
           "de": "den Fehler selbst in die Hand nehmen: seine Klasse und seine Meldung",
           "en": "get hold of the error itself: its class and its message",
           "ja": "エラーそのものを受け取る：そのクラスとメッセージ",
           "fr": "attraper l'erreur elle-même : sa classe et son message",
           "it": "prendere l'errore stesso: la sua classe e il suo messaggio"
+        },
+        {
+          "c": "FrozenError",
+          "l": "tl-objects",
+          "de": "ein eingefrorenes Objekt verändert",
+          "en": "changed a frozen object",
+          "ja": "凍結されたオブジェクトを変えようとした",
+          "fr": "modification d'un objet gelé",
+          "it": "modificato un oggetto congelato"
+        },
+        {
+          "c": "class TimelogError < StandardError; end",
+          "l": "tl-errors",
+          "de": "eine eigene Fehlerklasse – immer von <code>StandardError</code> erben",
+          "en": "an error class of your own – always inherit from <code>StandardError</code>",
+          "ja": "自分のエラークラス。必ず<code>StandardError</code>を継承",
+          "fr": "votre propre classe d'erreur – héritez toujours de <code>StandardError</code>",
+          "it": "una tua classe di errore – eredita sempre da <code>StandardError</code>"
         }
       ]
     },
     {
       "id": "objects",
       "lessons": [
+        "arrays",
         "tl-objects"
       ],
       "title": {
@@ -55701,6 +55921,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "b = a",
+          "l": "arrays",
           "de": "kein Kopieren: <code>b</code> zeigt auf dasselbe Objekt wie <code>a</code>",
           "en": "no copying: <code>b</code> points at the same object as <code>a</code>",
           "ja": "コピーではない。<code>b</code>は<code>a</code>と同じオブジェクトを指す",
@@ -55709,6 +55930,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "b = a.dup",
+          "l": "arrays",
           "de": "eine (flache) Kopie",
           "en": "a (shallow) copy",
           "ja": "（浅い）コピー",
@@ -55717,6 +55939,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.equal?(b)   a == b",
+          "l": "tl-objects",
           "de": "dasselbe Objekt? / gleicher Inhalt?",
           "en": "the same object? / equal content?",
           "ja": "同じオブジェクト？／中身が等しい？",
@@ -55725,6 +55948,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "a.freeze   a.frozen?",
+          "l": "tl-objects",
           "de": "unveränderlich machen / ist es eingefroren?",
           "en": "make unchangeable / is it frozen?",
           "ja": "変更できなくする／凍結されている？",
@@ -55733,6 +55957,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "# frozen_string_literal: true",
+          "l": "tl-objects",
           "de": "magischer Kommentar: alle String-Literale der Datei eingefroren",
           "en": "magic comment: all string literals of the file are frozen",
           "ja": "マジックコメント：ファイル内の文字列リテラルをすべて凍結",
@@ -55744,8 +55969,8 @@ window.LESSONS_JSON = JSON.stringify({
     {
       "id": "files",
       "lessons": [
-        "tl-formats",
-        "dateien"
+        "dateien",
+        "tl-formats"
       ],
       "title": {
         "de": "Dateien & Formate",
@@ -55786,6 +56011,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "File.write(\"notes.txt\", text)",
+          "l": "dateien",
           "de": "Datei schreiben (überschreibt)",
           "en": "write a file (overwrites)",
           "ja": "ファイルに書き込む（上書き）",
@@ -55794,6 +56020,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "File.read(\"notes.txt\")",
+          "l": "dateien",
           "de": "ganze Datei lesen → String",
           "en": "read a whole file → string",
           "ja": "ファイル全体を読んで文字列に",
@@ -55802,6 +56029,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "File.readlines(\"notes.txt\", chomp: true)",
+          "l": "dateien",
           "de": "Zeilen als Array",
           "en": "lines as an array",
           "ja": "行の配列",
@@ -55810,6 +56038,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "File.exist?(\"notes.txt\")",
+          "l": "dateien",
           "de": "gibt es die Datei?",
           "en": "does the file exist?",
           "ja": "ファイルはある？",
@@ -55818,6 +56047,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "File.open(\"log.txt\", \"a\") { |f| f.puts \"new\" }",
+          "l": "dateien",
           "de": "anhängen; der Block schliesst die Datei wieder",
           "en": "append; the block closes the file again",
           "ja": "追記。ブロックが終わるとファイルを閉じる",
@@ -55826,6 +56056,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "Dir.glob(\"**/*.rb\")",
+          "l": "dateien",
           "de": "Dateien nach Muster finden",
           "en": "find files by pattern",
           "ja": "パターンでファイルを探す",
@@ -55834,6 +56065,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "JSON.generate(data)   JSON.pretty_generate(data)",
+          "l": "tl-formats",
           "de": "zu JSON (<code>require \"json\"</code>)",
           "en": "to JSON (<code>require \"json\"</code>)",
           "ja": "JSONに（<code>require \"json\"</code>）",
@@ -55842,6 +56074,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "JSON.parse(text, symbolize_names: true)",
+          "l": "tl-formats",
           "de": "JSON lesen, Schlüssel als Symbole",
           "en": "read JSON, keys as symbols",
           "ja": "JSONを読む。キーはシンボルに",
@@ -55850,6 +56083,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "CSV.parse(text, headers: true)",
+          "l": "tl-formats",
           "de": "CSV lesen, erste Zeile als Überschriften (<code>require \"csv\"</code>)",
           "en": "read CSV, first line as headers (<code>require \"csv\"</code>)",
           "ja": "CSVを読む。1行目を見出しに（<code>require \"csv\"</code>）",
@@ -55858,6 +56092,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "YAML.safe_load(text)",
+          "l": "tl-formats",
           "de": "YAML lesen (<code>require \"yaml\"</code>)",
           "en": "read YAML (<code>require \"yaml\"</code>)",
           "ja": "YAMLを読む（<code>require \"yaml\"</code>）",
@@ -55911,6 +56146,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "Time.now",
+          "l": "zeit",
           "de": "jetzt",
           "en": "now",
           "ja": "現在",
@@ -55918,31 +56154,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "adesso"
         },
         {
-          "c": "Time.new(2026, 9, 15, 8, 30)",
-          "de": "ein bestimmter Zeitpunkt",
-          "en": "a particular point in time",
-          "ja": "特定の時点",
-          "fr": "un instant précis",
-          "it": "un momento preciso"
-        },
-        {
-          "c": "t2 - t1",
-          "de": "Sekunden dazwischen, als Float (durch 3600: Stunden)",
-          "en": "seconds between, as a Float (divided by 3600: hours)",
-          "ja": "あいだの秒数をFloatで（3600でわると時間）",
-          "fr": "secondes d'écart, en Float (divisé par 3600 : heures)",
-          "it": "secondi di differenza, come Float (diviso per 3600: ore)"
-        },
-        {
-          "c": "t + 30 * 60",
-          "de": "30 Minuten später",
-          "en": "30 minutes later",
-          "ja": "30分後",
-          "fr": "30 minutes plus tard",
-          "it": "30 minuti dopo"
-        },
-        {
           "c": "t.strftime(\"%d.%m.%Y %H:%M\")",
+          "l": "zeit",
           "de": "Zeitpunkt als Text formatieren",
           "en": "format a point in time as text",
           "ja": "時点を文字列に整形",
@@ -55950,15 +56163,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "formattare un momento come testo"
         },
         {
-          "c": "Time.strptime(s, \"%Y-%m-%d %H:%M\")",
-          "de": "Text zu Zeitpunkt (<code>require \"time\"</code>)",
-          "en": "text to a point in time (<code>require \"time\"</code>)",
-          "ja": "文字列を時点に（<code>require \"time\"</code>）",
-          "fr": "texte en instant (<code>require \"time\"</code>)",
-          "it": "da testo a momento (<code>require \"time\"</code>)"
-        },
-        {
           "c": "Date.today   Date.new(2026, 9, 15)",
+          "l": "zeit",
           "de": "ein Kalendertag (<code>require \"date\"</code>)",
           "en": "a calendar day (<code>require \"date\"</code>)",
           "ja": "暦の上の1日（<code>require \"date\"</code>）",
@@ -55967,6 +56173,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "d + 1   (d2 - d1).to_i",
+          "l": "zeit",
           "de": "morgen / Tage dazwischen",
           "en": "tomorrow / days between",
           "ja": "明日／あいだの日数",
@@ -55975,11 +56182,48 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "d.saturday?   d.wday   d.cweek",
+          "l": "zeit",
           "de": "Samstag? / Wochentag als Zahl / Kalenderwoche",
           "en": "Saturday? / weekday as a number / calendar week",
           "ja": "土曜？／曜日の数／週番号",
           "fr": "samedi ? / jour de la semaine en nombre / numéro de semaine",
           "it": "sabato? / giorno della settimana come numero / settimana dell'anno"
+        },
+        {
+          "c": "Time.new(2026, 9, 15, 8, 30)",
+          "l": "tl-time",
+          "de": "ein bestimmter Zeitpunkt",
+          "en": "a particular point in time",
+          "ja": "特定の時点",
+          "fr": "un instant précis",
+          "it": "un momento preciso"
+        },
+        {
+          "c": "t2 - t1",
+          "l": "tl-time",
+          "de": "Sekunden dazwischen, als Float (durch 3600: Stunden)",
+          "en": "seconds between, as a Float (divided by 3600: hours)",
+          "ja": "あいだの秒数をFloatで（3600でわると時間）",
+          "fr": "secondes d'écart, en Float (divisé par 3600 : heures)",
+          "it": "secondi di differenza, come Float (diviso per 3600: ore)"
+        },
+        {
+          "c": "t + 30 * 60",
+          "l": "tl-time",
+          "de": "30 Minuten später",
+          "en": "30 minutes later",
+          "ja": "30分後",
+          "fr": "30 minutes plus tard",
+          "it": "30 minuti dopo"
+        },
+        {
+          "c": "Time.strptime(s, \"%Y-%m-%d %H:%M\")",
+          "l": "tl-time",
+          "de": "Text zu Zeitpunkt (<code>require \"time\"</code>)",
+          "en": "text to a point in time (<code>require \"time\"</code>)",
+          "ja": "文字列を時点に（<code>require \"time\"</code>）",
+          "fr": "texte en instant (<code>require \"time\"</code>)",
+          "it": "da testo a momento (<code>require \"time\"</code>)"
         }
       ]
     },
@@ -56019,6 +56263,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "/\\d+/",
+          "l": "regex",
           "de": "ein Muster: eine oder mehr Ziffern",
           "en": "a pattern: one or more digits",
           "ja": "パターン：1つ以上の数字",
@@ -56027,6 +56272,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "\\d  \\w  \\s  .",
+          "l": "regex",
           "de": "Ziffer, Wortzeichen, Leerraum, beliebiges Zeichen",
           "en": "digit, word character, whitespace, any character",
           "ja": "数字、単語の文字、空白、任意の1文字",
@@ -56035,6 +56281,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "+  *  ?  {2}",
+          "l": "regex",
           "de": "mindestens eins, beliebig viele, keins oder eins, genau zwei",
           "en": "one or more, any number, zero or one, exactly two",
           "ja": "1回以上、0回以上、0か1回、ちょうど2回",
@@ -56043,6 +56290,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "[aeiou]   [^0-9]   ^  $",
+          "l": "regex",
           "de": "eins aus der Gruppe, alles ausser, Zeilenanfang, Zeilenende",
           "en": "one of the group, anything but, start of line, end of line",
           "ja": "グループのどれか、それ以外、行頭、行末",
@@ -56051,6 +56299,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.match?(/fox/i)",
+          "l": "regex",
           "de": "passt das Muster? (<code>i</code>: Gross/klein egal)",
           "en": "does the pattern match? (<code>i</code>: ignore case)",
           "ja": "パターンに合う？（<code>i</code>で大文字・小文字を区別しない）",
@@ -56059,6 +56308,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "m = s.match(/(?<h>\\d+):(?<m>\\d+)/)",
+          "l": "regex",
           "de": "benannte Gruppen: danach <code>m[:h]</code> – <code>nil</code>, wenn nichts passt",
           "en": "named groups: then <code>m[:h]</code> – <code>nil</code> if nothing matches",
           "ja": "名前つきグループ：<code>m[:h]</code>で取り出す（合わなければ<code>nil</code>）",
@@ -56067,6 +56317,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.scan(/\\d+/)",
+          "l": "regex",
           "de": "alle Treffer → Array",
           "en": "all matches → an array",
           "ja": "すべての一致を配列に",
@@ -56075,6 +56326,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "s.gsub(/\\s+/, \" \")",
+          "l": "regex",
           "de": "per Muster ersetzen",
           "en": "replace by pattern",
           "ja": "パターンで置き換え",
@@ -56109,6 +56361,7 @@ window.LESSONS_JSON = JSON.stringify({
       "rows": [
         {
           "c": "case command\nin [\"add\", project, hours]\n  \"#{project}: #{hours}h\"\nin [\"report\"]\n  \"report\"\nelse\n  \"unknown\"\nend",
+          "l": "tl-pattern",
           "de": "die Form prüfen und zugleich zerlegen",
           "en": "check the shape and take it apart in one step",
           "ja": "形を調べて、同時に分解する",
@@ -56117,6 +56370,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "in { name: String => name }",
+          "l": "tl-pattern",
           "de": "Hash zerlegen und den Typ prüfen",
           "en": "take a hash apart and check the type",
           "ja": "ハッシュを分解して型を調べる",
@@ -56125,6 +56379,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "in [first, *rest]",
+          "l": "tl-pattern",
           "de": "das erste Element und den Rest",
           "en": "the first element and the rest",
           "ja": "最初の要素と残り",
@@ -56132,15 +56387,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "il primo elemento e il resto"
         },
         {
-          "c": "in Integer | Float",
-          "de": "eins von beidem",
-          "en": "either of the two",
-          "ja": "どちらか一方",
-          "fr": "l'un ou l'autre",
-          "it": "l'uno o l'altro"
-        },
-        {
           "c": "in { hours: } if hours > 0",
+          "l": "tl-pattern",
           "de": "mit Bedingung (Guard)",
           "en": "with a condition (guard)",
           "ja": "条件つき（ガード）",
@@ -56149,11 +56397,20 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "data => { name: }",
+          "l": "tl-pattern",
           "de": "zerlegende Zuweisung ausserhalb von <code>case</code>",
           "en": "deconstructing assignment outside <code>case</code>",
           "ja": "<code>case</code>の外での分解代入",
           "fr": "affectation par décomposition en dehors de <code>case</code>",
           "it": "assegnazione con scomposizione fuori da <code>case</code>"
+        },
+        {
+          "c": "in Integer | Float",
+          "de": "eins von beidem",
+          "en": "either of the two",
+          "ja": "どちらか一方",
+          "fr": "l'un ou l'autre",
+          "it": "l'uno o l'altro"
         }
       ]
     },
@@ -56204,7 +56461,17 @@ window.LESSONS_JSON = JSON.stringify({
       ],
       "rows": [
         {
+          "c": "irb",
+          "l": "irb",
+          "de": "interaktives Ruby im Terminal (<code>_</code>: letztes Ergebnis)",
+          "en": "interactive Ruby in the terminal (<code>_</code>: the last result)",
+          "ja": "ターミナルで対話的にRuby（<code>_</code>は直前の結果）",
+          "fr": "Ruby interactif dans le terminal (<code>_</code> : le dernier résultat)",
+          "it": "Ruby interattivo nel terminale (<code>_</code>: l'ultimo risultato)"
+        },
+        {
           "c": "obj.methods.grep(/case/)",
+          "l": "doku",
           "de": "Methoden eines Objekts suchen",
           "en": "search an object's methods",
           "ja": "オブジェクトのメソッドを探す",
@@ -56213,6 +56480,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "obj.method(:map).owner",
+          "l": "doku",
           "de": "wer definiert die Methode? – die richtige Doku-Seite",
           "en": "who defines the method? – the right page of the docs",
           "ja": "メソッドを定義しているのは？ 見るべきドキュメントのページ",
@@ -56221,6 +56489,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "obj.respond_to?(:upcase)",
+          "l": "doku",
           "de": "kennt das Objekt die Methode?",
           "en": "does the object know the method?",
           "ja": "そのメソッドを知っている？",
@@ -56229,6 +56498,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "ri String#center",
+          "l": "doku",
           "de": "Doku im Terminal (in IRB: <code>show_doc String#center</code>)",
           "en": "docs in the terminal (in IRB: <code>show_doc String#center</code>)",
           "ja": "ターミナルでドキュメント（IRBでは<code>show_doc String#center</code>）",
@@ -56236,23 +56506,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "documentazione nel terminale (in IRB: <code>show_doc String#center</code>)"
         },
         {
-          "c": "irb",
-          "de": "interaktives Ruby im Terminal (<code>_</code>: letztes Ergebnis)",
-          "en": "interactive Ruby in the terminal (<code>_</code>: the last result)",
-          "ja": "ターミナルで対話的にRuby（<code>_</code>は直前の結果）",
-          "fr": "Ruby interactif dans le terminal (<code>_</code> : le dernier résultat)",
-          "it": "Ruby interattivo nel terminale (<code>_</code>: l'ultimo risultato)"
-        },
-        {
-          "c": "ruby main.rb",
-          "de": "ein Programm starten",
-          "en": "run a program",
-          "ja": "プログラムを実行",
-          "fr": "exécuter un programme",
-          "it": "eseguire un programma"
-        },
-        {
           "c": "gem install chunky_png",
+          "l": "gems",
           "de": "eine Gem installieren – hier im Kurs: <code>install_gem \"chunky_png\"</code>",
           "en": "install a gem – here in the course: <code>install_gem \"chunky_png\"</code>",
           "ja": "gemをインストール（この講座では<code>install_gem \"chunky_png\"</code>）",
@@ -56261,6 +56516,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "require \"json\"",
+          "l": "gems",
           "de": "eine Gem oder Bibliothek laden",
           "en": "load a gem or library",
           "ja": "gemやライブラリを読み込む",
@@ -56268,15 +56524,8 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "caricare una gem o una libreria"
         },
         {
-          "c": "require_relative \"helper\"",
-          "de": "eine eigene Datei laden, relativ zur aktuellen",
-          "en": "load a file of your own, relative to the current one",
-          "ja": "自分のファイルを、今のファイルからの相対パスで読み込む",
-          "fr": "charger un de vos fichiers, relatif au fichier courant",
-          "it": "caricare un tuo file, relativo a quello corrente"
-        },
-        {
           "c": "bundle install",
+          "l": "gems",
           "de": "alle Gems aus dem <code>Gemfile</code> holen",
           "en": "fetch all gems from the <code>Gemfile</code>",
           "ja": "<code>Gemfile</code>のgemをすべて入れる",
@@ -56284,7 +56533,26 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "scaricare tutte le gem del <code>Gemfile</code>"
         },
         {
+          "c": "ruby main.rb",
+          "l": "tl-minitest",
+          "de": "ein Programm starten",
+          "en": "run a program",
+          "ja": "プログラムを実行",
+          "fr": "exécuter un programme",
+          "it": "eseguire un programma"
+        },
+        {
+          "c": "require_relative \"helper\"",
+          "l": "tl-minitest",
+          "de": "eine eigene Datei laden, relativ zur aktuellen",
+          "en": "load a file of your own, relative to the current one",
+          "ja": "自分のファイルを、今のファイルからの相対パスで読み込む",
+          "fr": "charger un de vos fichiers, relatif au fichier courant",
+          "it": "caricare un tuo file, relativo a quello corrente"
+        },
+        {
           "c": "assert_equal 4, 2 + 2",
+          "l": "tl-minitest",
           "de": "Minitest: erwartet, tatsächlich",
           "en": "Minitest: expected, actual",
           "ja": "Minitest：期待値、実際の値",
@@ -56293,6 +56561,7 @@ window.LESSONS_JSON = JSON.stringify({
         },
         {
           "c": "binding.irb",
+          "l": "tl-quality",
           "de": "ein Programm anhalten und hineinschauen (auf deinem Rechner)",
           "en": "pause a program and look inside (on your machine)",
           "ja": "プログラムを止めて中をのぞく（自分のコンピューターで）",
