@@ -340,12 +340,16 @@ LIST_WRONG = {
     nach_laenge = ["Ei", "Brot", "Speck", "Kaffee", "Honigbrot"]   # map
   RUBY
   # 55 typed in; clamped once at the end (100) instead of after every step
-  "reduce" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+  "reduce" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
     events = [30, 40, -90, 20, 25]
     energy = 55   # reduce, clamp
   RUBY
     events = [30, 40, -90, 20, 25]
     energy = 55 #{}.reduce
+  RUBY
+    events = [30, 40, -90, 20, 25]
+    energy = 55
+    ".reduce"
   RUBY
     ereignisse = [30, 40, -90, 20, 25]
     energie = 55   # reduce, clamp
@@ -4916,7 +4920,12 @@ MORE_SOLUTIONS = {
     RUBY
   },
   "regex#bonus" => {
-    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
+      pairs = report.scan(/(\w+): (\d+)/)
+      total = pairs.sum { |name, number| number.to_i }
+      puts 'total = 22'
+    RUBY
       report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
       pairs = []
       report.gsub(/(\w+): (\d+)/) { pairs << [$1, $2]; "" }
