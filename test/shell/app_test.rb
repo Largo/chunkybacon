@@ -67,6 +67,7 @@ class AppTest < Minitest::Test
     fire("chunky:kernel-ready")
     assert status.props["hidden"]
     refute_includes doc.js_get("body").attrs["class"].to_s, "kernel-loading"
+    refute_includes doc.js_get("body").attrs["class"].to_s, "kernel-failed"
   end
 
   def test_a_kernel_that_never_comes_says_so_and_frees_the_cells
@@ -77,6 +78,7 @@ class AppTest < Minitest::Test
     assert_includes status.text, "nicht geladen"
     assert_includes status.attrs["class"], "is-failed"
     refute_includes doc.js_get("body").attrs["class"].to_s, "kernel-loading"
+    assert_includes doc.js_get("body").attrs["class"].to_s, "kernel-failed", "the status keeps the subtitle's place"
     refute_includes cell(1).attrs["class"], "running"
     refute run_button(1).props["disabled"]
     assert_equal "fail", bubble_state

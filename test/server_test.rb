@@ -3,6 +3,7 @@
 #   ruby test/server_test.rb   (or, with the server's Gemfile: cd server && bundle exec ruby ../test/server_test.rb)
 require "minitest/autorun"
 require "json"
+require "cgi"
 require "rack"
 require_relative "../server/app"
 
@@ -125,6 +126,13 @@ class ServerTest < Minitest::Test
       assert_includes starts, first, "#{id} starts a section"
       size = (starts.find { |i| i > first } || IDS.size) - first
       assert_equal size, count.to_i, "the card for #{id}"
+    end
+    # ... and under the section's own name, in every language (the Italian
+    # card for the last one said "Esperti", the course "Esperto")
+    names = html.scan(%r{<a class="card (?:main|lab) link" href="learn#([^"]+)">.*?<h3>(.*?)</h3>}m).to_h
+    starts.each do |i|
+      card = names.fetch(IDS[i]).scan(%r{<span data-l="(\w+)">(.*?)</span>}).to_h { |lang, name| [lang, CGI.unescapeHTML(name)] }
+      assert_equal lessons[i]["section"], card, "the card for #{IDS[i]}"
     end
   end
 

@@ -294,11 +294,21 @@ module ChunkyShell
       later(@s.loadProgressFile(file)) do |result|
         @message = if result.ok
                      [t(result.value ? "fileLoaded" : "fileUnchanged"), "ok"]
+                   elsif storage_full?(result)
+                     # part of it may be in (storage.js, applyEntries)
+                     [t("fileFull"), "error"]
                    else
                      [t("fileInvalid"), "error"]
                    end
         render_dialog
       end
+    end
+
+    # localStorage took no more: QuotaExceededError, in Firefox
+    # NS_ERROR_DOM_QUOTA_REACHED
+    def storage_full?(result)
+      name = result.name.to_s.downcase
+      name.include?("quota")
     end
 
     def render_dialog

@@ -8,8 +8,10 @@
 import { chromium } from './playwright.mjs';
 import { readFileSync } from 'node:fs';
 
-const BASE = process.env.BASE || 'http://127.0.0.1:8011/';
-// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the course:
+// BASE is the site, whose "/" is the landing page (HANDOVER §7c); the test
+// opens the course below it, "learn" - also when BASE comes without its
+// last slash (http://host/kurs would lose "kurs" as a relative URL's base)
+const BASE = (process.env.BASE || 'http://127.0.0.1:8011/').replace(/\/$/, '') + '/';
 const COURSE = new URL('learn', BASE).href;
 const browser = await chromium.launch();
 
@@ -270,10 +272,120 @@ await c.evaluate(async () => {
 await c.waitForTimeout(1000);
 check('a file added in another program shows up', (await c.textContent('#wsFiles')).includes('extern.rb'));
 
+// ---------- 3a. a save that fails ----------
+// The folder is the origin-private file system, which does not fill up or
+// lose its permission on demand: the failures are put into the browser's
+// own File System API (a write that rejects as a full disk does, a file
+// that cannot be read). What is tested is what storage.js and the dialog
+// do with them - on a real stream, with its real swap file.
+const folderNames = () => c.evaluate(async () => {
+  const names = [];
+  const walk = async (dir, prefix) => {
+    for await (const [name, handle] of dir.entries()) {
+      names.push(prefix + name);
+      if (handle.kind === 'directory') await walk(handle, prefix + name + '/');
+    }
+  };
+  await walk(await (await navigator.storage.getDirectory()).getDirectoryHandle('kurs'), '');
+  return names;
+});
+const dialogError = async () => {
+  await c.click('#progressBtn');
+  const text = await c.evaluate(() => (document.querySelector('#progressDialog .pd-error') || {}).textContent || '');
+  await c.keyboard.press('Escape');
+  return text;
+};
+check('before: no error in the dialog', (await dialogError()) === '' && (await c.evaluate(() => window.ChunkyStorage.error())) === null);
+
+// a full disk: the stream is open (its .crswap lies beside the file), the write rejects
+await c.evaluate(() => {
+  const write = FileSystemWritableFileStream.prototype.write;
+  window.__swapSeen = [];
+  window.__restoreWrite = () => { FileSystemWritableFileStream.prototype.write = write; };
+  FileSystemWritableFileStream.prototype.write = async function () {
+    const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('kurs');
+    for await (const [name] of dir.entries()) if (/\.crswap$/.test(name)) window.__swapSeen.push(name);
+    throw new DOMException('The disk is full (test)', 'QuotaExceededError');
+  };
+});
+await c.evaluate(() => window.ChunkyStorage.files.write('voll.rb', 'puts :voll'));
+check('a write that fails is an error the page knows', (await c.evaluate(() => window.ChunkyStorage.error() || '')).includes('disk is full'));
+check('... the header asks for attention, the folder no longer counts as saved',
+  await c.evaluate(() => { const b = document.getElementById('progressBtn').classList; return b.contains('needs-attention') && !b.contains('is-connected'); }));
+check('... and the dialog says that saving to the folder failed, with the reason',
+  /Speichern im Ordner fehlgeschlagen: .*disk is full/.test(await dialogError()));
+check('the browser had a swap file beside the file while it was written',
+  (await c.evaluate(() => window.__swapSeen)).includes('voll.rb.crswap'));
+check('the failed write leaves no .crswap behind', !(await folderNames()).some(name => /\.crswap$/.test(name)));
+// the progress file's own save fails the same way
+await c.evaluate(() => { window.__swapSeen = []; return window.ChunkyStorage.saveNow(); });
+check('a failed save of the progress file: an error, no .crswap, the old file intact',
+  (await c.evaluate(() => window.ChunkyStorage.error() || '')).includes('disk is full') &&
+  (await c.evaluate(() => window.__swapSeen)).includes('chunkybacon-progress.json.crswap') &&
+  !(await folderNames()).some(name => /\.crswap$/.test(name)) &&
+  JSON.parse(await readFolder('chunkybacon-progress.json')).format === 'chunkybacon-progress');
+await c.evaluate(() => { window.__restoreWrite(); return window.ChunkyStorage.saveNow(); });
+check('the next save that works clears the error', (await c.evaluate(() => window.ChunkyStorage.error())) === null &&
+  (await dialogError()) === '' && (await c.getAttribute('#progressBtn', 'class')).includes('is-connected'));
+
+// a progress file in the folder that cannot be read: an error, and the file
+// is not written over with what this browser has
+const before = await readFolder('chunkybacon-progress.json');
+await c.evaluate(() => {
+  const getFile = FileSystemFileHandle.prototype.getFile;
+  window.__restoreGetFile = () => { FileSystemFileHandle.prototype.getFile = getFile; };
+  FileSystemFileHandle.prototype.getFile = function () {
+    return this.name === window.ChunkyStorage.PROGRESS_FILE
+      ? Promise.reject(new DOMException('The file could not be read (test)', 'NotReadableError'))
+      : getFile.call(this);
+  };
+  localStorage.setItem('chunky_current', 'rechnen');   // something new to save
+  return window.ChunkyStorage.saveNow();
+});
+const unreadable = await c.evaluate(() => window.ChunkyStorage.error() || '');
+await c.evaluate(() => window.__restoreGetFile());
+check('a progress file that cannot be read is an error in the dialog',
+  unreadable.includes('could not be read') && /Speichern im Ordner fehlgeschlagen: .*could not be read/.test(await dialogError()));
+check('... and it is not written over', (await readFolder('chunkybacon-progress.json')) === before);
+await c.evaluate(() => window.ChunkyStorage.saveNow());
+check('readable again: saved, the error is gone', (await c.evaluate(() => window.ChunkyStorage.error())) === null &&
+  JSON.parse(await readFolder('chunkybacon-progress.json')).entries.chunky_current.v === 'rechnen');
+
 await c.click('#progressBtn');
 await c.click('#progressDialog >> text=Ordner trennen');
 await c.waitForSelector('#progressDialog >> text=Ordner wählen');
 check('the folder can be disconnected', (await c.evaluate(() => window.ChunkyStorage.state())) === 'none');
+
+// ---------- 4. a progress file that fills the browser's storage partway ----------
+// A real QuotaExceededError: Chromium gives localStorage about 5 MB, the
+// file's second entry alone is 6 MB. What came before it is in and shows;
+// the message is about the storage, not "this is no progress file".
+{
+  const ctxD = await browser.newContext({ locale: 'de-DE' });
+  const d = await open(ctxD);
+  const now = Date.now();
+  const tooBig = JSON.stringify({ format: 'chunkybacon-progress', version: 1, saved: new Date().toISOString(), entries: {
+    chunky_done: { v: '["hallo"]', t: now },
+    'chunky_file:klein.txt': { v: 'Speck!', t: now },
+    'chunky_file:riesig.txt': { v: 'x'.repeat(6 * 1024 * 1024), t: now },
+    'chunky_file:danach.txt': { v: 'zu spät', t: now },
+  } });
+  check('a fresh browser: lesson 1 is not done', !(await isDone(d, 'hallo')));
+  const said = await load(d, tooBig, 'error');
+  check('a file too big for the storage says that the storage is full', said.includes('Speicher dieses Browsers ist voll') && !said.includes('keine Fortschrittsdatei'));
+  check('what was loaded before the storage was full is kept: the finished lesson shows',
+    await isDone(d, 'hallo'));
+  check('... and the small file is in the workshop', (await d.evaluate(() => window.ChunkyStorage.files.read('klein.txt'))) === 'Speck!');
+  check('the entry that did not fit is not there', (await d.evaluate(() => window.ChunkyStorage.files.read('riesig.txt'))) === null);
+  await d.reload({ waitUntil: 'domcontentloaded' });
+  await d.waitForSelector('#app', { state: 'visible', timeout: 120000 });
+  await d.waitForSelector('#lessonNav a[data-id="hallo"]', { state: 'attached', timeout: 30000 });
+  check('it is still there after a reload', await isDone(d, 'hallo'));
+  // the file's times were kept for what got in: the same file again brings
+  // nothing new for those entries, and fails at the same place
+  check('loading it again fails the same way', (await load(d, tooBig, 'error')).includes('Speicher dieses Browsers ist voll') && await isDone(d, 'hallo'));
+  await ctxD.close();
+}
 
 await browser.close();
 console.log(failures === 0 ? 'ALL PROGRESS TESTS OK' : `${failures} FAILURES`);

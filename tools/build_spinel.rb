@@ -741,6 +741,16 @@ module BuildSpinel
     dir && %w[spinel.wasm fluxpinel.wasm].all? { |name| File.exist?(File.join(dir, name)) } ? manifest["stamp"] : nil
   end
 
+  # What --check says. A checkout without a build is not a stale one: the
+  # build is not in git (.gitignore), so a fresh clone and CI have none
+  # until this tool has run there - the stamp cannot be compared at all.
+  def check_line(have, want)
+    return "current html/assets/spinel (#{want})" if have == want
+    return "MISSING html/assets/spinel: no build here (it is not in git; the deploy builds it): run ruby tools/build_spinel.rb" unless have
+
+    "STALE   html/assets/spinel: built for #{have}, the pins and the tools now say #{want}: run ruby tools/build_spinel.rb"
+  end
+
   # html/assets/spinel/<stamp>/ holds a build, manifest.json beside it names
   # the current one. nginx lets browsers cache the .wasm and .tar files as
   # they like and revalidates only .js and .json (nginx/default.conf), so a
@@ -807,7 +817,7 @@ module BuildSpinel
     want = stamp(pins)
     have = current_stamp
     if argv.include?("--check")
-      puts have == want ? "current html/assets/spinel (#{want})" : "STALE   html/assets/spinel: run ruby tools/build_spinel.rb"
+      puts check_line(have, want)
       exit(have == want ? 0 : 1)
     end
     if have == want && !argv.include?("--force")

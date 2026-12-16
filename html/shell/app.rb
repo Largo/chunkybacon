@@ -621,7 +621,9 @@ module ChunkyShell
       status.textContent = @kernel_failed ? kernel_failed_text : ui.loading
       status.hidden = @kernel_ready
       status.classList.toggle("is-failed", @kernel_failed)
+      # while either is on, the status stands where the subtitle was (app.css)
       JSG.d.body.classList.toggle("kernel-loading", !@kernel_ready && !@kernel_failed)
+      JSG.d.body.classList.toggle("kernel-failed", !@kernel_ready && !!@kernel_failed)
     end
 
     # what the header and the bubble say when CRuby never came up (shell/bridge.js)

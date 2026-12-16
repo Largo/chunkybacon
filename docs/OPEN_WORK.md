@@ -4,7 +4,7 @@ What is unfinished, what state it is in, and where the context for it lives.
 `docs/HANDOVER.md` explains how everything works; this file lists what is in
 flight. Keep it short and current: tick items off, delete finished sections.
 
-Last updated 2026-12-14.
+Last updated 2026-12-16.
 
 ## Where the context is defined
 
@@ -180,17 +180,33 @@ Last updated 2026-12-14.
   before the re-run fails it (1 run in 2 on 2026-10-08; it passed on the
   next). Pause the game first, or compare after the re-run settles.
 
-- Layout shifts left after 2026-12-14 (HANDOVER §7c, the fallback fonts):
-  the fallbacks' measures are for Arial / Liberation Sans and Menlo /
-  DejaVu Sans Mono and were measured in Chromium on Linux only - Android
-  has none of these fonts (a Roboto fallback would need its own numbers,
-  measured on a device), and no real phone was tried. With the fallbacks
-  about 1.5% of a lesson's paragraphs still break anew at the swap (the
-  English `hallo` at 390 px: CLS 0.17, before 0.32). On a wide window the
-  course's masthead loses a line when `#kernelStatus` goes away (CLS about
-  0.012 at 1280 px, 0.027 at 820 px - the same cause, and the same before
-  the fonts were touched; at 390 px nothing moves, CLS 0).
-  `test/phone_a11y_test.mjs` is not in CI (no browser test is).
+- Layout shifts, after 2026-12-16 (HANDOVER §7c): the course preloads its
+  first fonts and the shell waits for them (at most 1.5 s), and the "Loading
+  Ruby" line no longer changes the masthead's height - the English `hallo`
+  at 390 px with fonts 1.5 s late 0.17 -> 0.0009, a wide window 0.012-0.023
+  -> 0 (`test/phone_a11y_test.mjs`); a review the same day added the
+  italic face to both and the one-line status where the masthead has no
+  subtitle (521-670 px, 822-934 px with the index open). Left:
+  - a font more than 1.5 s later than the shell still swaps in and can
+    break a paragraph anew (about 1.3% of them with the Arial fallback; the
+    `size-adjust` cannot do better, tried at 98.2 / 98.5 / 98.8%);
+  - the fallback on Roboto for Android has numbers from the Roboto font
+    files in Chromium on Linux, **not from a device**: try it on a real
+    Android phone (does `local("Roboto Bold")` match there? what does the
+    first paint look like?), and measure Android's monospace font for the
+    code fallback, which has none;
+  - no real phone was tried at all (iOS has Arial, so the first fallback
+    should hold there);
+  - the landing page's fonts are preloaded but not waited for.
+- `tools/build_spinel.rb --check` (and the `--check` of `vendor_ironruby`,
+  `vendor_jruby`, `vendor_jruby_swing`, `vendor_truffleruby`) fails in every
+  fresh checkout: `html/assets/spinel/` is built on deploy and gitignored
+  (HANDOVER §6n), so there is nothing to compare with - checked 2026-12-16
+  in a clean worktree of `main`, which said the same. Not a stale pin. The
+  spinel check now says `MISSING` for that case and `STALE` (with both
+  stamps) only when a build is there and the pins or the tools moved on.
+  To get it current locally: `ruby tools/build_spinel.rb` (network, a few
+  minutes, about 4 GB of memory) - not done here.
 - A re-run of a cell with `DB = Sequel.sqlite` reassigns a constant; the
   cell shows only its result (`=> [:eintraege]`), no warning (checked
   2026-10-05). The file step uses a local variable.
@@ -212,8 +228,25 @@ Last updated 2026-12-14.
   - the linter's findings depend on the prism it runs on (6 warnings on
     prism 0.19, 11 on 1.9.0) and it does not say which it has; it could
     refuse a prism older than the one its tests expect;
-  - no browser test runs in CI (they need Chromium, a dev server and, for
-    several lessons, runtimes the deploy host builds);
+  - no browser test runs in CI (looked at again 2026-12-16: the workflow
+    has no Node packages and no browser). `jump_test`, `phone_a11y_test`,
+    `progress_test` and `language_test` need only what is in git (ruby.wasm
+    and PicoRuby are), so a job for them would take: a pinned Playwright
+    (there is no `package.json`; `npm install --no-save playwright@<the
+    version the tests were run with, 1.63.0 on 2026-12-16>` in the
+    checkout's root, which `test/playwright.mjs` finds as the package
+    `playwright`), `npx playwright install --with-deps chromium` (a 150 MB
+    download per run unless `~/.cache/ms-playwright` is cached by version),
+    `ruby tools/dev_server.rb &` with a wait for port 8011, then the four
+    tests - 2.5 minutes here on 4 cores (jump 21 s, phone_a11y 66 s,
+    progress 36 s, language 14 s), unknown on a GitHub runner. Not added:
+    nobody has run them there, the two CLS checks and the waits of
+    `phone_a11y_test` are timing-dependent (they hold requests back for
+    1 s and read layout shifts), and `browser_test`'s Snake check is
+    known to be flaky. A first step would be a `workflow_dispatch` job
+    that is allowed to fail, to see how stable they are on a runner;
+    `browser_test` (5 min) and the lessons on runtimes the deploy host
+    builds stay out;
   - the harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
     `friendly_errors_*.rb`) are not in it: not tried for CI yet;
   - CI is on Ruby 3.3, the host on 4.0 (`docker-compose.yml`): a second

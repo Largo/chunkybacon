@@ -19,9 +19,9 @@
   --bacon: #bd2d00;
   --focus: #2f6db5;
 
-  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Atkinson Hyperlegible Next Fallback Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", ui-monospace, "Cascadia Code", Menlo, monospace;
-  --font-display: "Outfit", "Outfit Fallback", "Avenir Next", "Futura", system-ui, sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", "Outfit Fallback Roboto", "Avenir Next", "Futura", system-ui, sans-serif;
   --page: 66rem;
 }
 
@@ -33,9 +33,9 @@ html:not([lang="it"]) [data-l="it"] { display: none !important; }
 
 /* Japanese: the same font stacks as assets/app.css */
 :root:lang(ja) {
-  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Atkinson Hyperlegible Next Fallback Roboto", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
   --font-code: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", "BIZ UDGothic", "Osaka-Mono", "MS Gothic", "Noto Sans Mono CJK JP", ui-monospace, monospace;
-  --font-display: "Outfit", "Outfit Fallback", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", "Outfit Fallback Roboto", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
 }
 
 * { box-sizing: border-box; }
