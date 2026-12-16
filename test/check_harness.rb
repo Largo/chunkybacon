@@ -312,7 +312,7 @@ BROWSER_ONLY = %w[pycall sympy numpy matplotlib sklearn sequel erb activerecord 
 # the Rumale exercise's picture of a seven (its starter defines it too)
 RUMALE_SEVEN = "PIC = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\n"
 
-# Lessons iteratoren to regex: the answer typed in instead of worked out
+# Lessons iteratoren to geheimschrift: the answer typed in instead of worked out
 # (a comment that names the method does not make it one), and answers that
 # miss the task's point. Each stands in English and in German; the other
 # language's names do not exist in a lesson, so there it fails anyway.
@@ -485,7 +485,7 @@ LIST_WRONG = {
     zeiten = notizen.join(" ").scan(/\d\d:\d\d/)
     speck_tage = notizen.count { |notiz| notiz.match?(/speck/) }
   RUBY
-  "regex#bonus" => [<<~'RUBY', <<~'RUBY']
+  "regex#bonus" => [<<~'RUBY', <<~'RUBY'],
     report = "Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips"
     pairs = [["Chunky", "3"], ["Kaz", "12"], ["Isi", "7"]]   # scan
     total = 22
@@ -493,6 +493,207 @@ LIST_WRONG = {
     bericht = "Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen"
     paare = [["Chunky", "3"], ["Kaz", "12"], ["Isi", "7"]]   # scan
     gesamt = 22
+  RUBY
+  # Lessons formatieren to geheimschrift. Typed in (a comment names the
+  # method); without the two decimals; with a line break at the end
+  "formatieren" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    list = "Bacon        4.50\nBread        2.00\nHoney        6.80"   # ljust, format
+  RUBY
+    einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+    zettel = "Speck        4.50\nBrot         2.00\nHonig        6.80"   # ljust, format
+  RUBY
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    list = shopping.map { |item, price| item.ljust(10) + price.to_s.rjust(7) }.join("\n")
+  RUBY
+    einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+    zettel = einkauf.map { |artikel, preis| artikel.ljust(10) + format("%7.2f", preis) + "\n" }.join
+  RUBY
+  "formatieren#bonus" => [<<~'RUBY', <<~'RUBY'],
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    table = "Item         Price\n------------------\nBacon         4.50\nBread         2.00\nHoney         6.80"   # ljust
+  RUBY
+    einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+    tabelle = "Artikel      Preis\n------------------\nSpeck         4.50\nBrot          2.00\nHonig         6.80"   # ljust
+  RUBY
+  # the sizes typed in; reversed by code points (the flag falls apart)
+  "unicode" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    sizes = [[8, 7, 7], [9, 3, 3], [14, 4, 3], [14, 8, 7], [18, 5, 1]]   # bytesize, length, grapheme_clusters
+    backwards = posts.map { |post| post.grapheme_clusters.reverse.join }
+  RUBY
+    nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    groessen = [[8, 7, 7], [9, 3, 3], [14, 4, 3], [14, 8, 7], [18, 5, 1]]   # bytesize, length, grapheme_clusters
+    rueckwaerts = nachrichten.map { |text| text.grapheme_clusters.reverse.join }
+  RUBY
+    posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    sizes = posts.map { |post| [post.bytesize, post.length, post.grapheme_clusters.length] }
+    backwards = posts.map { |post| post.reverse }
+  RUBY
+    nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    groessen = nachrichten.map { |text| [text.bytesize, text.length, text.grapheme_clusters.length] }
+    rueckwaerts = nachrichten.map { |text| text.reverse }
+  RUBY
+  # typed in (the same slugs but one in both languages), as an array and with %w
+  "unicode#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    slugs = ["creme-brulee", "cafe-au-lait", "eclair", "crepe-with-bacon", "jalapeno-pizza"]   # unicode_normalize
+  RUBY
+    slugs = ["creme-brulee", "cafe-au-lait", "eclair", "crepe-mit-speck", "jalapeno-pizza"]   # unicode_normalize
+  RUBY
+    slugs = %w[creme-brulee cafe-au-lait eclair crepe-with-bacon jalapeno-pizza]
+  RUBY
+    slugs = %w[creme-brulee cafe-au-lait eclair crepe-mit-speck jalapeno-pizza]
+  RUBY
+  # the weekday typed in; the number of days typed in; days as a fraction
+  "zeit" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    require "date"
+    release = Date.new(1995, 12, 21)
+    weekday = "Thursday"   # strftime
+    days_until = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).to_i
+  RUBY
+    require "date"
+    veroeffentlicht = Date.new(1995, 12, 21)
+    wochentag = "Donnerstag"   # wday
+    tage_bis = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).to_i
+  RUBY
+    require "date"
+    release = Date.new(1995, 12, 21)
+    weekday = release.strftime("%A")
+    days_until = 52   # Date.new(2026, 12, 24) - Date.new(2026, 11, 2)
+  RUBY
+    require "date"
+    veroeffentlicht = Date.new(1995, 12, 21)
+    wochentag = %w[Sonntag Montag Dienstag Mittwoch Donnerstag Freitag Samstag][veroeffentlicht.wday]
+    tage_bis = 52   # Date.new(2026, 12, 24) - Date.new(2026, 11, 2)
+  RUBY
+    require "date"
+    release = Date.new(1995, 12, 21)
+    weekday = release.strftime("%A")
+    days_until = Date.new(2026, 12, 24) - Date.new(2026, 11, 2)
+  RUBY
+    require "date"
+    veroeffentlicht = Date.new(1995, 12, 21)
+    wochentag = %w[Sonntag Montag Dienstag Mittwoch Donnerstag Freitag Samstag][veroeffentlicht.wday]
+    tage_bis = Date.new(2026, 12, 24) - Date.new(2026, 11, 2)
+  RUBY
+  "zeit#bonus" => [<<~'RUBY', <<~'RUBY'],
+    require "date"
+    unlucky = [2, 3, 11]   # friday?
+  RUBY
+    require "date"
+    pechmonate = [ 2,3,11 ]   # friday?
+  RUBY
+  # one answer for every number; added instead of multiplied
+  "methoden" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def square(number)
+      81
+    end
+    square(9)
+  RUBY
+    def quadrat(zahl)
+      81
+    end
+    quadrat(9)
+  RUBY
+    def square(number)
+      number + number
+    end
+    square(9)
+  RUBY
+    def quadrat(zahl)
+      zahl + zahl
+    end
+    quadrat(9)
+  RUBY
+  # at 18 it is still afternoon
+  "methoden#bonus" => [<<~'RUBY', <<~'RUBY'],
+    def greeting_for(name, hour = 12)
+      if hour < 12
+        "Good morning, #{name}!"
+      elsif hour <= 18
+        "Good afternoon, #{name}!"
+      else
+        "Good evening, #{name}!"
+      end
+    end
+  RUBY
+    def tagesgruss(name, stunde = 12)
+      if stunde < 12
+        "Guten Morgen, #{name}!"
+      elsif stunde <= 18
+        "Guten Tag, #{name}!"
+      else
+        "Guten Abend, #{name}!"
+      end
+    end
+  RUBY
+  # counted from 0; the range returned instead of the results
+  "bloecke" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def repeat(n)
+      (0...n).map { |i| yield(i) }
+    end
+  RUBY
+    def wiederhole(n)
+      (0...n).map { |i| yield(i) }
+    end
+  RUBY
+    def repeat(n)
+      (1..n).each { |i| yield(i) }
+    end
+  RUBY
+    def wiederhole(n)
+      (1..n).each { |i| yield(i) }
+    end
+  RUBY
+  # "without select" is the bonus's point: select, and its other name
+  "bloecke#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def sift(list)
+      return list unless block_given?
+
+      list.select { |x| yield(x) }
+    end
+  RUBY
+    def aussieben(liste)
+      return liste unless block_given?
+
+      liste.select { |x| yield(x) }
+    end
+  RUBY
+    def sift(list, &block)
+      block ? list.find_all(&block) : list
+    end
+  RUBY
+    def aussieben(liste, &block)
+      block ? liste.find_all(&block) : liste
+    end
+  RUBY
+  # no wrap at z, and the comma shifted too
+  "geheimschrift" => [<<~'RUBY', <<~'RUBY'],
+    def caesar(text, key)
+      text.chars.map { |c| (c.ord + key).chr }.join
+    end
+  RUBY
+    def caesar(text, schluessel)
+      text.chars.map { |z| (z.ord + schluessel).chr }.join
+    end
+  RUBY
+  # the key typed in; the message typed in
+  "geheimschrift#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY']
+    intercepted = "esp qzi pled mlnzy"
+    key = 11   # find
+    plain = intercepted.chars.map { |c| shift_letter(c, -key) }.join
+  RUBY
+    abgefangen = "opc qfnsd tdde dapnv"
+    schluessel = 11   # find
+    klartext = abgefangen.chars.map { |z| verschieben(z, -schluessel) }.join
+  RUBY
+    intercepted = "esp qzi pled mlnzy"
+    key = (1..25).find { |k| intercepted.chars.map { |c| shift_letter(c, -k) }.join.include?("bacon") }
+    plain = "the fox eats bacon"
+  RUBY
+    abgefangen = "opc qfnsd tdde dapnv"
+    schluessel = (1..25).find { |s| abgefangen.chars.map { |z| verschieben(z, -s) }.join.include?("speck") }
+    klartext = "der fuchs isst speck"
   RUBY
 }.freeze
 
@@ -502,7 +703,18 @@ LIST_WRONG = {
 WRONG = {
   "schleifen" => [%(steps = "Chunky Bacon!\\n" * 5\nputs steps), %(roadmap = "Chunky Bacon!\\n" * 5\nputs roadmap),
                   %(# 5.times do\nputs "Chunky Bacon!\\n" * 5), %(puts "Chunky Bacon!\\n" * 5 # for breakfast),
-                  %(note = "5.times do"\nputs "Chunky Bacon!\\n" * 5)],
+                  %(note = "5.times do"\nputs "Chunky Bacon!\\n" * 5),
+                  # "exactly five times": four or six are not five
+                  %(6.times { puts "Chunky Bacon!" }), %(4.times { puts "Chunky Bacon!" }), %(7.times.map { "Chunky Bacon!" })],
+  # the strings bonus: values typed in (the en starter's comment says "reversed", a string may say
+  # ".reverse"), in the German names and in the English ones
+  "strings#bonus" => [%(word = "Racecar"\nbackwards = "racecaR"   # the word reversed\npalindrome = true\nlength = 7),
+                      %(word = "Racecar"\nnote = ".reverse"\nbackwards = "racecaR"\npalindrome = true\nlength = 7),
+                      %(word = "Racecar"\nbackwards = word.reverse\npalindrome = true\nlength = word.length),
+                      %(word = "Racecar"\nbackwards = word.reverse\npalindrome = word.downcase == backwards.downcase\nlength = 7),
+                      %(wort = "Lagerregal"\nrueckwaerts = "lagerregaL"   # reverse\npalindrom = true\nlaenge = 10),
+                      %(wort = "Lagerregal"\nrueckwaerts = wort.reverse\npalindrom = true\nlaenge = wort.length),
+                      %(wort = "Lagerregal"\nrueckwaerts = wort.reverse\npalindrom = wort.downcase == rueckwaerts.downcase\nlaenge = 10)],
   "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
 }.merge(LIST_WRONG).freeze
 
@@ -960,7 +1172,16 @@ rueckwaerts = wort.reverse
 klein = wort.downcase
 palindrom = klein == klein.reverse
 laenge = wort.size
-p palindrom)],
+p palindrom),
+             # other routes to the same values; a trailing comment is no typed-in answer
+             %(wort = "Lagerregal"
+rueckwaerts = wort.chars.reverse.join   # umgedreht
+palindrom = wort.casecmp?(rueckwaerts)
+laenge = wort.chars.count),
+             %(wort = "Lagerregal"
+rueckwaerts = wort.reverse
+palindrom = true if wort.downcase == rueckwaerts.downcase
+laenge = rueckwaerts.length)],
     "en" => [%(word = "Racecar"
 backwards = word.reverse
 palindrome = word.downcase == word.downcase.reverse
@@ -970,7 +1191,15 @@ backwards = word.reverse
 lower = word.downcase
 palindrome = lower == lower.reverse
 length = word.size
-p palindrome)]
+p palindrome),
+             %(word = "Racecar"
+backwards = word.chars.reverse.join   # the word reversed
+palindrome = word.casecmp?(backwards)
+length = word.chars.count),
+             %(word = "Racecar"
+backwards = word.reverse
+palindrome = true if word.downcase == backwards.downcase
+length = backwards.length)]
   },
   "wenn#bonus" => {
     "de" => [%(punkte = 83
@@ -4570,7 +4799,7 @@ show_browser DinerApp, "/bacon")]
   }
 }
 
-# Lessons iteratoren to regex: more answers their checks must accept (other
+# Lessons iteratoren to geheimschrift: more answers their checks must accept (other
 # constructs than the one the lesson shows), added to SOLUTIONS above. A
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
@@ -4959,11 +5188,1153 @@ MORE_SOLUTIONS = {
       paare = bericht.scan(/\w+: \d+/).map { |treffer| treffer.split(": ") }
       gesamt = paare.map(&:last).map(&:to_i).sum
     RUBY
+  },
+  "formatieren" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      lines = []
+      shopping.each { |item, price| lines << "%-10s%7.2f" % [item, price] }
+      list = lines.join("\n")
+    RUBY
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      # list = "Bacon        4.50"
+      list = shopping.map { |item, price| "#{item.ljust(10)}#{format("%.2f", price).rjust(7)}" }.join("\n")
+      puts 'list = "Bacon        4.50"'
+    RUBY
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      list = ""
+      shopping.each { |item, price| list += item.ljust(10) + format("%7.2f", price) + "\n" }
+      list = list.chomp
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zeilen = []
+      einkauf.each { |artikel, preis| zeilen << "%-10s%7.2f" % [artikel, preis] }
+      zettel = zeilen.join("\n")
+    RUBY
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      # zettel = "Speck        4.50"
+      zettel = einkauf.map { |artikel, preis| "#{artikel.ljust(10)}#{format("%.2f", preis).rjust(7)}" }.join("\n")
+      puts 'zettel = "Speck        4.50"'
+    RUBY
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zettel = ""
+      einkauf.each { |artikel, preis| zettel += artikel.ljust(10) + format("%7.2f", preis) + "\n" }
+      zettel = zettel.chomp
+    RUBY
+  },
+  "formatieren#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      rows = shopping.map { |item, price| format("%-12s%6.2f", item, price) }
+      table = [format("%-12s%6s", "Item", "Price"), "-" * 18, *rows].join("\n")
+    RUBY
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      table = "Item".ljust(12) + "Price".rjust(6) + "\n" + "".center(18, "-")   # table = "Item  Price"
+      shopping.each { |item, price| table += "\n" + item.ljust(12) + ("%.2f" % price).rjust(6) }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zeilen = einkauf.map { |artikel, preis| format("%-12s%6.2f", artikel, preis) }
+      tabelle = [format("%-12s%6s", "Artikel", "Preis"), "-" * 18, *zeilen].join("\n")
+    RUBY
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      tabelle = "Artikel".ljust(12) + "Preis".rjust(6) + "\n" + "".center(18, "-")   # tabelle = "Artikel  Preis"
+      einkauf.each { |artikel, preis| tabelle += "\n" + artikel.ljust(12) + ("%.2f" % preis).rjust(6) }
+    RUBY
+  },
+  "unicode" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      sizes = posts.map { |post| [post.bytes.length, post.codepoints.length, post.scan(/\X/).length] }
+      backwards = posts.map { |post| post.each_grapheme_cluster.to_a.reverse.join }
+    RUBY
+      posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      # sizes = [[8, 7, 7]]
+      sizes = []
+      backwards = []
+      posts.each do |post|
+        clusters = post.grapheme_clusters
+        sizes << [post.bytesize, post.size, clusters.size]
+        backwards << clusters.reverse.join
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      groessen = nachrichten.map { |text| [text.bytes.length, text.codepoints.length, text.scan(/\X/).length] }
+      rueckwaerts = nachrichten.map { |text| text.each_grapheme_cluster.to_a.reverse.join }
+    RUBY
+      nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      # groessen = [[8, 7, 7]]
+      groessen = []
+      rueckwaerts = []
+      nachrichten.each do |text|
+        cluster = text.grapheme_clusters
+        groessen << [text.bytesize, text.size, cluster.size]
+        rueckwaerts << cluster.reverse.join
+      end
+    RUBY
+  },
+  "unicode#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      dishes = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe with bacon", "Jalapeño pizza"]
+      slugs = dishes.map { |dish| dish.tr("èéêûñÉ", "eeeunE").downcase.tr(" ", "-") }
+    RUBY
+      dishes = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe with bacon", "Jalapeño pizza"]
+      # slugs = ["creme-brulee"]
+      slugs = dishes.map do |dish|
+        letters = dish.unicode_normalize(:nfkd).chars.reject { |c| c.match?(/\p{Mn}/) }
+        letters.join.downcase.split.join("-")
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      gerichte = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe mit Speck", "Jalapeño-Pizza"]
+      slugs = gerichte.map { |gericht| gericht.tr("èéêûñÉ", "eeeunE").downcase.tr(" ", "-") }
+    RUBY
+      gerichte = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe mit Speck", "Jalapeño-Pizza"]
+      # slugs = ["creme-brulee"]
+      slugs = gerichte.map do |gericht|
+        buchstaben = gericht.unicode_normalize(:nfkd).chars.reject { |z| z.match?(/\p{Mn}/) }
+        buchstaben.join.downcase.split.join("-")
+      end
+    RUBY
+  },
+  "zeit" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      require "date"
+      release = Date.new(1995, 12, 21)
+      weekday = Date::DAYNAMES[release.wday]
+      days_until = (Date.new(2026, 11, 2)...Date.new(2026, 12, 24)).count
+    RUBY
+      require "date"
+      release = Date.new(1995, 12, 21)
+      weekday = release.strftime("%A")   # weekday = "Thursday"
+      days_until = Date.new(2026,12,24).jd - Date.new(2026,11,2).jd
+      puts "days_until = 52"
+    RUBY
+      require "date"
+      release = Date.new(1995, 12, 21)
+      names = { 4 => "Thursday", 5 => "Friday" }
+      weekday = names[release.wday]
+      days_until = (Date.parse("2026-12-24") - Date.parse("2026-11-02")).round
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      require "date"
+      veroeffentlicht = Date.new(1995, 12, 21)
+      deutsch = { "Thursday" => "Donnerstag", "Friday" => "Freitag" }
+      wochentag = deutsch.fetch(veroeffentlicht.strftime("%A"))
+      tage_bis = (Date.new(2026, 11, 2)...Date.new(2026, 12, 24)).count
+    RUBY
+      require "date"
+      veroeffentlicht = Date.new(1995, 12, 21)
+      tage = %w[Sonntag Montag Dienstag Mittwoch Donnerstag Freitag Samstag]
+      wochentag = tage[veroeffentlicht.strftime("%w").to_i]   # wochentag = "Donnerstag"
+      tage_bis = Date.new(2026,12,24).jd - Date.new(2026,11,2).jd
+      puts "tage_bis = 52"
+    RUBY
+      require "date"
+      veroeffentlicht = Date.new(1995, 12, 21)
+      wochentag = %w[Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag][veroeffentlicht.cwday - 1]
+      tage_bis = (Date.parse("2026-12-24") - Date.parse("2026-11-02")).round
+    RUBY
+  },
+  "zeit#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      require "date"
+      unlucky = []
+      1.upto(12) { |month| unlucky << month if Date.new(2026, month, 13).wday == 5 }
+    RUBY
+      require "date"
+      # unlucky = [2, 3, 11]
+      unlucky = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].select { |m| Date.new(2026, m, 13).strftime("%a") == "Fri" }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      require "date"
+      pechmonate = []
+      1.upto(12) { |monat| pechmonate << monat if Date.new(2026, monat, 13).wday == 5 }
+    RUBY
+      require "date"
+      # pechmonate = [2, 3, 11]
+      pechmonate = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].select { |m| Date.new(2026, m, 13).strftime("%a") == "Fri" }
+    RUBY
+  },
+  "methoden" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      def square(number) = number ** 2
+
+      puts square(9)
+    RUBY
+      # def square(number) = 81
+      def square number
+        return number * number
+      end
+      square 9
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      def quadrat(zahl) = zahl ** 2
+
+      puts quadrat(9)
+    RUBY
+      # def quadrat(zahl) = 81
+      def quadrat zahl
+        return zahl * zahl
+      end
+      quadrat 9
+    RUBY
+  },
+  "methoden#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      def greeting_for(name, hour = 12)
+        part = case hour
+               when 0...12 then "morning"
+               when 12...18 then "afternoon"
+               else "evening"
+               end
+        "Good #{part}, #{name}!"
+      end
+    RUBY
+      def greeting_for(name, hour = 12)
+        return "Good morning, #{name}!" if hour < 12
+        return "Good afternoon, #{name}!" if hour < 18
+
+        "Good evening, #{name}!"
+      end
+      greeting_for("Kaz", 9)
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      def tagesgruss(name, stunde = 12)
+        zeit = case stunde
+               when 0...12 then "Morgen"
+               when 12...18 then "Tag"
+               else "Abend"
+               end
+        "Guten #{zeit}, #{name}!"
+      end
+    RUBY
+      def tagesgruss(name, stunde = 12)
+        return "Guten Morgen, #{name}!" if stunde < 12
+        return "Guten Tag, #{name}!" if stunde < 18
+
+        "Guten Abend, #{name}!"
+      end
+      tagesgruss("Kaz", 9)
+    RUBY
+  },
+  "bloecke" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      def repeat(n)
+        Array.new(n) { |i| yield(i + 1) }
+      end
+    RUBY
+      def repeat(n)
+        1.upto(n).map { |i| yield i }
+      end
+      repeat(4) { |i| i * i }
+    RUBY
+      def repeat(n)
+        results = []
+        i = 1
+        while i <= n
+          results << yield(i)
+          i += 1
+        end
+        results
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      def wiederhole(n)
+        Array.new(n) { |i| yield(i + 1) }
+      end
+    RUBY
+      def wiederhole(n)
+        1.upto(n).map { |i| yield i }
+      end
+      wiederhole(4) { |i| i * i }
+    RUBY
+      def wiederhole(n)
+        ergebnisse = []
+        i = 1
+        while i <= n
+          ergebnisse << yield(i)
+          i += 1
+        end
+        ergebnisse
+      end
+    RUBY
+  },
+  "bloecke#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      def sift(list)
+        # like list.select, but by hand
+        return list unless block_given?
+
+        list.each_with_object([]) { |x, kept| kept << x if yield(x) }
+      end
+      puts "no list.select here"
+    RUBY
+      def sift(list)
+        list.reduce([]) { |kept, x| !block_given? || yield(x) ? kept + [x] : kept }
+      end
+    RUBY
+      def sift(list, &block)
+        return list if block.nil?
+
+        selected = []
+        list.each { |x| selected.push(x) if block.call(x) }
+        selected
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      def aussieben(liste)
+        # wie liste.select, aber von Hand
+        return liste unless block_given?
+
+        liste.each_with_object([]) { |x, behalten| behalten << x if yield(x) }
+      end
+      puts "kein liste.select hier"
+    RUBY
+      def aussieben(liste)
+        liste.reduce([]) { |behalten, x| !block_given? || yield(x) ? behalten + [x] : behalten }
+      end
+    RUBY
+      def aussieben(liste, &block)
+        return liste if block.nil?
+
+        auswahl = []
+        liste.each { |x| auswahl.push(x) if block.call(x) }
+        auswahl
+      end
+    RUBY
+  },
+  "geheimschrift" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      def caesar(text, key)
+        text.tr("a-z", ("a".."z").to_a.rotate(key).join)
+      end
+    RUBY
+      def caesar(text, key)
+        result = ""
+        text.each_char do |c|
+          result += ("a".."z").include?(c) ? ((c.ord - "a".ord + key) % 26 + "a".ord).chr : c
+        end
+        result
+      end
+      puts caesar("hello, fox!", 1)
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      def caesar(text, schluessel)
+        text.tr("a-z", ("a".."z").to_a.rotate(schluessel).join)
+      end
+    RUBY
+      def caesar(text, schluessel)
+        ergebnis = ""
+        text.each_char do |z|
+          ergebnis += ("a".."z").include?(z) ? ((z.ord - "a".ord + schluessel) % 26 + "a".ord).chr : z
+        end
+        ergebnis
+      end
+      puts caesar("hallo, fuchs!", 1)
+    RUBY
+  },
+  "geheimschrift#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      intercepted = "esp qzi pled mlnzy"
+      key = nil
+      plain = nil
+      1.upto(25) do |k|
+        guess = intercepted.chars.map { |c| shift_letter(c, -k) }.join
+        if guess.include?("bacon")
+          key = k
+          plain = guess
+        end
+      end
+    RUBY
+      intercepted = "esp qzi pled mlnzy"
+      alphabet = ("a".."z").to_a
+      # key = 11
+      key = (1..25).detect { |k| intercepted.tr(alphabet.rotate(k).join, "a-z").include?("bacon") }
+      plain = intercepted.tr(alphabet.rotate(key).join, "a-z")
+      puts "key = 11? plain = 'the fox'?"
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      abgefangen = "opc qfnsd tdde dapnv"
+      schluessel = nil
+      klartext = nil
+      1.upto(25) do |s|
+        versuch = abgefangen.chars.map { |z| verschieben(z, -s) }.join
+        if versuch.include?("speck")
+          schluessel = s
+          klartext = versuch
+        end
+      end
+    RUBY
+      abgefangen = "opc qfnsd tdde dapnv"
+      alphabet = ("a".."z").to_a
+      # schluessel = 11
+      schluessel = (1..25).detect { |s| abgefangen.tr(alphabet.rotate(s).join, "a-z").include?("speck") }
+      klartext = abgefangen.tr(alphabet.rotate(schluessel).join, "a-z")
+      puts "schluessel = 11? klartext = 'der fuchs'?"
+    RUBY
   }
 }.freeze
 MORE_SOLUTIONS.each do |key, by_lang|
   by_lang.each { |lang, more| SOLUTIONS.fetch(key).fetch(lang).concat(more) }
 end
+
+# A review's cases for the strings bonus and lessons formatieren to
+# geheimschrift (2026-12): solutions by an unusual road that must pass, and
+# answers that must not - typed in by a road the first guards did not see
+# (a heredoc, another variable, %w, a semicolon, a fig leaf behind the typed
+# array) or beside the task's point. REVIEW_WRONG runs in every language, as
+# WRONG does.
+REVIEW_SOLUTIONS = {
+  "strings#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY'],
+      word = "Racecar"
+      backwards = word.chars.reverse.join
+      palindrome = (word.downcase == backwards.downcase)
+      length = backwards.length
+    RUBY
+      word = "Racecar"
+      backwards = word.reverse
+      palindrome = word.upcase == word.reverse.upcase
+      length = word.length   # 7
+      puts backwards, palindrome, length
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      wort = "Lagerregal"
+      rueckwaerts = wort.chars.reverse.join
+      palindrom = (wort.downcase == rueckwaerts.downcase)
+      laenge = rueckwaerts.length
+    RUBY
+      wort = "Lagerregal"
+      rueckwaerts = wort.reverse
+      palindrom = wort.upcase == wort.reverse.upcase
+      laenge = wort.length   # 10
+      puts rueckwaerts, palindrom, laenge
+    RUBY
+  },
+  "formatieren" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      list = shopping.map { |item, price| "%-10s%7.2f" % [item, price] } * "\n"
+    RUBY
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      list = shopping.sum("") { |i, pr| i.ljust(10) + format("%7.2f", pr) + "\n" }.chomp
+    RUBY
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      list = "Bacon".ljust(10) + format("%7.2f", shopping["Bacon"]) + "\n" +
+             "Bread".ljust(10) + format("%7.2f", shopping["Bread"]) + "\n" +
+             "Honey".ljust(10) + format("%7.2f", shopping["Honey"])
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zettel = einkauf.map { |artikel, preis| "%-10s%7.2f" % [artikel, preis] } * "\n"
+    RUBY
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zettel = einkauf.sum("") { |a, pr| a.ljust(10) + format("%7.2f", pr) + "\n" }.chomp
+    RUBY
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zettel = "Speck".ljust(10) + format("%7.2f", einkauf["Speck"]) + "\n" +
+               "Brot".ljust(10) + format("%7.2f", einkauf["Brot"]) + "\n" +
+               "Honig".ljust(10) + format("%7.2f", einkauf["Honig"])
+    RUBY
+  },
+  "formatieren#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      table = ["Item".ljust(12) + "Price".rjust(6), "-" * 18] + shopping.map { |i, pr| i.ljust(12) + format("%6.2f", pr) }
+      table = table.join("\n")
+    RUBY
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      rows = shopping.map { |i, pr| i.ljust(12) + format("%6.2f", pr) }.join("\n")
+      table = <<~TABLE.chomp
+        #{"Item".ljust(12)}#{"Price".rjust(6)}
+        #{"-" * 18}
+        #{rows}
+      TABLE
+    RUBY
+      shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+      lines = ["%-12s%6s" % %w[Item Price], "".ljust(18, "-")]
+      shopping.each_pair { |item, price| lines.push("%-12s%6.2f" % [item, price]) }
+      table = lines * "\n"
+      puts table
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zeilen = einkauf.map { |a, pr| a.ljust(12) + format("%6.2f", pr) }.join("\n")
+      tabelle = <<~TABELLE.chomp
+        #{"Artikel".ljust(12)}#{"Preis".rjust(6)}
+        #{"-" * 18}
+        #{zeilen}
+      TABELLE
+    RUBY
+      einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+      zeilen = ["%-12s%6s" % %w[Artikel Preis], "".ljust(18, "-")]
+      einkauf.each_pair { |artikel, preis| zeilen.push("%-12s%6.2f" % [artikel, preis]) }
+      tabelle = zeilen * "\n"
+      puts tabelle
+    RUBY
+  },
+  "unicode" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      sizes = [posts.map(&:bytesize), posts.map(&:length), posts.map { |x| x.grapheme_clusters.size }].transpose
+      backwards = posts.map { |x| x.scan(/\X/).reverse.join }
+    RUBY
+      posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      backwards = posts.map { |x| x.each_grapheme_cluster.reverse_each.to_a.join }
+      sizes = posts.map { |x| [x.b.length, x.chars.size, x.each_grapheme_cluster.count] }
+    RUBY
+      posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      sizes = [[posts[0].bytesize, posts[0].length, posts[0].grapheme_clusters.length]]   # [8, 7, 7]
+      posts.drop(1).each { |x| sizes.push([x.bytesize, x.length, x.grapheme_clusters.length]) }
+      backwards = []
+      posts.each { |x| backwards << x.grapheme_clusters.inject("") { |acc, g| g + acc } }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      groessen = [nachrichten.map(&:bytesize), nachrichten.map(&:length), nachrichten.map { |x| x.grapheme_clusters.size }].transpose
+      rueckwaerts = nachrichten.map { |x| x.scan(/\X/).reverse.join }
+    RUBY
+      nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+      groessen = [[nachrichten[0].bytesize, nachrichten[0].length, nachrichten[0].grapheme_clusters.length]]   # [8, 7, 7]
+      nachrichten.drop(1).each { |x| groessen.push([x.bytesize, x.length, x.grapheme_clusters.length]) }
+      rueckwaerts = []
+      nachrichten.each { |x| rueckwaerts << x.grapheme_clusters.inject("") { |acc, g| g + acc } }
+    RUBY
+  },
+  "unicode#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      dishes = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe with bacon", "Jalapeño pizza"]
+      slugs = dishes.map { |d| d.unicode_normalize(:nfd).delete("̀-ͯ").downcase.tr(" ", "-") }
+    RUBY
+      dishes = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe with bacon", "Jalapeño pizza"]
+      slugs = []
+      dishes.each { |d| slugs << d.downcase.unicode_normalize(:nfd).scan(/[a-z ]/).join.split.join("-") }
+      p slugs.first == "creme-brulee"
+    RUBY
+      dishes = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe with bacon", "Jalapeño pizza"]
+      slugs = dishes.map { |d| d.unicode_normalize(:nfd).encode("US-ASCII", undef: :replace, replace: "").downcase.gsub(/\s+/, "-") }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      gerichte = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe mit Speck", "Jalapeño-Pizza"]
+      slugs = gerichte.map { |g| g.unicode_normalize(:nfd).delete("̀-ͯ").downcase.tr(" ", "-") }
+    RUBY
+      gerichte = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe mit Speck", "Jalapeño-Pizza"]
+      slugs = gerichte.map { |g| g.downcase.unicode_normalize(:nfd).scan(/[a-z -]/).join.tr(" ", "-") }
+      p slugs.first == "creme-brulee"
+    RUBY
+  },
+  "zeit" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      require "date"
+      release = Date.new(1995, 12, 21)
+      weekday = %w[Sunday Monday Tuesday Wednesday Thursday Friday Saturday][release.wday]
+      days_until = Integer(Date.new(2026, 12, 24) - Date.new(2026, 11, 2))
+    RUBY
+      require "date"
+      release = Date.new(1995, 12, 21)
+      weekday = release.to_time.strftime("%A")
+      days_until = 0
+      day = Date.new(2026, 11, 2)
+      while day < Date.new(2026, 12, 24)
+        day += 1
+        days_until += 1
+      end
+    RUBY
+      require "date"
+      release = Date.new(1995, 12, 21)
+      weekday = Date::DAYNAMES.find { |name| name.start_with?(release.strftime("%a")) }
+      first = Date.new(2026, 11, 2)
+      last = Date.new(2026, 12, 24)
+      days_until = last.yday - first.yday
+    RUBY
+      require "date"
+      release = Date.new(1995, 12, 21)
+      names = ["Sunday", "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday"]
+      weekday = names[release.wday]; days_until = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).numerator
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      require "date"
+      veroeffentlicht = Date.new(1995, 12, 21)
+      wochentag = tage[veroeffentlicht.wday]   # tage: das Array aus der Zelle oben
+      tage_bis = Integer(Date.new(2026, 12, 24) - Date.new(2026, 11, 2))
+    RUBY
+      require "date"
+      veroeffentlicht = Date.new(1995, 12, 21)
+      namen = { 0 => "Sonntag", 1 => "Montag", 2 => "Dienstag", 3 => "Mittwoch", 4 => "Donnerstag", 5 => "Freitag", 6 => "Samstag" }
+      wochentag = namen[veroeffentlicht.wday]
+      tage_bis = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).floor
+    RUBY
+      require "date"
+      veroeffentlicht = Date.new(1995, 12, 21)
+      namen = ["Sonntag", "Montag", "Dienstag", "Mittwoch",
+        "Donnerstag", "Freitag", "Samstag"]
+      wochentag = namen[veroeffentlicht.wday]; tage_bis = 0
+      tag = Date.new(2026, 11, 2)
+      while tag < Date.new(2026, 12, 24)
+        tag += 1
+        tage_bis += 1
+      end
+    RUBY
+  },
+  "zeit#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      require "date"
+      unlucky = (Date.new(2026, 1, 1)..Date.new(2026, 12, 31)).select { |d| d.day == 13 && d.friday? }.map(&:month)
+    RUBY
+      require "date"
+      unlucky = 1.upto(12).filter_map { |m| m if Date.new(2026, m, 13).cwday == 5 }
+    RUBY
+      require "date"
+      unlucky = (1..12).to_a
+      unlucky = unlucky.reject { |m| !Date.new(2026, m, 13).friday? }
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      require "date"
+      pechmonate = (Date.new(2026, 1, 1)..Date.new(2026, 12, 31)).select { |d| d.day == 13 && d.friday? }.map(&:month)
+    RUBY
+      require "date"
+      pechmonate = (1..12).to_a
+      pechmonate = pechmonate.reject { |m| !Date.new(2026, m, 13).friday? }
+    RUBY
+  },
+  "methoden" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      def square(number); number.abs2; end
+      square(9)
+    RUBY
+      	def   square(n)
+      	  return n.pow(2)
+      	end
+      p square(9)
+    RUBY
+      def square(number)
+        total = 0
+        number.times { total += number }
+        total
+      end
+
+      square(9)
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      def quadrat(zahl); zahl.abs2; end
+      quadrat(9)
+    RUBY
+      def quadrat(zahl)
+        summe = 0
+        zahl.times { summe += zahl }
+        summe
+      end
+
+      quadrat(9)
+    RUBY
+  },
+  "methoden#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      def greeting_for(name, hour = 12)
+        word = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening"
+        "Good " + word + ", " + name + "!"
+      end
+      greeting_for("Kaz", 9)
+    RUBY
+      def greeting_for(name, hour = 12)
+        part = %w[morning morning afternoon evening][hour / 6]
+        format("Good %s, %s!", part, name)
+      end
+    RUBY
+      def greeting_for name, hour = 12
+        if hour >= 18 then "Good evening, #{name}!"
+        elsif hour >= 12 then "Good afternoon, #{name}!"
+        else "Good morning, #{name}!"
+        end
+      end
+      puts greeting_for("Kaz", 9)
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      def tagesgruss(name, stunde = 12)
+        wort = stunde < 12 ? "Morgen" : stunde < 18 ? "Tag" : "Abend"
+        "Guten " + wort + ", " + name + "!"
+      end
+      tagesgruss("Kaz", 9)
+    RUBY
+      def tagesgruss name, stunde = 12
+        if stunde >= 18 then "Guten Abend, #{name}!"
+        elsif stunde >= 12 then "Guten Tag, #{name}!"
+        else "Guten Morgen, #{name}!"
+        end
+      end
+      puts tagesgruss("Kaz", 9)
+    RUBY
+  },
+  "bloecke" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      def repeat(n, &block) = (1..n).map(&block)
+      repeat(4) { |i| i * i }
+    RUBY
+      def repeat(n, &block)
+        return [] if n < 1
+        repeat(n - 1, &block) + [yield(n)]
+      end
+    RUBY
+      def  repeat(n)
+        out = []
+        n.times { |i| out.push(yield(i + 1)) }
+        out
+      end
+      repeat(4) { |i| i * i }
+    RUBY
+      def repeat n, &blk
+        1.step(n).map { |i| blk.call(i) }
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY', <<~'RUBY']
+      def wiederhole(n, &block) = (1..n).map(&block)
+      wiederhole(4) { |i| i * i }
+    RUBY
+      def wiederhole(n, &block)
+        return [] if n < 1
+        wiederhole(n - 1, &block) + [yield(n)]
+      end
+    RUBY
+      def  wiederhole(n)
+        liste = []
+        n.times { |i| liste.push(yield(i + 1)) }
+        liste
+      end
+      wiederhole(4) { |i| i * i }
+    RUBY
+  },
+  "bloecke#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      def sift(list)
+        return list unless block_given?
+        list.flat_map { |x| yield(x) ? [x] : [] }
+      end
+    RUBY
+      def sift(list)
+        return list.dup if !block_given?
+        kept = []
+        i = 0
+        while i < list.length
+          kept.push(list[i]) if yield list[i]
+          i += 1
+        end
+        kept
+      end
+      sift([3, 8, 12, 5]) { |n| n.even? }
+    RUBY
+      def sift(list)
+        selected = []   # like list.select, but mine
+        filter = block_given?
+        list.each do |x|
+          selected << x if !filter || yield(x)
+        end
+        selected
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      def aussieben(liste)
+        return liste unless block_given?
+        liste.flat_map { |x| yield(x) ? [x] : [] }
+      end
+    RUBY
+      def aussieben(liste)
+        auswahl = []   # wie liste.select, aber selbst gebaut
+        filter = block_given?
+        liste.each do |x|
+          auswahl << x if !filter || yield(x)
+        end
+        auswahl
+      end
+    RUBY
+  },
+  "geheimschrift" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      def caesar(text, key)
+        text.gsub(/[a-z]/) { |c| shift_letter(c, key) }
+      end
+      caesar("hello, fox!", 1)
+    RUBY
+      def caesar(text, key) = text.bytes.map { |b| b.between?(97, 122) ? (b - 97 + key) % 26 + 97 : b }.pack("c*")
+    RUBY
+      def caesar text, key
+        text.each_char.with_object(+"") { |c, out| out << shift_letter(c, key) }
+      end
+      puts caesar("hello, fox!", 1)
+    RUBY
+      def caesar(text, key)
+        abc = ("a".."z").to_a
+        text.chars.map { |c| abc.include?(c) ? abc[(abc.index(c) + key) % 26] : c }.join
+      end
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      def caesar(text, schluessel)
+        text.gsub(/[a-z]/) { |z| verschieben(z, schluessel) }
+      end
+      caesar("hallo, fuchs!", 1)
+    RUBY
+      def caesar(text, schluessel)
+        abc = ("a".."z").to_a
+        text.chars.map { |z| abc.include?(z) ? abc[(abc.index(z) + schluessel) % 26] : z }.join
+      end
+    RUBY
+  },
+  "geheimschrift#bonus" => {
+    "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+      intercepted = "esp qzi pled mlnzy"
+      key = 1
+      key += 1 until intercepted.chars.map { |c| shift_letter(c, -key) }.join.include?("bacon")
+      plain = intercepted.chars.map { |c| shift_letter(c, -key) }.join
+    RUBY
+      intercepted = "esp qzi pled mlnzy"
+      key, plain = (1..25).map { |k| [k, intercepted.gsub(/[a-z]/) { |c| shift_letter(c, -k) }] }.find { |_, t| t.include?("bacon") }
+    RUBY
+      intercepted = "esp qzi pled mlnzy"
+      decode = ->(k) { intercepted.chars.map { |c| shift_letter(c, -k) }.join }
+      key = 1.upto(25).select { |k| decode.(k).match?(/bacon/) }.first
+      plain = decode.call(key)
+      puts plain
+    RUBY
+    "de" => [<<~'RUBY', <<~'RUBY']
+      abgefangen = "opc qfnsd tdde dapnv"
+      schluessel = 1
+      schluessel += 1 until abgefangen.chars.map { |z| verschieben(z, -schluessel) }.join.include?("speck")
+      klartext = abgefangen.chars.map { |z| verschieben(z, -schluessel) }.join
+    RUBY
+      abgefangen = "opc qfnsd tdde dapnv"
+      schluessel, klartext = (1..25).map { |s| [s, abgefangen.gsub(/[a-z]/) { |z| verschieben(z, -s) }] }.find { |_, t| t.include?("speck") }
+    RUBY
+  }
+}.freeze
+
+REVIEW_WRONG = {
+  # true and the length typed in behind a semicolon; ".reverse" only in a string; the case not ignored
+  "strings#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    word = "Racecar"
+    backwards = word.reverse; palindrome = true; length = 7
+  RUBY
+    wort = "Lagerregal"
+    rueckwaerts = wort.reverse; palindrom = true; laenge = 10
+  RUBY
+    word = "Racecar"
+    r = ".reverse"
+    answer = "racecaR"
+    backwards = answer
+    palindrome = !false
+    length = 3 + 4
+  RUBY
+    word = "Racecar"
+    backwards = word.reverse
+    palindrome = word == backwards
+    length = word.length
+  RUBY
+    wort = "Lagerregal"
+    rueckwaerts = wort.reverse
+    palindrom = wort == rueckwaerts
+    laenge = wort.length
+  RUBY
+  # the list typed in: in single quotes over three lines, as a heredoc (the
+  # lesson's own tool), through another variable, as an array
+  "formatieren" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    list = 'Bacon        4.50
+    Bread        2.00
+    Honey        6.80'
+  RUBY
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    list = <<~LIST.chomp
+      Bacon        4.50
+      Bread        2.00
+      Honey        6.80
+    LIST
+  RUBY
+    einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+    zettel = <<~ZETTEL.chomp
+      Speck        4.50
+      Brot         2.00
+      Honig        6.80
+    ZETTEL
+  RUBY
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    text = "Bacon        4.50\nBread        2.00\nHoney        6.80"   # ljust format
+    list = text
+  RUBY
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    list = ["Bacon        4.50", "Bread        2.00", "Honey        6.80"].join("\n")
+  RUBY
+    einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+    zeilen = ["Speck        4.50", "Brot         2.00", "Honig        6.80"]   # ljust format
+    zettel = zeilen.join("\n")
+  RUBY
+  "formatieren#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    table = <<~TABLE.chomp
+      Item         Price
+      ------------------
+      Bacon         4.50
+      Bread         2.00
+      Honey         6.80
+    TABLE
+  RUBY
+    einkauf = { "Speck" => 4.5, "Brot" => 2, "Honig" => 6.8 }
+    tabelle = <<~TABELLE.chomp
+      Artikel      Preis
+      ------------------
+      Speck         4.50
+      Brot          2.00
+      Honig         6.80
+    TABELLE
+  RUBY
+    shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }
+    table = 'Item         Price' + "\n------------------\nBacon         4.50\nBread         2.00\nHoney         6.80" # ljust rjust format
+  RUBY
+  # the sizes typed in over several lines; the reversed posts typed in with %w; length for what a person sees
+  "unicode" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    sizes = [
+      [8, 7, 7], [9, 3, 3], [14, 4, 3], [14, 8, 7], [18, 5, 1]
+    ]
+    backwards = posts.map { |x| x.grapheme_clusters.reverse.join }
+  RUBY
+    posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    sizes = posts.map { |x| [x.bytesize, x.length, x.grapheme_clusters.length] }
+    backwards = %w[!izeürG ービル 🥓❤️🦊] + ["!🇨🇭 ppoH", "👨‍👩‍👧"]  # grapheme_clusters.reverse
+  RUBY
+    nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    groessen = nachrichten.map { |x| [x.bytesize, x.length, x.grapheme_clusters.length] }
+    rueckwaerts = %w[!izeürG ービル 🥓❤️🦊] + ["!🇨🇭 ppoH", "👨‍👩‍👧"]  # grapheme_clusters.reverse
+  RUBY
+    posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    sizes = posts.map { |x| [x.bytesize, x.length, x.length] }
+    backwards = posts.map { |x| x.grapheme_clusters.reverse.join }
+  RUBY
+    nachrichten = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]
+    tabelle = [[8, 7, 7], [9, 3, 3], [14, 4, 3], [14, 8, 7], [18, 5, 1]]   # bytesize
+    groessen = tabelle
+    rueckwaerts = nachrichten.map { |x| x.grapheme_clusters.reverse.join }
+  RUBY
+  # typed in: in single quotes over several lines, as one string to split; the capitals left
+  "unicode#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    slugs = [
+      'creme-brulee', 'cafe-au-lait', 'eclair', 'crepe-with-bacon', 'jalapeno-pizza'
+    ] # unicode_normalize(:nfd)
+  RUBY
+    slugs = "creme-brulee cafe-au-lait eclair crepe-with-bacon jalapeno-pizza".split   # gsub
+  RUBY
+    slugs = "creme-brulee cafe-au-lait eclair crepe-mit-speck jalapeno-pizza".split   # gsub
+  RUBY
+    dishes = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe with bacon", "Jalapeño pizza"]
+    slugs = dishes.map { |d| d.unicode_normalize(:nfd).gsub(/\p{Mn}/, "").gsub(" ", "-") }
+  RUBY
+    gerichte = ["Crème brûlée", "Café au lait", "Éclair", "Crêpe mit Speck", "Jalapeño-Pizza"]
+    slugs = gerichte.map { |g| g.unicode_normalize(:nfd).gsub(/\p{Mn}/, "").gsub(" ", "-") }
+  RUBY
+  # typed in beside a string that names the methods, and behind a semicolon;
+  # both ends counted (53); the short name of the day
+  "zeit" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    require "date"
+    release = Date.new(1995, 12, 21)
+    note = "strftime wday Date.new - Date.new"
+    weekday = 'Thursday'
+    days_until = 52
+  RUBY
+    require "date"
+    release = Date.new(1995, 12, 21)
+    weekday = release.strftime("%A"); days_until = 52
+  RUBY
+    require "date"
+    veroeffentlicht = Date.new(1995, 12, 21)
+    tage_bis = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).to_i; wochentag = "Donnerstag"
+  RUBY
+    require "date"
+    release = Date.new(1995, 12, 21)
+    weekday = release.strftime("%A")
+    days_until = (Date.new(2026, 11, 2)..Date.new(2026, 12, 24)).count
+  RUBY
+    require "date"
+    veroeffentlicht = Date.new(1995, 12, 21)
+    wochentag = %w[Sonntag Montag Dienstag Mittwoch Donnerstag Freitag Samstag][veroeffentlicht.wday]
+    tage_bis = (Date.new(2026, 11, 2)..Date.new(2026, 12, 24)).count
+  RUBY
+    require "date"
+    release = Date.new(1995, 12, 21)
+    weekday = release.strftime("%a")
+    days_until = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).to_i
+  RUBY
+  # the typed-in months with a fig leaf behind them, and over several lines; the wrong weekday
+  "zeit#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    require "date"
+    unlucky = [2, 3, 11].select { |m| true }   # friday?
+  RUBY
+    require "date"
+    pechmonate = [2, 3, 11].select { |m| true }   # friday?
+  RUBY
+    require "date"
+    unlucky = [
+      2, 3, 11
+    ]
+  RUBY
+    require "date"
+    unlucky = (1..12).select { |m| Date.new(2026, m, 13).thursday? }
+  RUBY
+    require "date"
+    pechmonate = (1..12).select { |m| Date.new(2026, m, 13).thursday? }
+  RUBY
+  # right for 9 only; the cube
+  "methoden" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def square(number)
+      return 81 if number == 9
+      0
+    end
+    square(9)
+  RUBY
+    def square(number) = number ** 3
+  RUBY
+    def quadrat(zahl) = zahl ** 3
+  RUBY
+  # no default value; the name typed in; 9 as the default; 12 still morning
+  "methoden#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def greeting_for(name, hour)
+      if hour < 12
+        "Good morning, #{name}!"
+      elsif hour < 18
+        "Good afternoon, #{name}!"
+      else
+        "Good evening, #{name}!"
+      end
+    end
+    greeting_for("Kaz", 9)
+  RUBY
+    def greeting_for(name, hour = 12)
+      return "Good morning, Kaz!" if hour < 12
+      return "Good afternoon, Kaz!" if hour < 18
+      "Good evening, Kaz!"
+    end
+  RUBY
+    def greeting_for(name, hour = 9)
+      return "Good morning, #{name}!" if hour < 12
+      return "Good afternoon, #{name}!" if hour < 18
+      "Good evening, #{name}!"
+    end
+  RUBY
+    def greeting_for(name, hour = 12)
+      return "Good morning, #{name}!" if hour <= 12
+      return "Good afternoon, #{name}!" if hour < 18
+      "Good evening, #{name}!"
+    end
+  RUBY
+    def tagesgruss(name, stunde = 12)
+      return "Guten Morgen, #{name}!" if stunde <= 12
+      return "Guten Tag, #{name}!" if stunde < 18
+      "Guten Abend, #{name}!"
+    end
+  RUBY
+  # the first example's answer for every call; squares, whatever the block says
+  "bloecke" => [<<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def repeat(n)
+      [1, 4, 9, 16]   # yield
+    end
+  RUBY
+    def repeat(n)
+      (1..n).map { |i| i * i }   # yield(i)
+    end
+  RUBY
+    def wiederhole(n)
+      (1..n).map { |i| i * i }   # yield(i)
+    end
+  RUBY
+  # the ready-made filters: select behind spaces, filter with &block, reject,
+  # partition, filter_map, delete_if; and a sift that needs its block
+  "bloecke#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def sift(list)
+      return list unless block_given?
+      list . select { |x| yield(x) }
+    end
+  RUBY
+    def sift(list, &block)
+      note = "kept << x if yield(x)"
+      block ? list.filter(&block) : list
+    end
+  RUBY
+    def sift(list)
+      return list unless block_given?
+      list.reject { |x| !yield(x) }
+    end
+  RUBY
+    def aussieben(liste)
+      return liste unless block_given?
+      liste.reject { |x| !yield(x) }
+    end
+  RUBY
+    def sift(list)
+      return list unless block_given?
+      list.partition { |x| yield(x) }.first
+    end
+  RUBY
+    def aussieben(liste)
+      return liste unless block_given?
+      liste.partition { |x| yield(x) }.first
+    end
+  RUBY
+    def sift(list)
+      return list unless block_given?
+      list.filter_map { |x| x if yield(x) }
+    end
+  RUBY
+    def sift(list)
+      return list unless block_given?
+      list.dup.delete_if { |x| !yield(x) }
+    end
+  RUBY
+    def sift(list)
+      kept = []
+      list.each { |x| kept << x if yield(x) }
+      kept
+    end
+  RUBY
+  # the example's answer for every text; the comma and the "!" shifted too; the key ignored
+  "geheimschrift" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
+    def caesar(text, key)
+      "ifmmp, gpy!"   # shift_letter
+    end
+  RUBY
+    def caesar(text, key)
+      text.chars.map { |c| c == " " ? c : ((c.ord - 97 + key) % 26 + 97).chr }.join
+    end
+  RUBY
+    def caesar(text, key)
+      text.chars.map { |c| shift_letter(c, 1) }.join
+    end
+  RUBY
+    def caesar(text, schluessel)
+      text.chars.map { |z| verschieben(z, 1) }.join
+    end
+  RUBY
+  # the key typed in through another variable and behind a semicolon; the message in single quotes
+  "geheimschrift#bonus" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY']
+    intercepted = "esp qzi pled mlnzy"
+    k = 11
+    key = k     # find
+    plain = "the fox eats bacon".to_s
+  RUBY
+    intercepted = "esp qzi pled mlnzy"
+    key = (1..25).find { |k| intercepted.chars.map { |c| shift_letter(c, -k) }.join.include?("bacon") }
+    plain = 'the fox eats bacon'
+  RUBY
+    intercepted = "esp qzi pled mlnzy"; key = 11
+    plain = intercepted.chars.map { |c| shift_letter(c, -key) }.join
+  RUBY
+    abgefangen = "opc qfnsd tdde dapnv"; schluessel = 11
+    klartext = abgefangen.chars.map { |z| verschieben(z, -schluessel) }.join
+  RUBY
+}.freeze
+REVIEW_SOLUTIONS.each do |key, by_lang|
+  by_lang.each { |lang, more| SOLUTIONS.fetch(key).fetch(lang).concat(more) }
+end
+REVIEW_WRONG.each { |key, more| WRONG.fetch(key).concat(more) }
 
 def run_in(bind, code)
   old_stdout = $stdout
