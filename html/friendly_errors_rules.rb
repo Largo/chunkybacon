@@ -157,7 +157,11 @@ module FriendlyErrors
             elsif ch == "#"
               break
             else
-              quote = ch if ch == '"' || ch == "'"
+              # ?' and ?" are one-character literals, not the start of a
+              # string - unless the quote is closed again on this line
+              # (x ?'a':'b')
+              char = i > 0 && t[i - 1] == "?" && !t[i + 1, t.length].include?(ch)
+              quote = ch if (ch == '"' || ch == "'") && !char
               out << ch
             end
             i += 1

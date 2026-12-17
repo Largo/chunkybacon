@@ -58,6 +58,9 @@ module FriendlyErrors
     # a string over two lines: what is in it is no code on its second line either
     { id: "decimal-comma-after-string-over-lines", lesson: "rechnen", code: %(note = "costs\n1,5 or so"; 3,5 * 2), expect: :syn_decimal_comma,
       text: /Write `3\.5` instead of `3,5`/ },
+    # ?' is one character, no string that runs on into the next line
+    { id: "decimal-comma-after-character-literal", lesson: "rechnen", code: %(mark = ?'\n3 * 17 / 4,0), expect: :syn_decimal_comma,
+      text: /Write `4\.0` instead of `4,0`/ },
     { id: "curly-quotes-in-string-over-lines", lesson: "hallo", code: %(text = "hello\n\u201Cworld\u201D"; puts \(), expect: :syn_bracket },
     { id: "times-as-x", lesson: "rechnen", code: %(6 x 7), expect: :syn_times_x },
     { id: "unexpected-paren", lesson: "rechnen", code: %{puts (6 * 7))}, expect: :syn_generic },

@@ -320,6 +320,42 @@ end
     end
   end
 
+  # moved code keeps the time it was typed at, not the time of the move:
+  # a newer copy under another old key, coming in later, still wins
+  def test_moved_code_keeps_its_change_time
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    first = moved_key("hallo", idx + 5, starter)
+    second = moved_key("hallo", idx + 6, starter)
+    window.storage[first] = "typed at 1000"
+    window.storage["chunkysync_times"] = %({"#{first}": 1000})
+    store.migrate_code_keys(@course)
+    assert_equal 1000, JSON.parse(window.storage["chunkysync_times"])[now]
+
+    window.storage[second] = "typed at 2000"
+    window.storage["chunkysync_times"] = JSON.generate(JSON.parse(window.storage["chunkysync_times"]).merge(second => 2000))
+    store.migrate_code_keys(@course)
+    assert_equal "typed at 2000", window.storage[now]
+    refute window.storage.key?(second)
+  end
+
+  # the cell was reset after the old code was typed: it stays reset
+  def test_older_code_does_not_undo_a_newer_reset
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    old = moved_key("hallo", idx + 5, starter)
+    window.storage[old] = "typed before the reset"
+    window.storage["chunkysync_times"] = %({"#{old}": 1000, "#{now}": 3000})
+    store.migrate_code_keys(@course)
+    refute window.storage.key?(now)
+    refute window.storage.key?(old)
+
+    window.storage[old] = "typed after the reset"
+    window.storage["chunkysync_times"] = %({"#{old}": 4000, "#{now}": 3000})
+    store.migrate_code_keys(@course)
+    assert_equal "typed after the reset", window.storage[now]
+  end
+
   # ---------- View ----------
 
   def test_nav_links_sections_and_marks

@@ -101,11 +101,27 @@ module ChunkyShell
       code = JSG.w.localStorage.getItem(key)
       from = changed_at(times, key)
       at = won[target] || changed_at(times, target)
-      if JSG.w.localStorage.getItem(target).nil? || from > at
+      # a target that is not there but has a change time was removed then
+      # (a reset): older code does not bring it back
+      if from > at || (at == 0 && JSG.w.localStorage.getItem(target).nil?)
         set(target, code)
+        keep_time(target, from)
         won[target] = from
       end
       remove(key)
+    end
+
+    # storage.js times every write with now. Code that only moved keeps
+    # the time it was typed at, so a newer copy that comes in later (a
+    # progress file, the folder) still wins over it. No known time: now.
+    def self.keep_time(key, time)
+      return unless time > 0
+
+      times = change_times
+      return if times.nil?
+
+      times[key] = time
+      JSG.w.localStorage.setItem("chunkysync_times", JSG.w.JSON.stringify(times))
     end
 
     # A lesson that gets a cell put in or taken out moves the cells below
