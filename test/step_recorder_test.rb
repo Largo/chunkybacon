@@ -184,11 +184,12 @@ class StepRecorderTest < Minitest::Test
     LESSONS.find { |l| l["id"] == id }[lang]["cells"].each_with_index.select { |c, _| %w[c x].include?(c["t"]) }
   end
 
-  # check_exercise's locals live on in the lesson's binding: the next
-  # stepped cell must not show them as variables of an earlier cell
+  # the check's locals (main.rb's check_passes?, which check_exercise asks)
+  # live on in the lesson's binding: the next stepped cell must not show
+  # them as variables of an earlier cell
   def test_what_a_check_leaves_in_the_binding_is_hidden
     main = File.read(File.expand_path("../html/main.rb", __dir__))
-    check = main[/def check_exercise.*?\n  end\n/m]
+    check = main[/def check_passes\?.*?\n  end\n/m]
     names = check.scan(/local_variable_set\(:(\w+)/).flatten.map(&:to_sym).uniq
     assert_operator names.length, :>=, 10
     assert_empty names - StepRecorder::HIDDEN

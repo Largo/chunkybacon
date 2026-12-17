@@ -170,6 +170,192 @@ end
     assert_equal "new", window.storage[new_key]
   end
 
+  # ---------- cells that moved inside their lesson ----------
+
+  # the code cells of a lesson: [[index, starter], ...]
+  def code_cells(id, lang = "de")
+    @course.cells(@course.index(id), lang).each_with_index.select { |c, _| %w[c x].include?(c.t) }.map { |c, i| [i, c.code.to_s] }
+  end
+
+  # a code cell whose starter no other code cell of the lesson has
+  def unique_cell(id, lang = "de", from: 0)
+    cells = code_cells(id, lang)
+    cells.select { |_, code| cells.count { |_, other| other == code } == 1 }[from]
+  end
+
+  def moved_key(id, idx, starter, lang = "de") = store.code_key(lang, id, idx, starter)
+
+  def test_saved_code_follows_a_cell_whose_index_changed
+    idx, starter = unique_cell("hallo", from: -1)   # the exercise
+    # as saved when the cell sat two places further up, and at an index
+    # the lesson no longer has
+    old = moved_key("hallo", idx - 2, starter)
+    gone = moved_key("rechnen", 99, unique_cell("rechnen").last)
+    window.storage[old] = 'puts "Hallo, Welt!"'
+    window.storage[gone] = "6 * 7"
+    store.migrate_code_keys(@course)
+    assert_equal 'puts "Hallo, Welt!"', window.storage[moved_key("hallo", idx, starter)]
+    refute window.storage.key?(old), "the old key is removed (storage.js sends the removal along)"
+    assert_equal "6 * 7", window.storage[moved_key("rechnen", unique_cell("rechnen").first, unique_cell("rechnen").last)]
+    assert_equal 2, window.storage.keys.length
+  end
+
+  def test_saved_code_follows_its_cell_in_every_language
+    %w[en ja fr it].each do |lang|
+      idx, starter = unique_cell("variablen", lang, from: -1)
+      window.storage[moved_key("variablen", idx + 3, starter, lang)] = "code #{lang}"
+      store.migrate_code_keys(@course)
+      assert_equal "code #{lang}", window.storage[moved_key("variablen", idx, starter, lang)], lang
+    end
+  end
+
+  def test_code_of_a_cell_that_is_where_its_key_says_stays
+    idx, starter = unique_cell("hallo")
+    key = moved_key("hallo", idx, starter)
+    window.storage[key] = "kept"
+    store.migrate_code_keys(@course)
+    assert_equal({ key => "kept" }, window.storage)
+  end
+
+  def test_code_of_a_cell_whose_starter_changed_stays_unused
+    idx, = unique_cell("hallo")
+    keys = [moved_key("hallo", idx, "a starter the lesson no longer has"),
+            moved_key("nonsense", 1, "1 + 1"), "chunky_cell_xx_hallo_1@rj9cd"]
+    keys.each { |key| window.storage[key] = "kept" }
+    store.migrate_code_keys(@course)
+    assert_equal keys.sort, window.storage.keys.sort
+  end
+
+  def test_two_cells_with_the_same_starter_cannot_be_told_apart
+    cells = @course.cells(@course.index("hallo"), "de")
+    code = cells.each_with_index.select { |c, _| %w[c x].include?(c.t) }
+    a, b = code[0], code[1]
+    b[0].__target["code"] = a[0].code.to_s   # the lesson now has that starter twice
+    key = moved_key("hallo", 0, a[0].code.to_s)
+    window.storage[key] = "whose?"
+    store.migrate_code_keys(@course)
+    assert_equal({ key => "whose?" }, window.storage)
+  end
+
+  def test_where_the_cell_has_code_already_the_newer_stays
+    idx, starter = unique_cell("hallo", from: -1)
+    old = moved_key("hallo", idx - 2, starter)
+    now = moved_key("hallo", idx, starter)
+    window.storage[old] = "from before the move"
+    window.storage[now] = "typed after it"
+    window.storage["chunkysync_times"] = %({"#{old}": 1000, "#{now}": 2000})
+    store.migrate_code_keys(@course)
+    assert_equal "typed after it", window.storage[now]
+    refute window.storage.key?(old)
+
+    window.storage[old] = "from a newer file"
+    window.storage["chunkysync_times"] = %({"#{old}": 3000, "#{now}": 2000})
+    store.migrate_code_keys(@course)
+    assert_equal "from a newer file", window.storage[now]
+  end
+
+  def test_a_tabs_key_is_left_alone
+    idx, starter = unique_cell("hallo", from: -1)
+    key = "#{moved_key('hallo', idx - 2, starter)}~lib.rb"
+    window.storage[key] = "tab"
+    store.migrate_code_keys(@course)
+    assert_equal({ key => "tab" }, window.storage)
+  end
+
+  # a legacy key (no fingerprint) and a moved one in the same run
+  def test_a_key_without_a_fingerprint_still_moves_first
+    idx, starter = unique_cell("hallo", from: -1)
+    window.storage["chunky_cell_de_hallo_1"] = "2 + 2"
+    window.storage[moved_key("hallo", idx + 5, starter)] = "moved"
+    store.migrate_code_keys(@course)
+    assert_equal "2 + 2", window.storage[saved_key("hallo", 1)]
+    assert_equal "moved", window.storage[moved_key("hallo", idx, starter)]
+  end
+
+  # two stale keys of one cell (two of its earlier indices): whichever is
+  # looked at first, the newer code is what the cell gets
+  def test_of_two_keys_that_moved_to_one_cell_the_newer_stays
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    first = moved_key("hallo", idx + 5, starter)
+    second = moved_key("hallo", idx + 6, starter)
+    [[first, second], [second, first]].each do |newer, older|
+      window.storage.clear
+      [first, second].each { |key| window.storage[key] = key == newer ? "newer" : "older" }
+      window.storage["chunkysync_times"] = %({"#{newer}": 2000, "#{older}": 1000})
+      store.migrate_code_keys(@course)
+      assert_equal "newer", window.storage[now], "newer is #{newer == first ? 'looked at first' : 'looked at second'}"
+      refute window.storage.key?(first)
+      refute window.storage.key?(second)
+    end
+  end
+
+  def test_of_two_keys_that_moved_to_a_cell_with_newer_code_neither_stays
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    first = moved_key("hallo", idx + 5, starter)
+    second = moved_key("hallo", idx + 6, starter)
+    window.storage[now] = "typed after both"
+    window.storage[first] = "one"
+    window.storage[second] = "two"
+    window.storage["chunkysync_times"] = %({"#{first}": 1000, "#{second}": 2000, "#{now}": 3000})
+    store.migrate_code_keys(@course)
+    assert_equal "typed after both", window.storage[now]
+    assert_equal [now, "chunkysync_times"].sort, window.storage.keys.sort
+  end
+
+  # a key without a fingerprint goes to its cell first; a moved key of the
+  # same cell is then compared with what went there, not with nothing
+  def test_a_key_without_a_fingerprint_and_a_moved_one_of_the_same_cell
+    now = saved_key("hallo", 1)
+    moved = moved_key("hallo", 40, starter("hallo", 1))
+    [["chunky_cell_de_hallo_1", moved], [moved, "chunky_cell_de_hallo_1"]].each do |newer, older|
+      window.storage.clear
+      window.storage[newer] = "newer"
+      window.storage[older] = "older"
+      window.storage["chunkysync_times"] = %({"#{newer}": 2000, "#{older}": 1000})
+      store.migrate_code_keys(@course)
+      assert_equal "newer", window.storage[now], "newer is #{newer}"
+      assert_equal [now, "chunkysync_times"].sort, window.storage.keys.sort
+    end
+  end
+
+  # moved code keeps the time it was typed at, not the time of the move:
+  # a newer copy under another old key, coming in later, still wins
+  def test_moved_code_keeps_its_change_time
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    first = moved_key("hallo", idx + 5, starter)
+    second = moved_key("hallo", idx + 6, starter)
+    window.storage[first] = "typed at 1000"
+    window.storage["chunkysync_times"] = %({"#{first}": 1000})
+    store.migrate_code_keys(@course)
+    assert_equal 1000, JSON.parse(window.storage["chunkysync_times"])[now]
+
+    window.storage[second] = "typed at 2000"
+    window.storage["chunkysync_times"] = JSON.generate(JSON.parse(window.storage["chunkysync_times"]).merge(second => 2000))
+    store.migrate_code_keys(@course)
+    assert_equal "typed at 2000", window.storage[now]
+    refute window.storage.key?(second)
+  end
+
+  # the cell was reset after the old code was typed: it stays reset
+  def test_older_code_does_not_undo_a_newer_reset
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    old = moved_key("hallo", idx + 5, starter)
+    window.storage[old] = "typed before the reset"
+    window.storage["chunkysync_times"] = %({"#{old}": 1000, "#{now}": 3000})
+    store.migrate_code_keys(@course)
+    refute window.storage.key?(now)
+    refute window.storage.key?(old)
+
+    window.storage[old] = "typed after the reset"
+    window.storage["chunkysync_times"] = %({"#{old}": 4000, "#{now}": 3000})
+    store.migrate_code_keys(@course)
+    assert_equal "typed after the reset", window.storage[now]
+  end
+
   # ---------- View ----------
 
   def test_nav_links_sections_and_marks

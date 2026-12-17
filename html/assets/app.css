@@ -907,6 +907,24 @@ kbd {
 /* the editor's input is a hidden textarea: the ring goes on the editor,
    inset, as the cell clips what sticks out */
 .cell .CodeMirror-focused { outline: 3px solid var(--clip); outline-offset: -3px; }
+/* index.html initCell: how to run and how to leave, for the keyboard - over
+   the editor's lower right corner, taking no room (nothing moves); hidden
+   it still describes the input (aria-describedby) */
+.cell .cell-key-hint {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 6;
+  max-width: calc(100% - 3.5rem);
+  padding: 0.15rem 0.5rem;
+  font: 0.75rem/1.4 var(--font-print, sans-serif);
+  color: #f3efe4;
+  background: #3a404a;
+  border: 1px solid #8c9095;
+  pointer-events: none;
+  visibility: hidden;
+}
+.cell .shows-key-hint .cell-key-hint, .cell .CodeMirror.shows-key-hint .cell-key-hint { visibility: visible; }
 
 /* syntax colours on the cap: all at least 5:1 */
 .cell .cm-s-default .cm-keyword { color: var(--glow); }
@@ -1387,6 +1405,20 @@ kbd {
   color: var(--ink-soft);
 }
 .cell-earlier::before { content: "↑ " / ""; }
+/* What Chunky says about a failed check, at the cell as well: the bubble
+   stands at the end of the lesson, below the bonus (shell/app.rb say_at_cell) */
+.cell-said {
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-left: 4px solid var(--accent, #c8501e);
+  background: #fde6dc;
+  color: var(--ink);
+  font-family: var(--font-print);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  white-space: normal;
+}
+.cell-said code { font-family: var(--font-code); }
 
 /* The JRuby lesson ("engine": "jruby", main.rb add_engine_badge): which Ruby
    ran the cell - JRuby in its worker or the page's CRuby - and how long its

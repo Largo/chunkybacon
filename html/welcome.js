@@ -73,11 +73,16 @@
     if (!link || !start) return;
     var done = doneIds();
     // without the table of contents: "Continue" opens the course, which
-    // knows the lesson
-    var at = index ? resumeAt(done) : (done.length || stored("chunky_current") ? 0 : -1);
+    // knows the lesson - for the same visitors as with it (resumeAt: not
+    // for one who has only opened lesson 1; welcome.html's script before
+    // the buttons names that lesson too)
+    var current = String(stored("chunky_current") || "").replace(/"/g, "");
+    var at = index ? resumeAt(done) : (done.length || (current && current !== "hallo") ? 0 : -1);
     link.hidden = at < 0;
     start.className = at < 0 ? "btn primary" : "btn ghost";
     by("soFar").hidden = at < 0 || !index || !done.length;
+    // the line for a newcomer goes where "Continue" comes
+    if (by("newcomer")) by("newcomer").hidden = at >= 0;
     if (at < 0 || !index) return;
 
     link.setAttribute("data-href", "learn#" + index.ids[at]);

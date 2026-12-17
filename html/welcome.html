@@ -145,6 +145,9 @@
           <a class="btn primary" id="start" href="learn#hallo"><span data-l="de">Mit Lektion 1 beginnen</span><span data-l="en">Begin with lesson 1</span><span data-l="ja">レッスン1から始める</span><span data-l="fr">Commencer par la leçon 1</span><span data-l="it">Inizia dalla lezione 1</span></a>
           <a class="btn ghost" href="#lektionen"><span data-l="de">Lektion finden</span><span data-l="en">Find a lesson</span><span data-l="ja">レッスンを探す</span><span data-l="fr">Trouver une leçon</span><span data-l="it">Trova una lezione</span></a>
         </div>
+        <!-- for someone who has never programmed: the course starts there
+             (docs/PEDAGOGY.md P12); a returning learner sees the progress line instead -->
+        <p class="newcomer" id="newcomer"><span data-l="de">Noch nie programmiert? Beginnen Sie mit Lektion 1.</span><span data-l="en">Never programmed? Start with lesson 1.</span><span data-l="ja">プログラミングは初めてですか？レッスン1から始めましょう。</span><span data-l="fr">Jamais programmé ? Commencez par la leçon 1.</span><span data-l="it">Mai programmato? Inizi dalla lezione 1.</span></p>
         <p class="so-far" id="soFar" hidden><span class="so-far-bar" aria-hidden="true"><span id="soFarFill"></span></span><span id="soFarText"></span></p>
         <script>
           // ... and here they are filled in, before the page is first
@@ -157,6 +160,7 @@
             document.getElementById("continue").hidden = false;
             document.getElementById("start").className = "btn ghost";
             document.getElementById("soFar").hidden = !returning.done;
+            document.getElementById("newcomer").hidden = true;
             if (window.chunkyDrawResume) window.chunkyDrawResume();
           })();
         </script>
@@ -169,12 +173,9 @@
       </div>
       <a class="cell" href="learn#hallo" aria-hidden="true" tabindex="-1">
         <div class="bar"><span>Ruby 4.0</span><span>▶ Shift+Enter</span></div>
-        <div class="code"><span class="k">def</span> greet(name)
-  <span class="s">"Hello, #{name}!"</span>
-<span class="k">end</span>
-
-%w[Ada Matz].map { |n| greet(n) }</div>
-        <div class="out"><span class="r">=&gt;</span> ["Hello, Ada!", "Hello, Matz!"]</div>
+        <div class="code">puts <span class="s">"Chunky Bacon!"</span>
+6 * 7</div>
+        <div class="out">Chunky Bacon!<br><span class="r">=&gt;</span> 42</div>
       </a>
     </div>
   </div>

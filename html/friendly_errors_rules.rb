@@ -92,6 +92,118 @@ module FriendlyErrors
     label.to_s.sub(/\A(block|rescue|ensure) in /, "").split(/[#.]/).last.to_s
   end
 
+  # The words the first lessons teach for output: when Ruby's own spelling
+  # help offers several candidates (`put` -> puts, putc), one of these wins.
+  TAUGHT = %w[puts print p].freeze
+
+  # Which of Ruby's spelling candidates to name. One candidate: that one.
+  # Several: the single one the learner can know (a taught word, or a name
+  # from this cell or an earlier one); otherwise all of them, as a list -
+  # never just the first, which may be a word the course never shows
+  # (`putc` for `put`). Returns [suggestion] or [nil, list].
+  def self.pick(candidates, known)
+    candidates = candidates.map(&:to_s).uniq
+    return [candidates.first] if candidates.length < 2
+
+    liked = candidates.select { |s| TAUGHT.include?(s) || known.include?(s) }
+    return [liked.first] if liked.length == 1
+
+    [nil, (liked.empty? ? candidates : liked).first(3)]
+  end
+
+  # a typo finding with one suggestion (+one+, the message of the rule) or
+  # with several (typo_many)
+  def self.typo(c, one, vars, name, candidates, known, at)
+    s, many = pick(candidates, known)
+    return find(one, vars.merge(suggestion: s), at: at, label: :lbl_unknown) if s
+
+    quoted = many.map { |m| "`#{m}`" }
+    find(:typo_many, { name: name, either: list_join(quoted, c.lang, :w_or), list: list_join(quoted, c.lang) },
+         at: at, label: :lbl_unknown)
+  end
+
+  # ================================================================ characters
+  # Quotation marks, brackets and spaces that look right and are not: what
+  # a phone keyboard, a word processor or a Japanese input method puts in
+  # place of the straight, half-width character Ruby reads.
+  CURLY_QUOTES = "\u201C\u201D\u201E\u201F\u2018\u2019\u201A\u201B\u00AB\u00BB\u2039\u203A\uFF02\uFF07".freeze
+  WIDE_SPACES = "\u3000\u00A0".freeze
+
+  class Context
+    # line n without its comment and with the contents of its straight-quoted
+    # strings blanked (same length), so a “ inside "…" is left alone - also
+    # in a string that began on a line above
+    def code_only(n) = (n && n >= 1 ? code_lines[n - 1] : nil)
+
+    # every line of the cell as code_only gives it. A string runs on over
+    # the end of a line, a comment ends there: the quote that is open is
+    # carried from line to line.
+    def code_lines
+      @code_lines ||= begin
+        quote = nil
+        lines.map do |t|
+          out = +""
+          i = 0
+          while i < t.length
+            ch = t[i]
+            if quote
+              if ch == "\\"
+                out << "  "[0, [2, t.length - i].min]
+                i += 2
+                next
+              end
+              quote = nil if ch == quote
+              out << (quote ? " " : ch)
+            elsif ch == "#"
+              break
+            else
+              # ?' and ?" are one-character literals, not the start of a
+              # string - unless the quote is closed again on this line
+              # (x ?'a':'b')
+              char = i > 0 && t[i - 1] == "?" && !t[i + 1, t.length].include?(ch)
+              quote = ch if (ch == '"' || ch == "'") && !char
+              out << ch
+            end
+            i += 1
+          end
+          out
+        end
+      end
+    end
+  end
+
+  rule :odd_character, SyntaxError, NameError do |c|
+    e = c.error
+    ns = if e.is_a?(SyntaxError)
+           c.diagnostics.map { |d| d[:line] }.compact.uniq
+         else
+           next unless e.name.to_s.match?(/[#{CURLY_QUOTES}#{WIDE_SPACES}\uFF01-\uFF5E]/o)
+
+           [c.line].compact
+         end
+    hit = nil
+    ns.each do |n|
+      code = c.code_only(n) or next
+      col = code.index(/[#{CURLY_QUOTES}#{WIDE_SPACES}\uFF01-\uFF5E]/o) or next
+      hit = [n, col, code]
+      break
+    end
+    next unless hit
+
+    n, col, code = hit
+    ch = code[col]
+    if CURLY_QUOTES.include?(ch)
+      glyphs = code.scan(/[#{CURLY_QUOTES}]/o).uniq.first(2).join(" ")
+      plain = "\u2018\u2019\u201A\u201B\u2039\u203A\uFF07".include?(ch) ? "'" : '"'
+      find(:odd_quotes, { line: n, glyphs: glyphs, plain: plain }, at: [n, col, 1], label: :lbl_here)
+    elsif WIDE_SPACES.include?(ch)
+      find(ch == "\u3000" ? :odd_wide_space : :odd_nbsp, { line: n }, at: [n, col, 1], label: :lbl_here)
+    else
+      plain = (ch.ord - 0xFEE0).chr("UTF-8")
+      find(:odd_fullwidth, { line: n, glyph: ch, plain: plain }, at: [n, col, 1], label: :lbl_here)
+    end
+  end
+
   # ================================================================ syntax
   rule :syn_interpolation, SyntaxError do |c|
     next unless c.diag(/embedded expression/)
@@ -185,6 +297,36 @@ module FriendlyErrors
          at: [o[:line], o[:col], 1], label: :lbl_open)
   end
 
+  # `4,0` for 4.0, as written in German, French and Italian: only where
+  # Ruby stumbles over that comma or the line breaks off after it
+  # (`puts 12,75 +`) - `puts 1,2; end` has an `end` too many, and `1,2` is
+  # two values there - and outside brackets, where `1,2` is two values too.
+  # The bracket may have been opened on a line above.
+  rule :syn_decimal_comma, SyntaxError do |c|
+    found = nil
+    c.diagnostics.map { |d| d[:line] }.compact.uniq.each do |n|
+      code = c.code_only(n) or next
+      above = c.code_lines[0, n - 1].join("\n")
+      about = c.diagnostics.select { |d| d[:line] == n }
+      code.enum_for(:scan, /(?<![\w.,])(\d+),(\d+)(?![\w.,])/).each do
+        m = Regexp.last_match
+        before = above + code[0, m.begin(0)]
+        next unless before.count("([{") <= before.count(")]}")
+
+        comma = m.begin(0) + m[1].length
+        next unless about.any? { |d| d[:col] == comma || d[:msg].match?(/unexpected (?:','|end-of-input)/) }
+
+        found = [n, m]
+        break
+      end
+      break if found
+    end
+    next unless found
+
+    n, m = found
+    find(:syn_decimal_comma, { written: m[0], fixed: "#{m[1]}.#{m[2]}" }, at: [n, m.begin(0) + m[1].length, 1], label: :lbl_here)
+  end
+
   rule :syn_comma, SyntaxError do |c|
     d = c.diag(/`,` separator/) or next
     find(:syn_missing_comma, { line: d[:line] }, at: [d[:line], d[:col], 1], label: :lbl_here)
@@ -249,8 +391,14 @@ module FriendlyErrors
     end
     corrections = e.respond_to?(:corrections) ? e.corrections.map(&:to_s) : []
     known = c.constants + Object.constants.map(&:to_s).select { |k| k.match?(/\A[A-Z][a-z]/) }
-    if (s = corrections.first || similar(name, known))
-      next find(:const_typo, { name: name, suggestion: s }, at: at, label: :lbl_unknown)
+    cands = corrections.empty? ? [similar(name, known)].compact : corrections
+    next typo(c, :const_typo, { name: name }, name, cands, c.constants, at) if cands.any?
+    # `puts Hello`, `name = Kaz`: where a value is expected and nothing is
+    # asked of the word, it is most likely text without its quotes
+    t = c.text(c.line).to_s
+    if at[1] && t[0, at[1]].match?(/(?:\b(?:puts|print|p)[ (]\s*|(?<![=!<>])=\s*|[+,]\s*)\z/) &&
+       !t[(at[1] + name.length)..].to_s.match?(/\A\s*(?:\.|::|\()/)
+      next find(:const_text, { name: name }, at: at, label: :lbl_unknown)
     end
     find(:const_unknown, { name: name }, at: at, label: :lbl_unknown)
   end
@@ -301,9 +449,8 @@ module FriendlyErrors
     corrections = e.respond_to?(:corrections) ? e.corrections.map(&:to_s) : []
     params = encl ? encl[:params].scan(/[a-z_]\w*/) : []
     pool = (encl ? params : c.assignments.keys + c.binding_locals) + c.defs.map { |x| x[:name] }
-    if (s = corrections.first || similar(name, pool))
-      next find(:name_typo, { name: name, suggestion: s }, at: at, label: :lbl_unknown)
-    end
+    cands = corrections.empty? ? [similar(name, pool + TAUGHT)].compact : corrections
+    next typo(c, :name_typo, { name: name }, name, cands, pool, at) if cands.any?
     next find(:method_unknown, { meth: name }, at: at, label: :lbl_unknown) if e.is_a?(NoMethodError)
 
     find(:name_unknown, { name: name }, at: at, label: :lbl_unknown)
@@ -452,10 +599,13 @@ module FriendlyErrors
     rescue StandardError
       []
     end
-    s = corrections.first || similar(meth, pool) or next
+    cands = corrections.empty? ? [similar(meth, pool)].compact : corrections
+    next if cands.empty?
+
     site = c.call_site(c.line, meth)
     at = site ? [c.line, site[1] + 1, meth.length] : c.word_at(c.line, meth)
-    find(:method_typo, { suggestion: s, meth: meth, klass: class_word(e.receiver, c.lang) }, at: at, label: :lbl_unknown)
+    known = c.defs.map { |x| x[:name] } + c.source.scan(/\.([a-z_]\w*[?!]?)/).flatten
+    typo(c, :method_typo, { meth: meth, klass: class_word(e.receiver, c.lang) }, meth, cands, known, at)
   end
 
   # ================================================================ arguments

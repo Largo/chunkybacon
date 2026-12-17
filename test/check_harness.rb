@@ -11,6 +11,7 @@ require_relative "../html/browser_gems"
 require_relative "../html/rack_playground"
 require_relative "../html/sandbox_sim"
 require_relative "../html/earlier_cells"
+require_relative "../html/exercise_feedback"
 require "tmpdir"
 require "fileutils"
 require "rbconfig"
@@ -697,6 +698,12 @@ LIST_WRONG = {
   RUBY
 }.freeze
 
+# the wenn and strings exercises with one part exchanged, for the tables below
+W_EN = ->(middle) { %(number = 7\nif number > 10\n  "big"\n#{middle}else\n  "small"\nend) }
+W_DE = ->(middle) { %(zahl = 7\nif zahl > 10\n  "gross"\n#{middle}else\n  "klein"\nend) }
+S_EN = ->(line) { %(favorite_food = "Chunky Bacon"\n#{line}) }
+S_DE = ->(line) { %(lieblingsessen = "Chunky Bacon"\n#{line}) }
+
 # Answers that give the right output and must still fail the check (run for
 # every language, after the solutions): "with a loop" is the task's point,
 # and a loop word in a variable's name, a comment or a string is no loop.
@@ -706,6 +713,29 @@ WRONG = {
                   %(note = "5.times do"\nputs "Chunky Bacon!\\n" * 5),
                   # "exactly five times": four or six are not five
                   %(6.times { puts "Chunky Bacon!" }), %(4.times { puts "Chunky Bacon!" }), %(7.times.map { "Chunky Bacon!" })],
+  # rechnen: the whole-number trap, and 12.75 typed in (a "/" or "fdiv" in a comment is no division)
+  "rechnen" => [%(3 * 17 / 4), %(12.75), %(12.75   # 51 / 4), %(puts 12.75   # fdiv), %(3 * 17   # 51 / 4.0 is 12.75),
+                # the answer typed under the starter's line, and a quarter without a division
+                %(3 * 17\n12.75), %(3 * 17 * 0.25)],
+  # hallo: the text only in a comment, and without its comma
+  "hallo" => [%(# Hello, World!), %(# Hallo, Welt!), %(puts "Hello World!"), %(puts "Hallo Welt!")],
+  # strings: the "#{" only in a comment, and the capitals typed in (the task: "let one of the methods above")
+  "strings" => [S_EN.(%(puts "I love CHUNKY BACON!"   # \#{favorite_food.upcase})), S_DE.(%(puts "Ich mag CHUNKY BACON!"   # \#{lieblingsessen.upcase})),
+                %(favorite_food = "CHUNKY BACON"\nputs "I love \#{favorite_food}!"), %(lieblingsessen = "CHUNKY BACON"\nputs "Ich mag \#{lieblingsessen}!"),
+                S_EN.(%(puts "I love \#{"CHUNKY BACON"}!")), S_DE.(%(puts "Ich mag \#{"CHUNKY BACON"}!"))],
+  # wenn: the starter's gap left as a comment, the word typed in without the keyword (in a comment,
+  # in a string), and a second condition that sends 7 to the wrong case - in the English names and
+  # the German ones
+  "wenn" => [%(number = 7\nif number > 10\n  "big"\n# elsif number > 5\n#   "medium"\nelse\n  "small"\nend),
+             %(number = 7\n"medium"   # elsif), %(number = 7\nnote = "elsif"\n"medium"),
+             %(number = 7\nif number > 10\n  "big"\nelsif number > 8\n  "medium"\nelse\n  "small"\nend),
+             %(number = 7\nif number > 10\n  "big"\nelsif number > 5\nelse\n  "small"\nend),
+             %(zahl = 7\nif zahl > 10\n  "gross"\n# elsif zahl > 5\n#   "mittel"\nelse\n  "klein"\nend),
+             %(zahl = 7\n"mittel"   # elsif), %(zahl = 7\nnotiz = "elsif"\n"mittel"),
+             %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 8\n  "mittel"\nelse\n  "klein"\nend),
+             # "small" turned into "medium" behind an elsif that never holds: one of the three answers is gone
+             %(number = 7\nif number > 10\n  "big"\nelsif number > 100\n  "huge"\nelse\n  "medium"\nend),
+             %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 100\n  "riesig"\nelse\n  "mittel"\nend)],
   # the strings bonus: values typed in (the en starter's comment says "reversed", a string may say
   # ".reverse"), in the German names and in the English ones
   "strings#bonus" => [%(word = "Racecar"\nbackwards = "racecaR"   # the word reversed\npalindrome = true\nlength = 7),
@@ -717,6 +747,63 @@ WRONG = {
                       %(wort = "Lagerregal"\nrueckwaerts = wort.reverse\npalindrom = wort.downcase == rueckwaerts.downcase\nlaenge = 10)],
   "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
 }.merge(LIST_WRONG).freeze
+
+# Wrong answers an exercise's "feedback" speaks to (html/exercise_feedback.rb,
+# docs/HANDOVER.md §6v): per exercise and code language (ja, fr and it run
+# en's), tried after WRONG. Each must fail the check, and every feedback
+# entry must be the first that holds for at least one answer of WRONG or of
+# this table - an entry no answer reaches fails the run. A solution passes
+# its check (above), so the page never asks its feedback.
+# A sample written as [code, k] also names its answer: feedback[k] must be
+# the first entry that holds for it.
+RECHNEN_FEEDBACK = [[%(3 * 17 / 4), 0], [%(puts 3 * 17 / 4), 0], [%(12.75), 1], [%(3 * 17 * 0.25), 1], [%(3 * 17\n12.75), 1],
+                    [%(puts 3 * 17), 2], [%((3 * 17 / 4.0).round), 3], [%((3 * 17 / 4.0).round(1)), 3]].freeze
+SCHLEIFEN_FEEDBACK = [[([%(puts "Chunky Bacon!")] * 5).join("\n"), 0], [%(puts "Chunky Bacon!\\n" * 5), 0],
+                      [%(3.times do\n  puts "Chunky Bacon!"\nend), 1], [%(5.times do\n  puts "Chunky Bacon"\nend), 2],
+                      [%(5.times do\n  puts "chunky bacon!"\nend), 2],
+                      # nothing printed, the sentence in the value the cell shows: the count is what is said
+                      # (five of them in a loop pass without puts), never that puts is missing
+                      [%(["Chunky Bacon!"] * 5), 3], [%(4.times.map { "Chunky Bacon!" }), 4], [%("Chunky Bacon!"), 4],
+                      [%(5.times do\n  "Chunky Bacon!"\nend), 5]].freeze
+FEEDBACK_WRONG = {
+  "hallo" => {
+    "en" => [[%(puts "Hello World"), 0], [%(puts "hello, world!"), 0], [%("Hello, World"), 0], [%(puts "Hi"), 1], [%(1 + 1), 1]],
+    "de" => [[%(puts "Hallo Welt"), 0], [%(puts "hallo, welt!"), 0], [%("Hallo, Welt"), 0], [%(puts "Hi"), 1], [%(1 + 1), 1]]
+  },
+  "rechnen" => { "en" => RECHNEN_FEEDBACK, "de" => RECHNEN_FEEDBACK },
+  "variablen" => {
+    "en" => [[%(name = "Kaz"), 0], [%(age = 7), 0], [%(name = "Kaz"\n# age = 7), 0],
+             [%(name = "Kaz"\nage = "7"), 1], [%(name = "Kaz"\nage = 7.5), 2], [%(name = ""\nage = 7), 3], [%(name = 7\nage = 7), 4]],
+    "de" => [[%(name = "Kaz"), 0], [%(alter = 7), 0], [%(name = "Kaz"\n# alter = 7), 0],
+             [%(name = "Kaz"\nalter = "7"), 1], [%(name = "Kaz"\nalter = 7.5), 2], [%(name = ""\nalter = 7), 3], [%(name = 7\nalter = 7), 4]]
+  },
+  "strings" => {
+    "en" => [[S_EN.(%(puts "I love " + favorite_food.upcase + "!")), 0], [S_EN.(%(puts "I love CHUNKY BACON!")), 0],
+             [S_EN.(%(puts "I love CHUNKY BACON!"   # \#{favorite_food.upcase})), 0],
+             [%(favorite_food = "CHUNKY BACON"\nputs "I love \#{favorite_food}!"), 1], [S_EN.(%(puts "I love \#{"CHUNKY BACON"}!")), 1],
+             [S_EN.(%(puts 'I love \#{favorite_food.upcase}!')), 2], [S_EN.(%(puts "I love \#{favorite_food}!")), 3],
+             [S_EN.(%(puts "I love \#{favorite_food.upcase}")), 4], [S_EN.(%(puts "I love \#{favorite_food}!".upcase)), 4]],
+    "de" => [[S_DE.(%(puts "Ich mag " + lieblingsessen.upcase + "!")), 0], [S_DE.(%(puts "Ich mag CHUNKY BACON!")), 0],
+             [S_DE.(%(puts "Ich mag CHUNKY BACON!"   # \#{lieblingsessen.upcase})), 0],
+             [%(lieblingsessen = "CHUNKY BACON"\nputs "Ich mag \#{lieblingsessen}!"), 1], [S_DE.(%(puts "Ich mag \#{"CHUNKY BACON"}!")), 1],
+             [S_DE.(%(puts 'Ich mag \#{lieblingsessen.upcase}!')), 2], [S_DE.(%(puts "Ich mag \#{lieblingsessen}!")), 3],
+             [S_DE.(%(puts "Ich mag \#{lieblingsessen.upcase}")), 4], [S_DE.(%(puts "Ich mag \#{lieblingsessen}!".upcase)), 4]]
+  },
+  "wenn" => {
+    "en" => [[W_EN.(%(# elsif number > 5\n  "medium"\n)), 0], [W_EN.("# elsif ...\n").sub("= 7", "= 3"), 0],
+             [W_EN.(%(elseif number > 5\n  "medium"\n)), 1], [W_EN.(%(elsif number = 5\n  "medium"\n)), 2],
+             [W_EN.(""), 3], [%(number = 7\nif number > 10\n  "big"\nend\nif number > 5\n  "medium"\nelse\n  "small"\nend), 3],
+             # "small" turned into "medium", behind an elsif that never holds
+             [%(number = 7\nif number > 10\n  "big"\nelsif number > 100\n  "huge"\nelse\n  "medium"\nend), 4],
+             [W_EN.(%(elsif number > 8\n  "medium"\n)), 5], [W_EN.(%(elsif number > 5\n)), 4]],
+    "de" => [[W_DE.(%(# elsif zahl > 5\n  "mittel"\n)), 0], [W_DE.("# elsif ...\n").sub("= 7", "= 3"), 0],
+             [W_DE.(%(elseif zahl > 5\n  "mittel"\n)), 1], [W_DE.(%(elsif zahl = 5\n  "mittel"\n)), 2],
+             [W_DE.(""), 3], [%(zahl = 7\nif zahl > 10\n  "gross"\nend\nif zahl > 5\n  "mittel"\nelse\n  "klein"\nend), 3],
+             [%(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 100\n  "riesig"\nelse\n  "mittel"\nend), 4],
+             [W_DE.(%(elsif zahl > 8\n  "mittel"\n)), 5], [W_DE.(%(elsif zahl > 5\n)), 4]]
+  },
+  "schleifen" => { "en" => SCHLEIFEN_FEEDBACK, "de" => SCHLEIFEN_FEEDBACK }
+}.freeze
 
 # The TruffleRuby lesson's solutions (the same code in de and en), and wrong
 # ones its check must refuse: a step too many, and the largest start
@@ -842,27 +929,60 @@ IRONRUBY_WRONG = [
 
 SOLUTIONS = {
   "hallo" => {
-    "de" => [%(puts "Hallo, Welt!"), %("Hallo, Welt!")],
-    "en" => [%(puts "Hello, World!"), %("Hello, World!")]
+    # other ways to show it: print, single quotes, two strings joined
+    "de" => [%(puts "Hallo, Welt!"), %("Hallo, Welt!"), %(print "Hallo, Welt!"), %(puts 'Hallo, Welt!'), %(puts "Hallo, " + "Welt!")],
+    "en" => [%(puts "Hello, World!"), %("Hello, World!"), %(print "Hello, World!"), %(puts 'Hello, World!'), %(puts "Hello, " + "World!")]
   },
   "rechnen" => {
-    "de" => [%(puts 3 * 17 / 4.0), %(3 * 17 / 4.0), %((3 * 17).fdiv(4))],
-    "en" => [%(puts 3 * 17 / 4.0), %(3 * 17 / 4.0), %((3 * 17).fdiv(4))]
+    # the starter's line completed (its comment stays), the float in another place, and interpolation
+    "de" => [%(puts 3 * 17 / 4.0), %(3 * 17 / 4.0), %((3 * 17).fdiv(4)),
+             %(3 * 17 / 4.0   # drei Pizzas zu je 17 Franken – und jetzt durch vier teilen), %(3 * 17.0 / 4), %((3 * 17) / 4.0),
+             %(puts "\#{3 * 17 / 4.0}"),
+             # rounded to cents, the division first, to_f, the bill worked out by hand
+             %((3 * 17 / 4.0).round(2)), %(3 * 17.fdiv(4)), %(puts 3 * 17 / 4.to_f), %(3 * (17 / 4.0)), %(51 / 4.0)],
+    "en" => [%(puts 3 * 17 / 4.0), %(3 * 17 / 4.0), %((3 * 17).fdiv(4)),
+             %(3 * 17 / 4.0   # three pizzas at 17 francs - now share the bill among four), %(3 * 17.0 / 4), %((3 * 17) / 4.0),
+             %(puts "\#{3 * 17 / 4.0}"),
+             # rounded to cents, the division first, to_f, the bill worked out by hand
+             %((3 * 17 / 4.0).round(2)), %(3 * 17.fdiv(4)), %(puts 3 * 17 / 4.to_f), %(3 * (17 / 4.0)), %(51 / 4.0)]
   },
   "variablen" => {
     "de" => [%(name = "Kaz"\nalter = 7)],
     "en" => [%(name = "Kaz"\nage = 7)]
   },
   "strings" => {
-    "de" => [%(lieblingsessen = "Chunky Bacon"\nputs "Ich mag \#{lieblingsessen.upcase}!"), %(lieblingsessen = "Chunky Bacon"\n"Ich mag \#{lieblingsessen.upcase}!")],
-    "en" => [%(favorite_food = "Chunky Bacon"\nputs "I love \#{favorite_food.upcase}!"), %(favorite_food = "Chunky Bacon"\n"I love \#{favorite_food.upcase}!")]
+    "de" => [%(lieblingsessen = "Chunky Bacon"\nputs "Ich mag \#{lieblingsessen.upcase}!"), %(lieblingsessen = "Chunky Bacon"\n"Ich mag \#{lieblingsessen.upcase}!"),
+             # the "!" joined on, the capitals made first, upcase!, print
+             S_DE.(%(puts "Ich mag \#{lieblingsessen.upcase}" + "!")), S_DE.(%(laut = lieblingsessen.upcase\nputs "Ich mag \#{laut}!")),
+             S_DE.(%(lieblingsessen.upcase!\nputs "Ich mag \#{lieblingsessen}!")), S_DE.(%(print "Ich mag \#{lieblingsessen.upcase}!"))],
+    "en" => [%(favorite_food = "Chunky Bacon"\nputs "I love \#{favorite_food.upcase}!"), %(favorite_food = "Chunky Bacon"\n"I love \#{favorite_food.upcase}!"),
+             S_EN.(%(puts "I love \#{favorite_food.upcase}" + "!")), S_EN.(%(shout = favorite_food.upcase\nputs "I love \#{shout}!")),
+             S_EN.(%(favorite_food.upcase!\nputs "I love \#{favorite_food}!")), S_EN.(%(print "I love \#{favorite_food.upcase}!"))]
   },
   "wenn" => {
     "de" => [%(zahl = 7\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend),
              # "Probier danach andere Zahlen aus": the check follows `zahl`
-             %(zahl = 12\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 3\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend)],
+             %(zahl = 12\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 3\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend),
+             %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5 && zahl <= 10\n  "mittel"\nelse\n  "klein"\nend),
+             %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5 then "mittel"\nelse\n  "klein"\nend),
+             %(zahl = 7\nif zahl > 10\n  "gross"\n# elsif ...\nelsif zahl >= 6\n  "mittel"\nelse\n  "klein"\nend),
+             %(zahl = 10\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend),
+             # a range asked, between?, the cases in another order, a decimal number, all on one line
+             W_DE.(%(elsif (6..10).include?(zahl)\n  "mittel"\n)), W_DE.(%(elsif zahl.between?(6, 10)\n  "mittel"\n)),
+             %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl <= 5\n  "klein"\nelse\n  "mittel"\nend),
+             W_DE.(%(elsif zahl > 5\n  "mittel"\n)).sub("= 7", "= 5.5"),
+             %(zahl = 7\ngroesse = if zahl > 10 then "gross" elsif zahl > 5 then "mittel" else "klein" end\nputs groesse)],
     "en" => [%(number = 7\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 7\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend),
-             %(number = 12\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 3\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend)]
+             %(number = 12\nif number > 10\n  puts "big"\nelsif number > 5\n  puts "medium"\nelse\n  puts "small"\nend), %(number = 3\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend),
+             # the gap filled in other ways: the upper limit spelt out, `then` on one line, the comment kept, 10 itself
+             %(number = 7\nif number > 10\n  "big"\nelsif number > 5 && number <= 10\n  "medium"\nelse\n  "small"\nend),
+             %(number = 7\nif number > 10\n  "big"\nelsif number > 5 then "medium"\nelse\n  "small"\nend),
+             %(number = 7\nif number > 10\n  "big"\n# elsif ...\nelsif number >= 6\n  "medium"\nelse\n  "small"\nend),
+             %(number = 10\nif number > 10\n  "big"\nelsif number > 5\n  "medium"\nelse\n  "small"\nend),
+             W_EN.(%(elsif (6..10).include?(number)\n  "medium"\n)), W_EN.(%(elsif number.between?(6, 10)\n  "medium"\n)),
+             %(number = 7\nif number > 10\n  "big"\nelsif number <= 5\n  "small"\nelse\n  "medium"\nend),
+             W_EN.(%(elsif number > 5\n  "medium"\n)).sub("= 7", "= 5.5"),
+             %(number = 7\nsize = if number > 10 then "big" elsif number > 5 then "medium" else "small" end\nputs size)]
   },
   "schleifen" => {
     "de" => [%(5.times do\n  puts "Chunky Bacon!"\nend), %(5.times.map { "Chunky Bacon!" }),
@@ -6736,7 +6856,14 @@ def run_harness(langs)
     solutions = SOLUTIONS.fetch(key).fetch(SOLUTION_LANG.fetch(lang, lang))
     variants = [["starter", exercise["code"]]] +
                solutions.each_with_index.map { |s, i| ["solution#{i + 1}", s] } +
-               WRONG.fetch(key, []).each_with_index.map { |s, i| ["wrong#{i + 1}", s] }
+               WRONG.fetch(key, []).each_with_index.map { |s, i| ["wrong#{i + 1}", s] } +
+               FEEDBACK_WRONG.fetch(key, {}).fetch(SOLUTION_LANG.fetch(lang, lang), [])
+                             .each_with_index.map { |s, i| ["wrong-feedback#{i + 1}", Array(s).first] }
+    # a sample written as [code, k] names the entry that must be its answer
+    must_answer = FEEDBACK_WRONG.fetch(key, {}).fetch(SOLUTION_LANG.fetch(lang, lang), [])
+                             .each_with_index.to_h { |s, i| ["wrong-feedback#{i + 1}", s.is_a?(Array) ? s[1] : nil] }.compact
+    feedback = exercise["feedback"]
+    fired = {}
 
     variants.each do |label, candidate|
       # its own top-level scope, as main.rb's TopLevel.binding: a `using`
@@ -6828,6 +6955,25 @@ def run_harness(langs)
         puts "FAIL #{key}/#{lang} (#{label}): does not pass check"
         failures += 1
       end
+      next unless feedback.is_a?(Array)
+
+      # what the page would say about this answer: the first entry that
+      # holds (the binding still has output, result and code, as main.rb's)
+      if label.start_with?("wrong")
+        at = ExerciseFeedback.first(feedback, bind)
+        fired[at] = label if at
+        if must_answer.key?(label) && at != must_answer[label]
+          puts "FAIL #{key}/#{lang} (#{label}): answered by feedback[#{at.inspect}], not by feedback[#{must_answer[label]}]"
+          failures += 1
+        end
+      end
+    end
+    Array(feedback).each_index do |at|
+      next if fired.key?(at)
+
+      puts "FAIL #{key}/#{lang}: feedback[#{at}] (#{feedback[at]["if"]}) is never the answer - " \
+           "add a wrong answer it speaks to (FEEDBACK_WRONG[#{key.inspect}])"
+      failures += 1
     end
     end
   end

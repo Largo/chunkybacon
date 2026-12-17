@@ -1567,7 +1567,7 @@ await page.waitForFunction(i => document.querySelector(`#cell-out-${i} .friendly
 friendly = await friendlyBox();
 check('... and the explanation Japanese', friendly && friendly.lang === 'ja' && friendly.title === 'Rubyのかけ算は * です');
 
-// ---------- 💡 hints: a nudge, the detailed hint, then a solution (shell/app.rb reveal_hint) ----------
+// ---------- 💡 hints: a nudge, the detailed hint, then a solution (shell/app.rb reveal_hint, failed_words) ----------
 await page.selectOption('#langSelect', 'de');
 await page.waitForTimeout(300);
 await page.click('#lessonNav a[data-id="hallo"]');
@@ -1582,8 +1582,12 @@ check('one click: the nudge, the button offers another', (await hintSteps()).len
   !(await page.$eval(`#cell-hints-${hintIdx}`, p => p.hidden)));
 await setExercise('1 + 1');
 await runExercise();
-check('a failed check adds the detailed hint and Chunky says it', (await hintSteps()).length === 2 &&
-  (await page.textContent('#chunkyText')).includes((await hintSteps())[1].replace('💡 ', '')) && (await page.textContent(hintBtn)) === '💡 Lösung zeigen');
+// a failed check gives the nudge only, and that one is out: the further
+// steps are the learner's to ask for (docs/PEDAGOGY.md P15, first_run_test.mjs)
+check('a failed check reveals no further hint and says where the next one is', (await hintSteps()).length === 1 &&
+  (await page.textContent('#chunkyText')).includes('💡-Knopf') && (await page.textContent(hintBtn)) === '💡 Noch ein Tipp');
+await page.click(hintBtn);
+check('💡 again: the detailed hint, the button offers the solution', (await hintSteps()).length === 2 && (await page.textContent(hintBtn)) === '💡 Lösung zeigen');
 await runExercise();
 check('another failure repeats no hint and points at the solution', (await hintSteps()).length === 2 && (await page.textContent('#chunkyText')).includes('Lösung zeigen'));
 await page.click(hintBtn);

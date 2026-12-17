@@ -475,7 +475,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxFailed": "Fluxpinel konnte nicht geladen werden: %s",
       "fluxSlow": "Laden dauerte länger als %s s – eine langsame Verbindung?",
       "fluxOffline": "Fluxpinel braucht eine Verbindung – es gehört nicht zur Offline-Kopie des Kurses.",
-      "fluxStderr": "Das Programm schrieb nach stderr:"
+      "fluxStderr": "Das Programm schrieb nach stderr:",
+      "hintAsk": "Brauchst du mehr? Der 💡-Knopf an der Zelle hat den nächsten Tipp.",
+      "starterComment": "In der Zelle steht noch nichts von dir. Schreib deine Zeile unter die Zeile mit dem #, dann ▶ Ausführen.",
+      "starterSame": "Die Zelle ist noch so, wie sie war. Ändere den Code so, wie es die Aufgabe verlangt, dann ▶ Ausführen."
     },
     "en": {
       "title": "Let's Ruby",
@@ -939,7 +942,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxFailed": "Fluxpinel could not be loaded: %s",
       "fluxSlow": "loading took longer than %s s – a slow connection?",
       "fluxOffline": "Fluxpinel needs a connection – it is not part of the course’s offline copy.",
-      "fluxStderr": "The program wrote to stderr:"
+      "fluxStderr": "The program wrote to stderr:",
+      "hintAsk": "Need more? The 💡 button on the cell has the next hint.",
+      "starterComment": "The cell has nothing of yours yet. Write your line under the line that starts with #, then ▶ Run.",
+      "starterSame": "The cell is still as it was. Change the code the way the task asks, then ▶ Run."
     },
     "ja": {
       "title": "Let's Ruby",
@@ -1403,7 +1409,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxFailed": "Fluxpinelを読み込めませんでした：%s",
       "fluxSlow": "読み込みに%s秒以上かかりました。接続が遅いのかもしれません。",
       "fluxOffline": "Fluxpinelには接続が必要です。コースのオフライン版には入っていません。",
-      "fluxStderr": "プログラムがstderrに書いたもの："
+      "fluxStderr": "プログラムがstderrに書いたもの：",
+      "hintAsk": "もっと知りたいときは、セルの💡ボタンに次のヒントがあるよ。",
+      "starterComment": "セルにはまだ何も書かれていないよ。# で始まる行の下にコードを書いて、▶ 実行を押してね。",
+      "starterSame": "セルはまだ最初のままだよ。課題に合わせてコードを書きかえてから、▶ 実行を押してね。"
     },
     "fr": {
       "title": "Let's Ruby",
@@ -1867,7 +1876,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxFailed": "Fluxpinel n’a pas pu être chargé : %s",
       "fluxSlow": "le chargement a pris plus de %s s – une connexion lente ?",
       "fluxOffline": "Fluxpinel a besoin d’une connexion – il ne fait pas partie de la copie hors ligne du cours.",
-      "fluxStderr": "Le programme a écrit sur stderr :"
+      "fluxStderr": "Le programme a écrit sur stderr :",
+      "hintAsk": "Besoin d'aide ? Le bouton 💡 de la cellule donne l'indice suivant.",
+      "starterComment": "La cellule ne contient encore rien de vous. Écrivez votre ligne sous celle qui commence par #, puis ▶ Exécuter.",
+      "starterSame": "La cellule est encore telle quelle. Modifiez le code comme le demande l'exercice, puis ▶ Exécuter."
     },
     "it": {
       "title": "Let's Ruby",
@@ -2331,7 +2343,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxFailed": "Non è stato possibile caricare Fluxpinel: %s",
       "fluxSlow": "il caricamento ha richiesto più di %s s – una connessione lenta?",
       "fluxOffline": "Fluxpinel ha bisogno di una connessione – non fa parte della copia offline del corso.",
-      "fluxStderr": "Il programma ha scritto su stderr:"
+      "fluxStderr": "Il programma ha scritto su stderr:",
+      "hintAsk": "Ti serve altro? Il pulsante 💡 della cella ha il prossimo suggerimento.",
+      "starterComment": "Nella cella non c'è ancora niente di tuo. Scrivi la tua riga sotto quella che inizia con #, poi ▶ Esegui.",
+      "starterSame": "La cella è ancora com'era. Modifica il codice come chiede l'esercizio, poi ▶ Esegui."
     }
   },
   "lessons": [
@@ -2357,7 +2372,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Unter der Zelle steht jetzt <code>=&gt; 2</code>: Ruby hat 1 + 1 ausgerechnet. Was hinter dem <code>=&gt;</code> steht, ist der <strong>Wert</strong> der Zeile. Ändere eine Zahl und führ die Zelle noch einmal aus. Oder schalte <em>⚡ Live</em> neben <em>▶ Ausführen</em> ein: Dann läuft die Zelle, eine Sekunde nachdem du aufgehört hast zu tippen.</p><p>Ruby kann auch Text schreiben:</p>"
+            "html": "<p>Unter der Zelle steht jetzt <code>=&gt; 2</code>: Ruby hat 1 + 1 ausgerechnet. Was hinter dem <code>=&gt;</code> steht, ist der <strong>Wert</strong> der Zeile. Ändere eine Zahl und führ die Zelle noch einmal aus. Alles, was du lernst, steht auch auf dem <button type='button' class='cheat-link'>📋 Spickzettel</button> oben auf der Seite.</p><p>Ruby kann auch Text schreiben:</p>"
           },
           {
             "t": "c",
@@ -2373,7 +2388,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby führt die Zeilen von oben nach unten aus. Jedes <code>puts</code> schreibt eine Zeile, und das <code>=&gt;</code> zeigt den Wert der letzten Zeile: 42.</p><p>Ändere ruhig etwas und schau, was passiert: Eine rote Fehlermeldung ist ein Hinweis, keine Strafe. Alles, was du lernst, steht auch auf dem <button type='button' class='cheat-link'>📋 Spickzettel</button> oben auf der Seite.</p><div class='docs'><strong>Nachschlagen:</strong> <a href='https://www.ruby-lang.org/de/documentation/quickstart/' target='_blank'>Ruby in zwanzig Minuten</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts in der Ruby-Doku</a> (englisch)</div><div class='task'><strong>Aufgabe:</strong> Jetzt du. Bring die Zelle unten dazu, <code>Hallo, Welt!</code> zu zeigen – mit <code>puts</code> oder als Wert der letzten Zeile.</div>"
+            "html": "<p>Ruby führt die Zeilen von oben nach unten aus. Jedes <code>puts</code> schreibt eine Zeile, und das <code>=&gt;</code> zeigt den Wert der letzten Zeile: 42.</p><p>Mach jetzt absichtlich etwas kaputt: Nimm in der Zelle mit „Chunky Bacon!“ das schliessende Anführungszeichen weg und führ sie aus. Ruby sagt, was es nicht lesen konnte – ein Hinweis, keine Strafe. Wer programmiert, bekommt solche Meldungen täglich. Setz das Anführungszeichen wieder hin.</p><div class='docs'><strong>Nachschlagen:</strong> <a href='https://www.ruby-lang.org/de/documentation/quickstart/' target='_blank'>Ruby in zwanzig Minuten</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts in der Ruby-Doku</a> (englisch)</div><div class='task'><strong>Aufgabe:</strong> Jetzt du. Bring die Zelle unten dazu, <code>Hallo, Welt!</code> zu zeigen, mit <code>puts</code>.</div>"
           },
           {
             "t": "x",
@@ -2382,8 +2397,18 @@ window.LESSONS_JSON = JSON.stringify({
               "Schreib eine Zeile unter die Zeile, die mit # anfängt: <code>puts</code> und dahinter den Text in Anführungszeichen – wie oben in der Zelle mit „Chunky Bacon!“."
             ],
             "check": "output.include?(\"Hallo, Welt!\") || result == \"Hallo, Welt!\"",
-            "hint": "Schreib <code>puts \"Hallo, Welt!\"</code> – oder nur <code>\"Hallo, Welt!\"</code> als letzte Zeile.",
-            "solution": "puts \"Hallo, Welt!\""
+            "hint": "Schreib <code>puts \"Hallo, Welt!\"</code> – mit Komma und Ausrufezeichen.",
+            "solution": "puts \"Hallo, Welt!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).downcase.include?(\"hallo\")",
+                "say": "Fast: Die Zelle zeigt %{shown}. Die Aufgabe möchte genau <code>Hallo, Welt!</code> – vergleich Grossbuchstaben, Komma und Ausrufezeichen."
+              },
+              {
+                "if": "!output.strip.empty? || !result.nil?",
+                "say": "Noch nicht: Die Zelle zeigt %{shown}; die Aufgabe möchte <code>Hallo, Welt!</code>."
+              }
+            ]
           }
         ]
       },
@@ -2401,7 +2426,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Below the cell you see <code>=&gt; 2</code>: Ruby has worked out 1 + 1. What comes after the <code>=&gt;</code> is the <strong>value</strong> of the line. Change a number and run the cell again. Or switch on <em>⚡ Live</em> next to <em>▶ Run</em>: the cell then runs a second after you stop typing.</p><p>Ruby can also write text:</p>"
+            "html": "<p>Below the cell you see <code>=&gt; 2</code>: Ruby has worked out 1 + 1. What comes after the <code>=&gt;</code> is the <strong>value</strong> of the line. Change a number and run the cell again. Everything you learn is also on the <button type='button' class='cheat-link'>📋 Cheat sheet</button> at the top of the page.</p><p>Ruby can also write text:</p>"
           },
           {
             "t": "c",
@@ -2417,7 +2442,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby runs the lines from top to bottom. Each <code>puts</code> writes one line, and the <code>=&gt;</code> shows the value of the last line: 42.</p><p>Change things and see what happens: a red error message is a hint, not a punishment. Everything you learn is also on the <button type='button' class='cheat-link'>📋 Cheat sheet</button> at the top of the page.</p><div class='docs'><strong>Look it up:</strong> <a href='https://www.ruby-lang.org/en/documentation/quickstart/' target='_blank'>Ruby in Twenty Minutes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts in the Ruby docs</a></div><div class='task'><strong>Task:</strong> Your turn. Make the cell below show <code>Hello, World!</code> – with <code>puts</code>, or as the value of the last line.</div>"
+            "html": "<p>Ruby runs the lines from top to bottom. Each <code>puts</code> writes one line, and the <code>=&gt;</code> shows the value of the last line: 42.</p><p>Break something on purpose: delete the closing quote in the “Chunky Bacon!” cell and run it. Ruby says what it could not read: a hint, not a punishment. Everyone who programs gets these daily. Put the quote back.</p><div class='docs'><strong>Look it up:</strong> <a href='https://www.ruby-lang.org/en/documentation/quickstart/' target='_blank'>Ruby in Twenty Minutes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts in the Ruby docs</a></div><div class='task'><strong>Task:</strong> Your turn. Make the cell below show <code>Hello, World!</code> with <code>puts</code>.</div>"
           },
           {
             "t": "x",
@@ -2426,8 +2451,18 @@ window.LESSONS_JSON = JSON.stringify({
               "Type one line below the line that starts with #: <code>puts</code>, then the text in double quotes – like the “Chunky Bacon!” cell above."
             ],
             "check": "output.include?(\"Hello, World!\") || result == \"Hello, World!\"",
-            "hint": "Write <code>puts \"Hello, World!\"</code> – or <code>\"Hello, World!\"</code> alone as the last line.",
-            "solution": "puts \"Hello, World!\""
+            "hint": "Write <code>puts \"Hello, World!\"</code> – with the comma and the exclamation mark.",
+            "solution": "puts \"Hello, World!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).downcase.include?(\"hello\")",
+                "say": "Nearly: the cell shows %{shown}. The task asks for exactly <code>Hello, World!</code> – compare the capitals, the comma and the exclamation mark."
+              },
+              {
+                "if": "!output.strip.empty? || !result.nil?",
+                "say": "Not yet: the cell shows %{shown}; the task asks for <code>Hello, World!</code>."
+              }
+            ]
           }
         ]
       },
@@ -2445,7 +2480,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>セルの下に<code>=&gt; 2</code>と表示されました。Rubyが1 + 1を計算したのです。<code>=&gt;</code>のあとに出るのが、その行の<strong>値</strong>です。数字を変えて、もう一度実行してみてください。<em>▶ 実行</em>の横の<em>⚡ Live</em>をオンにすると、入力をやめて1秒たつとセルが実行されます。</p><p>Rubyは文字も書き出せます：</p>"
+            "html": "<p>セルの下に<code>=&gt; 2</code>と表示されました。Rubyが1 + 1を計算したのです。<code>=&gt;</code>のあとに出るのが、その行の<strong>値</strong>です。数字を変えて、もう一度実行してみてください。学んだことは、画面の上にある<button type='button' class='cheat-link'>📋 チートシート</button>にもまとめてあります。</p><p>Rubyは文字も書き出せます：</p>"
           },
           {
             "t": "c",
@@ -2461,7 +2496,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Rubyは上の行から順に実行します。<code>puts</code>のたびに1行が書き出され、<code>=&gt;</code>は最後の行の値、42を示します。</p><p>どんどん書き換えて、何が起きるか見てみてください。赤いエラーメッセージは罰ではなくヒントです。学んだことは、画面の上にある<button type='button' class='cheat-link'>📋 チートシート</button>にもまとめてあります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://www.ruby-lang.org/ja/documentation/quickstart/' target='_blank'>20分ではじめるRuby</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/puts.html' target='_blank'>リファレンスマニュアルのputs</a></div><div class='task'><strong>課題：</strong>今度は自分で書いてみましょう。下のセルに<code>Hello, World!</code>と表示させてください。<code>puts</code>を使っても、最後の行の値として出してもかまいません。</div>"
+            "html": "<p>Rubyは上の行から順に実行します。<code>puts</code>のたびに1行が書き出され、<code>=&gt;</code>は最後の行の値、42を示します。</p><p>わざと壊してみましょう。「Chunky Bacon!」のセルで閉じる引用符を消して実行すると、Rubyが読めなかったところを教えてくれます。罰ではなくヒントで、プログラムを書く人が毎日目にするものです。引用符は元に戻しましょう。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://www.ruby-lang.org/ja/documentation/quickstart/' target='_blank'>20分ではじめるRuby</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/puts.html' target='_blank'>リファレンスマニュアルのputs</a></div><div class='task'><strong>課題：</strong>今度は自分で書いてみましょう。<code>puts</code>を使って、下のセルに<code>Hello, World!</code>と表示させてください。</div>"
           },
           {
             "t": "x",
@@ -2470,8 +2505,18 @@ window.LESSONS_JSON = JSON.stringify({
               "#で始まる行の下に1行書いてみて。<code>puts</code>のあとに、表示したい文をダブルクォートで囲むんだ。上の「Chunky Bacon!」のセルと同じ形だよ。"
             ],
             "check": "output.include?(\"Hello, World!\") || result == \"Hello, World!\"",
-            "hint": "<code>puts \"Hello, World!\"</code>って書いてみて。最後の行に<code>\"Hello, World!\"</code>とだけ書いてもいいよ。",
-            "solution": "puts \"Hello, World!\""
+            "hint": "<code>puts \"Hello, World!\"</code>って書いてみて。カンマと「!」も忘れずにね。",
+            "solution": "puts \"Hello, World!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).downcase.include?(\"hello\")",
+                "say": "おしい！セルには%{shown}と出ているよ。課題は<code>Hello, World!</code>とぴったり同じ文なんだ。大文字、カンマ、「!」を見くらべてみてね。"
+              },
+              {
+                "if": "!output.strip.empty? || !result.nil?",
+                "say": "まだだよ。セルには%{shown}と出ているけど、課題は<code>Hello, World!</code>なんだ。"
+              }
+            ]
           }
         ]
       },
@@ -2489,7 +2534,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sous la cellule, vous voyez <code>=&gt; 2</code> : Ruby a calculé 1 + 1. Ce qui suit le <code>=&gt;</code> est la <strong>valeur</strong> de la ligne. Changez un nombre et exécutez de nouveau la cellule. Ou activez <em>⚡ Live</em>, à côté de <em>▶ Exécuter</em> : la cellule s’exécute alors une seconde après votre dernière frappe.</p><p>Ruby sait aussi écrire du texte :</p>"
+            "html": "<p>Sous la cellule, vous voyez <code>=&gt; 2</code> : Ruby a calculé 1 + 1. Ce qui suit le <code>=&gt;</code> est la <strong>valeur</strong> de la ligne. Changez un nombre et exécutez de nouveau la cellule. Tout ce que vous apprenez se retrouve aussi dans l’<button type='button' class='cheat-link'>📋 Aide-mémoire</button>, en haut de la page.</p><p>Ruby sait aussi écrire du texte :</p>"
           },
           {
             "t": "c",
@@ -2505,7 +2550,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby exécute les lignes de haut en bas. Chaque <code>puts</code> écrit une ligne, et le <code>=&gt;</code> affiche la valeur de la dernière ligne : 42.</p><p>Modifiez le code, pour voir : un message d’erreur en rouge est un indice, pas une punition. Tout ce que vous apprenez se retrouve aussi dans l’<button type='button' class='cheat-link'>📋 Aide-mémoire</button>, en haut de la page.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://www.ruby-lang.org/fr/documentation/quickstart/' target='_blank'>Ruby en vingt minutes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts dans la documentation Ruby</a></div><div class='task'><strong>Exercice :</strong> À vous. Faites en sorte que la cellule ci-dessous affiche <code>Hello, World!</code> – avec <code>puts</code>, ou comme valeur de la dernière ligne.</div>"
+            "html": "<p>Ruby exécute les lignes de haut en bas. Chaque <code>puts</code> écrit une ligne, et le <code>=&gt;</code> affiche la valeur de la dernière ligne : 42.</p><p>Cassez quelque chose exprès : dans la cellule « Chunky Bacon! », enlevez le guillemet fermant et exécutez-la. Ruby dit ce qu’il n’a pas pu lire : un indice, pas une punition. Quand on programme, on en reçoit tous les jours. Remettez le guillemet.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://www.ruby-lang.org/fr/documentation/quickstart/' target='_blank'>Ruby en vingt minutes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts dans la documentation Ruby</a></div><div class='task'><strong>Exercice :</strong> À vous. Faites en sorte que la cellule ci-dessous affiche <code>Hello, World!</code> avec <code>puts</code>.</div>"
           },
           {
             "t": "x",
@@ -2514,8 +2559,18 @@ window.LESSONS_JSON = JSON.stringify({
               "Écrivez une ligne sous celle qui commence par # : <code>puts</code>, puis le texte entre guillemets doubles – comme dans la cellule « Chunky Bacon! » plus haut."
             ],
             "check": "output.include?(\"Hello, World!\") || result == \"Hello, World!\"",
-            "hint": "Écrivez <code>puts \"Hello, World!\"</code> – ou seulement <code>\"Hello, World!\"</code> en dernière ligne.",
-            "solution": "puts \"Hello, World!\""
+            "hint": "Écrivez <code>puts \"Hello, World!\"</code> – avec la virgule et le point d’exclamation.",
+            "solution": "puts \"Hello, World!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).downcase.include?(\"hello\")",
+                "say": "Presque : la cellule affiche %{shown}. L’exercice demande exactement <code>Hello, World!</code> – comparez les majuscules, la virgule et le point d’exclamation."
+              },
+              {
+                "if": "!output.strip.empty? || !result.nil?",
+                "say": "Pas encore : la cellule affiche %{shown} ; l’exercice demande <code>Hello, World!</code>."
+              }
+            ]
           }
         ]
       },
@@ -2533,7 +2588,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sotto la cella compare <code>=&gt; 2</code>: Ruby ha calcolato 1 + 1. Quello che segue il <code>=&gt;</code> è il <strong>valore</strong> della riga. Cambia un numero ed esegui di nuovo la cella. Oppure attiva <em>⚡ Live</em>, accanto a <em>▶ Esegui</em>: la cella viene eseguita un secondo dopo che hai smesso di scrivere.</p><p>Ruby sa anche scrivere del testo:</p>"
+            "html": "<p>Sotto la cella compare <code>=&gt; 2</code>: Ruby ha calcolato 1 + 1. Quello che segue il <code>=&gt;</code> è il <strong>valore</strong> della riga. Cambia un numero ed esegui di nuovo la cella. Tutto quello che impari si trova anche nel <button type='button' class='cheat-link'>📋 Promemoria</button>, in cima alla pagina.</p><p>Ruby sa anche scrivere del testo:</p>"
           },
           {
             "t": "c",
@@ -2549,7 +2604,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby esegue le righe dall'alto verso il basso. Ogni <code>puts</code> scrive una riga, e il <code>=&gt;</code> mostra il valore dell'ultima riga: 42.</p><p>Cambia pure qualcosa e guarda cosa succede: un messaggio di errore rosso è un indizio, non una punizione. Tutto quello che impari si trova anche nel <button type='button' class='cheat-link'>📋 Promemoria</button>, in cima alla pagina.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://www.ruby-lang.org/it/documentation/quickstart/' target='_blank'>Ruby in venti minuti</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts nella documentazione di Ruby</a></div><div class='task'><strong>Esercizio:</strong> Tocca a te. Fai in modo che la cella qui sotto mostri <code>Hello, World!</code>: con <code>puts</code>, oppure come valore dell'ultima riga.</div>"
+            "html": "<p>Ruby esegue le righe dall'alto verso il basso. Ogni <code>puts</code> scrive una riga, e il <code>=&gt;</code> mostra il valore dell'ultima riga: 42.</p><p>Adesso rompi qualcosa apposta: nella cella “Chunky Bacon!” togli le virgolette di chiusura ed eseguila. Ruby dice che cosa non è riuscito a leggere: un indizio, non una punizione. Chi programma riceve messaggi così ogni giorno. Rimetti le virgolette.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://www.ruby-lang.org/it/documentation/quickstart/' target='_blank'>Ruby in venti minuti</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-puts' target='_blank'>puts nella documentazione di Ruby</a></div><div class='task'><strong>Esercizio:</strong> Tocca a te. Fai in modo che la cella qui sotto mostri <code>Hello, World!</code> con <code>puts</code>.</div>"
           },
           {
             "t": "x",
@@ -2558,8 +2613,18 @@ window.LESSONS_JSON = JSON.stringify({
               "Scrivi una riga sotto quella che comincia con #: <code>puts</code>, poi il testo tra virgolette doppie, come nella cella “Chunky Bacon!” più in alto."
             ],
             "check": "output.include?(\"Hello, World!\") || result == \"Hello, World!\"",
-            "hint": "Scrivi <code>puts \"Hello, World!\"</code>, oppure soltanto <code>\"Hello, World!\"</code> come ultima riga.",
-            "solution": "puts \"Hello, World!\""
+            "hint": "Scrivi <code>puts \"Hello, World!\"</code>, con la virgola e il punto esclamativo.",
+            "solution": "puts \"Hello, World!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).downcase.include?(\"hello\")",
+                "say": "Quasi: la cella mostra %{shown}. L'esercizio chiede esattamente <code>Hello, World!</code>: confronta le maiuscole, la virgola e il punto esclamativo."
+              },
+              {
+                "if": "!output.strip.empty? || !result.nil?",
+                "say": "Non ancora: la cella mostra %{shown}; l'esercizio chiede <code>Hello, World!</code>."
+              }
+            ]
           }
         ]
       }
@@ -2611,25 +2676,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Zahl kann auch selbst etwas tun. Du bittest sie mit einem Punkt darum: <code>3.7.round</code> rundet 3,7. Was hinter dem Punkt steht, heisst <strong>Methode</strong>. Die Kommentare in der nächsten Zelle sagen, was jede Zeile tut:</p>"
+            "html": "<p>Eine Zahl kann auch selbst etwas tun. Du bittest sie mit einem Punkt darum: <code>3.7.round</code> rundet 3,7. Was hinter dem Punkt steht, heisst <strong>Methode</strong>. Ergibt die nächste Zelle 3 oder 4?</p>"
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # runden: 4\n10.even?              # gerade Zahl? true"
+            "code": "3.7.round"
           },
           {
             "t": "h",
-            "html": "<p><code>round</code> nimmt auch die Zahl der Stellen hinter dem Komma, in Klammern: <code>(10 / 3.0).round(2)</code> ergibt <code>3.33</code>. Probier es in der Zelle oben aus. Und falls dir einmal ein Ergebnis wie <code>0.30000000000000004</code> begegnet: Kommazahlen sind im Computer nicht ganz exakt. Lektion {{nr:bigdecimal}} zeigt, warum – und womit du bei Geld stattdessen rechnest.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatoren</a></div><div class='task'><strong>Aufgabe:</strong> Drei Pizzas zu je 17 Franken, und vier Freunde teilen sich die Rechnung. Lass Ruby ausrechnen, wie viel jede Person bezahlt, und zwar genau: <code>12.75</code>. (Nicht selbst rechnen – der Taschenrechner ist Ruby. Und denk an <code>7 / 2</code>…)</div>"
+            "html": "<p><code>=&gt; 4</code>: <code>round</code> rundet auf die nächste ganze Zahl. Es nimmt auch die Zahl der Stellen hinter dem Komma, in Klammern: <code>(10 / 3.0).round(2)</code> ergibt <code>3.33</code>. Probier es in der Zelle oben aus.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatoren</a></div><div class='task'><strong>Aufgabe:</strong> Drei Pizzas zu je 17 Franken, und vier Freunde teilen sich die Rechnung. Lass Ruby ausrechnen, wie viel jede Person bezahlt, und zwar genau: <code>12.75</code>. (Nicht selbst rechnen – der Taschenrechner ist Ruby. Und denk an <code>7 / 2</code>…)</div>"
           },
           {
             "t": "x",
-            "code": "",
+            "code": "3 * 17   # drei Pizzas zu je 17 Franken – und jetzt durch vier teilen\n",
             "hints": [
-              "Schreib die Rechnung in eine Zeile, wie auf Papier, mit <code>*</code> und <code>/</code>. Antwortet Ruby mit 12, dann denk an die Zelle mit 7 geteilt durch 2."
+              "Die drei Pizzas stehen schon in der Zelle. Ergänze in der Zeile das Teilen durch vier, mit <code>/</code>. Antwortet Ruby mit 12, dann denk an die Zelle mit 7 geteilt durch 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && ->(src) { src.include?(\"/\") || src.include?(\"fdiv\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
             "hint": "<code>3 * 17 / 4</code> ergibt <code>12</code>: Ruby lässt den Rest weg. Mach eine der Zahlen zur Kommazahl: <code>3 * 17 / 4.0</code>.",
-            "solution": "puts 3 * 17 / 4.0"
+            "solution": "3 * 17 / 4.0",
+            "feedback": [
+              {
+                "if": "result == 12 || output.strip == \"12\"",
+                "say": "Die Zelle zeigt %{shown}: Ganze Zahl durch ganze Zahl bleibt ganz, wie bei <code>7 / 2</code>. Mach eine der Zahlen zur Kommazahl, mit einem Punkt."
+              },
+              {
+                "if": "(result == 12.75 || output.include?(\"12.75\")) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\/|fdiv/)",
+                "say": "12.75 stimmt. Die Aufgabe möchte aber, dass Ruby teilt: In der Zelle fehlt eine Division mit <code>/</code>."
+              },
+              {
+                "if": "result == 51 || output.strip == \"51\"",
+                "say": "%{shown} ist die ganze Rechnung. Teil sie jetzt durch vier: Ergänze die Zeile um eine Division mit <code>/</code>."
+              },
+              {
+                "if": "[13, 12.8].include?(result) || [\"13\", \"12.8\"].include?(output.strip)",
+                "say": "Die Zelle zeigt %{shown}. Die Aufgabe möchte den genauen Betrag, <code>12.75</code> – lass das Runden hier weg."
+              }
+            ]
           },
           {
             "t": "h",
@@ -2694,25 +2777,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A number can do things, too. You ask it with a dot: <code>3.7.round</code> rounds 3.7. What comes after the dot is called a <strong>method</strong>. The comments in the next cell say what each line does:</p>"
+            "html": "<p>A number can do things, too. You ask it with a dot: <code>3.7.round</code> rounds 3.7. What comes after the dot is called a <strong>method</strong>. Will the next cell give 3 or 4?</p>"
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # rounding: 4\n10.even?              # an even number? true"
+            "code": "3.7.round"
           },
           {
             "t": "h",
-            "html": "<p><code>round</code> also takes the number of decimal places, in parentheses: <code>(10 / 3.0).round(2)</code> gives <code>3.33</code>. Try it in the cell above. And if you ever meet a result like <code>0.30000000000000004</code>: decimal numbers are not quite exact inside a computer. Lesson {{nr:bigdecimal}} shows why, and what to use for money instead.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operators</a></div><div class='task'><strong>Task:</strong> Three pizzas at 17 francs each, and four friends split the bill. Let Ruby work out what each of them pays, exactly: <code>12.75</code>. (Don't work it out yourself – Ruby is the calculator here. And remember <code>7 / 2</code>…)</div>"
+            "html": "<p><code>=&gt; 4</code>: <code>round</code> goes to the nearest whole number. It also takes the number of decimal places, in parentheses: <code>(10 / 3.0).round(2)</code> gives <code>3.33</code>. Try it in the cell above.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operators</a></div><div class='task'><strong>Task:</strong> Three pizzas at 17 francs each, and four friends split the bill. Let Ruby work out what each of them pays, exactly: <code>12.75</code>. (Don't work it out yourself – Ruby is the calculator here. And remember <code>7 / 2</code>…)</div>"
           },
           {
             "t": "x",
-            "code": "",
+            "code": "3 * 17   # three pizzas at 17 francs - now share the bill among four\n",
             "hints": [
-              "Write the bill as one line, as you would on paper, with <code>*</code> and <code>/</code>. If Ruby answers 12, think of the cell with 7 divided by 2."
+              "The cell already has the three pizzas. Add the division by four to the line, with <code>/</code>. If Ruby answers 12, think of the cell with 7 divided by 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && ->(src) { src.include?(\"/\") || src.include?(\"fdiv\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
             "hint": "<code>3 * 17 / 4</code> gives <code>12</code>: Ruby drops the remainder. Give one of the numbers a decimal point: <code>3 * 17 / 4.0</code>.",
-            "solution": "puts 3 * 17 / 4.0"
+            "solution": "3 * 17 / 4.0",
+            "feedback": [
+              {
+                "if": "result == 12 || output.strip == \"12\"",
+                "say": "The cell shows %{shown}: a whole number divided by a whole number stays whole, as with <code>7 / 2</code>. Give one of the numbers a decimal point."
+              },
+              {
+                "if": "(result == 12.75 || output.include?(\"12.75\")) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\/|fdiv/)",
+                "say": "12.75 is right. But the task asks Ruby to do the dividing: the cell needs a division with <code>/</code>."
+              },
+              {
+                "if": "result == 51 || output.strip == \"51\"",
+                "say": "%{shown} is the whole bill. Now share it among four: add a division with <code>/</code> to the line."
+              },
+              {
+                "if": "[13, 12.8].include?(result) || [\"13\", \"12.8\"].include?(output.strip)",
+                "say": "The cell shows %{shown}. The task asks for the exact amount, <code>12.75</code> – leave the rounding out here."
+              }
+            ]
           },
           {
             "t": "h",
@@ -2777,25 +2878,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>数は自分でも仕事ができます。頼むときはドットを使います。<code>3.7.round</code>は3.7を四捨五入します。ドットのあとに書くものを<strong>メソッド</strong>といいます。次のセルでは、各行のコメントが説明になっています：</p>"
+            "html": "<p>数は自分でも仕事ができます。頼むときはドットを使います。<code>3.7.round</code>は3.7を四捨五入します。ドットのあとに書くものを<strong>メソッド</strong>といいます。次のセルの答えは3でしょうか、4でしょうか。</p>"
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # 四捨五入：4\n10.even?              # 偶数かな？ true"
+            "code": "3.7.round"
           },
           {
             "t": "h",
-            "html": "<p><code>round</code>には、かっこで小数点以下の桁数も渡せます。<code>(10 / 3.0).round(2)</code>は<code>3.33</code>になります。上のセルで試してみてください。もし<code>0.30000000000000004</code>のような結果に出会っても、驚かないでください。コンピューターの中の小数は、完全に正確ではないのです。その理由と、お金を計算するときの方法は、レッスン{{nr:bigdecimal}}で紹介します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Integer.html' target='_blank'>Integer</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Float.html' target='_blank'>Float</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html' target='_blank'>演算子式</a></div><div class='task'><strong>課題：</strong>1枚17フランのピザを3枚、4人で割り勘にします。1人あたりいくら払うのか、Rubyに計算させましょう。正確に<code>12.75</code>と出るようにしてください。（自分で計算してはいけませんよ。電卓はRubyです。それと、<code>7 / 2</code>のことを思い出して…）</div>"
+            "html": "<p><code>=&gt; 4</code>です。<code>round</code>は、いちばん近い整数にします。かっこで小数点以下の桁数も渡せます。<code>(10 / 3.0).round(2)</code>は<code>3.33</code>になります。上のセルで試してみてください。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Integer.html' target='_blank'>Integer</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Float.html' target='_blank'>Float</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html' target='_blank'>演算子式</a></div><div class='task'><strong>課題：</strong>1枚17フランのピザを3枚、4人で割り勘にします。1人あたりいくら払うのか、Rubyに計算させましょう。正確に<code>12.75</code>と出るようにしてください。（自分で計算してはいけませんよ。電卓はRubyです。それと、<code>7 / 2</code>のことを思い出して…）</div>"
           },
           {
             "t": "x",
-            "code": "",
+            "code": "3 * 17   # 17フランのピザが3枚。これを4人で分けると？\n",
             "hints": [
-              "紙に書くみたいに、<code>*</code>と<code>/</code>で計算を1行に書いてみて。答えが12になったら、7わる2のセルを思い出そう。"
+              "ピザ3枚ぶんの計算は、もうセルに書いてあるよ。その行に、<code>/</code>で4でわる計算を書き足してみて。答えが12になったら、7わる2のセルを思い出そう。"
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && ->(src) { src.include?(\"/\") || src.include?(\"fdiv\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
             "hint": "<code>3 * 17 / 4</code>だと<code>12</code>になっちゃう。Rubyが余りを捨てるからね。どれか1つの数を小数にしよう：<code>3 * 17 / 4.0</code>。",
-            "solution": "puts 3 * 17 / 4.0"
+            "solution": "3 * 17 / 4.0",
+            "feedback": [
+              {
+                "if": "result == 12 || output.strip == \"12\"",
+                "say": "セルには%{shown}と出ているね。整数を整数で割ると整数のままなんだ。<code>7 / 2</code>と同じだよ。どれか1つの数に小数点をつけてみて。"
+              },
+              {
+                "if": "(result == 12.75 || output.include?(\"12.75\")) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\/|fdiv/)",
+                "say": "12.75で合っているよ。でも課題は、Rubyに割り算をさせることなんだ。セルに<code>/</code>の割り算を書いてみて。"
+              },
+              {
+                "if": "result == 51 || output.strip == \"51\"",
+                "say": "%{shown}は全員分の合計だよ。これを4人で分けよう。その行に<code>/</code>の割り算を足してみて。"
+              },
+              {
+                "if": "[13, 12.8].include?(result) || [\"13\", \"12.8\"].include?(output.strip)",
+                "say": "セルには%{shown}と出ているね。課題はぴったりの金額、<code>12.75</code>なんだ。ここでは丸めなくていいよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -2860,25 +2979,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un nombre sait aussi faire des choses. Vous le lui demandez avec un point : <code>3.7.round</code> arrondit 3,7. Ce qui suit le point s’appelle une <strong>méthode</strong>. Dans la cellule suivante, les commentaires disent ce que fait chaque ligne :</p>"
+            "html": "<p>Un nombre sait aussi faire des choses. Vous le lui demandez avec un point : <code>3.7.round</code> arrondit 3,7. Ce qui suit le point s’appelle une <strong>méthode</strong>. La cellule suivante donnera-t-elle 3 ou 4 ?</p>"
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # arrondi : 4\n10.even?              # un nombre pair ? true"
+            "code": "3.7.round"
           },
           {
             "t": "h",
-            "html": "<p><code>round</code> accepte aussi un nombre de décimales, entre parenthèses : <code>(10 / 3.0).round(2)</code> donne <code>3.33</code>. Essayez dans la cellule ci-dessus. Et si vous tombez un jour sur un résultat comme <code>0.30000000000000004</code> : dans un ordinateur, les nombres à virgule ne sont pas tout à fait exacts. La leçon {{nr:bigdecimal}} montre pourquoi, et ce qu’il vaut mieux utiliser pour l’argent.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Opérateurs</a></div><div class='task'><strong>Exercice :</strong> Trois pizzas à 17 francs chacune, et quatre amis se partagent l’addition. Laissez Ruby calculer ce que chacun paie, exactement : <code>12.75</code>. (Ne faites pas le calcul vous-même – la calculatrice, c’est Ruby. Et souvenez-vous de <code>7 / 2</code>…)</div>"
+            "html": "<p><code>=&gt; 4</code> : <code>round</code> va au nombre entier le plus proche. Il accepte aussi un nombre de décimales, entre parenthèses : <code>(10 / 3.0).round(2)</code> donne <code>3.33</code>. Essayez dans la cellule ci-dessus.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Opérateurs</a></div><div class='task'><strong>Exercice :</strong> Trois pizzas à 17 francs chacune, et quatre amis se partagent l’addition. Laissez Ruby calculer ce que chacun paie, exactement : <code>12.75</code>. (Ne faites pas le calcul vous-même – la calculatrice, c’est Ruby. Et souvenez-vous de <code>7 / 2</code>…)</div>"
           },
           {
             "t": "x",
-            "code": "",
+            "code": "3 * 17   # trois pizzas à 17 francs - à partager maintenant entre quatre\n",
             "hints": [
-              "Écrivez le calcul sur une seule ligne, comme sur le papier, avec <code>*</code> et <code>/</code>. Si Ruby répond 12, repensez à la cellule de 7 divisé par 2."
+              "Les trois pizzas sont déjà dans la cellule. Ajoutez à la ligne la division par quatre, avec <code>/</code>. Si Ruby répond 12, repensez à la cellule de 7 divisé par 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && ->(src) { src.include?(\"/\") || src.include?(\"fdiv\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
             "hint": "<code>3 * 17 / 4</code> donne <code>12</code> : Ruby laisse tomber le reste. Faites de l’un des nombres un nombre à virgule : <code>3 * 17 / 4.0</code>.",
-            "solution": "puts 3 * 17 / 4.0"
+            "solution": "3 * 17 / 4.0",
+            "feedback": [
+              {
+                "if": "result == 12 || output.strip == \"12\"",
+                "say": "La cellule affiche %{shown} : un entier divisé par un entier reste entier, comme pour <code>7 / 2</code>. Faites de l’un des nombres un nombre à virgule, avec un point."
+              },
+              {
+                "if": "(result == 12.75 || output.include?(\"12.75\")) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\/|fdiv/)",
+                "say": "12.75 est juste. Mais l’exercice demande que Ruby fasse la division : il manque dans la cellule une division avec <code>/</code>."
+              },
+              {
+                "if": "result == 51 || output.strip == \"51\"",
+                "say": "%{shown}, c’est l’addition entière. Partagez-la maintenant entre quatre : ajoutez à la ligne une division avec <code>/</code>."
+              },
+              {
+                "if": "[13, 12.8].include?(result) || [\"13\", \"12.8\"].include?(output.strip)",
+                "say": "La cellule affiche %{shown}. L’exercice demande le montant exact, <code>12.75</code> – pas d’arrondi ici."
+              }
+            ]
           },
           {
             "t": "h",
@@ -2943,25 +3080,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Anche un numero sa fare delle cose. Glielo chiedi con un punto: <code>3.7.round</code> arrotonda 3,7. Quello che segue il punto si chiama <strong>metodo</strong>. Nella prossima cella i commenti dicono che cosa fa ogni riga:</p>"
+            "html": "<p>Anche un numero sa fare delle cose. Glielo chiedi con un punto: <code>3.7.round</code> arrotonda 3,7. Quello che segue il punto si chiama <strong>metodo</strong>. La prossima cella darà 3 o 4?</p>"
           },
           {
             "t": "c",
-            "code": "puts 3.7.round        # arrotondare: 4\n10.even?              # un numero pari? true"
+            "code": "3.7.round"
           },
           {
             "t": "h",
-            "html": "<p><code>round</code> accetta anche il numero di decimali, tra parentesi: <code>(10 / 3.0).round(2)</code> dà <code>3.33</code>. Provalo nella cella qui sopra. E se mai incontrassi un risultato come <code>0.30000000000000004</code>: dentro un computer i numeri decimali non sono del tutto esatti. La lezione {{nr:bigdecimal}} mostra perché, e che cosa usare per i soldi.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatori</a></div><div class='task'><strong>Esercizio:</strong> Tre pizze a 17 franchi l'una, e quattro amici si dividono il conto. Fai calcolare a Ruby quanto paga ciascuno, in modo esatto: <code>12.75</code>. (Non fare il conto tu: la calcolatrice è Ruby. E ricorda <code>7 / 2</code>…)</div>"
+            "html": "<p><code>=&gt; 4</code>: <code>round</code> va al numero intero più vicino. Accetta anche il numero di decimali, tra parentesi: <code>(10 / 3.0).round(2)</code> dà <code>3.33</code>. Provalo nella cella qui sopra.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html' target='_blank'>Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Float.html' target='_blank'>Float</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatori</a></div><div class='task'><strong>Esercizio:</strong> Tre pizze a 17 franchi l'una, e quattro amici si dividono il conto. Fai calcolare a Ruby quanto paga ciascuno, in modo esatto: <code>12.75</code>. (Non fare il conto tu: la calcolatrice è Ruby. E ricorda <code>7 / 2</code>…)</div>"
           },
           {
             "t": "x",
-            "code": "",
+            "code": "3 * 17   # tre pizze da 17 franchi - ora dividi il conto per quattro\n",
             "hints": [
-              "Scrivi il conto su una sola riga, come sulla carta, con <code>*</code> e <code>/</code>. Se Ruby risponde 12, ripensa alla cella con 7 diviso 2."
+              "Le tre pizze sono già nella cella. Aggiungi alla riga la divisione per quattro, con <code>/</code>. Se Ruby risponde 12, ripensa alla cella con 7 diviso 2."
             ],
-            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && (code.include?(\"/\") || code.include?(\"fdiv\"))",
+            "check": "(result == 12.75 || output.match?(/(?<![\\d.-])12\\.75(?!\\d)/)) && ->(src) { src.include?(\"/\") || src.include?(\"fdiv\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
             "hint": "<code>3 * 17 / 4</code> dà <code>12</code>: Ruby scarta il resto. Trasforma uno dei numeri in un numero decimale: <code>3 * 17 / 4.0</code>.",
-            "solution": "puts 3 * 17 / 4.0"
+            "solution": "3 * 17 / 4.0",
+            "feedback": [
+              {
+                "if": "result == 12 || output.strip == \"12\"",
+                "say": "La cella mostra %{shown}: un intero diviso per un intero resta intero, come con <code>7 / 2</code>. Fai di uno dei numeri un numero decimale, con il punto."
+              },
+              {
+                "if": "(result == 12.75 || output.include?(\"12.75\")) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\/|fdiv/)",
+                "say": "12.75 è giusto. Ma l'esercizio chiede che sia Ruby a dividere: nella cella manca una divisione con <code>/</code>."
+              },
+              {
+                "if": "result == 51 || output.strip == \"51\"",
+                "say": "%{shown} è il conto intero. Ora dividilo per quattro: aggiungi alla riga una divisione con <code>/</code>."
+              },
+              {
+                "if": "[13, 12.8].include?(result) || [\"13\", \"12.8\"].include?(output.strip)",
+                "say": "La cella mostra %{shown}. L'esercizio chiede l'importo esatto, <code>12.75</code>: qui non serve arrotondare."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3004,7 +3159,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 6</code>: Ruby hat die 3 aus <code>menge</code> genommen und verdoppelt. Probier eine andere Rechnung mit <code>menge</code>.</p><p>Eine Variable kann jederzeit einen neuen Wert bekommen. Die nächste Zelle macht das gleich zweimal. Führ sie aus:</p>"
+            "html": "<p><code>=&gt; 6</code>: Ruby hat die 3 aus <code>menge</code> genommen und verdoppelt. Probier eine andere Rechnung mit <code>menge</code>.</p><p>Eine Variable kann jederzeit einen neuen Wert bekommen. Bevor du die nächste Zelle ausführst: Zeigt sie 3, 10 oder 13?</p>"
+          },
+          {
+            "t": "c",
+            "code": "menge = 10\nmenge"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>=&gt; 10</code>. Die 3 ist weg: Eine Variable hat immer nur einen Wert, und ein neuer ersetzt den alten – Ruby zählt nichts dazu. <strong>⏯ Schritt für Schritt</strong>, neben ▶, zeigt dir Zeile für Zeile, was in jeder Variable steckt.</p><p>In der nächsten Zelle steht <code>menge</code> auf beiden Seiten des <code>=</code>. Was erwartest du?</p>"
           },
           {
             "t": "c",
@@ -3012,15 +3175,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 14</code>. Ruby rechnet zuerst die rechte Seite aus: 3 + 1 ist 4, und diesen Wert bekommt <code>menge</code>. <code>menge += 10</code> ist die Kurzform von <code>menge = menge + 10</code>. Führ die Zelle ein zweites Mal aus: Was erwartest du? Jeder Lauf rechnet mit dem Wert weiter, den <code>menge</code> gerade hat.</p><p>Ruby nennt die Art eines Werts seine <strong>Klasse</strong>, und <code>.class</code> verrät sie. Führ die Zelle aus und schau dir die letzte Zeile genau an:</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts essen.class\nputs menge.class\nputs 3.5.class\n\"42\".to_i + 8"
-          },
-          {
-            "t": "h",
-            "html": "<p><code>essen</code> ist ein <code>String</code>, <code>menge</code> ein <code>Integer</code> und <code>3.5</code> ein <code>Float</code>. <code>\"42\"</code> steht in Anführungszeichen, ist also ein String und keine Zahl; <code>to_i</code> macht eine ganze Zahl daraus, und Ruby kann 8 dazuzählen. Ohne <code>to_i</code> antwortet Ruby mit einer Fehlermeldung; wie du solche Meldungen liest, zeigt Lektion {{nr:fehler}}.</p><p>Variablennamen schreibst du klein, mit <code>_</code> zwischen den Wörtern: <code>anzahl_streifen</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Zuweisung</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-class' target='_blank'>class</a></div><div class='task'><strong>Aufgabe:</strong> Lege zwei Variablen an: <code>name</code> mit deinem Namen, als String in Anführungszeichen, und <code>alter</code> mit einer ganzen Zahl.</div>"
+            "html": "<p><code>=&gt; 21</code>. Ruby rechnet zuerst die rechte Seite aus: 10 + 1 ist 11, und diesen Wert bekommt <code>menge</code>. <code>menge += 10</code> ist die Kurzform von <code>menge = menge + 10</code>. Führ die Zelle ein zweites Mal aus: Jeder Lauf rechnet mit dem Wert weiter, den <code>menge</code> gerade hat.</p><p>Variablennamen schreibst du klein, mit <code>_</code> zwischen den Wörtern: <code>anzahl_streifen</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Zuweisung</a></div><div class='task'><strong>Aufgabe:</strong> Lege zwei Variablen an: <code>name</code> mit deinem Namen, als String in Anführungszeichen, und <code>alter</code> mit einer ganzen Zahl.</div>"
           },
           {
             "t": "x",
@@ -3030,7 +3185,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "name.is_a?(String) && !name.empty? && alter.is_a?(Integer)",
             "hint": "Zum Beispiel: <code>name = \"Kaz\"</code> und <code>alter = 7</code>.",
-            "solution": "name = \"Kaz\"\nalter = 7"
+            "solution": "name = \"Kaz\"\nalter = 7",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\bname\\s*=/) || !code.gsub(/#.*/, \"\").match?(/\\balter\\s*=/)",
+                "say": "Eine der beiden Variablen fehlt noch. Die Aufgabe möchte beide: <code>name</code> und <code>alter</code>."
+              },
+              {
+                "if": "alter.is_a?(String)",
+                "say": "<code>alter</code> steht in Anführungszeichen und ist damit ein String. Die Aufgabe möchte eine ganze Zahl: Schreib sie ohne Anführungszeichen."
+              },
+              {
+                "if": "alter.is_a?(Float)",
+                "say": "<code>alter</code> ist eine Kommazahl. Die Aufgabe möchte eine ganze Zahl, ohne Punkt."
+              },
+              {
+                "if": "name == \"\"",
+                "say": "<code>name</code> ist ein leerer String: Schreib deinen Namen zwischen die Anführungszeichen."
+              },
+              {
+                "if": "!name.is_a?(String)",
+                "say": "<code>name</code> soll ein String sein: Setz deinen Namen in Anführungszeichen."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3071,7 +3248,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 6</code>: Ruby took the 3 that is in <code>amount</code> and doubled it. Try another calculation with <code>amount</code>.</p><p>A variable can get a new value at any time. The next cell does that twice. Run it:</p>"
+            "html": "<p><code>=&gt; 6</code>: Ruby took the 3 that is in <code>amount</code> and doubled it. Try another calculation with <code>amount</code>.</p><p>A variable can get a new value at any time. Before you run the next cell: will it show 3, 10 or 13?</p>"
+          },
+          {
+            "t": "c",
+            "code": "amount = 10\namount"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>=&gt; 10</code>. The 3 is gone: a variable has one value at a time, and a new one replaces the old – Ruby adds nothing up. <strong>⏯ Step through</strong>, next to ▶, shows line by line what is in each variable.</p><p>The next cell uses <code>amount</code> on both sides of the <code>=</code>. What do you expect?</p>"
           },
           {
             "t": "c",
@@ -3079,15 +3264,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 14</code>. Ruby works out the right side first: 3 + 1 is 4, and <code>amount</code> gets that value. <code>amount += 10</code> is short for <code>amount = amount + 10</code>. Run the cell a second time: what do you expect? Every run carries on from the value <code>amount</code> has right now.</p><p>Ruby calls the kind of a value its <strong>class</strong>, and <code>.class</code> names it. Run the cell and look closely at its last line:</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts food.class\nputs amount.class\nputs 3.5.class\n\"42\".to_i + 8"
-          },
-          {
-            "t": "h",
-            "html": "<p><code>food</code> is a <code>String</code>, <code>amount</code> an <code>Integer</code> and <code>3.5</code> a <code>Float</code>. <code>\"42\"</code>, in quotes, is a string, not a number; <code>to_i</code> makes a whole number of it, so Ruby can add 8. Without <code>to_i</code> Ruby answers with an error message; lesson {{nr:fehler}} shows how to read those.</p><p>Variable names are written in lowercase, with <code>_</code> between words: <code>bacon_strips</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Assignment</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-class' target='_blank'>class</a></div><div class='task'><strong>Task:</strong> Create two variables: <code>name</code> with your name, as a string in quotes, and <code>age</code> with a whole number.</div>"
+            "html": "<p><code>=&gt; 21</code>. Ruby works out the right side first: 10 + 1 is 11, and <code>amount</code> gets that value. <code>amount += 10</code> is short for <code>amount = amount + 10</code>. Run the cell a second time: every run carries on from the value <code>amount</code> has right now.</p><p>Variable names are written in lowercase, with <code>_</code> between words: <code>bacon_strips</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Assignment</a></div><div class='task'><strong>Task:</strong> Create two variables: <code>name</code> with your name, as a string in quotes, and <code>age</code> with a whole number.</div>"
           },
           {
             "t": "x",
@@ -3097,7 +3274,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "name.is_a?(String) && !name.empty? && age.is_a?(Integer)",
             "hint": "For example: <code>name = \"Kaz\"</code> and <code>age = 7</code>.",
-            "solution": "name = \"Kaz\"\nage = 7"
+            "solution": "name = \"Kaz\"\nage = 7",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\bname\\s*=/) || !code.gsub(/#.*/, \"\").match?(/\\bage\\s*=/)",
+                "say": "One of the two variables is still missing. The task asks for both: <code>name</code> and <code>age</code>."
+              },
+              {
+                "if": "age.is_a?(String)",
+                "say": "<code>age</code> is in quotes, so it is a string. The task asks for a whole number: write it without quotes."
+              },
+              {
+                "if": "age.is_a?(Float)",
+                "say": "<code>age</code> is a decimal number. The task asks for a whole number, without a point."
+              },
+              {
+                "if": "name == \"\"",
+                "say": "<code>name</code> is an empty string: write your name between the quotes."
+              },
+              {
+                "if": "!name.is_a?(String)",
+                "say": "<code>name</code> should be a string: put your name in quotes."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3138,7 +3337,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 6</code>です。Rubyは<code>amount</code>に入っている3を取り出して、2倍にしました。<code>amount</code>を使ったほかの計算も試してみてください。</p><p>変数には、いつでも新しい値を入れられます。次のセルはそれを2回行います。実行してみましょう：</p>"
+            "html": "<p><code>=&gt; 6</code>です。Rubyは<code>amount</code>に入っている3を取り出して、2倍にしました。<code>amount</code>を使ったほかの計算も試してみてください。</p><p>変数には、いつでも新しい値を入れられます。次のセルを実行する前に考えてみてください。表示されるのは3、10、13のどれでしょうか。</p>"
+          },
+          {
+            "t": "c",
+            "code": "amount = 10\namount"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>=&gt; 10</code>です。3はもうありません。変数が持てる値は一度に1つだけで、新しい値は古い値と入れ替わります。たされるわけではありません。▶の横の<strong>⏯ 1ステップずつ</strong>を使うと、それぞれの変数に何が入っているかを1行ずつ見られます。</p><p>次のセルでは、<code>=</code>の両側に<code>amount</code>があります。どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -3146,15 +3353,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 14</code>です。Rubyはまず右側を計算します。3 + 1は4で、その値を<code>amount</code>が受け取ります。<code>amount += 10</code>は<code>amount = amount + 10</code>の短い書き方です。セルをもう一度実行すると、どうなるでしょうか。実行のたびに、<code>amount</code>にそのとき入っている値から計算が続きます。</p><p>Rubyでは値の種類を<strong>クラス</strong>と呼び、<code>.class</code>で調べられます。セルを実行して、最後の行をよく見てください：</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts food.class\nputs amount.class\nputs 3.5.class\n\"42\".to_i + 8"
-          },
-          {
-            "t": "h",
-            "html": "<p><code>food</code>は<code>String</code>、<code>amount</code>は<code>Integer</code>、<code>3.5</code>は<code>Float</code>です。そして引用符で囲まれた<code>\"42\"</code>は、数ではなく文字列です。<code>to_i</code>がそれを整数に変えるので、Rubyは8をたせます。<code>to_i</code>がないと、Rubyはエラーメッセージで答えます。その読み方はレッスン{{nr:fehler}}で紹介します。</p><p>変数名は小文字で書き、単語のあいだは<code>_</code>でつなぎます。たとえば<code>bacon_strips</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fvariables.html' target='_blank'>変数と定数</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html#assign' target='_blank'>代入</a></div><div class='task'><strong>課題：</strong>変数を2つ作りましょう。<code>name</code>には、引用符で囲んだ文字列で自分の名前を入れます。<code>age</code>には整数を入れてください。</div>"
+            "html": "<p><code>=&gt; 21</code>です。Rubyはまず右側を計算します。10 + 1は11で、その値を<code>amount</code>が受け取ります。<code>amount += 10</code>は<code>amount = amount + 10</code>の短い書き方です。セルをもう一度実行してみてください。実行のたびに、<code>amount</code>にそのとき入っている値から計算が続きます。</p><p>変数名は小文字で書き、単語のあいだは<code>_</code>でつなぎます。たとえば<code>bacon_strips</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fvariables.html' target='_blank'>変数と定数</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html#assign' target='_blank'>代入</a></div><div class='task'><strong>課題：</strong>変数を2つ作りましょう。<code>name</code>には、引用符で囲んだ文字列で自分の名前を入れます。<code>age</code>には整数を入れてください。</div>"
           },
           {
             "t": "x",
@@ -3164,7 +3363,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "name.is_a?(String) && !name.empty? && age.is_a?(Integer)",
             "hint": "たとえば<code>name = \"Kaz\"</code>と<code>age = 7</code>みたいにね。",
-            "solution": "name = \"Kaz\"\nage = 7"
+            "solution": "name = \"Kaz\"\nage = 7",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\bname\\s*=/) || !code.gsub(/#.*/, \"\").match?(/\\bage\\s*=/)",
+                "say": "変数がまだ1つ足りないよ。課題は<code>name</code>と<code>age</code>の両方なんだ。"
+              },
+              {
+                "if": "age.is_a?(String)",
+                "say": "<code>age</code>が引用符で囲まれているから、文字列になっているよ。課題は整数なんだ。引用符なしで書いてみて。"
+              },
+              {
+                "if": "age.is_a?(Float)",
+                "say": "<code>age</code>が小数になっているよ。課題は整数だから、小数点なしで書いてみて。"
+              },
+              {
+                "if": "name == \"\"",
+                "say": "<code>name</code>が空の文字列になっているよ。引用符のあいだに名前を書いてみて。"
+              },
+              {
+                "if": "!name.is_a?(String)",
+                "say": "<code>name</code>は文字列にしよう。名前を引用符で囲んでみて。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -3205,7 +3426,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 6</code> : Ruby a pris le 3 rangé dans <code>amount</code> et l’a doublé. Essayez un autre calcul avec <code>amount</code>.</p><p>Une variable peut recevoir une nouvelle valeur à tout moment. La cellule suivante le fait deux fois. Exécutez-la :</p>"
+            "html": "<p><code>=&gt; 6</code> : Ruby a pris le 3 rangé dans <code>amount</code> et l’a doublé. Essayez un autre calcul avec <code>amount</code>.</p><p>Une variable peut recevoir une nouvelle valeur à tout moment. Avant d’exécuter la cellule suivante : affichera-t-elle 3, 10 ou 13 ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "amount = 10\namount"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>=&gt; 10</code>. Le 3 a disparu : une variable n’a qu’une valeur à la fois, et la nouvelle remplace l’ancienne – Ruby n’additionne rien. <strong>⏯ Pas à pas</strong>, à côté de ▶, montre ligne par ligne ce que contient chaque variable.</p><p>La cellule suivante utilise <code>amount</code> des deux côtés du <code>=</code>. Qu’attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -3213,15 +3442,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 14</code>. Ruby calcule d’abord le côté droit : 3 + 1 font 4, et <code>amount</code> reçoit cette valeur. <code>amount += 10</code> est le raccourci de <code>amount = amount + 10</code>. Exécutez la cellule une deuxième fois : qu’attendez-vous ? Chaque exécution repart de la valeur qu’a <code>amount</code> à ce moment-là.</p><p>Le type d’une valeur, Ruby l’appelle sa <strong>classe</strong>, et <code>.class</code> vous la donne. Exécutez la cellule et regardez bien sa dernière ligne :</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts food.class\nputs amount.class\nputs 3.5.class\n\"42\".to_i + 8"
-          },
-          {
-            "t": "h",
-            "html": "<p><code>food</code> est une <code>String</code>, <code>amount</code> un <code>Integer</code> et <code>3.5</code> un <code>Float</code>. Quant à <code>\"42\"</code>, entre guillemets, c’est une chaîne et non un nombre ; <code>to_i</code> en fait un nombre entier, et Ruby peut ajouter 8. Sans <code>to_i</code>, Ruby répond par un message d’erreur ; la leçon {{nr:fehler}} montre comment lire ces messages.</p><p>Les noms de variables s’écrivent en minuscules, avec <code>_</code> entre les mots : <code>bacon_strips</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Affectation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-class' target='_blank'>class</a></div><div class='task'><strong>Exercice :</strong> Créez deux variables : <code>name</code> avec votre prénom, sous forme de chaîne entre guillemets, et <code>age</code> avec un nombre entier.</div>"
+            "html": "<p><code>=&gt; 21</code>. Ruby calcule d’abord le côté droit : 10 + 1 font 11, et <code>amount</code> reçoit cette valeur. <code>amount += 10</code> est le raccourci de <code>amount = amount + 10</code>. Exécutez la cellule une deuxième fois : chaque exécution repart de la valeur qu’a <code>amount</code> à ce moment-là.</p><p>Les noms de variables s’écrivent en minuscules, avec <code>_</code> entre les mots : <code>bacon_strips</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Affectation</a></div><div class='task'><strong>Exercice :</strong> Créez deux variables : <code>name</code> avec votre prénom, sous forme de chaîne entre guillemets, et <code>age</code> avec un nombre entier.</div>"
           },
           {
             "t": "x",
@@ -3231,7 +3452,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "name.is_a?(String) && !name.empty? && age.is_a?(Integer)",
             "hint": "Par exemple : <code>name = \"Kaz\"</code> et <code>age = 7</code>.",
-            "solution": "name = \"Kaz\"\nage = 7"
+            "solution": "name = \"Kaz\"\nage = 7",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\bname\\s*=/) || !code.gsub(/#.*/, \"\").match?(/\\bage\\s*=/)",
+                "say": "Il manque encore l’une des deux variables. L’exercice demande les deux : <code>name</code> et <code>age</code>."
+              },
+              {
+                "if": "age.is_a?(String)",
+                "say": "<code>age</code> est entre guillemets : c’est donc une chaîne. L’exercice demande un nombre entier : écrivez-le sans guillemets."
+              },
+              {
+                "if": "age.is_a?(Float)",
+                "say": "<code>age</code> est un nombre à virgule. L’exercice demande un nombre entier, sans point."
+              },
+              {
+                "if": "name == \"\"",
+                "say": "<code>name</code> est une chaîne vide : écrivez votre nom entre les guillemets."
+              },
+              {
+                "if": "!name.is_a?(String)",
+                "say": "<code>name</code> doit être une chaîne : mettez votre nom entre guillemets."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3272,7 +3515,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 6</code>: Ruby ha preso il 3 che sta in <code>amount</code> e l'ha raddoppiato. Prova un altro calcolo con <code>amount</code>.</p><p>Una variabile può ricevere un nuovo valore in qualsiasi momento. La prossima cella lo fa due volte. Eseguila:</p>"
+            "html": "<p><code>=&gt; 6</code>: Ruby ha preso il 3 che sta in <code>amount</code> e l'ha raddoppiato. Prova un altro calcolo con <code>amount</code>.</p><p>Una variabile può ricevere un nuovo valore in qualsiasi momento. Prima di eseguire la prossima cella: mostrerà 3, 10 o 13?</p>"
+          },
+          {
+            "t": "c",
+            "code": "amount = 10\namount"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>=&gt; 10</code>. Il 3 non c'è più: una variabile ha un solo valore alla volta, e quello nuovo prende il posto del vecchio. Ruby non somma niente. <strong>⏯ Passo per passo</strong>, accanto a ▶, mostra riga per riga che cosa c'è in ogni variabile.</p><p>La prossima cella usa <code>amount</code> da tutte e due le parti del <code>=</code>. Che cosa ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -3280,15 +3531,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=&gt; 14</code>. Ruby calcola prima il lato destro: 3 + 1 fa 4, e <code>amount</code> riceve questo valore. <code>amount += 10</code> è la forma breve di <code>amount = amount + 10</code>. Esegui la cella una seconda volta: che cosa ti aspetti? Ogni esecuzione riparte dal valore che <code>amount</code> ha in quel momento.</p><p>Ruby chiama il tipo di un valore la sua <strong>classe</strong>, e <code>.class</code> te la dice. Esegui la cella e guarda bene l'ultima riga:</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts food.class\nputs amount.class\nputs 3.5.class\n\"42\".to_i + 8"
-          },
-          {
-            "t": "h",
-            "html": "<p><code>food</code> è una <code>String</code>, <code>amount</code> un <code>Integer</code> e <code>3.5</code> un <code>Float</code>. <code>\"42\"</code>, tra virgolette, è una stringa, non un numero; <code>to_i</code> ne fa un numero intero, e Ruby può aggiungere 8. Senza <code>to_i</code> Ruby risponde con un messaggio di errore; la lezione {{nr:fehler}} ti mostra come leggere questi messaggi.</p><p>I nomi delle variabili si scrivono in minuscolo, con <code>_</code> tra le parole: <code>bacon_strips</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Assegnazione</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-class' target='_blank'>class</a></div><div class='task'><strong>Esercizio:</strong> Crea due variabili: <code>name</code> con il tuo nome, come stringa tra virgolette, e <code>age</code> con un numero intero.</div>"
+            "html": "<p><code>=&gt; 21</code>. Ruby calcola prima il lato destro: 10 + 1 fa 11, e <code>amount</code> riceve questo valore. <code>amount += 10</code> è la forma breve di <code>amount = amount + 10</code>. Esegui la cella una seconda volta: ogni esecuzione riparte dal valore che <code>amount</code> ha in quel momento.</p><p>I nomi delle variabili si scrivono in minuscolo, con <code>_</code> tra le parole: <code>bacon_strips</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/assignment_rdoc.html' target='_blank'>Assegnazione</a></div><div class='task'><strong>Esercizio:</strong> Crea due variabili: <code>name</code> con il tuo nome, come stringa tra virgolette, e <code>age</code> con un numero intero.</div>"
           },
           {
             "t": "x",
@@ -3298,7 +3541,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "name.is_a?(String) && !name.empty? && age.is_a?(Integer)",
             "hint": "Per esempio: <code>name = \"Kaz\"</code> e <code>age = 7</code>.",
-            "solution": "name = \"Kaz\"\nage = 7"
+            "solution": "name = \"Kaz\"\nage = 7",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\bname\\s*=/) || !code.gsub(/#.*/, \"\").match?(/\\bage\\s*=/)",
+                "say": "Manca ancora una delle due variabili. L'esercizio chiede tutte e due: <code>name</code> e <code>age</code>."
+              },
+              {
+                "if": "age.is_a?(String)",
+                "say": "<code>age</code> è tra virgolette, quindi è una stringa. L'esercizio chiede un numero intero: scrivilo senza virgolette."
+              },
+              {
+                "if": "age.is_a?(Float)",
+                "say": "<code>age</code> è un numero decimale. L'esercizio chiede un numero intero, senza punto."
+              },
+              {
+                "if": "name == \"\"",
+                "say": "<code>name</code> è una stringa vuota: scrivi il tuo nome tra le virgolette."
+              },
+              {
+                "if": "!name.is_a?(String)",
+                "say": "<code>name</code> deve essere una stringa: metti il tuo nome tra virgolette."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3380,11 +3645,33 @@ window.LESSONS_JSON = JSON.stringify({
             "t": "x",
             "code": "lieblingsessen = \"Chunky Bacon\"\n# \"Ich mag ...!\"\n",
             "hints": [
-              "Beginne mit einem String in doppelten Anführungszeichen und setz <code>lieblingsessen</code> per <code>#{}</code> hinein – um die Grossbuchstaben kümmert sich eine der String-Methoden von oben."
+              "Beginne mit einem String in doppelten Anführungszeichen und setz <code>lieblingsessen</code> per <code>#{}</code> hinein – um die Grossbuchstaben kümmert sich eine der String-Methoden von oben. In einfachen Anführungszeichen lässt Ruby <code>#{}</code> stehen, wie es ist."
             ],
-            "check": "(output.include?(\"Ich mag CHUNKY BACON!\") || result == \"Ich mag CHUNKY BACON!\") && code.include?('#{')",
-            "hint": "Methoden funktionieren auch innerhalb von <code>#{}</code>: <code>\"Ich mag #{lieblingsessen.upcase}!\"</code> – mit doppelten Anführungszeichen.",
-            "solution": "lieblingsessen = \"Chunky Bacon\"\nputs \"Ich mag #{lieblingsessen.upcase}!\""
+            "check": "(output.include?(\"Ich mag CHUNKY BACON!\") || result == \"Ich mag CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "Methoden funktionieren auch innerhalb von <code>#{}</code>: <code>\"Ich mag #{lieblingsessen.upcase}!\"</code> – mit doppelten Anführungszeichen. Hast du die Teile mit <code>+</code> verbunden? Die Ausgabe stimmt – diese Aufgabe möchte aber <code>#{}</code> in einem einzigen String.",
+            "solution": "lieblingsessen = \"Chunky Bacon\"\nputs \"Ich mag #{lieblingsessen.upcase}!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).include?(\"Ich mag CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "say": "Der Satz stimmt. Eines fehlt: Die Aufgabe möchte, dass du die Variable mit <code>#{}</code> in einen einzigen String setzt, statt Teile mit <code>+</code> zu verbinden oder die Wörter einzutippen."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"Ich mag CHUNKY BACON!\")",
+                "say": "Der Satz stimmt, aber die Grossbuchstaben sind eingetippt. Lass eine Methode sie machen: Ruf <code>upcase</code> an der Variable auf, innerhalb von <code>#{}</code>."
+              },
+              {
+                "if": "(output + result.to_s).include?('#{')",
+                "say": "Die Zelle zeigt %{shown}: Das <code>#{}</code> wurde nicht ersetzt. Das macht Ruby nur in doppelten Anführungszeichen."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"Ich mag Chunky Bacon!\")",
+                "say": "Fast: Die Zelle zeigt %{shown}. Die Aufgabe möchte das Essen in Grossbuchstaben – eine der String-Methoden von oben macht das."
+              },
+              {
+                "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
+                "say": "Fast: Die Zelle zeigt %{shown}; die Aufgabe möchte genau <code>Ich mag CHUNKY BACON!</code> Vergleich die beiden Zeichen für Zeichen."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3463,11 +3750,33 @@ window.LESSONS_JSON = JSON.stringify({
             "t": "x",
             "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
             "hints": [
-              "Start with a string in double quotes and drop <code>favorite_food</code> into it with <code>#{}</code> – one of the string methods from above handles the capitals."
+              "Start with a string in double quotes and drop <code>favorite_food</code> into it with <code>#{}</code> – one of the string methods from above handles the capitals. In single quotes Ruby leaves <code>#{}</code> as it is."
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && code.include?('#{')",
-            "hint": "Methods work inside <code>#{}</code> too: <code>\"I love #{favorite_food.upcase}!\"</code> – with double quotes.",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\""
+            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "Methods work inside <code>#{}</code> too: <code>\"I love #{favorite_food.upcase}!\"</code> – with double quotes. If you joined the pieces with <code>+</code>: the output is right – this task asks for <code>#{}</code> inside one string.",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "say": "The sentence is right. One thing is missing: the task asks you to put the variable into one string with <code>#{}</code>, not to join pieces with <code>+</code> or type the words in."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "say": "The sentence is right, but the capitals were typed in. Let a method make them: call <code>upcase</code> on the variable, inside the <code>#{}</code>."
+              },
+              {
+                "if": "(output + result.to_s).include?('#{')",
+                "say": "The cell shows %{shown}: the <code>#{}</code> was not replaced. Ruby does that only inside double quotes."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "say": "Nearly: the cell shows %{shown}. The task wants the food in capitals – one of the string methods above does that."
+              },
+              {
+                "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
+                "say": "Nearly: the cell shows %{shown}; the task asks for exactly <code>I love CHUNKY BACON!</code> Compare the two letter by letter."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3546,11 +3855,33 @@ window.LESSONS_JSON = JSON.stringify({
             "t": "x",
             "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
             "hints": [
-              "ダブルクォートの文字列を作って、<code>#{}</code>で<code>favorite_food</code>を入れてみて。大文字にするのは、上で出てきた文字列メソッドの出番だよ。"
+              "ダブルクォートの文字列を作って、<code>#{}</code>で<code>favorite_food</code>を入れてみて。大文字にするのは、上で出てきた文字列メソッドの出番だよ。シングルクォートだと、<code>#{}</code>はそのまま表示されるよ。"
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && code.include?('#{')",
-            "hint": "<code>#{}</code>の中でもメソッドは使えるよ：<code>\"I love #{favorite_food.upcase}!\"</code>。ダブルクォートを使ってね。",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\""
+            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "<code>#{}</code>の中でもメソッドは使えるよ：<code>\"I love #{favorite_food.upcase}!\"</code>。ダブルクォートを使ってね。<code>+</code>でつないだ場合も、出力は合っているよ。ただ、この課題では1つの文字列の中で<code>#{}</code>を使ってね。",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "say": "文は合っているよ。足りないのは1つだけ。課題は、<code>+</code>でつないだり文字をそのまま打ったりせずに、<code>#{}</code>で変数を1つの文字列に入れることなんだ。"
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "say": "文は合っているけど、大文字は手で打ったものだね。メソッドに任せよう。<code>#{}</code>の中で、変数に<code>upcase</code>を呼んでみて。"
+              },
+              {
+                "if": "(output + result.to_s).include?('#{')",
+                "say": "セルには%{shown}と出ているね。<code>#{}</code>がそのまま残っているよ。Rubyが置きかえるのは、ダブルクォートの中だけなんだ。"
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "say": "おしい！セルには%{shown}と出ているよ。課題では食べ物の名前が大文字なんだ。上で見た文字列のメソッドのどれかが、それをしてくれるよ。"
+              },
+              {
+                "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
+                "say": "おしい！セルには%{shown}と出ているよ。課題は<code>I love CHUNKY BACON!</code>とぴったり同じ文なんだ。1文字ずつ見くらべてみてね。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -3629,11 +3960,33 @@ window.LESSONS_JSON = JSON.stringify({
             "t": "x",
             "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
             "hints": [
-              "Commencez par une chaîne entre guillemets doubles et glissez-y <code>favorite_food</code> avec <code>#{}</code> – l’une des méthodes de chaîne vues plus haut s’occupe des majuscules."
+              "Commencez par une chaîne entre guillemets doubles et glissez-y <code>favorite_food</code> avec <code>#{}</code> – l’une des méthodes de chaîne vues plus haut s’occupe des majuscules. Entre guillemets simples, Ruby laisse <code>#{}</code> tel quel."
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && code.include?('#{')",
-            "hint": "Les méthodes fonctionnent aussi à l’intérieur de <code>#{}</code> : <code>\"I love #{favorite_food.upcase}!\"</code> – avec des guillemets doubles.",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\""
+            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "Les méthodes fonctionnent aussi à l’intérieur de <code>#{}</code> : <code>\"I love #{favorite_food.upcase}!\"</code> – avec des guillemets doubles. Si vous avez assemblé les morceaux avec <code>+</code> : le résultat est bon, mais cet exercice demande <code>#{}</code> dans une seule chaîne.",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "say": "La phrase est juste. Il manque une chose : l’exercice demande de placer la variable dans une seule chaîne avec <code>#{}</code>, au lieu d’assembler des morceaux avec <code>+</code> ou de taper les mots."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "say": "La phrase est juste, mais les majuscules ont été tapées. Laissez une méthode les faire : appelez <code>upcase</code> sur la variable, à l’intérieur de <code>#{}</code>."
+              },
+              {
+                "if": "(output + result.to_s).include?('#{')",
+                "say": "La cellule affiche %{shown} : le <code>#{}</code> n’a pas été remplacé. Ruby ne le fait qu’entre guillemets doubles."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "say": "Presque : la cellule affiche %{shown}. L’exercice veut le plat en majuscules – l’une des méthodes de chaîne vues plus haut s’en charge."
+              },
+              {
+                "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
+                "say": "Presque : la cellule affiche %{shown} ; l’exercice demande exactement <code>I love CHUNKY BACON!</code> Comparez les deux lettre par lettre."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3712,11 +4065,33 @@ window.LESSONS_JSON = JSON.stringify({
             "t": "x",
             "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
             "hints": [
-              "Comincia con una stringa tra virgolette doppie e inseriscici <code>favorite_food</code> con <code>#{}</code>; alle maiuscole ci pensa uno dei metodi per stringhe visti sopra."
+              "Comincia con una stringa tra virgolette doppie e inseriscici <code>favorite_food</code> con <code>#{}</code>; alle maiuscole ci pensa uno dei metodi per stringhe visti sopra. Tra virgolette singole Ruby lascia <code>#{}</code> così com'è."
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && code.include?('#{')",
-            "hint": "I metodi funzionano anche dentro <code>#{}</code>: <code>\"I love #{favorite_food.upcase}!\"</code>, con le virgolette doppie.",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\""
+            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "I metodi funzionano anche dentro <code>#{}</code>: <code>\"I love #{favorite_food.upcase}!\"</code>, con le virgolette doppie. Se hai unito i pezzi con <code>+</code>: l'output è giusto, ma questo esercizio chiede <code>#{}</code> dentro un'unica stringa.",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "feedback": [
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "say": "La frase è giusta. Manca una cosa: l'esercizio chiede di inserire la variabile in un'unica stringa con <code>#{}</code>, invece di unire i pezzi con <code>+</code> o di scrivere le parole a mano."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "say": "La frase è giusta, ma le maiuscole sono scritte a mano. Lasciale fare a un metodo: chiama <code>upcase</code> sulla variabile, dentro <code>#{}</code>."
+              },
+              {
+                "if": "(output + result.to_s).include?('#{')",
+                "say": "La cella mostra %{shown}: il <code>#{}</code> non è stato sostituito. Ruby lo fa solo tra virgolette doppie."
+              },
+              {
+                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "say": "Quasi: la cella mostra %{shown}. L'esercizio vuole il cibo in maiuscolo: ci pensa uno dei metodi per stringhe visti sopra."
+              },
+              {
+                "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
+                "say": "Quasi: la cella mostra %{shown}; l'esercizio chiede esattamente <code>I love CHUNKY BACON!</code> Confronta le due frasi lettera per lettera."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3776,23 +4151,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zweimal <code>true</code>: In der ersten Zeile stimmen beide Fragen; in der zweiten nur <code>speck &gt; 2</code>, und das genügt.</p><p>Nach <code>if</code> darf jeder Wert stehen. Zählt <code>0</code> als wahr oder als falsch?</p>"
+            "html": "<p>Zweimal <code>true</code>: In der ersten Zeile stimmen beide Fragen; in der zweiten nur <code>speck &gt; 2</code>, und das genügt.</p><p>Zwei Kurzformen: Ein <code>if</code> darf auch hinter der Zeile stehen, über die es entscheidet, und die letzte Zeile unten ist ein ganzes <code>if</code>/<code>else</code>, <code>bedingung ? ja : nein</code>:</p>"
           },
           {
             "t": "c",
-            "code": "wert = 0\nif wert\n  \"#{wert.inspect} zählt als wahr\"\nelse\n  \"#{wert.inspect} zählt als falsch\"\nend"
+            "code": "puts \"Speck her!\" if hunger > 7\nhunger > 7 ? \"hungrig\" : \"satt\""
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> zählt als wahr! Für <code>if</code> gilt <em>alles</em> als wahr, ausser <code>false</code> und <code>nil</code>. Setz für <code>wert</code> nacheinander <code>\"\"</code>, <code>nil</code> und <code>false</code> ein. (<code>inspect</code> zeigt einen Wert so, wie du ihn in Ruby schreiben würdest.)</p><p><code>unless</code> heisst „wenn nicht“, und die letzte Zeile unten ist ein ganzes <code>if</code>/<code>else</code>, <code>bedingung ? ja : nein</code>:</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts \"Speck her!\" if hunger > 7\nputs \"Ich bin satt.\" unless hunger > 7\nhunger > 7 ? \"hungrig\" : \"satt\""
-          },
-          {
-            "t": "h",
-            "html": "<p>Ist <code>hunger</code> 9, gibt nur die erste Zeile etwas aus, und die letzte ergibt <code>\"hungrig\"</code>; bei 3 ist es umgekehrt.</p><p>Für einen Wert und viele Möglichkeiten gibt es <code>case</code>/<code>when</code>. <code>90..100</code> ist ein Bereich: „von 90 bis 100“. Was erwartest du bei 72 Punkten?</p>"
+            "html": "<p>Ist <code>hunger</code> 9, gibt die erste Zeile ihren Satz aus, und die letzte ergibt <code>\"hungrig\"</code>; bei 3 gibt Ruby nichts aus, und die letzte Zeile ergibt <code>\"satt\"</code>.</p><p>Für einen Wert und viele Möglichkeiten gibt es <code>case</code>/<code>when</code>. <code>90..100</code> ist ein Bereich: „von 90 bis 100“. Was erwartest du bei 72 Punkten?</p>"
           },
           {
             "t": "c",
@@ -3800,17 +4167,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Bestanden\"</code>: 72 liegt in <code>50..89</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Kontrollstrukturen: if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatoren</a></div><div class='task'><strong>Aufgabe:</strong> Unten steht <code>zahl = 7</code>. Die Zelle soll <code>gross</code> ergeben, wenn die Zahl grösser als 10 ist, <code>mittel</code>, wenn sie grösser als 5 ist, und sonst <code>klein</code> – als Wert oder mit <code>puts</code>. Benutze <code>if</code>, <code>elsif</code> und <code>else</code>. (Probier danach andere Zahlen aus!)</div>"
+            "html": "<p><code>\"Bestanden\"</code>: 72 liegt in <code>50..89</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Kontrollstrukturen: if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatoren</a></div><div class='task'><strong>Aufgabe:</strong> Die Zelle unten entscheidet schon zwischen <code>gross</code> und <code>klein</code>; der Fall dazwischen fehlt. Ergänze ihn mit <code>elsif</code>: Die Zelle soll <code>mittel</code> ergeben, wenn die Zahl grösser als 5, aber nicht grösser als 10 ist. Bei <code>zahl = 7</code> ist das <code>mittel</code>. (Probier danach andere Zahlen aus!)</div>"
           },
           {
             "t": "x",
-            "code": "zahl = 7\n# if ...\n",
+            "code": "zahl = 7\nif zahl > 10\n  \"gross\"\n# elsif ...\nelse\n  \"klein\"\nend\n",
             "hints": [
-              "Es geht wie in der Temperatur-Zelle oben: Beginne mit <code>if</code> und einem Vergleich von <code>zahl</code> mit <code>&gt;</code>, dann folgen <code>elsif</code> für den zweiten Fall und <code>else</code> für den Rest – und schliess alles mit <code>end</code> ab."
+              "Die Zeile <code># elsif ...</code> zeigt die Lücke. Dorthin gehört eine Zeile mit <code>elsif</code> und einer zweiten Bedingung, und darunter die Zeile mit <code>\"mittel\"</code> – wie in der Temperatur-Zelle oben."
             ],
-            "check": "->(text, want) { text.include?(want) && ([\"gross\", \"mittel\", \"klein\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, zahl > 10 ? \"gross\" : zahl > 5 ? \"mittel\" : \"klein\") && code.include?(\"elsif\")",
-            "hint": "So geht's: <code>if zahl &gt; 10</code> → <code>\"gross\"</code>, dann <code>elsif zahl &gt; 5</code> → <code>\"mittel\"</code>, dann <code>else</code> → <code>\"klein\"</code> und zum Schluss <code>end</code>.",
-            "solution": "zahl = 7\nif zahl > 10\n  puts \"gross\"\nelsif zahl > 5\n  puts \"mittel\"\nelse\n  puts \"klein\"\nend"
+            "check": "->(text, want) { text.include?(want) && ([\"gross\", \"mittel\", \"klein\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, zahl > 10 ? \"gross\" : zahl > 5 ? \"mittel\" : \"klein\") && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\belsif\\b/) && [\"gross\", \"mittel\", \"klein\"].all? { |word| code.include?(word) }",
+            "hint": "Ersetz den Kommentar durch zwei Zeilen: <code>elsif zahl &gt; 5</code> und darunter <code>\"mittel\"</code>. Das <code>#</code> muss weg, sonst überspringt Ruby die Zeile.",
+            "solution": "zahl = 7\nif zahl > 10\n  \"gross\"\nelsif zahl > 5\n  \"mittel\"\nelse\n  \"klein\"\nend",
+            "feedback": [
+              {
+                "if": "code.match?(/^\\s*#\\s*elsif/) && !code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "Die Zeile mit <code>elsif</code> beginnt noch mit <code>#</code>, darum überspringt Ruby sie. Nimm das <code>#</code> weg und schreib deine Bedingung hinter <code>elsif</code>."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\b(?:elseif|elsef|elif|elsfi|esle?if)\\b/)",
+                "say": "Rubys Wort heisst <code>elsif</code>: ein Wort, ohne e nach dem s. Anders geschrieben, sieht Ruby keine zweite Bedingung."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\belsif\\s+\\w+\\s*=(?![=~])/)",
+                "say": "Hinter <code>elsif</code> steht ein einzelnes <code>=</code>. Das gibt der Variable einen neuen Wert und vergleicht nicht. Die Aufgabe sagt „grösser als 5“: Nimm <code>&gt;</code>."
+              },
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "In der Zelle steht noch kein <code>elsif</code>. Die Aufgabe möchte eines: eine Zeile mit <code>elsif</code> und einer Bedingung zwischen <code>\"gross\"</code> und <code>else</code>, und darunter <code>\"mittel\"</code>."
+              },
+              {
+                "if": "![\"gross\", \"mittel\", \"klein\"].all? { |word| code.include?(word) }",
+                "say": "Eine der drei Antworten ist aus der Zelle verschwunden. Sie soll weiterhin <code>\"gross\"</code>, <code>\"mittel\"</code> und <code>\"klein\"</code> enthalten, jede in ihrem Fall."
+              },
+              {
+                "if": "true",
+                "say": "Das <code>elsif</code> ist da, aber die Zelle zeigt %{shown}, und nach der Regel der Aufgabe käme für diese Zahl etwas anderes heraus. Prüf die Bedingung hinter <code>elsif</code> (grösser als 5) und die Zeile darunter."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3867,23 +4260,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>true</code> twice: in the first line both questions hold; in the second only <code>strips &gt; 2</code> does, and that is enough.</p><p>Any value may follow <code>if</code>. Does <code>0</code> count as true or as false?</p>"
+            "html": "<p><code>true</code> twice: in the first line both questions hold; in the second only <code>strips &gt; 2</code> does, and that is enough.</p><p>Two short forms: an <code>if</code> may follow the line it decides about, and the last line below is a whole <code>if</code>/<code>else</code>, <code>condition ? yes : no</code>:</p>"
           },
           {
             "t": "c",
-            "code": "value = 0\nif value\n  \"#{value.inspect} counts as true\"\nelse\n  \"#{value.inspect} counts as false\"\nend"
+            "code": "puts \"Bacon, please!\" if hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> counts as true! For <code>if</code>, <em>everything</em> does, except <code>false</code> and <code>nil</code>. Try <code>\"\"</code>, <code>nil</code> and <code>false</code> as <code>value</code>. (<code>inspect</code> shows a value as you write it in Ruby.)</p><p><code>unless</code> means “if not”, and the last line below is a whole <code>if</code>/<code>else</code>, <code>condition ? yes : no</code>:</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts \"Bacon, please!\" if hunger > 7\nputs \"I'm full.\" unless hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
-          },
-          {
-            "t": "h",
-            "html": "<p>With <code>hunger</code> at 9 only the first line prints, and the last gives <code>\"hungry\"</code>; at 3 it is the other way round.</p><p>For one value and many possibilities there is <code>case</code>/<code>when</code>. <code>90..100</code> is a range: “from 90 to 100”. What do you expect for 72 points?</p>"
+            "html": "<p>With <code>hunger</code> at 9 the first line prints its sentence, and the last gives <code>\"hungry\"</code>; at 3 Ruby prints nothing, and the last line gives <code>\"full\"</code>.</p><p>For one value and many possibilities there is <code>case</code>/<code>when</code>. <code>90..100</code> is a range: “from 90 to 100”. What do you expect for 72 points?</p>"
           },
           {
             "t": "c",
@@ -3891,17 +4276,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Passed\"</code>: 72 lies in <code>50..89</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Control expressions: if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operators</a></div><div class='task'><strong>Task:</strong> Below you have <code>number = 7</code>. The cell should yield <code>big</code> if the number is greater than 10, <code>medium</code> if it is greater than 5, and <code>small</code> otherwise – as a value or with <code>puts</code>. Use <code>if</code>, <code>elsif</code> and <code>else</code>. (Then try other numbers!)</div>"
+            "html": "<p><code>\"Passed\"</code>: 72 lies in <code>50..89</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Control expressions: if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operators</a></div><div class='task'><strong>Task:</strong> The cell below already decides between <code>big</code> and <code>small</code>; the case in between is missing. Add it with <code>elsif</code>: the cell should yield <code>medium</code> if the number is greater than 5 but not greater than 10. With <code>number = 7</code> that is <code>medium</code>. (Then try other numbers!)</div>"
           },
           {
             "t": "x",
-            "code": "number = 7\n# if ...\n",
+            "code": "number = 7\nif number > 10\n  \"big\"\n# elsif ...\nelse\n  \"small\"\nend\n",
             "hints": [
-              "It works like the temperature cell above: start with <code>if</code> and compare <code>number</code> using <code>&gt;</code>, then add <code>elsif</code> for the second case and <code>else</code> for the rest – and close with <code>end</code>."
+              "The line <code># elsif ...</code> marks the gap. One line with <code>elsif</code> and a second condition goes there, and below it the line with <code>\"medium\"</code> – like the temperature cell above."
             ],
-            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.include?(\"elsif\")",
-            "hint": "Like this: <code>if number &gt; 10</code> → <code>\"big\"</code>, then <code>elsif number &gt; 5</code> → <code>\"medium\"</code>, then <code>else</code> → <code>\"small\"</code> and finally <code>end</code>.",
-            "solution": "number = 7\nif number > 10\n  puts \"big\"\nelsif number > 5\n  puts \"medium\"\nelse\n  puts \"small\"\nend"
+            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\belsif\\b/) && [\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+            "hint": "Replace the comment with two lines: <code>elsif number &gt; 5</code>, and below it <code>\"medium\"</code>. The <code>#</code> has to go, or Ruby skips the line.",
+            "solution": "number = 7\nif number > 10\n  \"big\"\nelsif number > 5\n  \"medium\"\nelse\n  \"small\"\nend",
+            "feedback": [
+              {
+                "if": "code.match?(/^\\s*#\\s*elsif/) && !code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "The line with <code>elsif</code> still starts with <code>#</code>, so Ruby skips it. Take the <code>#</code> away and write your condition after <code>elsif</code>."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\b(?:elseif|elsef|elif|elsfi|esle?if)\\b/)",
+                "say": "Ruby's word is <code>elsif</code>: one word, with no e after the s. Spelled another way, Ruby sees no second condition."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\belsif\\s+\\w+\\s*=(?![=~])/)",
+                "say": "After <code>elsif</code> there is a single <code>=</code>. That gives the variable a new value; it does not compare. The task says “greater than 5”: use <code>&gt;</code>."
+              },
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "The cell has no <code>elsif</code> yet. The task asks for one: a line with <code>elsif</code> and a condition between <code>\"big\"</code> and <code>else</code>, and <code>\"medium\"</code> below it."
+              },
+              {
+                "if": "![\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+                "say": "One of the three answers is gone from the cell. It should still hold <code>\"big\"</code>, <code>\"medium\"</code> and <code>\"small\"</code>, each in its own case."
+              },
+              {
+                "if": "true",
+                "say": "The <code>elsif</code> is there, but the cell shows %{shown}, and the task's rule gives another answer for this number. Check the condition after <code>elsif</code> (greater than 5) and the line below it."
+              }
+            ]
           },
           {
             "t": "h",
@@ -3958,23 +4369,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どちらも<code>true</code>です。1行目では両方の質問が成り立ちます。2行目で成り立つのは<code>strips &gt; 2</code>だけですが、1つで十分です。</p><p><code>if</code>の後ろには、どんな値でも書けます。では<code>0</code>は真でしょうか、偽でしょうか。</p>"
+            "html": "<p>どちらも<code>true</code>です。1行目では両方の質問が成り立ちます。2行目で成り立つのは<code>strips &gt; 2</code>だけですが、1つで十分です。</p><p>短い書き方が2つあります。<code>if</code>は行の後ろにも書けます。下の最後の行は、<code>if</code>/<code>else</code>を1行で書いたもの、<code>条件 ? はい : いいえ</code>です：</p>"
           },
           {
             "t": "c",
-            "code": "value = 0\nif value\n  \"#{value.inspect} counts as true\"\nelse\n  \"#{value.inspect} counts as false\"\nend"
+            "code": "puts \"Bacon, please!\" if hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
           },
           {
             "t": "h",
-            "html": "<p><code>0</code>は真です！ <code>if</code>にとっては、<code>false</code>と<code>nil</code>以外の<em>すべて</em>が真になります。<code>value</code>に<code>\"\"</code>、<code>nil</code>、<code>false</code>を順番に入れてみてください。（<code>inspect</code>は、値をRubyで書くときの形で見せます。）</p><p><code>unless</code>は「〜でなければ」です。下の最後の行は、<code>if</code>/<code>else</code>を1行で書いたもの、<code>条件 ? はい : いいえ</code>です：</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts \"Bacon, please!\" if hunger > 7\nputs \"I'm full.\" unless hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
-          },
-          {
-            "t": "h",
-            "html": "<p><code>hunger</code>が9なら、出力するのは1行目だけで、最後の行は<code>\"hungry\"</code>になります。3なら逆になります。</p><p>1つの値をたくさんの候補と比べるなら、<code>case</code>/<code>when</code>です。<code>90..100</code>は「90から100まで」という範囲です。72点なら、どうなると思いますか？</p>"
+            "html": "<p><code>hunger</code>が9なら、1行目が文を出力し、最後の行は<code>\"hungry\"</code>になります。3なら何も出力されず、最後の行は<code>\"full\"</code>になります。</p><p>1つの値をたくさんの候補と比べるなら、<code>case</code>/<code>when</code>です。<code>90..100</code>は「90から100まで」という範囲です。72点なら、どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -3982,17 +4385,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Passed\"</code>です。72は<code>50..89</code>に入っています。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fcontrol.html' target='_blank'>制御構造：if、unless、case</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html' target='_blank'>演算子式</a></div><div class='task'><strong>課題：</strong>下に<code>number = 7</code>があります。数が10より大きければ<code>big</code>、5より大きければ<code>medium</code>、そうでなければ<code>small</code>になるようにしてください。値として出しても、<code>puts</code>を使ってもかまいません。<code>if</code>、<code>elsif</code>、<code>else</code>を使いましょう。（できたら、ほかの数でも試してみてください！）</div>"
+            "html": "<p><code>\"Passed\"</code>です。72は<code>50..89</code>に入っています。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fcontrol.html' target='_blank'>制御構造：if、unless、case</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html' target='_blank'>演算子式</a></div><div class='task'><strong>課題：</strong>下のセルは、もう<code>big</code>と<code>small</code>を分けています。足りないのは、そのあいだの場合です。<code>elsif</code>で書き足して、数が5より大きく10以下なら<code>medium</code>になるようにしてください。<code>number = 7</code>なら<code>medium</code>です。（できたら、ほかの数でも試してみてください！）</div>"
           },
           {
             "t": "x",
-            "code": "number = 7\n# if ...\n",
+            "code": "number = 7\nif number > 10\n  \"big\"\n# elsif ...\nelse\n  \"small\"\nend\n",
             "hints": [
-              "上の気温のセルと同じ形だよ。まず<code>if</code>で<code>number</code>を<code>&gt;</code>で比べて、次に<code>elsif</code>、残りは<code>else</code>。最後に<code>end</code>で閉じるのを忘れずにね。"
+              "<code># elsif ...</code>の行が、足りないところだよ。そこに<code>elsif</code>と2つ目の条件を書いて、その下に<code>\"medium\"</code>の行を入れてみて。上の気温のセルと同じ形だよ。"
             ],
-            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.include?(\"elsif\")",
-            "hint": "こう書くよ：<code>if number &gt; 10</code>なら<code>\"big\"</code>、<code>elsif number &gt; 5</code>なら<code>\"medium\"</code>、<code>else</code>なら<code>\"small\"</code>、最後に<code>end</code>。",
-            "solution": "number = 7\nif number > 10\n  puts \"big\"\nelsif number > 5\n  puts \"medium\"\nelse\n  puts \"small\"\nend"
+            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\belsif\\b/) && [\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+            "hint": "コメントの行を2行に書き換えるよ：<code>elsif number &gt; 5</code>、その下に<code>\"medium\"</code>。<code>#</code>は消してね。残っていると、Rubyはその行を読み飛ばすよ。",
+            "solution": "number = 7\nif number > 10\n  \"big\"\nelsif number > 5\n  \"medium\"\nelse\n  \"small\"\nend",
+            "feedback": [
+              {
+                "if": "code.match?(/^\\s*#\\s*elsif/) && !code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "<code>elsif</code>の行がまだ<code>#</code>で始まっているから、Rubyはその行を飛ばしているよ。<code>#</code>を消して、<code>elsif</code>のあとに条件を書いてみて。"
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\b(?:elseif|elsef|elif|elsfi|esle?if)\\b/)",
+                "say": "Rubyのキーワードは<code>elsif</code>だよ。1語で、sのあとにeは入らないんだ。つづりが違うと、Rubyには2つ目の条件に見えないよ。"
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\belsif\\s+\\w+\\s*=(?![=~])/)",
+                "say": "<code>elsif</code>のあとに<code>=</code>が1つだけあるね。これは変数に新しい値を入れるだけで、比べてはいないんだ。課題は「5より大きい」だから、<code>&gt;</code>を使ってみて。"
+              },
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "セルにまだ<code>elsif</code>がないよ。課題にはこれが必要なんだ。<code>\"big\"</code>と<code>else</code>のあいだに<code>elsif</code>と条件の行を書いて、その下に<code>\"medium\"</code>を入れてみて。"
+              },
+              {
+                "if": "![\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+                "say": "3つの答えのうち1つが、セルからなくなっているよ。<code>\"big\"</code>、<code>\"medium\"</code>、<code>\"small\"</code>を、それぞれの場合に1つずつ残しておこう。"
+              },
+              {
+                "if": "true",
+                "say": "<code>elsif</code>は書けているよ。でもセルには%{shown}と出ていて、課題のルールだとこの数では別の答えになるんだ。<code>elsif</code>のあとの条件（5より大きい）と、その下の行を見直してみて。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -4049,23 +4478,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux fois <code>true</code> : à la première ligne, les deux questions sont vraies ; à la seconde, seule <code>strips &gt; 2</code> l’est, et cela suffit.</p><p>Après <code>if</code>, on peut mettre n’importe quelle valeur. <code>0</code> compte-t-il comme vrai ou comme faux ?</p>"
+            "html": "<p>Deux fois <code>true</code> : à la première ligne, les deux questions sont vraies ; à la seconde, seule <code>strips &gt; 2</code> l’est, et cela suffit.</p><p>Deux formes courtes : un <code>if</code> peut aussi se placer après la ligne qu’il conditionne, et la dernière ligne ci-dessous est un <code>if</code>/<code>else</code> complet, <code>condition ? yes : no</code> :</p>"
           },
           {
             "t": "c",
-            "code": "value = 0\nif value\n  \"#{value.inspect} counts as true\"\nelse\n  \"#{value.inspect} counts as false\"\nend"
+            "code": "puts \"Bacon, please!\" if hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> compte comme vrai ! Pour <code>if</code>, <em>tout</em> compte comme vrai, sauf <code>false</code> et <code>nil</code>. Mettez <code>\"\"</code>, <code>nil</code> puis <code>false</code> dans <code>value</code>. (<code>inspect</code> affiche une valeur telle que vous l’écririez en Ruby.)</p><p><code>unless</code> veut dire « sauf si », et la dernière ligne ci-dessous est un <code>if</code>/<code>else</code> complet, <code>condition ? yes : no</code> :</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts \"Bacon, please!\" if hunger > 7\nputs \"I'm full.\" unless hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
-          },
-          {
-            "t": "h",
-            "html": "<p>Si <code>hunger</code> vaut 9, seule la première ligne affiche quelque chose, et la dernière donne <code>\"hungry\"</code> ; avec 3, c’est l’inverse.</p><p>Pour une valeur et de nombreuses possibilités, il y a <code>case</code>/<code>when</code>. <code>90..100</code> est un intervalle : « de 90 à 100 ». Qu’attendez-vous pour 72 points ?</p>"
+            "html": "<p>Si <code>hunger</code> vaut 9, la première ligne affiche sa phrase, et la dernière donne <code>\"hungry\"</code> ; avec 3, Ruby n’affiche rien, et la dernière ligne donne <code>\"full\"</code>.</p><p>Pour une valeur et de nombreuses possibilités, il y a <code>case</code>/<code>when</code>. <code>90..100</code> est un intervalle : « de 90 à 100 ». Qu’attendez-vous pour 72 points ?</p>"
           },
           {
             "t": "c",
@@ -4073,17 +4494,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Passed\"</code> : 72 se trouve dans <code>50..89</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Expressions de contrôle : if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Opérateurs</a></div><div class='task'><strong>Exercice :</strong> Ci-dessous, vous avez <code>number = 7</code>. La cellule doit produire <code>big</code> si le nombre est supérieur à 10, <code>medium</code> s’il est supérieur à 5, et <code>small</code> sinon – comme valeur ou avec <code>puts</code>. Utilisez <code>if</code>, <code>elsif</code> et <code>else</code>. (Essayez ensuite d’autres nombres !)</div>"
+            "html": "<p><code>\"Passed\"</code> : 72 se trouve dans <code>50..89</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Expressions de contrôle : if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Opérateurs</a></div><div class='task'><strong>Exercice :</strong> La cellule ci-dessous choisit déjà entre <code>big</code> et <code>small</code> ; il manque le cas du milieu. Ajoutez-le avec <code>elsif</code> : la cellule doit produire <code>medium</code> si le nombre est supérieur à 5 sans dépasser 10. Avec <code>number = 7</code>, cela donne <code>medium</code>. (Essayez ensuite d’autres nombres !)</div>"
           },
           {
             "t": "x",
-            "code": "number = 7\n# if ...\n",
+            "code": "number = 7\nif number > 10\n  \"big\"\n# elsif ...\nelse\n  \"small\"\nend\n",
             "hints": [
-              "C’est comme dans la cellule de la température, plus haut : commencez par <code>if</code> et comparez <code>number</code> avec <code>&gt;</code>, puis ajoutez <code>elsif</code> pour le deuxième cas et <code>else</code> pour le reste – et terminez par <code>end</code>."
+              "La ligne <code># elsif ...</code> marque le trou. Il y faut une ligne avec <code>elsif</code> et une deuxième condition, puis, en dessous, la ligne avec <code>\"medium\"</code> – comme dans la cellule de la température, plus haut."
             ],
-            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.include?(\"elsif\")",
-            "hint": "Comme ceci : <code>if number &gt; 10</code> → <code>\"big\"</code>, puis <code>elsif number &gt; 5</code> → <code>\"medium\"</code>, puis <code>else</code> → <code>\"small\"</code> et enfin <code>end</code>.",
-            "solution": "number = 7\nif number > 10\n  puts \"big\"\nelsif number > 5\n  puts \"medium\"\nelse\n  puts \"small\"\nend"
+            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\belsif\\b/) && [\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+            "hint": "Remplacez le commentaire par deux lignes : <code>elsif number &gt; 5</code> et, en dessous, <code>\"medium\"</code>. Le <code>#</code> doit disparaître, sinon Ruby saute la ligne.",
+            "solution": "number = 7\nif number > 10\n  \"big\"\nelsif number > 5\n  \"medium\"\nelse\n  \"small\"\nend",
+            "feedback": [
+              {
+                "if": "code.match?(/^\\s*#\\s*elsif/) && !code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "La ligne avec <code>elsif</code> commence encore par <code>#</code> : Ruby la saute. Enlevez le <code>#</code> et écrivez votre condition après <code>elsif</code>."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\b(?:elseif|elsef|elif|elsfi|esle?if)\\b/)",
+                "say": "Le mot de Ruby est <code>elsif</code> : un seul mot, sans e après le s. Écrit autrement, Ruby n’y voit pas de deuxième condition."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\belsif\\s+\\w+\\s*=(?![=~])/)",
+                "say": "Après <code>elsif</code>, il y a un seul <code>=</code>. Il donne une nouvelle valeur à la variable ; il ne compare pas. L’exercice dit « plus grand que 5 » : utilisez <code>&gt;</code>."
+              },
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "La cellule n’a pas encore de <code>elsif</code>. L’exercice en demande un : une ligne avec <code>elsif</code> et une condition entre <code>\"big\"</code> et <code>else</code>, et <code>\"medium\"</code> en dessous."
+              },
+              {
+                "if": "![\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+                "say": "L’une des trois réponses a disparu de la cellule. Elle doit toujours contenir <code>\"big\"</code>, <code>\"medium\"</code> et <code>\"small\"</code>, chacune dans son cas."
+              },
+              {
+                "if": "true",
+                "say": "Le <code>elsif</code> est là, mais la cellule affiche %{shown}, et la règle de l’exercice donne une autre réponse pour ce nombre. Vérifiez la condition après <code>elsif</code> (plus grand que 5) et la ligne en dessous."
+              }
+            ]
           },
           {
             "t": "h",
@@ -4140,23 +4587,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due volte <code>true</code>: nella prima riga sono vere tutte e due le domande; nella seconda solo <code>strips &gt; 2</code>, e basta quella.</p><p>Dopo <code>if</code> può stare qualsiasi valore. <code>0</code> conta come vero o come falso?</p>"
+            "html": "<p>Due volte <code>true</code>: nella prima riga sono vere tutte e due le domande; nella seconda solo <code>strips &gt; 2</code>, e basta quella.</p><p>Due forme brevi: un <code>if</code> può stare anche dopo la riga su cui decide, e l'ultima riga qui sotto è un intero <code>if</code>/<code>else</code>, <code>condition ? yes : no</code>:</p>"
           },
           {
             "t": "c",
-            "code": "value = 0\nif value\n  \"#{value.inspect} counts as true\"\nelse\n  \"#{value.inspect} counts as false\"\nend"
+            "code": "puts \"Bacon, please!\" if hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
           },
           {
             "t": "h",
-            "html": "<p><code>0</code> conta come vero! Per <code>if</code> <em>tutto</em> conta come vero, tranne <code>false</code> e <code>nil</code>. Metti in <code>value</code>, uno dopo l'altro, <code>\"\"</code>, <code>nil</code> e <code>false</code>. (<code>inspect</code> mostra un valore come lo scriveresti in Ruby.)</p><p><code>unless</code> significa “a meno che”, e l'ultima riga qui sotto è un intero <code>if</code>/<code>else</code>, <code>condition ? yes : no</code>:</p>"
-          },
-          {
-            "t": "c",
-            "code": "puts \"Bacon, please!\" if hunger > 7\nputs \"I'm full.\" unless hunger > 7\nhunger > 7 ? \"hungry\" : \"full\""
-          },
-          {
-            "t": "h",
-            "html": "<p>Se <code>hunger</code> vale 9, solo la prima riga stampa qualcosa, e l'ultima dà <code>\"hungry\"</code>; con 3 succede il contrario.</p><p>Per un valore e molte possibilità c'è <code>case</code>/<code>when</code>. <code>90..100</code> è un intervallo: “da 90 a 100”. Che cosa ti aspetti con 72 punti?</p>"
+            "html": "<p>Se <code>hunger</code> vale 9, la prima riga stampa la sua frase, e l'ultima dà <code>\"hungry\"</code>; con 3 Ruby non stampa niente, e l'ultima riga dà <code>\"full\"</code>.</p><p>Per un valore e molte possibilità c'è <code>case</code>/<code>when</code>. <code>90..100</code> è un intervallo: “da 90 a 100”. Che cosa ti aspetti con 72 punti?</p>"
           },
           {
             "t": "c",
@@ -4164,17 +4603,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"Passed\"</code>: 72 sta in <code>50..89</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Espressioni di controllo: if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatori</a></div><div class='task'><strong>Esercizio:</strong> Qui sotto hai <code>number = 7</code>. La cella deve dare <code>big</code> se il numero è maggiore di 10, <code>medium</code> se è maggiore di 5, e <code>small</code> altrimenti, come valore o con <code>puts</code>. Usa <code>if</code>, <code>elsif</code> ed <code>else</code>. (Poi prova con altri numeri!)</div>"
+            "html": "<p><code>\"Passed\"</code>: 72 sta in <code>50..89</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html' target='_blank'>Espressioni di controllo: if, unless, case</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatori</a></div><div class='task'><strong>Esercizio:</strong> La cella qui sotto sceglie già tra <code>big</code> e <code>small</code>; manca il caso di mezzo. Aggiungilo con <code>elsif</code>: la cella deve dare <code>medium</code> se il numero è maggiore di 5 ma non di 10. Con <code>number = 7</code> il risultato è <code>medium</code>. (Poi prova con altri numeri!)</div>"
           },
           {
             "t": "x",
-            "code": "number = 7\n# if ...\n",
+            "code": "number = 7\nif number > 10\n  \"big\"\n# elsif ...\nelse\n  \"small\"\nend\n",
             "hints": [
-              "Funziona come nella cella della temperatura qui sopra: comincia con <code>if</code> e confronta <code>number</code> usando <code>&gt;</code>, poi aggiungi <code>elsif</code> per il secondo caso ed <code>else</code> per il resto; e chiudi con <code>end</code>."
+              "La riga <code># elsif ...</code> segna il vuoto. Lì ci vuole una riga con <code>elsif</code> e una seconda condizione, e sotto la riga con <code>\"medium\"</code>: come nella cella della temperatura, più su."
             ],
-            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.include?(\"elsif\")",
-            "hint": "Così: <code>if number &gt; 10</code> → <code>\"big\"</code>, poi <code>elsif number &gt; 5</code> → <code>\"medium\"</code>, poi <code>else</code> → <code>\"small\"</code> e infine <code>end</code>.",
-            "solution": "number = 7\nif number > 10\n  puts \"big\"\nelsif number > 5\n  puts \"medium\"\nelse\n  puts \"small\"\nend"
+            "check": "->(text, want) { text.include?(want) && ([\"big\", \"medium\", \"small\"] - [want]).none? { |word| text.include?(word) } }.call(output + result.to_s, number > 10 ? \"big\" : number > 5 ? \"medium\" : \"small\") && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\belsif\\b/) && [\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+            "hint": "Sostituisci il commento con due righe: <code>elsif number &gt; 5</code> e, sotto, <code>\"medium\"</code>. Il <code>#</code> deve sparire, altrimenti Ruby salta la riga.",
+            "solution": "number = 7\nif number > 10\n  \"big\"\nelsif number > 5\n  \"medium\"\nelse\n  \"small\"\nend",
+            "feedback": [
+              {
+                "if": "code.match?(/^\\s*#\\s*elsif/) && !code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "La riga con <code>elsif</code> comincia ancora con <code>#</code>, quindi Ruby la salta. Togli il <code>#</code> e scrivi la tua condizione dopo <code>elsif</code>."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\b(?:elseif|elsef|elif|elsfi|esle?if)\\b/)",
+                "say": "La parola di Ruby è <code>elsif</code>: una parola sola, senza e dopo la s. Scritta in un altro modo, Ruby non ci vede una seconda condizione."
+              },
+              {
+                "if": "code.gsub(/#.*/, \"\").match?(/\\belsif\\s+\\w+\\s*=(?![=~])/)",
+                "say": "Dopo <code>elsif</code> c'è un solo <code>=</code>. Dà un nuovo valore alla variabile, non confronta. L'esercizio dice “maggiore di 5”: usa <code>&gt;</code>."
+              },
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\belsif\\b/)",
+                "say": "Nella cella non c'è ancora un <code>elsif</code>. L'esercizio ne chiede uno: una riga con <code>elsif</code> e una condizione tra <code>\"big\"</code> e <code>else</code>, e sotto <code>\"medium\"</code>."
+              },
+              {
+                "if": "![\"big\", \"medium\", \"small\"].all? { |word| code.include?(word) }",
+                "say": "Una delle tre risposte è sparita dalla cella. Deve contenere ancora <code>\"big\"</code>, <code>\"medium\"</code> e <code>\"small\"</code>, ciascuna nel suo caso."
+              },
+              {
+                "if": "true",
+                "say": "L'<code>elsif</code> c'è, ma la cella mostra %{shown}, e la regola dell'esercizio dà un'altra risposta per questo numero. Controlla la condizione dopo <code>elsif</code> (maggiore di 5) e la riga sotto."
+              }
+            ]
           },
           {
             "t": "h",
@@ -4242,7 +4707,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vier Bissen: 10, 7, 4, 1, und bei −2 stimmt <code>speck &gt; 0</code> nicht mehr. Wird die Bedingung nie falsch, läuft die Schleife ewig. (⚡ Live hält so eine Endlosschleife nach einer Sekunde an, ▶ nicht – dann hilft nur noch Neuladen.)</p><p>In einer Schleife springt <code>next</code> zur nächsten Runde, und <code>break</code> verlässt die Schleife. Welche Zahlen überspringt <code>next</code> unten, und wo hört <code>break</code> auf?</p>"
+            "html": "<p>Vier Bissen: 10, 7, 4, 1, und bei −2 stimmt <code>speck &gt; 0</code> nicht mehr. Wird die Bedingung nie falsch, läuft die Schleife ewig. (⚡ Live, der Schalter neben ▶, hält so eine Endlosschleife nach einer Sekunde an; ▶ nicht – dann hilft nur noch Neuladen.)</p><p>In einer Schleife springt <code>next</code> zur nächsten Runde, und <code>break</code> verlässt die Schleife. Welche Zahlen überspringt <code>next</code> unten, und wo hört <code>break</code> auf?</p>"
           },
           {
             "t": "c",
@@ -4260,7 +4725,33 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Schreibe <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
-            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
+            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend",
+            "feedback": [
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Fünfmal – das stimmt schon. Lass jetzt eine Schleife wiederholen: ein einziges <code>puts</code> in einem Block statt fünf Zeilen."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length > 0",
+                "say": "Der Satz wird ausgegeben, aber nicht fünfmal. Zähl die Zeilen, die die Zelle zeigt: Die Aufgabe möchte genau fünf."
+              },
+              {
+                "if": "output.downcase.match?(/chunky\\s*bacon/)",
+                "say": "Fast: Die Zelle zeigt %{shown}. Der Text muss genau <code>Chunky Bacon!</code> lauten – mit beiden Grossbuchstaben und dem Ausrufezeichen."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Fünfmal – das stimmt schon. Lass jetzt eine Schleife wiederholen: Schreib den Satz ein einziges Mal, in einem Block."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "Der Satz ist da, aber nicht fünfmal: Die Zelle zeigt %{shown}. Zähl, wie oft er vorkommt: Die Aufgabe möchte genau fünf."
+              },
+              {
+                "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
+                "say": "Es wurde nichts ausgegeben: Der Satz braucht ein <code>puts</code> davor, innerhalb der Schleife."
+              }
+            ]
           },
           {
             "t": "h",
@@ -4325,7 +4816,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Four bites: 10, 7, 4, 1, and at −2 <code>bacon &gt; 0</code> no longer holds. If the condition never turns false, the loop runs forever. (⚡ Live stops such an endless loop after a second, ▶ does not – then only reloading the page helps.)</p><p>In a loop, <code>next</code> jumps to the next round and <code>break</code> leaves the loop. Which numbers does <code>next</code> skip below, and where does <code>break</code> stop?</p>"
+            "html": "<p>Four bites: 10, 7, 4, 1, and at −2 <code>bacon &gt; 0</code> no longer holds. If the condition never turns false, the loop runs forever. (⚡ Live, the switch next to ▶, stops such an endless loop after a second; ▶ does not – then only reloading the page helps.)</p><p>In a loop, <code>next</code> jumps to the next round and <code>break</code> leaves the loop. Which numbers does <code>next</code> skip below, and where does <code>break</code> stop?</p>"
           },
           {
             "t": "c",
@@ -4343,7 +4834,33 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Write <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
-            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
+            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend",
+            "feedback": [
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Five times – that part is right. Now let a loop do the repeating: one <code>puts</code> inside a block, not five lines."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length > 0",
+                "say": "The sentence is printed, but not five times. Count the lines the cell shows: the task asks for exactly five."
+              },
+              {
+                "if": "output.downcase.match?(/chunky\\s*bacon/)",
+                "say": "Nearly: the cell shows %{shown}. The text has to be exactly <code>Chunky Bacon!</code> – with both capitals and the exclamation mark."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Five times – that part is right. Now let a loop do the repeating: write the sentence once, inside a block."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "The sentence is there, but not five times: the cell shows %{shown}. Count how often it appears: the task asks for exactly five."
+              },
+              {
+                "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
+                "say": "Nothing was printed: the sentence needs a <code>puts</code> in front of it, inside the loop."
+              }
+            ]
           },
           {
             "t": "h",
@@ -4408,7 +4925,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>4口です。10、7、4、1と減って、−2になると<code>bacon &gt; 0</code>が成り立たなくなります。条件がいつまでも偽にならないと、ループは永遠に終わりません。（⚡ Liveはそんな無限ループを1秒で止めますが、▶では止まりません。そのときはページを再読み込みしてください。）</p><p>ループの中では、<code>next</code>は次の周に進み、<code>break</code>はループを抜けます。下のセルで<code>next</code>はどの数を飛ばし、<code>break</code>はどこで止めるでしょうか？</p>"
+            "html": "<p>4口です。10、7、4、1と減って、−2になると<code>bacon &gt; 0</code>が成り立たなくなります。条件がいつまでも偽にならないと、ループは永遠に終わりません。（▶のとなりのスイッチ⚡ ライブは、そんな無限ループを1秒で止めますが、▶では止まりません。そのときはページを再読み込みしてください。）</p><p>ループの中では、<code>next</code>は次の周に進み、<code>break</code>はループを抜けます。下のセルで<code>next</code>はどの数を飛ばし、<code>break</code>はどこで止めるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -4426,7 +4943,33 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "<code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>って書いてみて。",
-            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
+            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend",
+            "feedback": [
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length == 5",
+                "say": "5回、そこは合っているよ。今度はループにくり返させよう。5行書くかわりに、ブロックの中に<code>puts</code>を1つだけ書いてみて。"
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length > 0",
+                "say": "文は出ているけど、5回じゃないね。セルに出た行を数えてみて。課題はちょうど5回なんだ。"
+              },
+              {
+                "if": "output.downcase.match?(/chunky\\s*bacon/)",
+                "say": "おしい！セルには%{shown}と出ているよ。文は<code>Chunky Bacon!</code>とぴったり同じにしよう。大文字2つと「!」も忘れずにね。"
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "5回、そこは合っているよ。今度はループにくり返させよう。文は1回だけ、ブロックの中に書いてみて。"
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "文はあるけど、5回じゃないね。セルには%{shown}と出ているよ。何回あるか数えてみて。課題はちょうど5回なんだ。"
+              },
+              {
+                "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
+                "say": "何も出力されていないよ。ループの中で、文の前に<code>puts</code>が必要なんだ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -4491,7 +5034,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quatre bouchées : 10, 7, 4, 1, et à −2 <code>bacon &gt; 0</code> n’est plus vrai. Si la condition ne devient jamais fausse, la boucle tourne sans fin. (⚡ Live arrête une telle boucle infinie au bout d’une seconde, ▶ non : il ne reste alors qu’à recharger la page.)</p><p>Dans une boucle, <code>next</code> passe au tour suivant et <code>break</code> quitte la boucle. Quels nombres <code>next</code> saute-t-il ci-dessous, et où <code>break</code> s’arrête-t-il ?</p>"
+            "html": "<p>Quatre bouchées : 10, 7, 4, 1, et à −2 <code>bacon &gt; 0</code> n’est plus vrai. Si la condition ne devient jamais fausse, la boucle tourne sans fin. (⚡ Live, l’interrupteur à côté de ▶, arrête une telle boucle infinie au bout d’une seconde ; ▶ non : il ne reste alors qu’à recharger la page.)</p><p>Dans une boucle, <code>next</code> passe au tour suivant et <code>break</code> quitte la boucle. Quels nombres <code>next</code> saute-t-il ci-dessous, et où <code>break</code> s’arrête-t-il ?</p>"
           },
           {
             "t": "c",
@@ -4509,7 +5052,33 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Écrivez <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
-            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
+            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend",
+            "feedback": [
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Cinq fois – c’est déjà ça. Laissez maintenant une boucle répéter : un seul <code>puts</code> dans un bloc, au lieu de cinq lignes."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length > 0",
+                "say": "La phrase s’affiche, mais pas cinq fois. Comptez les lignes que montre la cellule : l’exercice en demande exactement cinq."
+              },
+              {
+                "if": "output.downcase.match?(/chunky\\s*bacon/)",
+                "say": "Presque : la cellule affiche %{shown}. Le texte doit être exactement <code>Chunky Bacon!</code> – avec les deux majuscules et le point d’exclamation."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Cinq fois – c’est déjà ça. Laissez maintenant une boucle répéter : écrivez la phrase une seule fois, dans un bloc."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "La phrase est là, mais pas cinq fois : la cellule affiche %{shown}. Comptez combien de fois elle apparaît : l’exercice en demande exactement cinq."
+              },
+              {
+                "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
+                "say": "Rien n’a été affiché : la phrase a besoin d’un <code>puts</code> devant elle, à l’intérieur de la boucle."
+              }
+            ]
           },
           {
             "t": "h",
@@ -4574,7 +5143,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quattro morsi: 10, 7, 4, 1, e a −2 <code>bacon &gt; 0</code> non è più vero. Se la condizione non diventa mai falsa, il ciclo gira all'infinito. (⚡ Live ferma un ciclo infinito del genere dopo un secondo, ▶ no: a quel punto non resta che ricaricare la pagina.)</p><p>In un ciclo, <code>next</code> salta al giro successivo e <code>break</code> esce dal ciclo. Quali numeri salta <code>next</code> qui sotto, e dove si ferma <code>break</code>?</p>"
+            "html": "<p>Quattro morsi: 10, 7, 4, 1, e a −2 <code>bacon &gt; 0</code> non è più vero. Se la condizione non diventa mai falsa, il ciclo gira all'infinito. (⚡ Live, l'interruttore accanto a ▶, ferma un ciclo infinito del genere dopo un secondo; ▶ no: a quel punto non resta che ricaricare la pagina.)</p><p>In un ciclo, <code>next</code> salta al giro successivo e <code>break</code> esce dal ciclo. Quali numeri salta <code>next</code> qui sotto, e dove si ferma <code>break</code>?</p>"
           },
           {
             "t": "c",
@@ -4592,7 +5161,33 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(printed, shown) { printed == 5 || (printed == 0 && shown == 5) }.call(output.scan(\"Chunky Bacon!\").length, result.inspect.scan(\"Chunky Bacon!\").length) && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:times|upto|downto|step|each\\w*|\\w*map)\\b|\\b(?:while|until|for)\\b|\\bloop\\s*(?:do\\b|\\{)/)",
             "hint": "Scrivi <code>5.times do</code> … <code>puts \"Chunky Bacon!\"</code> … <code>end</code>.",
-            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend"
+            "solution": "5.times do\n  puts \"Chunky Bacon!\"\nend",
+            "feedback": [
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Cinque volte: questo è giusto. Ora fai ripetere a un ciclo: un solo <code>puts</code> dentro un blocco, invece di cinque righe."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").length > 0",
+                "say": "La frase viene stampata, ma non cinque volte. Conta le righe che la cella mostra: l'esercizio ne chiede esattamente cinque."
+              },
+              {
+                "if": "output.downcase.match?(/chunky\\s*bacon/)",
+                "say": "Quasi: la cella mostra %{shown}. Il testo deve essere esattamente <code>Chunky Bacon!</code>, con le due maiuscole e il punto esclamativo."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Cinque volte: questo è giusto. Ora fai ripetere a un ciclo: scrivi la frase una volta sola, dentro un blocco."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "La frase c'è, ma non cinque volte: la cella mostra %{shown}. Conta quante volte compare: l'esercizio ne chiede esattamente cinque."
+              },
+              {
+                "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
+                "say": "Non è stato stampato niente: davanti alla frase serve un <code>puts</code>, dentro il ciclo."
+              }
+            ]
           },
           {
             "t": "h",
@@ -6895,7 +7490,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die 2: Beim zweiten Mal gibt <code>add?</code> <code>nil</code>, und das zählt als falsch. Also lässt <code>unless</code> seine Zeilen laufen, und <code>break</code> verlässt die Schleife.</p><p>Ihre Stärke zeigen Mengen, wenn du zwei vergleichst: Denk an zwei Kreise, die sich überlappen. Was essen Chunky und Kaz gern zum Frühstück? Die Kommentare sagen, was jedes Zeichen fragt. Was erwartest du von <code>&amp;</code>?</p>"
+            "html": "<p>Die 2: Beim zweiten Mal gibt <code>add?</code> <code>nil</code>, und das zählt als falsch. Also lässt <code>unless</code>, „wenn nicht“, seine Zeilen laufen, und <code>break</code> verlässt die Schleife.</p><p>Ihre Stärke zeigen Mengen, wenn du zwei vergleichst: Denk an zwei Kreise, die sich überlappen. Was essen Chunky und Kaz gern zum Frühstück? Die Kommentare sagen, was jedes Zeichen fragt. Was erwartest du von <code>&amp;</code>?</p>"
           },
           {
             "t": "c",
@@ -6978,7 +7573,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The 2: the second time, <code>add?</code> gives <code>nil</code>, which counts as false. So <code>unless</code> lets its lines run, and <code>break</code> leaves the loop.</p><p>Sets show their strength when you compare two: think of two circles that overlap. What do Chunky and Kaz like for breakfast? The comments say what each sign asks. What do you expect from <code>&amp;</code>?</p>"
+            "html": "<p>The 2: the second time, <code>add?</code> gives <code>nil</code>, which counts as false. So <code>unless</code>, “if not”, lets its lines run, and <code>break</code> leaves the loop.</p><p>Sets show their strength when you compare two: think of two circles that overlap. What do Chunky and Kaz like for breakfast? The comments say what each sign asks. What do you expect from <code>&amp;</code>?</p>"
           },
           {
             "t": "c",
@@ -7061,7 +7656,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2です。2回目の2で、<code>add?</code>は<code>nil</code>を返します。これは偽なので、<code>unless</code>の中の行が実行され、<code>break</code>でループを抜けます。</p><p>集合が力を発揮するのは、2つを比べるときです。重なり合う2つの円を思いうかべてください。ChunkyとKazは朝ごはんに何が好きでしょう？ 記号の意味は、コメントに書いてあります。<code>&amp;</code>の答えは何だと思いますか？</p>"
+            "html": "<p>2です。2回目の2で、<code>add?</code>は<code>nil</code>を返します。これは偽なので、<code>unless</code>（「〜でなければ」）の中の行が実行され、<code>break</code>でループを抜けます。</p><p>集合が力を発揮するのは、2つを比べるときです。重なり合う2つの円を思いうかべてください。ChunkyとKazは朝ごはんに何が好きでしょう？ 記号の意味は、コメントに書いてあります。<code>&amp;</code>の答えは何だと思いますか？</p>"
           },
           {
             "t": "c",
@@ -7144,7 +7739,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le 2 : la deuxième fois, <code>add?</code> renvoie <code>nil</code>, qui compte comme faux. <code>unless</code> laisse donc passer ses lignes, et <code>break</code> quitte la boucle.</p><p>Les ensembles montrent leur force quand vous en comparez deux : pensez à deux cercles qui se chevauchent. Qu’est-ce que Chunky et Kaz aiment au petit-déjeuner ? Les commentaires disent ce que chaque signe demande. Qu’attendez-vous de <code>&amp;</code> ?</p>"
+            "html": "<p>Le 2 : la deuxième fois, <code>add?</code> renvoie <code>nil</code>, qui compte comme faux. <code>unless</code>, « sauf si », laisse donc passer ses lignes, et <code>break</code> quitte la boucle.</p><p>Les ensembles montrent leur force quand vous en comparez deux : pensez à deux cercles qui se chevauchent. Qu’est-ce que Chunky et Kaz aiment au petit-déjeuner ? Les commentaires disent ce que chaque signe demande. Qu’attendez-vous de <code>&amp;</code> ?</p>"
           },
           {
             "t": "c",
@@ -7227,7 +7822,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il 2: la seconda volta <code>add?</code> restituisce <code>nil</code>, che conta come falso. Quindi <code>unless</code> lascia passare le sue righe, e <code>break</code> esce dal ciclo.</p><p>Gli insiemi mostrano la loro forza quando ne confronti due: pensa a due cerchi che si sovrappongono. Che cosa piace a Chunky e a Kaz per colazione? I commenti dicono che cosa chiede ogni segno. Che cosa ti aspetti da <code>&amp;</code>?</p>"
+            "html": "<p>Il 2: la seconda volta <code>add?</code> restituisce <code>nil</code>, che conta come falso. Quindi <code>unless</code>, “a meno che”, lascia passare le sue righe, e <code>break</code> esce dal ciclo.</p><p>Gli insiemi mostrano la loro forza quando ne confronti due: pensa a due cerchi che si sovrappongono. Che cosa piace a Chunky e a Kaz per colazione? I commenti dicono che cosa chiede ogni segno. Che cosa ti aspetti da <code>&amp;</code>?</p>"
           },
           {
             "t": "c",
@@ -8334,7 +8929,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\n\n# gepackt = ...    # \"4z1i1s1c4h\"\n# entpackt = ...   # das Geheimnis, ausgepackt\n",
             "hints": [
-              "Packen: <code>zischen.chars</code>, dann <code>chunk_while { |a, b| a == b }</code>; jede Folge wird zu ihrer Länge plus ihrem Buchstaben, und <code>join</code> klebt alles zusammen. Auspacken: <code>geheim.chars.each_slice(2)</code> gibt Paare wie <code>[\"3\", \"u\"]</code> – wiederhol den Buchstaben <code>to_i</code>-mal."
+              "Packen: <code>zischen.chars</code>, dann <code>chunk_while { |a, b| a == b }</code>; jede Folge wird zu ihrer Länge plus ihrem Buchstaben, und <code>join</code> klebt alles zusammen. Auspacken: <code>geheim.chars.each_slice(2)</code> gibt Paare wie <code>[\"3\", \"u\"]</code> – <code>\"3\".to_i</code> ist die Zahl 3: Wiederhol den Buchstaben so oft."
             ],
             "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:gepackt|entpackt)\\s*=\\s*[\"'](?:4z1i1s1c4h|chuuunky)[\"']/)",
             "hint": "<code>gepackt = zischen.chars.chunk_while { |a, b| a == b }.map { |folge| \"#{folge.size}#{folge.first}\" }.join</code> und <code>entpackt = geheim.chars.each_slice(2).map { |anzahl, zeichen| zeichen * anzahl.to_i }.join</code>.",
@@ -8433,7 +9028,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\n# packed = ...     # \"4s1i4z1l1e\"\n# unpacked = ...   # the secret, unpacked\n",
             "hints": [
-              "Packing: <code>sizzle.chars</code>, then <code>chunk_while { |a, b| a == b }</code>; every run becomes its size plus its letter, and <code>join</code> glues them together. Unpacking: <code>secret.chars.each_slice(2)</code> gives pairs like <code>[\"3\", \"u\"]</code> – repeat the letter <code>to_i</code> times."
+              "Packing: <code>sizzle.chars</code>, then <code>chunk_while { |a, b| a == b }</code>; every run becomes its size plus its letter, and <code>join</code> glues them together. Unpacking: <code>secret.chars.each_slice(2)</code> gives pairs like <code>[\"3\", \"u\"]</code> – <code>\"3\".to_i</code> is the number 3: repeat the letter that many times."
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> and <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
@@ -8532,7 +9127,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\n# packed = ...     # \"4s1i4z1l1e\"\n# unpacked = ...   # secret をもとに戻したもの\n",
             "hints": [
-              "まとめるほうは、<code>sizzle.chars</code>のあとに<code>chunk_while { |a, b| a == b }</code>。連続を1つずつ、その長さと文字にして、<code>join</code>でつなげよう。戻すほうは、<code>secret.chars.each_slice(2)</code>で<code>[\"3\", \"u\"]</code>のようなペアが手に入るから、文字を<code>to_i</code>回くり返すんだ。"
+              "まとめるほうは、<code>sizzle.chars</code>のあとに<code>chunk_while { |a, b| a == b }</code>。連続を1つずつ、その長さと文字にして、<code>join</code>でつなげよう。戻すほうは、<code>secret.chars.each_slice(2)</code>で<code>[\"3\", \"u\"]</code>のようなペアが手に入るよ。<code>\"3\".to_i</code>は数の3だから、その回数だけ文字をくり返すんだ。"
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code>と<code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>だよ。",
@@ -8631,7 +9226,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\n# packed = ...     # \"4s1i4z1l1e\"\n# unpacked = ...   # le secret, décompressé\n",
             "hints": [
-              "Compresser : <code>sizzle.chars</code>, puis <code>chunk_while { |a, b| a == b }</code> ; chaque série devient sa taille suivie de sa lettre, et <code>join</code> colle le tout. Décompresser : <code>secret.chars.each_slice(2)</code> donne des paires comme <code>[\"3\", \"u\"]</code> – répétez la lettre <code>to_i</code> fois."
+              "Compresser : <code>sizzle.chars</code>, puis <code>chunk_while { |a, b| a == b }</code> ; chaque série devient sa taille suivie de sa lettre, et <code>join</code> colle le tout. Décompresser : <code>secret.chars.each_slice(2)</code> donne des paires comme <code>[\"3\", \"u\"]</code> – <code>\"3\".to_i</code> est le nombre 3 : répétez la lettre autant de fois."
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> et <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
@@ -8730,7 +9325,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\n# packed = ...     # \"4s1i4z1l1e\"\n# unpacked = ...   # il segreto, decompresso\n",
             "hints": [
-              "Comprimere: <code>sizzle.chars</code>, poi <code>chunk_while { |a, b| a == b }</code>; ogni sequenza diventa la sua lunghezza più la sua lettera, e <code>join</code> le incolla insieme. Decomprimere: <code>secret.chars.each_slice(2)</code> dà coppie come <code>[\"3\", \"u\"]</code>: ripeti la lettera <code>to_i</code> volte."
+              "Comprimere: <code>sizzle.chars</code>, poi <code>chunk_while { |a, b| a == b }</code>; ogni sequenza diventa la sua lunghezza più la sua lettera, e <code>join</code> le incolla insieme. Decomprimere: <code>secret.chars.each_slice(2)</code> dà coppie come <code>[\"3\", \"u\"]</code>. <code>\"3\".to_i</code> è il numero 3: ripeti la lettera altrettante volte."
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> e <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
@@ -8755,7 +9350,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dreimal <code>nil</code>: Rubys Wort für „nichts“. Die letzte Zeile zeigt, dass nil ein Wert wie jeder andere ist, mit einer eigenen Klasse. Methoden hat es auch: <code>nil?</code> fragt, ob etwas nil ist, und <code>to_s</code>, <code>to_a</code> und <code>to_i</code> machen aus nil einen leeren String, ein leeres Array und 0:</p>"
+            "html": "<p>Dreimal <code>nil</code>: Rubys Wort für „nichts“. Die letzte Zeile zeigt, dass nil ein Wert wie jeder andere ist, mit einer eigenen Klasse: <code>.class</code> nennt die Art eines Werts. Methoden hat es auch: <code>nil?</code> fragt, ob etwas nil ist, und <code>to_s</code>, <code>to_a</code> und <code>to_i</code> machen aus nil einen leeren String, ein leeres Array und 0:</p>"
           },
           {
             "t": "c",
@@ -8771,7 +9366,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nur zwei Werte gelten als falsch: <code>false</code> und <code>nil</code>. <em>Alles</em> andere gilt als wahr, sogar <code>0</code>, der leere String und das leere Array.</p><p>Darauf bauen zwei Abkürzungen. <code>a || b</code> liefert einen Ersatz: Es ist <code>a</code>, ausser <code>a</code> ist nil oder false; dann ist es <code>b</code>. Und <code>||=</code> weist nur zu, wenn die Variable noch nil oder false ist:</p>"
+            "html": "<p>Nur zwei Werte gelten als falsch: <code>false</code> und <code>nil</code>. <em>Alles</em> andere gilt als wahr, sogar <code>0</code>, der leere String und das leere Array. (<code>inspect</code> zeigt einen Wert so, wie du ihn in Ruby schreiben würdest.)</p><p>Darauf bauen zwei Abkürzungen. <code>a || b</code> liefert einen Ersatz: Es ist <code>a</code>, ausser <code>a</code> ist nil oder false; dann ist es <code>b</code>. Und <code>||=</code> weist nur zu, wenn die Variable noch nil oder false ist:</p>"
           },
           {
             "t": "c",
@@ -8846,7 +9441,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code>, three times: Ruby's word for “nothing”. The last line shows that nil is a value like any other, with a class of its own. It has methods too: <code>nil?</code> asks whether something is nil, and <code>to_s</code>, <code>to_a</code> and <code>to_i</code> turn nil into an empty string, an empty array and 0:</p>"
+            "html": "<p><code>nil</code>, three times: Ruby's word for “nothing”. The last line shows that nil is a value like any other, with a class of its own: <code>.class</code> names the kind of a value. It has methods too: <code>nil?</code> asks whether something is nil, and <code>to_s</code>, <code>to_a</code> and <code>to_i</code> turn nil into an empty string, an empty array and 0:</p>"
           },
           {
             "t": "c",
@@ -8862,7 +9457,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Only two values count as false: <code>false</code> and <code>nil</code>. <em>Everything</em> else counts as true, even <code>0</code>, the empty string and the empty array.</p><p>Two shortcuts build on that. <code>a || b</code> gives a fallback: it is <code>a</code>, unless <code>a</code> is nil or false; then it is <code>b</code>. And <code>||=</code> assigns only when the variable is still nil or false:</p>"
+            "html": "<p>Only two values count as false: <code>false</code> and <code>nil</code>. <em>Everything</em> else counts as true, even <code>0</code>, the empty string and the empty array. (<code>inspect</code> shows a value as you write it in Ruby.)</p><p>Two shortcuts build on that. <code>a || b</code> gives a fallback: it is <code>a</code>, unless <code>a</code> is nil or false; then it is <code>b</code>. And <code>||=</code> assigns only when the variable is still nil or false:</p>"
           },
           {
             "t": "c",
@@ -8937,7 +9532,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3回とも<code>nil</code>です。Rubyで「何もない」を表す値です。最後の行からわかるように、nilもほかの値と同じで、自分のクラスを持っています。メソッドもあります。<code>nil?</code>はnilかどうかを答え、<code>to_s</code>、<code>to_a</code>、<code>to_i</code>はnilを空の文字列、空の配列、0に変えます：</p>"
+            "html": "<p>3回とも<code>nil</code>です。Rubyで「何もない」を表す値です。最後の行からわかるように、nilもほかの値と同じで、自分のクラスを持っています。<code>.class</code>は、値の種類を答えます。メソッドもあります。<code>nil?</code>はnilかどうかを答え、<code>to_s</code>、<code>to_a</code>、<code>to_i</code>はnilを空の文字列、空の配列、0に変えます：</p>"
           },
           {
             "t": "c",
@@ -8953,7 +9548,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>偽として扱われる値は<code>false</code>と<code>nil</code>の2つだけです。それ以外は<em>すべて</em>真です。<code>0</code>も、空の文字列も、空の配列も真になります。</p><p>これを使った短い書き方が2つあります。<code>a || b</code>は代わりの値を用意します。ふつうは<code>a</code>ですが、<code>a</code>がnilかfalseのときは<code>b</code>になります。<code>||=</code>は、変数がまだnilかfalseのときだけ代入します：</p>"
+            "html": "<p>偽として扱われる値は<code>false</code>と<code>nil</code>の2つだけです。それ以外は<em>すべて</em>真です。<code>0</code>も、空の文字列も、空の配列も真になります。（<code>inspect</code>は、値をRubyで書くときの形で見せます。）</p><p>これを使った短い書き方が2つあります。<code>a || b</code>は代わりの値を用意します。ふつうは<code>a</code>ですが、<code>a</code>がnilかfalseのときは<code>b</code>になります。<code>||=</code>は、変数がまだnilかfalseのときだけ代入します：</p>"
           },
           {
             "t": "c",
@@ -9028,7 +9623,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Trois fois <code>nil</code> : le mot de Ruby pour « rien ». La dernière ligne montre que nil est une valeur comme les autres, avec sa propre classe. Il a aussi des méthodes : <code>nil?</code> demande si quelque chose est nil, et <code>to_s</code>, <code>to_a</code> et <code>to_i</code> transforment nil en chaîne vide, en array vide et en 0 :</p>"
+            "html": "<p>Trois fois <code>nil</code> : le mot de Ruby pour « rien ». La dernière ligne montre que nil est une valeur comme les autres, avec sa propre classe : <code>.class</code> donne le type d’une valeur. Il a aussi des méthodes : <code>nil?</code> demande si quelque chose est nil, et <code>to_s</code>, <code>to_a</code> et <code>to_i</code> transforment nil en chaîne vide, en array vide et en 0 :</p>"
           },
           {
             "t": "c",
@@ -9044,7 +9639,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Seules deux valeurs comptent comme fausses : <code>false</code> et <code>nil</code>. <em>Tout</em> le reste compte comme vrai, même <code>0</code>, la chaîne vide et l’array vide.</p><p>Deux raccourcis s’appuient là-dessus. <code>a || b</code> fournit une valeur de secours : c’est <code>a</code>, sauf si <code>a</code> est nil ou false ; dans ce cas, c’est <code>b</code>. Et <code>||=</code> n’affecte que si la variable vaut encore nil ou false :</p>"
+            "html": "<p>Seules deux valeurs comptent comme fausses : <code>false</code> et <code>nil</code>. <em>Tout</em> le reste compte comme vrai, même <code>0</code>, la chaîne vide et l’array vide. (<code>inspect</code> affiche une valeur telle que vous l’écririez en Ruby.)</p><p>Deux raccourcis s’appuient là-dessus. <code>a || b</code> fournit une valeur de secours : c’est <code>a</code>, sauf si <code>a</code> est nil ou false ; dans ce cas, c’est <code>b</code>. Et <code>||=</code> n’affecte que si la variable vaut encore nil ou false :</p>"
           },
           {
             "t": "c",
@@ -9119,7 +9714,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Tre volte <code>nil</code>: la parola di Ruby per “niente”. L'ultima riga mostra che nil è un valore come gli altri, con una classe tutta sua. Ha anche dei metodi: <code>nil?</code> chiede se qualcosa è nil, e <code>to_s</code>, <code>to_a</code> e <code>to_i</code> trasformano nil in una stringa vuota, un array vuoto e 0:</p>"
+            "html": "<p>Tre volte <code>nil</code>: la parola di Ruby per “niente”. L'ultima riga mostra che nil è un valore come gli altri, con una classe tutta sua: <code>.class</code> dice il tipo di un valore. Ha anche dei metodi: <code>nil?</code> chiede se qualcosa è nil, e <code>to_s</code>, <code>to_a</code> e <code>to_i</code> trasformano nil in una stringa vuota, un array vuoto e 0:</p>"
           },
           {
             "t": "c",
@@ -9135,7 +9730,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Solo due valori valgono come falsi: <code>false</code> e <code>nil</code>. <em>Tutto</em> il resto vale come vero, perfino <code>0</code>, la stringa vuota e l'array vuoto.</p><p>Su questo si basano due scorciatoie. <code>a || b</code> dà un valore di riserva: è <code>a</code>, a meno che <code>a</code> sia nil o false; in quel caso è <code>b</code>. E <code>||=</code> assegna solo se la variabile è ancora nil o false:</p>"
+            "html": "<p>Solo due valori valgono come falsi: <code>false</code> e <code>nil</code>. <em>Tutto</em> il resto vale come vero, perfino <code>0</code>, la stringa vuota e l'array vuoto. (<code>inspect</code> mostra un valore come lo scriveresti in Ruby.)</p><p>Su questo si basano due scorciatoie. <code>a || b</code> dà un valore di riserva: è <code>a</code>, a meno che <code>a</code> sia nil o false; in quel caso è <code>b</code>. E <code>||=</code> assegna solo se la variabile è ancora nil o false:</p>"
           },
           {
             "t": "c",

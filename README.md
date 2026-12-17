@@ -464,14 +464,16 @@ ruby gems_harness.rb      # gem installer, sinatra + roda offline
 ruby shell/run.rb         # the page shell (PicoRuby code) under Minitest
 ruby autorun_test.rb      # live runs: what may run, the time limit
 ruby earlier_cells_test.rb # which cells above a cell run first
+ruby exercise_feedback_test.rb # what a failed check says about an attempt
 ruby ansi_test.rb         # terminal colours in a cell's output
 ruby object_graph_test.rb # show_objects: the walk, the SVG, the alt text
 ruby turtle_test.rb       # turtle graphics: the recorded path, the check helpers, the SVG
 ruby game_test.rb         # show_game headless: the lesson's Snake by timer and keys, the copies checks play
 ruby step_recorder_test.rb # ⏯'s recorder: steps, frames, hidden locals, caps, every cell of the stepper lessons
-ruby friendly_errors_harness.rb --summary  # 70 beginner mistakes, each explained by the expected rule
+ruby friendly_errors_harness.rb --summary  # 92 beginner mistakes, each explained by the expected rule
 ruby friendly_errors_robustness.rb         # the explanations never raise, never leave a %{...}
 node browser_test.mjs     # Playwright end-to-end against port 8011
+node first_run_test.mjs   # a newcomer's first minutes: first mistakes, failed checks, hints
 node progress_test.mjs    # progress file, workshop, connected folder
 node boot_failure_test.mjs # what the page says when a runtime fails
 node language_test.mjs    # ?lang=, last choice, browser languages, English

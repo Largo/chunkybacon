@@ -204,6 +204,7 @@ require_relative "workshop"
 require_relative "autorun"
 # The cells above a cell that have not run yet: ▶ runs them first.
 require_relative "earlier_cells"
+require_relative "exercise_feedback"
 # ⏯ beside ▶ (a lesson with "stepper": true): a run recorded line by line,
 # for the page's stepper (stepper.js). At boot: ~14 KB that evaluates in
 # about 6 ms.
@@ -1699,7 +1700,7 @@ class ChunkyApp
       :error
     end
     elapsed = detail.elapsed.to_f
-    bridge.ran(idx, outcome.to_s, elapsed, auto, elapsed)
+    bridge.ran(idx, outcome.to_s, elapsed, auto, elapsed, "", "", "", take_feedback)
   end
 
   # the cell's output as run_cell writes it for CRuby: what was printed,
@@ -1869,7 +1870,7 @@ class ChunkyApp
       $window.console.error("jruby #{idx}: #{e.class}: #{e.message}")
       :error
     end
-    bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "")
+    bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "", take_feedback)
   end
 
   def show_jruby_run(idx, code, output: "", result: nil, error: nil, elapsed: nil, probe: nil, phone: "")
@@ -2018,7 +2019,7 @@ class ChunkyApp
       $window.console.error("ironruby #{idx}: #{e.class}: #{e.message}")
       :error
     end
-    bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "")
+    bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "", take_feedback)
   end
 
   def show_ironruby_run(idx, code, output: "", result: nil, error: nil, probe: nil)
@@ -2095,7 +2096,7 @@ class ChunkyApp
       $window.console.error("truffleruby #{idx}: #{e.class}: #{e.message}")
       :error
     end
-    bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "")
+    bridge.ran(idx, outcome.to_s, elapsed, false, elapsed, ran.join(","), failed.join(","), "", take_feedback)
   end
 
   # +live+: the last show_live card of the run (truffleruby_lab.js builds it,
@@ -2218,7 +2219,7 @@ class ChunkyApp
     unless outcome == :pending
       add_engine_badge(idx, :cruby, elapsed) if jruby? && !auto && elapsed && (cells[idx] || {})["on"] == "cruby"
       lists = %i[ran failed waiting].map { |key| (earlier[key] || []).join(",") }
-      bridge.ran(idx, (outcome || :error).to_s, elapsed || -1, auto, own, *lists)
+      bridge.ran(idx, (outcome || :error).to_s, elapsed || -1, auto, own, *lists, take_feedback)
       bridge.gems(installed_json)
     end
   end
@@ -2686,6 +2687,25 @@ class ChunkyApp
   # (PicoRubyCells::Board), the check's `board` - set only in a PicoRuby
   # lesson, where no learner's variable of that name is overwritten by it
   def check_exercise(cell, code, output, result, board: nil)
+    @feedback = nil
+    return true if check_passes?(cell, code, output, result, board: board)
+
+    # what the attempt looks like to the lesson (exercise_feedback.rb): the
+    # shell says it in place of a hint (bridge.ran's last argument)
+    @feedback = ExerciseFeedback.text(cell["feedback"], @bind, output, result)
+    false
+  rescue Exception
+    false
+  end
+
+  # the run's last feedback, once: for the bridge.ran that settles the cell
+  def take_feedback
+    text = @feedback.to_s
+    @feedback = nil
+    text
+  end
+
+  def check_passes?(cell, code, output, result, board: nil)
     @bind.local_variable_set(:board, board) if picoruby?
     @bind.local_variable_set(:output, output)
     @bind.local_variable_set(:result, result)

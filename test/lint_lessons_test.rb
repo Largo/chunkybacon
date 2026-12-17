@@ -134,6 +134,93 @@ class LessonLintTest < Minitest::Test
     assert_finds lint(d, only: %w[refs]), "ref-unknown", "arrays[de]"
   end
 
+  # ---------- "feedback": what a failed check says about the attempt ----------
+
+  FEEDBACK = {
+    "de" => [{ "if" => 'output.include?("Hallo")', "say" => "Fast: die Zelle zeigt %{shown}, gefragt ist <code>Hallo, Welt!</code>." }],
+    "en" => [{ "if" => 'output.include?("Hello")', "say" => "Nearly: the cell shows %{shown}, the task asks for <code>Hello, World!</code>." }],
+    "ja" => [{ "if" => 'output.include?("Hello")', "say" => "おしい！セルの表示は %{shown} だけど、課題は <code>Hello, World!</code> だよ。" }],
+    "fr" => [{ "if" => 'output.include?("Hello")', "say" => "Presque : la cellule affiche %{shown}, l'exercice demande <code>Hello, World!</code>." }],
+    "it" => [{ "if" => 'output.include?("Hello")', "say" => "Quasi: la cella mostra %{shown}, l'esercizio chiede <code>Hello, World!</code>." }]
+  }.freeze
+
+  def with_feedback
+    d = data
+    FEEDBACK.each { |lang, list| cell(d, "hallo", lang) { |c| c["t"] == "x" }["feedback"] = Marshal.load(Marshal.dump(list)) }
+    d
+  end
+
+  def feedback_of(d, lang) = cell(d, "hallo", lang) { |c| c["t"] == "x" }["feedback"]
+
+  def test_feedback_in_every_language_is_fine
+    f = lint(with_feedback, only: %w[parity ruby ja])
+    %w[feedback-shape feedback-count feedback-if-ja feedback-if-fr feedback-if-it feedback-placeholder feedback-syntax].each do |code|
+      refute_finds f, code
+    end
+    refute(f.any? { |x| x.code.start_with?("code-spans") && x.where.start_with?("hallo") }, "the code spans agree")
+  end
+
+  def test_feedback_must_be_in_every_language
+    d = with_feedback
+    cell(d, "hallo", "fr") { |c| c["t"] == "x" }.delete("feedback")
+    assert_finds lint(d, only: %w[parity]), "feedback-shape", "hallo[fr]"
+  end
+
+  def test_feedback_entries_are_condition_and_text
+    d = with_feedback
+    feedback_of(d, "en")[0] = ['output.include?("Hello")', "Nearly."]
+    assert_finds lint(d, only: %w[parity]), "feedback-shape", "hallo[en]"
+    d = with_feedback
+    feedback_of(d, "de")[0]["say"] = " "
+    assert_finds lint(d, only: %w[parity]), "feedback-shape", "hallo[de]"
+  end
+
+  def test_feedback_has_the_same_number_of_entries
+    d = with_feedback
+    feedback_of(d, "it") << { "if" => "true", "say" => "Non ancora." }
+    assert_finds lint(d, only: %w[parity]), "feedback-count", "hallo[en]"
+  end
+
+  def test_feedback_conditions_of_ja_fr_it_equal_ens
+    d = with_feedback
+    feedback_of(d, "ja")[0]["if"] = 'output.include?("Hallo")'
+    f = lint(d, only: %w[parity])
+    assert_finds f, "feedback-if-ja", "hallo[ja]"
+    refute_finds f, "feedback-if-fr"
+  end
+
+  def test_feedback_conditions_must_parse
+    d = with_feedback
+    %w[en ja fr it].each { |lang| feedback_of(d, lang)[0]["if"] = 'output.include?("Hello"' }
+    assert_finds lint(d, only: %w[ruby]), "feedback-syntax", "hallo[en]"
+  end
+
+  def test_feedback_knows_three_placeholders
+    d = with_feedback
+    feedback_of(d, "de")[0]["say"] = "Die Zelle zeigt %{ausgabe}."
+    assert_finds lint(d, only: %w[parity]), "feedback-placeholder", "hallo[de]"
+  end
+
+  def test_feedback_code_spans_are_compared
+    d = with_feedback
+    feedback_of(d, "fr")[0]["say"] = "Presque : l'exercice demande <code>Bonjour</code>."
+    assert_finds lint(d, only: %w[parity]), "code-spans-fr", "hallo[fr]"
+  end
+
+  def test_feedback_in_japanese_is_casual_like_the_hints
+    d = with_feedback
+    feedback_of(d, "ja")[0]["say"] = "セルの表示は %{shown} です。課題は <code>Hello, World!</code> です。"
+    hit = lint(d, only: %w[ja]).find { |x| x.where.start_with?("hallo[ja]") && x.message.include?("です") }
+    assert hit, "です・ます in Chunky's voice is reported"
+  end
+
+  def test_a_reference_in_feedback_is_checked
+    d = with_feedback
+    feedback_of(d, "en")[0]["say"] += " See {{nr:no-such-lesson}}."
+    f = lint(d)
+    assert(f.any? { |x| x.where.start_with?("hallo[en]") && x.message.include?("no-such-lesson") }, "an unknown lesson id is reported")
+  end
+
   # the lighter "hints" are resolved like the rest (html/lesson_refs.rb)
   def test_a_reference_in_the_lighter_hints_is_checked
     d = data

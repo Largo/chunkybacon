@@ -46,6 +46,7 @@ module ChunkyShell
       @slow = {}            # cells whose last run took too long to run live
       @last_outcome = {}    # a live pass celebrates only when it is new
       @hints_shown = {}     # per exercise cell: how many hints are out (reveal_hint)
+      @ran_untouched = {}   # per exercise cell: the run under way is of the starter (note_untouched)
       @nav_closed = Store.get(NAV_CLOSED_KEY, "").split(",")
       @nav_query = ""       # the index's search field
       @plain = {}           # texts folded for the search (plain)
@@ -121,6 +122,8 @@ module ChunkyShell
       # a progress file was loaded or a folder reconnected (storage.js)
       window.addEventListener("chunky-progress-loaded", sync: true) { guard("progress") { progress_loaded } }
       # the kernel's answers (shell/bridge.js)
+      # ...and the moment it takes a cell's code to run it
+      window.addEventListener("chunky:run", sync: true) { |event| guard("run") { note_untouched(event.detail) } }
       window.addEventListener("chunky:ran", sync: true) { |event| guard("ran") { ran(event.detail) } }
       window.addEventListener("chunky:gems", sync: true) { |event| guard("gems") { gems_changed(event.detail.installed) } }
       window.addEventListener("chunky:installed", sync: true) { |event| guard("installed") { installed(event.detail) } }
@@ -468,6 +471,7 @@ module ChunkyShell
       @slow = {}
       @last_outcome = {}
       @hints_shown = {}
+      @ran_untouched = {}
       @cell_numbers = {}
       @refocus = nil
       JSG.d.body.classList.toggle("in-workshop", workshop?)
@@ -814,6 +818,7 @@ module ChunkyShell
       idx = detail.idx
       outcome = detail.outcome
       @running.delete(idx)
+      untouched = detail.auto == true ? nil : @ran_untouched.delete(idx)
       note_speed(idx, outcome, detail.own)
       before = @last_outcome[idx]
       @last_outcome[idx] = outcome unless outcome == "skipped"
@@ -830,12 +835,80 @@ module ChunkyShell
       elsif outcome == "pass"
         cell[:bonus] == true ? bonus_passed : exercise_passed
       elsif outcome == "fail"
-        # the next hint, lighter ones first; after the last, the solution
-        # is one click away
-        hint = next_hint(idx)
-        show_bubble(View.failed_html(ui, hint.nil? ? ui.hintAllShown : hint), "fail")
+        shown = @hints_shown[idx] || 0
+        untouched = untouched?(idx, cell) if untouched.nil?
+        words = failed_words(idx, cell, detail[:feedback].to_s, untouched)
+        show_bubble(words, "fail")
+        # Chunky's bubble stands at the end of the lesson, a screen or more
+        # below an exercise that has a bonus after it: what was said is at
+        # the cell too - unless the nudge just went into the cell's hint
+        # panel, which says it there
+        say_at_cell(idx, words) if (@hints_shown[idx] || 0) == shown
       end
       announce_run(idx, outcome, el("chunkyText").innerText.to_s, first)
+    end
+
+    # the words of a failed check, below the cell's output (the next run
+    # writes the output anew)
+    def say_at_cell(idx, html)
+      out = el("cell-out-#{idx}")
+      return if out.nil?
+
+      note = JSG.d.createElement("div")
+      note.className = "cell-said"
+      note.innerHTML = html
+      out.appendChild(note)
+    end
+
+    # What Chunky says after a failed check (docs/PEDAGOGY.md P14, P15):
+    # - the code that ran was the cell's starter (+untouched+): say so, and
+    #   reveal nothing - a first click on ▶ is no wrong answer;
+    # - the lesson has something to say about this attempt (+feedback+, the
+    #   kernel's, exercise_feedback.rb): that, and no hint is used up;
+    # - else the nudge (the first of the cell's "hints"), once. Every further
+    #   step is the learner's to ask for: the bubble points at 💡.
+    def failed_words(idx, cell, feedback, untouched)
+      return starter_words(cell) if untouched
+
+      levels = hint_levels(cell)
+      shown = @hints_shown[idx] || 0
+      more = shown >= levels.length ? ui.hintAllShown : ui.hintAsk
+      return View.feedback_html(feedback, more) unless feedback.empty?
+      return View.failed_html(ui, more) unless shown == 0 && levels.length > 1
+
+      View.failed_html(ui, next_hint(idx))
+    end
+
+    # The kernel reads a cell's code when chunky:run goes out (shell/bridge.js)
+    # - a frame after the click on ▶, or once the kernel has loaded - and
+    # answers later: the learner can type before and after. Whether the
+    # code that runs is the untouched starter is noted at that moment, not
+    # when the answer comes.
+    def note_untouched(detail)
+      return if detail.auto == true || workshop?
+
+      idx = detail.idx
+      cell = current_cells[idx]
+      @ran_untouched[idx] = untouched?(idx, cell) if cell && cell.t == "x"
+    end
+
+    # the exercise's editor holds what the lesson put there
+    def untouched?(idx, cell)
+      editor = JSG.w.cellEditors[idx.to_s]
+      return false if editor.nil?
+
+      editor.getValue.to_s.strip == cell.code.to_s.strip
+    end
+
+    # a starter of comment lines only ("# Your code:") is written under; one
+    # with code in it is changed
+    def starter_words(cell)
+      comments_only = true
+      cell.code.to_s.split("\n").each do |line|
+        text = line.strip
+        comments_only = false unless text.empty? || text.start_with?("#")
+      end
+      comments_only ? ui.starterComment : ui.starterSame
     end
 
     # The cells above that the kernel ran first, because this one needs what
@@ -923,10 +996,11 @@ module ChunkyShell
     # A game (show_game) says its name instead (picture_words): its grid
     # is emoji by the hundred. The stepper (⏯) is left out: its slider
     # gets the focus and speaks for itself; so is the note on the cells
-    # above that ran first, which announce_run says in words.
+    # above that ran first, which announce_run says in words, and what
+    # Chunky said at the cell (say_at_cell), which the verdict says.
     def brief_output(out)
       text = out.innerText.to_s
-      %w[.game-widget .stepper .cell-earlier].each do |selector|
+      %w[.game-widget .stepper .cell-earlier .cell-said].each do |selector|
         out.querySelectorAll(selector).each do |widget|
           whole = widget.innerText.to_s
           at = whole.empty? ? nil : text.index(whole)
@@ -1037,7 +1111,8 @@ module ChunkyShell
 
     # ---------- hints ----------
 
-    # An exercise's help, one step per click on 💡 (or per failed check):
+    # An exercise's help, one step per click on 💡 (a failed check shows the
+    # first nudge by itself, no more: failed_words):
     # the cell's "hints" (light nudges: where to start), then its "hint"
     # (the detailed one), and when all are out, "solution" - a finished
     # solution to compare with, with a button that puts it into the cell.

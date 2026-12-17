@@ -3,19 +3,71 @@
 # (lesson id in +lesson+). Each is what a learner might type into the
 # exercise cell; +setup+ is an earlier cell of the lesson (it runs first, in
 # the same binding), +live+ runs it under the live-run time limit, +expect+
-# is the rule that should explain it (nil: no rule is expected to).
+# is the rule that should explain it (nil: no rule is expected to). +text+
+# is a pattern the English explanation must match, +not_text+ one it must
+# not; +corrections+ stands in for Ruby's own spelling candidates, in the
+# order given (ruby.wasm and a Ruby on a computer do not agree on it).
 module FriendlyErrors
   CORPUS = [
     # ---- 1 hallo
     { id: "hello-unclosed-string", lesson: "hallo", code: %(puts "Hello, World!), expect: :syn_string },
     { id: "hello-no-quotes", lesson: "hallo", code: %(puts Hello), expect: :constant },
     { id: "hello-capital-puts", lesson: "hallo", code: %(Puts "Hello, World!"), expect: :method_typo },
+    # `put`: Ruby offers puts and putc, in either order - never "Did you mean putc?"
+    { id: "hello-put", lesson: "hallo", code: %(# Write your line here\nput "Hello, World!"), expect: :name_lower,
+      text: /Did you mean `puts`\?/, not_text: /putc/ },
+    { id: "hello-put-putc-first", lesson: "hallo", code: %(put "Hello, World!"), corrections: %i[putc puts], expect: :name_lower,
+      text: /Did you mean `puts`\?/, not_text: /putc/ },
+    { id: "hello-capital-puts-putc-first", lesson: "hallo", code: %(Puts "Hello, World!"), corrections: %i[putc puts],
+      expect: :method_typo, text: /it has `puts`/, not_text: /putc/ },
+    { id: "hello-pust", lesson: "hallo", code: %(pust "Hello, World!"), expect: :name_lower, text: /Did you mean `puts`\?/ },
+    # two candidates the course teaches neither of: both are named
+    { id: "typo-two-unknown-candidates", lesson: "hallo", code: %(putx "Hello"), corrections: %i[putc pute], expect: :name_lower,
+      text: /Did you mean `putc` or `pute`\?/ },
+    # two candidates, one of them a name from this cell
+    { id: "typo-own-name-wins", lesson: "variablen", code: %(count = 3\ncoun + 1), corrections: %i[conj count], expect: :name_lower,
+      text: /Did you mean `count`\?/, not_text: /conj/ },
+    # quotation marks a phone or a word processor puts in, full-width characters
+    { id: "hello-curly-quotes", lesson: "hallo", code: %(# Write your line here\nputs \u201CHello, World!\u201D), expect: :odd_character,
+      text: /Line 2 has typographic quotation marks \(\u201C \u201D\).*straight one: `"`/m },
+    { id: "de-hello-low-quotes", lesson: "hallo", lang: "de", code: %(puts \u201EHallo, Welt!\u201C), expect: :odd_character,
+      text: /\(\u201E \u201C\)/ },
+    { id: "ja-hello-right-quotes", lesson: "hallo", lang: "ja", code: %(puts \u201DHello, World!\u201D), expect: :odd_character },
+    { id: "fr-hello-guillemets", lesson: "hallo", lang: "fr", code: %(puts \u00ABBonjour\u00BB), expect: :odd_character, text: /\u00AB \u00BB/ },
+    { id: "hello-curly-single", lesson: "hallo", code: %(puts \u2018Hi\u2019), expect: :odd_character, text: /straight one: `'`/ },
+    { id: "ja-fullwidth-parens", lesson: "hallo", lang: "ja", code: %(puts\uFF08"Hello, World!"\uFF09), expect: :odd_character,
+      text: /full-width character \(\uFF08\).*half-width form: `\(`/m },
+    { id: "ja-fullwidth-space", lesson: "hallo", lang: "ja", code: %(puts\u3000"Hello, World!"), expect: :odd_character,
+      text: /full-width space/, not_text: /Did you mean/ },
+    # typographic quotes inside a proper string are text: the real mistake is explained
+    { id: "curly-quotes-inside-string", lesson: "hallo", code: %(puts "She said \u201Chi\u201D), expect: :syn_string },
+    { id: "curly-quotes-in-string-other-error", lesson: "hallo", code: %(pust "\u201CChunky Bacon!\u201D"), expect: :name_lower },
+    # a forgotten quote: the quotes first, no "class or constant"
+    { id: "hello-no-quotes-two-words", lesson: "hallo", code: %(puts Hello, World!), expect: :constant,
+      text: /Is `Hello` meant as text\?\s+.*Then put it in quotes: `"Hello"`/m, not_text: /class or constant/ },
     # ---- 2 rechnen
+    { id: "decimal-comma", lesson: "rechnen", code: %(3 * 17 / 4,0), expect: :syn_decimal_comma, text: /Write `4\.0` instead of `4,0`/ },
+    { id: "de-decimal-comma-puts", lesson: "rechnen", lang: "de", code: %(puts 12,75 +), expect: :syn_decimal_comma },
+    { id: "comma-in-brackets-is-a-list", lesson: "arrays", code: %(list = [1,2 3]), expect: :syn_generic },
+    # ...also where the bracket was opened on a line above
+    { id: "comma-in-brackets-over-lines", lesson: "arrays", code: %(list = [\n  1,2 3\n]), expect: :syn_generic },
+    { id: "comma-in-parens-over-lines", lesson: "rechnen", code: %(half = (\n  7 / 2,0\n)), expect: :syn_generic },
+    # `1,2` are two values for puts, and what Ruby stumbles over is something else
+    { id: "comma-arguments-then-a-number", lesson: "rechnen", code: %(puts 1,2 3), expect: :syn_generic },
+    { id: "comma-arguments-extra-end", lesson: "rechnen", code: %(puts 1,2; end), expect: :syn_extra_end },
+    # a string over two lines: what is in it is no code on its second line either
+    { id: "decimal-comma-after-string-over-lines", lesson: "rechnen", code: %(note = "costs\n1,5 or so"; 3,5 * 2), expect: :syn_decimal_comma,
+      text: /Write `3\.5` instead of `3,5`/ },
+    # ?' is one character, no string that runs on into the next line
+    { id: "decimal-comma-after-character-literal", lesson: "rechnen", code: %(mark = ?'\n3 * 17 / 4,0), expect: :syn_decimal_comma,
+      text: /Write `4\.0` instead of `4,0`/ },
+    { id: "curly-quotes-in-string-over-lines", lesson: "hallo", code: %(text = "hello\n\u201Cworld\u201D"; puts \(), expect: :syn_bracket },
     { id: "times-as-x", lesson: "rechnen", code: %(6 x 7), expect: :syn_times_x },
     { id: "unexpected-paren", lesson: "rechnen", code: %{puts (6 * 7))}, expect: :syn_generic },
     { id: "number-times-string", lesson: "rechnen", code: %(6 * "7"), expect: :num_plus_str },
     # ---- 3 variablen
-    { id: "string-without-quotes", lesson: "variablen", code: %(name = Kaz\nage = 7), expect: :constant },
+    { id: "string-without-quotes", lesson: "variablen", code: %(name = Kaz\nage = 7), expect: :constant,
+      text: /Is `Kaz` meant as text\?/, not_text: /class or constant/ },
     { id: "age-is-text", lesson: "variablen", code: %(name = "Kaz"\nage = "7"\nage + 1), expect: :str_numeric },
     { id: "name-typo", lesson: "variablen", code: %(name = "Kaz"\nage = 7\nnmae.upcase), expect: :name_lower },
     { id: "de-string-plus-int", lesson: "variablen", lang: "de", code: %(name = "Kaz"\nalter = 7\nputs "Ich bin " + alter + " Jahre alt"), expect: :str_plus },
@@ -64,7 +116,8 @@ module FriendlyErrors
     { id: "ivar-typo", lesson: "klassen", code: %(class Fox\n  def initialize(name)\n    @name = name\n  end\n\n  def shout\n    @nmae.upcase + "!"\n  end\nend\n\nFox.new("Kaz").shout), expect: :nil_receiver },
     { id: "new-without-name", lesson: "klassen", code: %(class Fox\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\nend\n\nFox.new), expect: :arity },
     { id: "class-name-typo", lesson: "klassen", setup: %(class Fox\n  def initialize(name) = @name = name\nend), code: %(Fxo.new("Kaz")), expect: :constant },
-    { id: "de-class-in-other-cell", lesson: "klassen", lang: "de", code: %(f = Fuchs.new("Kaz")\nf.ruf), expect: :constant },
+    { id: "de-class-in-other-cell", lesson: "klassen", lang: "de", code: %(f = Fuchs.new("Kaz")\nf.ruf), expect: :constant,
+      text: /no class or constant `Fuchs`/, not_text: /meant as text\?/ },
     # ---- 12 module
     { id: "module-missing-end", lesson: "module", code: %(module Loud\n  def shout\n    "CHUNKY BACON!"\n  end\n\nclass Badger\n  include Loud\nend), expect: :syn_missing_end },
     # ---- 38 tl-collections

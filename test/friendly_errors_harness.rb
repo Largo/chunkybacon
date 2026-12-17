@@ -58,6 +58,10 @@ def run_cell(item)
   ensure
     $stdout = old
   end
+  # Ruby's spelling candidates in a given order (ruby.wasm's differs)
+  if error && (given = item[:corrections])
+    error.define_singleton_method(:corrections) { given }
+  end
   [error, bind, lambda {
     (Object.constants - consts).each { |c| Object.send(:remove_const, c) }
     (Object.private_instance_methods(false) - meths).each { |m| Object.send(:remove_method, m) }
@@ -85,6 +89,13 @@ FriendlyErrors::CORPUS.each do |item|
   cleanup.call
   first = results.values.first
   ok = first ? first.rule == item[:expect] : item[:expect].nil?
+  # what the English text must (not) say - in whichever languages were asked
+  if ok && (item[:text] || item[:not_text])
+    en = error && FriendlyErrors.explain(error, source: item[:code], lang: "en", file: FILE, binding: bind)&.to_text.to_s
+    flat = en.to_s.gsub(/\s*\n\s*/, " ")
+    ok = false if item[:text] && !(en.to_s.match?(item[:text]) || flat.match?(item[:text]))
+    ok = false if item[:not_text] && en.to_s.match?(item[:not_text])
+  end
   rows << [item[:id], error ? error.class.name : "-", first&.rule || "-", item[:expect] || "-", ok]
   if error.is_a?(SyntaxError)
     coloured = FriendlyErrors.explain(error.exception(wasm_colours(error.message)), source: item[:code],
