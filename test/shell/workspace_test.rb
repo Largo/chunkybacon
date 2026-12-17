@@ -71,6 +71,27 @@ class WorkspaceTest < Minitest::Test
     assert_includes message.text, "keine Fortschrittsdatei"
   end
 
+  # localStorage filled up while the file was loaded (storage.js rejects with
+  # the browser's QuotaExceededError): that is not "no progress file"
+  def test_a_progress_file_that_fills_the_storage
+    start { fs.load_result = JS::Promise.reject("Setting the value of 'chunky_x' exceeded the quota.", "QuotaExceededError") }
+    click(byid("progressBtn"))
+    input = dialog.descendants.find { |n| n.tag == "input" && n.props["type"] == "file" }
+    input.props["files"] = [{ "name" => "progress.json" }]
+    JS.fire(input.wrap, "change")
+    message = dialog.js_querySelector(".pd-message")
+    assert_includes message.attrs["class"], "is-error"
+    assert_includes message.text, "Speicher dieses Browsers ist voll"
+    refute_includes message.text, "keine Fortschrittsdatei"
+  end
+
+  def test_the_storage_is_full_in_every_language
+    start
+    ui = window.props["LESSONS"]["ui"]
+    assert_equal %w[de en ja fr it].sort, ui.keys.sort
+    ui.each { |lang, strings| refute_empty strings["fileFull"].to_s, lang }
+  end
+
   def test_close_and_backdrop
     start
     click(byid("progressBtn"))

@@ -9,6 +9,19 @@
          types, Shantell Sans for Chunky's own voice (see app.css); self-hosted,
          so a visit makes no third-party requests -->
     <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <!-- The fonts of a lesson's first screen (headings, text and its
+         italics, code) come with the page, not when the first text is
+         drawn: lessons.js below holds the parser for megabytes, and a font
+         asked for only after it could arrive after the lesson and break its
+         lines anew (font-display: swap; a layout shift - HANDOVER §7c). The
+         italic is one of them: lesson 1 names its buttons in italics, and
+         without it the English one moved by 0.012 at 1000 px on a fast
+         line. shell/loader.js waits for the same four. The fallbacks at the
+         end of fonts.css are for a font that is late all the same. -->
+    <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/atkinson-hyperlegible-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- three.js is vendored locally and only fetched when the 3D lesson
          needs it (see window.ensureThree below); the import map lets the
          addon files resolve their "three" import to the same copy. -->

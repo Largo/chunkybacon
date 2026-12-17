@@ -59,11 +59,15 @@ module JS
     attr_reader :value, :error
 
     def self.resolve(value = nil) = new(value, nil)
-    def self.reject(message) = new(nil, message)
+    # +name+: the error's name, as bridge.js' settle passes it on
+    def self.reject(message, name = "Error") = new(nil, message, name)
 
-    def initialize(value, error)
+    attr_reader :error_name
+
+    def initialize(value, error, error_name = "Error")
       @value = value
       @error = error
+      @error_name = error_name
     end
   end
 
@@ -623,7 +627,7 @@ module JS
         "objectUrl" => proc { |url| requests << ["objectUrl", url]; "blob:preview-#{requests.length}" },
         "revokeUrl" => proc { |url| requests << ["revokeUrl", url]; nil },
         "settle" => proc do |promise|
-          JS::Promise.resolve(promise.error ? { "ok" => false, "name" => "Error", "message" => promise.error }
+          JS::Promise.resolve(promise.error ? { "ok" => false, "name" => promise.error_name, "message" => promise.error }
                                             : { "ok" => true, "value" => promise.value })
         end
       }

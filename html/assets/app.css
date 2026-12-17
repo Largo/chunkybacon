@@ -42,10 +42,10 @@
   --err: #b3261e;
   --focus: #2f6db5;
 
-  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Atkinson Hyperlegible Next Fallback Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", ui-monospace, "Cascadia Code", Menlo, monospace;
   --font-hand: "Shantell Sans", "Segoe Print", "Comic Sans MS", system-ui, sans-serif;
-  --font-display: "Outfit", "Outfit Fallback", "Avenir Next", "Futura", system-ui, sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", "Outfit Fallback Roboto", "Avenir Next", "Futura", system-ui, sans-serif;
 
   --grid: 24px;
   --page: 74rem;
@@ -58,10 +58,10 @@
    gets Japanese glyphs - BIZ UD first on Windows, universal design like
    Atkinson. */
 :root:lang(ja) {
-  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  --font-print: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Atkinson Hyperlegible Next Fallback Roboto", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
   --font-code: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", "BIZ UDGothic", "Osaka-Mono", "MS Gothic", "Noto Sans Mono CJK JP", ui-monospace, monospace;
   --font-hand: "Shantell Sans", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
-  --font-display: "Outfit", "Outfit Fallback", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", "Outfit Fallback Roboto", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
 }
 
 /* Slanted kana and kanji are only a faked oblique; Japanese type marks
@@ -211,8 +211,17 @@ header h1 {
   line-height: 1.05;
 }
 header p { margin: 0.2rem 0 0; color: var(--cap-text); font-size: 0.95rem; }
-/* the lessons are readable before CRuby has loaded; this says it is coming */
-header .kernel-status { font-size: 0.85rem; }
+/* The lessons are readable before CRuby has loaded; this says it is coming.
+   It takes the subtitle's place rather than a line of its own: both lie in
+   the same cell of a grid, and the subtitle is only invisible meanwhile, so
+   the cell is as tall with the status as without - the masthead keeps its
+   height when Ruby is up, and the lesson below does not move (as a third
+   line it took 20-25 px with it when it went: a layout shift of 0.012 at
+   1280 px, 0.023 at 820 px). */
+header .headerText { display: grid; grid-template-columns: minmax(0, 1fr); }
+header #siteSubtitle, header .kernel-status { grid-area: 2 / 1; }
+body.kernel-loading header #siteSubtitle,
+body.kernel-failed header #siteSubtitle { visibility: hidden; }
 header .kernel-status::before {
   content: "";
   display: inline-block;
@@ -269,6 +278,14 @@ header { container-type: inline-size; }
 }
 @container (max-width: 600px) {
   header #siteSubtitle { display: none; }
+  /* no subtitle to stand in for here, so the status is a line of its own:
+     one line fits beside the fox without making the masthead taller, a
+     second or third did not (16-40 px that went when Ruby was up, a layout
+     shift of 0.013-0.025 between 521 and 670 px and, with the index open,
+     822 and 934 px). So it stays on one line while Ruby loads and is cut
+     with an ellipsis; "Ruby could not be loaded - reload" is not cut, it
+     may take its lines (nothing follows it that could move). */
+  body.kernel-loading header .kernel-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 .progress-icon {
   width: 1.15em;

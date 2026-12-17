@@ -210,3 +210,81 @@
   line-gap-override: 0%;
   unicode-range: U+0000-02FF, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2212;
 }
+
+/* The same for a device without Arial but with Roboto - Android: named in
+   the stacks after the fallbacks above, so it is only reached where those
+   find no font. Roboto's bold and italic are narrower against the web
+   fonts than its regular (Atkinson Hyperlegible Next 400: 99.8% of
+   Roboto's width, 700: 105.8%, italic 102.6%, bold italic 108.8%), so each
+   face has its own measure. Measured as above, in Chromium on Linux, on
+   the text of the first eight lessons in en/de/fr/it against the Roboto
+   files of @fontsource/roboto 5.3.1 - NOT on an Android device: whether
+   Chrome there finds "Roboto Bold" by that name (a face it does not find
+   goes on to the system font, as before) is not tried. There is no such
+   fallback for code: Android's monospace fonts were not measured. */
+@font-face {
+  font-family: "Outfit Fallback Roboto";
+  font-style: normal;
+  font-weight: 100 599;
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 98.3%;
+  ascent-override: 101.7%;
+  descent-override: 26.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Outfit Fallback Roboto";
+  font-style: normal;
+  font-weight: 600 900;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 99.9%;
+  ascent-override: 100.1%;
+  descent-override: 26.0%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Fallback Roboto";
+  font-style: normal;
+  font-weight: 100 599;
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 99.8%;
+  ascent-override: 98.6%;
+  descent-override: 31.7%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Fallback Roboto";
+  font-style: normal;
+  font-weight: 600 900;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 105.8%;
+  ascent-override: 93.0%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Fallback Roboto";
+  font-style: italic;
+  font-weight: 100 599;
+  src: local("Roboto Italic"), local("Roboto-Italic");
+  size-adjust: 102.6%;
+  ascent-override: 95.9%;
+  descent-override: 30.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Fallback Roboto";
+  font-style: italic;
+  font-weight: 600 900;
+  src: local("Roboto Bold Italic"), local("Roboto-BoldItalic");
+  size-adjust: 108.8%;
+  ascent-override: 90.4%;
+  descent-override: 29.0%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2212;
+}

@@ -1132,11 +1132,21 @@ machine:
   Format: `{format: "chunkybacon-progress", version: 1, entries: {key: {v, t}}}`.
   Loading merges key by key: the newer `t` wins, a removed key (lesson reset)
   travels as `v: null`, `chunky_done` is united. The shell re-renders on the
-  `chunky-progress-loaded` event.
+  `chunky-progress-loaded` event. When localStorage fills up partway (about
+  5 MB in Chromium) the entries before that are in, kept and shown, and the
+  dialog says the storage is full (`fileFull`, by the rejection's name:
+  `QuotaExceededError` - before 2026-12-16 it said "not a progress file");
+  anything else that fails is `fileInvalid`.
 - **Folder** (Chrome/Edge, File System Access API): *Ordner wählen* picks a
   folder; its handle is kept in IndexedDB. Every change is merged into
   `chunkybacon-progress.json` there (800 ms debounce, flushed when the tab is
-  hidden). After a browser restart the permission may need one click
+  hidden). A write that fails (a full disk, a file that cannot be read) is
+  `ChunkyStorage.error()`: the dialog shows *Speichern im Ordner
+  fehlgeschlagen: ...* and the button's dot turns orange until a save works
+  again; a failed write aborts its stream, so the browser's swap file
+  (`.crswap`) does not stay in the folder, and a progress file that cannot
+  be read is not written over (`test/progress_test.mjs`, with the failures
+  put into the browser's File System API). After a browser restart the permission may need one click
   (*Ordner wieder öffnen*; the button shows an orange dot). **Needs a secure
   context**: https or localhost. The live site is https, so it works there;
   on a plain `http://<ip>` the browser hides the API and the dialog offers
@@ -4270,12 +4280,83 @@ eight lessons in en/de/fr/it at 390 and 1280 px, 10 of 664 paragraphs take a
 different number of lines with the fallback; 98.5% is the `size-adjust`
 with the fewest (97% 34, 98% 19, 99% 12). **Not
 measured on a real phone**: iOS has Arial; Android has none of the four
-`local()` fonts, so there the stack goes on to the system font as before.
+`local()` fonts.
 Lesson paragraphs are capped in `em`, not `ch` (`.lessonText p`): a `ch` is
 the "0" of the font that is there, and with the fallback the paragraphs
-were 100 px narrower until the web font came. What is left on a wide
-window (about 0.012) is not a font: `#kernelStatus` in the masthead goes
-away when Ruby is ready and the masthead loses a line.
+were 100 px narrower until the web font came.
+
+**For Android: a second fallback on Roboto** (2026-12-16; `"Outfit
+Fallback Roboto"`, `"Atkinson Hyperlegible Next Fallback Roboto"`, after
+the Arial ones in the stacks, so only a device without Arial reaches
+them). Roboto's regular is 99.8% of Atkinson's width, but its bold is
+5.8%, its italic 2.6% and its bold italic 8.8% narrower, so each face has
+its own `size-adjust`. Measured in Chromium on Linux against the Roboto
+files of `@fontsource/roboto` 5.3.1 (the text of the first eight lessons
+in en/de/fr/it), and tried in a Chromium whose fontconfig has only Roboto,
+DejaVu Sans Mono and the emoji font: of 768 paragraphs and headings (eight
+lessons, en/de/fr/it, 390 and 1280 px) 17 took a different height without
+it, 12 with it. **No Android device was tried**: whether Chrome there
+finds the bold and italic faces under `local("Roboto Bold")` ... is not
+known (a face it does not find goes on to the system font, as before),
+and code has no such fallback (Android's monospace was not measured).
+The Arial fallback's `size-adjust` was tried again at 98.2, 98.5 and
+98.8%: 11, 10 and 10 of 768 - it cannot do better than about 1.3%.
+
+**So the course does not rely on the fallbacks** (2026-12-16). `index.html`
+preloads the four fonts of a lesson's first screen (Atkinson Hyperlegible
+Next and its italic, Outfit, Atkinson Hyperlegible Mono, latin; 122 KB
+together): before,
+they were asked for when the loading screen was drawn - after `lessons.js`,
+which holds the parser for megabytes. And `shell/loader.js` starts the
+shell when they are there, or after 1.5 s (`FONT_WAIT`), or at once when
+one cannot be had (offline, blocked): the lesson is drawn in its fonts and
+nothing breaks anew. Measured, new visitor, `hallo` at 390x844 with every
+font request held back 1.5 s, de/en/ja/fr/it: before 0.0002 / 0.169 /
+0 / 0.0006 / 0.0005, after 0 / 0.0009 / 0.0009 / 0.0009 / 0 (what is left
+is the loading screen's own line); `rechnen` and `strings` the same, 0 to
+0.0009. A font later than the wait swaps in as before (4 s late: the
+English `hallo` 0.169 again, and the loading screen stayed 1.5 s longer).
+On a line that is slow as a whole (Chromium's throttle at 4000, 1500 and
+600 kbit/s) the fonts were there before the lesson even without the wait:
+0.0009. The time to the first lesson on a fast line did not change (median
+of 7 cold loads 1154 ms, before 1119 ms). `test/phone_a11y_test.mjs`
+checks it in five languages with the fonts 1 s late.
+
+**The masthead while Ruby loads.** `#kernelStatus` ("Loading Ruby ...")
+was a third line of the masthead and took 20-25 px with it when it went:
+CLS 0.012-0.014 at 1280 px in the five languages, 0.023 at 820 px. Now it
+stands where the subtitle is: both lie in one cell of a grid
+(`header .headerText`), and the subtitle is `visibility: hidden` while
+`<body>` has `kernel-loading` or `kernel-failed` (`App#kernel_status`), so
+the cell is as tall with the status as without. After: 0 at 1280, 820 and
+390 px (`test/phone_a11y_test.mjs` compares the masthead's height while
+`ruby+stdlib.wasm` is held back and after).
+
+That alone left the widths where the masthead is too narrow for a subtitle
+(`@container (max-width: 600px)`: it is `display: none` there) - a window
+of 521 to about 670 px and, with the lessons open beside it, 822 to about
+934 px. There the status was the only thing in the cell and took two or
+three lines, 16-40 px that went when Ruby was up (CLS 0.013-0.025, found
+by a review on 2026-12-16 with a sweep of every 7th width from 521 to
+1500 px in five languages, index open and closed). One line fits beside
+the fox without making the masthead taller, so while Ruby loads the status
+is one line there, cut with an ellipsis ("Chargement de Ruby ... (...");
+the failure text is not cut. After: the masthead is as tall loading as
+ready at all 140 widths, five languages, both states of the index; the
+title alone still moves a few pixels when the status goes (0.0004). The
+test has 880 and 560 px for it. Below 521 px no status is shown at all
+(`header p { display: none }`), as before.
+
+**The italic is a first-screen font too** (same review). The first version
+preloaded and waited for three fonts, not the italic of Atkinson
+Hyperlegible Next: `hallo` names its buttons in italics, and at 1000 px
+the English `hallo` moved by 0.012 (Italian 0.0065) on a fast local line,
+no request held back - the italic was asked for when the lesson was drawn
+and broke one paragraph anew. With it in both lists: 0 at 390, 820, 1000
+and 1280 px, the first six lessons, five languages, fonts 0.8 s late (120
+loads, none at 0.001 or more). The test has the English `hallo` at 1000 px
+for it; it needs the italic out of the preload AND out of the loader's
+list to fail.
 
 **The landmarks' names** (`<nav aria-label>` twice, the language buttons'
 group) were German in every language. They carry `data-aria-<lang>`, and
@@ -4391,7 +4472,7 @@ ruby ../tools/offline_files.rb --check   # the offline copy's file list is curre
 # the browser tests: BASE is the site's root (default http://127.0.0.1:8011/, the dev server), the course is BASE + learn;
 # Playwright from somewhere else: PLAYWRIGHT_PATH=/path/to/node_modules/playwright/index.mjs (test/playwright.mjs, below)
 BASE=http://127.0.0.1:8011/ node browser_test.mjs   # Playwright, ~5 min
-node progress_test.mjs                   # progress file, workshop, a connected folder (§6a), ~1 min
+node progress_test.mjs                   # progress file, workshop, a connected folder, saves that fail, a full storage (§6a), ~1 min
 node language_test.mjs                   # which language a visitor gets (§3), ~30 s
 node live_test.mjs                       # live runs (§6b), ~3 min
 node boot_failure_test.mjs               # what the page says when a runtime does not load, ~30 s
@@ -4402,8 +4483,10 @@ ruby ../tools/build_lesson_index.rb --check  # html/lesson-index.js is lessons.j
 BASE=http://127.0.0.1:8011/ node jump_test.mjs   # the ways into a lesson: landing page, finder, pager, "/" (§7c), ~1 min;
                                                  # BASE=http://127.0.0.1:8012/ PERMALINKS=1 against the server
 BASE=http://127.0.0.1:8011/ node phone_a11y_test.mjs  # phone: "Continue" shifts nothing, the lessons' button covers no text;
-                                                 # the landing page's landmarks in five languages (§7c)
-ruby ../tools/build_spinel.rb --check   # html/assets/spinel/ is the pinned build (§6n)
+                                                 # the landing page's landmarks in five languages; a lesson with late
+                                                 # fonts and the masthead while Ruby loads shift nothing (§7c), ~1 min
+ruby ../tools/build_spinel.rb --check   # html/assets/spinel/ is the pinned build (§6n); MISSING in a checkout
+                                        # that never built it (it is not in git), STALE when the pins moved on
 BASE=http://127.0.0.1:8011/ node spinel_test.mjs   # lesson `spinel` in a browser: the cells, IRB, the exercise, ~2 min (§6n)
 BASE=http://127.0.0.1:8011/ LANGS=en,de node fluxpinel_test.mjs   # lesson `fluxpinel` on fluxpinel.wasm, ~1 min a language (§6n2)
 ruby spinel_rb_test.rb                   # spinel.rb: the CRuby run, the shell's ui strings (§6n)
@@ -4470,7 +4553,7 @@ browser - `lint_lessons.rb`, the `--check` of `build_lesson_index.rb`,
 harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
 `friendly_errors_*.rb`) and the `vendor_*.rb --check` of runtimes git does
 not have. A new browser-free test file goes into the workflow's list by
-hand. `step_recorder_test.rb` skips its `it` case below Ruby 3.4.
+hand. What a browser job would take is in `docs/OPEN_WORK.md` (CI). `step_recorder_test.rb` skips its `it` case below Ruby 3.4.
 The steps outside `server/` run plain `ruby`, so the workflow installs the
 two gems they need and a fresh Ruby 3.3 lacks: `webrick`
 (`tools/dev_server.rb`, for `dev_server_test.rb`) and `prism` 1.9.0 - with

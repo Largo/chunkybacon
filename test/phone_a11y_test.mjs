@@ -10,6 +10,11 @@
 //      are named in the page's language (pages.js, data-aria-<lang>).
 //   4. a lesson's paragraphs are as wide before the web fonts arrive as
 //      after (no width in ch).
+//   5. a lesson on a phone with the web fonts a second late: nothing moves
+//      (the shell waits for them, shell/loader.js) - and the phone's button
+//      for the lessons has its name in the page's language.
+//   6. a wide window: the masthead is as tall while Ruby loads as after
+//      (the status stands where the subtitle is).
 //   BASE=http://127.0.0.1:8011/ node test/phone_a11y_test.mjs
 import { chromium } from './playwright.mjs';
 
@@ -257,6 +262,81 @@ for (const width of [900, 1000, 1400]) {
     await context.close();
   }
   check('the paragraphs of a lesson are as wide without the web fonts as with them', widths[0] === widths[1] && widths[0] !== '', widths.join(' | '));
+}
+
+// ---------- 5. a lesson with late web fonts: nothing moves ----------
+// The fonts of the first screen come a second after they were asked for;
+// the lesson is drawn when they are there (shell/loader.js waits up to
+// 1.5 s), so no line breaks anew. The English "hallo" at 390 px moved by
+// 0.17 before (one paragraph, six lines to five). What may still move is
+// the loading screen's own line, 0.001.
+// And a window of 1000 px, English: there the italic face alone, which the
+// loader did not wait for at first, broke a paragraph anew (0.012; lesson 1
+// names its buttons in italics).
+const TOGGLE = { de: 'Lektionen', en: 'lessons', ja: 'レッスン', fr: 'leçons', it: 'lezioni' };
+const WIDE = { viewport: { width: 1000, height: 800 } };
+for (const [lang, device, where] of [['de', PHONE, 'on a phone'], ['en', PHONE, 'on a phone'], ['ja', PHONE, 'on a phone'],
+  ['fr', PHONE, 'on a phone'], ['it', PHONE, 'on a phone'], ['en', WIDE, 'in a window of 1000 px']]) {
+  const context = await browser.newContext({ locale: lang, ...device });
+  await context.addInitScript(() => {
+    window.__cls = 0;
+    window.__moved = [];
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        window.__cls += entry.value;
+        for (const source of entry.sources || []) {
+          const el = source.node && (source.node.nodeType === 1 ? source.node : source.node.parentElement);
+          if (el) window.__moved.push((el.id ? '#' + el.id : el.tagName.toLowerCase()) + ' ' + entry.value.toFixed(4));
+        }
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  const tab = await context.newPage();
+  let late = 0;
+  await tab.route(/\.woff2?(\?|$)/, async route => {
+    late++;
+    await new Promise(done => setTimeout(done, 1000));
+    route.continue().catch(() => {});
+  });
+  await tab.goto(BASE + 'learn?lang=' + lang + '#hallo', { waitUntil: 'load' });
+  await tab.waitForSelector('#lessonBody .lessonText p', { timeout: 120000 });
+  await tab.evaluate(() => document.fonts.ready);
+  await tab.waitForTimeout(1500);
+  const seen = await tab.evaluate(() => ({ cls: window.__cls, moved: window.__moved.slice(0, 5),
+    name: document.getElementById('sidebarToggle').getAttribute('aria-label') || '' }));
+  check(`${lang}: the first lesson ${where}, fonts 1 s late: nothing moves`, late > 0 && seen.cls < 0.01,
+    `CLS ${seen.cls.toFixed(4)}, ${late} fonts held back: ${seen.moved.join(' | ')}`);
+  if (device === PHONE) check(`${lang}: the phone's button for the lessons is named in the page's language`, seen.name.includes(TOGGLE[lang]), seen.name);
+  await context.close();
+}
+
+// ---------- 6. a wide window: the masthead keeps its height when Ruby is up ----------
+// "Loading Ruby ..." was a third line of the masthead and took 20-25 px
+// with it when it went (CLS 0.012 at 1280 px, 0.023 at 820 px). At 880 px
+// (the lessons open beside it) and 560 px the masthead is too narrow for a
+// subtitle; there the status is one line, cut short, not two or three.
+for (const width of [1280, 880, 820, 560]) {
+  const context = await browser.newContext({ locale: 'en', viewport: { width, height: 800 } });
+  const tab = await context.newPage();
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await tab.route(/ruby\+stdlib\.wasm/, async route => { await held; route.continue().catch(() => {}); });
+  await tab.goto(BASE + 'learn?lang=en#hallo', { waitUntil: 'domcontentloaded' });
+  await tab.waitForSelector('#lessonBody .lessonText p', { timeout: 120000 });
+  const masthead = () => tab.evaluate(() => {
+    const status = document.getElementById('kernelStatus');
+    return { height: document.querySelector('.column header').getBoundingClientRect().height,
+      main: document.querySelector('main').getBoundingClientRect().top + window.scrollY,
+      status: !status.hidden && status.getBoundingClientRect().height > 0 };
+  });
+  const loading = await masthead();
+  release();
+  await tab.waitForFunction(() => document.getElementById('kernelStatus').hidden, null, { timeout: 120000 });
+  const ready = await masthead();
+  check(`${width}px wide: the masthead is as tall while Ruby loads as after`,
+    loading.status && !ready.status && loading.height === ready.height && loading.main === ready.main,
+    JSON.stringify({ loading, ready }));
+  await context.close();
 }
 
 await browser.close();
