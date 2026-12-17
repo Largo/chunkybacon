@@ -4740,6 +4740,14 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "Fast: Die Zelle zeigt %{shown}. Der Text muss genau <code>Chunky Bacon!</code> lauten – mit beiden Grossbuchstaben und dem Ausrufezeichen."
               },
               {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Fünfmal – das stimmt schon. Lass jetzt eine Schleife wiederholen: Schreib den Satz ein einziges Mal, in einem Block."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "Der Satz ist da, aber nicht fünfmal: Die Zelle zeigt %{shown}. Zähl, wie oft er vorkommt: Die Aufgabe möchte genau fünf."
+              },
+              {
                 "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
                 "say": "Es wurde nichts ausgegeben: Der Satz braucht ein <code>puts</code> davor, innerhalb der Schleife."
               }
@@ -4839,6 +4847,14 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "output.downcase.match?(/chunky\\s*bacon/)",
                 "say": "Nearly: the cell shows %{shown}. The text has to be exactly <code>Chunky Bacon!</code> – with both capitals and the exclamation mark."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Five times – that part is right. Now let a loop do the repeating: write the sentence once, inside a block."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "The sentence is there, but not five times: the cell shows %{shown}. Count how often it appears: the task asks for exactly five."
               },
               {
                 "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
@@ -4942,6 +4958,14 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "おしい！セルには%{shown}と出ているよ。文は<code>Chunky Bacon!</code>とぴったり同じにしよう。大文字2つと「!」も忘れずにね。"
               },
               {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "5回、そこは合っているよ。今度はループにくり返させよう。文は1回だけ、ブロックの中に書いてみて。"
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "文はあるけど、5回じゃないね。セルには%{shown}と出ているよ。何回あるか数えてみて。課題はちょうど5回なんだ。"
+              },
+              {
                 "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
                 "say": "何も出力されていないよ。ループの中で、文の前に<code>puts</code>が必要なんだ。"
               }
@@ -5043,6 +5067,14 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "Presque : la cellule affiche %{shown}. Le texte doit être exactement <code>Chunky Bacon!</code> – avec les deux majuscules et le point d’exclamation."
               },
               {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Cinq fois – c’est déjà ça. Laissez maintenant une boucle répéter : écrivez la phrase une seule fois, dans un bloc."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "La phrase est là, mais pas cinq fois : la cellule affiche %{shown}. Comptez combien de fois elle apparaît : l’exercice en demande exactement cinq."
+              },
+              {
                 "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",
                 "say": "Rien n’a été affiché : la phrase a besoin d’un <code>puts</code> devant elle, à l’intérieur de la boucle."
               }
@@ -5142,6 +5174,14 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "output.downcase.match?(/chunky\\s*bacon/)",
                 "say": "Quasi: la cella mostra %{shown}. Il testo deve essere esattamente <code>Chunky Bacon!</code>, con le due maiuscole e il punto esclamativo."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length == 5",
+                "say": "Cinque volte: questo è giusto. Ora fai ripetere a un ciclo: scrivi la frase una volta sola, dentro un blocco."
+              },
+              {
+                "if": "output.scan(\"Chunky Bacon!\").empty? && result.inspect.scan(\"Chunky Bacon!\").length > 0",
+                "say": "La frase c'è, ma non cinque volte: la cella mostra %{shown}. Conta quante volte compare: l'esercizio ne chiede esattamente cinque."
               },
               {
                 "if": "output.strip.empty? && code.gsub(/#.*/, \"\").downcase.include?(\"chunky\")",

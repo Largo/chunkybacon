@@ -760,7 +760,11 @@ RECHNEN_FEEDBACK = [[%(3 * 17 / 4), 0], [%(puts 3 * 17 / 4), 0], [%(12.75), 1], 
                     [%(puts 3 * 17), 2], [%((3 * 17 / 4.0).round), 3], [%((3 * 17 / 4.0).round(1)), 3]].freeze
 SCHLEIFEN_FEEDBACK = [[([%(puts "Chunky Bacon!")] * 5).join("\n"), 0], [%(puts "Chunky Bacon!\\n" * 5), 0],
                       [%(3.times do\n  puts "Chunky Bacon!"\nend), 1], [%(5.times do\n  puts "Chunky Bacon"\nend), 2],
-                      [%(5.times do\n  puts "chunky bacon!"\nend), 2], [%(5.times do\n  "Chunky Bacon!"\nend), 3]].freeze
+                      [%(5.times do\n  puts "chunky bacon!"\nend), 2],
+                      # nothing printed, the sentence in the value the cell shows: the count is what is said
+                      # (five of them in a loop pass without puts), never that puts is missing
+                      [%(["Chunky Bacon!"] * 5), 3], [%(4.times.map { "Chunky Bacon!" }), 4], [%("Chunky Bacon!"), 4],
+                      [%(5.times do\n  "Chunky Bacon!"\nend), 5]].freeze
 FEEDBACK_WRONG = {
   "hallo" => {
     "en" => [[%(puts "Hello World"), 0], [%(puts "hello, world!"), 0], [%("Hello, World"), 0], [%(puts "Hi"), 1], [%(1 + 1), 1]],

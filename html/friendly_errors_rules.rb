@@ -131,31 +131,40 @@ module FriendlyErrors
 
   class Context
     # line n without its comment and with the contents of its straight-quoted
-    # strings blanked (same length), so a “ inside "…" is left alone
-    def code_only(n)
-      t = text(n) or return nil
-      out = +""
-      quote = nil
-      i = 0
-      while i < t.length
-        ch = t[i]
-        if quote
-          if ch == "\\"
-            out << "  "[0, [2, t.length - i].min]
-            i += 2
-            next
+    # strings blanked (same length), so a “ inside "…" is left alone - also
+    # in a string that began on a line above
+    def code_only(n) = (n && n >= 1 ? code_lines[n - 1] : nil)
+
+    # every line of the cell as code_only gives it. A string runs on over
+    # the end of a line, a comment ends there: the quote that is open is
+    # carried from line to line.
+    def code_lines
+      @code_lines ||= begin
+        quote = nil
+        lines.map do |t|
+          out = +""
+          i = 0
+          while i < t.length
+            ch = t[i]
+            if quote
+              if ch == "\\"
+                out << "  "[0, [2, t.length - i].min]
+                i += 2
+                next
+              end
+              quote = nil if ch == quote
+              out << (quote ? " " : ch)
+            elsif ch == "#"
+              break
+            else
+              quote = ch if ch == '"' || ch == "'"
+              out << ch
+            end
+            i += 1
           end
-          quote = nil if ch == quote
-          out << (quote ? " " : ch)
-        elsif ch == "#"
-          break
-        else
-          quote = ch if ch == '"' || ch == "'"
-          out << ch
+          out
         end
-        i += 1
       end
-      out
     end
   end
 
@@ -284,16 +293,24 @@ module FriendlyErrors
          at: [o[:line], o[:col], 1], label: :lbl_open)
   end
 
-  # `4,0` for 4.0, as written in German, French and Italian: only on a line
-  # Ruby complains about and outside brackets, where `1,2` is two values
+  # `4,0` for 4.0, as written in German, French and Italian: only where
+  # Ruby stumbles over that comma or the line breaks off after it
+  # (`puts 12,75 +`) - `puts 1,2; end` has an `end` too many, and `1,2` is
+  # two values there - and outside brackets, where `1,2` is two values too.
+  # The bracket may have been opened on a line above.
   rule :syn_decimal_comma, SyntaxError do |c|
     found = nil
     c.diagnostics.map { |d| d[:line] }.compact.uniq.each do |n|
       code = c.code_only(n) or next
+      above = c.code_lines[0, n - 1].join("\n")
+      about = c.diagnostics.select { |d| d[:line] == n }
       code.enum_for(:scan, /(?<![\w.,])(\d+),(\d+)(?![\w.,])/).each do
         m = Regexp.last_match
-        before = code[0, m.begin(0)]
+        before = above + code[0, m.begin(0)]
         next unless before.count("([{") <= before.count(")]}")
+
+        comma = m.begin(0) + m[1].length
+        next unless about.any? { |d| d[:col] == comma || d[:msg].match?(/unexpected (?:','|end-of-input)/) }
 
         found = [n, m]
         break

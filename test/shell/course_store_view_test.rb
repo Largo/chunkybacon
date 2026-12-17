@@ -272,6 +272,54 @@ end
     assert_equal "moved", window.storage[moved_key("hallo", idx, starter)]
   end
 
+  # two stale keys of one cell (two of its earlier indices): whichever is
+  # looked at first, the newer code is what the cell gets
+  def test_of_two_keys_that_moved_to_one_cell_the_newer_stays
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    first = moved_key("hallo", idx + 5, starter)
+    second = moved_key("hallo", idx + 6, starter)
+    [[first, second], [second, first]].each do |newer, older|
+      window.storage.clear
+      [first, second].each { |key| window.storage[key] = key == newer ? "newer" : "older" }
+      window.storage["chunkysync_times"] = %({"#{newer}": 2000, "#{older}": 1000})
+      store.migrate_code_keys(@course)
+      assert_equal "newer", window.storage[now], "newer is #{newer == first ? 'looked at first' : 'looked at second'}"
+      refute window.storage.key?(first)
+      refute window.storage.key?(second)
+    end
+  end
+
+  def test_of_two_keys_that_moved_to_a_cell_with_newer_code_neither_stays
+    idx, starter = unique_cell("hallo", from: -1)
+    now = moved_key("hallo", idx, starter)
+    first = moved_key("hallo", idx + 5, starter)
+    second = moved_key("hallo", idx + 6, starter)
+    window.storage[now] = "typed after both"
+    window.storage[first] = "one"
+    window.storage[second] = "two"
+    window.storage["chunkysync_times"] = %({"#{first}": 1000, "#{second}": 2000, "#{now}": 3000})
+    store.migrate_code_keys(@course)
+    assert_equal "typed after both", window.storage[now]
+    assert_equal [now, "chunkysync_times"].sort, window.storage.keys.sort
+  end
+
+  # a key without a fingerprint goes to its cell first; a moved key of the
+  # same cell is then compared with what went there, not with nothing
+  def test_a_key_without_a_fingerprint_and_a_moved_one_of_the_same_cell
+    now = saved_key("hallo", 1)
+    moved = moved_key("hallo", 40, starter("hallo", 1))
+    [["chunky_cell_de_hallo_1", moved], [moved, "chunky_cell_de_hallo_1"]].each do |newer, older|
+      window.storage.clear
+      window.storage[newer] = "newer"
+      window.storage[older] = "older"
+      window.storage["chunkysync_times"] = %({"#{newer}": 2000, "#{older}": 1000})
+      store.migrate_code_keys(@course)
+      assert_equal "newer", window.storage[now], "newer is #{newer}"
+      assert_equal [now, "chunkysync_times"].sort, window.storage.keys.sort
+    end
+  end
+
   # ---------- View ----------
 
   def test_nav_links_sections_and_marks

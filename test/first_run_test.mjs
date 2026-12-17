@@ -98,6 +98,23 @@ const hintButton = async page => page.textContent(`.hint-cell[data-idx="${await 
   await page.reload({ waitUntil: 'load' });
   check('landing: a returning learner gets "Continue" in its place',
         !(await line.isVisible()) && (await page.locator('#continue').isVisible()));
+
+  // one who has opened lesson 1 and finished nothing is a newcomer still -
+  // also where the table of contents does not arrive (welcome.js then has
+  // no lesson names, and must not take this visitor for a returning one)
+  await page.evaluate(() => { localStorage.removeItem('chunky_done'); localStorage.setItem('chunky_current', 'hallo'); });
+  await page.reload({ waitUntil: 'load' });
+  check('landing: lesson 1 opened, nothing finished: the newcomer\'s line stays',
+        (await line.isVisible()) && !(await page.locator('#continue').isVisible()));
+  await page.route('**/lesson-index.js*', route => route.abort());
+  await page.reload({ waitUntil: 'load' });
+  check('landing: the same without the table of contents',
+        (await page.evaluate(() => !window.CHUNKY_INDEX)) && (await line.isVisible()) && !(await page.locator('#continue').isVisible()),
+        JSON.stringify(await page.evaluate(() => [!window.CHUNKY_INDEX, document.getElementById('newcomer').hidden, document.getElementById('continue').hidden])));
+  await page.evaluate(() => localStorage.setItem('chunky_current', 'rechnen'));
+  await page.reload({ waitUntil: 'load' });
+  check('landing: without the table of contents a returning learner still gets "Continue"',
+        !(await line.isVisible()) && (await page.locator('#continue').isVisible()));
   await ctx.close();
 }
 

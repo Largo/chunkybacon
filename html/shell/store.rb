@@ -81,21 +81,30 @@ module ChunkyShell
       return if keys.empty?
 
       times = change_times
+      won = {}
       keys.each do |key|
         next if key.include?("@")
 
-        move_code(key, legacy_target(course, key), times)
+        move_code(key, legacy_target(course, key), times, won)
       end
-      migrate_moved_cells(course, keys, times)
+      migrate_moved_cells(course, keys, times, won)
     end
 
     # the code under +key+ goes to +target+ (nil: it stays), where the newer
-    # of the two wins
-    def self.move_code(key, target, times)
+    # of the two wins. Two keys can have one target (an old key and a moved
+    # one, or two moved ones): +won+ keeps the change time of what a target
+    # holds after a move - +times+ is from before and knows nothing of it -
+    # so the next key is compared with that, in both passes.
+    def self.move_code(key, target, times, won)
       return if target.nil?
 
       code = JSG.w.localStorage.getItem(key)
-      set(target, code) if JSG.w.localStorage.getItem(target).nil? || changed_at(times, key) > changed_at(times, target)
+      from = changed_at(times, key)
+      at = won[target] || changed_at(times, target)
+      if JSG.w.localStorage.getItem(target).nil? || from > at
+        set(target, code)
+        won[target] = from
+      end
       remove(key)
     end
 
@@ -107,12 +116,12 @@ module ChunkyShell
     # opens with its starter again. Two cells with the same starter cannot
     # be told apart: such a key stays where it is. A tab's key ("~name")
     # is left alone.
-    def self.migrate_moved_cells(course, keys, times)
+    def self.migrate_moved_cells(course, keys, times, won)
       prints = {}
       keys.each do |key|
         next if !key.include?("@") || key.include?("~")
 
-        move_code(key, moved_target(course, key, prints), times)
+        move_code(key, moved_target(course, key, prints), times, won)
       end
     end
 

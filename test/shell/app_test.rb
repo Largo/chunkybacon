@@ -404,6 +404,37 @@ class AppTest < Minitest::Test
     assert_equal 1, hint_steps(idx).length
   end
 
+  # the kernel takes the code at chunky:run and answers later; what the
+  # learner types meanwhile is not what ran
+  def take_code(idx) = fire("chunky:run", { "idx" => idx, "auto" => false, "step" => false })
+
+  def test_the_starter_that_ran_is_untouched_whatever_is_typed_during_the_run
+    start
+    idx = exercise_idx
+    window.editors[idx.to_s].type(starter_of(idx))
+    take_code(idx)
+    window.editors[idx.to_s].type(starter_of(idx) + "\nputs \"Hal")
+    fail_check(idx)
+    assert_includes bubble, "noch nichts von dir"
+    assert_empty hint_steps(idx), "no hint is used up"
+
+    # and the other way round: an attempt ran, the starter is back meanwhile
+    take_code(idx)
+    window.editors[idx.to_s].type(starter_of(idx))
+    fail_check(idx)
+    refute_includes bubble, "noch nichts von dir"
+    assert_equal 1, hint_steps(idx).length
+
+    # a live run in between takes nothing from the run under way
+    window.editors[idx.to_s].type(starter_of(idx))
+    take_code(idx)
+    window.editors[idx.to_s].type(starter_of(idx) + "\nputs 1")
+    fire("chunky:run", { "idx" => idx, "auto" => true, "step" => false })
+    fire("chunky:ran", { "idx" => idx, "outcome" => "fail", "elapsed" => 0.2, "auto" => true, "own" => 0.2 })
+    fail_check(idx)
+    assert_includes bubble, "noch nichts von dir"
+  end
+
   def test_an_untouched_starter_with_code_in_it_is_to_be_changed
     start
     idx = exercise_idx

@@ -133,7 +133,12 @@ Each rule says what to do in a cell.
 - **Write down the likely wrong attempts** before the hints (P14): the
   untouched starter, the known trap (`3 * 17 / 4`), the right output made
   another way than the check asks (`+` where it wants `#{}`). Try each in
-  the browser. Each gets an entry in the exercise's `feedback` (HANDOVER
+  the browser. The untouched starter needs no entry: the shell answers a
+  run of it by itself, before `feedback` is asked ("nothing of yours
+  yet" - or, for a starter with code in it, "still as it was"), and no
+  hint is used up - see only that the starter fails the check and that
+  those words fit it. Each of the others gets an entry in the exercise's
+  `feedback` (HANDOVER
   §3, §6v): `{ "if": a Ruby condition over output, result, code, "say":
   text }`, the first that holds is said in place of a hint and uses none
   up. `%{shown}` quotes what the cell showed. Conditions are the same in
@@ -233,13 +238,18 @@ natively from the idea, not word by word from the English.
 3. Edit **all five languages in one pass**, cell by cell (`show.js <id>
    all <cell>`): targeted Edit replacements in `html/lessons.js` (its
    strings are JSON: `\"`, `\n`; HTML attributes in single quotes).
-4. Adding, removing or moving a cell shifts every code cell below it, and
-   learners' saved code for those is set aside (HANDOVER §3): a saved cell
-   is found by its index and its starter's fingerprint, and
-   `Store::LEGACY_MOVES` (html/shell/store.rb) maps only keys from before
-   fingerprints (`node tools/legacy_cell_moves.js` reprints it). Prefer
-   rewording inside existing cells, and leave a starter alone for cosmetic
-   fixes. Structure is changed by a script, not by hand:
+4. Adding, removing or moving a cell shifts every code cell below it
+   (HANDOVER §3). A learner's saved code is filed under the cell's index
+   and its starter's fingerprint, and it follows a moved cell when that
+   fingerprint matches exactly one code cell of the lesson
+   (`Store.migrate_moved_cells`, html/shell/store.rb). It is set aside -
+   the cell opens with its starter again - when the starter's text
+   changed, or when two cells of the lesson have the same starter and the
+   match is ambiguous. `Store::LEGACY_MOVES` maps only keys from before
+   fingerprints (`node tools/legacy_cell_moves.js` reprints it). So
+   leave a starter alone for cosmetic fixes, keep starters within a
+   lesson distinct, and prefer rewording inside existing cells.
+   Structure is changed by a script, not by hand:
 
    ```js
    // from the repository root; keep the script itself out of the repo

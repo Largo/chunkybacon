@@ -49,6 +49,16 @@ module FriendlyErrors
     { id: "decimal-comma", lesson: "rechnen", code: %(3 * 17 / 4,0), expect: :syn_decimal_comma, text: /Write `4\.0` instead of `4,0`/ },
     { id: "de-decimal-comma-puts", lesson: "rechnen", lang: "de", code: %(puts 12,75 +), expect: :syn_decimal_comma },
     { id: "comma-in-brackets-is-a-list", lesson: "arrays", code: %(list = [1,2 3]), expect: :syn_generic },
+    # ...also where the bracket was opened on a line above
+    { id: "comma-in-brackets-over-lines", lesson: "arrays", code: %(list = [\n  1,2 3\n]), expect: :syn_generic },
+    { id: "comma-in-parens-over-lines", lesson: "rechnen", code: %(half = (\n  7 / 2,0\n)), expect: :syn_generic },
+    # `1,2` are two values for puts, and what Ruby stumbles over is something else
+    { id: "comma-arguments-then-a-number", lesson: "rechnen", code: %(puts 1,2 3), expect: :syn_generic },
+    { id: "comma-arguments-extra-end", lesson: "rechnen", code: %(puts 1,2; end), expect: :syn_extra_end },
+    # a string over two lines: what is in it is no code on its second line either
+    { id: "decimal-comma-after-string-over-lines", lesson: "rechnen", code: %(note = "costs\n1,5 or so"; 3,5 * 2), expect: :syn_decimal_comma,
+      text: /Write `3\.5` instead of `3,5`/ },
+    { id: "curly-quotes-in-string-over-lines", lesson: "hallo", code: %(text = "hello\n\u201Cworld\u201D"; puts \(), expect: :syn_bracket },
     { id: "times-as-x", lesson: "rechnen", code: %(6 x 7), expect: :syn_times_x },
     { id: "unexpected-paren", lesson: "rechnen", code: %{puts (6 * 7))}, expect: :syn_generic },
     { id: "number-times-string", lesson: "rechnen", code: %(6 * "7"), expect: :num_plus_str },
