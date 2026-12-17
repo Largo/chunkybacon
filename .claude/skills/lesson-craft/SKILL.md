@@ -92,8 +92,11 @@ Each rule says what to do in a cell.
    Invite experiments: nothing can break. Each of the first lessons has
    one error made on purpose ("take the closing quote away and run it"); try it in
    the browser first and read what the friendly message says (P13).
-10. **The course's voice, lightly.** The two foxes from why's guide shout
-    "Chunky Bacon!"; examples are bacon strips, foxes, pizza for four. One
+10. **The course's voice, lightly - and fit for an office.** The two foxes
+    from why's guide say "Chunky Bacon!"; examples are bacon strips, foxes,
+    pizza for four, a menu board, a greeting by name. Nothing shouts: no
+    method or module named for shouting or loudness, no "make it loud" -
+    capitals are for a menu board, a badge or a headline. One
     playful touch per lesson, never at the cost of a clear sentence. The
     foxes have no names (HANDOVER §10b).
 11. **Leave nobody out.** No "simply", "just", "easy", "obviously". No

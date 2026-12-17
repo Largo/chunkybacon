@@ -30,7 +30,7 @@ const EXPECT = [
   { name: 'method_missing', fluxpinel: /localhost:8080\ntrue\nrescued NoMethodError: undefined method 'colour' for an instance of Settings/, cruby: 'same' },
   { name: 'define_method', fluxpinel: /\[false, true, true\]\n\[:blue\?, :green\?, :red\?, :to_blue, :to_green, :to_red\]/, cruby: 'same' },
   { name: 'eval', fluxpinel: /42\n1 \+ 2 => 3\n\(1\.\.10\)\.sum => 55\n%w\[b c a\]\.sort => \["a", "b", "c"\]\ntwice\(x\) => 20/, cruby: 'same' },
-  { name: 'plugins', fluxpinel: /Shout +CHUNKY BACON!\nReverse +nocab yknuhc\nCount +chunky bacon \(12 letters\)/, cruby: 'same' },
+  { name: 'plugins', fluxpinel: /Upcase +CHUNKY BACON\nReverse +nocab yknuhc\nCount +chunky bacon \(12 letters\)/, cruby: 'same' },
   { name: 'logq', fluxpinel: /5xx: 2 rows\nPOST by path: \{"\/api\/users" => 2, "\/login" => 1\}\nAPI errors: 3\n\[:count_by_path, :method_missing, :size, :where_path, :where_status, :where_verb\]/, cruby: 'same' }
 ];
 const SAME = { en: /CRuby prints exactly the same/, de: /CRuby gibt genau dasselbe aus/, ja: /CRubyもまったく同じものを出力します/,

@@ -720,9 +720,9 @@ WRONG = {
   # hallo: the text only in a comment, and without its comma
   "hallo" => [%(# Hello, World!), %(# Hallo, Welt!), %(puts "Hello World!"), %(puts "Hallo Welt!")],
   # strings: the "#{" only in a comment, and the capitals typed in (the task: "let one of the methods above")
-  "strings" => [S_EN.(%(puts "I love CHUNKY BACON!"   # \#{favorite_food.upcase})), S_DE.(%(puts "Ich mag CHUNKY BACON!"   # \#{lieblingsessen.upcase})),
-                %(favorite_food = "CHUNKY BACON"\nputs "I love \#{favorite_food}!"), %(lieblingsessen = "CHUNKY BACON"\nputs "Ich mag \#{lieblingsessen}!"),
-                S_EN.(%(puts "I love \#{"CHUNKY BACON"}!")), S_DE.(%(puts "Ich mag \#{"CHUNKY BACON"}!"))],
+  "strings" => [S_EN.(%(puts "On the menu: CHUNKY BACON!"   # \#{favorite_food.upcase})), S_DE.(%(puts "Heute im Angebot: CHUNKY BACON!"   # \#{lieblingsessen.upcase})),
+                %(favorite_food = "CHUNKY BACON"\nputs "On the menu: \#{favorite_food}!"), %(lieblingsessen = "CHUNKY BACON"\nputs "Heute im Angebot: \#{lieblingsessen}!"),
+                S_EN.(%(puts "On the menu: \#{"CHUNKY BACON"}!")), S_DE.(%(puts "Heute im Angebot: \#{"CHUNKY BACON"}!"))],
   # wenn: the starter's gap left as a comment, the word typed in without the keyword (in a comment,
   # in a string), and a second condition that sends 7 to the wrong case - in the English names and
   # the German ones
@@ -778,16 +778,16 @@ FEEDBACK_WRONG = {
              [%(name = "Kaz"\nalter = "7"), 1], [%(name = "Kaz"\nalter = 7.5), 2], [%(name = ""\nalter = 7), 3], [%(name = 7\nalter = 7), 4]]
   },
   "strings" => {
-    "en" => [[S_EN.(%(puts "I love " + favorite_food.upcase + "!")), 0], [S_EN.(%(puts "I love CHUNKY BACON!")), 0],
-             [S_EN.(%(puts "I love CHUNKY BACON!"   # \#{favorite_food.upcase})), 0],
-             [%(favorite_food = "CHUNKY BACON"\nputs "I love \#{favorite_food}!"), 1], [S_EN.(%(puts "I love \#{"CHUNKY BACON"}!")), 1],
-             [S_EN.(%(puts 'I love \#{favorite_food.upcase}!')), 2], [S_EN.(%(puts "I love \#{favorite_food}!")), 3],
-             [S_EN.(%(puts "I love \#{favorite_food.upcase}")), 4], [S_EN.(%(puts "I love \#{favorite_food}!".upcase)), 4]],
-    "de" => [[S_DE.(%(puts "Ich mag " + lieblingsessen.upcase + "!")), 0], [S_DE.(%(puts "Ich mag CHUNKY BACON!")), 0],
-             [S_DE.(%(puts "Ich mag CHUNKY BACON!"   # \#{lieblingsessen.upcase})), 0],
-             [%(lieblingsessen = "CHUNKY BACON"\nputs "Ich mag \#{lieblingsessen}!"), 1], [S_DE.(%(puts "Ich mag \#{"CHUNKY BACON"}!")), 1],
-             [S_DE.(%(puts 'Ich mag \#{lieblingsessen.upcase}!')), 2], [S_DE.(%(puts "Ich mag \#{lieblingsessen}!")), 3],
-             [S_DE.(%(puts "Ich mag \#{lieblingsessen.upcase}")), 4], [S_DE.(%(puts "Ich mag \#{lieblingsessen}!".upcase)), 4]]
+    "en" => [[S_EN.(%(puts "On the menu: " + favorite_food.upcase + "!")), 0], [S_EN.(%(puts "On the menu: CHUNKY BACON!")), 0],
+             [S_EN.(%(puts "On the menu: CHUNKY BACON!"   # \#{favorite_food.upcase})), 0],
+             [%(favorite_food = "CHUNKY BACON"\nputs "On the menu: \#{favorite_food}!"), 1], [S_EN.(%(puts "On the menu: \#{"CHUNKY BACON"}!")), 1],
+             [S_EN.(%(puts 'On the menu: \#{favorite_food.upcase}!')), 2], [S_EN.(%(puts "On the menu: \#{favorite_food}!")), 3],
+             [S_EN.(%(puts "On the menu: \#{favorite_food.upcase}")), 4], [S_EN.(%(puts "On the menu: \#{favorite_food}!".upcase)), 4]],
+    "de" => [[S_DE.(%(puts "Heute im Angebot: " + lieblingsessen.upcase + "!")), 0], [S_DE.(%(puts "Heute im Angebot: CHUNKY BACON!")), 0],
+             [S_DE.(%(puts "Heute im Angebot: CHUNKY BACON!"   # \#{lieblingsessen.upcase})), 0],
+             [%(lieblingsessen = "CHUNKY BACON"\nputs "Heute im Angebot: \#{lieblingsessen}!"), 1], [S_DE.(%(puts "Heute im Angebot: \#{"CHUNKY BACON"}!")), 1],
+             [S_DE.(%(puts 'Heute im Angebot: \#{lieblingsessen.upcase}!')), 2], [S_DE.(%(puts "Heute im Angebot: \#{lieblingsessen}!")), 3],
+             [S_DE.(%(puts "Heute im Angebot: \#{lieblingsessen.upcase}")), 4], [S_DE.(%(puts "Heute im Angebot: \#{lieblingsessen}!".upcase)), 4]]
   },
   "wenn" => {
     "en" => [[W_EN.(%(# elsif number > 5\n  "medium"\n)), 0], [W_EN.("# elsif ...\n").sub("= 7", "= 3"), 0],
@@ -951,13 +951,13 @@ SOLUTIONS = {
     "en" => [%(name = "Kaz"\nage = 7)]
   },
   "strings" => {
-    "de" => [%(lieblingsessen = "Chunky Bacon"\nputs "Ich mag \#{lieblingsessen.upcase}!"), %(lieblingsessen = "Chunky Bacon"\n"Ich mag \#{lieblingsessen.upcase}!"),
+    "de" => [%(lieblingsessen = "Chunky Bacon"\nputs "Heute im Angebot: \#{lieblingsessen.upcase}!"), %(lieblingsessen = "Chunky Bacon"\n"Heute im Angebot: \#{lieblingsessen.upcase}!"),
              # the "!" joined on, the capitals made first, upcase!, print
-             S_DE.(%(puts "Ich mag \#{lieblingsessen.upcase}" + "!")), S_DE.(%(laut = lieblingsessen.upcase\nputs "Ich mag \#{laut}!")),
-             S_DE.(%(lieblingsessen.upcase!\nputs "Ich mag \#{lieblingsessen}!")), S_DE.(%(print "Ich mag \#{lieblingsessen.upcase}!"))],
-    "en" => [%(favorite_food = "Chunky Bacon"\nputs "I love \#{favorite_food.upcase}!"), %(favorite_food = "Chunky Bacon"\n"I love \#{favorite_food.upcase}!"),
-             S_EN.(%(puts "I love \#{favorite_food.upcase}" + "!")), S_EN.(%(shout = favorite_food.upcase\nputs "I love \#{shout}!")),
-             S_EN.(%(favorite_food.upcase!\nputs "I love \#{favorite_food}!")), S_EN.(%(print "I love \#{favorite_food.upcase}!"))]
+             S_DE.(%(puts "Heute im Angebot: \#{lieblingsessen.upcase}" + "!")), S_DE.(%(gericht = lieblingsessen.upcase\nputs "Heute im Angebot: \#{gericht}!")),
+             S_DE.(%(lieblingsessen.upcase!\nputs "Heute im Angebot: \#{lieblingsessen}!")), S_DE.(%(print "Heute im Angebot: \#{lieblingsessen.upcase}!"))],
+    "en" => [%(favorite_food = "Chunky Bacon"\nputs "On the menu: \#{favorite_food.upcase}!"), %(favorite_food = "Chunky Bacon"\n"On the menu: \#{favorite_food.upcase}!"),
+             S_EN.(%(puts "On the menu: \#{favorite_food.upcase}" + "!")), S_EN.(%(dish = favorite_food.upcase\nputs "On the menu: \#{dish}!")),
+             S_EN.(%(favorite_food.upcase!\nputs "On the menu: \#{favorite_food}!")), S_EN.(%(print "On the menu: \#{favorite_food.upcase}!"))]
   },
   "wenn" => {
     "de" => [%(zahl = 7\nif zahl > 10\n  puts "gross"\nelsif zahl > 5\n  puts "mittel"\nelse\n  puts "klein"\nend), %(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend),
@@ -2003,12 +2003,12 @@ puts best)]
              %(def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    right 60\n    koch(length / 3.0, depth - 1)\n    left 120\n    koch(length / 3.0, depth - 1)\n    right 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend)]
   },
   "klassen" => {
-    "de" => [%(class Fuchs\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def ruf\n    "Chunky Bacon!"\n  end\nend\nf = Fuchs.new("Kaz")\nf.ruf)],
-    "en" => [%(class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def shout\n    "Chunky Bacon!"\n  end\nend\nf = Fox.new("Kaz")\nf.shout)]
+    "de" => [%(class Fuchs\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sprich\n    "Chunky Bacon!"\n  end\nend\nf = Fuchs.new("Kaz")\nf.sprich)],
+    "en" => [%(class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    "Chunky Bacon!"\n  end\nend\nf = Fox.new("Kaz")\nf.speak)]
   },
   "module" => {
-    "de" => [%(module Laut\n  def ruf\n    "CHUNKY BACON!"\n  end\nend\n\nclass Dachs\n  include Laut\nend\n\nDachs.new.ruf)],
-    "en" => [%(module Loud\n  def shout\n    "CHUNKY BACON!"\n  end\nend\n\nclass Badger\n  include Loud\nend\n\nBadger.new.shout)]
+    "de" => [%(module Hoeflich\n  def danke\n    "Vielen Dank!"\n  end\nend\n\nclass Dachs\n  include Hoeflich\nend\n\nDachs.new.danke)],
+    "en" => [%(module Polite\n  def thanks\n    "Thank you!"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks)]
   },
   "irb" => {
     "de" => [%([4, 8, 15].map { |x| x * 3 })],
@@ -2027,8 +2027,8 @@ puts best)]
     "en" => [%(links = doc.css("a").map { |link| link["href"] }\nlinks)]
   },
   "rack" => {
-    "de" => [%(install_gem "rack"\nrequire "rack"\nclass Megafon\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    laut = []\n    body.each { |stueck| laut << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge("x-megafon" => "an"), laut]\n  end\nend\nleise = ->(env) { [200, { "content-type" => "text/html" }, ["<h1>Hallo, Rack!</h1>"]] }\nshow_browser Megafon.new(leise), "/")],
-    "en" => [%(install_gem "rack"\nrequire "rack"\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    loud = []\n    body.each { |part| loud << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge("x-megaphone" => "on"), loud]\n  end\nend\nquiet = ->(env) { [200, { "content-type" => "text/html" }, ["<h1>Hello, Rack!</h1>"]] }\nshow_browser Megaphone.new(quiet), "/")]
+    "de" => [%(install_gem "rack"\nrequire "rack"\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    gross = []\n    body.each { |stueck| gross << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge("x-versalien" => "an"), gross]\n  end\nend\nschlicht = ->(env) { [200, { "content-type" => "text/html" }, ["<h1>Hallo, Rack!</h1>"]] }\nshow_browser Versalien.new(schlicht), "/")],
+    "en" => [%(install_gem "rack"\nrequire "rack"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge("x-capitals" => "on"), upper]\n  end\nend\nplain = ->(env) { [200, { "content-type" => "text/html" }, ["<h1>Hello, Rack!</h1>"]] }\nshow_browser Capitals.new(plain), "/")]
   },
   "sinatra" => {
     "de" => [%(install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/" do\n    "<h1>Meine Seite</h1>"\n  end\n  get "/speck" do\n    "CHUNKY BACON!"\n  end\nend\nshow_browser MeineSeite, "/speck")],
