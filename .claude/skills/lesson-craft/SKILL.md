@@ -11,6 +11,9 @@ languages), §3a (cheat sheet, docs boxes), §6p (▶ runs the cells above),
 §6v (💡) and §8 (tests); this skill is the teaching half and the workflow.
 Facts, numbers, versions and comparisons in a lesson follow the
 `fair-claims` skill; check them with `fact-check`. Not repeated here.
+Why the teaching rules are what they are, with the evidence and its
+limits, is in `docs/PEDAGOGY.md` (principle numbers below, "P4", point
+there). A rule changed here is changed there too.
 
 Two files beside this one: `show.js` (prints lessons, sizes and words to
 avoid; never Read `html/lessons.js` whole, it is 7 MB) and `prose.md`
@@ -47,7 +50,10 @@ Each rule says what to do in a cell.
 1. **One new idea per step.** A step is a prose cell and the demo below
    it. Count what is new: a word, a symbol, a method, a rule. More than
    one: split the step or move the extra to a later lesson. A list of six
-   operators is six ideas.
+   operators is six ideas. Count constructs, not bold terms (`wenn` has
+   one bold term and a dozen new symbols); a task should need about four
+   new items, and what neither the task nor the next lesson needs moves
+   out (P1).
 2. **The example first.** The learner runs a cell, sees a result, then
    reads what happened. Prose above a demo sets it up in a sentence ("Run
    the cell:"); the explanation stands *below* it.
@@ -56,11 +62,15 @@ Each rule says what to do in a cell.
 4. **Predict, then run.** Once per lesson at least, and wherever a result
    surprises (`7 / 2`), ask before the cell: "What do you expect?" The
    prose below answers. No spoiler above the cell or in its comments.
+   Where a known misconception has an answer of its own, offer the
+   choices ("7, or 12?") (P5, P7).
 5. **Worked example → changed example → own exercise.** After a demo ask
    for one change to it ("Set `hunger` to 3 and run it again"). The task
    asks for the same move on other names, the bonus for a combination.
-   Starters fade too: a commented scaffold (`# name = ...`) in early
-   lessons, later one comment.
+   Starters fade too (P4): in lessons 1 to 6 the starter holds everything
+   but the lines that practise the new idea (a commented scaffold,
+   `# name = ...`, or a complete program with a gap); later one comment.
+   Writing from an empty cell is the bonus's step, not the main task's.
 6. **Keep the load small.** A demo shows one thing in few lines (§4's
    budgets; the linter warns above 100 columns). A prose cell is one short
    paragraph, two at most. Every symbol in a demo is known or explained
@@ -70,14 +80,18 @@ Each rule says what to do in a cell.
    without comment; once per lesson name the link ("you've been calling
    methods since lesson {{nr:hallo}}"). Tasks and bonuses mix one earlier
    skill in (`schleifen`'s bonus needs `%` from `rechnen` and `elsif` from
-   `wenn`). Nothing needs a lesson that comes after it.
+   `wenn`). Nothing needs a lesson that comes after it. From lesson 2 on,
+   the first prose cell may ask one thing from memory about the lesson
+   before, to try in the first demo cell (P10).
 8. **A result in the first minute.** The first demo follows the first
    paragraph and shows something. History and overviews come after the
    learner has run something, if at all.
 9. **Errors are information.** When a demo fails on purpose, read the
    message with the learner: kind, description, line. Never blame ("Ruby
    says …", not "you forgot …"); a trap "trips up almost everyone once".
-   Invite experiments: nothing can break.
+   Invite experiments: nothing can break. Each of the first lessons has
+   one error made on purpose ("take the closing quote away and run it"); try it in
+   the browser first and read what the friendly message says (P13).
 10. **The course's voice, lightly.** The two foxes from why's guide shout
     "Chunky Bacon!"; examples are bacon strips, foxes, pizza for four. One
     playful touch per lesson, never at the cost of a clear sentence. The
@@ -87,12 +101,22 @@ Each rule says what to do in a cell.
     is 3, remainder 2"). No example that needs one country's school,
     sport, holidays or humour; names from many places. Meaning never rests
     on colour or an emoji alone; an image gets `alt:`.
+12. **Say what Ruby does, and meet the known misconceptions** (P6, P7).
+    One sentence where a rule first matters: lines run top to bottom; the
+    right side of `=` is worked out first; a name has one value at a time,
+    the old one is gone; a copy does not follow the original; a `while`
+    finishes its round. Show each with a predict-then-run demo, and point
+    to ⏯ Step through where a variable first changes (a `"stepper"`
+    lesson has it). A demo over about four lines may label its parts with
+    comments in general words ("# start value", "# repeat"); the evidence
+    for such labels is mixed (P9).
 
 ## 3. The exercise, its check and its hints
 
 - **One goal**, stated as a result the learner can see: what the cell
   shows or which variable holds what, the exact text in `<code>`. It
   practises the lesson's main idea, and all it needs ran in a demo above.
+  One way to reach it in the first lessons: do not offer two in the task.
 - **Names differ from the demos'** (demo `greeting`, task `square`): the
   cells share a binding, so a demo must not satisfy the check. The bonus
   must not need the main exercise's solution.
@@ -106,6 +130,19 @@ Each rule says what to do in a cell.
   allow every construct that makes it (`times`, `each`, `while`, `upto`,
   `for`). A helper is a lambda parameter, never a local: a check's locals
   stay in the learner's binding.
+- **Write down the likely wrong attempts** before the hints (P14): the
+  untouched starter, the known trap (`3 * 17 / 4`), the right output made
+  another way than the check asks (`+` where it wants `#{}`). Try each in
+  the browser. Each gets an entry in the exercise's `feedback` (HANDOVER
+  §3, §6v): `{ "if": a Ruby condition over output, result, code, "say":
+  text }`, the first that holds is said in place of a hint and uses none
+  up. `%{shown}` quotes what the cell showed. Conditions are the same in
+  en, ja, fr and it; test on `code` where a variable of an earlier attempt
+  could mislead (the cells share a binding). Every entry needs a wrong
+  answer in `FEEDBACK_WRONG` (test/check_harness.rb), written `[code, k]`
+  to name the entry that must answer it. The task still names what the
+  check insists on. A check that fails a right-looking output without the
+  learner being told why is a bug.
 - **Hints go nudge → hint → solution** (§6v), one per 💡 click or failed
   check:
   - `hints[0]`, the nudge: where to start and with which tool, in words.
@@ -154,9 +191,12 @@ ten minutes they decide whether programming is for them.
   | longest demo cell | 3 lines | 8 | 12 |
   | new bold terms | 4 | 5 | 6 |
   | main task, lines to write | 1 | ≤ 4 | ≤ 8 |
+  | new constructs (count by hand) | 4 | 5 | 6 |
 
-  Some first lessons are over these (2026-12: `variablen`'s longest prose
-  cell has 114 words). Shrink when you touch one, and add nothing without
+  Some first lessons are over these (2026-12-17: `schleifen` has 338
+  English words and four constructs in one demo, cell 7; `strings` shows
+  six methods in cell 9; `wenn` still introduces more than ten constructs
+  after its cut). Shrink when you touch one, and add nothing without
   taking something out: move it to the lesson that uses it, to the bonus,
   or delete it.
 - **No forward load**: at most one `{{nr:id}}` pointer per prose cell,
@@ -194,7 +234,10 @@ natively from the idea, not word by word from the English.
    all <cell>`): targeted Edit replacements in `html/lessons.js` (its
    strings are JSON: `\"`, `\n`; HTML attributes in single quotes).
 4. Adding, removing or moving a cell shifts every code cell below it, and
-   learners' saved code for those is set aside (HANDOVER §3). Prefer
+   learners' saved code for those is set aside (HANDOVER §3): a saved cell
+   is found by its index and its starter's fingerprint, and
+   `Store::LEGACY_MOVES` (html/shell/store.rb) maps only keys from before
+   fingerprints (`node tools/legacy_cell_moves.js` reprints it). Prefer
    rewording inside existing cells, and leave a starter alone for cosmetic
    fixes. Structure is changed by a script, not by hand:
 
@@ -277,6 +320,9 @@ visible before scrolling at 1280×800 and at a phone's width (390 px).
       before its explanation; the first sits under the first paragraph.
 - [ ] One prediction question and one "now change it"; earlier lessons
       reused, later ones not needed; pointers are `{{nr:id}}`.
+- [ ] New constructs counted; the ones the task and the next lesson do
+      not need are out. The likely wrong attempts were tried in the
+      browser, and none fails without the learner learning why.
 - [ ] The task has one goal, needs only what the demos showed, and uses
       names no demo defines. The starter fails; every reasonable solution
       passes and is in `SOLUTIONS`.
