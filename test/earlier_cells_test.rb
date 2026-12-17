@@ -41,7 +41,7 @@ class EarlierCellsTest < Minitest::Test
   def test_the_exercise_is_left_out_while_it_holds_its_starter
     assert_equal [1, 3, 4], before(6)
     assert_equal [1, 3, 4], before(6, {}, { 5 => "\n  # your code\n\n" }), "blank lines and indentation are no change"
-    assert_equal [1, 3, 4, 5], before(6, {}, { 5 => "# your code\nshout = \"CHUNKY\"" }), "the learner's code runs"
+    assert_equal [1, 3, 4, 5], before(6, {}, { 5 => "# your code\nword = \"CHUNKY\"" }), "the learner's code runs"
   end
 
   def test_a_cell_that_fails_on_purpose_is_left_out_until_it_is_edited

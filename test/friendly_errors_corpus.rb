@@ -73,8 +73,8 @@ module FriendlyErrors
     { id: "de-string-plus-int", lesson: "variablen", lang: "de", code: %(name = "Kaz"\nalter = 7\nputs "Ich bin " + alter + " Jahre alt"), expect: :str_plus },
     { id: "used-before-assigned", lesson: "variablen", code: %(puts name\nname = "Kaz"), expect: :name_lower },
     # ---- 4 strings
-    { id: "interpolation-unclosed", lesson: "strings", code: %(favorite_food = "Chunky Bacon"\n"I love \#{favorite_food!"), expect: :syn_interpolation },
-    { id: "interpolation-typo", lesson: "strings", code: %(favorite_food = "Chunky Bacon"\n"I love \#{favorite_fod}!"), expect: :name_lower },
+    { id: "interpolation-unclosed", lesson: "strings", code: %(favorite_food = "Chunky Bacon"\n"On the menu: \#{favorite_food!"), expect: :syn_interpolation },
+    { id: "interpolation-typo", lesson: "strings", code: %(favorite_food = "Chunky Bacon"\n"On the menu: \#{favorite_fod}!"), expect: :name_lower },
     # ---- 5 wenn
     { id: "if-missing-end", lesson: "wenn", code: %(number = 7\nif number > 5\n  "big"\nelse\n  "small"), expect: :syn_missing_end },
     { id: "if-python-colon", lesson: "wenn", code: %(number = 7\nif number > 5:\n  "big"\nelse:\n  "small"\nend), expect: :syn_python_colon },
@@ -110,16 +110,16 @@ module FriendlyErrors
     { id: "recursion-no-base", lesson: "methoden", code: %(def countdown(n)\n  puts n\n  countdown(n - 1)\nend\n\ncountdown(3)), expect: :stack },
     { id: "extra-end", lesson: "methoden", code: %(def square(number)\n  number * number\nend\nend), expect: :syn_extra_end },
     # ---- 11 klassen
-    { id: "class-lowercase", lesson: "klassen", code: %(class fox\n  def shout\n    "Chunky Bacon!"\n  end\nend), expect: :syn_class_name },
-    { id: "class-def-missing-end", lesson: "klassen", code: %(class Fox\n  def initialize(name)\n    @name = name\n  end\n\n  def shout\n    "Chunky Bacon!"\nend\n\nFox.new("Kaz").shout), expect: :syn_missing_end },
+    { id: "class-lowercase", lesson: "klassen", code: %(class fox\n  def speak\n    "Chunky Bacon!"\n  end\nend), expect: :syn_class_name },
+    { id: "class-def-missing-end", lesson: "klassen", code: %(class Fox\n  def initialize(name)\n    @name = name\n  end\n\n  def speak\n    "Chunky Bacon!"\nend\n\nFox.new("Kaz").speak), expect: :syn_missing_end },
     { id: "no-attr-reader", lesson: "klassen", code: %(class Fox\n  def initialize(name)\n    @name = name\n  end\nend\n\nf = Fox.new("Kaz")\nf.name), expect: :attr_missing },
-    { id: "ivar-typo", lesson: "klassen", code: %(class Fox\n  def initialize(name)\n    @name = name\n  end\n\n  def shout\n    @nmae.upcase + "!"\n  end\nend\n\nFox.new("Kaz").shout), expect: :nil_receiver },
+    { id: "ivar-typo", lesson: "klassen", code: %(class Fox\n  def initialize(name)\n    @name = name\n  end\n\n  def speak\n    @nmae.upcase + "!"\n  end\nend\n\nFox.new("Kaz").speak), expect: :nil_receiver },
     { id: "new-without-name", lesson: "klassen", code: %(class Fox\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\nend\n\nFox.new), expect: :arity },
     { id: "class-name-typo", lesson: "klassen", setup: %(class Fox\n  def initialize(name) = @name = name\nend), code: %(Fxo.new("Kaz")), expect: :constant },
-    { id: "de-class-in-other-cell", lesson: "klassen", lang: "de", code: %(f = Fuchs.new("Kaz")\nf.ruf), expect: :constant,
+    { id: "de-class-in-other-cell", lesson: "klassen", lang: "de", code: %(f = Fuchs.new("Kaz")\nf.sprich), expect: :constant,
       text: /no class or constant `Fuchs`/, not_text: /meant as text\?/ },
     # ---- 12 module
-    { id: "module-missing-end", lesson: "module", code: %(module Loud\n  def shout\n    "CHUNKY BACON!"\n  end\n\nclass Badger\n  include Loud\nend), expect: :syn_missing_end },
+    { id: "module-missing-end", lesson: "module", code: %(module Polite\n  def thanks\n    "Thank you!"\n  end\n\nclass Badger\n  include Polite\nend), expect: :syn_missing_end },
     # ---- 38 tl-collections
     { id: "array-of-hashes-key", lesson: "tl-collections", setup: %(entries = [\n  { project: "ProjectX", hours: 3.5 },\n  { project: "Intern",   hours: 2.0 }\n]), code: %(entries[:project]), expect: :array_key },
     { id: "sum-into-empty-hash", lesson: "tl-collections", setup: %(entries = [\n  { project: "ProjectX", hours: 3.5 },\n  { project: "Intern",   hours: 2.0 }\n]), code: %(hours = {}\nentries.each { |e| hours[e[:project]] += e[:hours] }\nhours), expect: :nil_receiver },

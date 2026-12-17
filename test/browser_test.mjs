@@ -400,7 +400,7 @@ check('module namespace demo works', (await page.textContent('#cell-out-4')).inc
 await page.click('.run-cell[data-idx="6"]');
 await page.waitForTimeout(600);
 check('mixin demo works', (await page.textContent('#cell-out-6')).includes('Hallo, ich bin Isi!'));
-await setExercise('module Laut\n  def ruf\n    "CHUNKY BACON!"\n  end\nend\n\nclass Dachs\n  include Laut\nend\n\nDachs.new.ruf');
+await setExercise('module Hoeflich\n  def danke\n    "Vielen Dank!"\n  end\nend\n\nclass Dachs\n  include Hoeflich\nend\n\nDachs.new.danke');
 await runExercise();
 check('modules exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 
@@ -1547,7 +1547,7 @@ await runExercise();
 await page.waitForFunction(i => document.querySelector(`#cell-out-${i} .friendly-error`), await exerciseIdx(), { timeout: 5000 }).catch(() => {});
 friendly = await friendlyBox();
 check('the explanation speaks English', friendly && friendly.lang === 'en' && friendly.title === 'Ruby multiplies with *');
-await setExercise('class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def shout\n    "Chunky Bacon!"\n  end\nend\nFox.new("Kaz").shout');
+await setExercise('class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    "Chunky Bacon!"\n  end\nend\nFox.new("Kaz").speak');
 await runExercise();
 check('class lesson passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 check('class lesson shows => "Chunky Bacon!"', (await exerciseOut()).includes('=> "Chunky Bacon!"'));
@@ -1558,7 +1558,7 @@ await page.waitForTimeout(300);
 check('Japanese subtitle', (await page.textContent('#siteSubtitle')).includes('ノートブック'));
 check('Japanese sets <html lang>', (await page.getAttribute('html', 'lang')) === 'ja');
 check('Japanese run button', (await page.textContent('.run-cell')).includes('実行'));
-await setExercise('class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def shout\n    "Chunky Bacon!"\n  end\nend\nFox.new("Kaz").shout');
+await setExercise('class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    "Chunky Bacon!"\n  end\nend\nFox.new("Kaz").speak');
 await runExercise();
 check('class lesson passes in Japanese', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 await setExercise('6 x 7');

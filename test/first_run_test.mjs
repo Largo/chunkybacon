@@ -241,10 +241,10 @@ const hintButton = async page => page.textContent(`.hint-cell[data-idx="${await 
               ['puts 3 * 17', ['51 is the whole bill']]],
     variablen: [['name = "Kaz"\nage = "7"', ['age is in quotes', 'without quotes']],
                 ['name = "Kaz"', ['One of the two variables is still missing']]],
-    strings: [['favorite_food = "Chunky Bacon"\nputs "I love " + favorite_food.upcase + "!"', ['The sentence is right', 'with #{}', 'join pieces with +']],
-              ['favorite_food = "Chunky Bacon"\nputs \'I love #{favorite_food.upcase}!\'', ['was not replaced', 'only inside double quotes']],
-              ['favorite_food = "CHUNKY BACON"\nputs "I love #{favorite_food}!"', ['the capitals were typed in', 'upcase']],
-              ['favorite_food = "Chunky Bacon"\nputs "I love #{favorite_food}!"', ['wants the food in capitals']]],
+    strings: [['favorite_food = "Chunky Bacon"\nputs "On the menu: " + favorite_food.upcase + "!"', ['The sentence is right', 'with #{}', 'join pieces with +']],
+              ['favorite_food = "Chunky Bacon"\nputs \'On the menu: #{favorite_food.upcase}!\'', ['was not replaced', 'only inside double quotes']],
+              ['favorite_food = "CHUNKY BACON"\nputs "On the menu: #{favorite_food}!"', ['the capitals were typed in', 'upcase']],
+              ['favorite_food = "Chunky Bacon"\nputs "On the menu: #{favorite_food}!"', ['wants the food in capitals']]],
     wenn: [['number = 7\nif number > 10\n  "big"\n# elsif number > 5\n  "medium"\nelse\n  "small"\nend', ['still starts with #', 'Take the # away']],
            ['number = 7\nif number > 10\n  "big"\nelseif number > 5\n  "medium"\nelse\n  "small"\nend', ["Ruby's word is elsif", 'no e after the s']],
            ['number = 7\nif number > 10\n  "big"\nelsif number > 100\n  "huge"\nelse\n  "medium"\nend', ['One of the three answers is gone']],
@@ -293,7 +293,7 @@ const hintButton = async page => page.textContent(`.hint-cell[data-idx="${await 
     ['de-DE', 'hallo', 'puts "Hallo Welt"', ['Die Zelle zeigt Hallo Welt', 'genau Hallo, Welt!']],
     ['de-DE', 'wenn', 'zahl = 7\nif zahl > 10\n  "gross"\n# elsif zahl > 5\n  "mittel"\nelse\n  "klein"\nend', ['beginnt noch mit #']],
     ['ja-JP', 'rechnen', '3 * 17 / 4', ['=> 12', '整数のまま']],
-    ['fr-FR', 'strings', 'favorite_food = "Chunky Bacon"\nputs "I love " + favorite_food.upcase + "!"', ['La phrase est juste', 'avec #{}']],
+    ['fr-FR', 'strings', 'favorite_food = "Chunky Bacon"\nputs "On the menu: " + favorite_food.upcase + "!"', ['La phrase est juste', 'avec #{}']],
     ['it-IT', 'schleifen', Array(5).fill('puts "Chunky Bacon!"').join('\n'), ['Cinque volte', 'un ciclo']]]) {
     const other = await browser.newContext({ locale });
     const page = await open(other, '#' + id);

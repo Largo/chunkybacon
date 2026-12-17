@@ -3595,7 +3595,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "tier = \"Fuchs\"\n\"Der #{tier} ruft!\""
+            "code": "tier = \"Fuchs\"\n\"Der #{tier} bestellt Bacon.\""
           },
           {
             "t": "h",
@@ -3611,7 +3611,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts \"Der #{tier} ruft!\"\nputs 'Der #{tier} ruft!'"
+            "code": "puts \"Der #{tier} bestellt Bacon.\"\nputs 'Der #{tier} bestellt Bacon.'"
           },
           {
             "t": "h",
@@ -3639,24 +3639,24 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>c</code>: Ruby zählt ab 0, das erste Zeichen hat also die Nummer 0. Negative Zahlen zählen von hinten: <code>[-1]</code> ist das letzte Zeichen. <code>[0, 6]</code> heisst „ab Stelle 0, sechs Zeichen“.</p><p>Zum Ausprobieren in der Zelle oben: <code>downcase</code> macht Kleinbuchstaben, und <code>gsub</code> ersetzt <em>alle</em> Vorkommen, <code>sub</code> nur das erste. Wie du die übrigen Methoden in Rubys Dokumentation findest, zeigt Lektion {{nr:doku}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Literale (Schreibweisen)</a></div><div class='task'><strong>Aufgabe:</strong> In der Zelle unten ist die Variable <code>lieblingsessen</code> vorbereitet. Bring die Zelle dazu, den Satz <code>Ich mag CHUNKY BACON!</code> zu zeigen. Setz die Variable mit <code>#{}</code> in einen String, und lass eine der Methoden von oben sie laut machen.</div>"
+            "html": "<p><code>c</code>: Ruby zählt ab 0, das erste Zeichen hat also die Nummer 0. Negative Zahlen zählen von hinten: <code>[-1]</code> ist das letzte Zeichen. <code>[0, 6]</code> heisst „ab Stelle 0, sechs Zeichen“.</p><p>Zum Ausprobieren in der Zelle oben: <code>downcase</code> macht Kleinbuchstaben, und <code>gsub</code> ersetzt <em>alle</em> Vorkommen, <code>sub</code> nur das erste. Wie du die übrigen Methoden in Rubys Dokumentation findest, zeigt Lektion {{nr:doku}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Literale (Schreibweisen)</a></div><div class='task'><strong>Aufgabe:</strong> In der Zelle unten ist die Variable <code>lieblingsessen</code> vorbereitet. Bring die Zelle dazu, den Satz <code>Heute im Angebot: CHUNKY BACON!</code> zu zeigen. Setz die Variable mit <code>#{}</code> in einen String, und lass eine der Methoden von oben das Gericht in Grossbuchstaben setzen, wie auf einer Menütafel.</div>"
           },
           {
             "t": "x",
-            "code": "lieblingsessen = \"Chunky Bacon\"\n# \"Ich mag ...!\"\n",
+            "code": "lieblingsessen = \"Chunky Bacon\"\n# \"Heute im Angebot: ...!\"\n",
             "hints": [
               "Beginne mit einem String in doppelten Anführungszeichen und setz <code>lieblingsessen</code> per <code>#{}</code> hinein – um die Grossbuchstaben kümmert sich eine der String-Methoden von oben. In einfachen Anführungszeichen lässt Ruby <code>#{}</code> stehen, wie es ist."
             ],
-            "check": "(output.include?(\"Ich mag CHUNKY BACON!\") || result == \"Ich mag CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
-            "hint": "Methoden funktionieren auch innerhalb von <code>#{}</code>: <code>\"Ich mag #{lieblingsessen.upcase}!\"</code> – mit doppelten Anführungszeichen. Hast du die Teile mit <code>+</code> verbunden? Die Ausgabe stimmt – diese Aufgabe möchte aber <code>#{}</code> in einem einzigen String.",
-            "solution": "lieblingsessen = \"Chunky Bacon\"\nputs \"Ich mag #{lieblingsessen.upcase}!\"",
+            "check": "(output.include?(\"Heute im Angebot: CHUNKY BACON!\") || result == \"Heute im Angebot: CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "Methoden funktionieren auch innerhalb von <code>#{}</code>: <code>\"Heute im Angebot: #{lieblingsessen.upcase}!\"</code> – mit doppelten Anführungszeichen. Hast du die Teile mit <code>+</code> verbunden? Die Ausgabe stimmt – diese Aufgabe möchte aber <code>#{}</code> in einem einzigen String.",
+            "solution": "lieblingsessen = \"Chunky Bacon\"\nputs \"Heute im Angebot: #{lieblingsessen.upcase}!\"",
             "feedback": [
               {
-                "if": "(output + result.to_s).include?(\"Ich mag CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "if": "(output + result.to_s).include?(\"Heute im Angebot: CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
                 "say": "Der Satz stimmt. Eines fehlt: Die Aufgabe möchte, dass du die Variable mit <code>#{}</code> in einen einzigen String setzt, statt Teile mit <code>+</code> zu verbinden oder die Wörter einzutippen."
               },
               {
-                "if": "(output + result.to_s).include?(\"Ich mag CHUNKY BACON!\")",
+                "if": "(output + result.to_s).include?(\"Heute im Angebot: CHUNKY BACON!\")",
                 "say": "Der Satz stimmt, aber die Grossbuchstaben sind eingetippt. Lass eine Methode sie machen: Ruf <code>upcase</code> an der Variable auf, innerhalb von <code>#{}</code>."
               },
               {
@@ -3664,12 +3664,12 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "Die Zelle zeigt %{shown}: Das <code>#{}</code> wurde nicht ersetzt. Das macht Ruby nur in doppelten Anführungszeichen."
               },
               {
-                "if": "(output + result.to_s).include?(\"Ich mag Chunky Bacon!\")",
+                "if": "(output + result.to_s).include?(\"Heute im Angebot: Chunky Bacon!\")",
                 "say": "Fast: Die Zelle zeigt %{shown}. Die Aufgabe möchte das Essen in Grossbuchstaben – eine der String-Methoden von oben macht das."
               },
               {
                 "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
-                "say": "Fast: Die Zelle zeigt %{shown}; die Aufgabe möchte genau <code>Ich mag CHUNKY BACON!</code> Vergleich die beiden Zeichen für Zeichen."
+                "say": "Fast: Die Zelle zeigt %{shown}; die Aufgabe möchte genau <code>Heute im Angebot: CHUNKY BACON!</code> Vergleich die beiden Zeichen für Zeichen."
               }
             ]
           },
@@ -3700,7 +3700,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} shouts!\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
           },
           {
             "t": "h",
@@ -3716,7 +3716,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts \"The #{animal} shouts!\"\nputs 'The #{animal} shouts!'"
+            "code": "puts \"The #{animal} orders bacon.\"\nputs 'The #{animal} orders bacon.'"
           },
           {
             "t": "h",
@@ -3744,24 +3744,24 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>c</code>: Ruby counts from 0, so the first character has the number 0. Negative numbers count from the end: <code>[-1]</code> is the last character. <code>[0, 6]</code> means “from position 0, six characters”.</p><p>More to try in the cell above: <code>downcase</code> makes lower case, and <code>gsub</code> replaces <em>every</em> occurrence, <code>sub</code> only the first. Lesson {{nr:doku}} shows how to find the other methods in Ruby's documentation.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Literals (how to write values)</a></div><div class='task'><strong>Task:</strong> The variable <code>favorite_food</code> is ready in the cell below. Make the cell show the sentence <code>I love CHUNKY BACON!</code> Put the variable into a string with <code>#{}</code>, and let one of the methods above make it loud.</div>"
+            "html": "<p><code>c</code>: Ruby counts from 0, so the first character has the number 0. Negative numbers count from the end: <code>[-1]</code> is the last character. <code>[0, 6]</code> means “from position 0, six characters”.</p><p>More to try in the cell above: <code>downcase</code> makes lower case, and <code>gsub</code> replaces <em>every</em> occurrence, <code>sub</code> only the first. Lesson {{nr:doku}} shows how to find the other methods in Ruby's documentation.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Literals (how to write values)</a></div><div class='task'><strong>Task:</strong> The variable <code>favorite_food</code> is ready in the cell below. Make the cell show the sentence <code>On the menu: CHUNKY BACON!</code> Put the variable into a string with <code>#{}</code>, and let one of the methods above put the dish in capitals, the way a menu board does.</div>"
           },
           {
             "t": "x",
-            "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
+            "code": "favorite_food = \"Chunky Bacon\"\n# \"On the menu: ...!\"\n",
             "hints": [
               "Start with a string in double quotes and drop <code>favorite_food</code> into it with <code>#{}</code> – one of the string methods from above handles the capitals. In single quotes Ruby leaves <code>#{}</code> as it is."
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
-            "hint": "Methods work inside <code>#{}</code> too: <code>\"I love #{favorite_food.upcase}!\"</code> – with double quotes. If you joined the pieces with <code>+</code>: the output is right – this task asks for <code>#{}</code> inside one string.",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "check": "(output.include?(\"On the menu: CHUNKY BACON!\") || result == \"On the menu: CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "Methods work inside <code>#{}</code> too: <code>\"On the menu: #{favorite_food.upcase}!\"</code> – with double quotes. If you joined the pieces with <code>+</code>: the output is right – this task asks for <code>#{}</code> inside one string.",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"On the menu: #{favorite_food.upcase}!\"",
             "feedback": [
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
                 "say": "The sentence is right. One thing is missing: the task asks you to put the variable into one string with <code>#{}</code>, not to join pieces with <code>+</code> or type the words in."
               },
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\")",
                 "say": "The sentence is right, but the capitals were typed in. Let a method make them: call <code>upcase</code> on the variable, inside the <code>#{}</code>."
               },
               {
@@ -3769,12 +3769,12 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "The cell shows %{shown}: the <code>#{}</code> was not replaced. Ruby does that only inside double quotes."
               },
               {
-                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: Chunky Bacon!\")",
                 "say": "Nearly: the cell shows %{shown}. The task wants the food in capitals – one of the string methods above does that."
               },
               {
                 "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
-                "say": "Nearly: the cell shows %{shown}; the task asks for exactly <code>I love CHUNKY BACON!</code> Compare the two letter by letter."
+                "say": "Nearly: the cell shows %{shown}; the task asks for exactly <code>On the menu: CHUNKY BACON!</code> Compare the two letter by letter."
               }
             ]
           },
@@ -3805,7 +3805,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} shouts!\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
           },
           {
             "t": "h",
@@ -3821,7 +3821,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts \"The #{animal} shouts!\"\nputs 'The #{animal} shouts!'"
+            "code": "puts \"The #{animal} orders bacon.\"\nputs 'The #{animal} orders bacon.'"
           },
           {
             "t": "h",
@@ -3849,24 +3849,24 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>c</code>です。Rubyは0から数えるので、最初の文字は0番目です。マイナスの数は後ろから数えます。<code>[-1]</code>は最後の文字です。<code>[0, 6]</code>は「0番目から6文字」という意味です。</p><p>上のセルで、ほかのメソッドも試してみてください。<code>downcase</code>は小文字にします。<code>gsub</code>は<em>すべて</em>を置き換え、<code>sub</code>は最初の1つだけを置き換えます。そのほかのメソッドをRubyのドキュメントで探す方法は、レッスン{{nr:doku}}で紹介します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/String.html' target='_blank'>String</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fliteral.html' target='_blank'>リテラル（値の書き方）</a></div><div class='task'><strong>課題：</strong>下のセルに変数<code>favorite_food</code>を用意しました。セルに<code>I love CHUNKY BACON!</code>という文が表示されるようにしましょう。変数は<code>#{}</code>で文字列の中に入れ、上で紹介したメソッドの1つで大文字にします。</div>"
+            "html": "<p><code>c</code>です。Rubyは0から数えるので、最初の文字は0番目です。マイナスの数は後ろから数えます。<code>[-1]</code>は最後の文字です。<code>[0, 6]</code>は「0番目から6文字」という意味です。</p><p>上のセルで、ほかのメソッドも試してみてください。<code>downcase</code>は小文字にします。<code>gsub</code>は<em>すべて</em>を置き換え、<code>sub</code>は最初の1つだけを置き換えます。そのほかのメソッドをRubyのドキュメントで探す方法は、レッスン{{nr:doku}}で紹介します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/String.html' target='_blank'>String</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fliteral.html' target='_blank'>リテラル（値の書き方）</a></div><div class='task'><strong>課題：</strong>下のセルに変数<code>favorite_food</code>を用意しました。セルに<code>On the menu: CHUNKY BACON!</code>という文が表示されるようにしましょう。変数は<code>#{}</code>で文字列の中に入れ、上で紹介したメソッドの1つで、お店のメニューボードのように料理の名前を大文字にします。</div>"
           },
           {
             "t": "x",
-            "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
+            "code": "favorite_food = \"Chunky Bacon\"\n# \"On the menu: ...!\"\n",
             "hints": [
               "ダブルクォートの文字列を作って、<code>#{}</code>で<code>favorite_food</code>を入れてみて。大文字にするのは、上で出てきた文字列メソッドの出番だよ。シングルクォートだと、<code>#{}</code>はそのまま表示されるよ。"
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
-            "hint": "<code>#{}</code>の中でもメソッドは使えるよ：<code>\"I love #{favorite_food.upcase}!\"</code>。ダブルクォートを使ってね。<code>+</code>でつないだ場合も、出力は合っているよ。ただ、この課題では1つの文字列の中で<code>#{}</code>を使ってね。",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "check": "(output.include?(\"On the menu: CHUNKY BACON!\") || result == \"On the menu: CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "<code>#{}</code>の中でもメソッドは使えるよ：<code>\"On the menu: #{favorite_food.upcase}!\"</code>。ダブルクォートを使ってね。<code>+</code>でつないだ場合も、出力は合っているよ。ただ、この課題では1つの文字列の中で<code>#{}</code>を使ってね。",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"On the menu: #{favorite_food.upcase}!\"",
             "feedback": [
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
                 "say": "文は合っているよ。足りないのは1つだけ。課題は、<code>+</code>でつないだり文字をそのまま打ったりせずに、<code>#{}</code>で変数を1つの文字列に入れることなんだ。"
               },
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\")",
                 "say": "文は合っているけど、大文字は手で打ったものだね。メソッドに任せよう。<code>#{}</code>の中で、変数に<code>upcase</code>を呼んでみて。"
               },
               {
@@ -3874,12 +3874,12 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "セルには%{shown}と出ているね。<code>#{}</code>がそのまま残っているよ。Rubyが置きかえるのは、ダブルクォートの中だけなんだ。"
               },
               {
-                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: Chunky Bacon!\")",
                 "say": "おしい！セルには%{shown}と出ているよ。課題では食べ物の名前が大文字なんだ。上で見た文字列のメソッドのどれかが、それをしてくれるよ。"
               },
               {
                 "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
-                "say": "おしい！セルには%{shown}と出ているよ。課題は<code>I love CHUNKY BACON!</code>とぴったり同じ文なんだ。1文字ずつ見くらべてみてね。"
+                "say": "おしい！セルには%{shown}と出ているよ。課題は<code>On the menu: CHUNKY BACON!</code>とぴったり同じ文なんだ。1文字ずつ見くらべてみてね。"
               }
             ]
           },
@@ -3910,7 +3910,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} shouts!\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
           },
           {
             "t": "h",
@@ -3926,7 +3926,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts \"The #{animal} shouts!\"\nputs 'The #{animal} shouts!'"
+            "code": "puts \"The #{animal} orders bacon.\"\nputs 'The #{animal} orders bacon.'"
           },
           {
             "t": "h",
@@ -3954,24 +3954,24 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>c</code> : Ruby compte à partir de 0, le premier caractère porte donc le numéro 0. Les nombres négatifs comptent depuis la fin : <code>[-1]</code> est le dernier caractère. <code>[0, 6]</code> signifie « à partir de la position 0, six caractères ».</p><p>À essayer dans la cellule ci-dessus : <code>downcase</code> met en minuscules, et <code>gsub</code> remplace <em>toutes</em> les occurrences, <code>sub</code> seulement la première. La leçon {{nr:doku}} montre comment trouver les autres méthodes dans la documentation de Ruby.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Littéraux (comment écrire des valeurs)</a></div><div class='task'><strong>Exercice :</strong> La variable <code>favorite_food</code> est prête dans la cellule ci-dessous. Faites afficher à la cellule la phrase <code>I love CHUNKY BACON!</code> Placez la variable dans une chaîne avec <code>#{}</code>, et laissez l’une des méthodes ci-dessus la faire crier.</div>"
+            "html": "<p><code>c</code> : Ruby compte à partir de 0, le premier caractère porte donc le numéro 0. Les nombres négatifs comptent depuis la fin : <code>[-1]</code> est le dernier caractère. <code>[0, 6]</code> signifie « à partir de la position 0, six caractères ».</p><p>À essayer dans la cellule ci-dessus : <code>downcase</code> met en minuscules, et <code>gsub</code> remplace <em>toutes</em> les occurrences, <code>sub</code> seulement la première. La leçon {{nr:doku}} montre comment trouver les autres méthodes dans la documentation de Ruby.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Littéraux (comment écrire des valeurs)</a></div><div class='task'><strong>Exercice :</strong> La variable <code>favorite_food</code> est prête dans la cellule ci-dessous. Faites afficher à la cellule la phrase <code>On the menu: CHUNKY BACON!</code> Placez la variable dans une chaîne avec <code>#{}</code>, et laissez l’une des méthodes ci-dessus mettre le plat en majuscules, comme sur une ardoise de restaurant.</div>"
           },
           {
             "t": "x",
-            "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
+            "code": "favorite_food = \"Chunky Bacon\"\n# \"On the menu: ...!\"\n",
             "hints": [
               "Commencez par une chaîne entre guillemets doubles et glissez-y <code>favorite_food</code> avec <code>#{}</code> – l’une des méthodes de chaîne vues plus haut s’occupe des majuscules. Entre guillemets simples, Ruby laisse <code>#{}</code> tel quel."
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
-            "hint": "Les méthodes fonctionnent aussi à l’intérieur de <code>#{}</code> : <code>\"I love #{favorite_food.upcase}!\"</code> – avec des guillemets doubles. Si vous avez assemblé les morceaux avec <code>+</code> : le résultat est bon, mais cet exercice demande <code>#{}</code> dans une seule chaîne.",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "check": "(output.include?(\"On the menu: CHUNKY BACON!\") || result == \"On the menu: CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "Les méthodes fonctionnent aussi à l’intérieur de <code>#{}</code> : <code>\"On the menu: #{favorite_food.upcase}!\"</code> – avec des guillemets doubles. Si vous avez assemblé les morceaux avec <code>+</code> : le résultat est bon, mais cet exercice demande <code>#{}</code> dans une seule chaîne.",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"On the menu: #{favorite_food.upcase}!\"",
             "feedback": [
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
                 "say": "La phrase est juste. Il manque une chose : l’exercice demande de placer la variable dans une seule chaîne avec <code>#{}</code>, au lieu d’assembler des morceaux avec <code>+</code> ou de taper les mots."
               },
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\")",
                 "say": "La phrase est juste, mais les majuscules ont été tapées. Laissez une méthode les faire : appelez <code>upcase</code> sur la variable, à l’intérieur de <code>#{}</code>."
               },
               {
@@ -3979,12 +3979,12 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "La cellule affiche %{shown} : le <code>#{}</code> n’a pas été remplacé. Ruby ne le fait qu’entre guillemets doubles."
               },
               {
-                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: Chunky Bacon!\")",
                 "say": "Presque : la cellule affiche %{shown}. L’exercice veut le plat en majuscules – l’une des méthodes de chaîne vues plus haut s’en charge."
               },
               {
                 "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
-                "say": "Presque : la cellule affiche %{shown} ; l’exercice demande exactement <code>I love CHUNKY BACON!</code> Comparez les deux lettre par lettre."
+                "say": "Presque : la cellule affiche %{shown} ; l’exercice demande exactement <code>On the menu: CHUNKY BACON!</code> Comparez les deux lettre par lettre."
               }
             ]
           },
@@ -4015,7 +4015,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} shouts!\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
           },
           {
             "t": "h",
@@ -4031,7 +4031,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "puts \"The #{animal} shouts!\"\nputs 'The #{animal} shouts!'"
+            "code": "puts \"The #{animal} orders bacon.\"\nputs 'The #{animal} orders bacon.'"
           },
           {
             "t": "h",
@@ -4059,24 +4059,24 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>c</code>: Ruby conta da 0, quindi il primo carattere ha il numero 0. I numeri negativi contano dalla fine: <code>[-1]</code> è l'ultimo carattere. <code>[0, 6]</code> significa “dalla posizione 0, sei caratteri”.</p><p>Da provare nella cella qui sopra: <code>downcase</code> mette in minuscolo, e <code>gsub</code> sostituisce <em>ogni</em> occorrenza, <code>sub</code> solo la prima. La lezione {{nr:doku}} ti mostra come trovare gli altri metodi nella documentazione di Ruby.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Letterali (come si scrivono i valori)</a></div><div class='task'><strong>Esercizio:</strong> Nella cella qui sotto è già pronta la variabile <code>favorite_food</code>. Fai in modo che la cella mostri la frase <code>I love CHUNKY BACON!</code> Metti la variabile in una stringa con <code>#{}</code>, e lascia che uno dei metodi visti sopra la faccia “urlare”.</div>"
+            "html": "<p><code>c</code>: Ruby conta da 0, quindi il primo carattere ha il numero 0. I numeri negativi contano dalla fine: <code>[-1]</code> è l'ultimo carattere. <code>[0, 6]</code> significa “dalla posizione 0, sei caratteri”.</p><p>Da provare nella cella qui sopra: <code>downcase</code> mette in minuscolo, e <code>gsub</code> sostituisce <em>ogni</em> occorrenza, <code>sub</code> solo la prima. La lezione {{nr:doku}} ti mostra come trovare gli altri metodi nella documentazione di Ruby.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html' target='_blank'>String</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html' target='_blank'>Letterali (come si scrivono i valori)</a></div><div class='task'><strong>Esercizio:</strong> Nella cella qui sotto è già pronta la variabile <code>favorite_food</code>. Fai in modo che la cella mostri la frase <code>On the menu: CHUNKY BACON!</code> Metti la variabile in una stringa con <code>#{}</code>, e lascia che uno dei metodi visti sopra metta il piatto in maiuscolo, come sulla lavagna di un ristorante.</div>"
           },
           {
             "t": "x",
-            "code": "favorite_food = \"Chunky Bacon\"\n# \"I love ...!\"\n",
+            "code": "favorite_food = \"Chunky Bacon\"\n# \"On the menu: ...!\"\n",
             "hints": [
               "Comincia con una stringa tra virgolette doppie e inseriscici <code>favorite_food</code> con <code>#{}</code>; alle maiuscole ci pensa uno dei metodi per stringhe visti sopra. Tra virgolette singole Ruby lascia <code>#{}</code> così com'è."
             ],
-            "check": "(output.include?(\"I love CHUNKY BACON!\") || result == \"I love CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
-            "hint": "I metodi funzionano anche dentro <code>#{}</code>: <code>\"I love #{favorite_food.upcase}!\"</code>, con le virgolette doppie. Se hai unito i pezzi con <code>+</code>: l'output è giusto, ma questo esercizio chiede <code>#{}</code> dentro un'unica stringa.",
-            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"I love #{favorite_food.upcase}!\"",
+            "check": "(output.include?(\"On the menu: CHUNKY BACON!\") || result == \"On the menu: CHUNKY BACON!\") && ->(src) { src.include?('#{') && src.include?(\"upcase\") }.call(code.gsub(/#(?!\\{).*/, \"\"))",
+            "hint": "I metodi funzionano anche dentro <code>#{}</code>: <code>\"On the menu: #{favorite_food.upcase}!\"</code>, con le virgolette doppie. Se hai unito i pezzi con <code>+</code>: l'output è giusto, ma questo esercizio chiede <code>#{}</code> dentro un'unica stringa.",
+            "solution": "favorite_food = \"Chunky Bacon\"\nputs \"On the menu: #{favorite_food.upcase}!\"",
             "feedback": [
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\") && !code.gsub(/#(?!\\{).*/, \"\").include?('#{')",
                 "say": "La frase è giusta. Manca una cosa: l'esercizio chiede di inserire la variabile in un'unica stringa con <code>#{}</code>, invece di unire i pezzi con <code>+</code> o di scrivere le parole a mano."
               },
               {
-                "if": "(output + result.to_s).include?(\"I love CHUNKY BACON!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: CHUNKY BACON!\")",
                 "say": "La frase è giusta, ma le maiuscole sono scritte a mano. Lasciale fare a un metodo: chiama <code>upcase</code> sulla variabile, dentro <code>#{}</code>."
               },
               {
@@ -4084,12 +4084,12 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "La cella mostra %{shown}: il <code>#{}</code> non è stato sostituito. Ruby lo fa solo tra virgolette doppie."
               },
               {
-                "if": "(output + result.to_s).include?(\"I love Chunky Bacon!\")",
+                "if": "(output + result.to_s).include?(\"On the menu: Chunky Bacon!\")",
                 "say": "Quasi: la cella mostra %{shown}. L'esercizio vuole il cibo in maiuscolo: ci pensa uno dei metodi per stringhe visti sopra."
               },
               {
                 "if": "(output + result.to_s).upcase.include?(\"CHUNKY BACON\")",
-                "say": "Quasi: la cella mostra %{shown}; l'esercizio chiede esattamente <code>I love CHUNKY BACON!</code> Confronta le due frasi lettera per lettera."
+                "say": "Quasi: la cella mostra %{shown}; l'esercizio chiede esattamente <code>On the menu: CHUNKY BACON!</code> Confronta le due frasi lettera per lettera."
               }
             ]
           },
@@ -4667,7 +4667,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Schleifen – Dinge wiederholen</h2><p>Im legendären Ruby-Buch von why rufen zwei Comic-Füchse immer wieder <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>„Chunky Bacon!“</em></a>. Ruby ruft gerne mit. Wie viele Zeilen erwartest du?</p>"
+            "html": "<h2>Schleifen – Dinge wiederholen</h2><p>Im legendären Ruby-Buch von why sagen zwei Comic-Füchse immer wieder <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>„Chunky Bacon!“</em></a>. Wiederholen kann Ruby auch. Wie viele Zeilen erwartest du?</p>"
           },
           {
             "t": "c",
@@ -4776,7 +4776,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Loops – repeating things</h2><p>In why's legendary Ruby book two cartoon foxes keep shouting <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>“Chunky Bacon!”</em></a>. Ruby can shout along. How many lines do you expect?</p>"
+            "html": "<h2>Loops – repeating things</h2><p>In why's legendary Ruby book two cartoon foxes keep repeating <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>“Chunky Bacon!”</em></a>. Ruby is good at repeating things, too. How many lines do you expect?</p>"
           },
           {
             "t": "c",
@@ -4885,7 +4885,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>ループ：同じことをくり返す</h2><p>whyが書いた伝説のRuby本では、2匹のマンガのキツネが<a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>「Chunky Bacon!」</em></a>とくり返し叫んでいます。Rubyにも叫んでもらいましょう。何行出ると思いますか？</p>"
+            "html": "<h2>ループ：同じことをくり返す</h2><p>whyが書いた伝説のRuby本では、2匹のマンガのキツネが<a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>「Chunky Bacon!」</em></a>とくり返し言っています。Rubyにもくり返してもらいましょう。何行出ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -4994,7 +4994,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Les boucles – répéter des choses</h2><p>Dans le légendaire livre Ruby de why, deux renards de bande dessinée ne cessent de crier <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>« Chunky Bacon! »</em></a>. Ruby peut crier avec eux. Combien de lignes attendez-vous ?</p>"
+            "html": "<h2>Les boucles – répéter des choses</h2><p>Dans le légendaire livre Ruby de why, deux renards de bande dessinée ne cessent de répéter <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>« Chunky Bacon! »</em></a>. Ruby sait répéter, lui aussi. Combien de lignes attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -5103,7 +5103,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Cicli: ripetere le cose</h2><p>Nel leggendario libro su Ruby di why, due volpi dei fumetti continuano a gridare <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>“Chunky Bacon!”</em></a>. Ruby può gridare con loro. Quante righe ti aspetti?</p>"
+            "html": "<h2>Cicli: ripetere le cose</h2><p>Nel leggendario libro su Ruby di why, due volpi dei fumetti continuano a ripetere <a href='https://chunkybacon.dev/glossary/chunky-bacon/' target='_blank'><em>“Chunky Bacon!”</em></a>. Anche Ruby sa ripetere. Quante righe ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -15308,7 +15308,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>„12 Streifen“ wird still zu 12, „Speck“ still zu 0 – manchmal praktisch, oft eine Lüge: Hat der Fuchs wirklich 0 Streifen gegessen, oder hat er sich vertippt? <code>Integer</code> nimmt nur Text, der ganz und gar eine Zahl ist. Alles andere meldet es laut:</p>"
+            "html": "<p>„12 Streifen“ wird still zu 12, „Speck“ still zu 0 – manchmal praktisch, oft eine Lüge: Hat der Fuchs wirklich 0 Streifen gegessen, oder hat er sich vertippt? <code>Integer</code> nimmt nur Text, der ganz und gar eine Zahl ist. Alles andere meldet es als Fehler:</p>"
           },
           {
             "t": "c",
@@ -15333,7 +15333,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fehler auslösen kannst du auch selbst, mit <code>raise</code>: die Fehlerklasse, ein Komma, deine Meldung. Das lohnt sich, wenn deine Methode mit einem Wert nichts anfangen kann – lieber sofort laut als später ein rätselhaftes Ergebnis. Chunkys Speckstand verkauft mindestens einen Streifen:</p>"
+            "html": "<p>Fehler auslösen kannst du auch selbst, mit <code>raise</code>: die Fehlerklasse, ein Komma, deine Meldung. Das lohnt sich, wenn deine Methode mit einem Wert nichts anfangen kann – lieber sofort ein klarer Fehler als später ein rätselhaftes Ergebnis. Chunkys Speckstand verkauft mindestens einen Streifen:</p>"
           },
           {
             "t": "c",
@@ -15409,7 +15409,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“12 strips” quietly becomes 12, “bacon” quietly becomes 0 – handy sometimes, often a lie: did the fox really eat 0 strips, or did it mistype? <code>Integer</code> only accepts text that is a number through and through. Anything else, it reports out loud:</p>"
+            "html": "<p>“12 strips” quietly becomes 12, “bacon” quietly becomes 0 – handy sometimes, often a lie: did the fox really eat 0 strips, or did it mistype? <code>Integer</code> only accepts text that is a number through and through. Anything else, it reports as an error:</p>"
           },
           {
             "t": "c",
@@ -15434,7 +15434,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>You can raise errors yourself, too, with <code>raise</code>: the error class, a comma, your message. That pays off when your method can't do anything with a value – better loud right away than a puzzling result later. Chunky's bacon stall sells at least one strip:</p>"
+            "html": "<p>You can raise errors yourself, too, with <code>raise</code>: the error class, a comma, your message. That pays off when your method can't do anything with a value – better a clear error right away than a puzzling result later. Chunky's bacon stall sells at least one strip:</p>"
           },
           {
             "t": "c",
@@ -15611,7 +15611,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>« 12 strips » devient discrètement 12, « bacon » devient discrètement 0 – pratique parfois, souvent un mensonge : le renard a-t-il vraiment mangé 0 tranche, ou a-t-il fait une faute de frappe ? <code>Integer</code> n’accepte qu’un texte qui est un nombre de bout en bout. Tout le reste, elle le signale haut et fort :</p>"
+            "html": "<p>« 12 strips » devient discrètement 12, « bacon » devient discrètement 0 – pratique parfois, souvent un mensonge : le renard a-t-il vraiment mangé 0 tranche, ou a-t-il fait une faute de frappe ? <code>Integer</code> n’accepte qu’un texte qui est un nombre de bout en bout. Tout le reste, elle le signale par une erreur :</p>"
           },
           {
             "t": "c",
@@ -15712,7 +15712,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“12 strips” diventa in silenzio 12, “bacon” diventa in silenzio 0: a volte comodo, spesso una bugia. La volpe ha davvero mangiato 0 strisce, o ha sbagliato a scrivere? <code>Integer</code> accetta solo un testo che sia un numero dall'inizio alla fine. Tutto il resto lo segnala ad alta voce:</p>"
+            "html": "<p>“12 strips” diventa in silenzio 12, “bacon” diventa in silenzio 0: a volte comodo, spesso una bugia. La volpe ha davvero mangiato 0 strisce, o ha sbagliato a scrivere? <code>Integer</code> accetta solo un testo che sia un numero dall'inizio alla fine. Tutto il resto lo segnala con un errore:</p>"
           },
           {
             "t": "c",
@@ -15737,7 +15737,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Puoi anche sollevare errori tu stesso, con <code>raise</code>: la classe dell'errore, una virgola, il tuo messaggio. Conviene quando il tuo metodo non sa che farsene di un valore: meglio protestare subito che un risultato misterioso più tardi. La bancarella del bacon di Chunky vende almeno una striscia:</p>"
+            "html": "<p>Puoi anche sollevare errori tu stesso, con <code>raise</code>: la classe dell'errore, una virgola, il tuo messaggio. Conviene quando il tuo metodo non sa che farsene di un valore: meglio un errore chiaro subito che un risultato misterioso più tardi. La bancarella del bacon di Chunky vende almeno una striscia:</p>"
           },
           {
             "t": "c",
@@ -21490,7 +21490,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "class Katze\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def ruf\n    \"Miau!\"\n  end\nend\n\nk = Katze.new(\"Mimi\")\nk.ruf"
+            "code": "class Katze\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sprich\n    \"Miau!\"\n  end\nend\n\nk = Katze.new(\"Mimi\")\nk.sprich"
           },
           {
             "t": "h",
@@ -21498,7 +21498,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "mimi = Katze.new(\"Mimi\")\nfelix = Katze.new(\"Felix\")\n[mimi.name, felix.name, felix.ruf]"
+            "code": "mimi = Katze.new(\"Mimi\")\nfelix = Katze.new(\"Felix\")\n[mimi.name, felix.name, felix.sprich]"
           },
           {
             "t": "h",
@@ -21530,17 +21530,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe nach dem Vorbild der Katze die Klasse <code>Fuchs</code>: mit <code>initialize(name)</code>, <code>attr_reader :name</code> und einer Methode <code>ruf</code>, die <code>\"Chunky Bacon!\"</code> zurückgibt.</div>"
+            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe nach dem Vorbild der Katze die Klasse <code>Fuchs</code>: mit <code>initialize(name)</code>, <code>attr_reader :name</code> und einer Methode <code>sprich</code>, die <code>\"Chunky Bacon!\"</code> zurückgibt.</div>"
           },
           {
             "t": "x",
             "code": "# class Fuchs\n#   ...\n# end\n",
             "hints": [
-              "Scroll zum Katzen-Beispiel hoch und bau es nach: <code>class Fuchs</code>, darin <code>attr_reader :name</code>, ein <code>initialize(name)</code>, das <code>@name</code> setzt, und <code>def ruf</code>."
+              "Scroll zum Katzen-Beispiel hoch und bau es nach: <code>class Fuchs</code>, darin <code>attr_reader :name</code>, ein <code>initialize(name)</code>, das <code>@name</code> setzt, und <code>def sprich</code>."
             ],
-            "check": "f = Fuchs.new(\"Kaz\"); f.name == \"Kaz\" && f.ruf == \"Chunky Bacon!\" && code.include?(\"class Fuchs\")",
-            "hint": "Übernimm das Katzen-Beispiel und pass es an: Klasse <code>Fuchs</code>, und <code>ruf</code> gibt genau <code>\"Chunky Bacon!\"</code> zurück.",
-            "solution": "class Fuchs\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def ruf\n    \"Chunky Bacon!\"\n  end\nend\nf = Fuchs.new(\"Kaz\")\nf.ruf"
+            "check": "f = Fuchs.new(\"Kaz\"); f.name == \"Kaz\" && f.sprich == \"Chunky Bacon!\" && code.include?(\"class Fuchs\")",
+            "hint": "Übernimm das Katzen-Beispiel und pass es an: Klasse <code>Fuchs</code>, und <code>sprich</code> gibt genau <code>\"Chunky Bacon!\"</code> zurück.",
+            "solution": "class Fuchs\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sprich\n    \"Chunky Bacon!\"\n  end\nend\nf = Fuchs.new(\"Kaz\")\nf.sprich"
           },
           {
             "t": "h",
@@ -21569,7 +21569,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def shout\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.shout"
+            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def speak\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.speak"
           },
           {
             "t": "h",
@@ -21577,7 +21577,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.shout]"
+            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.speak]"
           },
           {
             "t": "h",
@@ -21609,17 +21609,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Task:</strong> Following the cat example, write the class <code>Fox</code>: with <code>initialize(name)</code>, <code>attr_reader :name</code> and a method <code>shout</code> that returns <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Task:</strong> Following the cat example, write the class <code>Fox</code>: with <code>initialize(name)</code>, <code>attr_reader :name</code> and a method <code>speak</code> that returns <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "Scroll up to the cat example and mirror it: <code>class Fox</code>, inside it <code>attr_reader :name</code>, an <code>initialize(name)</code> that sets <code>@name</code>, and a <code>def shout</code>."
+              "Scroll up to the cat example and mirror it: <code>class Fox</code>, inside it <code>attr_reader :name</code>, an <code>initialize(name)</code> that sets <code>@name</code>, and a <code>def speak</code>."
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.shout == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "Copy the cat example and adapt it: class <code>Fox</code>, and <code>shout</code> returns exactly <code>\"Chunky Bacon!\"</code>.",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def shout\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.shout"
+            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
+            "hint": "Copy the cat example and adapt it: class <code>Fox</code>, and <code>speak</code> returns exactly <code>\"Chunky Bacon!\"</code>.",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
           },
           {
             "t": "h",
@@ -21648,7 +21648,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def shout\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.shout"
+            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def speak\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.speak"
           },
           {
             "t": "h",
@@ -21656,7 +21656,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.shout]"
+            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.speak]"
           },
           {
             "t": "h",
@@ -21688,17 +21688,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/attr_accessor.html' target='_blank'>attr_accessor</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Object.html' target='_blank'>Object</a></div><div class='task'><strong>課題：</strong>猫の例をお手本にして、クラス<code>Fox</code>を書きましょう。<code>initialize(name)</code>と<code>attr_reader :name</code>、そして<code>\"Chunky Bacon!\"</code>を返すメソッド<code>shout</code>を持たせてください。</div>"
+            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/attr_accessor.html' target='_blank'>attr_accessor</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Object.html' target='_blank'>Object</a></div><div class='task'><strong>課題：</strong>猫の例をお手本にして、クラス<code>Fox</code>を書きましょう。<code>initialize(name)</code>と<code>attr_reader :name</code>、そして<code>\"Chunky Bacon!\"</code>を返すメソッド<code>speak</code>を持たせてください。</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "上の猫の例まで戻って、まねして組んでみて。<code>class Fox</code>の中に<code>attr_reader :name</code>、<code>@name</code>をセットする<code>initialize(name)</code>、それと<code>def shout</code>だよ。"
+              "上の猫の例まで戻って、まねして組んでみて。<code>class Fox</code>の中に<code>attr_reader :name</code>、<code>@name</code>をセットする<code>initialize(name)</code>、それと<code>def speak</code>だよ。"
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.shout == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "猫の例をコピーして書きかえてみて。クラス名は<code>Fox</code>、<code>shout</code>はぴったり<code>\"Chunky Bacon!\"</code>を返すようにね。",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def shout\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.shout"
+            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
+            "hint": "猫の例をコピーして書きかえてみて。クラス名は<code>Fox</code>、<code>speak</code>はぴったり<code>\"Chunky Bacon!\"</code>を返すようにね。",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
           },
           {
             "t": "h",
@@ -21727,7 +21727,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def shout\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.shout"
+            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def speak\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.speak"
           },
           {
             "t": "h",
@@ -21735,7 +21735,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.shout]"
+            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.speak]"
           },
           {
             "t": "h",
@@ -21767,17 +21767,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Exercice :</strong> En vous inspirant de l'exemple du chat, écrivez la classe <code>Fox</code> : avec <code>initialize(name)</code>, <code>attr_reader :name</code> et une méthode <code>shout</code> qui renvoie <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Exercice :</strong> En vous inspirant de l'exemple du chat, écrivez la classe <code>Fox</code> : avec <code>initialize(name)</code>, <code>attr_reader :name</code> et une méthode <code>speak</code> qui renvoie <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "Remontez jusqu'à l'exemple du chat et reproduisez-le : <code>class Fox</code>, à l'intérieur <code>attr_reader :name</code>, un <code>initialize(name)</code> qui définit <code>@name</code>, et un <code>def shout</code>."
+              "Remontez jusqu'à l'exemple du chat et reproduisez-le : <code>class Fox</code>, à l'intérieur <code>attr_reader :name</code>, un <code>initialize(name)</code> qui définit <code>@name</code>, et un <code>def speak</code>."
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.shout == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "Copiez l'exemple du chat et adaptez-le : la classe <code>Fox</code>, et <code>shout</code> renvoie exactement <code>\"Chunky Bacon!\"</code>.",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def shout\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.shout"
+            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
+            "hint": "Copiez l'exemple du chat et adaptez-le : la classe <code>Fox</code>, et <code>speak</code> renvoie exactement <code>\"Chunky Bacon!\"</code>.",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
           },
           {
             "t": "h",
@@ -21806,7 +21806,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def shout\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.shout"
+            "code": "class Cat\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def speak\n    \"Meow!\"\n  end\nend\n\nk = Cat.new(\"Mimi\")\nk.speak"
           },
           {
             "t": "h",
@@ -21814,7 +21814,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.shout]"
+            "code": "mimi = Cat.new(\"Mimi\")\nfelix = Cat.new(\"Felix\")\n[mimi.name, felix.name, felix.speak]"
           },
           {
             "t": "h",
@@ -21846,17 +21846,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Esercizio:</strong> sul modello dell'esempio del gatto, scrivi la classe <code>Fox</code>: con <code>initialize(name)</code>, <code>attr_reader :name</code> e un metodo <code>shout</code> che restituisce <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Esercizio:</strong> sul modello dell'esempio del gatto, scrivi la classe <code>Fox</code>: con <code>initialize(name)</code>, <code>attr_reader :name</code> e un metodo <code>speak</code> che restituisce <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "Torna su all'esempio del gatto e ricalcalo: <code>class Fox</code>, dentro <code>attr_reader :name</code>, un <code>initialize(name)</code> che imposta <code>@name</code> e un <code>def shout</code>."
+              "Torna su all'esempio del gatto e ricalcalo: <code>class Fox</code>, dentro <code>attr_reader :name</code>, un <code>initialize(name)</code> che imposta <code>@name</code> e un <code>def speak</code>."
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.shout == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "Copia l'esempio del gatto e adattalo: classe <code>Fox</code>, e <code>shout</code> restituisce esattamente <code>\"Chunky Bacon!\"</code>.",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def shout\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.shout"
+            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
+            "hint": "Copia l'esempio del gatto e adattalo: classe <code>Fox</code>, e <code>speak</code> restituisce esattamente <code>\"Chunky Bacon!\"</code>.",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
           },
           {
             "t": "h",
@@ -22197,7 +22197,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Wald\n  class Fuchs\n    def ruf\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nWald::Fuchs.new.ruf"
+            "code": "module Wald\n  class Fuchs\n    def sprich\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nWald::Fuchs.new.sprich"
           },
           {
             "t": "h",
@@ -22225,17 +22225,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine einzige Methode, <code>&lt;=&gt;</code> – und Ruby schenkt dir dafür sechs Vergleiche, dazu <code>sort</code>, <code>min</code> und <code>max</code> für Listen deiner Objekte. Das ist die Stärke von Mixins.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe ein Modul <code>Laut</code> mit einer Methode <code>ruf</code>, die <code>CHUNKY BACON!</code> zurückgibt. Mische es mit <code>include</code> in eine neue Klasse <code>Dachs</code> und probiere <code>Dachs.new.ruf</code> als letzte Zeile.</div>"
+            "html": "<p>Eine einzige Methode, <code>&lt;=&gt;</code> – und Ruby schenkt dir dafür sechs Vergleiche, dazu <code>sort</code>, <code>min</code> und <code>max</code> für Listen deiner Objekte. Das ist die Stärke von Mixins.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe ein Modul <code>Hoeflich</code> mit einer Methode <code>danke</code>, die <code>Vielen Dank!</code> zurückgibt. Mische es mit <code>include</code> in eine neue Klasse <code>Dachs</code> und probiere <code>Dachs.new.danke</code> als letzte Zeile.</div>"
           },
           {
             "t": "x",
-            "code": "# module Laut\n#   ...\n# end\n\n# class Dachs\n#   ...\n# end\n",
+            "code": "# module Hoeflich\n#   ...\n# end\n\n# class Dachs\n#   ...\n# end\n",
             "hints": [
-              "Zuerst <code>module Laut</code> mit einer Methode <code>ruf</code> (<code>def</code> … <code>end</code>), dann darunter <code>class Dachs</code>, in der eine Zeile mit <code>include</code> genügt – und zum Schluss <code>Dachs.new.ruf</code>."
+              "Zuerst <code>module Hoeflich</code> mit einer Methode <code>danke</code> (<code>def</code> … <code>end</code>), dann darunter <code>class Dachs</code>, in der eine Zeile mit <code>include</code> genügt – und zum Schluss <code>Dachs.new.danke</code>."
             ],
-            "check": "Laut.is_a?(Module) && !Laut.is_a?(Class) && Dachs.include?(Laut) && Dachs.new.ruf == \"CHUNKY BACON!\" && code.include?(\"include\")",
-            "hint": "<code>module Laut</code> mit <code>def ruf</code> … <code>\"CHUNKY BACON!\"</code> … dann <code>class Dachs</code> mit <code>include Laut</code> darin.",
-            "solution": "module Laut\n  def ruf\n    \"CHUNKY BACON!\"\n  end\nend\n\nclass Dachs\n  include Laut\nend\n\nDachs.new.ruf"
+            "check": "Hoeflich.is_a?(Module) && !Hoeflich.is_a?(Class) && Dachs.include?(Hoeflich) && Dachs.new.danke == \"Vielen Dank!\" && code.include?(\"include\")",
+            "hint": "<code>module Hoeflich</code> mit <code>def danke</code> … <code>\"Vielen Dank!\"</code> … dann <code>class Dachs</code> mit <code>include Hoeflich</code> darin.",
+            "solution": "module Hoeflich\n  def danke\n    \"Vielen Dank!\"\n  end\nend\n\nclass Dachs\n  include Hoeflich\nend\n\nDachs.new.danke"
           },
           {
             "t": "h",
@@ -22276,7 +22276,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Forest\n  class Fox\n    def shout\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.shout"
+            "code": "module Forest\n  class Fox\n    def speak\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.speak"
           },
           {
             "t": "h",
@@ -22304,17 +22304,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>One single method, <code>&lt;=&gt;</code> – and in return Ruby gives you six comparisons, plus <code>sort</code>, <code>min</code> and <code>max</code> for lists of your objects. That's the power of mixins.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Task:</strong> Write a module <code>Loud</code> with a method <code>shout</code> that returns <code>CHUNKY BACON!</code>. Mix it into a new class <code>Badger</code> with <code>include</code> and try <code>Badger.new.shout</code> as the last line.</div>"
+            "html": "<p>One single method, <code>&lt;=&gt;</code> – and in return Ruby gives you six comparisons, plus <code>sort</code>, <code>min</code> and <code>max</code> for lists of your objects. That's the power of mixins.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Task:</strong> Write a module <code>Polite</code> with a method <code>thanks</code> that returns <code>Thank you!</code>. Mix it into a new class <code>Badger</code> with <code>include</code> and try <code>Badger.new.thanks</code> as the last line.</div>"
           },
           {
             "t": "x",
-            "code": "# module Loud\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
+            "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "First <code>module Loud</code> with a method <code>shout</code> (<code>def</code> … <code>end</code>), then <code>class Badger</code> below it where a single <code>include</code> line is enough – and finally <code>Badger.new.shout</code>."
+              "First <code>module Polite</code> with a method <code>thanks</code> (<code>def</code> … <code>end</code>), then <code>class Badger</code> below it where a single <code>include</code> line is enough – and finally <code>Badger.new.thanks</code>."
             ],
-            "check": "Loud.is_a?(Module) && !Loud.is_a?(Class) && Badger.include?(Loud) && Badger.new.shout == \"CHUNKY BACON!\" && code.include?(\"include\")",
-            "hint": "<code>module Loud</code> with <code>def shout</code> … <code>\"CHUNKY BACON!\"</code> … then <code>class Badger</code> with <code>include Loud</code> inside.",
-            "solution": "module Loud\n  def shout\n    \"CHUNKY BACON!\"\n  end\nend\n\nclass Badger\n  include Loud\nend\n\nBadger.new.shout"
+            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
+            "hint": "<code>module Polite</code> with <code>def thanks</code> … <code>\"Thank you!\"</code> … then <code>class Badger</code> with <code>include Polite</code> inside.",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
           },
           {
             "t": "h",
@@ -22355,7 +22355,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Forest\n  class Fox\n    def shout\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.shout"
+            "code": "module Forest\n  class Fox\n    def speak\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.speak"
           },
           {
             "t": "h",
@@ -22383,17 +22383,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>たった1つのメソッド<code>&lt;=&gt;</code>を書くだけで、Rubyは比較を6つも与えてくれます。さらに、自分のオブジェクトのリストに<code>sort</code>、<code>min</code>、<code>max</code>も使えるようになります。これがMix-inの力です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#module' target='_blank'>モジュール定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Math.html' target='_blank'>Math</a></div><div class='task'><strong>課題：</strong><code>CHUNKY BACON!</code>を返すメソッド<code>shout</code>を持つモジュール<code>Loud</code>を書きましょう。それを<code>include</code>で新しいクラス<code>Badger</code>に混ぜ込み、最後の行で<code>Badger.new.shout</code>を試してください。</div>"
+            "html": "<p>たった1つのメソッド<code>&lt;=&gt;</code>を書くだけで、Rubyは比較を6つも与えてくれます。さらに、自分のオブジェクトのリストに<code>sort</code>、<code>min</code>、<code>max</code>も使えるようになります。これがMix-inの力です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#module' target='_blank'>モジュール定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Math.html' target='_blank'>Math</a></div><div class='task'><strong>課題：</strong><code>Thank you!</code>を返すメソッド<code>thanks</code>を持つモジュール<code>Polite</code>を書きましょう。それを<code>include</code>で新しいクラス<code>Badger</code>に混ぜ込み、最後の行で<code>Badger.new.thanks</code>を試してください。</div>"
           },
           {
             "t": "x",
-            "code": "# module Loud\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
+            "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "まず<code>module Loud</code>の中に<code>def</code>…<code>end</code>で<code>shout</code>を書いて、その下の<code>class Badger</code>には<code>include</code>の1行だけでOK。最後に<code>Badger.new.shout</code>を書いてみて。"
+              "まず<code>module Polite</code>の中に<code>def</code>…<code>end</code>で<code>thanks</code>を書いて、その下の<code>class Badger</code>には<code>include</code>の1行だけでOK。最後に<code>Badger.new.thanks</code>を書いてみて。"
             ],
-            "check": "Loud.is_a?(Module) && !Loud.is_a?(Class) && Badger.include?(Loud) && Badger.new.shout == \"CHUNKY BACON!\" && code.include?(\"include\")",
-            "hint": "<code>module Loud</code>の中に<code>def shout</code>を書いて、<code>\"CHUNKY BACON!\"</code>を返すようにしよう。それから<code>class Badger</code>を作って、その中に<code>include Loud</code>と書くんだよ。",
-            "solution": "module Loud\n  def shout\n    \"CHUNKY BACON!\"\n  end\nend\n\nclass Badger\n  include Loud\nend\n\nBadger.new.shout"
+            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
+            "hint": "<code>module Polite</code>の中に<code>def thanks</code>を書いて、<code>\"Thank you!\"</code>を返すようにしよう。それから<code>class Badger</code>を作って、その中に<code>include Polite</code>と書くんだよ。",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
           },
           {
             "t": "h",
@@ -22434,7 +22434,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Forest\n  class Fox\n    def shout\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.shout"
+            "code": "module Forest\n  class Fox\n    def speak\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.speak"
           },
           {
             "t": "h",
@@ -22462,17 +22462,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une seule méthode, <code>&lt;=&gt;</code>, et en échange Ruby vous offre six comparaisons, plus <code>sort</code>, <code>min</code> et <code>max</code> pour les listes de vos objets. Voilà la puissance des mixins.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Exercice :</strong> Écrivez un module <code>Loud</code> avec une méthode <code>shout</code> qui renvoie <code>CHUNKY BACON!</code>. Incorporez-le dans une nouvelle classe <code>Badger</code> avec <code>include</code> et essayez <code>Badger.new.shout</code> en dernière ligne.</div>"
+            "html": "<p>Une seule méthode, <code>&lt;=&gt;</code>, et en échange Ruby vous offre six comparaisons, plus <code>sort</code>, <code>min</code> et <code>max</code> pour les listes de vos objets. Voilà la puissance des mixins.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Exercice :</strong> Écrivez un module <code>Polite</code> avec une méthode <code>thanks</code> qui renvoie <code>Thank you!</code>. Incorporez-le dans une nouvelle classe <code>Badger</code> avec <code>include</code> et essayez <code>Badger.new.thanks</code> en dernière ligne.</div>"
           },
           {
             "t": "x",
-            "code": "# module Loud\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
+            "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "D'abord <code>module Loud</code> avec une méthode <code>shout</code> (<code>def</code> … <code>end</code>), puis en dessous <code>class Badger</code>, où une seule ligne <code>include</code> suffit, et enfin <code>Badger.new.shout</code>."
+              "D'abord <code>module Polite</code> avec une méthode <code>thanks</code> (<code>def</code> … <code>end</code>), puis en dessous <code>class Badger</code>, où une seule ligne <code>include</code> suffit, et enfin <code>Badger.new.thanks</code>."
             ],
-            "check": "Loud.is_a?(Module) && !Loud.is_a?(Class) && Badger.include?(Loud) && Badger.new.shout == \"CHUNKY BACON!\" && code.include?(\"include\")",
-            "hint": "<code>module Loud</code> avec <code>def shout</code> … <code>\"CHUNKY BACON!\"</code> … puis <code>class Badger</code> avec <code>include Loud</code> à l'intérieur.",
-            "solution": "module Loud\n  def shout\n    \"CHUNKY BACON!\"\n  end\nend\n\nclass Badger\n  include Loud\nend\n\nBadger.new.shout"
+            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
+            "hint": "<code>module Polite</code> avec <code>def thanks</code> … <code>\"Thank you!\"</code> … puis <code>class Badger</code> avec <code>include Polite</code> à l'intérieur.",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
           },
           {
             "t": "h",
@@ -22513,7 +22513,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Forest\n  class Fox\n    def shout\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.shout"
+            "code": "module Forest\n  class Fox\n    def speak\n      \"Chunky Bacon!\"\n    end\n  end\nend\n\nForest::Fox.new.speak"
           },
           {
             "t": "h",
@@ -22541,17 +22541,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un solo metodo, <code>&lt;=&gt;</code>, e in cambio Ruby ti regala sei confronti, più <code>sort</code>, <code>min</code> e <code>max</code> per le liste dei tuoi oggetti. Ecco la potenza dei mixin.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Esercizio:</strong> scrivi un modulo <code>Loud</code> con un metodo <code>shout</code> che restituisce <code>CHUNKY BACON!</code>. Includilo in una nuova classe <code>Badger</code> con <code>include</code> e prova <code>Badger.new.shout</code> come ultima riga.</div>"
+            "html": "<p>Un solo metodo, <code>&lt;=&gt;</code>, e in cambio Ruby ti regala sei confronti, più <code>sort</code>, <code>min</code> e <code>max</code> per le liste dei tuoi oggetti. Ecco la potenza dei mixin.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Esercizio:</strong> scrivi un modulo <code>Polite</code> con un metodo <code>thanks</code> che restituisce <code>Thank you!</code>. Includilo in una nuova classe <code>Badger</code> con <code>include</code> e prova <code>Badger.new.thanks</code> come ultima riga.</div>"
           },
           {
             "t": "x",
-            "code": "# module Loud\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
+            "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "Prima <code>module Loud</code> con un metodo <code>shout</code> (<code>def</code> … <code>end</code>), poi sotto <code>class Badger</code>, dove basta una sola riga <code>include</code>, e infine <code>Badger.new.shout</code>."
+              "Prima <code>module Polite</code> con un metodo <code>thanks</code> (<code>def</code> … <code>end</code>), poi sotto <code>class Badger</code>, dove basta una sola riga <code>include</code>, e infine <code>Badger.new.thanks</code>."
             ],
-            "check": "Loud.is_a?(Module) && !Loud.is_a?(Class) && Badger.include?(Loud) && Badger.new.shout == \"CHUNKY BACON!\" && code.include?(\"include\")",
-            "hint": "<code>module Loud</code> con <code>def shout</code> … <code>\"CHUNKY BACON!\"</code> … poi <code>class Badger</code> con dentro <code>include Loud</code>.",
-            "solution": "module Loud\n  def shout\n    \"CHUNKY BACON!\"\n  end\nend\n\nclass Badger\n  include Loud\nend\n\nBadger.new.shout"
+            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
+            "hint": "<code>module Polite</code> con <code>def thanks</code> … <code>\"Thank you!\"</code> … poi <code>class Badger</code> con dentro <code>include Polite</code>.",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
           },
           {
             "t": "h",
@@ -24801,17 +24801,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Unter <code>map \"/laden\"</code> sieht die innere App nur den Rest des Pfads: Das Präfix wandert von <code>PATH_INFO</code> nach <code>SCRIPT_NAME</code>, so muss eine eingehängte App nicht wissen, wo sie hängt. Die Zeilen, die <code>Logbuch</code> ausgibt, zeigt der Mini-Browser unter der Seite.</p><h3>Sinatra, Roda und Rails sind Rack-Apps</h3><p>Die Frameworks der nächsten Lektionen sind genau das, mit viel Komfort obendrauf. Eine Sinatra-App (Lektion {{nr:sinatra}}) und eine Roda-App (Lektion {{nr:roda}}) sind Klassen mit einer Klassenmethode <code>call(env)</code>; bei Rails (Lektion {{nr:rails}}) ist es <code>Rails.application.call(env)</code>, hinter einem Stapel von rund 25 Middlewares (<code>bin/rails middleware</code> listet sie auf). Jede davon kann hinter <code>run</code> stehen, unter <code>map</code> hängen oder hinter deinem eigenen <code>use</code> sitzen. Und der Mini-Browser? Er ist ein winziger Rack-Server: Er baut aus der Adresszeile ein env, ruft <code>call</code> auf und zeichnet den Body.</p><div class='offweb'><strong>Auf deinem Rechner</strong> steht eine Rack-App in einer Datei namens <code>config.ru</code> – sie ist das Innere eines <code>Rack::Builder</code>-Blocks:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Mit <code>gem install rackup puma</code> und dann <code>rackup</code> in diesem Ordner läuft sie unter <code>localhost:9292</code>. Auch <code>puma</code> allein liest <code>config.ru</code> – wie jeder Rack-Server: eine Datei für alle.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack-Spezifikation</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Aufgabe:</strong> Mach die Middleware <code>Megafon</code> fertig: Sie soll jedes Stück des Bodys der inneren App in Grossbuchstaben verwandeln (<code>upcase</code>) und den Header <code>x-megafon</code> mit dem Wert <code>an</code> hinzufügen; Status und die übrigen Header bleiben, wie sie sind. Der Mini-Browser unten zeigt die leise App durchs Megafon.</div>"
+            "html": "<p>Unter <code>map \"/laden\"</code> sieht die innere App nur den Rest des Pfads: Das Präfix wandert von <code>PATH_INFO</code> nach <code>SCRIPT_NAME</code>, so muss eine eingehängte App nicht wissen, wo sie hängt. Die Zeilen, die <code>Logbuch</code> ausgibt, zeigt der Mini-Browser unter der Seite.</p><h3>Sinatra, Roda und Rails sind Rack-Apps</h3><p>Die Frameworks der nächsten Lektionen sind genau das, mit viel Komfort obendrauf. Eine Sinatra-App (Lektion {{nr:sinatra}}) und eine Roda-App (Lektion {{nr:roda}}) sind Klassen mit einer Klassenmethode <code>call(env)</code>; bei Rails (Lektion {{nr:rails}}) ist es <code>Rails.application.call(env)</code>, hinter einem Stapel von rund 25 Middlewares (<code>bin/rails middleware</code> listet sie auf). Jede davon kann hinter <code>run</code> stehen, unter <code>map</code> hängen oder hinter deinem eigenen <code>use</code> sitzen. Und der Mini-Browser? Er ist ein winziger Rack-Server: Er baut aus der Adresszeile ein env, ruft <code>call</code> auf und zeichnet den Body.</p><div class='offweb'><strong>Auf deinem Rechner</strong> steht eine Rack-App in einer Datei namens <code>config.ru</code> – sie ist das Innere eines <code>Rack::Builder</code>-Blocks:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Mit <code>gem install rackup puma</code> und dann <code>rackup</code> in diesem Ordner läuft sie unter <code>localhost:9292</code>. Auch <code>puma</code> allein liest <code>config.ru</code> – wie jeder Rack-Server: eine Datei für alle.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack-Spezifikation</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Aufgabe:</strong> Mach die Middleware <code>Versalien</code> fertig: Sie soll jedes Stück des Bodys der inneren App in Grossbuchstaben verwandeln (<code>upcase</code>) und den Header <code>x-versalien</code> mit dem Wert <code>an</code> hinzufügen; Status und die übrigen Header bleiben, wie sie sind. Der Mini-Browser unten zeigt die schlichte App durch die Middleware.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Megafon\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # Jedes Stück des Bodys in Grossbuchstaben, dazu der Header x-megafon: an\n    [status, headers, body]\n  end\nend\n\nleise = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Megafon.new(leise), \"/\"",
+            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # Jedes Stück des Bodys in Grossbuchstaben, dazu der Header x-versalien: an\n    [status, headers, body]\n  end\nend\n\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\"",
             "hints": [
-              "Der Body ist etwas mit <code>each</code>: Fang mit einem leeren Array <code>laut = []</code> an und leg jedes <code>stueck.upcase</code> hinein – <code>laut</code> ist dann das dritte Element der Antwort."
+              "Der Body ist etwas mit <code>each</code>: Fang mit einem leeren Array <code>gross = []</code> an und leg jedes <code>stueck.upcase</code> hinein – <code>gross</code> ist dann das dritte Element der Antwort."
             ],
-            "check": "->(innen, fehlt, laut = nil, weg = nil) { laut = RackPlayground.request(Megafon.new(innen), \"/\"); weg = RackPlayground.request(Megafon.new(fehlt), \"/nichts\"); laut[0] == 200 && laut[1][\"content-type\"] == \"text/plain\" && laut[1][\"x-megafon\"] == \"an\" && laut[2] == \"HALLO, RACK!\" && weg[0] == 404 && weg[2] == \"GIBT ES NICHT\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hallo, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"gibt es nicht\"]] })",
-            "hint": "<code>laut = []</code>, dann <code>body.each { |stueck| laut &lt;&lt; stueck.upcase }</code> und als Antwort <code>[status, headers.merge(\"x-megafon\" =&gt; \"an\"), laut]</code>. Rack will noch, dass ein ersetzter Body <code>close</code> bekommt, falls er es kann: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Megafon\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    laut = []\n    body.each { |stueck| laut << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-megafon\" => \"an\"), laut]\n  end\nend\nleise = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Megafon.new(leise), \"/\""
+            "check": "->(innen, fehlt, gross = nil, weg = nil) { gross = RackPlayground.request(Versalien.new(innen), \"/\"); weg = RackPlayground.request(Versalien.new(fehlt), \"/nichts\"); gross[0] == 200 && gross[1][\"content-type\"] == \"text/plain\" && gross[1][\"x-versalien\"] == \"an\" && gross[2] == \"HALLO, RACK!\" && weg[0] == 404 && weg[2] == \"GIBT ES NICHT\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hallo, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"gibt es nicht\"]] })",
+            "hint": "<code>gross = []</code>, dann <code>body.each { |stueck| gross &lt;&lt; stueck.upcase }</code> und als Antwort <code>[status, headers.merge(\"x-versalien\" =&gt; \"an\"), gross]</code>. Rack will noch, dass ein ersetzter Body <code>close</code> bekommt, falls er es kann: <code>body.close if body.respond_to?(:close)</code>.",
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    gross = []\n    body.each { |stueck| gross << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-versalien\" => \"an\"), gross]\n  end\nend\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\""
           }
         ]
       },
@@ -24853,17 +24853,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Under <code>map \"/shop\"</code> the inner app sees only the rest of the path: the prefix moves from <code>PATH_INFO</code> to <code>SCRIPT_NAME</code>, so a mounted app need not know where it is mounted. The lines <code>RequestLog</code> prints appear under the page in the mini browser.</p><h3>Sinatra, Roda and Rails are Rack apps</h3><p>The frameworks of the next lessons are exactly this, with a lot of comfort on top. In Rails (lesson {{nr:rails}}) the app is <code>Rails.application</code>, and its <code>call(env)</code> sits behind a stack of some 25 middlewares (<code>bin/rails middleware</code> lists them). A Sinatra app (lesson {{nr:sinatra}}) is a class with a class method <code>call(env)</code>, and so is a Roda app (lesson {{nr:roda}}). Each of them can stand after <code>run</code>, hang under <code>map</code> or sit behind your own <code>use</code>. And the mini browser? It is a tiny Rack server: it builds an env from the address bar, calls <code>call</code> and draws the body.</p><div class='offweb'><strong>On your machine</strong> a Rack app lives in a file named <code>config.ru</code> – the inside of a <code>Rack::Builder</code> block:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>After <code>gem install rackup puma</code>, <code>rackup</code> in that folder serves it at <code>localhost:9292</code>. <code>puma</code> alone reads <code>config.ru</code> too – as does every Rack server: one file for all of them.</div><div class='docs'><strong>Look it up:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack specification</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Task:</strong> Finish the middleware <code>Megaphone</code>: it should turn every piece of the inner app's body into capital letters (<code>upcase</code>) and add the header <code>x-megaphone</code> with the value <code>on</code>; the status and the other headers stay as they are. The mini browser below shows the quiet app through the megaphone.</div>"
+            "html": "<p>Under <code>map \"/shop\"</code> the inner app sees only the rest of the path: the prefix moves from <code>PATH_INFO</code> to <code>SCRIPT_NAME</code>, so a mounted app need not know where it is mounted. The lines <code>RequestLog</code> prints appear under the page in the mini browser.</p><h3>Sinatra, Roda and Rails are Rack apps</h3><p>The frameworks of the next lessons are exactly this, with a lot of comfort on top. In Rails (lesson {{nr:rails}}) the app is <code>Rails.application</code>, and its <code>call(env)</code> sits behind a stack of some 25 middlewares (<code>bin/rails middleware</code> lists them). A Sinatra app (lesson {{nr:sinatra}}) is a class with a class method <code>call(env)</code>, and so is a Roda app (lesson {{nr:roda}}). Each of them can stand after <code>run</code>, hang under <code>map</code> or sit behind your own <code>use</code>. And the mini browser? It is a tiny Rack server: it builds an env from the address bar, calls <code>call</code> and draws the body.</p><div class='offweb'><strong>On your machine</strong> a Rack app lives in a file named <code>config.ru</code> – the inside of a <code>Rack::Builder</code> block:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>After <code>gem install rackup puma</code>, <code>rackup</code> in that folder serves it at <code>localhost:9292</code>. <code>puma</code> alone reads <code>config.ru</code> too – as does every Rack server: one file for all of them.</div><div class='docs'><strong>Look it up:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack specification</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Task:</strong> Finish the middleware <code>Capitals</code>: it should turn every piece of the inner app's body into capital letters (<code>upcase</code>) and add the header <code>x-capitals</code> with the value <code>on</code>; the status and the other headers stay as they are. The mini browser below shows the plain app through the middleware.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # upper-case every piece of the body, and add the header x-megaphone: on\n    [status, headers, body]\n  end\nend\n\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\"",
+            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # upper-case every piece of the body, and add the header x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "The body is something with <code>each</code>: start with an empty Array <code>loud = []</code> and put each <code>part.upcase</code> into it – <code>loud</code> is then the third element of the answer."
+              "The body is something with <code>each</code>: start with an empty Array <code>upper = []</code> and put each <code>part.upcase</code> into it – <code>upper</code> is then the third element of the answer."
             ],
-            "check": "->(inner, missing, loud = nil, lost = nil) { loud = RackPlayground.request(Megaphone.new(inner), \"/\"); lost = RackPlayground.request(Megaphone.new(missing), \"/nope\"); loud[0] == 200 && loud[1][\"content-type\"] == \"text/plain\" && loud[1][\"x-megaphone\"] == \"on\" && loud[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
-            "hint": "<code>loud = []</code>, then <code>body.each { |part| loud &lt;&lt; part.upcase }</code>, and as the answer <code>[status, headers.merge(\"x-megaphone\" =&gt; \"on\"), loud]</code>. Rack also wants a body you replace to get <code>close</code> if it has one: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    loud = []\n    body.each { |part| loud << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-megaphone\" => \"on\"), loud]\n  end\nend\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\""
+            "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
+            "hint": "<code>upper = []</code>, then <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, and as the answer <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack also wants a body you replace to get <code>close</code> if it has one: <code>body.close if body.respond_to?(:close)</code>.",
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
           }
         ]
       },
@@ -24905,17 +24905,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>map \"/shop\"</code>の下では、内側のアプリにはパスの残りしか見えません。前置きは<code>PATH_INFO</code>から<code>SCRIPT_NAME</code>へ移るので、取り付けられたアプリは自分がどこにいるかを知らなくてよいのです。<code>RequestLog</code>が出力した行は、ミニブラウザのページの下に表示されます。</p><h3>Sinatra、Roda、RailsもRackアプリ</h3><p>次のレッスンのフレームワークは、まさにこれに便利な機能をたくさん重ねたものです。Rails（レッスン{{nr:rails}}）ではアプリは<code>Rails.application</code>で、その<code>call(env)</code>の前に25個ほどのミドルウェアが積み重なっています（<code>bin/rails middleware</code>で一覧できます）。Sinatraのアプリ（レッスン{{nr:sinatra}}）は、クラスメソッド<code>call(env)</code>を持つ、ごくふつうのクラスです。Rodaのアプリ（レッスン{{nr:roda}}）も同じです。どれも<code>run</code>のあとに置いたり、<code>map</code>の下に取り付けたり、自分の<code>use</code>の内側に入れたりできます。では、ミニブラウザは？これは小さなRackサーバーです。アドレスバーからenvを作り、<code>call</code>を呼び、ボディを描いているのです。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Rackアプリは<code>config.ru</code>というファイルに書きます。中身は<code>Rack::Builder</code>のブロックの内側と同じです：<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>gem install rackup puma</code>のあと、そのフォルダーで<code>rackup</code>を実行すると、<code>localhost:9292</code>で動きます。<code>puma</code>だけでも<code>config.ru</code>を読みます。どのRackサーバーも同じファイルを使えるのです。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rackの仕様（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder（英語）</a></div><div class='task'><strong>課題：</strong>ミドルウェア<code>Megaphone</code>を完成させましょう。内側のアプリのボディの各部分を大文字にし（<code>upcase</code>）、値が<code>on</code>のヘッダー<code>x-megaphone</code>を加えます。ステータスとほかのヘッダーはそのままです。下のミニブラウザには、メガホンを通した静かなアプリが表示されます。</div>"
+            "html": "<p><code>map \"/shop\"</code>の下では、内側のアプリにはパスの残りしか見えません。前置きは<code>PATH_INFO</code>から<code>SCRIPT_NAME</code>へ移るので、取り付けられたアプリは自分がどこにいるかを知らなくてよいのです。<code>RequestLog</code>が出力した行は、ミニブラウザのページの下に表示されます。</p><h3>Sinatra、Roda、RailsもRackアプリ</h3><p>次のレッスンのフレームワークは、まさにこれに便利な機能をたくさん重ねたものです。Rails（レッスン{{nr:rails}}）ではアプリは<code>Rails.application</code>で、その<code>call(env)</code>の前に25個ほどのミドルウェアが積み重なっています（<code>bin/rails middleware</code>で一覧できます）。Sinatraのアプリ（レッスン{{nr:sinatra}}）は、クラスメソッド<code>call(env)</code>を持つ、ごくふつうのクラスです。Rodaのアプリ（レッスン{{nr:roda}}）も同じです。どれも<code>run</code>のあとに置いたり、<code>map</code>の下に取り付けたり、自分の<code>use</code>の内側に入れたりできます。では、ミニブラウザは？これは小さなRackサーバーです。アドレスバーからenvを作り、<code>call</code>を呼び、ボディを描いているのです。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Rackアプリは<code>config.ru</code>というファイルに書きます。中身は<code>Rack::Builder</code>のブロックの内側と同じです：<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>gem install rackup puma</code>のあと、そのフォルダーで<code>rackup</code>を実行すると、<code>localhost:9292</code>で動きます。<code>puma</code>だけでも<code>config.ru</code>を読みます。どのRackサーバーも同じファイルを使えるのです。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rackの仕様（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder（英語）</a></div><div class='task'><strong>課題：</strong>ミドルウェア<code>Capitals</code>を完成させましょう。内側のアプリのボディの各部分を大文字にし（<code>upcase</code>）、値が<code>on</code>のヘッダー<code>x-capitals</code>を加えます。ステータスとほかのヘッダーはそのままです。下のミニブラウザには、このミドルウェアを通した元のアプリが表示されます。</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # ボディの各部分を大文字にして、ヘッダー x-megaphone: on を加える\n    [status, headers, body]\n  end\nend\n\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\"",
+            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # ボディの各部分を大文字にして、ヘッダー x-capitals: on を加える\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "ボディは<code>each</code>を持つものだよ。まず空の配列<code>loud = []</code>を用意して、<code>part.upcase</code>をひとつずつ入れていこう。その<code>loud</code>が答えの3番目になるんだ。"
+              "ボディは<code>each</code>を持つものだよ。まず空の配列<code>upper = []</code>を用意して、<code>part.upcase</code>をひとつずつ入れていこう。その<code>upper</code>が答えの3番目になるんだ。"
             ],
-            "check": "->(inner, missing, loud = nil, lost = nil) { loud = RackPlayground.request(Megaphone.new(inner), \"/\"); lost = RackPlayground.request(Megaphone.new(missing), \"/nope\"); loud[0] == 200 && loud[1][\"content-type\"] == \"text/plain\" && loud[1][\"x-megaphone\"] == \"on\" && loud[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
-            "hint": "<code>loud = []</code>のあと<code>body.each { |part| loud &lt;&lt; part.upcase }</code>、答えは<code>[status, headers.merge(\"x-megaphone\" =&gt; \"on\"), loud]</code>だよ。取り替えたボディが<code>close</code>を持っていたら呼ぶのもRackのお約束：<code>body.close if body.respond_to?(:close)</code>。",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    loud = []\n    body.each { |part| loud << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-megaphone\" => \"on\"), loud]\n  end\nend\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\""
+            "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
+            "hint": "<code>upper = []</code>のあと<code>body.each { |part| upper &lt;&lt; part.upcase }</code>、答えは<code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>だよ。取り替えたボディが<code>close</code>を持っていたら呼ぶのもRackのお約束：<code>body.close if body.respond_to?(:close)</code>。",
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
           }
         ]
       },
@@ -24957,17 +24957,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sous <code>map \"/shop\"</code>, l'app intérieure ne voit que le reste du chemin : le préfixe passe de <code>PATH_INFO</code> à <code>SCRIPT_NAME</code>, si bien qu'une app montée n'a pas besoin de savoir où elle l'est. Les lignes qu'affiche <code>RequestLog</code> apparaissent sous la page du mini-navigateur.</p><h3>Sinatra, Roda et Rails sont des apps Rack</h3><p>Les frameworks des leçons suivantes sont exactement cela, avec beaucoup de confort en plus. Avec Rails (leçon {{nr:rails}}), l'app est <code>Rails.application</code>, et son <code>call(env)</code> se trouve derrière une pile d'environ 25 middlewares (<code>bin/rails middleware</code> les énumère). Une app Sinatra (leçon {{nr:sinatra}}) est une classe dotée d'une méthode de classe <code>call(env)</code>, tout comme une app Roda (leçon {{nr:roda}}). Chacune peut se placer après <code>run</code>, sous <code>map</code> ou derrière votre propre <code>use</code>. Et le mini-navigateur ? C'est un minuscule serveur Rack : il construit un env à partir de la barre d'adresse, appelle <code>call</code> et dessine le body.</p><div class='offweb'><strong>Sur votre machine</strong>, une app Rack vit dans un fichier nommé <code>config.ru</code> – l'intérieur d'un bloc <code>Rack::Builder</code> :<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Après <code>gem install rackup puma</code>, <code>rackup</code> dans ce dossier la sert sur <code>localhost:9292</code>. <code>puma</code> seul lit aussi <code>config.ru</code> – comme tout serveur Rack : un seul fichier pour tous.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Spécification Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Exercice :</strong> Terminez le middleware <code>Megaphone</code> : il doit mettre en majuscules (<code>upcase</code>) chaque morceau du body de l'app intérieure et ajouter l'en-tête <code>x-megaphone</code> avec la valeur <code>on</code> ; le statut et les autres en-têtes restent tels quels. Le mini-navigateur ci-dessous montre l'app silencieuse à travers le mégaphone.</div>"
+            "html": "<p>Sous <code>map \"/shop\"</code>, l'app intérieure ne voit que le reste du chemin : le préfixe passe de <code>PATH_INFO</code> à <code>SCRIPT_NAME</code>, si bien qu'une app montée n'a pas besoin de savoir où elle l'est. Les lignes qu'affiche <code>RequestLog</code> apparaissent sous la page du mini-navigateur.</p><h3>Sinatra, Roda et Rails sont des apps Rack</h3><p>Les frameworks des leçons suivantes sont exactement cela, avec beaucoup de confort en plus. Avec Rails (leçon {{nr:rails}}), l'app est <code>Rails.application</code>, et son <code>call(env)</code> se trouve derrière une pile d'environ 25 middlewares (<code>bin/rails middleware</code> les énumère). Une app Sinatra (leçon {{nr:sinatra}}) est une classe dotée d'une méthode de classe <code>call(env)</code>, tout comme une app Roda (leçon {{nr:roda}}). Chacune peut se placer après <code>run</code>, sous <code>map</code> ou derrière votre propre <code>use</code>. Et le mini-navigateur ? C'est un minuscule serveur Rack : il construit un env à partir de la barre d'adresse, appelle <code>call</code> et dessine le body.</p><div class='offweb'><strong>Sur votre machine</strong>, une app Rack vit dans un fichier nommé <code>config.ru</code> – l'intérieur d'un bloc <code>Rack::Builder</code> :<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Après <code>gem install rackup puma</code>, <code>rackup</code> dans ce dossier la sert sur <code>localhost:9292</code>. <code>puma</code> seul lit aussi <code>config.ru</code> – comme tout serveur Rack : un seul fichier pour tous.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Spécification Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Exercice :</strong> Terminez le middleware <code>Capitals</code> : il doit mettre en majuscules (<code>upcase</code>) chaque morceau du body de l'app intérieure et ajouter l'en-tête <code>x-capitals</code> avec la valeur <code>on</code> ; le statut et les autres en-têtes restent tels quels. Le mini-navigateur ci-dessous montre l'app d'origine à travers le middleware.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # mettez chaque morceau du body en majuscules et ajoutez l'en-tête x-megaphone: on\n    [status, headers, body]\n  end\nend\n\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\"",
+            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # mettez chaque morceau du body en majuscules et ajoutez l'en-tête x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "Le body est quelque chose qui a <code>each</code> : commencez par un tableau vide <code>loud = []</code> et mettez-y chaque <code>part.upcase</code> – <code>loud</code> devient alors le troisième élément de la réponse."
+              "Le body est quelque chose qui a <code>each</code> : commencez par un tableau vide <code>upper = []</code> et mettez-y chaque <code>part.upcase</code> – <code>upper</code> devient alors le troisième élément de la réponse."
             ],
-            "check": "->(inner, missing, loud = nil, lost = nil) { loud = RackPlayground.request(Megaphone.new(inner), \"/\"); lost = RackPlayground.request(Megaphone.new(missing), \"/nope\"); loud[0] == 200 && loud[1][\"content-type\"] == \"text/plain\" && loud[1][\"x-megaphone\"] == \"on\" && loud[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
-            "hint": "<code>loud = []</code>, puis <code>body.each { |part| loud &lt;&lt; part.upcase }</code>, et comme réponse <code>[status, headers.merge(\"x-megaphone\" =&gt; \"on\"), loud]</code>. Rack demande aussi qu'un body remplacé reçoive <code>close</code> s'il le connaît : <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    loud = []\n    body.each { |part| loud << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-megaphone\" => \"on\"), loud]\n  end\nend\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\""
+            "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
+            "hint": "<code>upper = []</code>, puis <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, et comme réponse <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack demande aussi qu'un body remplacé reçoive <code>close</code> s'il le connaît : <code>body.close if body.respond_to?(:close)</code>.",
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
           }
         ]
       },
@@ -25009,17 +25009,17 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sotto <code>map \"/shop\"</code> l'app interna vede solo il resto del percorso: il prefisso passa da <code>PATH_INFO</code> a <code>SCRIPT_NAME</code>, così un'app montata non deve sapere dove si trova. Le righe che stampa <code>RequestLog</code> compaiono sotto la pagina nel mini browser.</p><h3>Sinatra, Roda e Rails sono app Rack</h3><p>I framework delle prossime lezioni sono proprio questo, con molte comodità in più. In Rails (lezione {{nr:rails}}) l'app è <code>Rails.application</code>, e il suo <code>call(env)</code> sta dietro una pila di circa 25 middleware (<code>bin/rails middleware</code> li elenca). Un'app Sinatra (lezione {{nr:sinatra}}) è una classe con un metodo di classe <code>call(env)</code>, e così pure un'app Roda (lezione {{nr:roda}}). Ognuna può stare dopo <code>run</code>, sotto <code>map</code> o dietro il tuo <code>use</code>. E il mini browser? È un minuscolo server Rack: costruisce un env dalla barra degli indirizzi, chiama <code>call</code> e disegna il body.</p><div class='offweb'><strong>Sul tuo computer</strong> un'app Rack vive in un file chiamato <code>config.ru</code>, l'interno di un blocco <code>Rack::Builder</code>:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Dopo <code>gem install rackup puma</code>, <code>rackup</code> in quella cartella la serve su <code>localhost:9292</code>. Anche <code>puma</code> da solo legge <code>config.ru</code>, come ogni server Rack: un solo file per tutti.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Specifica di Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Esercizio:</strong> completa il middleware <code>Megaphone</code>: deve trasformare in maiuscolo (<code>upcase</code>) ogni pezzo del body dell'app interna e aggiungere l'header <code>x-megaphone</code> con il valore <code>on</code>; lo status e gli altri header restano come sono. Il mini browser qui sotto mostra l'app silenziosa attraverso il megafono.</div>"
+            "html": "<p>Sotto <code>map \"/shop\"</code> l'app interna vede solo il resto del percorso: il prefisso passa da <code>PATH_INFO</code> a <code>SCRIPT_NAME</code>, così un'app montata non deve sapere dove si trova. Le righe che stampa <code>RequestLog</code> compaiono sotto la pagina nel mini browser.</p><h3>Sinatra, Roda e Rails sono app Rack</h3><p>I framework delle prossime lezioni sono proprio questo, con molte comodità in più. In Rails (lezione {{nr:rails}}) l'app è <code>Rails.application</code>, e il suo <code>call(env)</code> sta dietro una pila di circa 25 middleware (<code>bin/rails middleware</code> li elenca). Un'app Sinatra (lezione {{nr:sinatra}}) è una classe con un metodo di classe <code>call(env)</code>, e così pure un'app Roda (lezione {{nr:roda}}). Ognuna può stare dopo <code>run</code>, sotto <code>map</code> o dietro il tuo <code>use</code>. E il mini browser? È un minuscolo server Rack: costruisce un env dalla barra degli indirizzi, chiama <code>call</code> e disegna il body.</p><div class='offweb'><strong>Sul tuo computer</strong> un'app Rack vive in un file chiamato <code>config.ru</code>, l'interno di un blocco <code>Rack::Builder</code>:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Dopo <code>gem install rackup puma</code>, <code>rackup</code> in quella cartella la serve su <code>localhost:9292</code>. Anche <code>puma</code> da solo legge <code>config.ru</code>, come ogni server Rack: un solo file per tutti.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Specifica di Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Esercizio:</strong> completa il middleware <code>Capitals</code>: deve trasformare in maiuscolo (<code>upcase</code>) ogni pezzo del body dell'app interna e aggiungere l'header <code>x-capitals</code> con il valore <code>on</code>; lo status e gli altri header restano come sono. Il mini browser qui sotto mostra l'app originale attraverso il middleware.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # metti ogni pezzo del body in maiuscolo e aggiungi l'header x-megaphone: on\n    [status, headers, body]\n  end\nend\n\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\"",
+            "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # metti ogni pezzo del body in maiuscolo e aggiungi l'header x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "Il body è qualcosa con <code>each</code>: parti da un array vuoto <code>loud = []</code> e mettici dentro ogni <code>part.upcase</code>; <code>loud</code> diventa poi il terzo elemento della risposta."
+              "Il body è qualcosa con <code>each</code>: parti da un array vuoto <code>upper = []</code> e mettici dentro ogni <code>part.upcase</code>; <code>upper</code> diventa poi il terzo elemento della risposta."
             ],
-            "check": "->(inner, missing, loud = nil, lost = nil) { loud = RackPlayground.request(Megaphone.new(inner), \"/\"); lost = RackPlayground.request(Megaphone.new(missing), \"/nope\"); loud[0] == 200 && loud[1][\"content-type\"] == \"text/plain\" && loud[1][\"x-megaphone\"] == \"on\" && loud[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
-            "hint": "<code>loud = []</code>, poi <code>body.each { |part| loud &lt;&lt; part.upcase }</code>, e come risposta <code>[status, headers.merge(\"x-megaphone\" =&gt; \"on\"), loud]</code>. Rack vuole anche che un body sostituito riceva <code>close</code>, se lo conosce: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Megaphone\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    loud = []\n    body.each { |part| loud << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-megaphone\" => \"on\"), loud]\n  end\nend\nquiet = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Megaphone.new(quiet), \"/\""
+            "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
+            "hint": "<code>upper = []</code>, poi <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, e come risposta <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack vuole anche che un body sostituito riceva <code>close</code>, se lo conosce: <code>body.close if body.respond_to?(:close)</code>.",
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
           }
         ]
       }
@@ -37867,11 +37867,11 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Was <code>eval</code> möglich macht: ein Programm, das Ruby ausführt, das es nie gesehen hat – <strong>Plugins</strong>. In einem echten Programm ist jedes Plugin eine Datei (<code>load \"plugins/shout.rb\"</code>), und ein neues Plugin braucht keinen neuen Build. Hier sind die Dateien Strings:</p>"
+            "html": "<p>Was <code>eval</code> möglich macht: ein Programm, das Ruby ausführt, das es nie gesehen hat – <strong>Plugins</strong>. In einem echten Programm ist jedes Plugin eine Datei (<code>load \"plugins/upcase.rb\"</code>), und ein neues Plugin braucht keinen neuen Build. Hier sind die Dateien Strings:</p>"
           },
           {
             "t": "c",
-            "code": "# Ein Plugin ist Ruby, das erst beim Laufen kommt - in einem echten\n# Programm eine Datei (load \"plugins/shout.rb\"), hier ein String\nPLUGINS = [\n  'class Shout < Plugin\n     def call(text) = text.upcase + \"!\"\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# jede Unterklasse von Plugin wird notiert, sobald sie definiert ist\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# diese Klassen hat das Programm nie gesehen\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
+            "code": "# Ein Plugin ist Ruby, das erst beim Laufen kommt - in einem echten\n# Programm eine Datei (load \"plugins/upcase.rb\"), hier ein String\nPLUGINS = [\n  'class Upcase < Plugin\n     def call(text) = text.upcase\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# jede Unterklasse von Plugin wird notiert, sobald sie definiert ist\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# diese Klassen hat das Programm nie gesehen\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
           },
           {
             "t": "h",
@@ -37939,11 +37939,11 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>What <code>eval</code> makes possible: a program that runs Ruby it has never seen – <strong>plugins</strong>. In a real program each plugin is a file (<code>load \"plugins/shout.rb\"</code>), and a new plugin needs no new build. Here the files are Strings:</p>"
+            "html": "<p>What <code>eval</code> makes possible: a program that runs Ruby it has never seen – <strong>plugins</strong>. In a real program each plugin is a file (<code>load \"plugins/upcase.rb\"</code>), and a new plugin needs no new build. Here the files are Strings:</p>"
           },
           {
             "t": "c",
-            "code": "# A plugin is Ruby that arrives while the program runs - in a real\n# program a file (load \"plugins/shout.rb\"), here a String\nPLUGINS = [\n  'class Shout < Plugin\n     def call(text) = text.upcase + \"!\"\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# every subclass of Plugin is noted when it is defined\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# the program has never seen these classes\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
+            "code": "# A plugin is Ruby that arrives while the program runs - in a real\n# program a file (load \"plugins/upcase.rb\"), here a String\nPLUGINS = [\n  'class Upcase < Plugin\n     def call(text) = text.upcase\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# every subclass of Plugin is noted when it is defined\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# the program has never seen these classes\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
           },
           {
             "t": "h",
@@ -38011,11 +38011,11 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>eval</code>で何ができるか。見たことのないRubyを実行するプログラム、つまり<strong>プラグイン</strong>です。本物のプログラムでは、プラグインはそれぞれファイルで（<code>load \"plugins/shout.rb\"</code>）、新しいプラグインにビルドは要りません。ここではファイルの代わりに文字列です。</p>"
+            "html": "<p><code>eval</code>で何ができるか。見たことのないRubyを実行するプログラム、つまり<strong>プラグイン</strong>です。本物のプログラムでは、プラグインはそれぞれファイルで（<code>load \"plugins/upcase.rb\"</code>）、新しいプラグインにビルドは要りません。ここではファイルの代わりに文字列です。</p>"
           },
           {
             "t": "c",
-            "code": "# プラグインは実行中にやってくるRuby。本物のプログラムでは\n# ファイル（load \"plugins/shout.rb\"）、ここでは文字列\nPLUGINS = [\n  'class Shout < Plugin\n     def call(text) = text.upcase + \"!\"\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# Pluginのサブクラスは、定義されたときに記録される\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# プログラムはこれらのクラスを見たことがない\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
+            "code": "# プラグインは実行中にやってくるRuby。本物のプログラムでは\n# ファイル（load \"plugins/upcase.rb\"）、ここでは文字列\nPLUGINS = [\n  'class Upcase < Plugin\n     def call(text) = text.upcase\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# Pluginのサブクラスは、定義されたときに記録される\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# プログラムはこれらのクラスを見たことがない\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
           },
           {
             "t": "h",
@@ -38083,11 +38083,11 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ce que <code>eval</code> rend possible : un programme qui exécute du Ruby qu’il n’a jamais vu – des <strong>plugins</strong>. Dans un vrai programme, chaque plugin est un fichier (<code>load \"plugins/shout.rb\"</code>), et un nouveau plugin ne demande pas de nouveau build. Ici, les fichiers sont des Strings :</p>"
+            "html": "<p>Ce que <code>eval</code> rend possible : un programme qui exécute du Ruby qu’il n’a jamais vu – des <strong>plugins</strong>. Dans un vrai programme, chaque plugin est un fichier (<code>load \"plugins/upcase.rb\"</code>), et un nouveau plugin ne demande pas de nouveau build. Ici, les fichiers sont des Strings :</p>"
           },
           {
             "t": "c",
-            "code": "# Un plugin, c'est du Ruby qui arrive pendant l'exécution - dans un vrai\n# programme un fichier (load \"plugins/shout.rb\"), ici une String\nPLUGINS = [\n  'class Shout < Plugin\n     def call(text) = text.upcase + \"!\"\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# chaque sous-classe de Plugin est notée dès qu'elle est définie\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# le programme n'a jamais vu ces classes\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
+            "code": "# Un plugin, c'est du Ruby qui arrive pendant l'exécution - dans un vrai\n# programme un fichier (load \"plugins/upcase.rb\"), ici une String\nPLUGINS = [\n  'class Upcase < Plugin\n     def call(text) = text.upcase\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# chaque sous-classe de Plugin est notée dès qu'elle est définie\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# le programme n'a jamais vu ces classes\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
           },
           {
             "t": "h",
@@ -38155,11 +38155,11 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cosa rende possibile <code>eval</code>: un programma che esegue Ruby che non ha mai visto – i <strong>plugin</strong>. In un vero programma ogni plugin è un file (<code>load \"plugins/shout.rb\"</code>), e un nuovo plugin non richiede una nuova build. Qui i file sono String:</p>"
+            "html": "<p>Cosa rende possibile <code>eval</code>: un programma che esegue Ruby che non ha mai visto – i <strong>plugin</strong>. In un vero programma ogni plugin è un file (<code>load \"plugins/upcase.rb\"</code>), e un nuovo plugin non richiede una nuova build. Qui i file sono String:</p>"
           },
           {
             "t": "c",
-            "code": "# Un plugin è Ruby che arriva mentre il programma gira - in un vero\n# programma un file (load \"plugins/shout.rb\"), qui una String\nPLUGINS = [\n  'class Shout < Plugin\n     def call(text) = text.upcase + \"!\"\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# ogni sottoclasse di Plugin viene annotata appena è definita\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# il programma non ha mai visto queste classi\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
+            "code": "# Un plugin è Ruby che arriva mentre il programma gira - in un vero\n# programma un file (load \"plugins/upcase.rb\"), qui una String\nPLUGINS = [\n  'class Upcase < Plugin\n     def call(text) = text.upcase\n   end',\n  'class Reverse < Plugin\n     def call(text) = text.reverse\n   end',\n  'class Count < Plugin\n     def call(text) = \"#{text} (#{text.size} letters)\"\n   end'\n]\n\n# ogni sottoclasse di Plugin viene annotata appena è definita\nclass Plugin\n  @all = []\n\n  def self.all = @all\n\n  def self.inherited(subclass)\n    super\n    Plugin.all << subclass\n  end\nend\n\n# il programma non ha mai visto queste classi\nPLUGINS.each { |source| eval(source) }\n\nPlugin.all.each do |plugin|\n  puts \"#{plugin.name.ljust(8)} #{plugin.new.call(\"chunky bacon\")}\"\nend"
           },
           {
             "t": "h",
@@ -46755,7 +46755,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "def gruss(name:, laut: false)\n  text = \"Hallo, #{name}\"\n  laut ? text.upcase + \"!\" : text\nend\n\ngruss(name: \"Kaz\", laut: true)"
+            "code": "def gruss(name:, foermlich: false)\n  text = \"Hallo, #{name}\"\n  foermlich ? \"Guten Tag, #{name}.\" : text\nend\n\ngruss(name: \"Kaz\", foermlich: true)"
           },
           {
             "t": "h",
@@ -46791,7 +46791,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "def greet(name:, loud: false)\n  text = \"Hello, #{name}\"\n  loud ? text.upcase + \"!\" : text\nend\n\ngreet(name: \"Kaz\", loud: true)"
+            "code": "def greet(name:, formal: false)\n  text = \"Hello, #{name}\"\n  formal ? \"Good day, #{name}.\" : text\nend\n\ngreet(name: \"Kaz\", formal: true)"
           },
           {
             "t": "h",
@@ -46827,7 +46827,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "def greet(name:, loud: false)\n  text = \"Hello, #{name}\"\n  loud ? text.upcase + \"!\" : text\nend\n\ngreet(name: \"Kaz\", loud: true)"
+            "code": "def greet(name:, formal: false)\n  text = \"Hello, #{name}\"\n  formal ? \"Good day, #{name}.\" : text\nend\n\ngreet(name: \"Kaz\", formal: true)"
           },
           {
             "t": "h",
@@ -46863,7 +46863,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "def greet(name:, loud: false)\n  text = \"Hello, #{name}\"\n  loud ? text.upcase + \"!\" : text\nend\n\ngreet(name: \"Kaz\", loud: true)"
+            "code": "def greet(name:, formal: false)\n  text = \"Hello, #{name}\"\n  formal ? \"Good day, #{name}.\" : text\nend\n\ngreet(name: \"Kaz\", formal: true)"
           },
           {
             "t": "h",
@@ -46899,7 +46899,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "def greet(name:, loud: false)\n  text = \"Hello, #{name}\"\n  loud ? text.upcase + \"!\" : text\nend\n\ngreet(name: \"Kaz\", loud: true)"
+            "code": "def greet(name:, formal: false)\n  text = \"Hello, #{name}\"\n  formal ? \"Good day, #{name}.\" : text\nend\n\ngreet(name: \"Kaz\", formal: true)"
           },
           {
             "t": "h",
@@ -49544,7 +49544,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "sonderling = \"normaler String\"\n\ndef sonderling.schrei\n  upcase + \"!!!\"\nend\n\n[sonderling.schrei, String.ancestors.first(4)]"
+            "code": "sonderling = \"normaler String\"\n\ndef sonderling.schild\n  \"[\" + upcase + \"]\"\nend\n\n[sonderling.schild, String.ancestors.first(4)]"
           },
           {
             "t": "h",
@@ -49588,7 +49588,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "oddball = \"a normal string\"\n\ndef oddball.shout\n  upcase + \"!!!\"\nend\n\n[oddball.shout, String.ancestors.first(4)]"
+            "code": "oddball = \"a normal string\"\n\ndef oddball.badge\n  \"[\" + upcase + \"]\"\nend\n\n[oddball.badge, String.ancestors.first(4)]"
           },
           {
             "t": "h",
@@ -49632,7 +49632,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "oddball = \"a normal string\"\n\ndef oddball.shout\n  upcase + \"!!!\"\nend\n\n[oddball.shout, String.ancestors.first(4)]"
+            "code": "oddball = \"a normal string\"\n\ndef oddball.badge\n  \"[\" + upcase + \"]\"\nend\n\n[oddball.badge, String.ancestors.first(4)]"
           },
           {
             "t": "h",
@@ -49676,7 +49676,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "oddball = \"a normal string\"\n\ndef oddball.shout\n  upcase + \"!!!\"\nend\n\n[oddball.shout, String.ancestors.first(4)]"
+            "code": "oddball = \"a normal string\"\n\ndef oddball.badge\n  \"[\" + upcase + \"]\"\nend\n\n[oddball.badge, String.ancestors.first(4)]"
           },
           {
             "t": "h",
@@ -49720,7 +49720,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "oddball = \"a normal string\"\n\ndef oddball.shout\n  upcase + \"!!!\"\nend\n\n[oddball.shout, String.ancestors.first(4)]"
+            "code": "oddball = \"a normal string\"\n\ndef oddball.badge\n  \"[\" + upcase + \"]\"\nend\n\n[oddball.badge, String.ancestors.first(4)]"
           },
           {
             "t": "h",
@@ -51206,7 +51206,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ein gewöhnliches <code>\"Toast\"</code> ist nicht teilbar, weil sich ein String ändern kann; <code>42</code> schon, weil es das nie kann. Und sobald die Karte teilbar ist, kann niemand mehr <code>\"verbrannt\"</code> hinzufügen – weder dieses Programm noch ein Ractor.</p><p>Die Ractors selbst kannst du auf dieser Seite nicht starten: Dieses Ruby läuft als WebAssembly in einem einzigen Thread, und <code>Ractor.new</code> wirft einen <code>NotImplementedError</code>. Auf deinem Computer geht es – mit einer Warnung, dass die Ractor-API noch <em>experimentell</em> ist. Ruby 4.0 hat sie umgebaut: <code>value</code> wartet auf einen Ractor und gibt den letzten Wert seines Blocks zurück (bis Ruby 3.4 hiess das <code>take</code>), <code>send</code> (oder <code>&lt;&lt;</code>) legt eine Nachricht in den Eingang eines Ractors und <code>Ractor.receive</code> holt sie heraus, und Antworten gehen über einen <code>Ractor::Port</code> zurück, einen Briefkasten, den man einem Ractor mitgeben kann (<code>Ractor.yield</code> gibt es nicht mehr).</p><div class='offweb' data-title='Auf deinem Computer: Ractors'><p>Speichere das als <code>ractors.rb</code> und starte es mit <code>ruby ractors.rb</code> – und schau dir die Auslastung deines Prozessors an, während die vier Fibonacci-Zahlen gerechnet werden.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# vier Ractors rechnen gleichzeitig, auf vier Kernen\narbeiter = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np arbeiter.map(&amp;:value)       # auf jeden warten und sein Ergebnis nehmen\n\nport = Ractor::Port.new       # ein eigener Briefkasten für die Antworten\nrufer = Ractor.new(port) do |antworten|\n  while (wort = Ractor.receive) != :stop   # holt die nächste Nachricht\n    antworten &lt;&lt; wort.upcase\n  end\nend\nrufer.send(&quot;Speck&quot;)           # legt eine Nachricht in seinen Eingang\np port.receive                # =&gt; &quot;SPECK&quot;\nrufer.send(:stop)\n\nwort = &quot;Eier&quot;\nRactor.new { wort }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>Die letzte Zeile zeigt die Isolation: Der Block eines Ractors darf nicht nach draussen nach <code>wort</code> greifen. Was er braucht, bekommt er als Argument von <code>Ractor.new</code> oder als Nachricht – als Kopie, ausser das Objekt ist teilbar oder wird mit <code>send(obj, move: true)</code> verschoben, danach darf der Absender es nicht mehr anfassen. Als Faustregel: <strong>Fibers</strong> für viele Aufgaben, die vor allem warten, <strong>Threads</strong> für ein paar davon, und <strong>Ractors</strong>, wenn der Prozessor selbst der Engpass ist.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe den einfachsten Scheduler überhaupt, einen ohne Uhr: <code>abwechselnd(*fibers)</code> setzt jeden Fiber, der noch lebt, einmal fort, in der gegebenen Reihenfolge, und geht immer wieder reihum, bis keiner mehr lebt. Es sammelt, was jedes <code>resume</code> zurückgibt – die mit <code>Fiber.yield</code> gelieferten Werte und den letzten Wert jedes Fibers – und gibt die Liste zurück. Für Speck und Kaffee unten ist das <code>[\"Speck: brutzeln\", \"Kaffee: mahlen\", \"Speck: wenden\", \"Kaffee: bereit\", \"Speck: knusprig\"]</code>; ganz ohne Fibers <code>[]</code>.</div>"
+            "html": "<p>Ein gewöhnliches <code>\"Toast\"</code> ist nicht teilbar, weil sich ein String ändern kann; <code>42</code> schon, weil es das nie kann. Und sobald die Karte teilbar ist, kann niemand mehr <code>\"verbrannt\"</code> hinzufügen – weder dieses Programm noch ein Ractor.</p><p>Die Ractors selbst kannst du auf dieser Seite nicht starten: Dieses Ruby läuft als WebAssembly in einem einzigen Thread, und <code>Ractor.new</code> wirft einen <code>NotImplementedError</code>. Auf deinem Computer geht es – mit einer Warnung, dass die Ractor-API noch <em>experimentell</em> ist. Ruby 4.0 hat sie umgebaut: <code>value</code> wartet auf einen Ractor und gibt den letzten Wert seines Blocks zurück (bis Ruby 3.4 hiess das <code>take</code>), <code>send</code> (oder <code>&lt;&lt;</code>) legt eine Nachricht in den Eingang eines Ractors und <code>Ractor.receive</code> holt sie heraus, und Antworten gehen über einen <code>Ractor::Port</code> zurück, einen Briefkasten, den man einem Ractor mitgeben kann (<code>Ractor.yield</code> gibt es nicht mehr).</p><div class='offweb' data-title='Auf deinem Computer: Ractors'><p>Speichere das als <code>ractors.rb</code> und starte es mit <code>ruby ractors.rb</code> – und schau dir die Auslastung deines Prozessors an, während die vier Fibonacci-Zahlen gerechnet werden.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# vier Ractors rechnen gleichzeitig, auf vier Kernen\narbeiter = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np arbeiter.map(&amp;:value)       # auf jeden warten und sein Ergebnis nehmen\n\nport = Ractor::Port.new       # ein eigener Briefkasten für die Antworten\ngrossmacher = Ractor.new(port) do |antworten|\n  while (wort = Ractor.receive) != :stop   # holt die nächste Nachricht\n    antworten &lt;&lt; wort.upcase\n  end\nend\ngrossmacher.send(&quot;Speck&quot;)           # legt eine Nachricht in seinen Eingang\np port.receive                # =&gt; &quot;SPECK&quot;\ngrossmacher.send(:stop)\n\nwort = &quot;Eier&quot;\nRactor.new { wort }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>Die letzte Zeile zeigt die Isolation: Der Block eines Ractors darf nicht nach draussen nach <code>wort</code> greifen. Was er braucht, bekommt er als Argument von <code>Ractor.new</code> oder als Nachricht – als Kopie, ausser das Objekt ist teilbar oder wird mit <code>send(obj, move: true)</code> verschoben, danach darf der Absender es nicht mehr anfassen. Als Faustregel: <strong>Fibers</strong> für viele Aufgaben, die vor allem warten, <strong>Threads</strong> für ein paar davon, und <strong>Ractors</strong>, wenn der Prozessor selbst der Engpass ist.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe den einfachsten Scheduler überhaupt, einen ohne Uhr: <code>abwechselnd(*fibers)</code> setzt jeden Fiber, der noch lebt, einmal fort, in der gegebenen Reihenfolge, und geht immer wieder reihum, bis keiner mehr lebt. Es sammelt, was jedes <code>resume</code> zurückgibt – die mit <code>Fiber.yield</code> gelieferten Werte und den letzten Wert jedes Fibers – und gibt die Liste zurück. Für Speck und Kaffee unten ist das <code>[\"Speck: brutzeln\", \"Kaffee: mahlen\", \"Speck: wenden\", \"Kaffee: bereit\", \"Speck: knusprig\"]</code>; ganz ohne Fibers <code>[]</code>.</div>"
           },
           {
             "t": "x",
@@ -51258,7 +51258,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A plain <code>\"toast\"</code> is not shareable, because a string can change; <code>42</code> is, because it never can. And once the menu is shareable, nobody can add <code>\"burnt\"</code> any more – not this program, and no Ractor either.</p><p>The Ractors themselves you can't start on this page: this Ruby runs as WebAssembly in a single thread, and <code>Ractor.new</code> raises a <code>NotImplementedError</code>. On your computer it works – with a warning that the Ractor API is still <em>experimental</em>. Ruby 4.0 reworked it: <code>value</code> waits for a Ractor and returns its block's last value (until Ruby 3.4 that was <code>take</code>), <code>send</code> (or <code>&lt;&lt;</code>) puts a message into a Ractor's inbox and <code>Ractor.receive</code> takes it out, and answers go back through a <code>Ractor::Port</code>, a mailbox you can hand to a Ractor (<code>Ractor.yield</code> is gone).</p><div class='offweb' data-title='On your machine: Ractors'><p>Save this as <code>ractors.rb</code> and run it with <code>ruby ractors.rb</code> – and watch your processor's load while the four Fibonacci numbers are computed.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nshouter = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nshouter.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nshouter.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>The last line shows the isolation: a Ractor's block must not reach outside for <code>word</code>. Whatever it needs, it gets as an argument of <code>Ractor.new</code> or by message – a copy, unless the object is shareable, or moved with <code>send(obj, move: true)</code>, after which the sender may no longer touch it. A rule of thumb: <strong>fibers</strong> for many tasks that mostly wait, <strong>threads</strong> for a few of them, and <strong>Ractors</strong> when the processor itself is the bottleneck.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Task:</strong> Write the simplest scheduler of all, one without a clock: <code>take_turns(*fibers)</code> resumes every fiber that is still alive once, in the order given, and goes round again and again until none is alive any more. It collects what every <code>resume</code> returns – the values passed to <code>Fiber.yield</code> and each fiber's last value – and returns the list. For the bacon and the coffee below that is <code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code>; without any fibers it is <code>[]</code>.</div>"
+            "html": "<p>A plain <code>\"toast\"</code> is not shareable, because a string can change; <code>42</code> is, because it never can. And once the menu is shareable, nobody can add <code>\"burnt\"</code> any more – not this program, and no Ractor either.</p><p>The Ractors themselves you can't start on this page: this Ruby runs as WebAssembly in a single thread, and <code>Ractor.new</code> raises a <code>NotImplementedError</code>. On your computer it works – with a warning that the Ractor API is still <em>experimental</em>. Ruby 4.0 reworked it: <code>value</code> waits for a Ractor and returns its block's last value (until Ruby 3.4 that was <code>take</code>), <code>send</code> (or <code>&lt;&lt;</code>) puts a message into a Ractor's inbox and <code>Ractor.receive</code> takes it out, and answers go back through a <code>Ractor::Port</code>, a mailbox you can hand to a Ractor (<code>Ractor.yield</code> is gone).</p><div class='offweb' data-title='On your machine: Ractors'><p>Save this as <code>ractors.rb</code> and run it with <code>ruby ractors.rb</code> – and watch your processor's load while the four Fibonacci numbers are computed.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nupcaser = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nupcaser.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nupcaser.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>The last line shows the isolation: a Ractor's block must not reach outside for <code>word</code>. Whatever it needs, it gets as an argument of <code>Ractor.new</code> or by message – a copy, unless the object is shareable, or moved with <code>send(obj, move: true)</code>, after which the sender may no longer touch it. A rule of thumb: <strong>fibers</strong> for many tasks that mostly wait, <strong>threads</strong> for a few of them, and <strong>Ractors</strong> when the processor itself is the bottleneck.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Task:</strong> Write the simplest scheduler of all, one without a clock: <code>take_turns(*fibers)</code> resumes every fiber that is still alive once, in the order given, and goes round again and again until none is alive any more. It collects what every <code>resume</code> returns – the values passed to <code>Fiber.yield</code> and each fiber's last value – and returns the list. For the bacon and the coffee below that is <code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code>; without any fibers it is <code>[]</code>.</div>"
           },
           {
             "t": "x",
@@ -51310,7 +51310,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ただの<code>\"toast\"</code>は共有可能ではありません。文字列は変わりうるからです。<code>42</code>は共有可能です。決して変わらないからです。そしてメニューが共有可能になったら、もう誰も<code>\"burnt\"</code>を足せません。このプログラムも、どのRactorもです。</p><p>Ractorそのものは、このページでは起動できません。このRubyはWebAssemblyとしてひとつのスレッドで動いていて、<code>Ractor.new</code>は<code>NotImplementedError</code>を発生させます。自分のコンピューターなら動きます。ただし、Ractor APIはまだ<em>実験的</em>だという警告が出ます。Ruby 4.0でAPIが作り直されました。<code>value</code>はRactorを待って、そのブロックの最後の値を返します（Ruby 3.4までは<code>take</code>でした）。<code>send</code>（または<code>&lt;&lt;</code>）はRactorの受信箱にメッセージを入れ、<code>Ractor.receive</code>がそれを取り出します。返事は<code>Ractor::Port</code>を通って戻ります。Ractorに渡せる郵便受けです（<code>Ractor.yield</code>はなくなりました）。</p><div class='offweb' data-title='自分のコンピューターでは：Ractor'><p><code>ractors.rb</code>として保存して、<code>ruby ractors.rb</code>で実行してみましょう。4つのフィボナッチ数を計算しているあいだ、CPUの使用率を見てみてください。</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nshouter = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nshouter.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nshouter.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>最後の行は隔離を示しています。Ractorのブロックは、外にある<code>word</code>に手を伸ばしてはいけません。必要なものは<code>Ractor.new</code>の引数かメッセージで受け取ります。オブジェクトが共有可能でなければコピーが渡ります。<code>send(obj, move: true)</code>で移動することもでき、そのあと送り手はもうそれに触れません。目安として、ほとんど待っている仕事がたくさんあるなら<strong>Fiber</strong>、少しなら<strong>スレッド</strong>、CPUそのものがボトルネックなら<strong>Ractor</strong>です。</p><div class='docs'><strong>調べてみよう：</strong> <a href='https://docs.ruby-lang.org/ja/latest/class/Fiber.html' target='_blank'>Fiber</a>・<a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Enumerator.html' target='_blank'>Enumerator</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Ractor.html' target='_blank'>Ractor</a>・<a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>課題：</strong>いちばん簡単なスケジューラー、時計のないものを書きましょう。<code>take_turns(*fibers)</code>は、まだ生きているFiberを渡された順にひとつずつ1回再開し、生きているものがなくなるまで何周も回ります。それぞれの<code>resume</code>が返したもの（<code>Fiber.yield</code>で渡された値と、各Fiberの最後の値）を集めて、そのリストを返します。下のbaconとcoffeeなら<code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code>、Fiberがひとつもなければ<code>[]</code>です。</div>"
+            "html": "<p>ただの<code>\"toast\"</code>は共有可能ではありません。文字列は変わりうるからです。<code>42</code>は共有可能です。決して変わらないからです。そしてメニューが共有可能になったら、もう誰も<code>\"burnt\"</code>を足せません。このプログラムも、どのRactorもです。</p><p>Ractorそのものは、このページでは起動できません。このRubyはWebAssemblyとしてひとつのスレッドで動いていて、<code>Ractor.new</code>は<code>NotImplementedError</code>を発生させます。自分のコンピューターなら動きます。ただし、Ractor APIはまだ<em>実験的</em>だという警告が出ます。Ruby 4.0でAPIが作り直されました。<code>value</code>はRactorを待って、そのブロックの最後の値を返します（Ruby 3.4までは<code>take</code>でした）。<code>send</code>（または<code>&lt;&lt;</code>）はRactorの受信箱にメッセージを入れ、<code>Ractor.receive</code>がそれを取り出します。返事は<code>Ractor::Port</code>を通って戻ります。Ractorに渡せる郵便受けです（<code>Ractor.yield</code>はなくなりました）。</p><div class='offweb' data-title='自分のコンピューターでは：Ractor'><p><code>ractors.rb</code>として保存して、<code>ruby ractors.rb</code>で実行してみましょう。4つのフィボナッチ数を計算しているあいだ、CPUの使用率を見てみてください。</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nupcaser = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nupcaser.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nupcaser.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>最後の行は隔離を示しています。Ractorのブロックは、外にある<code>word</code>に手を伸ばしてはいけません。必要なものは<code>Ractor.new</code>の引数かメッセージで受け取ります。オブジェクトが共有可能でなければコピーが渡ります。<code>send(obj, move: true)</code>で移動することもでき、そのあと送り手はもうそれに触れません。目安として、ほとんど待っている仕事がたくさんあるなら<strong>Fiber</strong>、少しなら<strong>スレッド</strong>、CPUそのものがボトルネックなら<strong>Ractor</strong>です。</p><div class='docs'><strong>調べてみよう：</strong> <a href='https://docs.ruby-lang.org/ja/latest/class/Fiber.html' target='_blank'>Fiber</a>・<a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Enumerator.html' target='_blank'>Enumerator</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Ractor.html' target='_blank'>Ractor</a>・<a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>課題：</strong>いちばん簡単なスケジューラー、時計のないものを書きましょう。<code>take_turns(*fibers)</code>は、まだ生きているFiberを渡された順にひとつずつ1回再開し、生きているものがなくなるまで何周も回ります。それぞれの<code>resume</code>が返したもの（<code>Fiber.yield</code>で渡された値と、各Fiberの最後の値）を集めて、そのリストを返します。下のbaconとcoffeeなら<code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code>、Fiberがひとつもなければ<code>[]</code>です。</div>"
           },
           {
             "t": "x",
@@ -51362,7 +51362,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un simple <code>\"toast\"</code> n'est pas partageable, car une chaîne peut changer ; <code>42</code> l'est, car il ne le peut jamais. Et une fois le menu partageable, plus personne ne peut y ajouter <code>\"burnt\"</code> – ni ce programme, ni aucun Ractor.</p><p>Les Ractors eux-mêmes, vous ne pouvez pas les lancer sur cette page : ce Ruby tourne en WebAssembly dans un seul thread, et <code>Ractor.new</code> lève une <code>NotImplementedError</code>. Sur votre ordinateur, cela fonctionne – avec un avertissement : l'API des Ractors est encore <em>expérimentale</em>. Ruby 4.0 l'a remaniée : <code>value</code> attend un Ractor et renvoie la dernière valeur de son bloc (jusqu'à Ruby 3.4, c'était <code>take</code>), <code>send</code> (ou <code>&lt;&lt;</code>) dépose un message dans la boîte de réception d'un Ractor et <code>Ractor.receive</code> l'en retire, et les réponses reviennent par un <code>Ractor::Port</code>, une boîte aux lettres que l'on peut confier à un Ractor (<code>Ractor.yield</code> n'existe plus).</p><div class='offweb' data-title='Sur votre machine : les Ractors'><p>Enregistrez ceci sous <code>ractors.rb</code> et lancez-le avec <code>ruby ractors.rb</code> – et observez la charge de votre processeur pendant le calcul des quatre nombres de Fibonacci.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nshouter = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nshouter.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nshouter.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>La dernière ligne montre l'isolation : le bloc d'un Ractor ne doit pas aller chercher <code>word</code> à l'extérieur. Ce dont il a besoin, il le reçoit comme argument de <code>Ractor.new</code> ou par message – sous forme de copie, sauf si l'objet est partageable ou déplacé avec <code>send(obj, move: true)</code>, après quoi l'expéditeur ne doit plus y toucher. En règle générale : des <strong>fibres</strong> pour beaucoup de tâches qui attendent surtout, des <strong>threads</strong> pour quelques-unes, et des <strong>Ractors</strong> quand c'est le processeur lui-même qui limite.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Exercice :</strong> Écrivez l'ordonnanceur le plus simple qui soit, sans horloge : <code>take_turns(*fibers)</code> reprend une fois chaque fibre encore vivante, dans l'ordre donné, et refait le tour encore et encore jusqu'à ce qu'aucune ne soit plus vivante. Il collecte ce que renvoie chaque <code>resume</code> – les valeurs passées à <code>Fiber.yield</code> et la dernière valeur de chaque fibre – et renvoie la liste. Pour le bacon et le café ci-dessous, c'est <code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code> ; sans aucune fibre, <code>[]</code>.</div>"
+            "html": "<p>Un simple <code>\"toast\"</code> n'est pas partageable, car une chaîne peut changer ; <code>42</code> l'est, car il ne le peut jamais. Et une fois le menu partageable, plus personne ne peut y ajouter <code>\"burnt\"</code> – ni ce programme, ni aucun Ractor.</p><p>Les Ractors eux-mêmes, vous ne pouvez pas les lancer sur cette page : ce Ruby tourne en WebAssembly dans un seul thread, et <code>Ractor.new</code> lève une <code>NotImplementedError</code>. Sur votre ordinateur, cela fonctionne – avec un avertissement : l'API des Ractors est encore <em>expérimentale</em>. Ruby 4.0 l'a remaniée : <code>value</code> attend un Ractor et renvoie la dernière valeur de son bloc (jusqu'à Ruby 3.4, c'était <code>take</code>), <code>send</code> (ou <code>&lt;&lt;</code>) dépose un message dans la boîte de réception d'un Ractor et <code>Ractor.receive</code> l'en retire, et les réponses reviennent par un <code>Ractor::Port</code>, une boîte aux lettres que l'on peut confier à un Ractor (<code>Ractor.yield</code> n'existe plus).</p><div class='offweb' data-title='Sur votre machine : les Ractors'><p>Enregistrez ceci sous <code>ractors.rb</code> et lancez-le avec <code>ruby ractors.rb</code> – et observez la charge de votre processeur pendant le calcul des quatre nombres de Fibonacci.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nupcaser = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nupcaser.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nupcaser.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>La dernière ligne montre l'isolation : le bloc d'un Ractor ne doit pas aller chercher <code>word</code> à l'extérieur. Ce dont il a besoin, il le reçoit comme argument de <code>Ractor.new</code> ou par message – sous forme de copie, sauf si l'objet est partageable ou déplacé avec <code>send(obj, move: true)</code>, après quoi l'expéditeur ne doit plus y toucher. En règle générale : des <strong>fibres</strong> pour beaucoup de tâches qui attendent surtout, des <strong>threads</strong> pour quelques-unes, et des <strong>Ractors</strong> quand c'est le processeur lui-même qui limite.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Exercice :</strong> Écrivez l'ordonnanceur le plus simple qui soit, sans horloge : <code>take_turns(*fibers)</code> reprend une fois chaque fibre encore vivante, dans l'ordre donné, et refait le tour encore et encore jusqu'à ce qu'aucune ne soit plus vivante. Il collecte ce que renvoie chaque <code>resume</code> – les valeurs passées à <code>Fiber.yield</code> et la dernière valeur de chaque fibre – et renvoie la liste. Pour le bacon et le café ci-dessous, c'est <code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code> ; sans aucune fibre, <code>[]</code>.</div>"
           },
           {
             "t": "x",
@@ -51414,7 +51414,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un semplice <code>\"toast\"</code> non è condivisibile, perché una stringa può cambiare; <code>42</code> sì, perché non può mai farlo. E una volta che il menu è condivisibile, nessuno può più aggiungere <code>\"burnt\"</code> – né questo programma, né alcun Ractor.</p><p>I Ractor veri e propri non puoi avviarli in questa pagina: questo Ruby gira come WebAssembly in un solo thread, e <code>Ractor.new</code> solleva un <code>NotImplementedError</code>. Sul tuo computer funziona – con un avviso che l'API dei Ractor è ancora <em>sperimentale</em>. Ruby 4.0 l'ha rifatta: <code>value</code> aspetta un Ractor e restituisce l'ultimo valore del suo blocco (fino a Ruby 3.4 era <code>take</code>), <code>send</code> (o <code>&lt;&lt;</code>) mette un messaggio nella casella di un Ractor e <code>Ractor.receive</code> lo tira fuori, e le risposte tornano attraverso un <code>Ractor::Port</code>, una casella di posta che puoi dare a un Ractor (<code>Ractor.yield</code> non c'è più).</p><div class='offweb' data-title='Sul tuo computer: i Ractor'><p>Salva questo come <code>ractors.rb</code> e avvialo con <code>ruby ractors.rb</code> – e guarda il carico del processore mentre vengono calcolati i quattro numeri di Fibonacci.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nshouter = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nshouter.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nshouter.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>L'ultima riga mostra l'isolamento: il blocco di un Ractor non deve allungare la mano fuori per prendere <code>word</code>. Quello che gli serve lo riceve come argomento di <code>Ractor.new</code> o come messaggio – come copia, a meno che l'oggetto sia condivisibile o venga spostato con <code>send(obj, move: true)</code>, dopodiché il mittente non deve più toccarlo. Come regola pratica: <strong>fiber</strong> per tanti compiti che soprattutto aspettano, <strong>thread</strong> per pochi, e <strong>Ractor</strong> quando il collo di bottiglia è il processore stesso.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Esercizio:</strong> Scrivi lo scheduler più semplice di tutti, senza orologio: <code>take_turns(*fibers)</code> riprende una volta ogni fiber ancora viva, nell'ordine dato, e rifà il giro ancora e ancora finché nessuna è più viva. Raccoglie ciò che restituisce ogni <code>resume</code> – i valori passati a <code>Fiber.yield</code> e l'ultimo valore di ogni fiber – e restituisce la lista. Per il bacon e il caffè qui sotto è <code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code>; senza nessuna fiber, <code>[]</code>.</div>"
+            "html": "<p>Un semplice <code>\"toast\"</code> non è condivisibile, perché una stringa può cambiare; <code>42</code> sì, perché non può mai farlo. E una volta che il menu è condivisibile, nessuno può più aggiungere <code>\"burnt\"</code> – né questo programma, né alcun Ractor.</p><p>I Ractor veri e propri non puoi avviarli in questa pagina: questo Ruby gira come WebAssembly in un solo thread, e <code>Ractor.new</code> solleva un <code>NotImplementedError</code>. Sul tuo computer funziona – con un avviso che l'API dei Ractor è ancora <em>sperimentale</em>. Ruby 4.0 l'ha rifatta: <code>value</code> aspetta un Ractor e restituisce l'ultimo valore del suo blocco (fino a Ruby 3.4 era <code>take</code>), <code>send</code> (o <code>&lt;&lt;</code>) mette un messaggio nella casella di un Ractor e <code>Ractor.receive</code> lo tira fuori, e le risposte tornano attraverso un <code>Ractor::Port</code>, una casella di posta che puoi dare a un Ractor (<code>Ractor.yield</code> non c'è più).</p><div class='offweb' data-title='Sul tuo computer: i Ractor'><p>Salva questo come <code>ractors.rb</code> e avvialo con <code>ruby ractors.rb</code> – e guarda il carico del processore mentre vengono calcolati i quattro numeri di Fibonacci.</p><pre><code># ractors.rb - ruby ractors.rb (Ruby 4.0)\ndef fib(n) = n &lt; 2 ? n : fib(n - 1) + fib(n - 2)\n\n# four Ractors compute at the same time, on four cores\nworkers = [30, 31, 32, 33].map { |n| Ractor.new(n) { |k| fib(k) } }\np workers.map(&amp;:value)        # wait for each one and take its result\n\nport = Ractor::Port.new       # a mailbox of our own, for the answers\nupcaser = Ractor.new(port) do |answers|\n  while (word = Ractor.receive) != :stop   # takes the next message out of its inbox\n    answers &lt;&lt; word.upcase\n  end\nend\nupcaser.send(&quot;bacon&quot;)         # puts a message into its inbox\np port.receive                # =&gt; &quot;BACON&quot;\nupcaser.send(:stop)\n\nword = &quot;eggs&quot;\nRactor.new { word }           # ArgumentError: can not isolate a Proc ...</code></pre></div><p>L'ultima riga mostra l'isolamento: il blocco di un Ractor non deve allungare la mano fuori per prendere <code>word</code>. Quello che gli serve lo riceve come argomento di <code>Ractor.new</code> o come messaggio – come copia, a meno che l'oggetto sia condivisibile o venga spostato con <code>send(obj, move: true)</code>, dopodiché il mittente non deve più toccarlo. Come regola pratica: <strong>fiber</strong> per tanti compiti che soprattutto aspettano, <strong>thread</strong> per pochi, e <strong>Ractor</strong> quando il collo di bottiglia è il processore stesso.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Fiber.html' target='_blank'>Fiber</a> · <a href='https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html' target='_blank'>Fiber::Scheduler</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Ractor.html' target='_blank'>Ractor</a> · <a href='https://github.com/socketry/async' target='_blank'>async</a></div><div class='task'><strong>Esercizio:</strong> Scrivi lo scheduler più semplice di tutti, senza orologio: <code>take_turns(*fibers)</code> riprende una volta ogni fiber ancora viva, nell'ordine dato, e rifà il giro ancora e ancora finché nessuna è più viva. Raccoglie ciò che restituisce ogni <code>resume</code> – i valori passati a <code>Fiber.yield</code> e l'ultimo valore di ogni fiber – e restituisce la lista. Per il bacon e il caffè qui sotto è <code>[\"bacon: sizzle\", \"coffee: grind\", \"bacon: flip\", \"coffee: ready\", \"bacon: crispy\"]</code>; senza nessuna fiber, <code>[]</code>.</div>"
           },
           {
             "t": "x",
@@ -52395,7 +52395,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='msc-source' data-title='Im Quellcode (CRuby 4.0.0)'><ul><li><code>getlocal</code> geht <code>level</code> Schritte der ep-Kette entlang: <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>Das Env zieht auf den Heap, wenn ein Proc oder ein Binding entsteht: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (und <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, das auch die Envs darum herum umzieht).</li><li>Das <code>specval</code> eines Blocks ist <code>ep[-1]</code>: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>geheimnis_von(pr)</code>: Es gibt den Wert der Variablen <code>geheimnis</code> zurück, die der Proc <code>pr</code> eingeschlossen hat – ohne <code>pr</code> aufzurufen (die Procs, die es bekommt, würden laut protestieren).</div>"
+            "html": "<div class='msc-source' data-title='Im Quellcode (CRuby 4.0.0)'><ul><li><code>getlocal</code> geht <code>level</code> Schritte der ep-Kette entlang: <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>Das Env zieht auf den Heap, wenn ein Proc oder ein Binding entsteht: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (und <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, das auch die Envs darum herum umzieht).</li><li>Das <code>specval</code> eines Blocks ist <code>ep[-1]</code>: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>geheimnis_von(pr)</code>: Es gibt den Wert der Variablen <code>geheimnis</code> zurück, die der Proc <code>pr</code> eingeschlossen hat – ohne <code>pr</code> aufzurufen (die Procs, die es bekommt, würden beim Aufruf einen Fehler auslösen).</div>"
           },
           {
             "t": "x",
@@ -52439,7 +52439,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='msc-source' data-title='In the source (CRuby 4.0.0)'><ul><li><code>getlocal</code> walks <code>level</code> steps along the ep chain: <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>The env moves to the heap when a Proc or binding is made: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (and <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, which also moves the envs around it).</li><li>A block's <code>specval</code> is <code>ep[-1]</code>: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Task:</strong> Write <code>secret_of(pr)</code>: it gives back the value of the variable <code>secret</code> that the Proc <code>pr</code> closed over – without calling <code>pr</code> (the Procs it gets would complain loudly).</div>"
+            "html": "<div class='msc-source' data-title='In the source (CRuby 4.0.0)'><ul><li><code>getlocal</code> walks <code>level</code> steps along the ep chain: <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>The env moves to the heap when a Proc or binding is made: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (and <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, which also moves the envs around it).</li><li>A block's <code>specval</code> is <code>ep[-1]</code>: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Task:</strong> Write <code>secret_of(pr)</code>: it gives back the value of the variable <code>secret</code> that the Proc <code>pr</code> closed over – without calling <code>pr</code> (the Procs it gets raise an error when called).</div>"
           },
           {
             "t": "x",
@@ -52483,7 +52483,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='msc-source' data-title='ソースコードでは（CRuby 4.0.0）'><ul><li><code>getlocal</code>はepチェーンを<code>level</code>歩だけたどります：<a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>。</li><li>Procやbindingが作られるとき、envはヒープへ移ります：<a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a>（そして周りのenvも一緒に移す<a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>）。</li><li>ブロックの<code>specval</code>は<code>ep[-1]</code>です：<a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>。</li></ul></div><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a>（英語）・<a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a>（英語）</div><div class='task'><strong>課題：</strong><code>secret_of(pr)</code>を書いてください。Proc <code>pr</code>が閉じ込めている変数<code>secret</code>の値を返します。ただし<code>pr</code>は呼ばずに（渡されるProcは呼ばれると大声で文句を言います）。</div>"
+            "html": "<div class='msc-source' data-title='ソースコードでは（CRuby 4.0.0）'><ul><li><code>getlocal</code>はepチェーンを<code>level</code>歩だけたどります：<a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>。</li><li>Procやbindingが作られるとき、envはヒープへ移ります：<a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a>（そして周りのenvも一緒に移す<a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>）。</li><li>ブロックの<code>specval</code>は<code>ep[-1]</code>です：<a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>。</li></ul></div><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a>（英語）・<a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a>（英語）</div><div class='task'><strong>課題：</strong><code>secret_of(pr)</code>を書いてください。Proc <code>pr</code>が閉じ込めている変数<code>secret</code>の値を返します。ただし<code>pr</code>は呼ばずに（渡されるProcは呼ばれるとエラーを起こします）。</div>"
           },
           {
             "t": "x",
@@ -52527,7 +52527,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='msc-source' data-title='Dans le code source (CRuby 4.0.0)'><ul><li><code>getlocal</code> remonte <code>level</code> pas le long de la chaîne des ep : <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>L'env passe sur le tas quand un Proc ou un binding est créé : <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (et <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, qui déplace aussi les envs qui l'entourent).</li><li>Le <code>specval</code> d'un bloc est <code>ep[-1]</code> : <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>secret_of(pr)</code> : elle renvoie la valeur de la variable <code>secret</code> que le Proc <code>pr</code> a capturée – sans appeler <code>pr</code> (les Procs qu'elle reçoit protesteraient bruyamment).</div>"
+            "html": "<div class='msc-source' data-title='Dans le code source (CRuby 4.0.0)'><ul><li><code>getlocal</code> remonte <code>level</code> pas le long de la chaîne des ep : <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>L'env passe sur le tas quand un Proc ou un binding est créé : <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (et <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, qui déplace aussi les envs qui l'entourent).</li><li>Le <code>specval</code> d'un bloc est <code>ep[-1]</code> : <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>secret_of(pr)</code> : elle renvoie la valeur de la variable <code>secret</code> que le Proc <code>pr</code> a capturée – sans appeler <code>pr</code> (les Procs qu'elle reçoit lèveraient une erreur si on les appelait).</div>"
           },
           {
             "t": "x",
@@ -52571,7 +52571,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='msc-source' data-title='Nel codice sorgente (CRuby 4.0.0)'><ul><li><code>getlocal</code> percorre <code>level</code> passi lungo la catena degli ep: <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>L’env si sposta nello heap quando viene creato un Proc o un binding: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (e <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, che sposta anche gli env intorno).</li><li>Lo <code>specval</code> di un blocco è <code>ep[-1]</code>: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Esercizio:</strong> scrivi <code>secret_of(pr)</code>: restituisce il valore della variabile <code>secret</code> che il Proc <code>pr</code> ha catturato – senza chiamare <code>pr</code> (i Proc che riceve protesterebbero rumorosamente).</div>"
+            "html": "<div class='msc-source' data-title='Nel codice sorgente (CRuby 4.0.0)'><ul><li><code>getlocal</code> percorre <code>level</code> passi lungo la catena degli ep: <a href='https://github.com/ruby/ruby/blob/v4.0.0/insns.def#L77' target='_blank'><code>getlocal:77</code></a>.</li><li>L’env si sposta nello heap quando viene creato un Proc o un binding: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1180' target='_blank'><code>vm_make_env_object:1180</code></a> (e <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm.c#L1077' target='_blank'><code>vm_make_env_each:1077</code></a>, che sposta anche gli env intorno).</li><li>Lo <code>specval</code> di un blocco è <code>ep[-1]</code>: <a href='https://github.com/ruby/ruby/blob/v4.0.0/vm_core.h#L1418' target='_blank'><code>VM_ENV_DATA_INDEX_SPECVAL:1418</code></a>.</li></ul></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Proc.html' target='_blank'>Proc</a> · <a href='https://docs.ruby-lang.org/en/4.0/Binding.html' target='_blank'>Binding</a></div><div class='task'><strong>Esercizio:</strong> scrivi <code>secret_of(pr)</code>: restituisce il valore della variabile <code>secret</code> che il Proc <code>pr</code> ha catturato – senza chiamare <code>pr</code> (i Proc che riceve solleverebbero un errore se venissero chiamati).</div>"
           },
           {
             "t": "x",
@@ -53201,7 +53201,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Schreiend\n  def gruss = super.upcase + \"!\"\nend\n\nmodule Hoeflich\n  def gruss = \"bitte, \" + super\nend\n\nclass Welpe\n  def gruss = \"hallo\"\nend\n\nclass Jungfuchs < Welpe\n  include Hoeflich\n  prepend Schreiend\n  def gruss = \"Jungfuchs sagt \" + super\nend\n\njung = Jungfuchs.new\n[jung.gruss, Jungfuchs.ancestors.first(5)]"
+            "code": "module Grossschrift\n  def gruss = super.upcase\nend\n\nmodule Hoeflich\n  def gruss = \"bitte, \" + super\nend\n\nclass Welpe\n  def gruss = \"hallo\"\nend\n\nclass Jungfuchs < Welpe\n  include Hoeflich\n  prepend Grossschrift\n  def gruss = \"Jungfuchs sagt \" + super\nend\n\njung = Jungfuchs.new\n[jung.gruss, Jungfuchs.ancestors.first(5)]"
           },
           {
             "t": "c",
@@ -53209,7 +53209,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Geh hindurch. Die Suche beginnt bei <code>Schreiend</code>, nicht bei <code>Jungfuchs</code>: <code>prepend</code> hat das Modul davorgesetzt, und die eigenen Methoden von <code>Jungfuchs</code> sind einen Platz nach unten gerückt, in eine versteckte «Origin»-Klasse. Auch <code>include</code> hat <code>Hoeflich</code> nicht in <code>Jungfuchs</code> kopiert – es hat eine kleine Stellvertreterklasse, eine <strong>iclass</strong>, direkt nach <code>Jungfuchs</code> in die Kette gesetzt, die auf die Methodentabelle des Moduls zeigt. Der erste Treffer gewinnt; jedes <code>super</code> setzt die Suche von dort aus fort, und so landen alle vier <code>gruss</code> in einem Satz.</p><p>Und eine Methode für ein einziges Objekt? Die kann nicht in <code>Jungfuchs</code>. Ruby macht eine Klasse nur für dieses Objekt – seine <strong>Singleton-Klasse</strong> – und setzt sie zwischen das Objekt und <code>Jungfuchs</code>:</p>"
+            "html": "<p>Geh hindurch. Die Suche beginnt bei <code>Grossschrift</code>, nicht bei <code>Jungfuchs</code>: <code>prepend</code> hat das Modul davorgesetzt, und die eigenen Methoden von <code>Jungfuchs</code> sind einen Platz nach unten gerückt, in eine versteckte «Origin»-Klasse. Auch <code>include</code> hat <code>Hoeflich</code> nicht in <code>Jungfuchs</code> kopiert – es hat eine kleine Stellvertreterklasse, eine <strong>iclass</strong>, direkt nach <code>Jungfuchs</code> in die Kette gesetzt, die auf die Methodentabelle des Moduls zeigt. Der erste Treffer gewinnt; jedes <code>super</code> setzt die Suche von dort aus fort, und so landen alle vier <code>gruss</code> in einem Satz.</p><p>Und eine Methode für ein einziges Objekt? Die kann nicht in <code>Jungfuchs</code>. Ruby macht eine Klasse nur für dieses Objekt – seine <strong>Singleton-Klasse</strong> – und setzt sie zwischen das Objekt und <code>Jungfuchs</code>:</p>"
           },
           {
             "t": "c",
@@ -53249,7 +53249,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Shouty\n  def greet = super.upcase + \"!\"\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Shouty\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
+            "code": "module Uppercase\n  def greet = super.upcase\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Uppercase\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
           },
           {
             "t": "c",
@@ -53257,7 +53257,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Step through it. The search starts at <code>Shouty</code>, not at <code>Kit</code>: <code>prepend</code> put the module in front, and <code>Kit</code>'s own methods moved one place down, into a hidden \"origin\" class. <code>include</code> did not copy <code>Courteous</code> into <code>Kit</code> either – it put a small proxy class, an <strong>iclass</strong>, into the chain right after <code>Kit</code>, pointing at the module's method table. The first hit wins; every <code>super</code> continues the search from there, which is how all four <code>greet</code>s end up in one sentence.</p><p>And a method for one single object? It cannot go into <code>Kit</code>. Ruby makes a class just for this object – its <strong>singleton class</strong> – and puts it between the object and <code>Kit</code>:</p>"
+            "html": "<p>Step through it. The search starts at <code>Uppercase</code>, not at <code>Kit</code>: <code>prepend</code> put the module in front, and <code>Kit</code>'s own methods moved one place down, into a hidden \"origin\" class. <code>include</code> did not copy <code>Courteous</code> into <code>Kit</code> either – it put a small proxy class, an <strong>iclass</strong>, into the chain right after <code>Kit</code>, pointing at the module's method table. The first hit wins; every <code>super</code> continues the search from there, which is how all four <code>greet</code>s end up in one sentence.</p><p>And a method for one single object? It cannot go into <code>Kit</code>. Ruby makes a class just for this object – its <strong>singleton class</strong> – and puts it between the object and <code>Kit</code>:</p>"
           },
           {
             "t": "c",
@@ -53297,7 +53297,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Shouty\n  def greet = super.upcase + \"!\"\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Shouty\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
+            "code": "module Uppercase\n  def greet = super.upcase\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Uppercase\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
           },
           {
             "t": "c",
@@ -53305,7 +53305,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ステップ実行してみましょう。探索は<code>Kit</code>ではなく<code>Shouty</code>から始まります。<code>prepend</code>がモジュールを前に置き、<code>Kit</code>自身のメソッドは1つ下の、隠れた「origin」クラスに移ったのです。<code>include</code>も<code>Courteous</code>を<code>Kit</code>にコピーしたわけではありません。小さな代理クラス、<strong>iclass</strong>を<code>Kit</code>のすぐ後ろのチェーンに入れ、それがモジュールのメソッドテーブルを指しています。最初に見つかったものが勝ちます。<code>super</code>はそのたびにそこから探索を続けます。だから4つの<code>greet</code>がすべて1つの文になるのです。</p><p>では、たった1つのオブジェクトのためのメソッドは？ それは<code>Kit</code>には入れられません。Rubyはこのオブジェクト専用のクラス、<strong>特異クラス</strong>を作り、オブジェクトと<code>Kit</code>のあいだに置きます：</p>"
+            "html": "<p>ステップ実行してみましょう。探索は<code>Kit</code>ではなく<code>Uppercase</code>から始まります。<code>prepend</code>がモジュールを前に置き、<code>Kit</code>自身のメソッドは1つ下の、隠れた「origin」クラスに移ったのです。<code>include</code>も<code>Courteous</code>を<code>Kit</code>にコピーしたわけではありません。小さな代理クラス、<strong>iclass</strong>を<code>Kit</code>のすぐ後ろのチェーンに入れ、それがモジュールのメソッドテーブルを指しています。最初に見つかったものが勝ちます。<code>super</code>はそのたびにそこから探索を続けます。だから4つの<code>greet</code>がすべて1つの文になるのです。</p><p>では、たった1つのオブジェクトのためのメソッドは？ それは<code>Kit</code>には入れられません。Rubyはこのオブジェクト専用のクラス、<strong>特異クラス</strong>を作り、オブジェクトと<code>Kit</code>のあいだに置きます：</p>"
           },
           {
             "t": "c",
@@ -53345,7 +53345,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Shouty\n  def greet = super.upcase + \"!\"\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Shouty\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
+            "code": "module Uppercase\n  def greet = super.upcase\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Uppercase\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
           },
           {
             "t": "c",
@@ -53353,7 +53353,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Avancez pas à pas. La recherche commence à <code>Shouty</code>, pas à <code>Kit</code> : <code>prepend</code> a placé le module devant, et les méthodes propres à <code>Kit</code> ont reculé d'une place, dans une classe « origin » cachée. <code>include</code> n'a pas non plus copié <code>Courteous</code> dans <code>Kit</code> – il a inséré une petite classe proxy, une <strong>iclass</strong>, dans la chaîne juste après <code>Kit</code>, qui pointe vers la table des méthodes du module. Le premier trouvé l'emporte ; chaque <code>super</code> poursuit la recherche à partir de là, et c'est ainsi que les quatre <code>greet</code> finissent dans une seule phrase.</p><p>Et une méthode pour un seul objet ? Elle ne peut pas aller dans <code>Kit</code>. Ruby crée une classe rien que pour cet objet – sa <strong>classe singleton</strong> – et la place entre l'objet et <code>Kit</code> :</p>"
+            "html": "<p>Avancez pas à pas. La recherche commence à <code>Uppercase</code>, pas à <code>Kit</code> : <code>prepend</code> a placé le module devant, et les méthodes propres à <code>Kit</code> ont reculé d'une place, dans une classe « origin » cachée. <code>include</code> n'a pas non plus copié <code>Courteous</code> dans <code>Kit</code> – il a inséré une petite classe proxy, une <strong>iclass</strong>, dans la chaîne juste après <code>Kit</code>, qui pointe vers la table des méthodes du module. Le premier trouvé l'emporte ; chaque <code>super</code> poursuit la recherche à partir de là, et c'est ainsi que les quatre <code>greet</code> finissent dans une seule phrase.</p><p>Et une méthode pour un seul objet ? Elle ne peut pas aller dans <code>Kit</code>. Ruby crée une classe rien que pour cet objet – sa <strong>classe singleton</strong> – et la place entre l'objet et <code>Kit</code> :</p>"
           },
           {
             "t": "c",
@@ -53393,7 +53393,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "module Shouty\n  def greet = super.upcase + \"!\"\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Shouty\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
+            "code": "module Uppercase\n  def greet = super.upcase\nend\n\nmodule Courteous\n  def greet = \"please, \" + super\nend\n\nclass Pup\n  def greet = \"hi\"\nend\n\nclass Kit < Pup\n  include Courteous\n  prepend Uppercase\n  def greet = \"kit says \" + super\nend\n\nkit = Kit.new\n[kit.greet, Kit.ancestors.first(5)]"
           },
           {
             "t": "c",
@@ -53401,7 +53401,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eseguilo passo per passo. La ricerca parte da <code>Shouty</code>, non da <code>Kit</code>: <code>prepend</code> ha messo il modulo davanti, e i metodi propri di <code>Kit</code> sono scesi di un posto, in una classe «origin» nascosta. Neanche <code>include</code> ha copiato <code>Courteous</code> in <code>Kit</code> – ha inserito una piccola classe proxy, una <strong>iclass</strong>, nella catena subito dopo <code>Kit</code>, che punta alla tabella dei metodi del modulo. Vince il primo risultato; ogni <code>super</code> continua la ricerca da lì, ed è così che tutti e quattro i <code>greet</code> finiscono in una sola frase.</p><p>E un metodo per un singolo oggetto? Non può andare in <code>Kit</code>. Ruby crea una classe solo per questo oggetto – la sua <strong>singleton class</strong> – e la mette tra l’oggetto e <code>Kit</code>:</p>"
+            "html": "<p>Eseguilo passo per passo. La ricerca parte da <code>Uppercase</code>, non da <code>Kit</code>: <code>prepend</code> ha messo il modulo davanti, e i metodi propri di <code>Kit</code> sono scesi di un posto, in una classe «origin» nascosta. Neanche <code>include</code> ha copiato <code>Courteous</code> in <code>Kit</code> – ha inserito una piccola classe proxy, una <strong>iclass</strong>, nella catena subito dopo <code>Kit</code>, che punta alla tabella dei metodi del modulo. Vince il primo risultato; ogni <code>super</code> continua la ricerca da lì, ed è così che tutti e quattro i <code>greet</code> finiscono in una sola frase.</p><p>E un metodo per un singolo oggetto? Non può andare in <code>Kit</code>. Ruby crea una classe solo per questo oggetto – la sua <strong>singleton class</strong> – e la mette tra l’oggetto e <code>Kit</code>:</p>"
           },
           {
             "t": "c",
@@ -56230,7 +56230,7 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "l'oggetto è di questa classe? / tutta la linea di discendenza"
         },
         {
-          "c": "module Loud\n  def shout = \"HEY\"\nend",
+          "c": "module Polite\n  def thanks = \"Thank you!\"\nend",
           "l": "module",
           "de": "ein Modul: Methoden zum Einmischen (oder ein Namensraum)",
           "en": "a module: methods to mix in (or a namespace)",
@@ -56239,7 +56239,7 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "un modulo: metodi da includere (o un namespace)"
         },
         {
-          "c": "include Loud",
+          "c": "include Polite",
           "l": "module",
           "de": "das Modul in eine Klasse einmischen",
           "en": "mix the module into a class",
