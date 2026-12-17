@@ -311,5 +311,11 @@ module ChunkyShell
     def self.failed_html(ui, hint)
       "#{ui.failIntro}<br>💡 #{hint}"
     end
+
+    # what the lesson says about this attempt (HTML, its own text), then
+    # where more help is
+    def self.feedback_html(feedback, more)
+      %(<span class="chunky-feedback">#{feedback}</span><br>💡 #{more})
+    end
   end
 end

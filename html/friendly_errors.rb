@@ -128,11 +128,11 @@ module FriendlyErrors
     end
 
     # "a, b and c" / "a, b und c" / "a, b et c" / "a, b e c" / "a、b、c"
-    def list_join(items, lang)
-      return items.join("、") if lang == "ja"
+    def list_join(items, lang, word = :w_and)
+      return items.join("、") if lang == "ja" && word == :w_and
       return items.first.to_s if items.length < 2
 
-      "#{items[0..-2].join(', ')}#{t_raw(:w_and, lang)}#{items.last}"
+      "#{items[0..-2].join(lang == 'ja' ? '、' : ', ')}#{t_raw(word, lang)}#{items.last}"
     end
 
     # "1 argument", "2 Argumente", "2 arguments", "2 argomenti", "引数2個"

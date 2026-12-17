@@ -152,6 +152,8 @@ html/
                         limit, taking back the files a rehearsal wrote
   earlier_cells.rb      the cells above a cell that have not run yet, which
                         ▶ runs first (§6p)
+  exercise_feedback.rb  what a failed check says about the attempt: an
+                        exercise's "feedback" (§6v)
   lesson_refs.rb        lesson numbers filled in from the place: "lesson
                         {{nr:id}}" (§3); for the server, the linter and the
                         shell tests - the page has its twin in shell/bridge.js
@@ -233,12 +235,14 @@ gem/chunkybacon/, gem/chunky-bacon/  its alias gems (like rubyllm -> ruby_llm)
 test/check_harness.rb      every lesson offline under CRuby
 test/lint_lessons.rb       lessons.js content linter (lint_allow.txt: accepted
                            findings; lint_lessons_test.rb: its tests)
-test/friendly_errors_harness.rb  70 beginner mistakes (friendly_errors_corpus.rb)
+test/friendly_errors_harness.rb  92 beginner mistakes (friendly_errors_corpus.rb)
                            against the explanations; friendly_errors_robustness.rb
 test/gems_harness.rb       gem installer offline under CRuby
 test/shell/run.rb          Minitest for the shell, on a stub of PicoRuby's js
 test/autorun_test.rb       live runs under CRuby: runnable?, the time limit
 test/earlier_cells_test.rb which cells above ▶ runs first (§6p)
+test/exercise_feedback_test.rb  an exercise's "feedback": the first entry that
+                           holds, the attempt quoted and escaped (§6v)
 test/ansi_test.rb          ANSI colours to HTML under CRuby
 test/object_graph_test.rb  show_objects under CRuby: walk, SVG, alt text, the gem's copy
 test/turtle_test.rb        turtle graphics under CRuby: path, check helpers, SVG, texts, the gem's copy
@@ -249,6 +253,10 @@ test/live_test.mjs         Playwright: live runs in a lesson and the workshop, a
 test/server_test.rb        the optional server under Rack::MockRequest
 test/permalink_test.mjs    Playwright: permalinks, against the server (port 8012)
 test/browser_test.mjs      Playwright end-to-end
+test/first_run_test.mjs    Playwright: a newcomer's first minutes - the landing
+                           page's way in, lesson `hallo`'s first mistakes explained,
+                           failed checks and hints, the keyboard's way out of
+                           an editor, saved code after a cell moved (§6v)
 test/progress_test.mjs     Playwright: progress file, workshop, folder (52 checks)
 test/boot_failure_test.mjs Playwright: what the page says when a runtime fails
 test/language_test.mjs     Playwright: which language a visitor gets (11 checks)
@@ -452,6 +460,7 @@ Cells, per language:
 | `x` | `code`, `check`, `hint` | the exercise cell of the lesson (one main one; bonus ones below, `"bonus": true`); `check` is Ruby evaluated in the lesson binding with locals `output`, `result`, `code`, `images`, `downloads`, `audios` (the WAVs `show_audio` got), `games` (copies of the games `show_game` made, to play headless) |
 | `x` | `bonus` | `true` on a second exercise at the end of a lesson (after its `<div class='task bonus'>`): checked and praised like the main one, with its own 💡, but the lesson's tick comes from the main exercise alone (`App#bonus_passed`), Alt+R runs the main one, and the harness takes its solutions from `SOLUTIONS["<id>#bonus"]`. Most Basics lessons (rechnen to operatoren, dateien) end with one; `fehler`'s is a bug without a message, `turtle`'s a seven-pointed star |
 | `x` | `hints`, `solution` | the exercise's help behind 💡 (§6v): `hints` are the lighter hints shown before `hint` (one nudge today: where to start, which method), `solution` a finished solution the learner can compare with and put into the cell. `solution` must be one of `check_harness.rb`'s `SOLUTIONS[id]` for the language (ja shows en's), so what 💡 offers is verified; the browser-only lessons' are run by `browser_test.mjs` |
+| `x` | `feedback` | what a failed check says about the attempt (§6v, `exercise_feedback.rb`): a list of `{ "if": condition, "say": text }`. The conditions are Ruby and see what `check` sees (`output`, `result`, `code`, the cell's variables); after a failed check the first that holds is answered with its text, in place of a hint. Like `check`, the conditions of ja, fr and it are byte-identical to en's; the texts are each language's own (Chunky speaking, HTML). `%{shown}` in a text is what the cell showed (its output, or `=> value`), `%{output}` and `%{result}` the two alone - escaped, shortened, as `<code>`. A last entry with `"if": "true"` is a catch-all ("the cell shows %{shown}; the task asks for …"). Every entry needs a wrong answer that reaches it: `check_harness.rb`'s `WRONG` or `FEEDBACK_WRONG` |
 | `c`/`x` | `tabs` | Pico lessons (§6r): more files of the cell, each a tab beside `code` (the main file, `app.rb`, or `main` if given). `{"name": "epd2in13.rb", "src": "pico/lib/en/epd2in13.rb"}` is fetched and read-only; `{"name": "dechunk.rb", "code": "...", "readonly": false}` is inline and editable (saved per learner). The worker writes them to `/lib`, the code says `require "epd2in13"` |
 | `c`/`x` | `board`, `bench` | Pico lessons: `board: {"parts": [...]}` runs the cell on the simulated Pico and shows the bench with these parts; `bench` is a script of inputs at fixed times (`{"at": 300, "press": 14}`, `"set"`, `"release"`, `"arena"`, `"ble"`, `"wifi"`) - an exercise with input parts needs one. Its check gets one more local, `board` (§6r) |
 | `c` | `engine: "cruby"` | in a Pico lesson: this cell runs on CRuby - the laptop's side of lesson `pico-ble` (`require "ble"` is `pico_laptop.rb`) |
@@ -912,6 +921,28 @@ Things ruby.wasm/WASI lacks that gems assume, each patched at boot:
   ways. And every cell is evaluated as `chunky.rb`: a method from an earlier
   cell reports that cell's line numbers, so the rules check that the line
   in the current cell looks right (a `def name` on it) before quoting it.
+  For the first lessons (docs/PEDAGOGY.md P13, P17; 2026-12):
+  **a spelling suggestion is never just the first of Ruby's candidates** -
+  `put` has two (`puts`, `putc`), and ruby.wasm lists `putc` first, so
+  lesson `hallo` said "Did you mean putc?". `FriendlyErrors.pick` takes the one
+  candidate the learner can know (`TAUGHT`: puts, print, p; or a name from
+  the cell) and otherwise names them all (`typo_many`). **Characters that
+  look right and are not** (`odd_character`, ahead of every other rule,
+  for a SyntaxError's marked line or a NameError's name): typographic
+  quotation marks (“ ” „ ‘ ’ « » …), full-width forms (（ ） ＂ … U+FF01-FF5E)
+  and the full-width or non-breaking space are named with their glyph and
+  the straight, half-width form Ruby reads; inside a straight-quoted string
+  they are text and left alone (`Context#code_only`). **A decimal comma**
+  (`4,0`, outside brackets, on a line Ruby complains about) is
+  `syn_decimal_comma`; `puts 3,5` is valid Ruby (two values) and cannot be
+  caught. **A capitalised word where a value is expected** (`puts Hello`,
+  `name = Kaz`) gets `const_text`: the quotes first, no "class or
+  constant" - `Fox.new` and `Fox::X` keep `const_unknown`. A corpus case
+  may now say what the English text must (not) contain (`text`, `not_text`)
+  and in which order Ruby offered its candidates (`corrections`).
+  The corpus runs under the local Ruby: with 3.3's parse.y nine syntax
+  cases that rely on Prism's wording MISS, before and after this change -
+  `first_run_test.mjs` checks the new rules in the page's own Ruby.
 - **show_objects** (`object_graph.rb`, from `experiments/03-object-graph`):
   `show_objects(a: a, b: b)`, `show_objects(binding)` or
   `show_objects({ a: a }, max_depth: 2)` draws the names on the left and
@@ -1178,6 +1209,18 @@ machine:
   Where both keys exist the newer wins (`chunkysync_times`); the old key is
   removed, so the removal travels and an old copy cannot bring it back. A
   key this course has no code cell for is left alone.
+- **A cell that moved inside its lesson keeps its code**
+  (`Store.migrate_moved_cells`, in the same run): a fingerprinted key
+  whose lesson no longer has that starter at that index, but has exactly
+  one code cell with that fingerprint elsewhere, moves to that cell's key
+  (the newer wins, the old key is removed, as above). So putting a cell
+  into a lesson or taking one out costs no learner their code and needs
+  no table; only a cell whose starter text changed opens with its starter
+  again. Two cells with the same starter cannot be told apart - such a
+  key stays where it is - and a tab's key (`~name`) is left alone. Per
+  boot it costs one fingerprint per saved key, and one pass over a lesson
+  that has a key out of place. Tests: `test/shell/course_store_view_test.rb`,
+  `first_run_test.mjs` (in the real shell).
 - **Workshop** (`#werkstatt`, link above the lessons): the learner's own
   programs. Without a folder the files are `chunky_file:<path>` keys (so they
   travel in the progress file); with a folder they are real files in it
@@ -4111,15 +4154,44 @@ the answer at once (`App#reveal_hint`, `View.hint_html`, lessons.js
   the editor ("In die Zelle übernehmen"; the learner runs it with ▶, the
   keyboard lands on ▶). When everything is out the button says so and is
   disabled.
-- **A failed check** reveals the next hint, too - Chunky says it in the
-  bubble and it stays in the panel. With every hint out, Chunky points at
-  "Lösung zeigen"; a failed check never shows the solution by itself.
+- **A failed check** (`App#failed_words`, docs/PEDAGOGY.md P14 and P15)
+  says one of three things, and uses up as little of the ladder as it can:
+  - the editor still holds the cell's starter (a first click on ▶): "In
+    der Zelle steht noch nichts von dir …" (`ui.starterComment` for a
+    starter of comment lines, `ui.starterSame` for one with code to
+    change) - no hint, however often;
+  - the lesson has words for this attempt - the exercise's `feedback`
+    (§3): `main.rb`'s `check_exercise` asks `ExerciseFeedback.text` after a
+    failed check, in the cell's binding, and hands the text to the shell
+    as `bridge.ran`'s last argument (`chunky:ran`'s `feedback`). Chunky
+    says it (`View.feedback_html`) and points at 💡 (`ui.hintAsk`); no
+    hint is used up;
+  - otherwise the first nudge (the first of `hints`), once - Chunky says
+    it and it stays in the panel. Every further step is the learner's to
+    ask for: later failed checks say "noch nicht ganz richtig" and where
+    the next hint is (`ui.hintAsk`). Chunky's bubble stands at the end of
+    the lesson - below the bonus, off the screen of most exercises - so
+    whatever a failed check says is also put below the cell's output
+    (`App#say_at_cell`, `.cell-said`; not the nudge, which the cell's hint
+    panel shows; the next run writes the output anew, and the spoken
+    announcement leaves it out, the verdict says it). The first six
+    lessons carry `feedback` (2026-12-17). An exercise without `hints` shows
+    nothing by itself - its `hint` is nearly the solution. With every
+    hint out, Chunky points at "Lösung zeigen"; a failed check never
+    shows the solution.
+  Until 2026-12 every failed check revealed the next step, so two
+  unrelated mistakes (the first being ▶ on the starter) used up both.
 - **An error** in the exercise reveals nothing (the explanation below the
   cell is the help) - Chunky points at 💡.
 - The steps collect in `#cell-hints-<idx>`, a live region named "Tipps zur
   Aufgabe", so a screen reader hears each one. Nothing is persisted: a new
   visit, and "Lektion zurücksetzen", start without hints (`reset_hints`).
-- Tests: `test/shell/app_test.rb` ("hints"), `browser_test.mjs` ("💡 hints",
+- Tests: `test/shell/app_test.rb` ("hints"), `first_run_test.mjs` (starter,
+  feedback through the real kernel, the nudge once), `exercise_feedback_test.rb`,
+  `check_harness.rb` (every `feedback` entry is the answer to a wrong
+  one, `FEEDBACK_WRONG`; a sample written `[code, k]` must be answered by
+  entry k), `lint_lessons.rb` (`feedback-*`: shape, number,
+  conditions as en's, placeholders, they parse), `browser_test.mjs` ("💡 hints",
   and it runs the browser-only lessons' solutions), `rails_test.mjs` (the
   Rails lessons' cells offer the very solution it runs), `check_harness.rb`
   (every other `solution` is one of its SOLUTIONS), `lint_lessons.rb`
@@ -4461,12 +4533,13 @@ ruby gems_harness.rb           # installer, sinatra/roda, nokogiri, bigdecimal, 
 ruby shell/run.rb              # the shell under Minitest, with PicoRuby portability scans
 ruby autorun_test.rb           # live runs: runnable?, the time limit, rescue-proof
 ruby earlier_cells_test.rb     # which cells above ▶ runs first (§6p)
+ruby exercise_feedback_test.rb # an exercise's "feedback" (§6v)
 ruby sim_thread_test.rb       # the browser's threads (SimThread): sleep, Mutex, Queue, deadlock (§5)
 ruby ansi_test.rb              # terminal colours in a cell's output
 ruby game_test.rb              # show_game headless: the lesson's Snake, restart, check copies
 ruby ruby2d_test.rb            # ruby2d headless: frames, draw commands, keys, mouse, replayed copies, mixing, lesson `ruby2d`'s cells
 ruby step_recorder_test.rb     # ⏯'s recorder: steps, frames, hidden locals, caps, the stepper lessons' cells
-ruby friendly_errors_harness.rb --summary   # 70 beginner mistakes explained by the expected rule, de/en/ja
+ruby friendly_errors_harness.rb --summary   # 92 beginner mistakes explained by the expected rule, de/en/ja
 ruby friendly_errors_robustness.rb          # explain never raises, never leaves a %{...}
 ruby ../tools/offline_files.rb --check   # the offline copy's file list is current
 # the browser tests: BASE is the site's root (default http://127.0.0.1:8011/, the dev server), the course is BASE + learn;
@@ -4546,7 +4619,7 @@ browser - `lint_lessons.rb`, the `--check` of `build_lesson_index.rb`,
 `build_embed_ui.rb`, `offline_files.rb` and `lesson_slugs.rb`,
 `server_test.rb` and `mcp_test.rb` with the server's bundle,
 `shell/run.rb`, `lint_lessons_test.rb` and the unit tests `ansi`,
-`autorun`, `dev_server`, `earlier_cells`, `funicular`, `game`,
+`autorun`, `dev_server`, `earlier_cells`, `exercise_feedback`, `funicular`, `game`,
 `lesson_slugs`, `microscope_rb`, `object_graph`, `pico_laptop`, `pico_sim`, `ruby2d`,
 `sandbox_sim`, `sim_thread`, `spinel_build`, `spinel_rb`, `step_recorder`,
 `turtle` (`*_test.rb`). Not in it: every `*.mjs` (a browser), the

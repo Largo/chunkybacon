@@ -549,6 +549,56 @@ module FriendlyErrors
       "fr" => "`%{meth}` attend des mots-clés, pas de simples valeurs\n`%{meth}` prend %{kws} – avec leur nom. Écrivez : `%{meth}(%{example})`.",
       "it" => "`%{meth}` vuole keyword, non semplici valori\n`%{meth}` accetta %{kws} – per nome. Scrivi: `%{meth}(%{example})`."
     },
+    # ---------------------------------------------------------- first lessons (docs/PEDAGOGY.md P13, P17)
+    typo_many: {
+      "de" => "Meintest du %{either}?\nRuby kennt `%{name}` hier nicht. Ähnlich geschrieben sind %{list}. Ein Tippfehler?",
+      "en" => "Did you mean %{either}?\nRuby doesn't know `%{name}` here. Spelled almost like it: %{list}. A typo?",
+      "ja" => "%{either} のことですか？\nここでは `%{name}` という名前が見つかりません。よく似た名前に %{list} があります。打ち間違いではありませんか？",
+      "fr" => "Vouliez-vous dire %{either} ?\nRuby ne connaît pas `%{name}` ici. Presque pareils : %{list}. Une faute de frappe ?",
+      "it" => "Intendevi %{either}?\nQui Ruby non conosce `%{name}`. Scritti quasi allo stesso modo: %{list}. Un errore di battitura?"
+    },
+    odd_quotes: {
+      "de" => "In Zeile %{line} stehen typografische Anführungszeichen (%{glyphs})\nRuby liest nur das gerade: `%{plain}`. Handys und Textprogramme tauschen sie gern aus. Ersetz sie durch `%{plain}`.",
+      "en" => "Line %{line} has typographic quotation marks (%{glyphs})\nRuby reads only the straight one: `%{plain}`. Phones and word processors often swap them. Replace them with `%{plain}`.",
+      "ja" => "%{line}行目に、Rubyが読めない引用符（%{glyphs}）があります\nRubyが読めるのは、まっすぐな半角の `%{plain}` だけです。スマートフォンやワープロソフトが自動で置き換えることがあります。`%{plain}` に直してください。",
+      "fr" => "La ligne %{line} contient des guillemets typographiques (%{glyphs})\nRuby ne lit que le guillemet droit : `%{plain}`. Les téléphones et les traitements de texte les remplacent souvent. Remplacez-les par `%{plain}`.",
+      "it" => "Alla riga %{line} ci sono virgolette tipografiche (%{glyphs})\nRuby legge solo quelle dritte: `%{plain}`. Telefoni e programmi di scrittura le sostituiscono spesso. Sostituiscile con `%{plain}`."
+    },
+    odd_fullwidth: {
+      "de" => "In Zeile %{line} steht ein Zeichen in voller Breite (%{glyph})\nRuby liest nur die schmale Form: `%{plain}`. Das passiert leicht mit einer japanischen oder chinesischen Tastatureinstellung – stell für Code auf schmale Zeichen um.",
+      "en" => "Line %{line} has a full-width character (%{glyph})\nRuby reads only the half-width form: `%{plain}`. This happens easily with a Japanese or Chinese keyboard setting – switch to half-width input for code.",
+      "ja" => "%{line}行目に全角の文字（%{glyph}）があります\nRubyが読めるのは半角の `%{plain}` だけです。コードを書くときは、入力を半角に切り替えてください。",
+      "fr" => "La ligne %{line} contient un caractère pleine largeur (%{glyph})\nRuby ne lit que la forme étroite : `%{plain}`. Cela arrive facilement avec un clavier réglé sur le japonais ou le chinois – passez en demi-largeur pour le code.",
+      "it" => "Alla riga %{line} c'è un carattere a larghezza intera (%{glyph})\nRuby legge solo la forma stretta: `%{plain}`. Succede facilmente con una tastiera impostata su giapponese o cinese – per il codice passa ai caratteri a mezza larghezza."
+    },
+    odd_wide_space: {
+      "de" => "In Zeile %{line} steht ein Leerzeichen in voller Breite\nEs sieht aus wie ein Leerzeichen, aber Ruby hält es für einen Teil des Namens. Ersetz es durch ein normales (schmales) Leerzeichen.",
+      "en" => "Line %{line} has a full-width space\nIt looks like a space, but Ruby takes it for part of a name. Replace it with a normal (half-width) space.",
+      "ja" => "%{line}行目に全角スペースがあります\n見た目は空白ですが、Rubyは名前の一部として読んでしまいます。半角スペースに直してください。",
+      "fr" => "La ligne %{line} contient une espace pleine largeur\nElle ressemble à une espace, mais Ruby la prend pour un morceau de nom. Remplacez-la par une espace normale (demi-largeur).",
+      "it" => "Alla riga %{line} c'è uno spazio a larghezza intera\nSembra uno spazio, ma Ruby lo prende per un pezzo di nome. Sostituiscilo con uno spazio normale (a mezza larghezza)."
+    },
+    odd_nbsp: {
+      "de" => "In Zeile %{line} steht ein geschütztes Leerzeichen\nEs sieht aus wie ein Leerzeichen, aber Ruby hält es für einen Teil des Namens. Lösch es und tipp ein normales Leerzeichen.",
+      "en" => "Line %{line} has a non-breaking space\nIt looks like a space, but Ruby takes it for part of a name. Delete it and type a normal space.",
+      "ja" => "%{line}行目に、普通ではない空白（ノーブレークスペース）があります\n見た目は空白ですが、Rubyは名前の一部として読んでしまいます。消して、半角スペースを入力し直してください。",
+      "fr" => "La ligne %{line} contient une espace insécable\nElle ressemble à une espace, mais Ruby la prend pour un morceau de nom. Supprimez-la et tapez une espace normale.",
+      "it" => "Alla riga %{line} c'è uno spazio unificatore\nSembra uno spazio, ma Ruby lo prende per un pezzo di nome. Cancellalo e scrivi uno spazio normale."
+    },
+    syn_decimal_comma: {
+      "de" => "Ruby schreibt Kommazahlen mit Punkt\nSchreib `%{fixed}` statt `%{written}`. Ein Komma trennt in Ruby zwei Werte voneinander.",
+      "en" => "Ruby writes decimal numbers with a point\nWrite `%{fixed}` instead of `%{written}`. In Ruby a comma separates two values.",
+      "ja" => "Rubyの小数は点（`.`）で書きます\n`%{written}` ではなく `%{fixed}` と書いてください。Rubyのカンマは、2つの値を区切る記号です。",
+      "fr" => "Ruby écrit les nombres décimaux avec un point\nÉcrivez `%{fixed}` au lieu de `%{written}`. En Ruby, une virgule sépare deux valeurs.",
+      "it" => "Ruby scrive i numeri decimali con il punto\nScrivi `%{fixed}` invece di `%{written}`. In Ruby la virgola separa due valori."
+    },
+    const_text: {
+      "de" => "Soll `%{name}` Text sein?\nDann setz es in Anführungszeichen: `\"%{name}\"`. Ohne sie hält Ruby `%{name}` für einen Namen, den es kennen müsste – und findet ihn nicht. (Steht der Name in einer anderen Zelle? Dann führ die zuerst aus: ▶.)",
+      "en" => "Is `%{name}` meant as text?\nThen put it in quotes: `\"%{name}\"`. Without them Ruby takes `%{name}` for a name it should know – and finds none. (Is the name defined in another cell? Then run that one first: ▶.)",
+      "ja" => "`%{name}` は文字列のつもりですか？\nそれなら引用符で囲んでください: `\"%{name}\"`。引用符がないと、Rubyは `%{name}` を「知っているはずの名前」として探し、見つけられません。（別のセルで定義した名前なら、先にそのセルを実行（▶）してください。）",
+      "fr" => "`%{name}` est-il du texte ?\nAlors mettez-le entre guillemets : `\"%{name}\"`. Sans eux, Ruby prend `%{name}` pour un nom qu'il devrait connaître – et n'en trouve pas. (Le nom est-il défini dans une autre cellule ? Exécutez d'abord celle-ci : ▶.)",
+      "it" => "`%{name}` è pensato come testo?\nAllora mettilo tra virgolette: `\"%{name}\"`. Senza, Ruby prende `%{name}` per un nome che dovrebbe conoscere – e non lo trova. (Il nome è definito in un'altra cella? Allora esegui prima quella: ▶.)"
+    },
     w_main: { "de" => "Ruby", "en" => "Ruby", "ja" => "Ruby", "fr" => "Ruby", "it" => "Ruby" },
 
     # ---------------------------------------------------------- labels

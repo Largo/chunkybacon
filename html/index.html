@@ -710,6 +710,11 @@
       });
       cm.refresh();
     };
+    // Did the keyboard move the focus last (Tab), or a pointer? An editor
+    // shows its keyboard line only for the keyboard (initCell).
+    window.chunkyKeyboard = false;
+    document.addEventListener("keydown", function (e) { if (e.key === "Tab") window.chunkyKeyboard = true; }, true);
+    document.addEventListener("pointerdown", function () { window.chunkyKeyboard = false; }, true);
     window.initCell = function (idx, label, hint, readonly) {
       var ta = document.getElementById("cell-code-" + idx);
       if (!ta) return;
@@ -744,13 +749,28 @@
       });
       cm.on("blur", function () { leave = false; });
       if (hint) {
+        // "Shift+Enter runs the code. Escape, then Tab, leaves the editor.":
+        // the input's description for a screen reader, and for a sighted
+        // keyboard user a small line over the editor's lower right corner
+        // (app.css .cell-key-hint; WCAG 2.1.2 asks that the way out be
+        // told). It shows when the keyboard brought the focus here and when
+        // Tab is pressed in the editor (it indents - the moment to say how
+        // to leave), and goes with the next typed character, so it does not
+        // lie over code being written. It takes no room: nothing moves.
         var note = document.createElement("span");
         note.id = "cell-hint-" + idx;
-        note.hidden = true;
+        note.className = "cell-key-hint";
         note.textContent = hint;
         cm.getWrapperElement().appendChild(note);
         cm.getInputField().setAttribute("aria-describedby", note.id);
         cm.getInputField().setAttribute("aria-keyshortcuts", "Shift+Enter");
+        var showNote = function (on) { cm.getWrapperElement().classList.toggle("shows-key-hint", on); };
+        cm.on("focus", function () { if (window.chunkyKeyboard) showNote(true); });
+        cm.on("blur", function () { showNote(false); });
+        cm.on("keydown", function (cm, e) {
+          if (e.key === "Tab" && !e.codemirrorIgnore) showNote(true);
+          else if (e.key.length === 1 || e.key === "Enter" || e.key === "Backspace") showNote(false);
+        });
       }
       // typing - not code the page puts in - tells the shell, for live runs
       // (shell/app.rb); the cell number goes over as a string

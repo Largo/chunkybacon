@@ -377,6 +377,7 @@ module LessonLint
                 compare_spans(lesson, ci, "hints[#{k}]", by.transform_values { |c| c["hints"][k] })
               end
             end
+            compare_feedback(lesson, ci, by)
             has = by.transform_values { |c| c.key?("solution") }
             if has.values.uniq.size > 1
               add("parity", "ERROR", "solution-missing", where: where(lesson, "en", ci), line: line_of(lesson, "en", ci),
@@ -552,6 +553,54 @@ module LessonLint
 
     # inline `code`: ja, fr and it run the English code, so their spans
     # match en's; de has its own names, so only spans that also occur in en count
+    FEEDBACK_PLACEHOLDERS = %w[shown output result].freeze
+
+    # "feedback" of an exercise (html/exercise_feedback.rb): a list of
+    # { "if" => condition, "say" => text } - the same number in every
+    # language, the conditions of ja, fr and it byte-identical to en's (they
+    # run the English code, like "check"), the texts each language's own
+    # with the same code spans and no placeholder but %{shown}, %{output},
+    # %{result}
+    def feedback_says(cell) = Array(cell["feedback"]).filter_map { |e| e["say"] if e.is_a?(Hash) && e["say"].is_a?(String) }
+
+    def compare_feedback(lesson, ci, by)
+      return if by.values.none? { |c| c.key?("feedback") }
+
+      shaped = by.all? do |g, c|
+        list = c["feedback"]
+        ok = list.is_a?(Array) && !list.empty? &&
+             list.all? { |e| e.is_a?(Hash) && e.keys.sort == %w[if say] && e.values.all? { |v| v.is_a?(String) && !v.strip.empty? } }
+        unless ok
+          add("parity", "ERROR", "feedback-shape", where: where(lesson, g, ci), line: line_of(lesson, g, ci),
+              message: c.key?("feedback") ? 'feedback must be a list of { "if": condition, "say": text }' : "feedback is missing here (the other languages have it)")
+        end
+        ok
+      end
+      return unless shaped
+
+      counts = by.transform_values { |c| c["feedback"].size }
+      if counts.values.uniq.size > 1
+        return add("parity", "ERROR", "feedback-count", where: where(lesson, "en", ci), line: line_of(lesson, "en", ci),
+                                                        message: "feedback differs in number: #{counts}")
+      end
+      counts["en"].times do |k|
+        en_code_langs.each do |g|
+          next if by[g]["feedback"][k]["if"] == by["en"]["feedback"][k]["if"]
+
+          add("parity", "ERROR", "feedback-if-#{g}", where: where(lesson, g, ci), line: line_of(lesson, g, ci),
+              message: "feedback[#{k}]: #{g}'s condition differs from en's (#{g} runs the English code)")
+        end
+        by.each do |g, c|
+          odd = c["feedback"][k]["say"].scan(/%\{(\w*)\}/).flatten - FEEDBACK_PLACEHOLDERS
+          next if odd.empty?
+
+          add("parity", "ERROR", "feedback-placeholder", where: where(lesson, g, ci), line: line_of(lesson, g, ci),
+              message: "feedback[#{k}]: unknown placeholder #{odd.map { |o| "%{#{o}}" }.join(", ")} (there are %{shown}, %{output}, %{result})")
+        end
+        compare_spans(lesson, ci, "feedback[#{k}]", by.transform_values { |c| c["feedback"][k]["say"] })
+      end
+    end
+
     def compare_spans(lesson, ci, field, by_lang)
       spans = by_lang.transform_values { |h| Text.code_spans(h.to_s).map { |s| s.strip } }
       en = spans["en"].tally
@@ -697,6 +746,7 @@ module LessonLint
         texts << ["html", Text.plain(cell["html"])] if cell["html"]
         texts << ["hint", Text.plain(cell["hint"])] if cell["hint"]
         (cell["hints"] || []).each { |h| texts << ["hint", Text.plain(h)] }
+        feedback_says(cell).each { |h| texts << ["hint", Text.plain(h)] }
         texts << ["code", comments(cell["code"]).join("\n")] if cell["code"]
         refs = []
         texts.each do |field, text|
@@ -759,7 +809,8 @@ module LessonLint
             loc = where(lesson, lang, ci)
             # the lighter hints too: LessonRefs resolves every string
             fields = %w[html hint code].map { |field| [field, cell[field]] } +
-                     Array(cell["hints"]).each_with_index.map { |h, k| ["hints[#{k}]", h] }
+                     Array(cell["hints"]).each_with_index.map { |h, k| ["hints[#{k}]", h] } +
+                     feedback_says(cell).each_with_index.map { |h, k| ["feedback[#{k}]", h] }
             fields.each do |field, value|
               text = value.to_s
               text.scan(LessonRefs::TOKEN) do |(id)|
@@ -956,11 +1007,13 @@ module LessonLint
         check_ja_prose(lesson, ci, cell) if cell["html"]
         check_ja_hint(lesson, ci, cell["hint"]) if cell["hint"]
         (cell["hints"] || []).each { |h| check_ja_hint(lesson, ci, h) }
+        # what Chunky says about an attempt is his voice too
+        feedback_says(cell).each { |h| check_ja_hint(lesson, ci, h) }
       end
       # German or English left in Japanese, German left in English
       each_cell do |lesson, _li, lang, cell, ci|
         next if lang == "de"
-        ([cell["html"], cell["hint"]] + (cell["hints"] || [])).compact.each do |h|
+        ([cell["html"], cell["hint"]] + (cell["hints"] || []) + feedback_says(cell)).compact.each do |h|
           text = Text.prose(h)
           if (m = text.match(/\b(?:Lektion|Aufgabe|Hinweis|nicht|oder|Beispiel|Schreibe|Zahl|sind)\b|[äöüÄÖÜß]\p{L}*/))
             next if m[0] =~ /\A(Zürich|Jürgen|Ruby|Matz|Jöran|Björn|Möbius|Gödel|Füße)/ # names
@@ -1056,6 +1109,13 @@ module LessonLint
                 add("ruby", "INFO", "trailing-space", where: loc, line: line, message: "trailing whitespace in code")
               end
               add("ruby", "INFO", "tab", where: loc, line: line, message: "tab in code") if code.include?("\t")
+            end
+            Array(cell["feedback"]).each_with_index do |entry, k|
+              next unless entry.is_a?(Hash) && entry["if"].is_a?(String)
+
+              Prism.parse(entry["if"], scopes: [locals | %i[output result code images downloads board]]).errors.each do |e|
+                add("ruby", "ERROR", "feedback-syntax", where: loc, line: line, message: "feedback[#{k}]: #{e.message}", extra: e.message)
+              end
             end
             if (check = cell["check"])
               res = Prism.parse(check, scopes: [locals | %i[output result code images downloads board]])
@@ -1228,7 +1288,7 @@ module LessonLint
     def check_links
       urls = Hash.new { |h, k| h[k] = [] }
       each_cell do |lesson, _li, lang, cell, ci|
-        ([cell["html"], cell["hint"]] + (cell["hints"] || [])).compact.each do |h|
+        ([cell["html"], cell["hint"]] + (cell["hints"] || []) + feedback_says(cell)).compact.each do |h|
           h.scan(/href=['"]([^'"]+)['"]/) { |(u)| urls[Text.decode(u)] << where(lesson, lang, ci) }
         end
       end

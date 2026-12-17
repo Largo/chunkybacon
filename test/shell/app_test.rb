@@ -332,20 +332,146 @@ class AppTest < Minitest::Test
     assert doc.js_get("activeElement").equal?(run_button(idx)), "the keyboard is on ▶"
   end
 
-  def test_a_failed_check_reveals_the_next_hint_in_the_panel_too
+  # docs/PEDAGOGY.md P15: a failed check shows the nudge, once; the further
+  # steps are the learner's to ask for (💡), so two unrelated mistakes do
+  # not use up the ladder
+  def test_a_failed_check_reveals_the_nudge_once_and_then_points_at_the_button
     start
     idx = exercise_idx
     fail_check(idx)
     assert_equal 1, hint_steps(idx).length
     assert_includes bubble, hint_steps(idx).first.sub("💡 ", "")
+    assert_equal "💡 Noch ein Tipp", hint_button(idx).text
     fail_check(idx)
-    assert_equal 2, hint_steps(idx).length, "the detailed hint comes second"
-    assert_includes bubble, hint_steps(idx).last.sub("💡 ", "")
+    assert_equal 1, hint_steps(idx).length, "the detailed hint waits for 💡"
+    assert_includes bubble, "noch nicht ganz richtig"
+    assert_includes bubble, "💡-Knopf", "the bubble says where the next hint is"
+    fail_check(idx)
+    assert_equal 1, hint_steps(idx).length
+    click(hint_button(idx))
+    assert_equal 2, hint_steps(idx).length, "💡 gives the detailed hint"
     assert_equal "💡 Lösung zeigen", hint_button(idx).text
     fail_check(idx)
     assert_equal 2, hint_steps(idx).length, "no hint left: none repeated"
     assert_includes bubble, "Lösung zeigen"
     assert_empty find_all(".hint-solution"), "a failed check never shows the solution by itself"
+  end
+
+  def test_a_failed_check_after_a_hint_was_asked_for_reveals_nothing
+    start
+    idx = exercise_idx
+    click(hint_button(idx))
+    fail_check(idx)
+    assert_equal 1, hint_steps(idx).length
+    assert_includes bubble, "💡-Knopf"
+  end
+
+  # an exercise with the detailed hint only (no "hints"): that one is nearly
+  # the solution, so a failed check leaves it to 💡
+  def test_a_failed_check_never_reveals_the_detailed_hint_by_itself
+    start
+    idx = exercise_idx
+    window.props["LESSONS"]["lessons"][0]["de"]["cells"][idx].delete("hints")
+    fail_check(idx)
+    assert_empty hint_steps(idx)
+    assert_includes bubble, "💡-Knopf"
+    assert_equal "💡 Tipp", hint_button(idx).text
+  end
+
+  def starter_of(idx) = window.props["LESSONS"]["lessons"][0]["de"]["cells"][idx]["code"]
+
+  # the first click on ▶ in an exercise is often on the untouched starter:
+  # that is no wrong answer, and costs no hint
+  def test_running_the_untouched_starter_says_so_and_reveals_nothing
+    start
+    idx = exercise_idx
+    window.editors[idx.to_s].type(starter_of(idx))
+    3.times { fail_check(idx) }
+    assert_equal "fail", bubble_state
+    assert_includes bubble, "noch nichts von dir"
+    assert_includes bubble, "#"
+    refute_includes bubble, "noch nicht ganz richtig"
+    assert_empty hint_steps(idx)
+    assert_equal "💡 Tipp", hint_button(idx).text
+    assert hint_panel(idx).js_get("hidden")
+    # white space at the end is no attempt either
+    window.editors[idx.to_s].type(starter_of(idx) + "\n\n")
+    fail_check(idx)
+    assert_empty hint_steps(idx)
+    # a line of the learner's own is one
+    window.editors[idx.to_s].type(starter_of(idx) + "\nputs \"Hallo\"")
+    fail_check(idx)
+    assert_equal 1, hint_steps(idx).length
+  end
+
+  def test_an_untouched_starter_with_code_in_it_is_to_be_changed
+    start
+    idx = exercise_idx
+    window.props["LESSONS"]["lessons"][0]["de"]["cells"][idx]["code"] = "zahl = 0\n"
+    window.editors[idx.to_s].type("zahl = 0")
+    fail_check(idx)
+    assert_includes bubble, "noch so, wie sie war"
+    assert_empty hint_steps(idx)
+  end
+
+  # docs/PEDAGOGY.md P14: what the lesson says about this attempt (the
+  # kernel's, exercise_feedback.rb) stands in place of a hint
+  def test_feedback_on_the_attempt_replaces_the_hint_and_uses_none_up
+    start
+    idx = exercise_idx
+    feedback = "Fast: die Zelle zeigt <code>Hallo Welt</code>, gefragt ist <code>Hallo, Welt!</code>."
+    2.times do
+      fire("chunky:ran", { "idx" => idx, "outcome" => "fail", "elapsed" => 0.2, "auto" => false, "own" => 0.2, "feedback" => feedback })
+    end
+    assert_equal "fail", bubble_state
+    assert_includes bubble, "Fast: die Zelle zeigt"
+    assert_includes bubble, "💡-Knopf", "and where more help is"
+    refute_includes bubble, "noch nicht ganz richtig"
+    assert_empty hint_steps(idx), "no hint is used up"
+    assert_equal "💡 Tipp", hint_button(idx).text
+    fail_check(idx)
+    assert_equal 1, hint_steps(idx).length, "without feedback: the nudge"
+  end
+
+  # Chunky's bubble is at the end of the lesson, below the bonus: what a
+  # failed check says stands below the cell's output too - except the
+  # nudge, which the cell's hint panel shows
+  def said_at(idx) = byid("cell-out-#{idx}").js_querySelector(".cell-said")
+
+  def test_what_a_failed_check_says_stands_at_the_cell_too
+    start
+    idx = exercise_idx
+    byid("cell-out-#{idx}").js_set("innerHTML", '<pre class="cell-stdout">Hallo Welt</pre>')
+    fire("chunky:ran", { "idx" => idx, "outcome" => "fail", "elapsed" => 0.2, "auto" => false, "own" => 0.2, "feedback" => "Fast: <code>Hallo Welt</code>." })
+    refute_nil said_at(idx), "feedback is at the cell"
+    assert_includes said_at(idx).text, "Fast:"
+    assert_includes said_at(idx).text, "💡-Knopf"
+    refute_includes byid("runStatus").text.to_s.sub(bubble, ""), "Fast:", "spoken once, as the verdict"
+
+    byid("cell-out-#{idx}").js_set("innerHTML", '<pre class="cell-stdout">Hi</pre>')
+    fail_check(idx)
+    assert_nil said_at(idx), "the nudge is in the hint panel, not twice at the cell"
+    assert_equal 1, hint_steps(idx).length
+
+    byid("cell-out-#{idx}").js_set("innerHTML", '<pre class="cell-stdout">Ho</pre>')
+    fail_check(idx)
+    assert_includes said_at(idx).text, "💡-Knopf", "a further failed check says at the cell where the next hint is"
+
+    window.editors[idx.to_s].type(starter_of(idx))
+    byid("cell-out-#{idx}").js_set("innerHTML", "")
+    fail_check(idx)
+    assert_includes said_at(idx).text, "noch nichts von dir", "so are the words about an untouched starter"
+  end
+
+  def test_feedback_does_not_stand_for_an_untouched_starter_or_a_passed_check
+    start
+    idx = exercise_idx
+    window.editors[idx.to_s].type(starter_of(idx))
+    fire("chunky:ran", { "idx" => idx, "outcome" => "fail", "elapsed" => 0.2, "auto" => false, "own" => 0.2, "feedback" => "Fast." })
+    assert_includes bubble, "noch nichts von dir"
+    fire("chunky:ran", { "idx" => idx, "outcome" => "pass", "elapsed" => 0.2, "auto" => false, "own" => 0.2, "feedback" => "Fast." })
+    assert_equal "pass", bubble_state
+    refute_includes bubble, "Fast."
   end
 
   def test_an_error_in_the_exercise_points_at_the_hint

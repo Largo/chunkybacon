@@ -78,6 +78,8 @@
     link.hidden = at < 0;
     start.className = at < 0 ? "btn primary" : "btn ghost";
     by("soFar").hidden = at < 0 || !index || !done.length;
+    // the line for a newcomer goes where "Continue" comes
+    if (by("newcomer")) by("newcomer").hidden = at >= 0;
     if (at < 0 || !index) return;
 
     link.setAttribute("data-href", "learn#" + index.ids[at]);

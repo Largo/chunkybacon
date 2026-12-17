@@ -192,6 +192,8 @@ a.card.link:hover h3, a.card.link:focus-visible h3 { text-decoration: underline;
 #soFarFill { display: block; height: 100%; width: 0;
   background: repeating-linear-gradient(90deg, var(--infra) 0 5px, transparent 5px 8px); }
 .so-far + .facts { margin-top: 1.4rem; }
+/* the line for someone who has never programmed, under the buttons */
+.newcomer { margin: 1.1rem 0 0; min-height: 1.6rem; color: var(--ink-soft); font-size: 0.95rem; }
 
 /* the finder: a search, then the parts of the course, each a list of links */
 .finder { margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }

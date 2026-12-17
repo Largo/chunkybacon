@@ -16,12 +16,14 @@ module ChunkyShell
     # this table: node tools/legacy_cell_moves.js prints it (and
     # test/shell/course_store_view_test.rb checks it); a lesson not in it
     # kept its indices.
+    # a cell's key with its fingerprint: chunky_cell_<lang>_<id>_<idx>@<fingerprint>
+    CODE_KEY = /^chunky_cell_([a-z]+)_(.+)_([0-9]+)@([0-9a-z]+)$/
     LEGACY_MOVES = {
       "hallo" => { 5 => 7 },
       "rechnen" => { 5 => 13 },
       "variablen" => { 5 => 9 },
       "strings" => { 5 => 13 },
-      "wenn" => { 3 => 15 },
+      "wenn" => { 3 => 13 },
       "schleifen" => { 5 => 13 },
       "arrays" => { 7 => 16 },
       "hashes" => { 3 => 14 },
@@ -75,20 +77,72 @@ module ChunkyShell
     # along and an old copy cannot bring it back. A key this course has no
     # cell for stays as it is.
     def self.migrate_code_keys(course)
-      legacy = JSG.w.Object.keys(JSG.w.localStorage).to_a.select do |key|
-        key.start_with?(CODE_PREFIX) && !key.include?("@")
-      end
-      return if legacy.empty?
+      keys = JSG.w.Object.keys(JSG.w.localStorage).to_a.select { |key| key.start_with?(CODE_PREFIX) }
+      return if keys.empty?
 
       times = change_times
-      legacy.each do |key|
-        target = legacy_target(course, key)
-        next if target.nil?
+      keys.each do |key|
+        next if key.include?("@")
 
-        code = JSG.w.localStorage.getItem(key)
-        set(target, code) if JSG.w.localStorage.getItem(target).nil? || changed_at(times, key) > changed_at(times, target)
-        remove(key)
+        move_code(key, legacy_target(course, key), times)
       end
+      migrate_moved_cells(course, keys, times)
+    end
+
+    # the code under +key+ goes to +target+ (nil: it stays), where the newer
+    # of the two wins
+    def self.move_code(key, target, times)
+      return if target.nil?
+
+      code = JSG.w.localStorage.getItem(key)
+      set(target, code) if JSG.w.localStorage.getItem(target).nil? || changed_at(times, key) > changed_at(times, target)
+      remove(key)
+    end
+
+    # A lesson that gets a cell put in or taken out moves the cells below
+    # to other indices. Their starters, and so their fingerprints, stay: a
+    # saved key whose lesson no longer has that cell at that index, but has
+    # exactly one code cell with that fingerprint elsewhere, moves there
+    # (the newer one wins, as above). Only a cell whose starter text changed
+    # opens with its starter again. Two cells with the same starter cannot
+    # be told apart: such a key stays where it is. A tab's key ("~name")
+    # is left alone.
+    def self.migrate_moved_cells(course, keys, times)
+      prints = {}
+      keys.each do |key|
+        next if !key.include?("@") || key.include?("~")
+
+        move_code(key, moved_target(course, key, prints), times)
+      end
+    end
+
+    # the key of the one cell elsewhere in the lesson that has the key's
+    # fingerprint, or nil (the cell is where the key says, or nowhere, or
+    # in two places). +prints+: each lesson's fingerprints, worked out once.
+    def self.moved_target(course, key, prints)
+      m = key.match(CODE_KEY)
+      return nil if m.nil? || !course.lang?(m[1])
+
+      lang = m[1]
+      id = m[2]
+      lesson = course.index(id)
+      return nil if lesson.nil?
+
+      idx = m[3].to_i
+      cells = course.cells(lesson, lang)
+      here = cells[idx]
+      return nil if !here.nil? && %w[c x].include?(here.t) && fingerprint(here.code) == m[4]
+
+      name = "#{lang}/#{id}"
+      if prints[name].nil?
+        list = []
+        cells.each_with_index { |cell, i| list << [i, fingerprint(cell.code)] if %w[c x].include?(cell.t) }
+        prints[name] = list
+      end
+      found = prints[name].select { |pair| pair[1] == m[4] }
+      return nil unless found.length == 1
+
+      "#{CODE_PREFIX}#{lang}_#{id}_#{found[0][0]}@#{m[4]}"
     end
 
     # the fingerprinted key a key without one belongs to, or nil
