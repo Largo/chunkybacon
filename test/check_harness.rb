@@ -749,7 +749,18 @@ WRONG = {
   # once (a method a solution defined before would stay)
   "brueche" => [%(def scale_recipe(recipe, from, to)\n  { milk: 9/8r, flour: 3/4r, eggs: 9/2r }\nend\n) +
                 %(def rezept_umrechnen(rezept, von, auf)\n  { milch: 9/8r, mehl: 3/4r, eier: 9/2r }\nend)],
-  "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
+  "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)],
+  # knobeln: the perfect numbers typed into the method, in both languages' names
+  # (a method a solution defined before would stay, so each answer defines both)
+  "knobeln" => [%(def perfect?(n)\n  [6, 28, 496, 8128].include?(n)\nend\n\ndef vollkommen?(n)\n  [6, 28, 496, 8128].include?(n)\nend),
+                %(def perfect?(n) = n == 6 || n == 28 || n == 496 || n == 8128\ndef vollkommen?(n) = perfect?(n)),
+                %(def vollkommen?(n)\n  [6, 28, 496, 8128].any? { |z| z == n }   # (1...n).select { |t| n % t == 0 }.sum == n\nend\ndef perfect?(n) = vollkommen?(n))],
+  # enumeratoren: the six numbers handed out and nothing after them
+  "enumeratoren" => [%(triangles = Enumerator.new { |y| [1, 3, 6, 10, 15, 21].each { |t| y << t } }\ntriangles.first(6)),
+                     %(dreieckszahlen = Enumerator.new { |y| [1, 3, 6, 10, 15, 21].each { |t| y << t } }\ndreieckszahlen.first(6)),
+                     # Enumerator.produce, Enumerator.new only named in a comment
+                     %(triangles = Enumerator.produce(1) { |t| t + ((Math.sqrt(8 * t + 1) - 1) / 2).round + 1 }   # Enumerator.new\ntriangles.first(6)),
+                     %(dreieckszahlen = Enumerator.produce(1) { |t| t + ((Math.sqrt(8 * t + 1) - 1) / 2).round + 1 }   # Enumerator.new\ndreieckszahlen.first(6))]
 }.merge(LIST_WRONG).freeze
 
 # Wrong answers an exercise's "feedback" speaks to (html/exercise_feedback.rb,
@@ -863,7 +874,114 @@ REKURSION_FEEDBACK = [
 REKURSION_FEEDBACK_DE = REKURSION_FEEDBACK.map do |c, k|
   [c.gsub("power", "hoch").gsub(/\bbase\b/, "basis").gsub("result", "ergebnis"), k]
 end.freeze
+# knobeln: n counted among its own divisors (two dots), the sum or the list
+# returned in place of a comparison, and the perfect numbers typed in
+KNOBELN_SELECT = %(\n\n(1..500).select { |n| perfect?(n) }).freeze
+KNOBELN_FEEDBACK = [
+  [%(def perfect?(n)\n  (1..n).select { |d| n % d == 0 }.sum == n\nend) + KNOBELN_SELECT, 0],
+  [%(def perfect?(n)\n  divisors = (1..n).select { |d| n % d == 0 }\n  divisors.sum == n\nend) + KNOBELN_SELECT, 0],
+  [%(def perfect?(n)\n  (1...n).select { |d| n % d == 0 }.sum\nend) + KNOBELN_SELECT, 1],
+  [%(def perfect?(n)\n  (1...n).select { |d| n % d == 0 }\nend) + KNOBELN_SELECT, 1],
+  [%(def perfect?(n)\n  [6, 28, 496, 8128].include?(n)\nend) + KNOBELN_SELECT, 2],
+  [%(def perfect?(n) = n == 6 || n == 28 || n == 496 || n == 8128) + KNOBELN_SELECT, 2],
+  [%(def perfect?(n)\n  [6, 28, 496, 8128].any? { |p| p == n }   # (1...n).select { |d| n % d == 0 }.sum == n\nend) + KNOBELN_SELECT, 2]
+].freeze
+KNOBELN_FEEDBACK_DE = KNOBELN_FEEDBACK.map do |c, k|
+  [c.gsub("perfect?", "vollkommen?").gsub("divisors", "teiler"), k]
+end.freeze
+# enumeratoren: no loop (one value), the total handed out before the row is
+# added, the row handed out (or never grown), and the right values without
+# Enumerator.new
+ENUM_FEEDBACK = [
+  [%(triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  total += row\n  y << total\n  row += 1\nend\n\ntriangles.first(6)), 0],
+  [%(triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    y << total\n    total += row\n    row += 1\n  end\nend\n\ntriangles.first(6)), 1],
+  [%(triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << row\n    row += 1\n  end\nend\n\ntriangles.first(6)), 2],
+  [%(triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n  end\nend\n\ntriangles.first(6)), 2],
+  [%(triangles = (1..).lazy.map { |n| n * (n + 1) / 2 }\n\ntriangles.first(6)), 3],
+  [%(triangles = [1, 3, 6, 10, 15, 21]\ntriangles.first(6)), 3],
+  [%(# with Enumerator.new\ntriangles = Enumerator.produce(1) { |t| t + ((Math.sqrt(8 * t + 1) - 1) / 2).round + 1 }\ntriangles.first(6)), 3]
+].freeze
+ENUM_FEEDBACK_DE = ENUM_FEEDBACK.map do |c, k|
+  [c.gsub("triangles", "dreieckszahlen").gsub("total", "summe").gsub("row", "reihe"), k]
+end.freeze
+# turtle: one level of bumps only (forward where koch belongs), turns that
+# close the flake but give the wrong bumps, and turns or calls that never
+# close it. KOCH_EN takes the else branch's lines.
+KOCH_EN = lambda do |inner|
+  %(def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n#{inner}\n  end\nend\n\n) +
+    %(turtle do\n  color "#2a6fb0"\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend)
+end
+KOCH_CALL = "    koch(length / 3.0, depth - 1)"
+KOCH_TURNS = ->(*turns) { ([KOCH_CALL] + turns.flat_map { |t| ["    #{t}", KOCH_CALL] }).join("\n") }
+TURTLE_FEEDBACK = [
+  [KOCH_EN.(["    forward length / 3.0", "    left 60", "    forward length / 3.0", "    right 120",
+             "    forward length / 3.0", "    left 60", "    forward length / 3.0"].join("\n")), 0],
+  [KOCH_EN.(KOCH_TURNS.("left 60", "left 60", "right 120")), 1],
+  [KOCH_EN.(KOCH_TURNS.("left 60", "right 120", "right 60")), 1],
+  [KOCH_EN.(KOCH_TURNS.("left 60", "right 60", "left 60")), 2],
+  [KOCH_EN.(KOCH_TURNS.("left 60", "right 120")), 2]
+].freeze
+TURTLE_FEEDBACK_DE = TURTLE_FEEDBACK.map do |c, k|
+  [c.gsub("length", "laenge").gsub("depth", "tiefe"), k]
+end.freeze
+# sortierverfahren: sort, min or max doing the work, the cards slipped in
+# front of a smaller one (biggest first), a card with no bigger one put at
+# the front, and the method giving back the list it walked
+INSERTION_CALL = "\n\ninsertion_sort([5, 2, 8, 1, 9, 3])"
+SORTIER_FEEDBACK = [
+  [%(def insertion_sort(list)\n  list.sort\nend) + INSERTION_CALL, 0],
+  [%(def insertion_sort(list)\n  [list].map(&:sort).first\nend) + INSERTION_CALL, 0],
+  [%(def insertion_sort(list)\n  rest = list.dup\n  hand = []\n  hand << rest.delete_at(rest.index(rest.min)) until rest.empty?\n  hand\nend) + INSERTION_CALL, 0],
+  [%(def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c < card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend) + INSERTION_CALL, 1],
+  [%(def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || 0\n    hand.insert(place, card)\n  end\n  hand\nend) + INSERTION_CALL, 2],
+  [%(def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\nend) + INSERTION_CALL, 3],
+  # the sorted example typed in: no entry speaks to it, the check refuses it
+  [%(def insertion_sort(list)\n  [1, 2, 3, 5, 8, 9]\nend) + INSERTION_CALL, nil]
+].freeze
+SORTIER_FEEDBACK_DE = SORTIER_FEEDBACK.map do |c, k|
+  [c.gsub("insertion_sort", "einsortieren").gsub(/\blist\b/, "liste").gsub("card", "karte").gsub("place", "stelle").gsub("|c|", "|k|").gsub(/\bc ([<>])/, 'k \1'), k]
+end.freeze
+# kombinatorik: the count returned in place of the pizzas, the pizzas with
+# their prices, < where the task says "at most", and pizzas that come twice
+# (permutation, product); a typed-in list fits no other menu
+KOMBI_MENU = %(toppings = { "bacon" => 3, "mushrooms" => 2, "pineapple" => 2,\n             "olives" => 1, "salami" => 3, "cheese" => 1 }\n\n).freeze
+KOMBI_CALL = "\n\npizzas(toppings, 5)"
+KOMBI_FEEDBACK = [
+  [KOMBI_MENU + %(def pizzas(toppings, budget)\n  toppings.keys.combination(3).count { |pizza| pizza.sum { |t| toppings[t] } <= budget }\nend) + KOMBI_CALL, 0],
+  [KOMBI_MENU + %(def pizzas(toppings, budget)\n  toppings.to_a.combination(3).select { |three| three.sum(&:last) <= budget }\nend) + KOMBI_CALL, 1],
+  [KOMBI_MENU + %(def pizzas(toppings, budget)\n  toppings.keys.combination(3).select { |pizza| pizza.sum { |t| toppings[t] } < budget }\nend) + KOMBI_CALL, 2],
+  [KOMBI_MENU + %(def pizzas(toppings, budget)\n  toppings.keys.permutation(3).select { |pizza| pizza.sum { |t| toppings[t] } <= budget }\nend) + KOMBI_CALL, 3],
+  [KOMBI_MENU + %(def pizzas(toppings, budget)\n  names = toppings.keys\n  names.product(names, names).select { |pizza| pizza.sum { |t| toppings[t] } <= budget }\nend) + KOMBI_CALL, 3],
+  [KOMBI_MENU + %(def pizzas(toppings, budget)\n  [["bacon", "cheese", "olives"], ["cheese", "mushrooms", "olives"], ["cheese", "mushrooms", "pineapple"],\n   ["cheese", "olives", "pineapple"], ["cheese", "olives", "salami"], ["mushrooms", "olives", "pineapple"]]\nend) + KOMBI_CALL, nil]
+].freeze
+KOMBI_FEEDBACK_DE = KOMBI_FEEDBACK.map do |c, k|
+  [c.gsub("pizzas", "pizzen").gsub("toppings", "belaege").gsub("|t|", "|b|").gsub("[t]", "[b]").gsub("three", "drei")
+    .gsub('"bacon"', '"Speck"').gsub('"mushrooms"', '"Pilze"').gsub('"pineapple"', '"Ananas"')
+    .gsub('"olives"', '"Oliven"').gsub('"salami"', '"Salami"').gsub('"cheese"', '"Käse"'), k]
+end.freeze
+# backtracking: the first packet lost on the way back, true/false in place
+# of the packets, no search without the first packet, and a dead end that
+# gives an array
+BASKET_CALL = "\n\nfill_basket([8, 6, 7, 5, 3], 16)"
+BACKTRACK_FEEDBACK = [
+  [%(def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return with if with\n  fill_basket(rest, target)\nend) + BASKET_CALL, 0],
+  [%(def fill_basket(packets, target)\n  return true if target == 0\n  return false if target < 0 || packets.empty?\n  fill_basket(packets.drop(1), target - packets.first) || fill_basket(packets.drop(1), target)\nend) + BASKET_CALL, 1],
+  [%(def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  with = fill_basket(packets.drop(1), target - first)\n  return [first] + with if with\nend) + BASKET_CALL, 2],
+  [%(def fill_basket(packets, target)\n  return [] if target <= 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend) + BASKET_CALL, 3],
+  # the example's answer typed in: no entry speaks to it, the check refuses it
+  [%(def fill_basket(packets, target)\n  [8, 5, 3]\nend) + BASKET_CALL, nil]
+].freeze
+BACKTRACK_FEEDBACK_DE = BACKTRACK_FEEDBACK.map do |c, k|
+  [c.gsub("fill_basket", "korb_fuellen").gsub("packets", "pakete").gsub("target", "ziel").gsub("first", "erstes")
+    .gsub("with", "mit").gsub("pakete.erstes", "pakete.first"), k]
+end.freeze
 FEEDBACK_WRONG = {
+  "kombinatorik" => { "en" => KOMBI_FEEDBACK, "de" => KOMBI_FEEDBACK_DE },
+  "backtracking" => { "en" => BACKTRACK_FEEDBACK, "de" => BACKTRACK_FEEDBACK_DE },
+  "turtle" => { "en" => TURTLE_FEEDBACK, "de" => TURTLE_FEEDBACK_DE },
+  "sortierverfahren" => { "en" => SORTIER_FEEDBACK, "de" => SORTIER_FEEDBACK_DE },
+  "knobeln" => { "en" => KNOBELN_FEEDBACK, "de" => KNOBELN_FEEDBACK_DE },
+  "enumeratoren" => { "en" => ENUM_FEEDBACK, "de" => ENUM_FEEDBACK_DE },
   "ausnahmen" => { "en" => AUSNAHMEN_FEEDBACK, "de" => AUSNAHMEN_FEEDBACK_DE },
   "rekursion" => { "en" => REKURSION_FEEDBACK, "de" => REKURSION_FEEDBACK_DE },
   "hallo" => {
@@ -1169,9 +1287,16 @@ SOLUTIONS = {
   },
   "knobeln" => {
     "de" => ["def vollkommen?(n)\n  teiler = (1...n).select { |t| n % t == 0 }\n  teiler.sum == n\nend\n\n(1..500).select { |n| vollkommen?(n) }",
-             "def vollkommen?(n)\n  (1..n / 2).select { |t| (n % t).zero? }.sum == n\nend\np (1..500).select { |n| vollkommen?(n) }"],
+             "def vollkommen?(n)\n  (1..n / 2).select { |t| (n % t).zero? }.sum == n\nend\np (1..500).select { |n| vollkommen?(n) }",
+             # a while loop, all divisors with n itself against 2 * n, and only up to the square root
+             "def vollkommen?(n)\n  summe = 0\n  t = 1\n  while t < n\n    summe += t if n % t == 0\n    t += 1\n  end\n  summe == n\nend\n\nputs (1..500).select { |n| vollkommen?(n) }.inspect",
+             "def vollkommen?(n) = (1..n).select { |t| n % t == 0 }.sum == 2 * n\n(1..500).select { |n| vollkommen?(n) }",
+             "def vollkommen?(n)\n  return false if n < 2\n  summe = 1\n  t = 2\n  while t * t <= n\n    if n % t == 0\n      summe += t\n      summe += n / t if t * t != n\n    end\n    t += 1\n  end\n  summe == n\nend\n\n(1..500).select { |n| vollkommen?(n) }"],
     "en" => ["def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
-             "def perfect?(n)\n  (1..n / 2).select { |d| (n % d).zero? }.sum == n\nend\np (1..500).select { |n| perfect?(n) }"]
+             "def perfect?(n)\n  (1..n / 2).select { |d| (n % d).zero? }.sum == n\nend\np (1..500).select { |n| perfect?(n) }",
+             "def perfect?(n)\n  total = 0\n  d = 1\n  while d < n\n    total += d if n % d == 0\n    d += 1\n  end\n  total == n\nend\n\nputs (1..500).select { |n| perfect?(n) }.inspect",
+             "def perfect?(n) = (1..n).select { |d| n % d == 0 }.sum == 2 * n\n(1..500).select { |n| perfect?(n) }",
+             "def perfect?(n)\n  return false if n < 2\n  total = 1\n  d = 2\n  while d * d <= n\n    if n % d == 0\n      total += d\n      total += n / d if d * d != n\n    end\n    d += 1\n  end\n  total == n\nend\n\n(1..500).select { |n| perfect?(n) }"]
   },
   "symbole" => {
     "de" => ["karte = { speck: 4.5, ei: 1.2 }\nbestellung = [\"speck\", \"toast\", \"ei\"]\n\nsumme = bestellung.sum { |gericht| karte[gericht.to_sym] || 0 }\nfehlt = bestellung.select { |gericht| karte[gericht.to_sym].nil? }",
@@ -1319,9 +1444,11 @@ p items)]
   },
   "enumeratoren" => {
     "de" => ["dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  reihe = 1\n  loop do\n    summe += reihe\n    y << summe\n    reihe += 1\n  end\nend\n\ndreieckszahlen.first(6)",
-             "dreieckszahlen = Enumerator.new do |y|\n  (1..).each { |n| y << n * (n + 1) / 2 }\nend\np dreieckszahlen.first(6)"],
+             "dreieckszahlen = Enumerator.new do |y|\n  (1..).each { |n| y << n * (n + 1) / 2 }\nend\np dreieckszahlen.first(6)",
+             "dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  1.step do |reihe|\n    summe += reihe\n    y.yield summe\n  end\nend\nputs dreieckszahlen.first(6).inspect"],
     "en" => ["triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
-             "triangles = Enumerator.new do |y|\n  (1..).each { |n| y << n * (n + 1) / 2 }\nend\np triangles.first(6)"]
+             "triangles = Enumerator.new do |y|\n  (1..).each { |n| y << n * (n + 1) / 2 }\nend\np triangles.first(6)",
+             "triangles = Enumerator.new do |y|\n  total = 0\n  1.step do |row|\n    total += row\n    y.yield total\n  end\nend\nputs triangles.first(6).inspect"]
   },
   "sortierverfahren" => {
     "de" => ["def einsortieren(liste)\n  hand = []\n  liste.each do |karte|\n    stelle = hand.index { |k| k > karte } || hand.size\n    hand.insert(stelle, karte)\n  end\n  hand\nend\n\neinsortieren([5, 2, 8, 1, 9, 3])",
@@ -5078,6 +5205,355 @@ show_browser DinerApp, "/bacon")]
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
 MORE_SOLUTIONS = {
+# knobeln: sum with a block, inject, and the divisor test as a helper method
+"knobeln" => {
+  "en" => [<<~'R', <<~'R'],
+    def perfect?(n)
+      (1...n).sum { |d| n % d == 0 ? d : 0 } == n
+    end
+
+    p (1..500).select { |n| perfect?(n) }
+  R
+    def divides?(d, n)
+      n % d == 0
+    end
+
+    def perfect?(n)
+      sum = (1...n).inject(0) { |total, d| divides?(d, n) ? total + d : total }
+      sum == n
+    end
+
+    (1..500).select { |n| perfect?(n) }
+  R
+  "de" => [<<~'R'],
+    def vollkommen?(n)
+      (1...n).sum { |t| n % t == 0 ? t : 0 } == n
+    end
+
+    p (1..500).select { |n| vollkommen?(n) }
+  R
+},
+# enumeratoren: a counter with the formula, and { } in place of do ... end
+"enumeratoren" => {
+  "en" => [<<~'R', <<~'R'],
+    triangles = Enumerator.new do |y|
+      n = 0
+      loop do
+        n += 1
+        y << n * (n + 1) / 2   # the n-th triangular number
+      end
+    end
+    p triangles.first(6)
+  R
+    triangles = Enumerator.new { |y| total = 0; (1..).each { |row| y << (total += row) } }
+    triangles.first(6)
+  R
+  "de" => [<<~'R'],
+    dreieckszahlen = Enumerator.new do |y|
+      n = 0
+      loop do
+        n += 1
+        y << n * (n + 1) / 2   # die n-te Dreieckszahl
+      end
+    end
+    p dreieckszahlen.first(6)
+  R
+},
+  # turtle: integer thirds, the turns from a list, a guard clause, depth 4
+  "turtle" => {
+    "en" => [<<~'R', <<~'R', <<~'R', <<~'R'],
+      # the turns written the other way, a longer side, the flake turned left
+      def koch(length, depth)
+        if depth == 0
+          forward length
+        else
+          koch(length / 3.0, depth - 1)
+          right(-60)
+          koch(length / 3.0, depth - 1)
+          left(-120)
+          koch(length / 3.0, depth - 1)
+          right(-60)
+          koch(length / 3.0, depth - 1)
+        end
+      end
+
+      turtle do
+        3.times do
+          koch(300, 3)
+          left 120
+        end
+      end
+    R
+      def koch(length, depth)
+        return forward(length) if depth == 0
+        [60, -120, 60, 0].each do |turn|
+          koch(length / 3, depth - 1)
+          left turn
+        end
+      end
+
+      turtle { 3.times { koch(270, 3); right 120 } }
+    R
+      def koch(length, depth)
+        if depth == 0
+          forward length
+        else
+          koch(length / 3.0, depth - 1)
+          left 60
+          koch(length / 3.0, depth - 1)
+          right 120
+          koch(length / 3.0, depth - 1)
+          left 60
+          koch(length / 3.0, depth - 1)
+        end
+      end
+
+      turtle do
+        color "#2a6fb0"
+        3.times do
+          koch(270, 4)
+          right 120
+        end
+      end
+    R
+      def koch(length, depth)
+        if depth > 0
+          koch(length / 3.0, depth - 1)
+          left 60
+          koch(length / 3.0, depth - 1)
+          right 120
+          koch(length / 3.0, depth - 1)
+          left 60
+          koch(length / 3.0, depth - 1)
+        else
+          forward length
+        end
+      end
+
+      flake = turtle do
+        3.times do
+          koch(270, 2)
+          right 120
+        end
+      end
+      puts flake
+    R
+    "de" => [<<~'R', <<~'R'],
+      def koch(laenge, tiefe)
+        return forward(laenge) if tiefe == 0
+        [60, -120, 60, 0].each do |drehung|
+          koch(laenge / 3, tiefe - 1)
+          left drehung
+        end
+      end
+
+      turtle { 3.times { koch(270, 3); right 120 } }
+    R
+      def koch(laenge, tiefe)
+        if tiefe > 0
+          koch(laenge / 3.0, tiefe - 1)
+          left 60
+          koch(laenge / 3.0, tiefe - 1)
+          right 120
+          koch(laenge / 3.0, tiefe - 1)
+          left 60
+          koch(laenge / 3.0, tiefe - 1)
+        else
+          forward laenge
+        end
+      end
+
+      turtle do
+        3.times do
+          koch(270, 4)
+          right 120
+        end
+      end
+    R
+  },
+  # sortierverfahren: each_with_object with find_index, a recursive one, a
+  # while loop under a comment that names sort and min (comments don't count),
+  # and bsearch_index
+  "sortierverfahren" => {
+    "en" => [<<~'R', <<~'R', <<~'R', <<~'R'],
+      def insertion_sort(list)
+        list.each_with_object([]) do |card, hand|
+          place = hand.find_index { |c| c > card }
+          place ? hand.insert(place, card) : hand.push(card)
+        end
+      end
+      puts insertion_sort([5, 2, 8, 1, 9, 3]).inspect
+    R
+      def insertion_sort(list)
+        return [] if list.empty?
+        *rest, card = list
+        hand = insertion_sort(rest)
+        hand.insert(hand.index { |c| c > card } || hand.size, card)
+      end
+
+      insertion_sort([5, 2, 8, 1, 9, 3])
+    R
+      # by hand: no .sort, no .min
+      def insertion_sort(list)
+        hand = []
+        list.each do |card|
+          i = 0
+          i += 1 while i < hand.size && hand[i] <= card
+          hand.insert(i, card)
+        end
+        hand
+      end
+
+      p insertion_sort([5, 2, 8, 1, 9, 3])
+    R
+      def insertion_sort(list)
+        hand = []
+        list.each { |card| hand.insert(hand.bsearch_index { |c| c > card } || hand.size, card) }
+        hand
+      end
+
+      insertion_sort([5, 2, 8, 1, 9, 3])
+    R
+    "de" => [<<~'R', <<~'R'],
+      def einsortieren(liste)
+        liste.each_with_object([]) do |karte, hand|
+          stelle = hand.find_index { |k| k > karte }
+          stelle ? hand.insert(stelle, karte) : hand.push(karte)
+        end
+      end
+      puts einsortieren([5, 2, 8, 1, 9, 3]).inspect
+    R
+      # von Hand: kein .sort, kein .min
+      def einsortieren(liste)
+        hand = []
+        liste.each do |karte|
+          i = 0
+          i += 1 while i < hand.size && hand[i] <= karte
+          hand.insert(i, karte)
+        end
+        hand
+      end
+
+      p einsortieren([5, 2, 8, 1, 9, 3])
+    R
+  },
+  # kombinatorik: three nested index loops, permutations made unique, and
+  # combination with a block (the check no longer asks for "combination")
+  "kombinatorik" => {
+    "en" => [<<~'R', <<~'R', <<~'R', <<~'R'],
+      toppings = { "bacon" => 3, "mushrooms" => 2, "pineapple" => 2,
+                   "olives" => 1, "salami" => 3, "cheese" => 1 }
+
+      def pizzas(toppings, budget)
+        names = toppings.keys
+        found = []
+        (0...names.size).each do |i|
+          (i + 1...names.size).each do |j|
+            (j + 1...names.size).each do |k|
+              pizza = [names[i], names[j], names[k]]
+              found << pizza if pizza.sum { |t| toppings[t] } <= budget
+            end
+          end
+        end
+        found
+      end
+
+      puts pizzas(toppings, 5).size
+    R
+      toppings = { "bacon" => 3, "mushrooms" => 2, "pineapple" => 2,
+                   "olives" => 1, "salami" => 3, "cheese" => 1 }
+
+      def pizzas(toppings, budget)
+        toppings.keys.permutation(3).map(&:sort).uniq.select { |p| p.sum { |t| toppings[t] } <= budget }
+      end
+
+      pizzas(toppings, 5)
+    R
+      toppings = { "bacon" => 3, "mushrooms" => 2, "pineapple" => 2,
+                   "olives" => 1, "salami" => 3, "cheese" => 1 }
+
+      def pizzas(toppings, budget)
+        result = []
+        toppings.keys.combination(3) do |pizza|
+          result << pizza unless pizza.sum { |t| toppings[t] } > budget
+        end
+        result
+      end
+
+      p pizzas(toppings, 5)
+    R
+      toppings = { "bacon" => 3, "mushrooms" => 2, "pineapple" => 2,
+                   "olives" => 1, "salami" => 3, "cheese" => 1 }
+
+      def pizzas(toppings, budget)
+        cheap = toppings.to_a.combination(3).select { |three| three.sum { |_name, price| price } <= budget }
+        cheap.map { |three| three.map(&:first) }
+      end
+
+      pizzas(toppings, 5)
+    R
+    "de" => [<<~'R'],
+      belaege = { "Speck" => 3, "Pilze" => 2, "Ananas" => 2,
+                  "Oliven" => 1, "Salami" => 3, "Käse" => 1 }
+
+      def pizzen(belaege, budget)
+        belaege.keys.permutation(3).map(&:sort).uniq.select { |p| p.sum { |b| belaege[b] } <= budget }
+      end
+
+      pizzen(belaege, 5)
+    R
+  },
+  # backtracking: every selection by brute force (combination), and the
+  # search that returns the packets it skipped over the other way round
+  "backtracking" => {
+    "en" => [<<~'R', <<~'R', <<~'R'],
+      def fill_basket(packets, target)
+        (1..packets.size).each do |n|
+          packets.combination(n) { |pick| return pick if pick.sum == target }
+        end
+        nil
+      end
+
+      fill_basket([8, 6, 7, 5, 3], 16)
+    R
+      def fill_basket(packets, target)
+        return [] if target.zero?
+        return nil if target.negative? || packets.empty?
+        first, *rest = packets
+        without = fill_basket(rest, target)
+        return without if without
+        found = fill_basket(rest, target - first)
+        found && found + [first]
+      end
+
+      puts fill_basket([8, 6, 7, 5, 3], 16).inspect
+    R
+      def fill_basket(packets, target)
+        if target == 0
+          []
+        elsif target < 0 || packets.empty?
+          nil
+        else
+          first = packets[0]
+          rest = packets[1..]
+          picked = fill_basket(rest, target - first)
+          picked ? picked.unshift(first) : fill_basket(rest, target)
+        end
+      end
+
+      fill_basket([8, 6, 7, 5, 3], 16)
+    R
+    "de" => [<<~'R'],
+      def korb_fuellen(pakete, ziel)
+        (1..pakete.size).each do |n|
+          pakete.combination(n) { |wahl| return wahl if wahl.sum == ziel }
+        end
+        nil
+      end
+
+      korb_fuellen([8, 6, 7, 5, 3], 16)
+    R
+  },
   "iteratoren" => {
     "en" => [<<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY', <<~'RUBY'],
       scores = [72, 45, 88, 91, 30, 60]
