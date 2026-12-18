@@ -15714,7 +15714,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Wie <code>bestellung</code> oben, nur kürzer: In der Methode steht <code>Integer(text)</code>, darunter ein <code>rescue ArgumentError</code>, das <code>nil</code> zurückgibt – ganz ohne <code>begin</code>. Für die Summe hilft <code>sum</code> mit Block, und <code>|| 0</code> macht aus nil eine 0."
             ],
-            "check": "zahl_oder_nil(\"42\") == 42 && zahl_oder_nil(\"-7\") == -7 && zahl_oder_nil(\"drei\").nil? && zahl_oder_nil(\"\").nil? && zahl_oder_nil(\"4.5\").nil? && zahl_oder_nil(\"12 Streifen\").nil? && summe == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bzahl_oder_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bzettel\\b/).size >= 2 && code.match?(/^\\s*def zahl_oder_nil\\b/)",
+            "check": "zahl_oder_nil(\"42\") == 42 && zahl_oder_nil(\"-7\") == -7 && zahl_oder_nil(\"drei\").nil? && zahl_oder_nil(\"\").nil? && zahl_oder_nil(\"4.5\").nil? && zahl_oder_nil(\"12 Streifen\").nil? && summe == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bzahl_oder_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bzettel\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"zettel\", \"zahl_oder_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*summe\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def zahl_oder_nil\\b/)",
             "hint": "<code>def zahl_oder_nil(text)</code>, darin <code>Integer(text)</code>, dann <code>rescue ArgumentError</code> und <code>nil</code>, dann <code>end</code>. Und <code>summe = zettel.sum { |z| zahl_oder_nil(z) || 0 }</code>.",
             "solution": "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\nsumme = zettel.sum { |z| zahl_oder_nil(z) || 0 }",
             "feedback": [
@@ -15727,7 +15727,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>zahl_oder_nil(\"drei\")</code> gibt 0. Dann sehen ein Zettel mit null Streifen und ein Zettel ohne Zahl gleich aus. Für Text, der keine ganze Zahl ist, gib <code>nil</code> zurück."
               },
               {
-                "if": "code.match?(/^\\s*summe\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*summe\\s*=/) && code.scan(/^[^#\\n]*\\bzettel\\b/).size < 2",
+                "if": "code.match?(/^\\s*summe\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*summe\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bzettel\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"zettel\", \"zahl_oder_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*summe\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
                 "say": "Die Summe kommt noch nicht aus den Zetteln. Lass deine Methode sie lesen: Ruf <code>zahl_oder_nil</code> für jeden Zettel in <code>zettel</code> auf und zähl zusammen, was zurückkommt."
               },
               {
@@ -15833,7 +15833,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Like <code>take_order</code> above, only shorter: the method holds <code>Integer(text)</code>, below it a <code>rescue ArgumentError</code> that returns <code>nil</code> – no <code>begin</code> needed. For the total, <code>sum</code> with a block helps, and <code>|| 0</code> turns nil into 0."
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>, inside it <code>Integer(text)</code>, then <code>rescue ArgumentError</code> and <code>nil</code>, then <code>end</code>. And <code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>.",
             "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
             "feedback": [
@@ -15846,7 +15846,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>number_or_nil(\"three\")</code> gives 0, so a note with no strips and a note without a number look the same. For text that isn't a whole number, return <code>nil</code>."
               },
               {
-                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*=/) && code.scan(/^[^#\\n]*\\bnotes\\b/).size < 2",
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
                 "say": "The total doesn't come from the notes yet. Let your method read them: call <code>number_or_nil</code> on every note in <code>notes</code> and add up what comes back."
               },
               {
@@ -15952,7 +15952,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上の<code>take_order</code>と同じで、もっと短いよ。メソッドの中に<code>Integer(text)</code>、その下に<code>nil</code>を返す<code>rescue ArgumentError</code>。<code>begin</code>はいらないんだ。合計にはブロックつきの<code>sum</code>が使えるし、<code>|| 0</code>でnilを0にできるよ。"
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>、中に<code>Integer(text)</code>、それから<code>rescue ArgumentError</code>と<code>nil</code>、最後に<code>end</code>。そして<code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>だよ。",
             "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
             "feedback": [
@@ -15965,7 +15965,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>number_or_nil(\"three\")</code>が0になってるよ。これだと、0本のメモと数じゃないメモの区別がつかない。整数じゃない文字列には<code>nil</code>を返そう。"
               },
               {
-                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*=/) && code.scan(/^[^#\\n]*\\bnotes\\b/).size < 2",
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
                 "say": "合計がまだメモから来ていないね。メモはメソッドに読ませよう。<code>notes</code>のどのメモにも<code>number_or_nil</code>を呼んで、返ってきた数を足すんだ。"
               },
               {
@@ -16071,7 +16071,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comme <code>take_order</code> plus haut, en plus court : la méthode contient <code>Integer(text)</code>, en dessous un <code>rescue ArgumentError</code> qui renvoie <code>nil</code> – pas besoin de <code>begin</code>. Pour le total, <code>sum</code> avec un bloc vous aide, et <code>|| 0</code> transforme nil en 0."
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>, dedans <code>Integer(text)</code>, puis <code>rescue ArgumentError</code> et <code>nil</code>, puis <code>end</code>. Et <code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>.",
             "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
             "feedback": [
@@ -16084,7 +16084,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>number_or_nil(\"three\")</code> donne 0 : une note à zéro tranche et une note sans nombre se confondent. Pour un texte qui n’est pas un nombre entier, renvoyez <code>nil</code>."
               },
               {
-                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*=/) && code.scan(/^[^#\\n]*\\bnotes\\b/).size < 2",
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
                 "say": "Le total ne vient pas encore des notes. Laissez votre méthode les lire : appelez <code>number_or_nil</code> sur chaque note de <code>notes</code> et additionnez ce qu’elle renvoie."
               },
               {
@@ -16190,7 +16190,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Come <code>take_order</code> qui sopra, solo più corto: il metodo contiene <code>Integer(text)</code>, sotto un <code>rescue ArgumentError</code> che restituisce <code>nil</code>, senza bisogno di <code>begin</code>. Per il totale ti aiuta <code>sum</code> con un blocco, e <code>|| 0</code> trasforma nil in 0."
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>, dentro <code>Integer(text)</code>, poi <code>rescue ArgumentError</code> e <code>nil</code>, poi <code>end</code>. E <code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>.",
             "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
             "feedback": [
@@ -16203,7 +16203,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>number_or_nil(\"three\")</code> dà 0: così un biglietto con zero strisce e uno senza numero sembrano uguali. Per un testo che non è un numero intero, restituisci <code>nil</code>."
               },
               {
-                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*=/) && code.scan(/^[^#\\n]*\\bnotes\\b/).size < 2",
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\", \"number_or_nil\"]; 3.times { src.scan(/^\\s*(\\w+)\\s*\\+?=(?!=)(.*)$/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/^\\s*total\\s*\\+?=(?!=)(.*)$/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
                 "say": "Il totale non viene ancora dai biglietti. Lascia che sia il metodo a leggerli: chiama <code>number_or_nil</code> su ogni biglietto di <code>notes</code> e somma ciò che restituisce."
               },
               {
@@ -16262,7 +16262,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jeder Aufruf packt eine Schicht aus und überlässt den Rest dem nächsten Aufruf; eine Schleife müsste wissen, wie tief die Schachteln gehen.</p><p>Rekursion kann aber auch Arbeit verschwenden. Jede Fibonacci-Zahl (0, 1, 1, 2, 3, 5, 8 …) ist die Summe der beiden davor. Das einfache <code>fib</code> rechnet dieselben Zahlen immer wieder aus: <code>fib(30)</code> braucht 2,7 Millionen Aufrufe. <code>schnelle_fib</code> merkt sich jedes Ergebnis in einem Hash, <code>gedaechtnis</code>, und <code>||=</code> rechnet nur, was der Hash noch nicht hat:</p>"
+            "html": "<p>Jeder Aufruf packt eine Schicht aus und überlässt den Rest dem nächsten Aufruf; eine Schleife kann das auch, mit einer Liste der noch offenen Schachteln, aber rekursiv ist es kürzer gesagt.</p><p>Rekursion kann aber auch Arbeit verschwenden. Jede Fibonacci-Zahl (0, 1, 1, 2, 3, 5, 8 …) ist die Summe der beiden davor. Das einfache <code>fib</code> rechnet dieselben Zahlen immer wieder aus: <code>fib(30)</code> braucht 2,7 Millionen Aufrufe. <code>schnelle_fib</code> merkt sich jedes Ergebnis in einem Hash, <code>gedaechtnis</code>, und <code>||=</code> rechnet nur, was der Hash noch nicht hat:</p>"
           },
           {
             "t": "c",
@@ -16286,7 +16286,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Fälle, wie bei <code>fakultaet</code>: Ist <code>exponent</code> 0, ist die Antwort sofort 1; sonst multiplizierst du <code>basis</code> mit dem, was die Methode für einen um eins kleineren Exponenten sagt."
             ],
-            "check": "hoch(2, 10) == 1024 && hoch(3, 0) == 1 && hoch(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def hoch.*?^\\1end\\b/m] || code[/^\\s*def hoch.*$/]).to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").scan(\"hoch(\").size >= 2",
+            "check": "hoch(2, 10) == 1024 && hoch(3, 0) == 1 && hoch(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && ->(src) { m = src[/^([ \\t]*)def hoch\\b.*?^\\1end\\b/m] || src[/^\\s*def hoch\\b.*$/]; m.to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").sub(/\\bdef\\s+hoch\\b/, \"\").match?(/\\bhoch\\b/) }.(code.gsub(/^=begin\\b.*?^=end\\b[^\\n]*/m, \"\"))",
             "hint": "<code>def hoch(basis, exponent)</code>, dann <code>return 1 if exponent == 0</code> und <code>basis * hoch(basis, exponent - 1)</code>, dann <code>end</code>.",
             "solution": "def hoch(basis, exponent)\n  return 1 if exponent == 0\n  basis * hoch(basis, exponent - 1)\nend\n\nhoch(2, 10)",
             "feedback": [
@@ -16355,7 +16355,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Each call unpacks one layer and leaves the rest to the next; a loop would have to know how deep the boxes go.</p><p>Recursion can also waste work. Each Fibonacci number (0, 1, 1, 2, 3, 5, 8 …) is the sum of the two before it. The plain <code>fib</code> works out the same numbers again and again: <code>fib(30)</code> makes 2.7 million calls. <code>fast_fib</code> notes every result in a hash, <code>memo</code>, and <code>||=</code> computes only what the hash doesn't hold yet:</p>"
+            "html": "<p>Each call unpacks one layer and leaves the rest to the next; a loop can do it too, with a list of the boxes still to open, but recursion says it more simply.</p><p>Recursion can also waste work. Each Fibonacci number (0, 1, 1, 2, 3, 5, 8 …) is the sum of the two before it. The plain <code>fib</code> works out the same numbers again and again: <code>fib(30)</code> makes 2.7 million calls. <code>fast_fib</code> notes every result in a hash, <code>memo</code>, and <code>||=</code> computes only what the hash doesn't hold yet:</p>"
           },
           {
             "t": "c",
@@ -16379,7 +16379,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two cases, like in <code>factorial</code>: when <code>exponent</code> is 0 the answer is 1 straight away; otherwise multiply <code>base</code> by what the method says about an exponent one smaller."
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && ->(src) { m = src[/^([ \\t]*)def power\\b.*?^\\1end\\b/m] || src[/^\\s*def power\\b.*$/]; m.to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").sub(/\\bdef\\s+power\\b/, \"\").match?(/\\bpower\\b/) }.(code.gsub(/^=begin\\b.*?^=end\\b[^\\n]*/m, \"\"))",
             "hint": "<code>def power(base, exponent)</code>, then <code>return 1 if exponent == 0</code> and <code>base * power(base, exponent - 1)</code>, then <code>end</code>.",
             "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
             "feedback": [
@@ -16448,7 +16448,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>呼び出しはそれぞれ1層だけ開けて、残りは次の呼び出しにまかせます。ループで書くなら、箱が何層あるかを知っていなければなりません。</p><p>再帰はむだな仕事をすることもあります。フィボナッチ数（0, 1, 1, 2, 3, 5, 8 …）は、どれも直前の2つの和です。素直に書いた<code>fib</code>は同じ数を何度も計算し直すので、<code>fib(30)</code>では呼び出しが270万回になります。<code>fast_fib</code>は結果をハッシュ<code>memo</code>に書きとめ、<code>||=</code>でハッシュにまだないものだけを計算します：</p>"
+            "html": "<p>呼び出しはそれぞれ1層だけ開けて、残りは次の呼び出しにまかせます。ループでも、まだ開けていない箱のリストを使えば書けますが、再帰のほうがすなおに書けます。</p><p>再帰はむだな仕事をすることもあります。フィボナッチ数（0, 1, 1, 2, 3, 5, 8 …）は、どれも直前の2つの和です。素直に書いた<code>fib</code>は同じ数を何度も計算し直すので、<code>fib(30)</code>では呼び出しが270万回になります。<code>fast_fib</code>は結果をハッシュ<code>memo</code>に書きとめ、<code>||=</code>でハッシュにまだないものだけを計算します：</p>"
           },
           {
             "t": "c",
@@ -16472,7 +16472,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>factorial</code>と同じで2つの場合があるよ。<code>exponent</code>が0なら答えはすぐ1。そうでなければ、指数を1つ小さくしたときにメソッドが返すものに<code>base</code>をかけてみて。"
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && ->(src) { m = src[/^([ \\t]*)def power\\b.*?^\\1end\\b/m] || src[/^\\s*def power\\b.*$/]; m.to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").sub(/\\bdef\\s+power\\b/, \"\").match?(/\\bpower\\b/) }.(code.gsub(/^=begin\\b.*?^=end\\b[^\\n]*/m, \"\"))",
             "hint": "<code>def power(base, exponent)</code>、それから<code>return 1 if exponent == 0</code>と<code>base * power(base, exponent - 1)</code>、最後に<code>end</code>だよ。",
             "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
             "feedback": [
@@ -16541,7 +16541,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque appel ouvre une couche et laisse le reste à l'appel suivant ; une boucle devrait savoir combien de couches il y a.</p><p>La récursivité peut aussi gaspiller du travail. Chaque nombre de Fibonacci (0, 1, 1, 2, 3, 5, 8…) est la somme des deux précédents. Le <code>fib</code> de base recalcule sans cesse les mêmes nombres : <code>fib(30)</code> fait 2,7 millions d'appels. <code>fast_fib</code> note chaque résultat dans un hash, <code>memo</code>, et <code>||=</code> ne calcule que ce que le hash ne contient pas encore :</p>"
+            "html": "<p>Chaque appel ouvre une couche et laisse le reste à l'appel suivant ; une boucle y arrive aussi, avec une liste des boîtes encore à ouvrir, mais la récursivité le dit plus simplement.</p><p>La récursivité peut aussi gaspiller du travail. Chaque nombre de Fibonacci (0, 1, 1, 2, 3, 5, 8…) est la somme des deux précédents. Le <code>fib</code> de base recalcule sans cesse les mêmes nombres : <code>fib(30)</code> fait 2,7 millions d'appels. <code>fast_fib</code> note chaque résultat dans un hash, <code>memo</code>, et <code>||=</code> ne calcule que ce que le hash ne contient pas encore :</p>"
           },
           {
             "t": "c",
@@ -16565,7 +16565,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux cas, comme dans <code>factorial</code> : quand <code>exponent</code> vaut 0, la réponse est directement 1 ; sinon, multipliez <code>base</code> par ce que la méthode renvoie pour un exposant plus petit d'une unité."
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && ->(src) { m = src[/^([ \\t]*)def power\\b.*?^\\1end\\b/m] || src[/^\\s*def power\\b.*$/]; m.to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").sub(/\\bdef\\s+power\\b/, \"\").match?(/\\bpower\\b/) }.(code.gsub(/^=begin\\b.*?^=end\\b[^\\n]*/m, \"\"))",
             "hint": "<code>def power(base, exponent)</code>, puis <code>return 1 if exponent == 0</code> et <code>base * power(base, exponent - 1)</code>, puis <code>end</code>.",
             "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
             "feedback": [
@@ -16634,7 +16634,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni chiamata apre uno strato e lascia il resto alla successiva; un ciclo dovrebbe sapere quanto sono profonde le scatole.</p><p>La ricorsione può anche sprecare lavoro. Ogni numero di Fibonacci (0, 1, 1, 2, 3, 5, 8 …) è la somma dei due precedenti. Il <code>fib</code> di base ricalcola gli stessi numeri più e più volte: <code>fib(30)</code> fa 2,7 milioni di chiamate. <code>fast_fib</code> annota ogni risultato in un hash, <code>memo</code>, e <code>||=</code> calcola solo ciò che l'hash non ha ancora:</p>"
+            "html": "<p>Ogni chiamata apre uno strato e lascia il resto alla successiva; ci riesce anche un ciclo, con una lista delle scatole ancora da aprire, ma con la ricorsione si scrive in modo più semplice.</p><p>La ricorsione può anche sprecare lavoro. Ogni numero di Fibonacci (0, 1, 1, 2, 3, 5, 8 …) è la somma dei due precedenti. Il <code>fib</code> di base ricalcola gli stessi numeri più e più volte: <code>fib(30)</code> fa 2,7 milioni di chiamate. <code>fast_fib</code> annota ogni risultato in un hash, <code>memo</code>, e <code>||=</code> calcola solo ciò che l'hash non ha ancora:</p>"
           },
           {
             "t": "c",
@@ -16658,7 +16658,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due casi, come in <code>factorial</code>: quando <code>exponent</code> vale 0 la risposta è subito 1; altrimenti moltiplica <code>base</code> per ciò che il metodo dice di un esponente più piccolo di uno."
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && ->(src) { m = src[/^([ \\t]*)def power\\b.*?^\\1end\\b/m] || src[/^\\s*def power\\b.*$/]; m.to_s.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\").sub(/\\bdef\\s+power\\b/, \"\").match?(/\\bpower\\b/) }.(code.gsub(/^=begin\\b.*?^=end\\b[^\\n]*/m, \"\"))",
             "hint": "<code>def power(base, exponent)</code>, poi <code>return 1 if exponent == 0</code> e <code>base * power(base, exponent - 1)</code>, poi <code>end</code>.",
             "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
             "feedback": [
