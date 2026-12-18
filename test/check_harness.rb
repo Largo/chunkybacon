@@ -1293,7 +1293,8 @@ p items)]
              "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nsumme = (\n  zettel.sum { |z| zahl_oder_nil(z) || 0 }\n)",
              "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nsumme = 0\nfor z in zettel\n  summe += zahl_oder_nil(z) || 0\nend",
              "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nsumme = 0\nzettel.each { summe += zahl_oder_nil(_1) || 0 }",
-             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nwerte = []\nzettel.each { |z| werte << (zahl_oder_nil(z) || 0) }\nsumme = werte.sum"],
+             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nwerte = []\nzettel.each { |z| werte << (zahl_oder_nil(z) || 0) }\nsumme = werte.sum",
+             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nwerte = []\nzettel.each do |z|\n  werte << (\n    zahl_oder_nil(z) || 0\n  )\nend\nsumme = werte.sum"],
     "en" => ["notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
              "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  begin\n    Integer(text)\n  rescue ArgumentError => e\n    nil\n  end\nend\n\ntotal = notes.map { |n| number_or_nil(n) }.compact.sum\np total",
              "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\ntotal = 0\nnotes.each do |n|\n  total += number_or_nil(n) || 0\nend\nputs total",
@@ -1312,7 +1313,9 @@ p items)]
              # an implicit block parameter
              "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\ntotal = 0\nnotes.each { total += number_or_nil(_1) || 0 }",
              # collected into a list first
-             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\nvalues = []\nnotes.each { |note| values << (number_or_nil(note) || 0) }\ntotal = values.sum"]
+             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\nvalues = []\nnotes.each { |note| values << (number_or_nil(note) || 0) }\ntotal = values.sum",
+             # ... with the value grouped over several lines
+             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\nvalues = []\nnotes.each do |note|\n  values << (\n    number_or_nil(note) || 0\n  )\nend\ntotal = values.sum"]
   },
   "enumeratoren" => {
     "de" => ["dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  reihe = 1\n  loop do\n    summe += reihe\n    y << summe\n    reihe += 1\n  end\nend\n\ndreieckszahlen.first(6)",
