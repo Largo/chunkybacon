@@ -1133,12 +1133,15 @@ SOLUTIONS = {
              "def hoch(basis, exponent)\n  if exponent.zero?\n    1\n  else\n    basis * hoch(basis, exponent - 1)\n  end\nend\np hoch(2, 10)",
              "def hoch(basis, exponent) = exponent.zero? ? 1 : basis * hoch(basis, exponent - 1)\n\nputs hoch(2, 10)",
              "def hoch basis, exponent\n  return 1 if exponent == 0\n  basis * hoch(basis, exponent - 1)\nend\n\nhoch(2, 10)",
+             "def hoch(basis, exponent)\nif exponent == 0\nreturn 1\nend\nbasis * hoch(basis, exponent - 1)\nend\n\nhoch(2, 10)",
              "def hoch(basis, exponent)\n  return 1 if exponent == 0 # Basisfall\n  haelfte = hoch(basis, exponent / 2)\n  exponent.even? ? haelfte * haelfte : basis * haelfte * haelfte\nend\n\nhoch(2, 10)"],
     "en" => ["def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
              "def power(base, exponent)\n  if exponent.zero?\n    1\n  else\n    base * power(base, exponent - 1)\n  end\nend\np power(2, 10)",
              "def power(base, exponent) = exponent.zero? ? 1 : base * power(base, exponent - 1)\n\nputs power(2, 10)",
              # no parentheses around the parameters
              "def power base, exponent\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
+             # no indentation at all: the if's end sits at column zero too
+             "def power(base, exponent)\nif exponent == 0\nreturn 1\nend\nbase * power(base, exponent - 1)\nend\n\npower(2, 10)",
              # halving the exponent, with a comment that names the step
              "def power(base, exponent)\n  return 1 if exponent == 0 # base case\n  half = power(base, exponent / 2)\n  exponent.even? ? half * half : base * half * half\nend\n\npower(2, 10)"]
   },
@@ -1278,7 +1281,8 @@ p items)]
              "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nzahlen = zettel.map { |z| zahl_oder_nil(z) }\nechte = zahlen.compact\nsumme = echte.sum",
              # the total added up inside a one-line block, and a variable named like the check's helper
              "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nsumme = 0\nzettel.each { |z| summe += zahl_oder_nil(z) || 0 }",
-             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nnames = zettel.map { |z| zahl_oder_nil(z) }\nsumme = names.compact.sum"],
+             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nnames = zettel.map { |z| zahl_oder_nil(z) }\nsumme = names.compact.sum",
+             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nsumme =\n  zettel.sum { |z| zahl_oder_nil(z) || 0 }"],
     "en" => ["notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
              "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  begin\n    Integer(text)\n  rescue ArgumentError => e\n    nil\n  end\nend\n\ntotal = notes.map { |n| number_or_nil(n) }.compact.sum\np total",
              "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\ntotal = 0\nnotes.each do |n|\n  total += number_or_nil(n) || 0\nend\nputs total",
@@ -1287,7 +1291,9 @@ p items)]
              "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\nnumbers = notes.map { |n| number_or_nil(n) }\nreal = numbers.compact\ntotal = real.sum",
              # the total added up inside a one-line block, and a variable named like the check's helper
              "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\ntotal = 0\nnotes.each { |n| total += number_or_nil(n) || 0 }",
-             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\nnames = notes.map { |n| number_or_nil(n) }\ntotal = names.compact.sum"]
+             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\nnames = notes.map { |n| number_or_nil(n) }\ntotal = names.compact.sum",
+             # the right-hand side continued on the next line
+             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\ntotal =\n  notes.sum { |n| number_or_nil(n) || 0 }"]
   },
   "enumeratoren" => {
     "de" => ["dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  reihe = 1\n  loop do\n    summe += reihe\n    y << summe\n    reihe += 1\n  end\nend\n\ndreieckszahlen.first(6)",
