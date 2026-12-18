@@ -13393,7 +13393,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gitter: Arrays in Arrays</h2><p>In Lektion {{nr:muster}} hast du mit zwei Schleifen ein Schachbrett gezeichnet – aber das Brett gab es nur als gedruckte Zeilen. Um auf einem Brett zu spielen, muss es Daten sein: ein Array von Zeilen, und jede Zeile ein Array von Feldern. <code>garten[zeile][spalte]</code> wählt zuerst die Zeile, dann das Feld darin – beide ab 0 gezählt, Zeile 0 ganz oben:</p>"
+            "html": "<h2>Gitter: Arrays in Arrays</h2><p>In Lektion {{nr:muster}} hast du ein Schachbrett ausgegeben, aber es bestand nur aus Textzeilen. Um auf einem Brett zu spielen, muss es Daten sein: ein Array von Zeilen, und jede Zeile ein Array von Feldern. Bevor du die Zelle ausführst: Welches Emoji zeigt <code>garten[1][1]</code>?</p>"
           },
           {
             "t": "c",
@@ -13401,7 +13401,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zum Ausgeben machst du aus jeder Zeile eine Textzeile: <code>map(&amp;:join)</code> fügt jede Zeile zu einem String zusammen, und <code>puts</code> schreibt jeden String eines Arrays auf eine eigene Zeile. Ein Feld änderst du mit einer Zuweisung, <code>garten[zeile][spalte] = …</code> – hier holt sich Chunky den Speck:</p>"
+            "html": "<p>Den Fuchs. <code>garten[zeile][spalte]</code> wählt zuerst die Zeile, dann das Feld darin; beide zählen ab 0, und Zeile 0 ist ganz oben. Mit einer Zuweisung änderst du ein einzelnes Feld. Zum Ausgeben macht <code>map(&amp;:join)</code> aus jeder Zeile einen String, und <code>puts</code> schreibt jeden auf eine eigene Zeile. Der Fuchs holt sich den Speck:</p>"
           },
           {
             "t": "c",
@@ -13409,7 +13409,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ein Gitter als Arrays in Arrays zu tippen ist mühsam. Schneller geht es, wenn du es als Strings schreibst, einen pro Zeile, und <code>map(&amp;:chars)</code> jede Zeile in Felder zerschneiden lässt – der Rückweg von <code>map(&amp;:join)</code>. Hier ist <code>#</code> eine Mauer, <code>F</code> ist Chunky und <code>S</code> der Speck. Um etwas zu finden, gehst du mit <code>each_with_index</code> durch die Zeilen und fragst jede nach dem <code>index</code> dessen, was du suchst:</p>"
+            "html": "<p>Anführungszeichen um jedes Feld sind mühsam zu tippen. Schreib lieber jede Zeile als einen String: <code>map(&amp;:chars)</code> schneidet ihn in Felder. In diesem Keller ist <code>#</code> eine Mauer, <code>F</code> der Fuchs und <code>S</code> der Speck. Die Schleife fragt jede Zeile nach dem <code>index</code> des Specks:</p>"
           },
           {
             "t": "c",
@@ -13417,7 +13417,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ein Gitter voller Nullen – sagen wir, wie viele Speckstreifen auf jedem Feld eines Backblechs liegen – geht noch schneller mit <code>Array.new</code>: <code>Array.new(3, 0)</code> ist eine Zeile <code>[0, 0, 0]</code>. Also sollte <code>Array.new(3, Array.new(3, 0))</code> ein Blech mit 3 × 3 Feldern sein. Leg 5 Streifen aufs Feld oben links und schau:</p>"
+            "html": "<p>Zeile 2, Spalte 3. Als Nächstes ein Backblech mit 3 × 3 Feldern, das die Speckstreifen pro Feld zählt. <code>Array.new(3, 0)</code> macht die Zeile <code>[0, 0, 0]</code>; die Zelle baut also drei solche Zeilen und legt 5 Streifen aufs Feld oben links. Wie viele Fünfen erwartest du: eine oder drei?</p>"
           },
           {
             "t": "c",
@@ -13425,7 +13425,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fünfzehn Streifen zum Preis von fünf! <code>Array.new(3, zeile)</code> hat <em>eine</em> Zeile gemacht und sie dreimal ins Blech gelegt – drei Etiketten auf demselben Array, wie in Lektion {{nr:arrays}}. Mit einem Block, <code>Array.new(3) { … }</code>, läuft der Block für jede Zeile einmal und baut so drei eigene Zeilen. <code>show_objects</code> zeichnet den Unterschied:</p>"
+            "html": "<p>Drei: fünfzehn Streifen zum Preis von fünf. <code>Array.new(3, zeile)</code> hat <em>eine</em> Zeile gemacht und sie dreimal ins Blech gelegt, wie die Etiketten auf einem Array in Lektion {{nr:arrays}}. Mit einem Block führt <code>Array.new(3) { … }</code> ihn für jede Zeile einmal aus und baut so drei eigene Zeilen. <code>show_objects</code> zeichnet den Unterschied:</p>"
           },
           {
             "t": "c",
@@ -13433,7 +13433,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Alle drei Pfeile von <code>blech</code> enden in derselben Zeile, <code>gut</code> hat drei Zeilen. Jetzt zum Lesen eines Gitters. Eine Zeile ist einfach <code>gitter[z]</code>. Eine Spalte ist das Feld an derselben Stelle in jeder Zeile: <code>map { |zeile| zeile[s] }</code>. <code>transpose</code> kippt das ganze Gitter über seine Diagonale, sodass seine Zeilen die alten Spalten sind. Und die zwei Diagonalen sind die Felder, bei denen Zeile und Spalte gleich sind, und die, bei denen sie zusammen 2 ergeben:</p>"
+            "html": "<p>Alle Pfeile von <code>blech</code> enden in einer Zeile, <code>gut</code> hat drei. Eine Zeile ist <code>gitter[z]</code>, eine Spalte nimmt aus jeder Zeile dieselbe Stelle, und <code>transpose</code> tauscht Zeilen und Spalten. Auf der einen Diagonale sind Zeile und Spalte gleich, auf der anderen ergeben sie zusammen 2:</p>"
           },
           {
             "t": "c",
@@ -13441,7 +13441,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>transpose</code> kann noch einen Trick. Gefolgt von <code>map(&amp;:reverse)</code> dreht es ein Gitter um 90° im Uhrzeigersinn: Die erste Spalte, von unten nach oben gelesen, wird zur ersten Zeile. Auch ein Gitter, das nicht quadratisch ist, dreht sich – aus fünf Zeilen zu drei werden drei Zeilen zu fünf, und das F liegt auf der Seite:</p>"
+            "html": "<p>Das sind alle Reihen beim Tic-Tac-Toe: drei Zeilen, drei Spalten, zwei Diagonalen. Mit <code>map(&amp;:reverse)</code> dahinter dreht <code>transpose</code> ein Gitter um 90° im Uhrzeigersinn. Was wird aus einem F aus fünf Zeilen zu drei Feldern?</p>"
           },
           {
             "t": "c",
@@ -13449,7 +13449,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Viele Spiele auf Gittern fragen nach den <strong>Nachbarn</strong> eines Feldes: den bis zu acht Feldern rundherum. Am Rand fehlen einige – und Vorsicht: <code>gitter[-1]</code> ist nicht nil, sondern die <em>letzte</em> Zeile, weil negative Zahlen vom Ende her zählen. Prüf die Ränder also selbst, bevor du hinschaust. <code>next</code> überspringt den Rest einer Schleifenrunde:</p>"
+            "html": "<p>Es liegt auf der Seite: drei Zeilen zu fünf. Viele Spiele fragen nach den <strong>Nachbarn</strong> eines Feldes, den bis zu acht Feldern rundherum. Am Rand fehlen einige, und <code>gitter[-1]</code> ist nicht nil, sondern die letzte Zeile: Negative Zahlen zählen vom Ende her. Darum prüft <code>ringsum</code> zuerst die Ränder, und <code>next</code> überspringt den Rest einer Runde:</p>"
           },
           {
             "t": "c",
@@ -13457,7 +13457,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das Feld in der Mitte hat alle acht Nachbarn, die Ecke nur drei. Merk dir: <code>gitter[zeile][spalte]</code>, die Zeile zuerst; <code>Array.new(n) { … }</code> für eigene Zeilen; <code>transpose</code> für die Spalten; und die Ränder prüfen, bevor du einen Nachbarn anschaust.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Aufgabe:</strong> Tic-Tac-Toe! Schreib <code>sieger(brett)</code>: Es gibt <code>\"X\"</code> oder <code>\"O\"</code> zurück, wenn dieser Spieler drei in einer Reihe hat – in einer Zeile, einer Spalte oder einer Diagonale –, und <code>nil</code>, wenn niemand. Leere Felder sind <code>\".\"</code>, und drei leere Felder in einer Reihe sind kein Sieg.</div>"
+            "html": "<p>Das Feld in der Mitte hat acht Nachbarn, die Ecke drei. Probier ein anderes Feld, etwa <code>ringsum(neun, 2, 1)</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Aufgabe:</strong> Tic-Tac-Toe! Schreib <code>sieger(brett)</code>: Es gibt <code>\"X\"</code> oder <code>\"O\"</code> zurück, wenn dieser Spieler drei in einer Reihe hat – in einer Zeile, einer Spalte oder einer Diagonale –, und <code>nil</code>, wenn niemand. Leere Felder sind <code>\".\"</code>, und drei leere Felder in einer Reihe sind kein Sieg.</div>"
           },
           {
             "t": "x",
@@ -13467,7 +13467,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sieger([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && sieger([%w[O X .], %w[O X .], %w[O . X]]) == \"O\" && sieger([%w[X O .], %w[O X .], %w[. . X]]) == \"X\" && sieger([%w[. O X], %w[O X .], %w[X . O]]) == \"X\" && sieger([%w[. . .], %w[X X .], %w[O O O]]) == \"O\" && sieger([%w[. X .], %w[O X O], %w[. X .]]) == \"X\" && sieger([%w[X O X], %w[X O O], %w[O X X]]).nil? && sieger([%w[. . .], %w[X O X], %w[O X O]]).nil? && sieger([%w[. . .], %w[. . .], %w[. . .]]).nil?",
             "hint": "<code>reihen = brett + brett.transpose</code>, dann hängst du beide Diagonalen mit <code>&lt;&lt;</code> an (<code>3.times.map { |i| brett[i][i] }</code> und dasselbe mit <code>brett[i][2 - i]</code>). <code>reihe = reihen.find { |r| r.uniq.size == 1 &amp;&amp; r[0] != \".\" }</code> – und gib <code>reihe&amp;.first</code> zurück, das nil ist, wenn es keine solche Reihe gibt.",
-            "solution": "def sieger(brett)\n  reihen = brett + brett.transpose\n  reihen << 3.times.map { |i| brett[i][i] }\n  reihen << 3.times.map { |i| brett[i][2 - i] }\n  reihe = reihen.find { |r| r.uniq.size == 1 && r[0] != \".\" }\n  reihe&.first\nend\n\nsieger([%w[X O .],\n        %w[O X .],\n        %w[O . X]])"
+            "solution": "def sieger(brett)\n  reihen = brett + brett.transpose\n  reihen << 3.times.map { |i| brett[i][i] }\n  reihen << 3.times.map { |i| brett[i][2 - i] }\n  reihe = reihen.find { |r| r.uniq.size == 1 && r[0] != \".\" }\n  reihe&.first\nend\n\nsieger([%w[X O .],\n        %w[O X .],\n        %w[O . X]])",
+            "feedback": [
+              {
+                "if": "sieger([%w[X X X], %w[O O .], %w[. . .]]).nil? && output.include?(\"X\")",
+                "say": "Deine Methode gibt den Sieger aus, aber ihr Wert ist <code>nil</code>: <code>puts</code> gibt nichts zurück. Lass die Methode mit dem Buchstaben selbst enden, ohne <code>puts</code>."
+              },
+              {
+                "if": "sieger([%w[. . .], %w[. . .], %w[. . .]]) == \".\"",
+                "say": "Auf einem leeren Brett gibt deine Methode <code>\".\"</code> zurück: Drei leere Felder in einer Reihe zählen bei dir als Sieg. Nur eine Reihe aus <code>\"X\"</code> oder <code>\"O\"</code> gewinnt."
+              },
+              {
+                "if": "sieger([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && !sieger([%w[X O X], %w[X O O], %w[O X X]]).nil?",
+                "say": "Die Zeilen klappen. Aber wenn niemand gewonnen hat, gibt deine Methode trotzdem etwas zurück. Nach einer <code>each</code>-Schleife ist der Wert der Methode das Array, durch das sie gelaufen ist: Schreib <code>nil</code> in ihre letzte Zeile."
+              },
+              {
+                "if": "sieger([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && sieger([%w[X O .], %w[O X .], %w[. . X]]).nil?",
+                "say": "Die Zeilen klappen, aber ein <code>X</code> auf der Diagonale von oben links nach unten rechts findet deine Methode noch nicht. Nimm die zwei Diagonalen zu deinen Reihen dazu, wie in der Zelle mit <code>neun</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -13492,7 +13510,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Grids: arrays in arrays</h2><p>In lesson {{nr:muster}} you drew a chessboard with two loops – but the board only existed as printed lines. To play on a board, it has to be data: an array of rows, and every row an array of cells. <code>garden[row][col]</code> first picks the row, then the cell in it – both counted from 0, row 0 at the top:</p>"
+            "html": "<h2>Grids: arrays in arrays</h2><p>In lesson {{nr:muster}} you printed a chessboard, but it was only lines of text. To play on a board, it has to be data: an array of rows, and each row an array of cells. Before you run the cell: which emoji will <code>garden[1][1]</code> show?</p>"
           },
           {
             "t": "c",
@@ -13500,7 +13518,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>To print a grid, turn every row into one line: <code>map(&amp;:join)</code> joins each row into a string, and <code>puts</code> writes every string of an array on a line of its own. A cell changes with an assignment, <code>garden[row][col] = …</code> – here Chunky goes and gets the bacon:</p>"
+            "html": "<p>The fox. <code>garden[row][col]</code> picks the row first, then the cell in it; both count from 0, and row 0 is at the top. An assignment changes a single cell. To print the grid, <code>map(&amp;:join)</code> turns every row into a string, and <code>puts</code> writes each on a line of its own. The fox fetches the bacon:</p>"
           },
           {
             "t": "c",
@@ -13508,7 +13526,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Typing a grid as arrays in arrays is fiddly. It is quicker to write it as strings, one per row, and let <code>map(&amp;:chars)</code> cut every row into cells – the way back of <code>map(&amp;:join)</code>. Here <code>#</code> is a wall, <code>F</code> is Chunky and <code>B</code> the bacon. To find something, walk through the rows with <code>each_with_index</code> and ask every row for the <code>index</code> of what you are looking for:</p>"
+            "html": "<p>Quotes around every cell are fiddly to type. Write each row as one string instead: <code>map(&amp;:chars)</code> cuts it into cells. In this cellar <code>#</code> is a wall, <code>F</code> the fox and <code>B</code> the bacon. The loop asks every row for the <code>index</code> of the bacon:</p>"
           },
           {
             "t": "c",
@@ -13516,7 +13534,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A grid full of zeros – say, how many strips of bacon lie on each field of a baking tray – is quicker still with <code>Array.new</code>: <code>Array.new(3, 0)</code> is a row <code>[0, 0, 0]</code>. So <code>Array.new(3, Array.new(3, 0))</code> should be a tray of 3 × 3 fields. Put 5 strips on the top left field and look:</p>"
+            "html": "<p>Row 2, column 3. Next, a 3 × 3 baking tray that counts the bacon strips per field. <code>Array.new(3, 0)</code> makes the row <code>[0, 0, 0]</code>, so the cell builds three such rows and puts 5 strips on the top left field. How many 5s do you expect: one or three?</p>"
           },
           {
             "t": "c",
@@ -13524,7 +13542,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fifteen strips for the price of five! <code>Array.new(3, row)</code> made <em>one</em> row and put it into the tray three times – three labels on the same array, as in lesson {{nr:arrays}}. With a block, <code>Array.new(3) { … }</code> runs the block once for every row, and so builds three rows of their own. <code>show_objects</code> draws the difference:</p>"
+            "html": "<p>Three: fifteen strips for the price of five. <code>Array.new(3, row)</code> made <em>one</em> row and put it into the tray three times, like the labels on one array in lesson {{nr:arrays}}. With a block, <code>Array.new(3) { … }</code> runs the block once per row and builds three rows of their own. <code>show_objects</code> draws the difference:</p>"
           },
           {
             "t": "c",
@@ -13532,7 +13550,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>All three arrows of <code>tray</code> end in the same row; <code>good</code> has three rows. Now to reading a grid. A row is simply <code>grid[r]</code>. A column is the cell at the same place in every row: <code>map { |row| row[c] }</code>. <code>transpose</code> flips the whole grid over its diagonal, so that its rows are the old columns. And the two diagonals are the cells where row and column are equal, and the cells where they add up to 2:</p>"
+            "html": "<p>All arrows of <code>tray</code> end in one row; <code>good</code> has three. A row is <code>grid[r]</code>, a column takes the same place from every row, and <code>transpose</code> swaps rows and columns. On one diagonal, row and column are equal; on the other, they add up to 2:</p>"
           },
           {
             "t": "c",
@@ -13540,7 +13558,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>transpose</code> has one more trick. Followed by <code>map(&amp;:reverse)</code>, it turns a grid 90° clockwise: the first column, read from the bottom up, becomes the first row. A grid that isn't square turns too – five rows of three become three rows of five, and the F lies on its side:</p>"
+            "html": "<p>Those are all the lines of tic-tac-toe: three rows, three columns, two diagonals. Followed by <code>map(&amp;:reverse)</code>, <code>transpose</code> turns a grid 90° clockwise. What becomes of an F made of five rows of three?</p>"
           },
           {
             "t": "c",
@@ -13548,7 +13566,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Many games on grids ask about the <strong>neighbours</strong> of a cell: the up to eight cells around it. At the edge some of them are missing – and careful: <code>grid[-1]</code> is not nil but the <em>last</em> row, because negative numbers count from the end. So check the edges yourself before you look. <code>next</code> skips the rest of a loop's round:</p>"
+            "html": "<p>It lies on its side: three rows of five. Many games ask for the <strong>neighbours</strong> of a cell, the up to eight cells around it. At the edge some are missing, and <code>grid[-1]</code> is not nil but the last row: negative numbers count from the end. So <code>around</code> checks the edges first, and <code>next</code> skips the rest of a round:</p>"
           },
           {
             "t": "c",
@@ -13556,7 +13574,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The cell in the middle has all eight neighbours, the corner only three. Remember: <code>grid[row][col]</code>, the row first; <code>Array.new(n) { … }</code> for rows of their own; <code>transpose</code> for the columns; and check the edges before you look at a neighbour.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Task:</strong> Tic-tac-toe! Write <code>winner(board)</code>: it returns <code>\"X\"</code> or <code>\"O\"</code> when that player has three in a line – in a row, a column or a diagonal – and <code>nil</code> when nobody has. Empty fields are <code>\".\"</code>, and three empty fields in a line are no win.</div>"
+            "html": "<p>The middle cell has eight neighbours, the corner three. Try another cell, say <code>around(nine, 2, 1)</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Task:</strong> Tic-tac-toe! Write <code>winner(board)</code>: it returns <code>\"X\"</code> or <code>\"O\"</code> when that player has three in a line – in a row, a column or a diagonal – and <code>nil</code> when nobody has. Empty fields are <code>\".\"</code>, and three empty fields in a line are no win.</div>"
           },
           {
             "t": "x",
@@ -13566,7 +13584,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[O X .], %w[O X .], %w[O . X]]) == \"O\" && winner([%w[X O .], %w[O X .], %w[. . X]]) == \"X\" && winner([%w[. O X], %w[O X .], %w[X . O]]) == \"X\" && winner([%w[. . .], %w[X X .], %w[O O O]]) == \"O\" && winner([%w[. X .], %w[O X O], %w[. X .]]) == \"X\" && winner([%w[X O X], %w[X O O], %w[O X X]]).nil? && winner([%w[. . .], %w[X O X], %w[O X O]]).nil? && winner([%w[. . .], %w[. . .], %w[. . .]]).nil?",
             "hint": "<code>lines = board + board.transpose</code>, then add both diagonals with <code>&lt;&lt;</code> (<code>3.times.map { |i| board[i][i] }</code> and the same with <code>board[i][2 - i]</code>). <code>line = lines.find { |l| l.uniq.size == 1 &amp;&amp; l[0] != \".\" }</code> – and return <code>line&amp;.first</code>, which is nil when there is no such line.",
-            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])"
+            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])",
+            "feedback": [
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]).nil? && output.include?(\"X\")",
+                "say": "Your method prints the winner, but its value is <code>nil</code>: <code>puts</code> returns nothing. Let the method end on the letter itself, without <code>puts</code>."
+              },
+              {
+                "if": "winner([%w[. . .], %w[. . .], %w[. . .]]) == \".\"",
+                "say": "On an empty board your method returns <code>\".\"</code>: three empty fields in a line count as a win. Only a line of <code>\"X\"</code> or <code>\"O\"</code> wins."
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && !winner([%w[X O X], %w[X O O], %w[O X X]]).nil?",
+                "say": "Rows work. But when nobody has won, your method still returns something. After an <code>each</code> loop, the method's value is the array it walked through: write <code>nil</code> on its last line."
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[X O .], %w[O X .], %w[. . X]]).nil?",
+                "say": "Rows work, but an <code>X</code> on the diagonal from top left to bottom right is not found yet. Add the two diagonals to your lines, as in the cell with <code>nine</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -13591,7 +13627,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>二次元配列：グリッド</h2><p>レッスン{{nr:muster}}では、2つのループでチェス盤をかきました。でも、その盤は印刷された行としてしかありませんでした。盤の上で遊ぶには、盤をデータにしなければなりません。行の配列で、それぞれの行がマスの配列です。<code>garden[row][col]</code>は、まず行を選び、次にその中のマスを選びます。どちらも0から数え、0行目がいちばん上です：</p>"
+            "html": "<h2>二次元配列：グリッド</h2><p>レッスン{{nr:muster}}ではチェス盤を表示しましたが、それはただの文字の行でした。盤の上で遊ぶには、盤をデータにする必要があります。行の配列で、それぞれの行がマスの配列です。実行する前に考えてみましょう。<code>garden[1][1]</code>はどの絵文字を表示するでしょうか？</p>"
           },
           {
             "t": "c",
@@ -13599,7 +13635,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>グリッドを表示するには、それぞれの行を1行の文字列にします。<code>map(&amp;:join)</code>が行ごとに文字列につなげ、<code>puts</code>が配列の文字列を1つずつ別の行に書きます。マスは代入で変えられます。<code>garden[row][col] = …</code>です。ここではChunkyがベーコンを取りに行きます：</p>"
+            "html": "<p>キツネです。<code>garden[row][col]</code>は、まず行を選び、次にその行の中のマスを選びます。どちらも0から数え、0行目がいちばん上です。代入すると、1つのマスだけが変わります。グリッドを表示するときは、<code>map(&amp;:join)</code>で各行を文字列にし、<code>puts</code>でそれぞれを別の行に書きます。キツネがベーコンを取りに行きます：</p>"
           },
           {
             "t": "c",
@@ -13607,7 +13643,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>グリッドを配列の配列として打ちこむのは面倒です。1行に1つの文字列で書いて、<code>map(&amp;:chars)</code>で各行をマスに切り分けるほうが早くできます。<code>map(&amp;:join)</code>の逆です。ここでは<code>#</code>が壁、<code>F</code>がChunky、<code>B</code>がベーコンです。何かを探すには、<code>each_with_index</code>で行をたどり、それぞれの行に、探しているものの<code>index</code>を聞きます：</p>"
+            "html": "<p>マスごとに引用符を打つのは面倒です。各行を1つの文字列で書けば、<code>map(&amp;:chars)</code>がマスに切り分けてくれます。この地下室では<code>#</code>が壁、<code>F</code>がキツネ、<code>B</code>がベーコンです。ループが各行に、ベーコンの<code>index</code>をたずねます：</p>"
           },
           {
             "t": "c",
@@ -13615,7 +13651,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>0ばかりのグリッド、たとえば天板のマスごとにベーコンが何枚のっているかを表すグリッドは、<code>Array.new</code>を使えばもっと早く作れます。<code>Array.new(3, 0)</code>は<code>[0, 0, 0]</code>という行です。それなら<code>Array.new(3, Array.new(3, 0))</code>は3 × 3マスの天板になるはずです。左上のマスにベーコンを5枚のせて、見てみましょう：</p>"
+            "html": "<p>2行目の3列目です。次は3 × 3マスの天板で、マスごとにベーコンが何枚のっているかを数えます。<code>Array.new(3, 0)</code>は<code>[0, 0, 0]</code>という行を作ります。そこでこのセルは、その行を3つ並べて、左上のマスにベーコンを5枚のせます。5はいくつ表示されると思いますか？1つでしょうか、3つでしょうか？</p>"
           },
           {
             "t": "c",
@@ -13623,7 +13659,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>5枚の値段で15枚！<code>Array.new(3, row)</code>は行を<em>1つ</em>だけ作り、それを天板に3回入れたのです。レッスン{{nr:arrays}}と同じく、1つの配列に3枚のラベルがはってあります。ブロックをつけた<code>Array.new(3) { … }</code>なら、行ごとにブロックを1回ずつ実行するので、それぞれ別の3つの行ができます。<code>show_objects</code>でちがいを図にしてみましょう：</p>"
+            "html": "<p>3つです。5枚の値段で15枚！<code>Array.new(3, row)</code>は行を<em>1つ</em>だけ作り、それを天板に3回入れました。レッスン{{nr:arrays}}の、1つの配列にはった何枚ものラベルと同じです。ブロックをつけた<code>Array.new(3) { … }</code>は、行ごとにブロックを1回実行し、別々の行を3つ作ります。<code>show_objects</code>でちがいを図にします：</p>"
           },
           {
             "t": "c",
@@ -13631,7 +13667,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>tray</code>の3本の矢印はすべて同じ行につながり、<code>good</code>には行が3つあります。次はグリッドの読み方です。行はかんたんで、<code>grid[r]</code>です。列は、どの行でも同じ位置にあるマスです。<code>map { |row| row[c] }</code>で取り出せます。<code>transpose</code>はグリッド全体を対角線でひっくり返し、もとの列が行になります。そして2本の対角線は、行と列の番号が等しいマスと、足すと2になるマスです：</p>"
+            "html": "<p><code>tray</code>の矢印はすべて同じ1つの行を指し、<code>good</code>には行が3つあります。行は<code>grid[r]</code>です。列は、どの行からも同じ位置のマスを取り出したものです。<code>transpose</code>は行と列を入れかえます。一方の対角線では行と列の番号が等しく、もう一方では足すと2になります：</p>"
           },
           {
             "t": "c",
@@ -13639,7 +13675,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>transpose</code>にはもう1つ技があります。そのあとに<code>map(&amp;:reverse)</code>を続けると、グリッドが時計回りに90°回ります。最初の列を下から上へ読んだものが、最初の行になります。正方形でないグリッドも回せます。3マスの行が5つあれば、5マスの行が3つになり、Fが横だおしになります：</p>"
+            "html": "<p>これで三目並べのラインが全部そろいました。行が3本、列が3本、対角線が2本です。<code>transpose</code>の後ろに<code>map(&amp;:reverse)</code>を続けると、グリッドが時計回りに90°回ります。3マスの行5つでできたFは、どうなるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -13647,7 +13683,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>グリッドを使うゲームの多くは、マスの<strong>となり</strong>を知りたがります。まわりにある最大8つのマスです。はしのマスでは、いくつかがありません。そして注意してください。<code>grid[-1]</code>はnilではなく<em>最後の</em>行です。負の数は後ろから数えるからです。ですから、見る前にはしかどうかを自分で確かめます。<code>next</code>はループのその回の残りをとばします：</p>"
+            "html": "<p>横だおしになって、5マスの行が3つになります。グリッドを使うゲームの多くは、マスの<strong>となり</strong>、つまりまわりの最大8マスを調べます。はしではいくつか欠けます。また、<code>grid[-1]</code>はnilではなく最後の行です。負の数は後ろから数えるからです。そこで<code>around</code>は先にはしを確かめ、<code>next</code>でその回の残りをとばします：</p>"
           },
           {
             "t": "c",
@@ -13655,7 +13691,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>まん中のマスには8つ全部のとなりがあり、角には3つしかありません。覚えておきましょう。<code>grid[row][col]</code>は行が先です。別々の行には<code>Array.new(n) { … }</code>、列には<code>transpose</code>を使います。そして、となりを見る前にはしを確かめましょう。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/s/new.html' target='_blank'>Array.new</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/transpose.html' target='_blank'>Array#transpose</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/map.html' target='_blank'>Array#map</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerator/i/with_index.html' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>課題：</strong>三目並べ！<code>winner(board)</code>を書きましょう。どちらかのプレイヤーが、行・列・対角線のどれかに3つそろえたら、<code>\"X\"</code>か<code>\"O\"</code>を返します。だれもそろっていなければ<code>nil</code>です。空いているマスは<code>\".\"</code>で、空きマスが3つ並んでも勝ちではありません。</div>"
+            "html": "<p>まん中のマスにはとなりが8つ、角には3つあります。ほかのマスでも試してみましょう。たとえば<code>around(nine, 2, 1)</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/s/new.html' target='_blank'>Array.new</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/transpose.html' target='_blank'>Array#transpose</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/map.html' target='_blank'>Array#map</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerator/i/with_index.html' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>課題：</strong>三目並べ！<code>winner(board)</code>を書きましょう。どちらかのプレイヤーが、行・列・対角線のどれかに3つそろえたら、<code>\"X\"</code>か<code>\"O\"</code>を返します。だれもそろっていなければ<code>nil</code>です。空いているマスは<code>\".\"</code>で、空きマスが3つ並んでも勝ちではありません。</div>"
           },
           {
             "t": "x",
@@ -13665,7 +13701,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[O X .], %w[O X .], %w[O . X]]) == \"O\" && winner([%w[X O .], %w[O X .], %w[. . X]]) == \"X\" && winner([%w[. O X], %w[O X .], %w[X . O]]) == \"X\" && winner([%w[. . .], %w[X X .], %w[O O O]]) == \"O\" && winner([%w[. X .], %w[O X O], %w[. X .]]) == \"X\" && winner([%w[X O X], %w[X O O], %w[O X X]]).nil? && winner([%w[. . .], %w[X O X], %w[O X O]]).nil? && winner([%w[. . .], %w[. . .], %w[. . .]]).nil?",
             "hint": "<code>lines = board + board.transpose</code>のあと、<code>&lt;&lt;</code>で対角線を2本たそう（<code>3.times.map { |i| board[i][i] }</code>と、同じように<code>board[i][2 - i]</code>）。<code>line = lines.find { |l| l.uniq.size == 1 &amp;&amp; l[0] != \".\" }</code>にして、<code>line&amp;.first</code>を返すんだ。そんなラインがなければnilになるよ。",
-            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])"
+            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])",
+            "feedback": [
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]).nil? && output.include?(\"X\")",
+                "say": "メソッドが勝者を表示しているけど、値は<code>nil</code>だよ。<code>puts</code>は何も返さないんだ。<code>puts</code>を使わずに、文字そのものでメソッドを終わらせよう。"
+              },
+              {
+                "if": "winner([%w[. . .], %w[. . .], %w[. . .]]) == \".\"",
+                "say": "空の盤で<code>\".\"</code>が返ってくるよ。空のマスが3つならんでも勝ちにしているんだね。勝ちになるのは<code>\"X\"</code>か<code>\"O\"</code>がそろったラインだけだよ。"
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && !winner([%w[X O X], %w[X O O], %w[O X X]]).nil?",
+                "say": "行はうまくいってるね。でも、だれも勝っていないときにも何かを返しているよ。<code>each</code>ループのあと、メソッドの値はたどった配列になるんだ。最後の行に<code>nil</code>と書こう。"
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[X O .], %w[O X .], %w[. . X]]).nil?",
+                "say": "行はうまくいってるけど、左上から右下への対角線の<code>X</code>がまだ見つからないよ。<code>nine</code>のセルのように、2本の対角線もラインにくわえよう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -13690,7 +13744,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Grilles : des arrays dans des arrays</h2><p>Dans la leçon {{nr:muster}}, vous avez dessiné un échiquier avec deux boucles – mais le plateau n’existait que sous forme de lignes affichées. Pour jouer sur un plateau, il doit devenir des données : un array de lignes, et chaque ligne un array de cases. <code>garden[row][col]</code> choisit d’abord la ligne, puis la case dans cette ligne – les deux comptées à partir de 0, la ligne 0 tout en haut :</p>"
+            "html": "<h2>Grilles : des arrays dans des arrays</h2><p>Dans la leçon {{nr:muster}}, vous avez affiché un échiquier, mais ce n’étaient que des lignes de texte. Pour jouer sur un plateau, il faut qu’il soit une donnée : un array de lignes, où chaque ligne est un array de cases. Avant d’exécuter la cellule : quel emoji <code>garden[1][1]</code> va-t-il afficher ?</p>"
           },
           {
             "t": "c",
@@ -13698,7 +13752,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Pour afficher une grille, transformez chaque ligne en une ligne de texte : <code>map(&amp;:join)</code> assemble chaque ligne en une chaîne, et <code>puts</code> écrit chaque chaîne d’un array sur sa propre ligne. Une case se modifie par une affectation, <code>garden[row][col] = …</code> – ici, Chunky va chercher le bacon :</p>"
+            "html": "<p>Le renard. <code>garden[row][col]</code> choisit d’abord la ligne, puis la case dans cette ligne ; les deux se comptent à partir de 0, et la ligne 0 est en haut. Une affectation change une seule case. Pour afficher la grille, <code>map(&amp;:join)</code> fait de chaque ligne une chaîne, et <code>puts</code> écrit chacune sur sa propre ligne. Le renard va chercher le bacon :</p>"
           },
           {
             "t": "c",
@@ -13706,7 +13760,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Taper une grille sous forme d’arrays dans des arrays, c’est laborieux. Il est plus rapide de l’écrire sous forme de chaînes, une par ligne, et de laisser <code>map(&amp;:chars)</code> découper chaque ligne en cases – le chemin inverse de <code>map(&amp;:join)</code>. Ici, <code>#</code> est un mur, <code>F</code> est Chunky et <code>B</code> le bacon. Pour trouver quelque chose, parcourez les lignes avec <code>each_with_index</code> et demandez à chaque ligne l’<code>index</code> de ce que vous cherchez :</p>"
+            "html": "<p>Taper des guillemets autour de chaque case est fastidieux. Écrivez plutôt chaque ligne comme une seule chaîne : <code>map(&amp;:chars)</code> la découpe en cases. Dans cette cave, <code>#</code> est un mur, <code>F</code> le renard et <code>B</code> le bacon. La boucle demande à chaque ligne l’<code>index</code> du bacon :</p>"
           },
           {
             "t": "c",
@@ -13714,7 +13768,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une grille pleine de zéros – disons, combien de tranches de bacon se trouvent sur chaque case d’une plaque de cuisson – va encore plus vite avec <code>Array.new</code> : <code>Array.new(3, 0)</code> est une ligne <code>[0, 0, 0]</code>. <code>Array.new(3, Array.new(3, 0))</code> devrait donc être une plaque de 3 × 3 cases. Posez 5 tranches sur la case en haut à gauche et regardez :</p>"
+            "html": "<p>Ligne 2, colonne 3. Passons à une plaque de cuisson de 3 × 3 cases, qui compte les tranches de bacon posées sur chacune. <code>Array.new(3, 0)</code> donne la ligne <code>[0, 0, 0]</code> ; la cellule construit donc trois de ces lignes et pose 5 tranches sur la case en haut à gauche. Combien de 5 attendez-vous : un ou trois ?</p>"
           },
           {
             "t": "c",
@@ -13722,7 +13776,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quinze tranches pour le prix de cinq ! <code>Array.new(3, row)</code> a créé <em>une seule</em> ligne et l’a mise trois fois dans la plaque – trois étiquettes sur le même array, comme dans la leçon {{nr:arrays}}. Avec un bloc, <code>Array.new(3) { … }</code> exécute le bloc une fois pour chaque ligne et construit ainsi trois lignes indépendantes. <code>show_objects</code> dessine la différence :</p>"
+            "html": "<p>Trois : quinze tranches pour le prix de cinq. <code>Array.new(3, row)</code> a créé <em>une seule</em> ligne et l’a mise trois fois dans la plaque, comme les étiquettes sur un même array dans la leçon {{nr:arrays}}. Avec un bloc, <code>Array.new(3) { … }</code> exécute le bloc une fois par ligne et construit trois lignes indépendantes. <code>show_objects</code> dessine la différence :</p>"
           },
           {
             "t": "c",
@@ -13730,7 +13784,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les trois flèches de <code>tray</code> aboutissent à la même ligne ; <code>good</code> a trois lignes. Passons maintenant à la lecture d’une grille. Une ligne, c’est simplement <code>grid[r]</code>. Une colonne, ce sont les cases situées au même endroit dans chaque ligne : <code>map { |row| row[c] }</code>. <code>transpose</code> retourne toute la grille selon sa diagonale, de sorte que ses lignes sont les anciennes colonnes. Et les deux diagonales sont les cases où la ligne et la colonne sont égales, et les cases où leur somme vaut 2 :</p>"
+            "html": "<p>Toutes les flèches de <code>tray</code> mènent à une seule ligne ; <code>good</code> en a trois. Une ligne, c’est <code>grid[r]</code> ; une colonne prend la même position dans chaque ligne ; et <code>transpose</code> échange lignes et colonnes. Sur une diagonale, ligne et colonne sont égales ; sur l’autre, leur somme fait 2 :</p>"
           },
           {
             "t": "c",
@@ -13738,7 +13792,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>transpose</code> a encore un tour dans son sac. Suivi de <code>map(&amp;:reverse)</code>, il fait pivoter une grille de 90° dans le sens des aiguilles d’une montre : la première colonne, lue de bas en haut, devient la première ligne. Une grille qui n’est pas carrée pivote aussi – cinq lignes de trois deviennent trois lignes de cinq, et le F se retrouve couché :</p>"
+            "html": "<p>Voilà tous les alignements du morpion : trois lignes, trois colonnes, deux diagonales. Suivi de <code>map(&amp;:reverse)</code>, <code>transpose</code> tourne une grille de 90° dans le sens des aiguilles d’une montre. Que devient un F fait de cinq lignes de trois cases ?</p>"
           },
           {
             "t": "c",
@@ -13746,7 +13800,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Beaucoup de jeux sur grille s’intéressent aux <strong>voisins</strong> d’une case : les huit cases (au plus) qui l’entourent. Au bord, certaines manquent – et attention : <code>grid[-1]</code> n’est pas nil mais la <em>dernière</em> ligne, car les nombres négatifs comptent à partir de la fin. Vérifiez donc les bords vous-même avant de regarder. <code>next</code> saute le reste d’un tour de boucle :</p>"
+            "html": "<p>Il se couche sur le côté : trois lignes de cinq. Beaucoup de jeux s’intéressent aux <strong>voisins</strong> d’une case, les huit cases au plus qui l’entourent. Au bord, certains manquent, et <code>grid[-1]</code> n’est pas nil mais la dernière ligne : les nombres négatifs comptent depuis la fin. <code>around</code> vérifie donc d’abord les bords, et <code>next</code> saute le reste d’un tour :</p>"
           },
           {
             "t": "c",
@@ -13754,7 +13808,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La case du milieu a ses huit voisins, le coin seulement trois. À retenir : <code>grid[row][col]</code>, la ligne d’abord ; <code>Array.new(n) { … }</code> pour des lignes indépendantes ; <code>transpose</code> pour les colonnes ; et vérifiez les bords avant de regarder un voisin.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Exercice :</strong> Morpion ! Écrivez <code>winner(board)</code> : la méthode renvoie <code>\"X\"</code> ou <code>\"O\"</code> quand ce joueur en a trois alignés – sur une ligne, une colonne ou une diagonale – et <code>nil</code> quand personne n’a gagné. Les cases vides sont <code>\".\"</code>, et trois cases vides alignées ne sont pas une victoire.</div>"
+            "html": "<p>La case du milieu a huit voisins, le coin trois. Essayez une autre case, par exemple <code>around(nine, 2, 1)</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Exercice :</strong> Morpion ! Écrivez <code>winner(board)</code> : la méthode renvoie <code>\"X\"</code> ou <code>\"O\"</code> quand ce joueur en a trois alignés – sur une ligne, une colonne ou une diagonale – et <code>nil</code> quand personne n’a gagné. Les cases vides sont <code>\".\"</code>, et trois cases vides alignées ne sont pas une victoire.</div>"
           },
           {
             "t": "x",
@@ -13764,7 +13818,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[O X .], %w[O X .], %w[O . X]]) == \"O\" && winner([%w[X O .], %w[O X .], %w[. . X]]) == \"X\" && winner([%w[. O X], %w[O X .], %w[X . O]]) == \"X\" && winner([%w[. . .], %w[X X .], %w[O O O]]) == \"O\" && winner([%w[. X .], %w[O X O], %w[. X .]]) == \"X\" && winner([%w[X O X], %w[X O O], %w[O X X]]).nil? && winner([%w[. . .], %w[X O X], %w[O X O]]).nil? && winner([%w[. . .], %w[. . .], %w[. . .]]).nil?",
             "hint": "<code>lines = board + board.transpose</code>, puis ajoutez les deux diagonales avec <code>&lt;&lt;</code> (<code>3.times.map { |i| board[i][i] }</code> et la même chose avec <code>board[i][2 - i]</code>). <code>line = lines.find { |l| l.uniq.size == 1 &amp;&amp; l[0] != \".\" }</code> – et renvoyez <code>line&amp;.first</code>, qui vaut nil quand il n’y a pas d’alignement de ce genre.",
-            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])"
+            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])",
+            "feedback": [
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]).nil? && output.include?(\"X\")",
+                "say": "Votre méthode affiche le gagnant, mais sa valeur est <code>nil</code> : <code>puts</code> ne renvoie rien. Terminez la méthode sur la lettre elle-même, sans <code>puts</code>."
+              },
+              {
+                "if": "winner([%w[. . .], %w[. . .], %w[. . .]]) == \".\"",
+                "say": "Sur un plateau vide, votre méthode renvoie <code>\".\"</code> : trois cases vides alignées comptent comme une victoire. Seul un alignement de <code>\"X\"</code> ou de <code>\"O\"</code> gagne."
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && !winner([%w[X O X], %w[X O O], %w[O X X]]).nil?",
+                "say": "Les lignes fonctionnent. Mais quand personne n’a gagné, votre méthode renvoie quand même quelque chose. Après une boucle <code>each</code>, la valeur de la méthode est l’array parcouru : écrivez <code>nil</code> sur sa dernière ligne."
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[X O .], %w[O X .], %w[. . X]]).nil?",
+                "say": "Les lignes fonctionnent, mais votre méthode ne trouve pas encore un <code>X</code> sur la diagonale qui va d’en haut à gauche à en bas à droite. Ajoutez les deux diagonales à vos alignements, comme dans la cellule avec <code>nine</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -13789,7 +13861,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Griglie: array dentro array</h2><p>Nella lezione {{nr:muster}} hai disegnato una scacchiera con due cicli, ma la scacchiera esisteva solo come righe stampate. Per giocarci sopra deve diventare dati: un array di righe, e ogni riga un array di caselle. <code>garden[row][col]</code> sceglie prima la riga, poi la casella al suo interno; entrambe si contano da 0, con la riga 0 in alto:</p>"
+            "html": "<h2>Griglie: array dentro array</h2><p>Nella lezione {{nr:muster}} hai stampato una scacchiera, ma erano solo righe di testo. Per giocarci sopra, la scacchiera deve essere un dato: un array di righe, e ogni riga un array di caselle. Prima di eseguire la cella: quale emoji mostrerà <code>garden[1][1]</code>?</p>"
           },
           {
             "t": "c",
@@ -13797,7 +13869,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Per stampare una griglia, trasforma ogni riga in una riga di testo: <code>map(&amp;:join)</code> unisce ogni riga in una stringa, e <code>puts</code> scrive ogni stringa di un array su una riga a sé. Una casella cambia con un'assegnazione, <code>garden[row][col] = …</code>: qui Chunky va a prendersi il bacon:</p>"
+            "html": "<p>La volpe. <code>garden[row][col]</code> sceglie prima la riga, poi la casella al suo interno; entrambe si contano da 0, e la riga 0 è in alto. Un'assegnazione cambia una sola casella. Per stampare la griglia, <code>map(&amp;:join)</code> trasforma ogni riga in una stringa e <code>puts</code> scrive ciascuna su una riga a sé. La volpe va a prendersi il bacon:</p>"
           },
           {
             "t": "c",
@@ -13805,7 +13877,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Scrivere una griglia come array dentro array è scomodo. Si fa prima a scriverla come stringhe, una per riga, e lasciare che <code>map(&amp;:chars)</code> tagli ogni riga in caselle: il percorso inverso di <code>map(&amp;:join)</code>. Qui <code>#</code> è un muro, <code>F</code> è Chunky e <code>B</code> il bacon. Per trovare qualcosa, percorri le righe con <code>each_with_index</code> e chiedi a ogni riga l'<code>index</code> di ciò che cerchi:</p>"
+            "html": "<p>Scrivere le virgolette intorno a ogni casella è scomodo. Scrivi invece ogni riga come un'unica stringa: <code>map(&amp;:chars)</code> la taglia in caselle. In questa cantina <code>#</code> è un muro, <code>F</code> la volpe e <code>B</code> il bacon. Il ciclo chiede a ogni riga l'<code>index</code> del bacon:</p>"
           },
           {
             "t": "c",
@@ -13813,7 +13885,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Una griglia piena di zeri (per esempio quante strisce di bacon ci sono su ogni casella di una teglia) si fa ancora più in fretta con <code>Array.new</code>: <code>Array.new(3, 0)</code> è una riga <code>[0, 0, 0]</code>. Quindi <code>Array.new(3, Array.new(3, 0))</code> dovrebbe essere una teglia di 3 × 3 caselle. Metti 5 strisce sulla casella in alto a sinistra e guarda:</p>"
+            "html": "<p>Riga 2, colonna 3. Ora una teglia da forno di 3 × 3 caselle, che conta le fette di bacon su ciascuna. <code>Array.new(3, 0)</code> crea la riga <code>[0, 0, 0]</code>; la cella costruisce quindi tre righe così e mette 5 fette sulla casella in alto a sinistra. Quanti 5 ti aspetti: uno o tre?</p>"
           },
           {
             "t": "c",
@@ -13821,7 +13893,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quindici strisce al prezzo di cinque! <code>Array.new(3, row)</code> ha creato <em>una sola</em> riga e l'ha messa tre volte nella teglia: tre etichette sullo stesso array, come nella lezione {{nr:arrays}}. Con un blocco, <code>Array.new(3) { … }</code> esegue il blocco una volta per ogni riga e così costruisce tre righe indipendenti. <code>show_objects</code> disegna la differenza:</p>"
+            "html": "<p>Tre: quindici fette al prezzo di cinque. <code>Array.new(3, row)</code> ha creato <em>una sola</em> riga e l'ha messa tre volte nella teglia, come le etichette su un unico array nella lezione {{nr:arrays}}. Con un blocco, <code>Array.new(3) { … }</code> esegue il blocco una volta per riga e costruisce tre righe indipendenti. <code>show_objects</code> disegna la differenza:</p>"
           },
           {
             "t": "c",
@@ -13829,7 +13901,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Tutte e tre le frecce di <code>tray</code> finiscono nella stessa riga; <code>good</code> ha tre righe. Ora passiamo a leggere una griglia. Una riga è semplicemente <code>grid[r]</code>. Una colonna è la casella nello stesso punto di ogni riga: <code>map { |row| row[c] }</code>. <code>transpose</code> ribalta l'intera griglia lungo la sua diagonale, così le sue righe sono le vecchie colonne. E le due diagonali sono le caselle in cui riga e colonna sono uguali, e quelle in cui la loro somma fa 2:</p>"
+            "html": "<p>Tutte le frecce di <code>tray</code> finiscono in una sola riga; <code>good</code> ne ha tre. Una riga è <code>grid[r]</code>, una colonna prende lo stesso posto da ogni riga, e <code>transpose</code> scambia righe e colonne. Su una diagonale riga e colonna sono uguali; sull'altra la loro somma fa 2:</p>"
           },
           {
             "t": "c",
@@ -13837,7 +13909,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>transpose</code> ha ancora un asso nella manica. Seguito da <code>map(&amp;:reverse)</code>, ruota una griglia di 90° in senso orario: la prima colonna, letta dal basso verso l'alto, diventa la prima riga. Anche una griglia non quadrata si può ruotare: cinque righe da tre diventano tre righe da cinque, e la F si ritrova sdraiata:</p>"
+            "html": "<p>Ecco tutte le linee del tris: tre righe, tre colonne, due diagonali. Seguito da <code>map(&amp;:reverse)</code>, <code>transpose</code> ruota una griglia di 90° in senso orario. Che cosa diventa una F fatta di cinque righe da tre?</p>"
           },
           {
             "t": "c",
@@ -13845,7 +13917,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Molti giochi su griglia si interessano ai <strong>vicini</strong> di una casella: le (al massimo) otto caselle intorno. Sul bordo alcune mancano, e attenzione: <code>grid[-1]</code> non è nil ma l'<em>ultima</em> riga, perché i numeri negativi contano dalla fine. Quindi controlla tu i bordi prima di guardare. <code>next</code> salta il resto di un giro del ciclo:</p>"
+            "html": "<p>Si sdraia su un fianco: tre righe da cinque. Molti giochi chiedono i <strong>vicini</strong> di una casella, cioè le caselle intorno, fino a otto. Sul bordo ne mancano alcuni, e <code>grid[-1]</code> non è nil ma l'ultima riga: i numeri negativi contano dalla fine. Per questo <code>around</code> controlla prima i bordi, e <code>next</code> salta il resto di un giro:</p>"
           },
           {
             "t": "c",
@@ -13853,7 +13925,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La casella in mezzo ha tutti e otto i vicini, l'angolo solo tre. Ricorda: <code>grid[row][col]</code>, prima la riga; <code>Array.new(n) { … }</code> per righe indipendenti; <code>transpose</code> per le colonne; e controlla i bordi prima di guardare un vicino.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Esercizio:</strong> Tris! Scrivi <code>winner(board)</code>: restituisce <code>\"X\"</code> o <code>\"O\"</code> quando quel giocatore ne ha tre in fila (in una riga, una colonna o una diagonale) e <code>nil</code> quando nessuno ha vinto. Le caselle vuote sono <code>\".\"</code>, e tre caselle vuote in fila non sono una vittoria.</div>"
+            "html": "<p>La casella in mezzo ha otto vicini, l'angolo tre. Prova un'altra casella, per esempio <code>around(nine, 2, 1)</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-c-new' target='_blank'>Array.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-map' target='_blank'>Array#map</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html#method-i-with_index' target='_blank'>Enumerator#with_index</a></div><div class='task'><strong>Esercizio:</strong> Tris! Scrivi <code>winner(board)</code>: restituisce <code>\"X\"</code> o <code>\"O\"</code> quando quel giocatore ne ha tre in fila (in una riga, una colonna o una diagonale) e <code>nil</code> quando nessuno ha vinto. Le caselle vuote sono <code>\".\"</code>, e tre caselle vuote in fila non sono una vittoria.</div>"
           },
           {
             "t": "x",
@@ -13863,7 +13935,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[O X .], %w[O X .], %w[O . X]]) == \"O\" && winner([%w[X O .], %w[O X .], %w[. . X]]) == \"X\" && winner([%w[. O X], %w[O X .], %w[X . O]]) == \"X\" && winner([%w[. . .], %w[X X .], %w[O O O]]) == \"O\" && winner([%w[. X .], %w[O X O], %w[. X .]]) == \"X\" && winner([%w[X O X], %w[X O O], %w[O X X]]).nil? && winner([%w[. . .], %w[X O X], %w[O X O]]).nil? && winner([%w[. . .], %w[. . .], %w[. . .]]).nil?",
             "hint": "<code>lines = board + board.transpose</code>, poi aggiungi le due diagonali con <code>&lt;&lt;</code> (<code>3.times.map { |i| board[i][i] }</code> e lo stesso con <code>board[i][2 - i]</code>). <code>line = lines.find { |l| l.uniq.size == 1 &amp;&amp; l[0] != \".\" }</code> e restituisci <code>line&amp;.first</code>, che è nil quando una fila così non c'è.",
-            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])"
+            "solution": "def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != \".\" }\n  line&.first\nend\n\nwinner([%w[X O .],\n        %w[O X .],\n        %w[O . X]])",
+            "feedback": [
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]).nil? && output.include?(\"X\")",
+                "say": "Il tuo metodo stampa il vincitore, ma il suo valore è <code>nil</code>: <code>puts</code> non restituisce niente. Fai finire il metodo con la lettera stessa, senza <code>puts</code>."
+              },
+              {
+                "if": "winner([%w[. . .], %w[. . .], %w[. . .]]) == \".\"",
+                "say": "Su una scacchiera vuota il tuo metodo restituisce <code>\".\"</code>: tre caselle vuote in fila contano come vittoria. Vince solo una linea di <code>\"X\"</code> o di <code>\"O\"</code>."
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && !winner([%w[X O X], %w[X O O], %w[O X X]]).nil?",
+                "say": "Le righe funzionano. Ma quando nessuno ha vinto, il tuo metodo restituisce comunque qualcosa. Dopo un ciclo <code>each</code> il valore del metodo è l'array che ha percorso: scrivi <code>nil</code> nella sua ultima riga."
+              },
+              {
+                "if": "winner([%w[X X X], %w[O O .], %w[. . .]]) == \"X\" && winner([%w[X O .], %w[O X .], %w[. . X]]).nil?",
+                "say": "Le righe funzionano, ma il tuo metodo non trova ancora una <code>X</code> sulla diagonale da in alto a sinistra a in basso a destra. Aggiungi le due diagonali alle tue linee, come nella cella con <code>nine</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -13891,7 +13981,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Binär, Hex und Bits</h2><p>Wir zählen mit zehn Ziffern: Nach der 9 sind sie aufgebraucht, also schreiben wir eine 1 davor und fangen wieder bei 0 an. Ein Computer hat nur zwei Ziffern, 0 und 1 – er zählt <strong>binär</strong> und muss viel früher übertragen. <code>to_s(2)</code> schreibt eine Zahl binär, und <code>rjust</code> aus Lektion {{nr:formatieren}} füllt sie vorne mit Nullen auf:</p>"
+            "html": "<h2>Binär, Hex und Bits</h2><p>Du zählst mit zehn Ziffern: Nach der 9 sind sie aufgebraucht, also schreibst du eine 1 davor und beginnst wieder bei 0. Ein Computer hat nur zwei Ziffern, 0 und 1: Er zählt <strong>binär</strong>. <code>to_s(2)</code> schreibt eine Zahl binär, und <code>rjust</code> aus Lektion {{nr:formatieren}} füllt sie vorne mit Nullen auf. Achte darauf, wo eine neue Stelle beginnt:</p>"
           },
           {
             "t": "c",
@@ -13899,7 +13989,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jede Stelle ist doppelt so viel wert wie die rechts davon: 1, 2, 4, 8, 16 … <code>1101</code> ist also 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> liest einen String aus Binärziffern. Im Code kannst du eine Zahl gleich binär schreiben, mit <code>0b</code>, hexadezimal mit <code>0x</code> und oktal (zur Basis 8) mit <code>0o</code> – es bleibt dieselbe Zahl, nur anders geschrieben:</p>"
+            "html": "<p>Bei 2, bei 4 und bei 8. Jede Stelle ist doppelt so viel wert wie die rechts davon: 1, 2, 4, 8. <code>1101</code> ist also 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> liest Binärziffern zurück. Im Code schreibt <code>0b</code> eine Zahl binär, <code>0x</code> hexadezimal und <code>0o</code> oktal, zur Basis 8. Was ergibt <code>0b1101 == 13</code>?</p>"
           },
           {
             "t": "c",
@@ -13907,7 +13997,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Hexadezimal</strong> zählt mit sechzehn Ziffern: 0 bis 9, dann <code>a</code> bis <code>f</code> für 10 bis 15. Zwei Hex-Ziffern sind genau ein Byte, 0 bis 255 – darum schreibt man Bytes so oft hexadezimal, wie die Codepoints in Lektion {{nr:unicode}}. Eine Webfarbe wie <code>\"#ff8800\"</code> sind drei Bytes: Rot <code>ff</code>, Grün <code>88</code>, Blau <code>00</code>. <code>to_i(16)</code> liest Hex, <code>to_s(16)</code> schreibt es, und <code>%02x</code> in <code>format</code> schreibt immer zwei Ziffern:</p>"
+            "html": "<p><code>true</code>: dieselbe Zahl, nur anders geschrieben. <strong>Hexadezimal</strong> hat sechzehn Ziffern, 0 bis 9 und dann <code>a</code> bis <code>f</code> für 10 bis 15. Zwei Hex-Ziffern sind ein Byte, 0 bis 255. Eine Webfarbe wie <code>\"#ff8800\"</code> sind drei Bytes: Rot <code>ff</code>, Grün <code>88</code>, Blau <code>00</code>. <code>to_i(16)</code> liest Hex, <code>to_s(16)</code> schreibt es, und <code>%02x</code> in <code>format</code> schreibt immer zwei Ziffern:</p>"
           },
           {
             "t": "c",
@@ -13915,15 +14005,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bits lassen sich Stelle für Stelle verknüpfen. <code>&amp;</code> (UND) gibt eine 1, wo <em>beide</em> Zahlen eine 1 haben, <code>|</code> (ODER), wo mindestens eine, <code>^</code> (XOR), wo genau eine. <code>&gt;&gt;</code> schiebt alle Bits nach rechts, was die Zahl bei jedem Schritt halbiert, und <code>&lt;&lt;</code> schiebt sie nach links, was sie verdoppelt. <code>%04b</code> in <code>format</code> zeigt vier Binärziffern:</p>"
+            "html": "<p>Zwei Zahlen lassen sich auch Bit für Bit verknüpfen. <code>%04b</code> zeigt vier Binärziffern. Führ die Zelle aus und vergleich jedes Ergebnis Stelle für Stelle mit <code>a</code> und <code>b</code>:</p>"
           },
           {
             "t": "c",
-            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # UND\nputs format(\"%04b\", a | b)    # ODER\nputs format(\"%04b\", a ^ b)    # XOR\nputs format(\"%04b\", a >> 2)   # um 2 nach rechts geschoben\n1 << 10                       # 1, zehnmal verdoppelt"
+            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # UND\nformat(\"%04b\", a | b)         # ODER"
           },
           {
             "t": "h",
-            "html": "<p>Ein einzelnes Bit bekommst du mit eckigen Klammern: <code>n[0]</code> ist das unterste Bit, das 1 wert ist – es verrät also, ob eine Zahl ungerade ist. <code>digits(2)</code> liefert alle Bits, das unterste zuerst, und <code>bit_length</code> sagt, wie viele Stellen die Zahl braucht:</p>"
+            "html": "<p><code>&amp;</code> (UND) gibt eine 1, wo <em>beide</em> eine 1 haben, <code>|</code> (ODER), wo mindestens eine. Eckige Klammern hinter einer Zahl lesen ein einzelnes Bit, von rechts gezählt und ab 0. 13 ist binär <code>1101</code>: Was zeigen <code>n[0]</code> und <code>n[1]</code>?</p>"
           },
           {
             "t": "c",
@@ -13931,7 +14021,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Wozu sind Bits gut? Für <strong>Flags</strong>: mehrere Ja-Nein-Antworten, in eine Zahl gepackt. Unter Linux und macOS hat jede Datei drei Rechte – lesen (4), schreiben (2) und ausführen (1). Jedes ist ein eigenes Bit, darum lassen sie sich zusammenzählen, ohne sich in die Quere zu kommen: 6 ist lesen und schreiben. <code>|</code> schaltet ein Flag ein, <code>&amp;</code> fragt danach – 0 heisst aus –, und <code>allbits?</code> fragt lesbarer. (<code>a, b = 1, 2</code> füllt mehrere Variablen auf einmal.)</p>"
+            "html": "<p>1 und 0. <code>n[0]</code> ist das unterste Bit, das 1 wert ist; es verrät also, ob <code>n</code> ungerade ist. <code>digits(2)</code> liefert alle Bits, das unterste zuerst, und <code>bit_length</code> sagt, wie viele Stellen 13 braucht. Bits eignen sich für <strong>Flags</strong>: mehrere Ja-Nein-Antworten in einer Zahl. Eine Datei unter Linux oder macOS hat drei Rechte, jedes ein eigenes Bit: lesen (4), schreiben (2) und ausführen (1). Die erste Zeile füllt drei Variablen auf einmal; <code>|</code> schaltet ein Flag ein, <code>&amp;</code> fragt danach, und 0 heisst aus:</p>"
           },
           {
             "t": "c",
@@ -13939,7 +14029,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und XOR hat eine Eigenschaft, die es zum Liebling der Geheimschriften macht: Zweimal XOR mit demselben Schlüssel, und du bist wieder am Anfang – wie bei ROT13 in Lektion {{nr:geheimschrift}}, wo zweimal rundherum jeden Buchstaben heimbrachte. Hier mit den Bytes eines Wortes:</p>"
+            "html": "<p><code>allbits?</code> fragt dasselbe mit einem Wort, und <code>|=</code> schaltet ein Flag direkt ein, so wie <code>+=</code> addiert. Noch ein Operator: <code>^</code> (XOR) gibt eine 1, wo <em>genau eine</em> der beiden Zahlen eine 1 hat. Die Zelle verknüpft die Bytes eines Wortes per XOR mit einem Schlüssel, dann gleich noch einmal. Was erwartest du von der letzten Zeile?</p>"
           },
           {
             "t": "c",
@@ -13947,7 +14037,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Echte Verschlüsselung braucht viel längere Schlüssel, aber XOR steckt im Herzen vieler Verfahren. Merk dir: <code>to_s(basis)</code> schreibt eine Zahl in einer anderen Basis, <code>to_i(basis)</code> liest sie zurück; <code>0b</code>, <code>0o</code> und <code>0x</code> schreiben sie direkt in den Code; <code>&amp;</code>, <code>|</code>, <code>^</code> und das Schieben arbeiten Bit für Bit.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Integer literals</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>hex_zu_rgb(farbe)</code>, das eine Webfarbe in ihre drei Bytes verwandelt: <code>hex_zu_rgb(\"#ff8800\")</code> ergibt <code>[255, 136, 0]</code>. Grossbuchstaben wie in <code>\"#FFCC00\"</code> müssen auch gehen.</div>"
+            "html": "<p>Wieder <code>\"Speck\"</code>: Zweimal XOR mit demselben Schlüssel bringt jedes Bit zurück, so wie zweimal ROT13 in Lektion {{nr:geheimschrift}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Integer literals</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>hex_zu_rgb(farbe)</code>, das eine Webfarbe in ihre drei Bytes verwandelt: <code>hex_zu_rgb(\"#ff8800\")</code> ergibt <code>[255, 136, 0]</code>. Grossbuchstaben wie in <code>\"#FFCC00\"</code> müssen auch gehen.</div>"
           },
           {
             "t": "x",
@@ -13957,7 +14047,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "hex_zu_rgb(\"#ff8800\") == [255, 136, 0] && hex_zu_rgb(\"#000000\") == [0, 0, 0] && hex_zu_rgb(\"#FFFFFF\") == [255, 255, 255] && hex_zu_rgb(\"#1e90ff\") == [30, 144, 255] && hex_zu_rgb(\"#C0ffee\") == [192, 255, 238]",
             "hint": "<code>def hex_zu_rgb(farbe)</code>, darin <code>[farbe[1, 2], farbe[3, 2], farbe[5, 2]].map { |paar| paar.to_i(16) }</code>, dann <code>end</code>. Kürzer: <code>farbe.delete(\"#\").scan(/../)</code> findet die Paare.",
-            "solution": "def hex_zu_rgb(farbe)\n  paare = [farbe[1, 2], farbe[3, 2], farbe[5, 2]]\n  paare.map { |paar| paar.to_i(16) }\nend\n\nhex_zu_rgb(\"#ff8800\")"
+            "solution": "def hex_zu_rgb(farbe)\n  paare = [farbe[1, 2], farbe[3, 2], farbe[5, 2]]\n  paare.map { |paar| paar.to_i(16) }\nend\n\nhex_zu_rgb(\"#ff8800\")",
+            "feedback": [
+              {
+                "if": "hex_zu_rgb(\"#ff8800\").nil? && output.include?(\"255\")",
+                "say": "Deine Methode gibt die Zahlen aus, aber ihr Wert ist <code>nil</code>, denn <code>puts</code> gibt nichts zurück. Lass das Array das Letzte in der Methode sein, ohne <code>puts</code>."
+              },
+              {
+                "if": "hex_zu_rgb(\"#123456\") == [12, 34, 56]",
+                "say": "<code>to_i</code> ohne Basis liest Dezimalziffern: <code>\"ff\".to_i</code> ist 0. Gib die Basis mit: <code>to_i(16)</code>."
+              },
+              {
+                "if": "hex_zu_rgb(\"#ff8800\") == [\"ff\", \"88\", \"00\"]",
+                "say": "Die drei Paare stimmen. Jetzt mach aus jedem mit <code>to_i(16)</code> eine Zahl."
+              },
+              {
+                "if": "hex_zu_rgb(\"#ff8800\").is_a?(Array) && hex_zu_rgb(\"#ff8800\").all?(Integer) && hex_zu_rgb(\"#ff8800\") != [255, 136, 0]",
+                "say": "Deine Methode liefert Zahlen, aber für <code>\"#ff8800\"</code> nicht <code>[255, 136, 0]</code>. Schau dir die Paare an: Das erste beginnt nach dem <code>#</code>, bei Index 1, und jedes ist zwei Zeichen lang."
+              }
+            ]
           },
           {
             "t": "h",
@@ -13982,7 +14090,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Binary, hex and bits</h2><p>We count with ten digits: after 9 they run out, so we write a 1 in front and start again at 0. A computer has only two digits, 0 and 1 – it counts in <strong>binary</strong>, and has to carry much sooner. <code>to_s(2)</code> writes a number in binary, and <code>rjust</code> from lesson {{nr:formatieren}} pads it with zeros in front:</p>"
+            "html": "<h2>Binary, hex and bits</h2><p>You count with ten digits: after 9 they run out, so you write a 1 in front and start again at 0. A computer has only two digits, 0 and 1: it counts in <strong>binary</strong>. <code>to_s(2)</code> writes a number in binary, and <code>rjust</code> from lesson {{nr:formatieren}} pads it with zeros. Watch where a new place begins:</p>"
           },
           {
             "t": "c",
@@ -13990,7 +14098,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every place is worth twice the one to its right: 1, 2, 4, 8, 16 … So <code>1101</code> is 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> reads a string of binary digits. In code you can write a number in binary straight away with <code>0b</code>, in hexadecimal with <code>0x</code> and in octal (base 8) with <code>0o</code> – it is still the same number, only spelt differently:</p>"
+            "html": "<p>At 2, at 4 and at 8. Each place is worth twice the one to its right: 1, 2, 4, 8. So <code>1101</code> is 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> reads binary digits back. In code, <code>0b</code> writes a number in binary, <code>0x</code> in hexadecimal and <code>0o</code> in octal, base 8. What will <code>0b1101 == 13</code> give?</p>"
           },
           {
             "t": "c",
@@ -13998,7 +14106,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Hexadecimal</strong> counts with sixteen digits: 0 to 9, then <code>a</code> to <code>f</code> for 10 to 15. Two hex digits make exactly one byte, 0 to 255 – that is why bytes are so often written in hex, like the code points in lesson {{nr:unicode}}. A web colour like <code>\"#ff8800\"</code> is three bytes: red <code>ff</code>, green <code>88</code>, blue <code>00</code>. <code>to_i(16)</code> reads hex, <code>to_s(16)</code> writes it, and <code>%02x</code> in <code>format</code> always writes two digits:</p>"
+            "html": "<p><code>true</code>: one number, spelt in another way. <strong>Hexadecimal</strong> has sixteen digits, 0 to 9 and then <code>a</code> to <code>f</code> for 10 to 15. Two hex digits make one byte, 0 to 255. A web colour like <code>\"#ff8800\"</code> is three bytes: red <code>ff</code>, green <code>88</code>, blue <code>00</code>. <code>to_i(16)</code> reads hex, <code>to_s(16)</code> writes it, and <code>%02x</code> in <code>format</code> always writes two digits:</p>"
           },
           {
             "t": "c",
@@ -14006,15 +14114,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bits can be combined place by place. <code>&amp;</code> (AND) gives a 1 where <em>both</em> numbers have a 1, <code>|</code> (OR) where at least one has, <code>^</code> (XOR) where exactly one has. <code>&gt;&gt;</code> shifts all the bits to the right, which halves the number at every step, and <code>&lt;&lt;</code> shifts them to the left, which doubles it. <code>%04b</code> in <code>format</code> shows four binary digits:</p>"
+            "html": "<p>Two numbers can also be combined bit by bit. <code>%04b</code> shows four binary digits. Run the cell and compare each result with <code>a</code> and <code>b</code>, place by place:</p>"
           },
           {
             "t": "c",
-            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # AND\nputs format(\"%04b\", a | b)    # OR\nputs format(\"%04b\", a ^ b)    # XOR\nputs format(\"%04b\", a >> 2)   # shifted right by 2\n1 << 10                       # 1, doubled ten times"
+            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # AND\nformat(\"%04b\", a | b)         # OR"
           },
           {
             "t": "h",
-            "html": "<p>A single bit you get with square brackets: <code>n[0]</code> is the lowest bit, the one worth 1 – so it tells you whether a number is odd. <code>digits(2)</code> gives all the bits, the lowest first, and <code>bit_length</code> says how many places the number needs:</p>"
+            "html": "<p><code>&amp;</code> (AND) gives a 1 where <em>both</em> have a 1, <code>|</code> (OR) where at least one has. Square brackets on a number read a single bit, counted from the right, starting at 0. 13 is <code>1101</code> in binary: what will <code>n[0]</code> and <code>n[1]</code> show?</p>"
           },
           {
             "t": "c",
@@ -14022,7 +14130,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>What are bits good for? For <strong>flags</strong>: several yes-or-no answers packed into one number. On Linux and macOS every file has three permissions – read (4), write (2) and run (1). Each is a bit of its own, so they add up without getting in each other's way: 6 is read and write. <code>|</code> switches a flag on, <code>&amp;</code> asks for it – 0 means off – and <code>allbits?</code> asks more readably. (<code>a, b = 1, 2</code> fills several variables at once.)</p>"
+            "html": "<p>1 and 0. <code>n[0]</code> is the lowest bit, the one worth 1, so it tells you whether <code>n</code> is odd. <code>digits(2)</code> lists all the bits, the lowest first, and <code>bit_length</code> says how many places 13 needs. Bits make good <strong>flags</strong>: several yes-or-no answers in one number. A file on Linux or macOS has three permissions, each a bit of its own: read (4), write (2) and run (1). The first line fills three variables at once; <code>|</code> switches a flag on, <code>&amp;</code> asks for it, and 0 means off:</p>"
           },
           {
             "t": "c",
@@ -14030,7 +14138,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And XOR has a property that makes it the darling of secret codes: XOR with the same key twice, and you are back where you started – like ROT13 in lesson {{nr:geheimschrift}}, where going round twice brought every letter home. Here on the bytes of a word:</p>"
+            "html": "<p><code>allbits?</code> asks the same in one word, and <code>|=</code> switches a flag on in place, as <code>+=</code> adds. One more operator: <code>^</code> (XOR) gives a 1 where <em>exactly one</em> of the two has a 1. The cell XORs the bytes of a word with a key, then does it once more. What do you expect from the last line?</p>"
           },
           {
             "t": "c",
@@ -14038,7 +14146,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Real ciphers use far longer keys, but XOR is at the heart of many of them. Remember: <code>to_s(base)</code> writes a number in another base, <code>to_i(base)</code> reads it back; <code>0b</code>, <code>0o</code> and <code>0x</code> write it straight into the code; <code>&amp;</code>, <code>|</code>, <code>^</code> and the shifts work bit by bit.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Integer literals</a></div><div class='task'><strong>Task:</strong> Write <code>hex_to_rgb(colour)</code>, which turns a web colour into its three bytes: <code>hex_to_rgb(\"#ff8800\")</code> gives <code>[255, 136, 0]</code>. Capital letters, as in <code>\"#FFCC00\"</code>, must work too.</div>"
+            "html": "<p><code>\"bacon\"</code> again: XOR with the same key twice brings every bit back, as ROT13 twice did in lesson {{nr:geheimschrift}}.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Integer literals</a></div><div class='task'><strong>Task:</strong> Write <code>hex_to_rgb(colour)</code>, which turns a web colour into its three bytes: <code>hex_to_rgb(\"#ff8800\")</code> gives <code>[255, 136, 0]</code>. Capital letters, as in <code>\"#FFCC00\"</code>, must work too.</div>"
           },
           {
             "t": "x",
@@ -14048,7 +14156,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "hex_to_rgb(\"#ff8800\") == [255, 136, 0] && hex_to_rgb(\"#000000\") == [0, 0, 0] && hex_to_rgb(\"#FFFFFF\") == [255, 255, 255] && hex_to_rgb(\"#1e90ff\") == [30, 144, 255] && hex_to_rgb(\"#C0ffee\") == [192, 255, 238]",
             "hint": "<code>def hex_to_rgb(colour)</code>, inside <code>[colour[1, 2], colour[3, 2], colour[5, 2]].map { |pair| pair.to_i(16) }</code>, then <code>end</code>. Shorter: <code>colour.delete(\"#\").scan(/../)</code> finds the pairs.",
-            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")"
+            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")",
+            "feedback": [
+              {
+                "if": "hex_to_rgb(\"#ff8800\").nil? && output.include?(\"255\")",
+                "say": "Your method prints the numbers, but its value is <code>nil</code>, because <code>puts</code> returns nothing. Let the array be the last thing in the method, without <code>puts</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#123456\") == [12, 34, 56]",
+                "say": "<code>to_i</code> without a base reads decimal digits: <code>\"ff\".to_i</code> is 0. Give it the base: <code>to_i(16)</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\") == [\"ff\", \"88\", \"00\"]",
+                "say": "The three pairs are right. Now turn each one into a number with <code>to_i(16)</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\").is_a?(Array) && hex_to_rgb(\"#ff8800\").all?(Integer) && hex_to_rgb(\"#ff8800\") != [255, 136, 0]",
+                "say": "Your method returns numbers, but for <code>\"#ff8800\"</code> not <code>[255, 136, 0]</code>. Look at the pairs: the first starts after the <code>#</code>, at index 1, and each is two characters long."
+              }
+            ]
           },
           {
             "t": "h",
@@ -14073,7 +14199,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>2進数・16進数・ビット</h2><p>わたしたちは10個の数字で数えます。9のあとは数字がなくなるので、前に1を書いて、また0から始めます。コンピューターには0と1の2つの数字しかありません。<strong>2進数</strong>で数えるので、くり上がりがずっと早く来ます。<code>to_s(2)</code>は数を2進数で書き、レッスン{{nr:formatieren}}の<code>rjust</code>は前を0でうめます：</p>"
+            "html": "<h2>2進数・16進数・ビット</h2><p>ふだんは10個の数字で数えます。9の次は数字が足りなくなるので、前に1を書いて、また0から始めます。コンピューターの数字は0と1の2つだけです。つまり<strong>2進数</strong>で数えます。<code>to_s(2)</code>は数を2進数で書き、レッスン{{nr:formatieren}}の<code>rjust</code>が前を0でうめます。新しいけたがどこで始まるか見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -14081,7 +14207,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どの桁も、右どなりの桁の2倍の重みがあります。1、2、4、8、16……。ですから<code>1101</code>は8 + 4 + 0 + 1 = 13です。<code>to_i(2)</code>は2進数の数字でできた文字列を読みます。コードの中では、<code>0b</code>で2進数、<code>0x</code>で16進数、<code>0o</code>で8進数の数をそのまま書けます。書き方がちがうだけで、同じ数です：</p>"
+            "html": "<p>2と4と8です。どのけたも、右どなりのけたの2倍の重みがあります。1、2、4、8です。ですから<code>1101</code>は8 + 4 + 0 + 1 = 13です。<code>to_i(2)</code>は2進数の文字列を読みもどします。コードの中では、<code>0b</code>で2進数、<code>0x</code>で16進数、<code>0o</code>で8進数の数を書けます。<code>0b1101 == 13</code>は何になるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -14089,7 +14215,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>16進数</strong>は16個の数字で数えます。0から9のあと、10から15には<code>a</code>から<code>f</code>を使います。16進数の2桁はちょうど1バイト、0から255です。だからバイトはよく16進数で書かれます。レッスン{{nr:unicode}}のコードポイントもそうでした。<code>\"#ff8800\"</code>のようなWebの色は3バイトで、赤が<code>ff</code>、緑が<code>88</code>、青が<code>00</code>です。<code>to_i(16)</code>は16進数を読み、<code>to_s(16)</code>は書きます。<code>format</code>の<code>%02x</code>は、いつも2桁で書きます：</p>"
+            "html": "<p><code>true</code>です。同じ数を別の書き方で書いただけです。<strong>16進数</strong>には数字が16個あります。0から9のあとは、10から15を<code>a</code>から<code>f</code>で表します。16進数の2けたで、ちょうど1バイト（0から255）です。Webの色<code>\"#ff8800\"</code>は3バイトで、赤が<code>ff</code>、緑が<code>88</code>、青が<code>00</code>です。<code>to_i(16)</code>は16進数を読み、<code>to_s(16)</code>は書きます。<code>format</code>の<code>%02x</code>は、いつも2けたで書きます：</p>"
           },
           {
             "t": "c",
@@ -14097,15 +14223,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ビットは桁ごとに組み合わせられます。<code>&amp;</code>（AND）は<em>両方</em>が1の桁で1になり、<code>|</code>（OR）は少なくとも片方が1の桁で、<code>^</code>（XOR）はちょうど片方だけが1の桁で1になります。<code>&gt;&gt;</code>はすべてのビットを右にずらし、1つずらすごとに数は半分になります。<code>&lt;&lt;</code>は左にずらし、数は2倍になります。<code>format</code>の<code>%04b</code>は2進数を4桁で表示します：</p>"
+            "html": "<p>2つの数を、ビットごとに組み合わせることもできます。<code>%04b</code>は2進数を4けたで表示します。セルを実行して、それぞれの結果を<code>a</code>や<code>b</code>と、けたごとにくらべてみましょう：</p>"
           },
           {
             "t": "c",
-            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # AND\nputs format(\"%04b\", a | b)    # OR\nputs format(\"%04b\", a ^ b)    # XOR\nputs format(\"%04b\", a >> 2)   # 右に2つずらす\n1 << 10                       # 1を10回2倍にする"
+            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # AND\nformat(\"%04b\", a | b)         # OR"
           },
           {
             "t": "h",
-            "html": "<p>1つのビットは角かっこで取り出せます。<code>n[0]</code>はいちばん下のビットで、重みは1です。ですから、数が奇数かどうかがわかります。<code>digits(2)</code>はすべてのビットを下から順に返し、<code>bit_length</code>はその数に何桁いるかを教えてくれます：</p>"
+            "html": "<p><code>&amp;</code>（AND）は<em>両方</em>が1のけたで1になり、<code>|</code>（OR）は少なくとも一方が1のけたで1になります。数のうしろに角かっこを書くと、ビットを1つだけ読めます。数えるのは右から、0からです。13は2進数で<code>1101</code>です。<code>n[0]</code>と<code>n[1]</code>は何を表示するでしょうか？</p>"
           },
           {
             "t": "c",
@@ -14113,7 +14239,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ビットは何の役に立つのでしょうか？<strong>フラグ</strong>です。いくつもの「はい・いいえ」の答えを、1つの数につめこめます。LinuxやmacOSでは、どのファイルにも3つの権限があります。読む（4）、書く（2）、実行する（1）です。それぞれが別のビットなので、たがいにじゃまをせずに足せます。6は「読む」と「書く」です。<code>|</code>でフラグをオンにし、<code>&amp;</code>でたずねます。0ならオフです。<code>allbits?</code>を使えば、もっと読みやすくたずねられます。（<code>a, b = 1, 2</code>は、いくつもの変数にいっぺんに代入します。）</p>"
+            "html": "<p>1と0です。<code>n[0]</code>はいちばん下の、重みが1のビットなので、<code>n</code>が奇数かどうかがわかります。<code>digits(2)</code>はすべてのビットを下のけたから順にならべ、<code>bit_length</code>は13に何けた必要かを教えてくれます。ビットは<strong>フラグ</strong>に向いています。いくつもの「はい・いいえ」を、1つの数にまとめられます。LinuxやmacOSのファイルには、読み取り（4）、書きこみ（2）、実行（1）の3つの権限があり、それぞれが別のビットです。最初の行は3つの変数に一度に代入します。<code>|</code>でフラグをオンにし、<code>&amp;</code>でたずねます。0ならオフです：</p>"
           },
           {
             "t": "c",
@@ -14121,7 +14247,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>そしてXORには、暗号で大人気の性質があります。同じ鍵で2回XORすると、もとにもどるのです。レッスン{{nr:geheimschrift}}のROT13で、2周するとどの文字も家に帰ってきたのと同じです。単語のバイトでやってみましょう：</p>"
+            "html": "<p><code>allbits?</code>は同じことを1語でたずねます。<code>|=</code>は、<code>+=</code>と同じように、その場でフラグをオンにします。演算子をもう1つ紹介します。<code>^</code>（XOR、排他的論理和）は、<em>どちらか一方だけ</em>が1のけたで1になります。このセルは、単語のバイトに鍵でXORをかけ、そのあと同じ鍵でもう一度かけます。最後の行は何になると思いますか？</p>"
           },
           {
             "t": "c",
@@ -14129,7 +14255,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>本物の暗号はずっと長い鍵を使いますが、その中心にはよくXORがあります。覚えておきましょう。<code>to_s(base)</code>は数を別の基数で書き、<code>to_i(base)</code>はそれを読みもどします。<code>0b</code>、<code>0o</code>、<code>0x</code>を使えば、コードに直接書けます。<code>&amp;</code>、<code>|</code>、<code>^</code>とシフトは、ビットごとに働きます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/to_s.html' target='_blank'>Integer#to_s</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/to_i.html' target='_blank'>String#to_i</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=5b=5d.html' target='_blank'>Integer#[]</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=5e.html' target='_blank'>Integer#^</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fliteral.html' target='_blank'>リテラル</a></div><div class='task'><strong>課題：</strong>Webの色を3つのバイトに変える<code>hex_to_rgb(colour)</code>を書きましょう。<code>hex_to_rgb(\"#ff8800\")</code>は<code>[255, 136, 0]</code>になります。<code>\"#FFCC00\"</code>のような大文字でも動くようにしてください。</div>"
+            "html": "<p><code>\"bacon\"</code>にもどりました。同じ鍵で2回XORをかけると、どのビットも元にもどります。レッスン{{nr:geheimschrift}}でROT13を2回かけたときと同じです。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/to_s.html' target='_blank'>Integer#to_s</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/to_i.html' target='_blank'>String#to_i</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=5b=5d.html' target='_blank'>Integer#[]</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=5e.html' target='_blank'>Integer#^</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fliteral.html' target='_blank'>リテラル</a></div><div class='task'><strong>課題：</strong>Webの色を3つのバイトに変える<code>hex_to_rgb(colour)</code>を書きましょう。<code>hex_to_rgb(\"#ff8800\")</code>は<code>[255, 136, 0]</code>になります。<code>\"#FFCC00\"</code>のような大文字でも動くようにしてください。</div>"
           },
           {
             "t": "x",
@@ -14139,7 +14265,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "hex_to_rgb(\"#ff8800\") == [255, 136, 0] && hex_to_rgb(\"#000000\") == [0, 0, 0] && hex_to_rgb(\"#FFFFFF\") == [255, 255, 255] && hex_to_rgb(\"#1e90ff\") == [30, 144, 255] && hex_to_rgb(\"#C0ffee\") == [192, 255, 238]",
             "hint": "<code>def hex_to_rgb(colour)</code>、中に<code>[colour[1, 2], colour[3, 2], colour[5, 2]].map { |pair| pair.to_i(16) }</code>、それから<code>end</code>だよ。<code>colour.delete(\"#\").scan(/../)</code>なら、もっと短く組を見つけられるよ。",
-            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")"
+            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")",
+            "feedback": [
+              {
+                "if": "hex_to_rgb(\"#ff8800\").nil? && output.include?(\"255\")",
+                "say": "数は表示されているけど、メソッドの値は<code>nil</code>だよ。<code>puts</code>は何も返さないからね。<code>puts</code>を使わずに、配列をメソッドの最後に置こう。"
+              },
+              {
+                "if": "hex_to_rgb(\"#123456\") == [12, 34, 56]",
+                "say": "基数なしの<code>to_i</code>は10進数として読むよ。<code>\"ff\".to_i</code>は0なんだ。<code>to_i(16)</code>のように基数をわたそう。"
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\") == [\"ff\", \"88\", \"00\"]",
+                "say": "3つのペアは合ってるよ。あとは<code>to_i(16)</code>でそれぞれを数にしよう。"
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\").is_a?(Array) && hex_to_rgb(\"#ff8800\").all?(Integer) && hex_to_rgb(\"#ff8800\") != [255, 136, 0]",
+                "say": "数は返ってくるけど、<code>\"#ff8800\"</code>で<code>[255, 136, 0]</code>にならないよ。ペアを見なおしてみて。最初のペアは<code>#</code>のあと、インデックス1から始まって、どれも2文字だよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -14164,7 +14308,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Binaire, hexadécimal et bits</h2><p>Nous comptons avec dix chiffres : après le 9, il n’y en a plus, alors on écrit un 1 devant et on recommence à 0. Un ordinateur n’a que deux chiffres, 0 et 1 – il compte en <strong>binaire</strong> et doit faire une retenue bien plus tôt. <code>to_s(2)</code> écrit un nombre en binaire, et <code>rjust</code> de la leçon {{nr:formatieren}} le complète par des zéros devant :</p>"
+            "html": "<h2>Binaire, hexadécimal et bits</h2><p>Vous comptez avec dix chiffres : après 9, il n’y en a plus, alors vous écrivez un 1 devant et repartez de 0. Un ordinateur n’a que deux chiffres, 0 et 1 : il compte en <strong>binaire</strong>. <code>to_s(2)</code> écrit un nombre en binaire, et <code>rjust</code>, vu dans la leçon {{nr:formatieren}}, le complète par des zéros à gauche. Observez où commence une nouvelle position :</p>"
           },
           {
             "t": "c",
@@ -14172,7 +14316,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque position vaut le double de celle à sa droite : 1, 2, 4, 8, 16 … <code>1101</code> vaut donc 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> lit une chaîne de chiffres binaires. Dans le code, vous pouvez écrire un nombre directement en binaire avec <code>0b</code>, en hexadécimal avec <code>0x</code> et en octal (base 8) avec <code>0o</code> – c’est toujours le même nombre, simplement écrit autrement :</p>"
+            "html": "<p>À 2, à 4 et à 8. Chaque position vaut le double de celle de droite : 1, 2, 4, 8. <code>1101</code> vaut donc 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> relit des chiffres binaires. Dans le code, <code>0b</code> écrit un nombre en binaire, <code>0x</code> en hexadécimal et <code>0o</code> en octal, c’est-à-dire en base 8. Que donne <code>0b1101 == 13</code> ?</p>"
           },
           {
             "t": "c",
@@ -14180,7 +14324,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L’<strong>hexadécimal</strong> compte avec seize chiffres : de 0 à 9, puis de <code>a</code> à <code>f</code> pour 10 à 15. Deux chiffres hexadécimaux font exactement un octet, de 0 à 255 – c’est pourquoi on écrit si souvent les octets en hexadécimal, comme les points de code de la leçon {{nr:unicode}}. Une couleur web comme <code>\"#ff8800\"</code>, ce sont trois octets : rouge <code>ff</code>, vert <code>88</code>, bleu <code>00</code>. <code>to_i(16)</code> lit l’hexadécimal, <code>to_s(16)</code> l’écrit, et <code>%02x</code> dans <code>format</code> écrit toujours deux chiffres :</p>"
+            "html": "<p><code>true</code> : c’est le même nombre, écrit autrement. L’<strong>hexadécimal</strong> a seize chiffres : de 0 à 9, puis de <code>a</code> à <code>f</code> pour 10 à 15. Deux chiffres hexadécimaux font un octet, de 0 à 255. Une couleur web comme <code>\"#ff8800\"</code>, ce sont trois octets : rouge <code>ff</code>, vert <code>88</code>, bleu <code>00</code>. <code>to_i(16)</code> lit l’hexadécimal, <code>to_s(16)</code> l’écrit, et <code>%02x</code> dans <code>format</code> écrit toujours deux chiffres :</p>"
           },
           {
             "t": "c",
@@ -14188,15 +14332,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les bits se combinent position par position. <code>&amp;</code> (AND, « et ») donne un 1 là où les <em>deux</em> nombres ont un 1, <code>|</code> (OR, « ou ») là où au moins l’un des deux en a un, <code>^</code> (XOR, « ou exclusif ») là où exactement un seul en a un. <code>&gt;&gt;</code> décale tous les bits vers la droite, ce qui divise le nombre par deux à chaque pas, et <code>&lt;&lt;</code> les décale vers la gauche, ce qui le double. <code>%04b</code> dans <code>format</code> affiche quatre chiffres binaires :</p>"
+            "html": "<p>On peut aussi combiner deux nombres bit par bit. <code>%04b</code> affiche quatre chiffres binaires. Exécutez la cellule et comparez chaque résultat avec <code>a</code> et <code>b</code>, position par position :</p>"
           },
           {
             "t": "c",
-            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # ET\nputs format(\"%04b\", a | b)    # OU\nputs format(\"%04b\", a ^ b)    # OU exclusif\nputs format(\"%04b\", a >> 2)   # décalé de 2 vers la droite\n1 << 10                       # 1, doublé dix fois"
+            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # ET\nformat(\"%04b\", a | b)         # OU"
           },
           {
             "t": "h",
-            "html": "<p>Un bit isolé s’obtient avec des crochets : <code>n[0]</code> est le bit le plus bas, celui qui vaut 1 – il vous dit donc si un nombre est impair. <code>digits(2)</code> donne tous les bits, le plus bas en premier, et <code>bit_length</code> indique combien de positions il faut au nombre :</p>"
+            "html": "<p><code>&amp;</code> (ET) donne un 1 là où les <em>deux</em> ont un 1, <code>|</code> (OU) là où au moins l’un des deux en a un. Des crochets après un nombre lisent un seul bit, compté depuis la droite et à partir de 0. 13 s’écrit <code>1101</code> en binaire : qu’afficheront <code>n[0]</code> et <code>n[1]</code> ?</p>"
           },
           {
             "t": "c",
@@ -14204,7 +14348,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>À quoi servent les bits ? Aux <strong>drapeaux</strong> (<em>flags</em>) : plusieurs réponses oui-ou-non rangées dans un seul nombre. Sous Linux et macOS, chaque fichier a trois permissions – lire (4), écrire (2) et exécuter (1). Chacune est un bit à part, elles s’additionnent donc sans se gêner : 6, c’est lire et écrire. <code>|</code> active un drapeau, <code>&amp;</code> l’interroge – 0 signifie désactivé – et <code>allbits?</code> pose la question de façon plus lisible. (<code>a, b = 1, 2</code> remplit plusieurs variables à la fois.)</p>"
+            "html": "<p>1 et 0. <code>n[0]</code> est le bit le plus bas, celui qui vaut 1 ; il indique donc si <code>n</code> est impair. <code>digits(2)</code> donne tous les bits, le plus bas d’abord, et <code>bit_length</code> indique combien de positions il faut pour écrire 13. Les bits se prêtent bien aux <strong>flags</strong> (drapeaux) : plusieurs réponses par oui ou par non dans un seul nombre. Sous Linux et macOS, un fichier a trois droits, chacun sur son propre bit : lecture (4), écriture (2) et exécution (1). La première ligne remplit trois variables d’un coup ; <code>|</code> active un flag, <code>&amp;</code> le consulte, et 0 veut dire désactivé :</p>"
           },
           {
             "t": "c",
@@ -14212,7 +14356,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et le XOR a une propriété qui en fait le chouchou des codes secrets : appliquez deux fois XOR avec la même clé, et vous revenez au point de départ – comme ROT13 dans la leçon {{nr:geheimschrift}}, où deux tours ramenaient chaque lettre chez elle. Ici sur les octets d’un mot :</p>"
+            "html": "<p><code>allbits?</code> pose la même question en un mot, et <code>|=</code> active un flag sur place, comme <code>+=</code> additionne. Encore un opérateur : <code>^</code> (XOR, le « ou exclusif ») donne un 1 là où <em>exactement un</em> des deux a un 1. La cellule combine par XOR les octets d’un mot avec une clé, puis recommence. Qu’attendez-vous de la dernière ligne ?</p>"
           },
           {
             "t": "c",
@@ -14220,7 +14364,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les vrais chiffrements utilisent des clés bien plus longues, mais XOR est au cœur de beaucoup d’entre eux. À retenir : <code>to_s(base)</code> écrit un nombre dans une autre base, <code>to_i(base)</code> le relit ; <code>0b</code>, <code>0o</code> et <code>0x</code> l’écrivent directement dans le code ; <code>&amp;</code>, <code>|</code>, <code>^</code> et les décalages travaillent bit par bit.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Littéraux entiers</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>hex_to_rgb(colour)</code>, qui transforme une couleur web en ses trois octets : <code>hex_to_rgb(\"#ff8800\")</code> donne <code>[255, 136, 0]</code>. Les majuscules, comme dans <code>\"#FFCC00\"</code>, doivent aussi fonctionner.</div>"
+            "html": "<p>De nouveau <code>\"bacon\"</code> : deux XOR avec la même clé rétablissent chaque bit, comme ROT13 appliqué deux fois dans la leçon {{nr:geheimschrift}}.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Littéraux entiers</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>hex_to_rgb(colour)</code>, qui transforme une couleur web en ses trois octets : <code>hex_to_rgb(\"#ff8800\")</code> donne <code>[255, 136, 0]</code>. Les majuscules, comme dans <code>\"#FFCC00\"</code>, doivent aussi fonctionner.</div>"
           },
           {
             "t": "x",
@@ -14230,7 +14374,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "hex_to_rgb(\"#ff8800\") == [255, 136, 0] && hex_to_rgb(\"#000000\") == [0, 0, 0] && hex_to_rgb(\"#FFFFFF\") == [255, 255, 255] && hex_to_rgb(\"#1e90ff\") == [30, 144, 255] && hex_to_rgb(\"#C0ffee\") == [192, 255, 238]",
             "hint": "<code>def hex_to_rgb(colour)</code>, dedans <code>[colour[1, 2], colour[3, 2], colour[5, 2]].map { |pair| pair.to_i(16) }</code>, puis <code>end</code>. Plus court : <code>colour.delete(\"#\").scan(/../)</code> trouve les paires.",
-            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")"
+            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")",
+            "feedback": [
+              {
+                "if": "hex_to_rgb(\"#ff8800\").nil? && output.include?(\"255\")",
+                "say": "Votre méthode affiche les nombres, mais sa valeur est <code>nil</code>, car <code>puts</code> ne renvoie rien. Placez l’array en dernier dans la méthode, sans <code>puts</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#123456\") == [12, 34, 56]",
+                "say": "Sans base, <code>to_i</code> lit des chiffres décimaux : <code>\"ff\".to_i</code> vaut 0. Donnez-lui la base : <code>to_i(16)</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\") == [\"ff\", \"88\", \"00\"]",
+                "say": "Les trois paires sont bonnes. Transformez maintenant chacune en nombre avec <code>to_i(16)</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\").is_a?(Array) && hex_to_rgb(\"#ff8800\").all?(Integer) && hex_to_rgb(\"#ff8800\") != [255, 136, 0]",
+                "say": "Votre méthode renvoie des nombres, mais pour <code>\"#ff8800\"</code> ce n’est pas <code>[255, 136, 0]</code>. Regardez les paires : la première commence après le <code>#</code>, à l’index 1, et chacune fait deux caractères."
+              }
+            ]
           },
           {
             "t": "h",
@@ -14255,7 +14417,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Binario, esadecimale e bit</h2><p>Noi contiamo con dieci cifre: dopo il 9 sono finite, quindi scriviamo un 1 davanti e ricominciamo da 0. Un computer ha solo due cifre, 0 e 1: conta in <strong>binario</strong> e deve fare il riporto molto prima. <code>to_s(2)</code> scrive un numero in binario, e <code>rjust</code> della lezione {{nr:formatieren}} lo riempie di zeri davanti:</p>"
+            "html": "<h2>Binario, esadecimale e bit</h2><p>Conti con dieci cifre: dopo il 9 sono finite, quindi scrivi un 1 davanti e riparti da 0. Un computer ha solo due cifre, 0 e 1: conta in <strong>binario</strong>. <code>to_s(2)</code> scrive un numero in binario, e <code>rjust</code> della lezione {{nr:formatieren}} lo completa con zeri a sinistra. Guarda dove comincia una nuova posizione:</p>"
           },
           {
             "t": "c",
@@ -14263,7 +14425,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni posizione vale il doppio di quella alla sua destra: 1, 2, 4, 8, 16 … Quindi <code>1101</code> è 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> legge una stringa di cifre binarie. Nel codice puoi scrivere un numero direttamente in binario con <code>0b</code>, in esadecimale con <code>0x</code> e in ottale (base 8) con <code>0o</code>: è sempre lo stesso numero, solo scritto in modo diverso:</p>"
+            "html": "<p>A 2, a 4 e a 8. Ogni posizione vale il doppio di quella alla sua destra: 1, 2, 4, 8. Quindi <code>1101</code> è 8 + 4 + 0 + 1 = 13. <code>to_i(2)</code> rilegge le cifre binarie. Nel codice <code>0b</code> scrive un numero in binario, <code>0x</code> in esadecimale e <code>0o</code> in ottale, cioè in base 8. Che cosa dà <code>0b1101 == 13</code>?</p>"
           },
           {
             "t": "c",
@@ -14271,7 +14433,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'<strong>esadecimale</strong> conta con sedici cifre: da 0 a 9, poi da <code>a</code> a <code>f</code> per 10–15. Due cifre esadecimali fanno esattamente un byte, da 0 a 255: ecco perché i byte si scrivono così spesso in esadecimale, come i code point della lezione {{nr:unicode}}. Un colore web come <code>\"#ff8800\"</code> sono tre byte: rosso <code>ff</code>, verde <code>88</code>, blu <code>00</code>. <code>to_i(16)</code> legge l'esadecimale, <code>to_s(16)</code> lo scrive, e <code>%02x</code> in <code>format</code> scrive sempre due cifre:</p>"
+            "html": "<p><code>true</code>: è lo stesso numero, scritto in un altro modo. L'<strong>esadecimale</strong> ha sedici cifre: da 0 a 9, poi da <code>a</code> a <code>f</code> per i valori da 10 a 15. Due cifre esadecimali fanno un byte, da 0 a 255. Un colore web come <code>\"#ff8800\"</code> è fatto di tre byte: rosso <code>ff</code>, verde <code>88</code>, blu <code>00</code>. <code>to_i(16)</code> legge l'esadecimale, <code>to_s(16)</code> lo scrive, e <code>%02x</code> in <code>format</code> scrive sempre due cifre:</p>"
           },
           {
             "t": "c",
@@ -14279,15 +14441,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>I bit si possono combinare posizione per posizione. <code>&amp;</code> (AND, “e”) dà un 1 dove <em>entrambi</em> i numeri hanno un 1, <code>|</code> (OR, “o”) dove almeno uno ce l'ha, <code>^</code> (XOR, “o esclusivo”) dove ce l'ha esattamente uno. <code>&gt;&gt;</code> sposta tutti i bit verso destra, e così dimezza il numero a ogni passo, e <code>&lt;&lt;</code> li sposta verso sinistra, e così lo raddoppia. <code>%04b</code> in <code>format</code> mostra quattro cifre binarie:</p>"
+            "html": "<p>Due numeri si possono anche combinare bit per bit. <code>%04b</code> mostra quattro cifre binarie. Esegui la cella e confronta ogni risultato con <code>a</code> e <code>b</code>, posizione per posizione:</p>"
           },
           {
             "t": "c",
-            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # E\nputs format(\"%04b\", a | b)    # O\nputs format(\"%04b\", a ^ b)    # O esclusivo\nputs format(\"%04b\", a >> 2)   # spostato a destra di 2\n1 << 10                       # 1, raddoppiato dieci volte"
+            "code": "a = 0b1100\nb = 0b1010\nputs format(\"%04b\", a & b)    # AND\nformat(\"%04b\", a | b)         # OR"
           },
           {
             "t": "h",
-            "html": "<p>Un singolo bit lo ottieni con le parentesi quadre: <code>n[0]</code> è il bit più basso, quello che vale 1, e quindi ti dice se un numero è dispari. <code>digits(2)</code> dà tutti i bit, il più basso per primo, e <code>bit_length</code> dice quante posizioni servono al numero:</p>"
+            "html": "<p><code>&amp;</code> (AND, «e») dà un 1 dove <em>entrambi</em> hanno un 1, <code>|</code> (OR, «o») dove almeno uno dei due ce l'ha. Le parentesi quadre dopo un numero leggono un solo bit, contando da destra e partendo da 0. 13 in binario è <code>1101</code>: che cosa mostreranno <code>n[0]</code> e <code>n[1]</code>?</p>"
           },
           {
             "t": "c",
@@ -14295,7 +14457,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A che cosa servono i bit? Ai <strong>flag</strong>: diverse risposte sì-o-no impacchettate in un solo numero. Su Linux e macOS ogni file ha tre permessi: lettura (4), scrittura (2) ed esecuzione (1). Ognuno è un bit a sé, quindi si sommano senza intralciarsi: 6 è lettura e scrittura. <code>|</code> accende un flag, <code>&amp;</code> lo interroga (0 vuol dire spento) e <code>allbits?</code> lo chiede in modo più leggibile. (<code>a, b = 1, 2</code> riempie più variabili in una volta.)</p>"
+            "html": "<p>1 e 0. <code>n[0]</code> è il bit più basso, quello che vale 1, e quindi dice se <code>n</code> è dispari. <code>digits(2)</code> dà tutti i bit, a partire dal più basso, e <code>bit_length</code> dice quante posizioni servono a 13. I bit sono adatti ai <strong>flag</strong>: più risposte sì o no in un solo numero. Su Linux e macOS un file ha tre permessi, ognuno su un bit a sé: lettura (4), scrittura (2) ed esecuzione (1). La prima riga riempie tre variabili in una volta; <code>|</code> accende un flag, <code>&amp;</code> lo interroga, e 0 vuol dire spento:</p>"
           },
           {
             "t": "c",
@@ -14303,7 +14465,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E lo XOR ha una proprietà che lo rende il beniamino dei codici segreti: fai XOR due volte con la stessa chiave e torni al punto di partenza, come con ROT13 nella lezione {{nr:geheimschrift}}, dove due giri riportavano a casa ogni lettera. Qui sui byte di una parola:</p>"
+            "html": "<p><code>allbits?</code> fa la stessa domanda con una parola, e <code>|=</code> accende un flag sul posto, come <code>+=</code> somma. Ancora un operatore: <code>^</code> (XOR, «o esclusivo») dà un 1 dove <em>esattamente uno</em> dei due ha un 1. La cella combina con XOR i byte di una parola e una chiave, poi lo rifà. Che cosa ti aspetti dall'ultima riga?</p>"
           },
           {
             "t": "c",
@@ -14311,7 +14473,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>I veri cifrari usano chiavi molto più lunghe, ma lo XOR è al centro di molti di loro. Ricorda: <code>to_s(base)</code> scrive un numero in un'altra base, <code>to_i(base)</code> lo rilegge; <code>0b</code>, <code>0o</code> e <code>0x</code> lo scrivono direttamente nel codice; <code>&amp;</code>, <code>|</code>, <code>^</code> e gli spostamenti lavorano bit per bit.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Letterali interi</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>hex_to_rgb(colour)</code>, che trasforma un colore web nei suoi tre byte: <code>hex_to_rgb(\"#ff8800\")</code> dà <code>[255, 136, 0]</code>. Devono funzionare anche le maiuscole, come in <code>\"#FFCC00\"</code>.</div>"
+            "html": "<p>Di nuovo <code>\"bacon\"</code>: due XOR con la stessa chiave rimettono a posto ogni bit, come ROT13 applicato due volte nella lezione {{nr:geheimschrift}}.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-to_s' target='_blank'>Integer#to_s</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-to_i' target='_blank'>String#to_i</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5B-5D' target='_blank'>Integer#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-5E' target='_blank'>Integer#^</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/literals_rdoc.html#label-Integer+Literals' target='_blank'>Letterali interi</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>hex_to_rgb(colour)</code>, che trasforma un colore web nei suoi tre byte: <code>hex_to_rgb(\"#ff8800\")</code> dà <code>[255, 136, 0]</code>. Devono funzionare anche le maiuscole, come in <code>\"#FFCC00\"</code>.</div>"
           },
           {
             "t": "x",
@@ -14321,7 +14483,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "hex_to_rgb(\"#ff8800\") == [255, 136, 0] && hex_to_rgb(\"#000000\") == [0, 0, 0] && hex_to_rgb(\"#FFFFFF\") == [255, 255, 255] && hex_to_rgb(\"#1e90ff\") == [30, 144, 255] && hex_to_rgb(\"#C0ffee\") == [192, 255, 238]",
             "hint": "<code>def hex_to_rgb(colour)</code>, dentro <code>[colour[1, 2], colour[3, 2], colour[5, 2]].map { |pair| pair.to_i(16) }</code>, poi <code>end</code>. Più corto: <code>colour.delete(\"#\").scan(/../)</code> trova le coppie.",
-            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")"
+            "solution": "def hex_to_rgb(colour)\n  pairs = [colour[1, 2], colour[3, 2], colour[5, 2]]\n  pairs.map { |pair| pair.to_i(16) }\nend\n\nhex_to_rgb(\"#ff8800\")",
+            "feedback": [
+              {
+                "if": "hex_to_rgb(\"#ff8800\").nil? && output.include?(\"255\")",
+                "say": "Il tuo metodo stampa i numeri, ma il suo valore è <code>nil</code>, perché <code>puts</code> non restituisce niente. Metti l'array per ultimo nel metodo, senza <code>puts</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#123456\") == [12, 34, 56]",
+                "say": "Senza base, <code>to_i</code> legge cifre decimali: <code>\"ff\".to_i</code> vale 0. Passagli la base: <code>to_i(16)</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\") == [\"ff\", \"88\", \"00\"]",
+                "say": "Le tre coppie sono giuste. Ora trasforma ciascuna in un numero con <code>to_i(16)</code>."
+              },
+              {
+                "if": "hex_to_rgb(\"#ff8800\").is_a?(Array) && hex_to_rgb(\"#ff8800\").all?(Integer) && hex_to_rgb(\"#ff8800\") != [255, 136, 0]",
+                "say": "Il tuo metodo restituisce numeri, ma per <code>\"#ff8800\"</code> non <code>[255, 136, 0]</code>. Guarda le coppie: la prima comincia dopo il <code>#</code>, all'indice 1, e ognuna è lunga due caratteri."
+              }
+            ]
           },
           {
             "t": "h",
@@ -14349,7 +14529,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Brüche und ganze Zahlen</h2><p>In Lektion {{nr:rechnen}} war <code>7 / 2</code> gleich 3: Wer zwei ganze Zahlen teilt, verliert den Rest. Das ist kein Mangel, sondern ein Werkzeug. <code>/</code> sagt, wie oft, <code>%</code>, was übrig bleibt, und <code>divmod</code> liefert beides auf einmal; zwei Variablen links vom <code>=</code> nehmen seine Antwort auseinander. 135 Minuten sind 2 Stunden und 15 Minuten, und 5 Stunden nach 22 Uhr zeigt die Uhr 3:</p>"
+            "html": "<h2>Brüche und ganze Zahlen</h2><p>Aus Lektion {{nr:rechnen}}: Was gibt <code>7 / 2</code> in Ruby? Schreib es als Zeile in die Zelle unten und probier es aus. Die Zelle macht aus 135 Minuten Stunden und Minuten:</p>"
           },
           {
             "t": "c",
@@ -14357,15 +14537,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zwei weitere Werkzeuge für ganze Zahlen kennst du aus der Schule. Der <strong>grösste gemeinsame Teiler</strong>, <code>gcd</code>, ist die grösste Zahl, die beide teilt – teilst du Zähler und Nenner eines Bruchs durch ihn, ist der Bruch fertig gekürzt. Das <strong>kleinste gemeinsame Vielfache</strong>, <code>lcm</code>, ist die kleinste Zahl, in die beide aufgehen: Fährt ein Bus alle 12 Minuten und ein anderer alle 18, beide um 8:00, dann fahren sie um 8:36 das nächste Mal zusammen ab:</p>"
+            "html": "<p><code>7 / 2</code> gibt 3: Eine ganze Zahl geteilt durch eine ganze Zahl bleibt ganz, und <code>%</code> liefert den Rest. <code>divmod</code> liefert beides auf einmal, und die zwei Namen links nehmen das Paar auseinander: 2 h 15 min. Die letzte Zeile braucht den Rest als Uhr: 5 Stunden nach 22 Uhr ist es 3 Uhr.</p><p>Auch für Brüche gibt es ein Werkzeug aus den ganzen Zahlen. Um 12/18 zu kürzen, teilst du Zähler und Nenner durch die grösste Zahl, die in beiden aufgeht, den <strong>grössten gemeinsamen Teiler</strong>:</p>"
           },
           {
             "t": "c",
-            "code": "g = 12.gcd(18)\np g\np [12 / g, 18 / g]      # 12/18 gekürzt: 2/3\n12.lcm(18)              # Minuten, bis beide Busse wieder zusammen fahren"
+            "code": "g = 12.gcd(18)\np g\n[12 / g, 18 / g]      # 12/18 gekürzt"
           },
           {
             "t": "h",
-            "html": "<p>Ruby kann einen Bruch aber auch als Bruch behalten: <code>Rational(3, 4)</code> ist drei Viertel, und ein <code>r</code> hinter einer Zahl ist die kurze Schreibweise – <code>3/4r</code>. Ein <code>Rational</code> kürzt sich selbst und rechnet genau, wie du es in der Schule gelernt hast: Eine Hälfte plus ein Drittel sind fünf Sechstel:</p>"
+            "html": "<p>6, also ist 12/18 gekürzt 2/3. Ruby kann einen Bruch auch als Bruch behalten: <code>Rational(3, 4)</code> ist drei Viertel, kurz <code>3/4r</code>. Bevor du die Zelle ausführst: Was gibt eine Hälfte plus ein Drittel, <code>0.8333</code> oder fünf Sechstel?</p>"
           },
           {
             "t": "c",
@@ -14373,7 +14553,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>(2/1)</code> ist ein Bruch, der zufällig ganz ist. Aber wozu überhaupt Brüche, wenn es Kommazahlen gibt? Weil eine Kommazahl wie <code>0.1</code> binär gespeichert wird – und binär hört ein Zehntel nie auf, so wie 1/3 im Zehnersystem nie aufhört. Der Computer muss also runden. Ein winziger Fehler fällt nicht auf, aber zähl zehn Zehntel zusammen, und er zeigt sich. Geh die Zelle mit ⏯ durch und schau den zwei Summen beim Wachsen zu:</p>"
+            "html": "<p><code>(5/6)</code>: Ein <strong>Rational</strong> rechnet genau und kürzt sich selbst, wie <code>Rational(12, 18)</code>. <code>(2/1)</code> ist ein Bruch, der zufällig ganz ist.</p><p>Wozu Brüche, wenn es Kommazahlen gibt? Die nächste Zelle zählt zehnmal <code>0.1</code> zusammen und zehnmal <code>1/10r</code>. Was sagt die letzte Zeile, <code>true</code> oder <code>false</code>? Geh die Zelle mit ⏯ durch und schau den zwei Summen zu:</p>"
           },
           {
             "t": "c",
@@ -14381,33 +14561,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zehn Zehntel ergeben als Kommazahlen 0.9999999999999999, als Brüche aber genau <code>(1/1)</code>. Ein Bruch kennt seine Teile, <code>numerator</code> (den Zähler) und <code>denominator</code> (den Nenner), und <code>to_f</code> macht eine Kommazahl aus ihm. Umgekehrt macht <code>to_r</code> aus einer Kommazahl einen Bruch – und zeigt, was der Computer wirklich gespeichert hat: <code>0.75</code> ist genau (1/2 + 1/4), <code>0.1</code> nicht. <code>rationalize</code> findet den einfachen Bruch dahinter:</p>"
+            "html": "<p><code>false</code>: Die Kommazahlen ergeben <code>0.9999999999999999</code>, die Brüche genau <code>(1/1)</code>. Der Computer speichert <code>0.1</code> binär, und binär hört ein Zehntel nie auf, so wie 1/3 im Zehnersystem. Also rundet er, jedes Mal ein wenig. <code>to_r</code> zeigt den Bruch, den er wirklich gespeichert hat, und <code>to_f</code> macht aus einem Bruch eine Kommazahl. <code>numerator</code> und <code>denominator</code> sind Zähler und Nenner:</p>"
           },
           {
             "t": "c",
-            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\np 0.1.to_r\n0.1.rationalize"
+            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\n0.1.to_r"
           },
           {
             "t": "h",
-            "html": "<p>Früher oder später muss ein Ergebnis eine ganze Zahl sein. <code>round</code> rundet zur nächsten (eine Hälfte nach oben), <code>floor</code> immer ab, <code>ceil</code> immer auf – und <code>ceildiv</code> teilt und rundet auf, genau richtig für „Wie viele Busse für 23 Füchse, wenn ein Bus 8 Plätze hat?“. Mit einer negativen Zahl rundet <code>round</code> auf Zehner oder Hunderter, und <code>Integer.sqrt</code> ist die ganzzahlige Quadratwurzel:</p>"
+            "html": "<p><code>0.75</code> ist genau, 1/2 + 1/4; die <code>0.1</code> im Computer liegt nur nahe bei einem Zehntel.</p><p>Jetzt ein ganzer Hash voller Mengen. <code>transform_values</code> lässt einen Block über jeden Wert laufen und behält die Schlüssel. Die Zelle halbiert einen Imbiss für zwei Füchse. Wie viele Eier erwartest du in der ersten Zeile?</p>"
           },
           {
             "t": "c",
-            "code": "p Rational(7, 2).round     # 3.5: eine Hälfte geht nach oben\np 3.7.floor\np 3.2.ceil\np 23.ceildiv(8)            # Busse für 23 Füchse\np 1234.round(-2)\nInteger.sqrt(50)           # 7, denn 7 * 7 = 49"
+            "code": "imbiss = { eier: 3, milch: 3/4r }     # für 2 Füchse\np imbiss.transform_values { |menge| menge / 2 }\nimbiss.transform_values { |menge| menge * Rational(1, 2) }"
           },
           {
             "t": "h",
-            "html": "<p>Eine Faustregel: ganze Zahlen mit <code>/</code>, <code>%</code> und <code>divmod</code> für alles, was es nicht in Hälften gibt – Minuten, Busse, Füchse; <code>Rational</code>, wenn ein Bruch genau bleiben muss; ein Float für das, was ohnehin gemessen ist. Und für Geld gibt es BigDecimal, in Lektion {{nr:bigdecimal}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-c-sqrt' target='_blank'>Integer.sqrt</a></div><div class='task'><strong>Aufgabe:</strong> Chunkys Pfannkuchen-Rezept ist für 4 Füchse, aber es kommen 6. Schreib <code>rezept_umrechnen(rezept, von, auf)</code>, das die Mengen von <code>von</code> Füchsen auf <code>auf</code> Füchse umrechnet – exakt, als Brüche, nicht als Kommazahlen: Aus 3/4 Liter Milch für 4 werden 9/8 Liter für 6.</div>"
+            "html": "<p>Ein Ei: 3 / 2 ist eine Division ganzer Zahlen und verliert die Hälfte. Mal <code>Rational(1, 2)</code> bleibt jede Menge genau: <code>(3/2)</code> Eier, <code>(3/8)</code> Milch. Eine Faustregel: ganze Zahlen für alles, was es nicht in Hälften gibt, etwa Minuten und Füchse; <code>Rational</code>, wenn ein Bruch genau bleiben muss; ein Float für das, was ohnehin gemessen ist. Für Geld gibt es BigDecimal, in Lektion {{nr:bigdecimal}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-transform_values' target='_blank'>Hash#transform_values</a></div><div class='task'><strong>Aufgabe:</strong> Das Pfannkuchen-Rezept der Füchse ist für 4, aber es kommen 6. Schreib <code>rezept_umrechnen(rezept, von, auf)</code>, das die Mengen für <code>von</code> Füchse auf <code>auf</code> Füchse umrechnet, als genaue Brüche. Aus 3/4 Liter Milch für 4 werden 9/8 Liter für 6, und aus 3 Eiern werden <code>(9/2)</code>.</div>"
           },
           {
             "t": "x",
             "code": "pfannkuchen = { milch: 3/4r, mehl: 1/2r, eier: 3 }   # für 4 Füchse\n\n# def rezept_umrechnen(rezept, von, auf)\n#   ...   # jede Menge * auf / von, als exakter Bruch\n# end\n\n# rezept_umrechnen(pfannkuchen, 4, 6)\n",
             "hints": [
-              "Der Faktor ist <code>Rational(auf, von)</code> – mit ganzen Zahlen würde <code>auf / von</code> abgeschnitten. Nimm jede Menge damit mal; <code>transform_values</code> macht das mit jedem Wert eines Hashs und behält die Schlüssel."
+              "Zwei Schritte: Rechne aus <code>auf</code> und <code>von</code> den Faktor als Bruch aus, wie die Imbiss-Zelle mit <code>Rational(1, 2)</code>. Dann nimm jede Menge mit <code>transform_values</code> damit mal."
             ],
             "check": "rezept_umrechnen({ milch: 3/4r, mehl: 1/2r, eier: 3 }, 4, 6) == { milch: 9/8r, mehl: 3/4r, eier: 9/2r } && rezept_umrechnen({ zucker: 1/3r, eier: 2 }, 3, 7) == { zucker: 7/9r, eier: 14/3r } && rezept_umrechnen({ salz: 1 }, 2, 1) == { salz: 1/2r } && rezept_umrechnen({ milch: 3/4r, eier: 3 }, 4, 6).values.all? { |v| v.is_a?(Rational) }",
-            "hint": "<code>def rezept_umrechnen(rezept, von, auf)</code>, darin <code>rezept.transform_values { |menge| menge * Rational(auf, von) }</code>, dann <code>end</code>.",
-            "solution": "pfannkuchen = { milch: 3/4r, mehl: 1/2r, eier: 3 }\n\ndef rezept_umrechnen(rezept, von, auf)\n  rezept.transform_values { |menge| menge * Rational(auf, von) }\nend\n\nrezept_umrechnen(pfannkuchen, 4, 6)"
+            "hint": "Der Faktor ist <code>Rational(auf, von)</code>, nicht <code>auf / von</code>: 6 / 4 gäbe 1. <code>def rezept_umrechnen(rezept, von, auf)</code>, darin <code>rezept.transform_values { |menge| menge * Rational(auf, von) }</code>, dann <code>end</code>.",
+            "solution": "pfannkuchen = { milch: 3/4r, mehl: 1/2r, eier: 3 }\n\ndef rezept_umrechnen(rezept, von, auf)\n  rezept.transform_values { |menge| menge * Rational(auf, von) }\nend\n\nrezept_umrechnen(pfannkuchen, 4, 6)",
+            "feedback": [
+              {
+                "if": "rezept_umrechnen({ eier: 3 }, 4, 6) == { eier: 4 }",
+                "say": "Aus 3 Eiern für 4 Füchse wurden 4 für 6: <code>3 * 6 / 4</code> ist eine Division ganzer Zahlen, und Ruby verliert die Hälfte. Nimm stattdessen mit dem Bruch <code>Rational(auf, von)</code> mal."
+              },
+              {
+                "if": "rezept_umrechnen({ eier: 2, milch: 3/4r }, 4, 6) == { eier: 2, milch: 3/4r }",
+                "say": "Deine Methode gibt die Mengen unverändert zurück. Entweder ist der Faktor <code>auf / von</code>, und mit ganzen Zahlen ist 6 / 4 gleich 1, oder die Methode endet mit <code>each</code>, das den alten Hash zurückgibt. <code>transform_values</code> mit <code>Rational(auf, von)</code> baut den neuen."
+              },
+              {
+                "if": "rezept_umrechnen({ milch: 3/4r }, 4, 6)[:milch].is_a?(Float)",
+                "say": "Die Mengen kommen als Kommazahlen heraus, etwa <code>1.125</code>. Die Aufgabe will genaue Brüche: Nimm mit <code>Rational(auf, von)</code> mal, nicht mit einem Float."
+              },
+              {
+                "if": "rezept_umrechnen({ eier: 2 }, 4, 6) == { eier: 4/3r }",
+                "say": "Mehr Füchse, aber weniger Eier: Der Faktor steht auf dem Kopf. Von 4 Füchsen auf 6 ist er 6/4, also <code>Rational(auf, von)</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -14432,7 +14630,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Fractions and whole numbers</h2><p>In lesson {{nr:rechnen}}, <code>7 / 2</code> gave 3: dividing two whole numbers drops the remainder. That is no flaw – it is a tool. <code>/</code> says how many times, <code>%</code> what is left over, and <code>divmod</code> gives both at once; two variables on the left of the <code>=</code> take its answer apart. 135 minutes are 2 hours and 15 minutes, and 5 hours after 22 o'clock the clock says 3:</p>"
+            "html": "<h2>Fractions and whole numbers</h2><p>From lesson {{nr:rechnen}}: what does <code>7 / 2</code> give in Ruby? Add it as a line to the cell below and see. The cell turns 135 minutes into hours and minutes:</p>"
           },
           {
             "t": "c",
@@ -14440,15 +14638,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Two more whole-number tools come from school. The <strong>greatest common divisor</strong>, <code>gcd</code>, is the biggest number that divides both – divide the top and the bottom of a fraction by it, and the fraction is fully cancelled. The <strong>least common multiple</strong>, <code>lcm</code>, is the smallest number that both go into: if one bus leaves every 12 minutes and another every 18, both at 8:00, they next leave together at 8:36:</p>"
+            "html": "<p><code>7 / 2</code> gives 3: a whole number divided by a whole number stays whole, and <code>%</code> gives the remainder. <code>divmod</code> gives both at once, and the two names on the left take its pair apart: 2 h 15 min. The last line uses the remainder as a clock: 5 hours after 22 o'clock it is 3 o'clock.</p><p>Fractions have a whole-number tool too. To cancel 12/18, divide the top and the bottom by the biggest number that goes into both, the <strong>greatest common divisor</strong>:</p>"
           },
           {
             "t": "c",
-            "code": "g = 12.gcd(18)\np g\np [12 / g, 18 / g]      # 12/18 cancelled: 2/3\n12.lcm(18)              # minutes until both buses leave again"
+            "code": "g = 12.gcd(18)\np g\n[12 / g, 18 / g]      # 12/18 cancelled"
           },
           {
             "t": "h",
-            "html": "<p>But Ruby can also keep a fraction as a fraction: <code>Rational(3, 4)</code> is three quarters, and an <code>r</code> after a number is the short way to write one – <code>3/4r</code>. A <code>Rational</code> cancels itself and calculates exactly, the way you learned at school: a half plus a third is five sixths:</p>"
+            "html": "<p>6, so 12/18 is 2/3. Ruby can also keep a fraction as a fraction: <code>Rational(3, 4)</code> is three quarters, <code>3/4r</code> for short. Before you run the cell: what will a half plus a third give, <code>0.8333</code> or five sixths?</p>"
           },
           {
             "t": "c",
@@ -14456,7 +14654,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>(2/1)</code> is a fraction that happens to be whole. But why fractions at all, when there are decimals? Because a decimal like <code>0.1</code> is stored in binary – and in binary a tenth never ends, just as 1/3 never ends in decimal, so the computer has to round it. One tiny error is invisible, but add up ten tenths and it shows. Step through the cell with ⏯ and watch the two sums grow:</p>"
+            "html": "<p><code>(5/6)</code>: a <strong>Rational</strong> calculates exactly and cancels itself, as <code>Rational(12, 18)</code> did. <code>(2/1)</code> is a fraction that happens to be whole.</p><p>Why fractions, when there are decimals? The next cell adds <code>0.1</code> ten times and <code>1/10r</code> ten times. What will the last line say, <code>true</code> or <code>false</code>? Step through it with ⏯ and watch the two sums:</p>"
           },
           {
             "t": "c",
@@ -14464,37 +14662,55 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ten tenths make 0.9999999999999999 as floats, but exactly <code>(1/1)</code> as fractions. A fraction knows its parts, <code>numerator</code> (the top) and <code>denominator</code> (the bottom), and <code>to_f</code> turns it into a decimal. The other way round, <code>to_r</code> turns a decimal into a fraction – and shows what the computer really stored: <code>0.75</code> is exact (1/2 + 1/4), <code>0.1</code> is not. <code>rationalize</code> finds the simple fraction behind it:</p>"
+            "html": "<p><code>false</code>: the decimals add up to <code>0.9999999999999999</code>, the fractions to exactly <code>(1/1)</code>. The computer stores <code>0.1</code> in binary, and in binary a tenth never ends, as 1/3 never ends in decimal. So it rounds a little, every time. <code>to_r</code> shows the fraction it really stored, and <code>to_f</code> turns a fraction into a decimal. <code>numerator</code> and <code>denominator</code> are a fraction's top and bottom:</p>"
           },
           {
             "t": "c",
-            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\np 0.1.to_r\n0.1.rationalize"
+            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\n0.1.to_r"
           },
           {
             "t": "h",
-            "html": "<p>Sooner or later a result has to be a whole number. <code>round</code> rounds to the nearest one (a half goes up), <code>floor</code> always down, <code>ceil</code> always up – and <code>ceildiv</code> divides and rounds up, just right for “how many buses for 23 foxes, at 8 seats a bus?”. Given a negative number, <code>round</code> rounds to tens or hundreds, and <code>Integer.sqrt</code> is the whole-number square root:</p>"
+            "html": "<p><code>0.75</code> is exact, 1/2 + 1/4; the <code>0.1</code> in the computer is only close to a tenth.</p><p>Now a whole hash of amounts. <code>transform_values</code> runs a block on every value and keeps the keys. The cell halves a snack for two foxes. How many eggs do you expect in the first line?</p>"
           },
           {
             "t": "c",
-            "code": "p Rational(7, 2).round     # 3.5: a half goes up\np 3.7.floor\np 3.2.ceil\np 23.ceildiv(8)            # buses for 23 foxes\np 1234.round(-2)\nInteger.sqrt(50)           # 7, because 7 * 7 = 49"
+            "code": "snack = { eggs: 3, milk: 3/4r }       # for 2 foxes\np snack.transform_values { |amount| amount / 2 }\nsnack.transform_values { |amount| amount * Rational(1, 2) }"
           },
           {
             "t": "h",
-            "html": "<p>A rule of thumb: whole numbers with <code>/</code>, <code>%</code> and <code>divmod</code> for things that don't come in halves – minutes, buses, foxes; <code>Rational</code> when a fraction must stay exact; a Float for what is measured anyway. And for money there is BigDecimal, in lesson {{nr:bigdecimal}}.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-c-sqrt' target='_blank'>Integer.sqrt</a></div><div class='task'><strong>Task:</strong> Chunky's pancake recipe is for 4 foxes, but 6 are coming. Write <code>scale_recipe(recipe, from, to)</code>, which turns the amounts for <code>from</code> foxes into amounts for <code>to</code> foxes – exactly, as fractions, not as decimals: 3/4 litre of milk for 4 becomes 9/8 litre for 6.</div>"
+            "html": "<p>One egg: 3 / 2 is a whole-number division and drops the half. Multiplied by <code>Rational(1, 2)</code>, every amount stays exact: <code>(3/2)</code> eggs, <code>(3/8)</code> milk. A rule of thumb: whole numbers for what doesn't come in halves, such as minutes and foxes; <code>Rational</code> when a fraction must stay exact; a Float for what is measured anyway. Money gets BigDecimal, in lesson {{nr:bigdecimal}}.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-transform_values' target='_blank'>Hash#transform_values</a></div><div class='task'><strong>Task:</strong> The foxes' pancake recipe is for 4, but 6 are coming. Write <code>scale_recipe(recipe, from, to)</code>, which turns the amounts for <code>from</code> foxes into amounts for <code>to</code> foxes, as exact fractions. 3/4 litre of milk for 4 becomes 9/8 litre for 6, and 3 eggs become <code>(9/2)</code>.</div>"
           },
           {
             "t": "x",
             "code": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }   # for 4 foxes\n\n# def scale_recipe(recipe, from, to)\n#   ...   # every amount * to / from, as an exact fraction\n# end\n\n# scale_recipe(pancakes, 4, 6)\n",
             "hints": [
-              "The factor is <code>Rational(to, from)</code> – with whole numbers, <code>to / from</code> would be cut off. Multiply every amount by it; <code>transform_values</code> does that for every value of a hash and keeps the keys."
+              "Two steps: work out the factor from <code>to</code> and <code>from</code> as a fraction, as the snack cell did with <code>Rational(1, 2)</code>. Then multiply every amount by it with <code>transform_values</code>."
             ],
             "check": "scale_recipe({ milk: 3/4r, flour: 1/2r, eggs: 3 }, 4, 6) == { milk: 9/8r, flour: 3/4r, eggs: 9/2r } && scale_recipe({ sugar: 1/3r, eggs: 2 }, 3, 7) == { sugar: 7/9r, eggs: 14/3r } && scale_recipe({ salt: 1 }, 2, 1) == { salt: 1/2r } && scale_recipe({ milk: 3/4r, eggs: 3 }, 4, 6).values.all? { |v| v.is_a?(Rational) }",
-            "hint": "<code>def scale_recipe(recipe, from, to)</code>, inside <code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>, then <code>end</code>.",
-            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)"
+            "hint": "The factor is <code>Rational(to, from)</code>, not <code>to / from</code>: 6 / 4 would give 1. <code>def scale_recipe(recipe, from, to)</code>, inside <code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>, then <code>end</code>.",
+            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)",
+            "feedback": [
+              {
+                "if": "scale_recipe({ eggs: 3 }, 4, 6) == { eggs: 4 }",
+                "say": "3 eggs for 4 foxes came out as 4 for 6: <code>3 * 6 / 4</code> is a whole-number division, and Ruby drops the half. Multiply by the fraction <code>Rational(to, from)</code> instead."
+              },
+              {
+                "if": "scale_recipe({ eggs: 2, milk: 3/4r }, 4, 6) == { eggs: 2, milk: 3/4r }",
+                "say": "Your method gives the amounts back unchanged. Either the factor is <code>to / from</code>, and with whole numbers 6 / 4 is 1, or the method ends with <code>each</code>, which returns the old hash. <code>transform_values</code> with <code>Rational(to, from)</code> builds the new one."
+              },
+              {
+                "if": "scale_recipe({ milk: 3/4r }, 4, 6)[:milk].is_a?(Float)",
+                "say": "The amounts come out as decimals, such as <code>1.125</code>. The task wants exact fractions: multiply by <code>Rational(to, from)</code>, not by a Float."
+              },
+              {
+                "if": "scale_recipe({ eggs: 2 }, 4, 6) == { eggs: 4/3r }",
+                "say": "More foxes, but fewer eggs: the factor is upside down. From 4 foxes to 6 it is 6/4, <code>Rational(to, from)</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> Nobody measures out 9/8 litres – a cook reads <code>1 1/8</code>. Write <code>mixed_number(q)</code>, which writes a fraction as a <strong>mixed number</strong>: the whole part, a space, then the fraction that is left over. <code>mixed_number(9/8r)</code> is <code>\"1 1/8\"</code>, <code>mixed_number(3/4r)</code> just <code>\"3/4\"</code> and <code>mixed_number(4/2r)</code> just <code>\"2\"</code>.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> Nobody measures out 9/8 litres – a cook reads <code>1 1/8</code>. Write <code>mixed_number(q)</code>, which writes a fraction as a <strong>mixed number</strong>: the whole part, a space, then the fraction that is left over. <code>mixed_number(9/8r)</code> is <code>\"1 1/8\"</code>, <code>mixed_number(3/4r)</code> stays <code>\"3/4\"</code> and <code>mixed_number(4/2r)</code> is <code>\"2\"</code>.</div>"
           },
           {
             "t": "x",
@@ -14515,7 +14731,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>分数と整数の計算</h2><p>レッスン{{nr:rechnen}}では、<code>7 / 2</code>が3になりました。整数どうしのわり算は、余りを捨てるからです。これは欠点ではなく、道具です。<code>/</code>は何回分かを、<code>%</code>は余りを教えてくれます。<code>divmod</code>は両方をいっぺんに返し、<code>=</code>の左に変数を2つ書けば、その答えを分けて受け取れます。135分は2時間15分で、22時の5時間後に時計は3時を指します：</p>"
+            "html": "<h2>分数と整数の計算</h2><p>レッスン{{nr:rechnen}}を思い出してください。Rubyで<code>7 / 2</code>はいくつになるでしょう？下のセルに1行たして、たしかめてみましょう。このセルは135分を「何時間何分」に直します：</p>"
           },
           {
             "t": "c",
@@ -14523,15 +14739,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>学校で習う整数の道具が、あと2つあります。<strong>最大公約数</strong><code>gcd</code>は、両方を割り切るいちばん大きな数です。分数の分子と分母をこれで割れば、分数はすっかり約分されます。<strong>最小公倍数</strong><code>lcm</code>は、両方で割り切れるいちばん小さな数です。12分ごとに出るバスと18分ごとに出るバスが、どちらも8:00に出たら、次にいっしょに出るのは8:36です：</p>"
+            "html": "<p><code>7 / 2</code>は3です。整数を整数でわると整数になり、<code>%</code>が余りを返します。<code>divmod</code>は両方をいっぺんに返し、左の2つの名前がその組を受け取ります。答えは2 h 15 minです。最後の行は、余りを時計として使っています。22時の5時間後は3時です。</p><p>分数にも、整数の道具があります。12/18を約分するには、分子と分母を、両方を割り切るいちばん大きな数で割ります。これが<strong>最大公約数</strong>です：</p>"
           },
           {
             "t": "c",
-            "code": "g = 12.gcd(18)\np g\np [12 / g, 18 / g]      # 12/18を約分すると2/3\n12.lcm(18)              # 2台のバスがまたいっしょに出るまでの分"
+            "code": "g = 12.gcd(18)\np g\n[12 / g, 18 / g]      # 12/18を約分"
           },
           {
             "t": "h",
-            "html": "<p>でもRubyは、分数を分数のままにしておくこともできます。<code>Rational(3, 4)</code>は4分の3で、数のあとに<code>r</code>をつけると短く書けます。<code>3/4r</code>です。<code>Rational</code>は自分で約分し、学校で習ったとおり正確に計算します。2分の1と3分の1をたすと6分の5です：</p>"
+            "html": "<p>6なので、12/18は2/3です。Rubyは分数を分数のまま持つこともできます。<code>Rational(3, 4)</code>は4分の3で、短く<code>3/4r</code>とも書けます。実行する前に考えてみてください。2分の1と3分の1をたすと、<code>0.8333</code>でしょうか、それとも6分の5でしょうか？</p>"
           },
           {
             "t": "c",
@@ -14539,7 +14755,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>(2/1)</code>は、たまたま整数になった分数です。でも小数があるのに、なぜ分数を使うのでしょうか？<code>0.1</code>のような小数は、2進数で保存されるからです。10進数で1/3が終わらないのと同じように、2進数では10分の1が終わりません。そのためコンピューターは丸めます。小さな誤差1つは目に見えませんが、10分の1を10回たすと見えてきます。⏯でセルを1ステップずつ実行して、2つの合計がふえていくのを見てみましょう：</p>"
+            "html": "<p><code>(5/6)</code>です。<strong>Rational</strong>は正確に計算し、<code>Rational(12, 18)</code>のように自分で約分します。<code>(2/1)</code>は、たまたま整数になった分数です。</p><p>小数があるのに、なぜ分数を使うのでしょう？次のセルは<code>0.1</code>を10回、<code>1/10r</code>を10回たします。最後の行は<code>true</code>と<code>false</code>のどちらになると思いますか？⏯で1ステップずつ実行して、2つの合計を見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -14547,33 +14763,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>10分の1を10個たすと、Floatでは0.9999999999999999ですが、分数ではちょうど<code>(1/1)</code>です。分数は自分の部品を知っています。<code>numerator</code>（分子）と<code>denominator</code>（分母）です。<code>to_f</code>で小数にもできます。反対に<code>to_r</code>は小数を分数にして、コンピューターが本当は何を保存したかを見せてくれます。<code>0.75</code>は正確（1/2 + 1/4）ですが、<code>0.1</code>はちがいます。<code>rationalize</code>は、その裏にあるかんたんな分数を見つけます：</p>"
+            "html": "<p><code>false</code>です。小数の合計は<code>0.9999999999999999</code>、分数の合計はちょうど<code>(1/1)</code>です。コンピューターは<code>0.1</code>を2進数で保存します。10進数で1/3が終わらないように、2進数では10分の1が終わりません。そのため、毎回少しだけ丸めます。<code>to_r</code>は本当に保存された分数を見せ、<code>to_f</code>は分数を小数にします。<code>numerator</code>と<code>denominator</code>は分子と分母です：</p>"
           },
           {
             "t": "c",
-            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\np 0.1.to_r\n0.1.rationalize"
+            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\n0.1.to_r"
           },
           {
             "t": "h",
-            "html": "<p>いつかは結果を整数にしなければなりません。<code>round</code>はいちばん近い整数に（ちょうど半分なら上に）、<code>floor</code>はいつも下に、<code>ceil</code>はいつも上に丸めます。<code>ceildiv</code>はわり算をして切り上げます。「キツネが23匹で、バス1台に8席なら、バスは何台？」にぴったりです。負の数をわたすと<code>round</code>は十の位や百の位で丸め、<code>Integer.sqrt</code>は整数の平方根を返します：</p>"
+            "html": "<p><code>0.75</code>は1/2 + 1/4なので正確です。コンピューターの中の<code>0.1</code>は、10分の1に近いだけです。</p><p>次は、ハッシュに入った分量をまとめて計算します。<code>transform_values</code>は、キーはそのままで、値のひとつひとつにブロックを実行します。このセルは、キツネ2匹ぶんのおやつを半分にします。1行目の卵はいくつになると思いますか？</p>"
           },
           {
             "t": "c",
-            "code": "p Rational(7, 2).round     # 3.5：半分は上へ\np 3.7.floor\np 3.2.ceil\np 23.ceildiv(8)            # キツネ23匹に必要なバス\np 1234.round(-2)\nInteger.sqrt(50)           # 7 * 7 = 49 だから7"
+            "code": "snack = { eggs: 3, milk: 3/4r }       # キツネ2匹ぶん\np snack.transform_values { |amount| amount / 2 }\nsnack.transform_values { |amount| amount * Rational(1, 2) }"
           },
           {
             "t": "h",
-            "html": "<p>目安はこうです。半分に分けられないもの、たとえば分やバスやキツネには、整数と<code>/</code>、<code>%</code>、<code>divmod</code>を使います。分数を正確なままにしたいときは<code>Rational</code>、どうせ測った値ならFloatです。そしてお金のためには、レッスン{{nr:bigdecimal}}のBigDecimalがあります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/divmod.html' target='_blank'>Integer#divmod</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/gcd.html' target='_blank'>Integer#gcd</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Rational.html' target='_blank'>Rational</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/s/sqrt.html' target='_blank'>Integer.sqrt</a></div><div class='task'><strong>課題：</strong>Chunkyのパンケーキのレシピは4匹ぶんですが、6匹来ます。<code>from</code>匹ぶんの分量を<code>to</code>匹ぶんに直す<code>scale_recipe(recipe, from, to)</code>を書きましょう。小数ではなく分数で、正確に計算します。4匹ぶんの牛乳3/4リットルは、6匹ぶんなら9/8リットルです。</div>"
+            "html": "<p>卵は1個です。3 / 2は整数のわり算なので、半分が捨てられます。<code>Rational(1, 2)</code>をかければ、どの分量も正確なままです。卵は<code>(3/2)</code>個、牛乳は<code>(3/8)</code>です。目安はこうです。分やキツネのように半分に分けられないものには整数、分数を正確なままにしたいときは<code>Rational</code>、どうせ測った値ならFloatを使います。お金にはBigDecimalがあり、レッスン{{nr:bigdecimal}}で出てきます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/divmod.html' target='_blank'>Integer#divmod</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/gcd.html' target='_blank'>Integer#gcd</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Rational.html' target='_blank'>Rational</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Hash/i/transform_values.html' target='_blank'>Hash#transform_values</a></div><div class='task'><strong>課題：</strong>キツネたちのパンケーキのレシピは4匹ぶんですが、6匹来ます。<code>from</code>匹ぶんの分量を<code>to</code>匹ぶんに直す<code>scale_recipe(recipe, from, to)</code>を書きましょう。答えは正確な分数にします。4匹ぶんの牛乳3/4リットルは6匹ぶんで9/8リットルに、卵3個は<code>(9/2)</code>個になります。</div>"
           },
           {
             "t": "x",
             "code": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }   # キツネ4匹ぶん\n\n# def scale_recipe(recipe, from, to)\n#   ...   # どの分量も * to / from、正確な分数で\n# end\n\n# scale_recipe(pancakes, 4, 6)\n",
             "hints": [
-              "倍率は<code>Rational(to, from)</code>だよ。整数のままだと、<code>to / from</code>は切り捨てられちゃう。分量を全部それでかけよう。<code>transform_values</code>は、ハッシュのキーはそのままで、値をひとつずつ変えてくれるよ。"
+              "2つのステップだよ。まず<code>to</code>と<code>from</code>から倍率を分数で作ろう。おやつのセルの<code>Rational(1, 2)</code>と同じだね。それから<code>transform_values</code>で、分量を全部その倍率でかけよう。"
             ],
             "check": "scale_recipe({ milk: 3/4r, flour: 1/2r, eggs: 3 }, 4, 6) == { milk: 9/8r, flour: 3/4r, eggs: 9/2r } && scale_recipe({ sugar: 1/3r, eggs: 2 }, 3, 7) == { sugar: 7/9r, eggs: 14/3r } && scale_recipe({ salt: 1 }, 2, 1) == { salt: 1/2r } && scale_recipe({ milk: 3/4r, eggs: 3 }, 4, 6).values.all? { |v| v.is_a?(Rational) }",
-            "hint": "<code>def scale_recipe(recipe, from, to)</code>、中に<code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>、それから<code>end</code>だよ。",
-            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)"
+            "hint": "倍率は<code>Rational(to, from)</code>だよ。<code>to / from</code>だと、6 / 4は1になっちゃう。<code>def scale_recipe(recipe, from, to)</code>、中に<code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>、それから<code>end</code>だよ。",
+            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)",
+            "feedback": [
+              {
+                "if": "scale_recipe({ eggs: 3 }, 4, 6) == { eggs: 4 }",
+                "say": "キツネ4匹ぶんの卵3個が、6匹ぶんで4個になったよ。<code>3 * 6 / 4</code>は整数のわり算だから、半分が捨てられちゃうんだ。かわりに分数<code>Rational(to, from)</code>をかけよう。"
+              },
+              {
+                "if": "scale_recipe({ eggs: 2, milk: 3/4r }, 4, 6) == { eggs: 2, milk: 3/4r }",
+                "say": "分量が変わらないまま返ってきてるよ。倍率が<code>to / from</code>だと、整数では6 / 4が1になっちゃう。それとも、メソッドが<code>each</code>で終わっていて、もとのハッシュを返しているのかな。<code>transform_values</code>と<code>Rational(to, from)</code>で新しいハッシュを作ろう。"
+              },
+              {
+                "if": "scale_recipe({ milk: 3/4r }, 4, 6)[:milk].is_a?(Float)",
+                "say": "分量が<code>1.125</code>のような小数になってるよ。課題は正確な分数だから、Floatではなく<code>Rational(to, from)</code>をかけよう。"
+              },
+              {
+                "if": "scale_recipe({ eggs: 2 }, 4, 6) == { eggs: 4/3r }",
+                "say": "キツネがふえたのに、卵がへってるよ。倍率が逆さまなんだ。4匹から6匹なら6/4、つまり<code>Rational(to, from)</code>だよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -14598,7 +14832,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Fractions et nombres entiers</h2><p>Dans la leçon {{nr:rechnen}}, <code>7 / 2</code> donnait 3 : diviser deux nombres entiers laisse tomber le reste. Ce n’est pas un défaut – c’est un outil. <code>/</code> dit combien de fois, <code>%</code> ce qui reste, et <code>divmod</code> donne les deux à la fois ; deux variables à gauche du <code>=</code> se partagent sa réponse. 135 minutes, ce sont 2 heures et 15 minutes, et 5 heures après 22 h, l’horloge indique 3 h :</p>"
+            "html": "<h2>Fractions et nombres entiers</h2><p>Un souvenir de la leçon {{nr:rechnen}} : que donne <code>7 / 2</code> en Ruby ? Ajoutez la ligne à la cellule ci-dessous et vérifiez. La cellule convertit 135 minutes en heures et minutes :</p>"
           },
           {
             "t": "c",
@@ -14606,15 +14840,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux autres outils pour les nombres entiers viennent de l’école. Le <strong>plus grand commun diviseur</strong>, <code>gcd</code>, est le plus grand nombre qui divise les deux – divisez le haut et le bas d’une fraction par lui, et la fraction est entièrement simplifiée. Le <strong>plus petit commun multiple</strong>, <code>lcm</code>, est le plus petit nombre dans lequel les deux vont : si un bus part toutes les 12 minutes et un autre toutes les 18, tous deux à 8 h 00, ils repartent ensemble à 8 h 36 :</p>"
+            "html": "<p><code>7 / 2</code> donne 3 : un entier divisé par un entier reste entier, et <code>%</code> donne le reste. <code>divmod</code> donne les deux d’un coup, et les deux noms à gauche se partagent la paire : 2 h 15 min. La dernière ligne se sert du reste comme d’une horloge : 5 heures après 22 h, il est 3 h.</p><p>Les fractions ont elles aussi leur outil chez les entiers. Pour simplifier 12/18, divisez le haut et le bas par le plus grand nombre qui divise les deux, le <strong>plus grand commun diviseur</strong> :</p>"
           },
           {
             "t": "c",
-            "code": "g = 12.gcd(18)\np g\np [12 / g, 18 / g]      # 12/18 simplifié : 2/3\n12.lcm(18)              # minutes avant que les deux bus repartent ensemble"
+            "code": "g = 12.gcd(18)\np g\n[12 / g, 18 / g]      # 12/18 simplifiée"
           },
           {
             "t": "h",
-            "html": "<p>Mais Ruby sait aussi garder une fraction sous forme de fraction : <code>Rational(3, 4)</code>, ce sont trois quarts, et un <code>r</code> après un nombre est la manière courte d’en écrire une – <code>3/4r</code>. Un <code>Rational</code> se simplifie tout seul et calcule exactement, comme vous l’avez appris à l’école : un demi plus un tiers font cinq sixièmes :</p>"
+            "html": "<p>6, donc 12/18 vaut 2/3. Ruby sait aussi garder une fraction telle quelle : <code>Rational(3, 4)</code> vaut trois quarts, en abrégé <code>3/4r</code>. Avant d’exécuter la cellule : un demi plus un tiers, cela donne <code>0.8333</code> ou cinq sixièmes ?</p>"
           },
           {
             "t": "c",
@@ -14622,7 +14856,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>(2/1)</code> est une fraction qui se trouve être entière. Mais pourquoi des fractions, alors qu’il y a les nombres décimaux ? Parce qu’un nombre décimal comme <code>0.1</code> est stocké en binaire – et en binaire, un dixième ne s’arrête jamais, tout comme 1/3 ne s’arrête jamais en décimal ; l’ordinateur doit donc l’arrondir. Une minuscule erreur est invisible, mais additionnez dix dixièmes et elle apparaît. Parcourez la cellule pas à pas avec ⏯ et regardez les deux sommes grandir :</p>"
+            "html": "<p><code>(5/6)</code> : un <strong>Rational</strong> calcule exactement et se simplifie tout seul, comme <code>Rational(12, 18)</code>. <code>(2/1)</code> est une fraction qui tombe juste.</p><p>Pourquoi des fractions, puisqu’il y a les nombres décimaux ? La cellule suivante additionne dix fois <code>0.1</code> et dix fois <code>1/10r</code>. Que va dire la dernière ligne, <code>true</code> ou <code>false</code> ? Parcourez-la avec ⏯ et observez les deux sommes :</p>"
           },
           {
             "t": "c",
@@ -14630,37 +14864,55 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dix dixièmes font 0.9999999999999999 en floats, mais exactement <code>(1/1)</code> en fractions. Une fraction connaît ses parties, <code>numerator</code> (le numérateur, en haut) et <code>denominator</code> (le dénominateur, en bas), et <code>to_f</code> la transforme en nombre décimal. Dans l’autre sens, <code>to_r</code> transforme un nombre décimal en fraction – et montre ce que l’ordinateur a vraiment stocké : <code>0.75</code> est exact (1/2 + 1/4), <code>0.1</code> ne l’est pas. <code>rationalize</code> trouve la fraction simple qui se cache derrière :</p>"
+            "html": "<p><code>false</code> : les décimaux donnent <code>0.9999999999999999</code>, les fractions exactement <code>(1/1)</code>. L’ordinateur stocke <code>0.1</code> en binaire, et en binaire un dixième ne s’arrête jamais, comme 1/3 en décimal. Il arrondit donc un peu, à chaque fois. <code>to_r</code> montre la fraction réellement stockée, et <code>to_f</code> transforme une fraction en nombre décimal. <code>numerator</code> et <code>denominator</code> sont le numérateur et le dénominateur :</p>"
           },
           {
             "t": "c",
-            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\np 0.1.to_r\n0.1.rationalize"
+            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\n0.1.to_r"
           },
           {
             "t": "h",
-            "html": "<p>Tôt ou tard, un résultat doit être un nombre entier. <code>round</code> arrondit au plus proche (une moitié va vers le haut), <code>floor</code> toujours vers le bas, <code>ceil</code> toujours vers le haut – et <code>ceildiv</code> divise et arrondit vers le haut, parfait pour « combien de bus pour 23 renards, à 8 places par bus ? ». Avec un nombre négatif, <code>round</code> arrondit aux dizaines ou aux centaines, et <code>Integer.sqrt</code> est la racine carrée entière :</p>"
+            "html": "<p><code>0.75</code> est exact, 1/2 + 1/4 ; le <code>0.1</code> de l’ordinateur n’est que proche d’un dixième.</p><p>Passons à tout un hash de quantités. <code>transform_values</code> applique un bloc à chaque valeur et garde les clés. La cellule divise par deux un en-cas pour deux renards. Combien d’œufs attendez-vous à la première ligne ?</p>"
           },
           {
             "t": "c",
-            "code": "p Rational(7, 2).round     # 3,5 : une moitié va vers le haut\np 3.7.floor\np 3.2.ceil\np 23.ceildiv(8)            # bus pour 23 renards\np 1234.round(-2)\nInteger.sqrt(50)           # 7, car 7 * 7 = 49"
+            "code": "snack = { eggs: 3, milk: 3/4r }       # pour 2 renards\np snack.transform_values { |amount| amount / 2 }\nsnack.transform_values { |amount| amount * Rational(1, 2) }"
           },
           {
             "t": "h",
-            "html": "<p>Une règle pratique : des nombres entiers avec <code>/</code>, <code>%</code> et <code>divmod</code> pour ce qui ne se coupe pas en deux – minutes, bus, renards ; <code>Rational</code> quand une fraction doit rester exacte ; un Float pour ce qui est mesuré de toute façon. Et pour l’argent, il y a BigDecimal, dans la leçon {{nr:bigdecimal}}.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-c-sqrt' target='_blank'>Integer.sqrt</a></div><div class='task'><strong>Exercice :</strong> La recette de pancakes de Chunky est prévue pour 4 renards, mais 6 vont venir. Écrivez <code>scale_recipe(recipe, from, to)</code>, qui transforme les quantités pour <code>from</code> renards en quantités pour <code>to</code> renards – exactement, en fractions, pas en nombres décimaux : 3/4 de litre de lait pour 4 devient 9/8 de litre pour 6.</div>"
+            "html": "<p>Un seul : 3 / 2 est une division entière, et la moitié se perd. Multipliée par <code>Rational(1, 2)</code>, chaque quantité reste exacte : <code>(3/2)</code> œufs, <code>(3/8)</code> de lait. Une règle pratique : des entiers pour ce qui ne se coupe pas en deux, comme les minutes ou les renards ; <code>Rational</code> quand une fraction doit rester exacte ; un Float pour ce qui est mesuré de toute façon. Pour l’argent, il y a BigDecimal, dans la leçon {{nr:bigdecimal}}.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-transform_values' target='_blank'>Hash#transform_values</a></div><div class='task'><strong>Exercice :</strong> La recette de pancakes des renards est prévue pour 4, mais 6 vont venir. Écrivez <code>scale_recipe(recipe, from, to)</code>, qui convertit les quantités pour <code>from</code> renards en quantités pour <code>to</code> renards, en fractions exactes. 3/4 de litre de lait pour 4 deviennent 9/8 de litre pour 6, et 3 œufs deviennent <code>(9/2)</code>.</div>"
           },
           {
             "t": "x",
             "code": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }   # pour 4 renards\n\n# def scale_recipe(recipe, from, to)\n#   ...   # chaque quantité * to / from, en fraction exacte\n# end\n\n# scale_recipe(pancakes, 4, 6)\n",
             "hints": [
-              "Le facteur est <code>Rational(to, from)</code> – avec des nombres entiers, <code>to / from</code> serait tronqué. Multipliez chaque quantité par ce facteur ; <code>transform_values</code> le fait pour chaque valeur d’un hash et garde les clés."
+              "Deux étapes : calculez le facteur à partir de <code>to</code> et <code>from</code>, sous forme de fraction, comme la cellule de l’en-cas avec <code>Rational(1, 2)</code>. Puis multipliez chaque quantité par ce facteur avec <code>transform_values</code>."
             ],
             "check": "scale_recipe({ milk: 3/4r, flour: 1/2r, eggs: 3 }, 4, 6) == { milk: 9/8r, flour: 3/4r, eggs: 9/2r } && scale_recipe({ sugar: 1/3r, eggs: 2 }, 3, 7) == { sugar: 7/9r, eggs: 14/3r } && scale_recipe({ salt: 1 }, 2, 1) == { salt: 1/2r } && scale_recipe({ milk: 3/4r, eggs: 3 }, 4, 6).values.all? { |v| v.is_a?(Rational) }",
-            "hint": "<code>def scale_recipe(recipe, from, to)</code>, dedans <code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>, puis <code>end</code>.",
-            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)"
+            "hint": "Le facteur est <code>Rational(to, from)</code>, pas <code>to / from</code> : 6 / 4 donnerait 1. <code>def scale_recipe(recipe, from, to)</code>, dedans <code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>, puis <code>end</code>.",
+            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)",
+            "feedback": [
+              {
+                "if": "scale_recipe({ eggs: 3 }, 4, 6) == { eggs: 4 }",
+                "say": "3 œufs pour 4 renards sont devenus 4 pour 6 : <code>3 * 6 / 4</code> est une division entière, et Ruby perd la moitié. Multipliez plutôt par la fraction <code>Rational(to, from)</code>."
+              },
+              {
+                "if": "scale_recipe({ eggs: 2, milk: 3/4r }, 4, 6) == { eggs: 2, milk: 3/4r }",
+                "say": "Votre méthode renvoie les quantités sans les changer. Soit le facteur est <code>to / from</code>, et avec des entiers 6 / 4 vaut 1, soit la méthode se termine par <code>each</code>, qui renvoie l’ancien hash. <code>transform_values</code> avec <code>Rational(to, from)</code> construit le nouveau."
+              },
+              {
+                "if": "scale_recipe({ milk: 3/4r }, 4, 6)[:milk].is_a?(Float)",
+                "say": "Les quantités sortent en nombres décimaux, comme <code>1.125</code>. L’exercice demande des fractions exactes : multipliez par <code>Rational(to, from)</code>, pas par un Float."
+              },
+              {
+                "if": "scale_recipe({ eggs: 2 }, 4, 6) == { eggs: 4/3r }",
+                "say": "Plus de renards, mais moins d’œufs : le facteur est à l’envers. De 4 renards à 6, il vaut 6/4, soit <code>Rational(to, from)</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus :</strong> Personne ne mesure 9/8 de litre – un cuisinier lit <code>1 1/8</code>. Écrivez <code>mixed_number(q)</code>, qui écrit une fraction sous forme de <strong>nombre mixte</strong> : la partie entière, une espace, puis la fraction qui reste. <code>mixed_number(9/8r)</code> donne <code>\"1 1/8\"</code>, <code>mixed_number(3/4r)</code> simplement <code>\"3/4\"</code> et <code>mixed_number(4/2r)</code> simplement <code>\"2\"</code>.</div>"
+            "html": "<div class='task bonus'><strong>Bonus :</strong> Personne ne mesure 9/8 de litre – un cuisinier lit <code>1 1/8</code>. Écrivez <code>mixed_number(q)</code>, qui écrit une fraction sous forme de <strong>nombre mixte</strong> : la partie entière, une espace, puis la fraction qui reste. <code>mixed_number(9/8r)</code> donne <code>\"1 1/8\"</code>, <code>mixed_number(3/4r)</code> reste <code>\"3/4\"</code> et <code>mixed_number(4/2r)</code> donne <code>\"2\"</code>.</div>"
           },
           {
             "t": "x",
@@ -14681,7 +14933,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Frazioni e numeri interi</h2><p>Nella lezione {{nr:rechnen}} <code>7 / 2</code> dava 3: dividendo due numeri interi il resto si perde. Non è un difetto, è uno strumento. <code>/</code> dice quante volte, <code>%</code> che cosa avanza, e <code>divmod</code> dà le due cose insieme; due variabili a sinistra dell'<code>=</code> si dividono la sua risposta. 135 minuti sono 2 ore e 15 minuti, e 5 ore dopo le 22 l'orologio segna le 3:</p>"
+            "html": "<h2>Frazioni e numeri interi</h2><p>Dalla lezione {{nr:rechnen}}: quanto fa <code>7 / 2</code> in Ruby? Aggiungilo come riga nella cella qui sotto e verifica. La cella trasforma 135 minuti in ore e minuti:</p>"
           },
           {
             "t": "c",
@@ -14689,15 +14941,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Altri due strumenti per i numeri interi vengono dalla scuola. Il <strong>massimo comun divisore</strong>, <code>gcd</code>, è il numero più grande che li divide entrambi: dividi per lui il numeratore e il denominatore di una frazione, e la frazione è ridotta ai minimi termini. Il <strong>minimo comune multiplo</strong>, <code>lcm</code>, è il numero più piccolo in cui entrano tutti e due: se un autobus parte ogni 12 minuti e un altro ogni 18, entrambi alle 8:00, ripartono insieme alle 8:36:</p>"
+            "html": "<p><code>7 / 2</code> fa 3: un intero diviso un intero resta intero, e <code>%</code> dà il resto. <code>divmod</code> dà le due cose insieme, e i due nomi a sinistra si dividono la coppia: 2 h 15 min. L'ultima riga usa il resto come un orologio: 5 ore dopo le 22 sono le 3.</p><p>Anche le frazioni hanno il loro strumento tra gli interi. Per semplificare 12/18 dividi sopra e sotto per il numero più grande che sta in tutti e due, il <strong>massimo comun divisore</strong>:</p>"
           },
           {
             "t": "c",
-            "code": "g = 12.gcd(18)\np g\np [12 / g, 18 / g]      # 12/18 semplificato: 2/3\n12.lcm(18)              # minuti finché i due autobus ripartono insieme"
+            "code": "g = 12.gcd(18)\np g\n[12 / g, 18 / g]      # 12/18 semplificata"
           },
           {
             "t": "h",
-            "html": "<p>Ma Ruby sa anche tenere una frazione come frazione: <code>Rational(3, 4)</code> sono tre quarti, e una <code>r</code> dopo un numero è il modo breve per scriverne una: <code>3/4r</code>. Un <code>Rational</code> si semplifica da solo e calcola in modo esatto, come hai imparato a scuola: un mezzo più un terzo fa cinque sesti:</p>"
+            "html": "<p>6, quindi 12/18 è 2/3. Ruby sa anche tenere una frazione come frazione: <code>Rational(3, 4)</code> è tre quarti, in breve <code>3/4r</code>. Prima di eseguire la cella: un mezzo più un terzo fa <code>0.8333</code> o cinque sesti?</p>"
           },
           {
             "t": "c",
@@ -14705,7 +14957,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>(2/1)</code> è una frazione che per caso è intera. Ma perché le frazioni, quando ci sono i numeri decimali? Perché un decimale come <code>0.1</code> viene salvato in binario, e in binario un decimo non finisce mai, proprio come 1/3 non finisce mai in decimale: quindi il computer deve arrotondarlo. Un errore minuscolo non si vede, ma somma dieci decimi e salta fuori. Segui la cella con ⏯ e guarda crescere le due somme:</p>"
+            "html": "<p><code>(5/6)</code>: un <strong>Rational</strong> calcola in modo esatto e si semplifica da solo, come <code>Rational(12, 18)</code>. <code>(2/1)</code> è una frazione che per caso è intera.</p><p>Perché le frazioni, se ci sono i decimali? La cella seguente somma dieci volte <code>0.1</code> e dieci volte <code>1/10r</code>. Che cosa dirà l'ultima riga, <code>true</code> o <code>false</code>? Eseguila passo passo con ⏯ e guarda le due somme:</p>"
           },
           {
             "t": "c",
@@ -14713,33 +14965,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dieci decimi fanno 0.9999999999999999 come float, ma esattamente <code>(1/1)</code> come frazioni. Una frazione conosce le sue parti, <code>numerator</code> (il numeratore, sopra) e <code>denominator</code> (il denominatore, sotto), e <code>to_f</code> la trasforma in un decimale. Al contrario, <code>to_r</code> trasforma un decimale in una frazione e mostra che cosa ha salvato davvero il computer: <code>0.75</code> è esatto (1/2 + 1/4), <code>0.1</code> no. <code>rationalize</code> trova la frazione semplice che ci sta dietro:</p>"
+            "html": "<p><code>false</code>: i decimali fanno <code>0.9999999999999999</code>, le frazioni esattamente <code>(1/1)</code>. Il computer salva <code>0.1</code> in binario, e in binario un decimo non finisce mai, come 1/3 in decimale. Così arrotonda, un poco, ogni volta. <code>to_r</code> mostra la frazione salvata davvero, e <code>to_f</code> trasforma una frazione in un decimale. <code>numerator</code> e <code>denominator</code> sono numeratore e denominatore:</p>"
           },
           {
             "t": "c",
-            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\np 0.1.to_r\n0.1.rationalize"
+            "code": "q = Rational(9, 8)\np [q.numerator, q.denominator]\np q.to_f\np 0.75.to_r\n0.1.to_r"
           },
           {
             "t": "h",
-            "html": "<p>Prima o poi un risultato deve essere un numero intero. <code>round</code> arrotonda al più vicino (una metà va in su), <code>floor</code> sempre in giù, <code>ceil</code> sempre in su, e <code>ceildiv</code> divide e arrotonda in su, perfetto per “quanti autobus per 23 volpi, con 8 posti per autobus?”. Con un numero negativo <code>round</code> arrotonda alle decine o alle centinaia, e <code>Integer.sqrt</code> è la radice quadrata intera:</p>"
+            "html": "<p><code>0.75</code> è esatto, 1/2 + 1/4; lo <code>0.1</code> nel computer è solo vicino a un decimo.</p><p>Ora un intero hash di quantità. <code>transform_values</code> esegue un blocco su ogni valore e tiene le chiavi. La cella dimezza uno spuntino per due volpi. Quante uova ti aspetti nella prima riga?</p>"
           },
           {
             "t": "c",
-            "code": "p Rational(7, 2).round     # 3,5: una metà va in su\np 3.7.floor\np 3.2.ceil\np 23.ceildiv(8)            # autobus per 23 volpi\np 1234.round(-2)\nInteger.sqrt(50)           # 7, perché 7 * 7 = 49"
+            "code": "snack = { eggs: 3, milk: 3/4r }       # per 2 volpi\np snack.transform_values { |amount| amount / 2 }\nsnack.transform_values { |amount| amount * Rational(1, 2) }"
           },
           {
             "t": "h",
-            "html": "<p>Una regola pratica: numeri interi con <code>/</code>, <code>%</code> e <code>divmod</code> per le cose che non vengono a metà (minuti, autobus, volpi); <code>Rational</code> quando una frazione deve restare esatta; un Float per ciò che comunque si misura. E per i soldi c'è BigDecimal, nella lezione {{nr:bigdecimal}}.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-c-sqrt' target='_blank'>Integer.sqrt</a></div><div class='task'><strong>Esercizio:</strong> La ricetta dei pancake di Chunky è per 4 volpi, ma ne arrivano 6. Scrivi <code>scale_recipe(recipe, from, to)</code>, che trasforma le quantità per <code>from</code> volpi in quantità per <code>to</code> volpi, in modo esatto, come frazioni e non come decimali: 3/4 di litro di latte per 4 diventano 9/8 di litro per 6.</div>"
+            "html": "<p>Un uovo solo: 3 / 2 è una divisione tra interi e perde la metà. Moltiplicata per <code>Rational(1, 2)</code>, ogni quantità resta esatta: <code>(3/2)</code> uova, <code>(3/8)</code> di latte. Una regola pratica: interi per le cose che non vengono a metà, come minuti e volpi; <code>Rational</code> quando una frazione deve restare esatta; un Float per ciò che comunque si misura. Per i soldi c'è BigDecimal, nella lezione {{nr:bigdecimal}}.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-divmod' target='_blank'>Integer#divmod</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-gcd' target='_blank'>Integer#gcd</a> · <a href='https://docs.ruby-lang.org/en/4.0/Rational.html' target='_blank'>Rational</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-transform_values' target='_blank'>Hash#transform_values</a></div><div class='task'><strong>Esercizio:</strong> La ricetta dei pancake delle volpi è per 4, ma ne arrivano 6. Scrivi <code>scale_recipe(recipe, from, to)</code>, che trasforma le quantità per <code>from</code> volpi in quantità per <code>to</code> volpi, come frazioni esatte. 3/4 di litro di latte per 4 diventano 9/8 di litro per 6, e 3 uova diventano <code>(9/2)</code>.</div>"
           },
           {
             "t": "x",
             "code": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }   # per 4 volpi\n\n# def scale_recipe(recipe, from, to)\n#   ...   # ogni quantità * to / from, come frazione esatta\n# end\n\n# scale_recipe(pancakes, 4, 6)\n",
             "hints": [
-              "Il fattore è <code>Rational(to, from)</code>: con i numeri interi <code>to / from</code> verrebbe troncato. Moltiplica ogni quantità per il fattore; <code>transform_values</code> lo fa per ogni valore di un hash e tiene le chiavi."
+              "Due passi: ricava da <code>to</code> e <code>from</code> il fattore come frazione, come la cella dello spuntino con <code>Rational(1, 2)</code>. Poi moltiplica ogni quantità per il fattore con <code>transform_values</code>."
             ],
             "check": "scale_recipe({ milk: 3/4r, flour: 1/2r, eggs: 3 }, 4, 6) == { milk: 9/8r, flour: 3/4r, eggs: 9/2r } && scale_recipe({ sugar: 1/3r, eggs: 2 }, 3, 7) == { sugar: 7/9r, eggs: 14/3r } && scale_recipe({ salt: 1 }, 2, 1) == { salt: 1/2r } && scale_recipe({ milk: 3/4r, eggs: 3 }, 4, 6).values.all? { |v| v.is_a?(Rational) }",
-            "hint": "<code>def scale_recipe(recipe, from, to)</code>, dentro <code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>, poi <code>end</code>.",
-            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)"
+            "hint": "Il fattore è <code>Rational(to, from)</code>, non <code>to / from</code>: 6 / 4 darebbe 1. <code>def scale_recipe(recipe, from, to)</code>, dentro <code>recipe.transform_values { |amount| amount * Rational(to, from) }</code>, poi <code>end</code>.",
+            "solution": "pancakes = { milk: 3/4r, flour: 1/2r, eggs: 3 }\n\ndef scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(to, from) }\nend\n\nscale_recipe(pancakes, 4, 6)",
+            "feedback": [
+              {
+                "if": "scale_recipe({ eggs: 3 }, 4, 6) == { eggs: 4 }",
+                "say": "3 uova per 4 volpi sono diventate 4 per 6: <code>3 * 6 / 4</code> è una divisione tra interi, e Ruby perde la metà. Moltiplica invece per la frazione <code>Rational(to, from)</code>."
+              },
+              {
+                "if": "scale_recipe({ eggs: 2, milk: 3/4r }, 4, 6) == { eggs: 2, milk: 3/4r }",
+                "say": "Il tuo metodo restituisce le quantità senza cambiarle. O il fattore è <code>to / from</code>, e tra interi 6 / 4 fa 1, oppure il metodo finisce con <code>each</code>, che restituisce il vecchio hash. <code>transform_values</code> con <code>Rational(to, from)</code> costruisce quello nuovo."
+              },
+              {
+                "if": "scale_recipe({ milk: 3/4r }, 4, 6)[:milk].is_a?(Float)",
+                "say": "Le quantità escono come decimali, per esempio <code>1.125</code>. L'esercizio vuole frazioni esatte: moltiplica per <code>Rational(to, from)</code>, non per un Float."
+              },
+              {
+                "if": "scale_recipe({ eggs: 2 }, 4, 6) == { eggs: 4/3r }",
+                "say": "Più volpi, ma meno uova: il fattore è capovolto. Da 4 volpi a 6 è 6/4, cioè <code>Rational(to, from)</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -14766,7 +15036,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Fehlermeldungen lesen</h2><p>Fehler gehören zum Programmieren wie Kleckse zum Malen – auch Profis sehen jeden Tag Dutzende davon. Der Unterschied: Sie <strong>lesen</strong> die Meldung. Denn Ruby sagt erstaunlich genau, was los ist. Eine Fehlermeldung hat drei Teile: die <strong>Art</strong> des Fehlers (eine Klasse wie <code>NameError</code>), eine <strong>Beschreibung</strong> und die <strong>Zeile</strong>, in der es passiert ist – im Notizbuch markiert Ruby sie rot.</p><p>Die meisten Zellen dieser Lektion gehen absichtlich schief. Der häufigste Fehler überhaupt ist ein Tippfehler:</p>"
+            "html": "<h2>Fehlermeldungen lesen</h2><p>Die meisten Zellen dieser Lektion gehen absichtlich schief. Ein Fehler hält das Programm an, und Ruby sagt, warum. Führ die erste Zelle aus und schau dir die Meldung an:</p>"
           },
           {
             "t": "c",
@@ -14775,7 +15045,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NameError: undefined local variable or method 'nmae' for main</code> heisst: Ruby kennt den Namen <code>nmae</code> nicht – weder als Variable noch als Methode. Meistens ist es ein Tippfehler, und Ruby schlägt unter der Meldung gleich vor, was du gemeint haben könntest. Der zweite häufige Grund im Notizbuch: Die Variable stammt aus einer Zelle weiter oben, die du noch nicht ausgeführt hast.</p>"
+            "html": "<p>Eine Meldung hat drei Teile: die <strong>Art</strong> des Fehlers, hier <code>NameError</code>; eine <strong>Beschreibung</strong>, <code>undefined local variable or method 'nmae'</code>; und die <strong>Zeile</strong>, die das Notebook rot markiert. Ruby kennt <code>nmae</code> nicht und schlägt unter der Meldung den Namen vor, den du vermutlich gemeint hast. Im Notebook gibt es einen zweiten Grund: Der Name kommt aus einer Zelle weiter oben, die noch nicht gelaufen ist.</p><p>Jetzt ein Name, den Ruby kennt, an der falschen Art von Wert:</p>"
           },
           {
             "t": "c",
@@ -14784,7 +15054,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code> – die Methode gibt es zwar, aber nicht für diese Art von Objekt: Eine Zahl kann man nicht grossschreiben. Die Frage ist dann: Was für ein Objekt habe ich hier eigentlich? <code>.class</code> verrät es.</p><p>Die tückischste Variante dieses Fehlers nennt <code>nil</code>:</p>"
+            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code>: <code>upcase</code> gibt es, aber nicht für eine Zahl. <code>42.class</code> sagt dir, welche Art von Wert du hast; probier es in der Zelle oben aus.</p><p>In der nächsten Zelle hat ein Schlüssel im Hash einen Tippfehler. Welche Art von Fehler erwartest du, <code>NameError</code> oder <code>NoMethodError</code>?</p>"
           },
           {
             "t": "c",
@@ -14793,7 +15063,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>undefined method 'upcase' for nil</code> – hier ist nicht <code>upcase</code> das Problem, sondern das <code>nil</code>: <code>tier[:esen]</code> hat nichts gefunden, weil der Schlüssel einen Tippfehler hat. Steht <code>nil</code> in einer Meldung, frag dich: <strong>Woher kommt das <code>nil</code>?</strong> Ein <code>p</code> zeigt dir, was wirklich in einem Wert steckt:</p>"
+            "html": "<p>Wieder <code>NoMethodError</code>: <code>undefined method 'upcase' for nil</code>. Das Problem ist nicht <code>upcase</code>, sondern das <code>nil</code>: <code>tier[:esen]</code> hat nichts gefunden, weil der Schlüssel einen Tippfehler hat. Nennt eine Meldung <code>nil</code>, frag dich: <strong>Woher kommt dieses <code>nil</code>?</strong> <code>p</code> zeigt, was wirklich in einem Wert steckt:</p>"
           },
           {
             "t": "c",
@@ -14801,7 +15071,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Noch besser: Lass den Fehler gar nicht erst weiterwandern. <code>fetch</code> meldet einen fehlenden Schlüssel sofort – dort, wo er fehlt, statt drei Zeilen später als rätselhaftes <code>nil</code>. Und auch hier gibt es einen Vorschlag:</p>"
+            "html": "<p>Aus Lektion {{nr:hashes}}: <code>fetch</code> ohne Ersatzwert meldet einen fehlenden Schlüssel. Und zwar sofort, dort, wo er fehlt, statt ein <code>nil</code> weiterzureichen, das erst Zeilen später schiefgeht:</p>"
           },
           {
             "t": "c",
@@ -14810,7 +15080,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Weiter mit einem Fehler, der Text und Zahl verwechselt:</p>"
+            "html": "<p>Ein <code>KeyError</code>, und darunter wieder ein Vorschlag. Als Nächstes trifft Text auf eine Zahl. Was erwartest du: <code>Speck: 3</code> oder einen Fehler?</p>"
           },
           {
             "t": "c",
@@ -14819,7 +15089,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: no implicit conversion of Integer into String</code> – Ruby verwandelt eine Zahl nicht heimlich in Text, um sie an einen String zu hängen. Sag es ausdrücklich: mit Interpolation <code>\"Speck: #{menge}\"</code> oder mit <code>menge.to_s</code>.</p>"
+            "html": "<p>Einen Fehler: <code>TypeError: no implicit conversion of Integer into String</code>. Ruby macht aus einer Zahl nicht von sich aus Text; du verlangst es, mit <code>\"Speck: #{menge}\"</code> oder mit <code>menge.to_s</code>. Repariere die Zelle oben und führ sie noch einmal aus.</p><p>Die nächste Methode nimmt ein Argument. Lies, was Ruby zum Aufruf sagt:</p>"
           },
           {
             "t": "c",
@@ -14828,7 +15098,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code> – die Methode will ein Argument, bekommen hat sie zwei. Schau nach, wie die Methode definiert ist.</p><p>Und dann gibt es Fehler, bei denen Ruby den Code gar nicht erst versteht – den <code>SyntaxError</code>. Hier fehlt ein <code>end</code>:</p>"
+            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code>: Der Aufruf übergibt zwei Argumente, die <code>def</code>-Zeile nimmt eins. Vergleich die beiden.</p><p>Zum Schluss Code, den Ruby nicht einmal lesen kann: ein <strong>Syntaxfehler</strong>. Es fehlt ein <code>end</code>:</p>"
           },
           {
             "t": "c",
@@ -14837,17 +15107,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bei einem Syntaxfehler läuft keine einzige Zeile. Ruby zeigt mit <code>^</code> auf die Stellen, an denen es nicht weiterwusste: beim <code>if</code>, das kein <code>end</code> bekommt, und am Ende des Codes, wo das <code>end</code> spätestens hätte kommen müssen. Saubere Einrückung hilft, so etwas sofort zu sehen. Die wichtigsten Fehler auf einen Blick:</p><table class='cheat'><thead><tr><th>Fehler</th><th>Was meistens dahintersteckt</th></tr></thead><tbody><tr><td><code>NameError</code></td><td>ein Tippfehler im Namen, oder die Zelle, die den Namen anlegt, lief noch nicht</td></tr><tr><td><code>NoMethodError</code></td><td>die Methode gibt es für dieses Objekt nicht – oft ist es unerwartet <code>nil</code></td></tr><tr><td><code>TypeError</code></td><td>zwei Arten von Werten passen nicht zusammen, etwa String und Zahl</td></tr><tr><td><code>ArgumentError</code></td><td>zu viele oder zu wenige Argumente, oder ein Wert, mit dem die Methode nichts anfangen kann</td></tr><tr><td><code>ZeroDivisionError</code></td><td>eine ganze Zahl wurde durch 0 geteilt</td></tr><tr><td><code>KeyError</code></td><td><code>fetch</code> mit einem Schlüssel, den es nicht gibt</td></tr><tr><td><code>SyntaxError</code></td><td>Ruby versteht den Code nicht: ein fehlendes <code>end</code>, eine Klammer oder ein Anführungszeichen</td></tr></tbody></table><p>Wenn es kracht: 1. Lies die Meldung ganz – Fehlerklasse und Text. 2. Geh zur markierten Zeile. 3. Schau mit <code>p</code> nach, was die Werte dort wirklich sind. Und wenn alles nichts hilft, kopiere die Meldung in eine Suchmaschine – du bist garantiert nicht die erste Person mit diesem Fehler. Wie deine eigenen Programme Fehler abfangen, statt abzustürzen, zeigt gleich Lektion {{nr:ausnahmen}}, die nächste.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception – alle Fehlerklassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Aufgabe:</strong> Die Zelle unten soll den Satz <code>Chunky isst 3 Streifen Speck.</code> ergeben – aber sie hat drei Fehler. Führ sie aus, lies die Meldung, repariere die markierte Stelle, und wiederhole das, bis alles läuft.</div>"
+            "html": "<p>Bei einem Syntaxfehler läuft keine einzige Zeile. Ruby zeigt mit <code>^</code>, wo es hängen geblieben ist: beim <code>if</code>, das sein <code>end</code> nie bekommt, und am Ende des Codes, wo das <code>end</code> spätestens hätte kommen müssen. Saubere Einrückung zeigt so eine Lücke auf einen Blick.</p><p>Wenn eine Zelle schiefgeht: Lies Art und Beschreibung, geh zur markierten Zeile und prüf die Werte dort mit <code>p</code>. Lektion {{nr:ausnahmen}} zeigt, wie ein Programm Fehler selbst abfängt.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception – alle Fehlerklassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Aufgabe:</strong> Die Zelle unten soll den Satz <code>Chunky isst 3 Streifen Speck.</code> liefern, aber sie hat drei Fehler. Führ sie aus, lies die Meldung, repariere die markierte Stelle und führ sie wieder aus, bis der Satz erscheint. Behalte die Methode <code>satz</code>: Sie soll für jeden Fuchs funktionieren.</div>"
           },
           {
             "t": "x",
             "code": "fuchs = { name: \"Chunky\", streifen: 3 }\n\ndef satz(tier)\n  \"#{tier[:name]} isst \" + tier[:streifen] + \" Streifen Speck.\"\nend\n\nsatz(fuchss, 3)\n",
             "hints": [
-              "Führ die Zelle aus und nimm die Fehlermeldungen eine nach der anderen: Zuerst stimmt in der letzten Zeile beim Aufruf von <code>satz</code> etwas nicht, danach meldet sich in der Methode das <code>+</code> mit einer Zahl."
+              "Nimm die Fehler einen nach dem anderen, in der Reihenfolge, in der Ruby sie meldet. Die ersten zwei stecken in der letzten Zeile, im Aufruf von <code>satz</code>; der dritte ist das <code>+</code> in der Methode."
             ],
-            "check": "output.include?(\"Chunky isst 3 Streifen Speck.\") || result == \"Chunky isst 3 Streifen Speck.\"",
-            "hint": "Der Reihe nach: <code>fuchss</code> heisst <code>fuchs</code>, <code>satz</code> will nur ein Argument, und die Zahl gehört per Interpolation in den Text: <code>\"#{tier[:name]} isst #{tier[:streifen]} Streifen Speck.\"</code>",
-            "solution": "fuchs = { name: \"Chunky\", streifen: 3 }\n\ndef satz(tier)\n  \"#{tier[:name]} isst #{tier[:streifen]} Streifen Speck.\"\nend\n\nsatz(fuchs)"
+            "check": "(output.include?(\"Chunky isst 3 Streifen Speck.\") || result == \"Chunky isst 3 Streifen Speck.\") && ->(alt, puffer) do $stdout = puffer; [satz({ name: \"Ida\", streifen: 5 })].all? { |gesagt| gesagt == \"Ida isst 5 Streifen Speck.\" || gesagt.nil? && puffer.string.include?(\"Ida isst 5 Streifen Speck.\") }; rescue StandardError; false; ensure; $stdout = alt; end.($stdout, StringIO.new)",
+            "hint": "<code>fuchss</code> heisst <code>fuchs</code>, und <code>satz</code> nimmt ein Argument: <code>satz(fuchs)</code>. Die Zahl kommt per Interpolation in den Text: <code>\"#{tier[:name]} isst #{tier[:streifen]} Streifen Speck.\"</code>",
+            "solution": "fuchs = { name: \"Chunky\", streifen: 3 }\n\ndef satz(tier)\n  \"#{tier[:name]} isst #{tier[:streifen]} Streifen Speck.\"\nend\n\nsatz(fuchs)",
+            "feedback": [
+              {
+                "if": "code.match?(/streifen:\\s*[\"']/)",
+                "say": "Du hast die 3 zu einem String gemacht, darum klappt das <code>+</code>. Aber die Zahl der Streifen ist eine Zahl, und für einen Fuchs mit <code>streifen: 5</code> scheitert die Methode. Lass die 3 eine Zahl und bring sie mit <code>#{...}</code> oder <code>to_s</code> in den Text."
+              },
+              {
+                "if": "output.include?(\"Chunky isst 3 Streifen Speck.\") || result == \"Chunky isst 3 Streifen Speck.\"",
+                "say": "Die Zelle zeigt den Satz, aber die Methode <code>satz</code> baut ihn noch nicht aus dem Fuchs: Für einen anderen Fuchs scheitert sie oder sagt weiter Chunky. Ruf in der letzten Zeile <code>satz(fuchs)</code> auf, und lass die Methode Name und Streifen des Fuchses in den Text setzen."
+              },
+              {
+                "if": "(output + result.to_s).delete(\" \").include?(\"Chunkyisst3StreifenSpeck.\")",
+                "say": "Fast: Die Zelle zeigt %{shown}. Vergleich die Leerzeichen um die 3 mit dem Satz in der Aufgabe."
+              }
+            ]
           },
           {
             "t": "h",
@@ -14872,7 +15156,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Reading error messages</h2><p>Errors belong to programming like splashes belong to painting – even professionals see dozens of them every day. The difference: they <strong>read</strong> the message. Because Ruby tells you surprisingly precisely what's wrong. An error message has three parts: the <strong>kind</strong> of error (a class like <code>NameError</code>), a <strong>description</strong> and the <strong>line</strong> where it happened – in the notebook Ruby marks it red.</p><p>Most cells of this lesson go wrong on purpose. The most common error of all is a typo:</p>"
+            "html": "<h2>Reading error messages</h2><p>Most cells of this lesson go wrong on purpose. An error stops the program, and Ruby says why. Run the first cell and look at the message:</p>"
           },
           {
             "t": "c",
@@ -14881,7 +15165,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NameError: undefined local variable or method 'nmae' for main</code> means: Ruby doesn't know the name <code>nmae</code> – neither as a variable nor as a method. Most of the time it's a typo, and right under the message Ruby suggests what you might have meant. The second common cause in the notebook: the variable comes from a cell further up that you haven't run yet.</p>"
+            "html": "<p>A message has three parts: the <strong>kind</strong> of error, here <code>NameError</code>; a <strong>description</strong>, <code>undefined local variable or method 'nmae'</code>; and the <strong>line</strong>, which the notebook marks red. Ruby doesn't know <code>nmae</code>, and below the message it suggests the name you probably meant. In a notebook there is a second cause: the name comes from a cell further up that hasn't run yet.</p><p>Now a name Ruby knows, on the wrong kind of value:</p>"
           },
           {
             "t": "c",
@@ -14890,7 +15174,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code> – the method exists, just not for this kind of object: you can't capitalize a number. The question then is: what kind of object do I actually have here? <code>.class</code> tells you.</p><p>The trickiest variant of this error mentions <code>nil</code>:</p>"
+            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code>: <code>upcase</code> exists, but not for a number. <code>42.class</code> tells you what kind of value you have; try it in the cell above.</p><p>The next cell has a typo in a hash key. Which kind of error do you expect, <code>NameError</code> or <code>NoMethodError</code>?</p>"
           },
           {
             "t": "c",
@@ -14899,7 +15183,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>undefined method 'upcase' for nil</code> – the problem isn't <code>upcase</code> but the <code>nil</code>: <code>animal[:fod]</code> found nothing, because the key has a typo. Whenever a message mentions <code>nil</code>, ask yourself: <strong>where does that <code>nil</code> come from?</strong> A <code>p</code> shows you what's really in a value:</p>"
+            "html": "<p><code>NoMethodError</code> again: <code>undefined method 'upcase' for nil</code>. The trouble isn't <code>upcase</code> but the <code>nil</code>: <code>animal[:fod]</code> found nothing, because the key has a typo. When a message names <code>nil</code>, ask: <strong>where does that <code>nil</code> come from?</strong> <code>p</code> shows what a value really is:</p>"
           },
           {
             "t": "c",
@@ -14907,7 +15191,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Even better: don't let the error travel in the first place. <code>fetch</code> reports a missing key at once – right where it's missing, instead of three lines later as a puzzling <code>nil</code>. And here, too, you get a suggestion:</p>"
+            "html": "<p>From lesson {{nr:hashes}}: <code>fetch</code> without a fallback reports a missing key. It does so at once, where the key is missing, instead of handing on a <code>nil</code> that goes wrong lines later:</p>"
           },
           {
             "t": "c",
@@ -14916,7 +15200,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>On to an error that mixes up text and numbers:</p>"
+            "html": "<p>A <code>KeyError</code>, and below it a suggestion again. Next, text meets a number. What do you expect: <code>Bacon: 3</code>, or an error?</p>"
           },
           {
             "t": "c",
@@ -14925,7 +15209,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: no implicit conversion of Integer into String</code> – Ruby won't secretly turn a number into text to attach it to a string. Say so explicitly: with interpolation <code>\"Bacon: #{amount}\"</code> or with <code>amount.to_s</code>.</p>"
+            "html": "<p>An error: <code>TypeError: no implicit conversion of Integer into String</code>. Ruby doesn't turn a number into text on its own; you ask for it, with <code>\"Bacon: #{amount}\"</code> or with <code>amount.to_s</code>. Repair the cell above and run it again.</p><p>The next method takes one argument. Read what Ruby says about the call:</p>"
           },
           {
             "t": "c",
@@ -14934,7 +15218,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code> – the method wants one argument, it got two. Look up how the method is defined.</p><p>And then there are errors where Ruby doesn't even understand the code – the <code>SyntaxError</code>. An <code>end</code> is missing here:</p>"
+            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code>: the call hands over two arguments, the <code>def</code> line takes one. Compare the two.</p><p>Last, code Ruby can't even read: a <strong>syntax error</strong>. An <code>end</code> is missing:</p>"
           },
           {
             "t": "c",
@@ -14943,17 +15227,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>With a syntax error not a single line runs. Ruby points with <code>^</code> at the places where it got stuck: at the <code>if</code> that never gets its <code>end</code>, and at the end of the code, where the <code>end</code> should have come at the latest. Tidy indentation helps you spot this at once. The most important errors at a glance:</p><table class='cheat'><thead><tr><th>Error</th><th>What's usually behind it</th></tr></thead><tbody><tr><td><code>NameError</code></td><td>a typo in the name, or the cell that creates the name hasn't run yet</td></tr><tr><td><code>NoMethodError</code></td><td>the method doesn't exist for this object – often it's an unexpected <code>nil</code></td></tr><tr><td><code>TypeError</code></td><td>two kinds of values don't fit together, such as a string and a number</td></tr><tr><td><code>ArgumentError</code></td><td>too many or too few arguments, or a value the method can't work with</td></tr><tr><td><code>ZeroDivisionError</code></td><td>a whole number was divided by 0</td></tr><tr><td><code>KeyError</code></td><td><code>fetch</code> with a key that doesn't exist</td></tr><tr><td><code>SyntaxError</code></td><td>Ruby doesn't understand the code: a missing <code>end</code>, bracket or quote</td></tr></tbody></table><p>When things blow up: 1. Read the whole message – error class and text. 2. Go to the marked line. 3. Use <code>p</code> to check what the values there really are. And if nothing helps, paste the message into a search engine – you are guaranteed not to be the first person with this error. How your own programs catch errors instead of crashing is shown right away in lesson {{nr:ausnahmen}}, the next one.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception – all error classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Task:</strong> The cell below should produce the sentence <code>Chunky eats 3 strips of bacon.</code> – but it has three bugs. Run it, read the message, repair the marked spot, and repeat until everything runs.</div>"
+            "html": "<p>With a syntax error no line runs. Ruby points with <code>^</code> at where it got stuck: at the <code>if</code> that never gets its <code>end</code>, and at the end of the code, where the <code>end</code> should have come at the latest. Tidy indentation shows such a gap at a glance.</p><p>When a cell goes wrong: read the kind and the description, go to the marked line, and check the values there with <code>p</code>. Lesson {{nr:ausnahmen}} shows how a program catches errors itself.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception – all error classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Task:</strong> The cell below should give the sentence <code>Chunky eats 3 strips of bacon.</code>, but it has three bugs. Run it, read the message, repair the marked spot and run it again, until the sentence appears. Keep the method <code>sentence</code>: it must work for any fox.</div>"
           },
           {
             "t": "x",
             "code": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats \" + animal[:strips] + \" strips of bacon.\"\nend\n\nsentence(foxx, 3)\n",
             "hints": [
-              "Run the cell and take the errors one at a time: first the call to <code>sentence</code> on the last line is off, then the <code>+</code> inside the method complains about a number."
+              "Take the errors one at a time, in the order Ruby reports them. The first two are in the last line, the call of <code>sentence</code>; the third is the <code>+</code> inside the method."
             ],
-            "check": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
-            "hint": "One by one: <code>foxx</code> is called <code>fox</code>, <code>sentence</code> wants only one argument, and the number goes into the text by interpolation: <code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
-            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)"
+            "check": "(output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\") && ->(old, buf) do $stdout = buf; [sentence({ name: \"Ida\", strips: 5 })].all? { |said| said == \"Ida eats 5 strips of bacon.\" || said.nil? && buf.string.include?(\"Ida eats 5 strips of bacon.\") }; rescue StandardError; false; ensure; $stdout = old; end.($stdout, StringIO.new)",
+            "hint": "<code>foxx</code> should be <code>fox</code>, and <code>sentence</code> takes one argument: <code>sentence(fox)</code>. The number goes into the text by interpolation: <code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
+            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)",
+            "feedback": [
+              {
+                "if": "code.match?(/strips:\\s*[\"']/)",
+                "say": "You made the 3 a string, so <code>+</code> works. But the number of strips is a number, and for a fox with <code>strips: 5</code> the method fails. Keep the 3 a number and put it into the text with <code>#{...}</code> or <code>to_s</code>."
+              },
+              {
+                "if": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
+                "say": "The cell shows the sentence, but the method <code>sentence</code> doesn't build it from the fox yet: for another fox it fails or still says Chunky. Call <code>sentence(fox)</code> on the last line, and let the method put the fox's name and strips into the text."
+              },
+              {
+                "if": "(output + result.to_s).delete(\" \").include?(\"Chunkyeats3stripsofbacon.\")",
+                "say": "Almost: the cell shows %{shown}. Compare the spaces around the 3 with the sentence in the task."
+              }
+            ]
           },
           {
             "t": "h",
@@ -14978,7 +15276,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>エラーメッセージを読む</h2><p>絵を描けば絵の具がはねるように、プログラミングにエラーはつきものです。プロでも毎日何十回もエラーに出会います。違いは、プロはメッセージを<strong>読む</strong>ということです。Rubyは何が起きたのかを、驚くほど正確に教えてくれるのです。エラーメッセージは3つの部分からできています。エラーの<strong>種類</strong>（<code>NameError</code>のようなクラス）、<strong>説明</strong>、そしてエラーが起きた<strong>行</strong>です。ノートブックでは、その行が赤く示されます。</p><p>このレッスンのセルのほとんどは、わざと失敗するようにしてあります。いちばんよくあるエラーは、打ち間違いです：</p>"
+            "html": "<h2>エラーメッセージを読む</h2><p>このレッスンのセルは、ほとんどがわざと失敗します。エラーが起きるとプログラムは止まり、Rubyがその理由を教えてくれます。最初のセルを実行して、メッセージを見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -14987,7 +15285,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NameError: undefined local variable or method 'nmae' for main</code>は、「<code>nmae</code>という名前は、変数としてもメソッドとしても知りません」という意味です。たいていは打ち間違いで、Rubyはメッセージのすぐ下に、もしかしてこれのことでは、と候補を出してくれます。ノートブックでよくあるもう1つの原因は、その変数を作るセルをまだ実行していないことです。</p>"
+            "html": "<p>メッセージには3つの部分があります。エラーの<strong>種類</strong>（ここでは<code>NameError</code>）、<strong>説明</strong>（<code>undefined local variable or method 'nmae'</code>）、そして<strong>行</strong>です。行はノートブックが赤く示します。Rubyは<code>nmae</code>という名前を知りません。メッセージの下には、たぶん書きたかった名前を提案してくれます。ノートブックでは、もう1つよくある原因があります。名前を作るセルが上にあって、まだ実行していない場合です。</p><p>次は、Rubyが知っている名前を、合わない種類の値に使ってみます：</p>"
           },
           {
             "t": "c",
@@ -14996,7 +15294,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code>は、「そのメソッドは、この種類のオブジェクトにはありません」という意味です。数を大文字にすることはできませんよね。そんなときは、「ここにあるのはいったい何のオブジェクトだろう？」と考えましょう。<code>.class</code>で調べられます。</p><p>このエラーでいちばんやっかいなのは、<code>nil</code>が出てくる場合です：</p>"
+            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code>です。<code>upcase</code>はありますが、数には使えません。<code>42.class</code>で、手元の値の種類がわかります。上のセルで試してみてください。</p><p>次のセルでは、ハッシュのキーに打ちまちがいがあります。どちらのエラーになると思いますか？<code>NameError</code>でしょうか、<code>NoMethodError</code>でしょうか？</p>"
           },
           {
             "t": "c",
@@ -15005,7 +15303,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>undefined method 'upcase' for nil</code>の問題は<code>upcase</code>ではなく、<code>nil</code>のほうです。キーに打ち間違いがあるので、<code>animal[:fod]</code>は何も見つけられなかったのです。メッセージに<code>nil</code>が出てきたら、<strong>その<code>nil</code>はどこから来たのか？</strong>と考えましょう。<code>p</code>を使えば、値に本当は何が入っているのかがわかります：</p>"
+            "html": "<p>また<code>NoMethodError</code>です。<code>undefined method 'upcase' for nil</code>と出ています。問題は<code>upcase</code>ではなく<code>nil</code>のほうです。キーに打ちまちがいがあるので、<code>animal[:fod]</code>は何も見つけられませんでした。メッセージに<code>nil</code>が出てきたら、<strong>その<code>nil</code>はどこから来たのか</strong>を考えましょう。<code>p</code>を使うと、値の本当の中身がわかります：</p>"
           },
           {
             "t": "c",
@@ -15013,7 +15311,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>もっとよいのは、エラーをそもそも先へ流さないことです。<code>fetch</code>は、キーがないことを、3行あとで謎の<code>nil</code>として気づくのではなく、その場ですぐに知らせてくれます。ここでも候補が出ますよ：</p>"
+            "html": "<p>レッスン{{nr:hashes}}の<code>fetch</code>を思い出してください。代わりの値を渡さなければ、キーがないことをエラーで知らせます。しかも、キーがないその場所ですぐに知らせます。<code>nil</code>を先へ渡して、何行もあとで失敗することはありません：</p>"
           },
           {
             "t": "c",
@@ -15022,7 +15320,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>次は、テキストと数を取り違えたときのエラーです：</p>"
+            "html": "<p><code>KeyError</code>です。下にはまた提案が出ています。次は文字列と数を組み合わせます。<code>Bacon: 3</code>になるでしょうか、それともエラーでしょうか？</p>"
           },
           {
             "t": "c",
@@ -15031,7 +15329,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: no implicit conversion of Integer into String</code>。Rubyは、文字列につなげるためだからといって、数をこっそりテキストに変えたりはしません。式展開<code>\"Bacon: #{amount}\"</code>か、<code>amount.to_s</code>で、はっきり指示しましょう。</p>"
+            "html": "<p>エラーです。<code>TypeError: no implicit conversion of Integer into String</code>と出ています。Rubyは数を勝手に文字列に変えません。<code>\"Bacon: #{amount}\"</code>や<code>amount.to_s</code>で、はっきり頼みましょう。上のセルを直して、もう一度実行してみてください。</p><p>次のメソッドは引数を1つ受け取ります。呼び出しについてRubyが何と言うか、読んでみましょう：</p>"
           },
           {
             "t": "c",
@@ -15040,7 +15338,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code>は、「このメソッドがほしい引数は1つなのに、2つ渡された」という意味です。メソッドがどう定義されているかを確かめましょう。</p><p>そして、Rubyがコードをそもそも理解できないエラーもあります。<code>SyntaxError</code>（文法エラー）です。ここでは<code>end</code>が足りません：</p>"
+            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code>です。呼び出しは引数を2つ渡していますが、<code>def</code>の行は1つしか受け取りません。2つを見くらべてみましょう。</p><p>最後は、Rubyが読むことさえできないコード、<strong>文法エラー</strong>です。<code>end</code>が1つ足りません：</p>"
           },
           {
             "t": "c",
@@ -15049,17 +15347,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>文法エラーがあると、1行も実行されません。Rubyは<code>^</code>で、先へ進めなくなった場所を指し示します。<code>end</code>がもらえなかった<code>if</code>と、遅くともそこまでに<code>end</code>が来るはずだったコードの終わりです。きちんとインデントしておけば、こういう問題はすぐに見つかります。主なエラーをまとめておきましょう：</p><table class='cheat'><thead><tr><th>エラー</th><th>たいていの原因</th></tr></thead><tbody><tr><td><code>NameError</code></td><td>名前の打ち間違い、またはその名前を作るセルがまだ実行されていない</td></tr><tr><td><code>NoMethodError</code></td><td>そのオブジェクトにはそのメソッドがない。思いがけず<code>nil</code>になっていることが多い</td></tr><tr><td><code>TypeError</code></td><td>文字列と数のように、2種類の値の組み合わせが合わない</td></tr><tr><td><code>ArgumentError</code></td><td>引数が多すぎる・少なすぎる、またはメソッドが扱えない値</td></tr><tr><td><code>ZeroDivisionError</code></td><td>整数を0でわった</td></tr><tr><td><code>KeyError</code></td><td>存在しないキーで<code>fetch</code>した</td></tr><tr><td><code>SyntaxError</code></td><td>Rubyがコードを理解できない。<code>end</code>、かっこ、引用符の書き忘れなど</td></tr></tbody></table><p>エラーが出たら、1. メッセージ（エラーのクラスと説明）を最後まで読む。2. 示された行へ行く。3. <code>p</code>で、そこの値が本当は何なのかを確かめる。それでもだめなら、メッセージを検索エンジンに貼りつけてみましょう。そのエラーに出会ったのは、まちがいなくあなたが初めてではありません。自分のプログラムでエラーをつかまえて、止まらないようにする方法は、すぐ次のレッスン{{nr:ausnahmen}}で紹介します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Exception.html' target='_blank'>Exception：すべてのエラークラス</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>課題：</strong>下のセルは<code>Chunky eats 3 strips of bacon.</code>という文になるはずですが、まちがいが3つあります。実行して、メッセージを読み、示された場所を直します。これを、すべてうまく動くまでくり返しましょう。</div>"
+            "html": "<p>文法エラーがあると、1行も実行されません。Rubyは<code>^</code>で、先へ進めなくなった場所を示します。<code>end</code>がもらえなかった<code>if</code>と、遅くともそこまでに<code>end</code>が来るはずだったコードの終わりです。インデントをそろえておけば、こういう抜けはひと目でわかります。</p><p>セルが失敗したら、エラーの種類と説明を読み、示された行へ行って、そこの値を<code>p</code>で確かめましょう。プログラムが自分でエラーを受け止める方法は、レッスン{{nr:ausnahmen}}で学びます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Exception.html' target='_blank'>Exception：すべてのエラークラス</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>課題：</strong>下のセルは<code>Chunky eats 3 strips of bacon.</code>という文を返すはずですが、バグが3つあります。実行してメッセージを読み、示された場所を直して、また実行します。文が出るまでくり返しましょう。メソッド<code>sentence</code>は残してください。どのキツネでも使えるようにします。</div>"
           },
           {
             "t": "x",
             "code": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats \" + animal[:strips] + \" strips of bacon.\"\nend\n\nsentence(foxx, 3)\n",
             "hints": [
-              "セルを実行して、エラーを1つずつ片づけよう。まずは最後の行の<code>sentence</code>の呼び出しがおかしくて、次はメソッドの中の<code>+</code>が数のことで文句を言ってくるよ。"
+              "エラーは、Rubyが知らせる順に1つずつ片づけよう。最初の2つは最後の行、<code>sentence</code>の呼び出しにあるよ。3つ目はメソッドの中の<code>+</code>だよ。"
             ],
-            "check": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
-            "hint": "1つずつ直そう：<code>foxx</code>は<code>fox</code>のまちがい、<code>sentence</code>がほしい引数は1つだけ、そして数は式展開で文に入れよう：<code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
-            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)"
+            "check": "(output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\") && ->(old, buf) do $stdout = buf; [sentence({ name: \"Ida\", strips: 5 })].all? { |said| said == \"Ida eats 5 strips of bacon.\" || said.nil? && buf.string.include?(\"Ida eats 5 strips of bacon.\") }; rescue StandardError; false; ensure; $stdout = old; end.($stdout, StringIO.new)",
+            "hint": "<code>foxx</code>は<code>fox</code>のまちがいで、<code>sentence</code>の引数は1つだけ。だから<code>sentence(fox)</code>だよ。数は式展開で文に入れよう：<code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
+            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)",
+            "feedback": [
+              {
+                "if": "code.match?(/strips:\\s*[\"']/)",
+                "say": "3を文字列にしたから、<code>+</code>が動いたんだね。でも、ベーコンの枚数は数だよ。<code>strips: 5</code>のキツネだと、メソッドが失敗しちゃう。3は数のままにして、<code>#{...}</code>か<code>to_s</code>で文に入れよう。"
+              },
+              {
+                "if": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
+                "say": "文は表示されてるけど、メソッド<code>sentence</code>はまだキツネから文を作れていないよ。ほかのキツネだと失敗するか、Chunkyのままなんだ。最後の行で<code>sentence(fox)</code>を呼んで、キツネの名前と本数をメソッドに文の中へ入れさせよう。"
+              },
+              {
+                "if": "(output + result.to_s).delete(\" \").include?(\"Chunkyeats3stripsofbacon.\")",
+                "say": "おしい！セルには%{shown}と出ているよ。3のまわりの空白を、課題の文とくらべてみて。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -15084,7 +15396,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Lire les messages d'erreur</h2><p>Les erreurs font partie de la programmation comme les éclaboussures font partie de la peinture : même les professionnels en voient des dizaines chaque jour. La différence : ils <strong>lisent</strong> le message. Car Ruby vous dit avec une précision surprenante ce qui ne va pas. Un message d'erreur comporte trois parties : le <strong>type</strong> d'erreur (une classe comme <code>NameError</code>), une <strong>description</strong> et la <strong>ligne</strong> où elle s'est produite ; dans le notebook, Ruby la marque en rouge.</p><p>La plupart des cellules de cette leçon échouent volontairement. L'erreur la plus fréquente de toutes est une faute de frappe :</p>"
+            "html": "<h2>Lire les messages d’erreur</h2><p>La plupart des cellules de cette leçon échouent exprès. Une erreur arrête le programme, et Ruby dit pourquoi. Exécutez la première cellule et regardez le message :</p>"
           },
           {
             "t": "c",
@@ -15093,7 +15405,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NameError: undefined local variable or method 'nmae' for main</code> signifie : Ruby ne connaît pas le nom <code>nmae</code>, ni comme variable ni comme méthode. La plupart du temps, c'est une faute de frappe, et juste sous le message, Ruby vous suggère ce que vous vouliez peut-être dire. Deuxième cause fréquente dans le notebook : la variable vient d'une cellule plus haut que vous n'avez pas encore exécutée.</p>"
+            "html": "<p>Un message a trois parties : le <strong>type</strong> d’erreur, ici <code>NameError</code> ; une <strong>description</strong>, <code>undefined local variable or method 'nmae'</code> ; et la <strong>ligne</strong>, que le notebook marque en rouge. Ruby ne connaît pas <code>nmae</code>, et sous le message il propose le nom que vous vouliez sans doute écrire. Dans le notebook, il existe une seconde cause : le nom vient d’une cellule plus haut qui n’a pas encore été exécutée.</p><p>Maintenant, un nom que Ruby connaît, sur le mauvais type de valeur :</p>"
           },
           {
             "t": "c",
@@ -15102,7 +15414,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code> : la méthode existe, mais pas pour ce type d'objet : on ne peut pas mettre un nombre en majuscules. La question est alors : quel type d'objet ai-je réellement ici ? <code>.class</code> vous le dit.</p><p>La variante la plus sournoise de cette erreur mentionne <code>nil</code> :</p>"
+            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code> : <code>upcase</code> existe, mais pas pour un nombre. <code>42.class</code> vous dit quel type de valeur vous avez ; essayez-le dans la cellule ci-dessus.</p><p>Dans la cellule suivante, une clé de hash contient une faute de frappe. Quel type d’erreur attendez-vous, <code>NameError</code> ou <code>NoMethodError</code> ?</p>"
           },
           {
             "t": "c",
@@ -15111,7 +15423,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>undefined method 'upcase' for nil</code> : le problème n'est pas <code>upcase</code> mais le <code>nil</code> : <code>animal[:fod]</code> n'a rien trouvé, car la clé contient une faute de frappe. Chaque fois qu'un message mentionne <code>nil</code>, demandez-vous : <strong>d'où vient ce <code>nil</code> ?</strong> Un <code>p</code> vous montre ce que contient réellement une valeur :</p>"
+            "html": "<p>De nouveau <code>NoMethodError</code> : <code>undefined method 'upcase' for nil</code>. Le problème n’est pas <code>upcase</code> mais le <code>nil</code> : <code>animal[:fod]</code> n’a rien trouvé, car la clé contient une faute de frappe. Quand un message parle de <code>nil</code>, demandez-vous : <strong>d’où vient ce <code>nil</code> ?</strong> <code>p</code> montre ce que contient vraiment une valeur :</p>"
           },
           {
             "t": "c",
@@ -15119,7 +15431,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Mieux encore : ne laissez pas l'erreur se propager. <code>fetch</code> signale immédiatement une clé manquante, à l'endroit précis où elle manque, au lieu de trois lignes plus loin sous la forme d'un <code>nil</code> déroutant. Et là aussi, vous obtenez une suggestion :</p>"
+            "html": "<p>Vous connaissez <code>fetch</code> depuis la leçon {{nr:hashes}}. Sans valeur de repli, il signale une clé manquante. Il le fait tout de suite, là où la clé manque, au lieu de transmettre un <code>nil</code> qui pose problème quelques lignes plus loin :</p>"
           },
           {
             "t": "c",
@@ -15128,7 +15440,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Passons à une erreur qui mélange texte et nombres :</p>"
+            "html": "<p>Une <code>KeyError</code>, et dessous, de nouveau une suggestion. Ensuite, du texte rencontre un nombre. Qu’attendez-vous : <code>Bacon: 3</code>, ou une erreur ?</p>"
           },
           {
             "t": "c",
@@ -15137,7 +15449,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: no implicit conversion of Integer into String</code> : Ruby ne transforme pas en cachette un nombre en texte pour l'ajouter à une chaîne de caractères. Dites-le explicitement : avec l'interpolation <code>\"Bacon: #{amount}\"</code> ou avec <code>amount.to_s</code>.</p>"
+            "html": "<p>Une erreur : <code>TypeError: no implicit conversion of Integer into String</code>. Ruby ne transforme pas un nombre en texte de lui-même ; c’est à vous de le demander, avec <code>\"Bacon: #{amount}\"</code> ou avec <code>amount.to_s</code>. Corrigez la cellule ci-dessus et exécutez-la à nouveau.</p><p>La méthode suivante prend un argument. Lisez ce que Ruby dit de l’appel :</p>"
           },
           {
             "t": "c",
@@ -15146,7 +15458,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code> : la méthode attend un argument, elle en a reçu deux. Vérifiez comment la méthode est définie.</p><p>Et puis il y a les erreurs où Ruby ne comprend même pas le code : la <code>SyntaxError</code>. Ici, il manque un <code>end</code> :</p>"
+            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code> : l’appel transmet deux arguments, la ligne <code>def</code> n’en prend qu’un. Comparez les deux.</p><p>Pour finir, du code que Ruby ne peut même pas lire : une <strong>erreur de syntaxe</strong>. Il manque un <code>end</code> :</p>"
           },
           {
             "t": "c",
@@ -15155,17 +15467,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>En cas d'erreur de syntaxe, pas une seule ligne ne s'exécute. Ruby pointe avec <code>^</code> les endroits où il est resté bloqué : sur le <code>if</code> qui ne reçoit jamais son <code>end</code>, et à la fin du code, là où le <code>end</code> aurait dû arriver au plus tard. Une indentation soignée vous aide à le repérer tout de suite. Les erreurs les plus importantes en un coup d'œil :</p><table class='cheat'><thead><tr><th>Erreur</th><th>Ce qui se cache généralement derrière</th></tr></thead><tbody><tr><td><code>NameError</code></td><td>une faute de frappe dans le nom, ou la cellule qui crée le nom n'a pas encore été exécutée</td></tr><tr><td><code>NoMethodError</code></td><td>la méthode n'existe pas pour cet objet ; souvent, c'est un <code>nil</code> inattendu</td></tr><tr><td><code>TypeError</code></td><td>deux types de valeurs ne vont pas ensemble, comme une chaîne et un nombre</td></tr><tr><td><code>ArgumentError</code></td><td>trop ou trop peu d'arguments, ou une valeur que la méthode ne sait pas traiter</td></tr><tr><td><code>ZeroDivisionError</code></td><td>un nombre entier a été divisé par 0</td></tr><tr><td><code>KeyError</code></td><td><code>fetch</code> avec une clé qui n'existe pas</td></tr><tr><td><code>SyntaxError</code></td><td>Ruby ne comprend pas le code : il manque un <code>end</code>, une parenthèse ou un guillemet</td></tr></tbody></table><p>Quand ça plante : 1. Lisez le message en entier : classe d'erreur et texte. 2. Allez à la ligne marquée. 3. Vérifiez avec <code>p</code> ce que valent réellement les valeurs à cet endroit. Et si rien n'y fait, collez le message dans un moteur de recherche : vous ne serez certainement pas la première personne à rencontrer cette erreur. La leçon {{nr:ausnahmen}}, juste après celle-ci, vous montrera comment vos propres programmes peuvent intercepter les erreurs au lieu de planter.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception : toutes les classes d'erreur</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Exercice :</strong> La cellule ci-dessous devrait produire la phrase <code>Chunky eats 3 strips of bacon.</code>, mais elle contient trois bugs. Exécutez-la, lisez le message, réparez l'endroit marqué, et recommencez jusqu'à ce que tout fonctionne.</div>"
+            "html": "<p>Avec une erreur de syntaxe, aucune ligne ne s’exécute. Ruby indique avec <code>^</code> où il s’est arrêté : au <code>if</code> qui n’obtient jamais son <code>end</code>, et à la fin du code, où le <code>end</code> aurait dû venir au plus tard. Une indentation soignée montre ce genre de trou au premier coup d’œil.</p><p>Quand une cellule échoue : lisez le type et la description, allez à la ligne marquée et vérifiez-y les valeurs avec <code>p</code>. La leçon {{nr:ausnahmen}} montre comment un programme rattrape lui-même les erreurs.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception : toutes les classes d'erreur</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Exercice :</strong> La cellule ci-dessous devrait donner la phrase <code>Chunky eats 3 strips of bacon.</code>, mais elle contient trois bugs. Exécutez-la, lisez le message, corrigez l’endroit marqué et recommencez jusqu’à ce que la phrase apparaisse. Gardez la méthode <code>sentence</code> : elle doit fonctionner pour n’importe quel renard.</div>"
           },
           {
             "t": "x",
             "code": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats \" + animal[:strips] + \" strips of bacon.\"\nend\n\nsentence(foxx, 3)\n",
             "hints": [
-              "Exécutez la cellule et traitez les erreurs une par une : d'abord, l'appel à <code>sentence</code> sur la dernière ligne ne va pas, puis le <code>+</code> dans la méthode se plaint d'un nombre."
+              "Traitez les erreurs une par une, dans l’ordre où Ruby les signale. Les deux premières sont dans la dernière ligne, l’appel de <code>sentence</code> ; la troisième est le <code>+</code> dans la méthode."
             ],
-            "check": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
-            "hint": "Un par un : <code>foxx</code> s'appelle <code>fox</code>, <code>sentence</code> n'attend qu'un seul argument, et le nombre s'insère dans le texte par interpolation : <code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
-            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)"
+            "check": "(output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\") && ->(old, buf) do $stdout = buf; [sentence({ name: \"Ida\", strips: 5 })].all? { |said| said == \"Ida eats 5 strips of bacon.\" || said.nil? && buf.string.include?(\"Ida eats 5 strips of bacon.\") }; rescue StandardError; false; ensure; $stdout = old; end.($stdout, StringIO.new)",
+            "hint": "<code>foxx</code> doit s’écrire <code>fox</code>, et <code>sentence</code> prend un seul argument : <code>sentence(fox)</code>. Le nombre entre dans le texte par interpolation : <code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
+            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)",
+            "feedback": [
+              {
+                "if": "code.match?(/strips:\\s*[\"']/)",
+                "say": "Vous avez fait du 3 une chaîne, alors le <code>+</code> fonctionne. Mais le nombre de tranches est un nombre, et pour un renard avec <code>strips: 5</code> la méthode échoue. Gardez le 3 comme nombre et mettez-le dans le texte avec <code>#{...}</code> ou <code>to_s</code>."
+              },
+              {
+                "if": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
+                "say": "La cellule affiche la phrase, mais la méthode <code>sentence</code> ne la construit pas encore à partir du renard : pour un autre renard, elle échoue ou dit toujours Chunky. Appelez <code>sentence(fox)</code> à la dernière ligne, et laissez la méthode mettre le nom et les tranches du renard dans le texte."
+              },
+              {
+                "if": "(output + result.to_s).delete(\" \").include?(\"Chunkyeats3stripsofbacon.\")",
+                "say": "Presque : la cellule affiche %{shown}. Comparez les espaces autour du 3 avec la phrase de l’exercice."
+              }
+            ]
           },
           {
             "t": "h",
@@ -15190,7 +15516,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Leggere i messaggi di errore</h2><p>Gli errori fanno parte della programmazione come gli schizzi fanno parte della pittura: anche i professionisti ne vedono decine ogni giorno. La differenza è che loro il messaggio lo <strong>leggono</strong>. Perché Ruby ti dice con sorprendente precisione che cosa non va. Un messaggio di errore ha tre parti: il <strong>tipo</strong> di errore (una classe come <code>NameError</code>), una <strong>descrizione</strong> e la <strong>riga</strong> in cui è successo; nel notebook Ruby la segna in rosso.</p><p>La maggior parte delle celle di questa lezione va storta apposta. L'errore più comune in assoluto è un errore di battitura:</p>"
+            "html": "<h2>Leggere i messaggi di errore</h2><p>Quasi tutte le celle di questa lezione falliscono apposta. Un errore ferma il programma, e Ruby dice perché. Esegui la prima cella e guarda il messaggio:</p>"
           },
           {
             "t": "c",
@@ -15199,7 +15525,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NameError: undefined local variable or method 'nmae' for main</code> significa: Ruby non conosce il nome <code>nmae</code>, né come variabile né come metodo. Il più delle volte è un errore di battitura, e subito sotto il messaggio Ruby ti suggerisce cosa forse intendevi. La seconda causa frequente nel notebook: la variabile viene da una cella più in alto che non hai ancora eseguito.</p>"
+            "html": "<p>Un messaggio ha tre parti: il <strong>tipo</strong> di errore, qui <code>NameError</code>; una <strong>descrizione</strong>, <code>undefined local variable or method 'nmae'</code>; e la <strong>riga</strong>, che il notebook segna in rosso. Ruby non conosce <code>nmae</code>, e sotto il messaggio propone il nome che probabilmente intendevi. Nel notebook c'è una seconda causa: il nome viene da una cella più in alto che non hai ancora eseguito.</p><p>Ora un nome che Ruby conosce, sul tipo di valore sbagliato:</p>"
           },
           {
             "t": "c",
@@ -15208,7 +15534,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code>: il metodo esiste, ma non per questo tipo di oggetto; un numero non si può scrivere in maiuscolo. La domanda allora è: che tipo di oggetto ho davvero qui? Te lo dice <code>.class</code>.</p><p>La variante più insidiosa di questo errore nomina <code>nil</code>:</p>"
+            "html": "<p><code>NoMethodError: undefined method 'upcase' for an instance of Integer</code>: <code>upcase</code> esiste, ma non per un numero. <code>42.class</code> ti dice che tipo di valore hai; provalo nella cella qui sopra.</p><p>Nella cella seguente una chiave dell'hash ha un errore di battitura. Che tipo di errore ti aspetti, <code>NameError</code> o <code>NoMethodError</code>?</p>"
           },
           {
             "t": "c",
@@ -15217,7 +15543,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>undefined method 'upcase' for nil</code>: il problema non è <code>upcase</code> ma il <code>nil</code>. <code>animal[:fod]</code> non ha trovato niente, perché nella chiave c'è un errore di battitura. Ogni volta che un messaggio nomina <code>nil</code>, chiediti: <strong>da dove viene quel <code>nil</code>?</strong> Un <code>p</code> ti mostra che cosa c'è davvero in un valore:</p>"
+            "html": "<p>Di nuovo <code>NoMethodError</code>: <code>undefined method 'upcase' for nil</code>. Il problema non è <code>upcase</code> ma il <code>nil</code>: <code>animal[:fod]</code> non ha trovato niente, perché la chiave ha un errore di battitura. Quando un messaggio nomina <code>nil</code>, chiediti: <strong>da dove viene quel <code>nil</code>?</strong> <code>p</code> mostra che cosa c'è davvero in un valore:</p>"
           },
           {
             "t": "c",
@@ -15225,7 +15551,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ancora meglio: non lasciare proprio che l'errore si propaghi. <code>fetch</code> segnala subito una chiave mancante, proprio dove manca, invece che tre righe dopo sotto forma di un misterioso <code>nil</code>. E anche qui ricevi un suggerimento:</p>"
+            "html": "<p>Conosci <code>fetch</code> dalla lezione {{nr:hashes}}. Senza un valore di riserva segnala una chiave mancante. Lo fa subito, dove la chiave manca, invece di passare avanti un <code>nil</code> che crea problemi qualche riga dopo:</p>"
           },
           {
             "t": "c",
@@ -15234,7 +15560,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Passiamo a un errore che mescola testo e numeri:</p>"
+            "html": "<p>Un <code>KeyError</code>, e sotto di nuovo un suggerimento. Adesso un testo incontra un numero. Che cosa ti aspetti: <code>Bacon: 3</code> o un errore?</p>"
           },
           {
             "t": "c",
@@ -15243,7 +15569,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: no implicit conversion of Integer into String</code>: Ruby non trasforma di nascosto un numero in testo per attaccarlo a una stringa. Diglielo in modo esplicito: con l'interpolazione <code>\"Bacon: #{amount}\"</code> oppure con <code>amount.to_s</code>.</p>"
+            "html": "<p>Un errore: <code>TypeError: no implicit conversion of Integer into String</code>. Ruby non trasforma da solo un numero in testo; devi chiederlo tu, con <code>\"Bacon: #{amount}\"</code> o con <code>amount.to_s</code>. Correggi la cella qui sopra ed eseguila di nuovo.</p><p>Il metodo seguente prende un argomento. Leggi che cosa dice Ruby della chiamata:</p>"
           },
           {
             "t": "c",
@@ -15252,7 +15578,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code>: il metodo vuole un argomento e ne ha ricevuti due. Controlla come è definito il metodo.</p><p>E poi ci sono errori in cui Ruby non capisce nemmeno il codice: il <code>SyntaxError</code>. Qui manca un <code>end</code>:</p>"
+            "html": "<p><code>ArgumentError: wrong number of arguments (given 2, expected 1)</code>: la chiamata passa due argomenti, la riga <code>def</code> ne prende uno. Confronta le due.</p><p>Per finire, codice che Ruby non riesce nemmeno a leggere: un <strong>errore di sintassi</strong>. Manca un <code>end</code>:</p>"
           },
           {
             "t": "c",
@@ -15261,17 +15587,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Con un errore di sintassi non viene eseguita nemmeno una riga. Ruby indica con <code>^</code> i punti in cui si è bloccato: l'<code>if</code> che non riceve mai il suo <code>end</code>, e la fine del codice, dove al più tardi sarebbe dovuto arrivare l'<code>end</code>. Un'indentazione ordinata ti aiuta a notarlo subito. Gli errori più importanti in sintesi:</p><table class='cheat'><thead><tr><th>Errore</th><th>Che cosa c'è di solito dietro</th></tr></thead><tbody><tr><td><code>NameError</code></td><td>un errore di battitura nel nome, oppure la cella che crea il nome non è ancora stata eseguita</td></tr><tr><td><code>NoMethodError</code></td><td>il metodo non esiste per questo oggetto; spesso si tratta di un <code>nil</code> inatteso</td></tr><tr><td><code>TypeError</code></td><td>due tipi di valori non vanno d'accordo, per esempio una stringa e un numero</td></tr><tr><td><code>ArgumentError</code></td><td>troppi o troppo pochi argomenti, oppure un valore con cui il metodo non sa lavorare</td></tr><tr><td><code>ZeroDivisionError</code></td><td>un numero intero è stato diviso per 0</td></tr><tr><td><code>KeyError</code></td><td><code>fetch</code> con una chiave che non esiste</td></tr><tr><td><code>SyntaxError</code></td><td>Ruby non capisce il codice: manca un <code>end</code>, una parentesi o una virgoletta</td></tr></tbody></table><p>Quando qualcosa esplode: 1. Leggi tutto il messaggio, classe di errore e testo. 2. Vai alla riga segnata. 3. Usa <code>p</code> per controllare che valori ci sono davvero lì. E se niente aiuta, incolla il messaggio in un motore di ricerca: di sicuro non sei la prima persona con questo errore. Come i tuoi programmi possano intercettare gli errori invece di andare in crash lo vedrai subito nella lezione {{nr:ausnahmen}}, la prossima.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception – tutte le classi di errore</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Esercizio:</strong> la cella qui sotto dovrebbe produrre la frase <code>Chunky eats 3 strips of bacon.</code>, ma contiene tre errori. Eseguila, leggi il messaggio, ripara il punto segnato e ripeti finché tutto funziona.</div>"
+            "html": "<p>Con un errore di sintassi non viene eseguita nessuna riga. Ruby indica con <code>^</code> dove si è bloccato: all'<code>if</code> che non riceve mai il suo <code>end</code>, e alla fine del codice, dove l'<code>end</code> sarebbe dovuto arrivare al più tardi. Un'indentazione ordinata mostra un buco così a colpo d'occhio.</p><p>Quando una cella fallisce: leggi il tipo e la descrizione, vai alla riga segnata e controlla lì i valori con <code>p</code>. La lezione {{nr:ausnahmen}} mostra come un programma intercetta da solo gli errori.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Exception.html' target='_blank'>Exception – tutte le classi di errore</a> · <a href='https://docs.ruby-lang.org/en/4.0/NoMethodError.html' target='_blank'>NoMethodError</a></div><div class='task'><strong>Esercizio:</strong> La cella qui sotto dovrebbe dare la frase <code>Chunky eats 3 strips of bacon.</code>, ma ha tre bug. Eseguila, leggi il messaggio, correggi il punto segnato ed eseguila di nuovo, finché compare la frase. Tieni il metodo <code>sentence</code>: deve funzionare per qualsiasi volpe.</div>"
           },
           {
             "t": "x",
             "code": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats \" + animal[:strips] + \" strips of bacon.\"\nend\n\nsentence(foxx, 3)\n",
             "hints": [
-              "Esegui la cella e affronta gli errori uno alla volta: prima non va la chiamata a <code>sentence</code> nell'ultima riga, poi il <code>+</code> dentro il metodo si lamenta di un numero."
+              "Prendi gli errori uno alla volta, nell'ordine in cui Ruby li segnala. I primi due sono nell'ultima riga, la chiamata di <code>sentence</code>; il terzo è il <code>+</code> dentro il metodo."
             ],
-            "check": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
-            "hint": "Uno per uno: <code>foxx</code> si chiama <code>fox</code>, <code>sentence</code> vuole un solo argomento, e il numero entra nel testo tramite interpolazione: <code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
-            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)"
+            "check": "(output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\") && ->(old, buf) do $stdout = buf; [sentence({ name: \"Ida\", strips: 5 })].all? { |said| said == \"Ida eats 5 strips of bacon.\" || said.nil? && buf.string.include?(\"Ida eats 5 strips of bacon.\") }; rescue StandardError; false; ensure; $stdout = old; end.($stdout, StringIO.new)",
+            "hint": "<code>foxx</code> va scritto <code>fox</code>, e <code>sentence</code> prende un solo argomento: <code>sentence(fox)</code>. Il numero entra nel testo con l'interpolazione: <code>\"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"</code>",
+            "solution": "fox = { name: \"Chunky\", strips: 3 }\n\ndef sentence(animal)\n  \"#{animal[:name]} eats #{animal[:strips]} strips of bacon.\"\nend\n\nsentence(fox)",
+            "feedback": [
+              {
+                "if": "code.match?(/strips:\\s*[\"']/)",
+                "say": "Hai trasformato il 3 in una stringa, così il <code>+</code> funziona. Ma il numero di strisce è un numero, e per una volpe con <code>strips: 5</code> il metodo fallisce. Lascia il 3 un numero e mettilo nel testo con <code>#{...}</code> o <code>to_s</code>."
+              },
+              {
+                "if": "output.include?(\"Chunky eats 3 strips of bacon.\") || result == \"Chunky eats 3 strips of bacon.\"",
+                "say": "La cella mostra la frase, ma il metodo <code>sentence</code> non la costruisce ancora a partire dalla volpe: per un'altra volpe fallisce o dice ancora Chunky. Chiama <code>sentence(fox)</code> nell'ultima riga e lascia che il metodo metta nel testo il nome e le strisce della volpe."
+              },
+              {
+                "if": "(output + result.to_s).delete(\" \").include?(\"Chunkyeats3stripsofbacon.\")",
+                "say": "Quasi: la cella mostra %{shown}. Confronta gli spazi intorno al 3 con la frase dell'esercizio."
+              }
+            ]
           },
           {
             "t": "h",
@@ -15300,7 +15640,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Fehler abfangen: rescue</h2><p>In Lektion {{nr:fehler}} hat jeder Fehler das Programm angehalten, und du hast den Code repariert. Manche Fehler liegen aber gar nicht am Code, sondern an dem, was hereinkommt: Jemand tippt „Speck“, wo eine Zahl hingehört. Ruby kennt zwei Arten, Text in eine Zahl zu verwandeln. <code>to_i</code> ist die stille: Es liest Ziffern, solange es welche findet, und gibt sonst einfach 0 zurück. <code>Integer(…)</code> ist die strenge:</p>"
+            "html": "<h2>Fehler abfangen: rescue</h2><p>In Lektion {{nr:fehler}} hast du Code repariert, der mit einem Fehler anhielt. Manche Fehler kommen aber von aussen: Jemand tippt „Speck“, wo eine Zahl hingehört. Ruby kennt zwei Wege, Text in eine Zahl zu verwandeln. Führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -15308,7 +15648,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>„12 Streifen“ wird still zu 12, „Speck“ still zu 0 – manchmal praktisch, oft eine Lüge: Hat der Fuchs wirklich 0 Streifen gegessen, oder hat er sich vertippt? <code>Integer</code> nimmt nur Text, der ganz und gar eine Zahl ist. Alles andere meldet es als Fehler:</p>"
+            "html": "<p><code>to_i</code> liest Ziffern, solange es welche findet: Aus „12 Streifen“ wird 12, aus „Speck“ wird 0. Hat der Fuchs keinen Streifen gegessen, oder hat er sich vertippt? Das verrät <code>to_i</code> nicht. <code>Integer</code> ist streng: Es nimmt nur Text, der eine ganze Zahl ist. Was erwartest du von <code>Integer(\"Speck\")</code> – 0, <code>nil</code> oder etwas anderes?</p>"
           },
           {
             "t": "c",
@@ -15317,7 +15657,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: invalid value for Integer(): \"Speck\"</code> – „ungültiger Wert“. Gut, dass wir es wissen! Nur hält der Fehler das ganze Programm an. Damit es weiterläuft, <strong>fängst</strong> du ihn ab: Code, der schiefgehen kann, kommt zwischen <code>begin</code> und <code>rescue</code>; hinter <code>rescue</code> steht, welcher Fehler gemeint ist, und darunter, was dann geschehen soll:</p>"
+            "html": "<p>Etwas anderes: einen <code>ArgumentError</code>, und das Programm hält an. Damit es weiterläuft, <strong>fängst</strong> du den Fehler ab. Der Code, der schiefgehen kann, kommt zwischen <code>begin</code> und <code>rescue</code>; hinter <code>rescue</code> steht die Art des Fehlers, darunter, was dann geschehen soll. Welche der drei <code>puts</code> laufen?</p>"
           },
           {
             "t": "c",
@@ -15325,7 +15665,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Geh die Zelle mit ⏯ durch: <code>Integer</code> löst den Fehler aus, und Ruby springt sofort zum <code>rescue</code> – das <code>puts</code> mit der Zahl kommt nie dran. Nach dem <code>end</code> läuft das Programm ganz normal weiter. Mit <code>=&gt; e</code> bekommst du den Fehler selbst in die Hand: <code>e.class</code> ist seine Art, <code>e.message</code> seine Meldung. Und weil verschiedene Dinge schiefgehen können, darf es mehrere <code>rescue</code> geben – Ruby nimmt das erste, das passt. Zwölf Streifen, gerecht verteilt:</p>"
+            "html": "<p>Zwei. Geh sie mit ⏯ durch: Nach dem Fehler springt Ruby zum <code>rescue</code> und überspringt das <code>puts</code> mit der Zahl; nach dem <code>end</code> läuft das Programm weiter. Mach oben aus <code>\"Speck\"</code> eine <code>\"42\"</code> und führ die Zelle nochmal aus.</p><p>Ein <code>begin</code> darf mehrere <code>rescue</code> haben; Ruby nimmt das erste, das passt. Mit <code>=&gt; e</code> hast du den Fehler selbst in der Hand: <code>e.class</code> ist seine Art, <code>e.message</code> seine Meldung. Zwölf Streifen, gerecht verteilt:</p>"
           },
           {
             "t": "c",
@@ -15333,7 +15673,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fehler auslösen kannst du auch selbst, mit <code>raise</code>: die Fehlerklasse, ein Komma, deine Meldung. Das lohnt sich, wenn deine Methode mit einem Wert nichts anfangen kann – lieber sofort ein klarer Fehler als später ein rätselhaftes Ergebnis. Chunkys Speckstand verkauft mindestens einen Streifen:</p>"
+            "html": "<p>Einen Fehler auslösen kannst du auch selbst, mit <code>raise</code>: die Art des Fehlers, ein Komma, deine Meldung. Eine Methode, die mit einem Wert nichts anfangen kann, sagt das sofort. Chunkys Speckstand verkauft mindestens einen Streifen:</p>"
           },
           {
             "t": "c",
@@ -15342,7 +15682,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Da ist er, dein eigener <code>ArgumentError</code> mit deiner Meldung – rot wie die von Ruby, und genau an der Stelle, wo der falsche Wert hereinkam. Abfangen geht wie gehabt, und in einer Methode brauchst du dafür nicht einmal <code>begin</code>: Ein <code>rescue</code> direkt im Methodenkörper fängt ab, was davor in der Methode schiefgeht. Zwei Helfer kommen dazu: <code>else</code> läuft nur, wenn <em>kein</em> Fehler kam, und <code>ensure</code> läuft <em>immer</em> zum Schluss, ob mit Fehler oder ohne – der richtige Platz zum Aufräumen:</p>"
+            "html": "<p>Dein eigener <code>ArgumentError</code>, rot wie die von Ruby. In einer Methode brauchst du kein <code>begin</code>: Ein <code>rescue</code> im Methodenkörper fängt ab, was darüber schiefgeht. <code>else</code> läuft nur, wenn kein Fehler kam; <code>ensure</code> läuft jedes Mal zum Schluss. Bevor du die Zelle ausführst: Erscheint Chunkys Notiz vor oder nach jeder Antwort?</p>"
           },
           {
             "t": "c",
@@ -15350,7 +15690,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Geh die drei Bestellungen mit ⏯ durch und schau auf die Reihenfolge: Chunkys Notiz erscheint jedes Mal <em>vor</em> der Antwort. <code>ensure</code> läuft, während die Methode zurückkehrt – noch bevor <code>puts</code> ihr Ergebnis bekommt. Den Rückgabewert ändert es aber nicht: Der kommt vom <code>rescue</code>, wenn ein Fehler kam, sonst vom <code>else</code>.</p><p>Manchmal hilft es, es einfach nochmal zu versuchen. <code>retry</code> im <code>rescue</code> springt zurück an den Anfang von <code>begin</code>. Damit das nicht ewig so weitergeht, zählst du mit:</p>"
+            "html": "<p>Davor, jedes Mal. <code>ensure</code> läuft, während die Methode zurückkehrt – bevor <code>puts</code> die Antwort bekommt. Die Antwort selbst ändert es nicht: Die kommt vom <code>rescue</code> oder vom <code>else</code>.</p><p><code>retry</code> im <code>rescue</code> springt an den Anfang von <code>begin</code> zurück und versucht es nochmal. Hier sind drei Versuche die Grenze:</p>"
           },
           {
             "t": "c",
@@ -15358,7 +15698,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ohne das <code>if versuche &lt; 3</code> würde <code>retry</code> bei einem Fehler, der jedes Mal wiederkommt, endlos weiterprobieren. Ein <code>retry</code> braucht darum immer eine Grenze.</p><p>Und wenn du nur eine Zahl oder nil willst, ganz ohne Fehler? Für diesen häufigen Fall haben <code>Integer</code> und <code>Float</code> eine Abkürzung, <code>exception: false</code>:</p>"
+            "html": "<p>Ohne Grenze würde <code>retry</code> bei einer Eingabe, die nie eine Zahl ist, endlos weiterprobieren. Willst du nur eine Zahl oder <code>nil</code>, nehmen <code>Integer</code> und <code>Float</code> auch <code>exception: false</code>:</p>"
           },
           {
             "t": "c",
@@ -15366,7 +15706,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Faustregel: Fang nur die Fehler ab, die du erwartest und mit denen du etwas Sinnvolles anfangen kannst – <code>rescue ArgumentError</code>, nicht ein nacktes <code>rescue</code>. Ein nacktes <code>rescue</code> fängt fast alles, auch den <code>NoMethodError</code> deines Tippfehlers, und dann suchst du ihn stundenlang. Und eine Methode, die mit einem Wert nichts anfangen kann, sagt das mit <code>raise</code> – wer sie aufruft, entscheidet, ob er den Fehler abfängt. Eigene Fehlerklassen zeigt später Lektion {{nr:tl-errors}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Aufgabe:</strong> Die Füchse haben aufgeschrieben, wie viele Streifen sie gegessen haben – nicht alle mit Zahlen. Schreib <code>zahl_oder_nil(text)</code>: Sie gibt die Zahl im Text zurück (<code>\"42\"</code> → 42), und wenn der Text keine ganze Zahl ist, fängt sie den Fehler von <code>Integer</code> mit <code>rescue</code> ab und gibt <code>nil</code> zurück. Zähl damit in <code>summe</code> die echten Zahlen der Zettel zusammen.</div>"
+            "html": "<p>Fang nur die Fehler ab, die du erwartest: <code>rescue ArgumentError</code>, kein nacktes <code>rescue</code>. Ein nacktes fängt auch den <code>NoMethodError</code> eines Tippfehlers, und der Tippfehler bleibt versteckt. Eigene Fehlerklassen folgen in Lektion {{nr:tl-errors}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Aufgabe:</strong> Die Füchse haben aufgeschrieben, wie viele Streifen jeder gegessen hat – nicht alle in Ziffern. Schreib <code>zahl_oder_nil(text)</code>: Sie gibt die ganze Zahl im Text zurück (<code>\"42\"</code> → 42); löst <code>Integer</code> seinen Fehler aus, fängt die Methode ihn mit <code>rescue</code> ab und gibt <code>nil</code> zurück. Zähl dann mit deiner Methode die Zahlen der Zettel in <code>summe</code> zusammen – bei diesen Zetteln 9.</div>"
           },
           {
             "t": "x",
@@ -15374,9 +15714,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Wie <code>bestellung</code> oben, nur kürzer: In der Methode steht <code>Integer(text)</code>, darunter ein <code>rescue ArgumentError</code>, das <code>nil</code> zurückgibt – ganz ohne <code>begin</code>. Für die Summe hilft <code>sum</code> mit Block, und <code>|| 0</code> macht aus nil eine 0."
             ],
-            "check": "zahl_oder_nil(\"42\") == 42 && zahl_oder_nil(\"-7\") == -7 && zahl_oder_nil(\"drei\").nil? && zahl_oder_nil(\"\").nil? && zahl_oder_nil(\"4.5\").nil? && zahl_oder_nil(\"12 Streifen\").nil? && summe == 9 && code.include?(\"rescue\") && code.match?(/^\\s*def zahl_oder_nil\\b/)",
+            "check": "zahl_oder_nil(\"42\") == 42 && zahl_oder_nil(\"-7\") == -7 && zahl_oder_nil(\"drei\").nil? && zahl_oder_nil(\"\").nil? && zahl_oder_nil(\"4.5\").nil? && zahl_oder_nil(\"12 Streifen\").nil? && summe == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bzahl_oder_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bzettel\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"zettel\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*summe\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def zahl_oder_nil\\b/)",
             "hint": "<code>def zahl_oder_nil(text)</code>, darin <code>Integer(text)</code>, dann <code>rescue ArgumentError</code> und <code>nil</code>, dann <code>end</code>. Und <code>summe = zettel.sum { |z| zahl_oder_nil(z) || 0 }</code>.",
-            "solution": "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\nsumme = zettel.sum { |z| zahl_oder_nil(z) || 0 }"
+            "solution": "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\nsumme = zettel.sum { |z| zahl_oder_nil(z) || 0 }",
+            "feedback": [
+              {
+                "if": "code.include?(\"exception: false\") && !code.match?(/^[^#\\n]*\\brescue\\b/)",
+                "say": "<code>exception: false</code> liefert die richtigen Werte – aber die Aufgabe übt <code>rescue</code>. Lass <code>Integer(text)</code> seinen Fehler auslösen und fang ihn mit <code>rescue ArgumentError</code> ab."
+              },
+              {
+                "if": "(zahl_oder_nil(\"drei\") rescue :fehler) == 0",
+                "say": "<code>zahl_oder_nil(\"drei\")</code> gibt 0. Dann sehen ein Zettel mit null Streifen und ein Zettel ohne Zahl gleich aus. Für Text, der keine ganze Zahl ist, gib <code>nil</code> zurück."
+              },
+              {
+                "if": "code.match?(/^\\s*summe\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*summe\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bzettel\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"zettel\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*summe\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
+                "say": "Die Summe kommt noch nicht aus den Zetteln. Lass deine Methode sie lesen: Ruf <code>zahl_oder_nil</code> für jeden Zettel in <code>zettel</code> auf und zähl zusammen, was zurückkommt."
+              },
+              {
+                "if": "!code.match?(/^\\s*summe\\s*=/)",
+                "say": "Die Zelle zeigt %{shown}, aber <code>summe</code> gibt es noch nicht. Halte die Summe in einer Variablen fest: <code>summe = …</code>"
+              }
+            ]
           },
           {
             "t": "h",
@@ -15401,7 +15759,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Catching errors: rescue</h2><p>In lesson {{nr:fehler}} every error stopped the program, and you repaired the code. But some errors aren't the code's fault at all – they come from what comes in: someone types “bacon” where a number belongs. Ruby knows two ways of turning text into a number. <code>to_i</code> is the quiet one: it reads digits for as long as it finds any, and otherwise simply returns 0. <code>Integer(…)</code> is the strict one:</p>"
+            "html": "<h2>Catching errors: rescue</h2><p>In lesson {{nr:fehler}} you repaired code that stopped with an error. Some errors come from outside the code: someone types “bacon” where a number belongs. Ruby has two ways to turn text into a number. Run the cell:</p>"
           },
           {
             "t": "c",
@@ -15409,7 +15767,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“12 strips” quietly becomes 12, “bacon” quietly becomes 0 – handy sometimes, often a lie: did the fox really eat 0 strips, or did it mistype? <code>Integer</code> only accepts text that is a number through and through. Anything else, it reports as an error:</p>"
+            "html": "<p><code>to_i</code> reads digits for as long as it finds any: “12 strips” becomes 12, “bacon” becomes 0. Did the fox eat no strips, or did it mistype? <code>to_i</code> can't tell. <code>Integer</code> is strict: it takes only text that is a whole number. What do you expect from <code>Integer(\"bacon\")</code> – 0, <code>nil</code>, or something else?</p>"
           },
           {
             "t": "c",
@@ -15418,7 +15776,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: invalid value for Integer(): \"bacon\"</code> – good to know! Only, the error stops the whole program. To keep it running, you <strong>catch</strong> the error: code that may go wrong goes between <code>begin</code> and <code>rescue</code>; after <code>rescue</code> comes which error you mean, and below it what should happen then:</p>"
+            "html": "<p>Something else: an <code>ArgumentError</code>, and the program stops. To keep it running, you <strong>catch</strong> the error. The code that may fail goes between <code>begin</code> and <code>rescue</code>; after <code>rescue</code> comes the kind of error, below it what to do then. Which of the three <code>puts</code> will run?</p>"
           },
           {
             "t": "c",
@@ -15426,7 +15784,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Step through the cell with ⏯: <code>Integer</code> raises the error, and Ruby jumps straight to the <code>rescue</code> – the <code>puts</code> with the number never gets its turn. After the <code>end</code>, the program carries on as normal. With <code>=&gt; e</code> you get hold of the error itself: <code>e.class</code> is its kind, <code>e.message</code> its message. And since different things can go wrong, there may be several <code>rescue</code>s – Ruby takes the first one that fits. Twelve strips, shared out fairly:</p>"
+            "html": "<p>Two. Step through it with ⏯: after the error Ruby jumps to <code>rescue</code> and skips the <code>puts</code> with the number; after <code>end</code> the program carries on. Change <code>\"bacon\"</code> above to <code>\"42\"</code> and run it again.</p><p>A <code>begin</code> may have several <code>rescue</code>s; Ruby takes the first that fits. With <code>=&gt; e</code> you hold the error itself: <code>e.class</code> is its kind, <code>e.message</code> its message. Twelve strips, shared fairly:</p>"
           },
           {
             "t": "c",
@@ -15434,7 +15792,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>You can raise errors yourself, too, with <code>raise</code>: the error class, a comma, your message. That pays off when your method can't do anything with a value – better a clear error right away than a puzzling result later. Chunky's bacon stall sells at least one strip:</p>"
+            "html": "<p>You can raise an error yourself with <code>raise</code>: the kind of error, a comma, your message. A method that can't use a value says so at once. Chunky's bacon stall sells at least one strip:</p>"
           },
           {
             "t": "c",
@@ -15443,7 +15801,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>There it is, your own <code>ArgumentError</code> with your own message – red like Ruby's, and right at the spot where the wrong value came in. Catching it works as before, and inside a method you don't even need <code>begin</code>: a <code>rescue</code> right in the method body catches whatever goes wrong in the method before it. Two helpers join in: <code>else</code> runs only when <em>no</em> error came, and <code>ensure</code> <em>always</em> runs at the end, with an error or without – the right place for tidying up:</p>"
+            "html": "<p>Your own <code>ArgumentError</code>, red like Ruby's. Inside a method you need no <code>begin</code>: a <code>rescue</code> in the method body catches what goes wrong above it. <code>else</code> runs only when no error came; <code>ensure</code> runs at the end every time. Before you run it: does Chunky's note appear before or after each answer?</p>"
           },
           {
             "t": "c",
@@ -15451,7 +15809,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Step through the three orders with ⏯ and watch the order of things: Chunky's note appears <em>before</em> the answer every time. <code>ensure</code> runs while the method is returning – before <code>puts</code> even gets its result. It doesn't change the return value, though: that comes from the <code>rescue</code> when an error came, otherwise from the <code>else</code>.</p><p>Sometimes it helps simply to try again. <code>retry</code> in the <code>rescue</code> jumps back to the start of <code>begin</code>. So that it doesn't go on forever, you count along:</p>"
+            "html": "<p>Before, every time. <code>ensure</code> runs while the method returns, before <code>puts</code> gets the answer. It doesn't change the answer: that comes from <code>rescue</code> or from <code>else</code>.</p><p><code>retry</code> in a <code>rescue</code> jumps back to the start of <code>begin</code> and tries again. Here three attempts are the limit:</p>"
           },
           {
             "t": "c",
@@ -15459,7 +15817,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Without the <code>if attempts &lt; 3</code>, an error that comes back every time would make <code>retry</code> try forever. So a <code>retry</code> always needs a limit.</p><p>And if all you want is a number or nil, without any error? For this common case <code>Integer</code> and <code>Float</code> have a shortcut, <code>exception: false</code>:</p>"
+            "html": "<p>Without a limit, an input that is never a number would keep <code>retry</code> going forever. When a number or <code>nil</code> is all you want, <code>Integer</code> and <code>Float</code> take <code>exception: false</code>:</p>"
           },
           {
             "t": "c",
@@ -15467,7 +15825,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A rule of thumb: catch only the errors you expect and can do something sensible about – <code>rescue ArgumentError</code>, not a bare <code>rescue</code>. A bare <code>rescue</code> catches almost everything, including the <code>NoMethodError</code> of your typo, and then you hunt for it for hours. And a method that can't do anything with a value says so with <code>raise</code> – whoever calls it decides whether to catch the error. Error classes of your own come later, in lesson {{nr:tl-errors}}.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Task:</strong> The foxes have written down how many strips they ate – not all of them with numbers. Write <code>number_or_nil(text)</code>: it returns the number in the text (<code>\"42\"</code> → 42), and if the text isn't a whole number, it catches <code>Integer</code>'s error with <code>rescue</code> and returns <code>nil</code>. Use it to add up the real numbers on the notes in <code>total</code>.</div>"
+            "html": "<p>Catch only the errors you expect: <code>rescue ArgumentError</code>, not a bare <code>rescue</code>. A bare one also catches the <code>NoMethodError</code> of a typo, and the typo stays hidden. Error classes of your own follow in lesson {{nr:tl-errors}}.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Task:</strong> The foxes wrote down how many strips each of them ate – not all in digits. Write <code>number_or_nil(text)</code>: it returns the whole number in the text (<code>\"42\"</code> → 42); when <code>Integer</code> raises its error, the method catches it with <code>rescue</code> and returns <code>nil</code>. Then use your method to add up the numbers on the notes in <code>total</code> – 9 for these notes.</div>"
           },
           {
             "t": "x",
@@ -15475,9 +15833,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Like <code>take_order</code> above, only shorter: the method holds <code>Integer(text)</code>, below it a <code>rescue ArgumentError</code> that returns <code>nil</code> – no <code>begin</code> needed. For the total, <code>sum</code> with a block helps, and <code>|| 0</code> turns nil into 0."
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.include?(\"rescue\") && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>, inside it <code>Integer(text)</code>, then <code>rescue ArgumentError</code> and <code>nil</code>, then <code>end</code>. And <code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>.",
-            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }"
+            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
+            "feedback": [
+              {
+                "if": "code.include?(\"exception: false\") && !code.match?(/^[^#\\n]*\\brescue\\b/)",
+                "say": "<code>exception: false</code> gives the right values, but this task practises <code>rescue</code>: let <code>Integer(text)</code> raise its error and catch it with <code>rescue ArgumentError</code>."
+              },
+              {
+                "if": "(number_or_nil(\"three\") rescue :error) == 0",
+                "say": "<code>number_or_nil(\"three\")</code> gives 0, so a note with no strips and a note without a number look the same. For text that isn't a whole number, return <code>nil</code>."
+              },
+              {
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
+                "say": "The total doesn't come from the notes yet. Let your method read them: call <code>number_or_nil</code> on every note in <code>notes</code> and add up what comes back."
+              },
+              {
+                "if": "!code.match?(/^\\s*total\\s*=/)",
+                "say": "The cell shows %{shown}, but there is no <code>total</code> yet. Keep the sum in a variable: <code>total = …</code>"
+              }
+            ]
           },
           {
             "t": "h",
@@ -15502,7 +15878,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>エラーをつかまえる：rescue</h2><p>レッスン{{nr:fehler}}では、エラーが起きるたびにプログラムが止まり、あなたがコードを直しました。でも、コードのせいではないエラーもあります。入ってくるもののせいです。数を書くはずのところに、だれかが「bacon」と打ちこんだら？Rubyには、文字列を数に変える方法が2つあります。<code>to_i</code>は静かなほうです。数字が見つかるあいだだけ読み、見つからなければただ0を返します。<code>Integer(…)</code>はきびしいほうです：</p>"
+            "html": "<h2>エラーをつかまえる：rescue</h2><p>レッスン{{nr:fehler}}では、エラーで止まるコードを直しました。でも、コードの外からやって来るエラーもあります。数を書くところに「bacon」と入力された、といった場合です。Rubyには文字列を数に変える方法が2つあります。セルを実行してみてください：</p>"
           },
           {
             "t": "c",
@@ -15510,7 +15886,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>「12 strips」は静かに12に、「bacon」は静かに0になります。便利なこともありますが、うそになることも多いです。キツネは本当に0本食べたのでしょうか、それとも打ちまちがえたのでしょうか？<code>Integer</code>は、まるごと数になっている文字列しか受けつけません。それ以外は、はっきり知らせます：</p>"
+            "html": "<p><code>to_i</code>は、数字が見つかるあいだだけ読み進めます。「12 strips」は12に、「bacon」は0になります。キツネは本当に1本も食べなかったのでしょうか、それとも打ちまちがえたのでしょうか？<code>to_i</code>からはわかりません。<code>Integer</code>は厳格で、整数そのものの文字列しか受け取りません。<code>Integer(\"bacon\")</code>は何を返すと思いますか？0でしょうか、<code>nil</code>でしょうか、それとも別の何かでしょうか？</p>"
           },
           {
             "t": "c",
@@ -15519,7 +15895,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: invalid value for Integer(): \"bacon\"</code>は「正しくない値」という意味です。わかってよかった！ただ、このエラーはプログラム全体を止めてしまいます。止まらずに続けるには、エラーを<strong>つかまえ</strong>ます。失敗するかもしれないコードを<code>begin</code>と<code>rescue</code>の間に書き、<code>rescue</code>のうしろにどのエラーかを、その下にそのとき何をするかを書きます：</p>"
+            "html": "<p>答えは別の何か、<code>ArgumentError</code>です。そしてプログラムは止まります。止めずに続けるには、エラーを<strong>つかまえ</strong>ます。失敗するかもしれないコードを<code>begin</code>と<code>rescue</code>の間に書き、<code>rescue</code>のうしろにエラーの種類を、その下にそのときの処理を書きます。3つの<code>puts</code>のうち、どれが実行されるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -15527,7 +15903,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>⏯でセルを1ステップずつ実行してみましょう。<code>Integer</code>がエラーを起こすと、Rubyはすぐに<code>rescue</code>へ飛びます。数を表示する<code>puts</code>の番は、一度も来ません。<code>end</code>のあとは、プログラムがふつうに続きます。<code>=&gt; e</code>と書けば、エラーそのものを手に入れられます。<code>e.class</code>がその種類、<code>e.message</code>がそのメッセージです。いろいろな失敗がありうるので、<code>rescue</code>はいくつ書いてもかまいません。Rubyは最初に合うものを使います。12本のベーコンを公平に分けてみましょう：</p>"
+            "html": "<p>実行されるのは2つです。⏯で1行ずつ見てください。エラーが起きるとRubyは<code>rescue</code>へ飛び、数を表示する<code>puts</code>は飛ばされます。<code>end</code>のあとは、プログラムがふつうに続きます。上の<code>\"bacon\"</code>を<code>\"42\"</code>に変えて、もう一度実行してみてください。</p><p><code>begin</code>には<code>rescue</code>をいくつも書けます。Rubyは最初に合ったものを使います。<code>=&gt; e</code>と書くとエラーそのものを受け取れます。<code>e.class</code>がその種類、<code>e.message</code>がそのメッセージです。12本のベーコンを公平に分けます：</p>"
           },
           {
             "t": "c",
@@ -15535,7 +15911,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>エラーは<code>raise</code>で自分で起こすこともできます。エラーのクラス、カンマ、自分のメッセージの順に書きます。メソッドがある値ではどうにもならないときに役立ちます。あとでわけのわからない結果になるより、すぐにはっきり知らせるほうがいいからです。Chunkyのベーコン屋さんは、1本から売っています：</p>"
+            "html": "<p>エラーは<code>raise</code>で自分で起こすこともできます。エラーの種類、カンマ、メッセージの順に書きます。使えない値を受け取ったメソッドは、すぐにそう伝えられます。Chunkyのベーコン屋台では、1本以上でないと売れません：</p>"
           },
           {
             "t": "c",
@@ -15544,7 +15920,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>出ました、あなた自身の<code>ArgumentError</code>です。あなたのメッセージつきで、Rubyのものと同じように赤く表示され、まちがった値が入ってきたちょうどその場所で止まります。つかまえ方はこれまでと同じです。メソッドの中なら<code>begin</code>さえいりません。メソッドの本体に直接<code>rescue</code>を書けば、それより前でメソッドが失敗したときにつかまえます。助っ人も2つあります。<code>else</code>はエラーが<em>なかった</em>ときだけ動き、<code>ensure</code>はエラーがあってもなくても<em>必ず</em>最後に動きます。あと片づけにぴったりの場所です：</p>"
+            "html": "<p>自分で起こした<code>ArgumentError</code>も、Rubyのエラーと同じく赤で表示されます。メソッドの中なら<code>begin</code>はいりません。メソッド本体に書いた<code>rescue</code>が、その上で起きたエラーをつかまえます。<code>else</code>はエラーがなかったときだけ、<code>ensure</code>は毎回最後に実行されます。実行する前に考えてみてください。Chunkyのメモは、それぞれの答えの前に出るでしょうか、あとに出るでしょうか？</p>"
           },
           {
             "t": "c",
@@ -15552,7 +15928,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>⏯で3つの注文を1ステップずつ見て、順番に注目してください。Chunkyのメモは、毎回答えより<em>前に</em>出ています。<code>ensure</code>はメソッドが戻るとちゅう、<code>puts</code>が結果を受け取るより前に動くからです。ただし、戻り値は変わりません。戻り値は、エラーがあれば<code>rescue</code>から、なければ<code>else</code>から来ます。</p><p>もう一度やってみるとうまくいくこともあります。<code>rescue</code>の中の<code>retry</code>は、<code>begin</code>の最初に戻ります。いつまでも続かないように、回数を数えておきます：</p>"
+            "html": "<p>毎回、前に出ます。<code>ensure</code>はメソッドが戻るときに実行されるので、<code>puts</code>が答えを受け取るより先に動きます。答えそのものは変えません。答えは<code>rescue</code>か<code>else</code>から来ます。</p><p><code>rescue</code>の中で<code>retry</code>を使うと、<code>begin</code>の最初に戻ってもう一度やり直します。ここでは3回までに限っています：</p>"
           },
           {
             "t": "c",
@@ -15560,7 +15936,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>if attempts &lt; 3</code>がなければ、毎回起きるエラーのとき、<code>retry</code>は終わりなくやり直し続けます。だから<code>retry</code>には、いつも上限が必要です。</p><p>エラーなしで、数かnilだけがほしいときは？このよくある場面のために、<code>Integer</code>と<code>Float</code>には近道があります。<code>exception: false</code>です：</p>"
+            "html": "<p>上限がないと、いつまでも数にならない入力に対して、<code>retry</code>が永遠にやり直し続けます。数か<code>nil</code>がほしいだけなら、<code>Integer</code>と<code>Float</code>に<code>exception: false</code>を渡せます：</p>"
           },
           {
             "t": "c",
@@ -15568,7 +15944,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>目安はこうです。つかまえるのは、予想していて、うまく対処できるエラーだけにしましょう。<code>rescue ArgumentError</code>のように書き、何もつけない<code>rescue</code>は使いません。何もつけない<code>rescue</code>はほとんどのエラーをつかまえてしまいます。打ちまちがいの<code>NoMethodError</code>まで隠れてしまい、何時間も探すはめになります。そして、ある値ではどうにもならないメソッドは、<code>raise</code>でそう伝えます。エラーをつかまえるかどうかは、呼び出した側が決めます。自分のエラークラスは、あとでレッスン{{nr:tl-errors}}で紹介します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fcontrol.html#begin' target='_blank'>begin・rescue・ensure</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/Integer.html' target='_blank'>Kernel.#Integer</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/raise.html' target='_blank'>Kernel.#raise</a></div><div class='task'><strong>課題：</strong>キツネたちが、ベーコンを何本食べたかをメモに書きました。でも、全員が数で書いたわけではありません。<code>number_or_nil(text)</code>を書きましょう。文字列の中の数を返し（<code>\"42\"</code> → 42）、文字列が整数でなければ、<code>Integer</code>のエラーを<code>rescue</code>でつかまえて<code>nil</code>を返します。それを使って、メモの本当の数の合計を<code>total</code>に入れてください。</div>"
+            "html": "<p>つかまえるのは、予想しているエラーだけにしましょう。<code>rescue ArgumentError</code>のように書き、何もつけない<code>rescue</code>は使いません。何もつけないと、打ちまちがいの<code>NoMethodError</code>までつかまえてしまい、まちがいが隠れます。自分のエラークラスは、レッスン{{nr:tl-errors}}で作ります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fcontrol.html#begin' target='_blank'>begin・rescue・ensure</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/Integer.html' target='_blank'>Kernel.#Integer</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/raise.html' target='_blank'>Kernel.#raise</a></div><div class='task'><strong>課題：</strong>キツネたちが、ベーコンを何本食べたかをメモに書きました。でも、全部が数字で書かれているわけではありません。<code>number_or_nil(text)</code>を書きましょう。文字列の中の整数を返し（<code>\"42\"</code> → 42）、<code>Integer</code>がエラーを起こしたら<code>rescue</code>でつかまえて<code>nil</code>を返します。そのメソッドを使ってメモの数を合計し、<code>total</code>に入れてください。このメモなら9になります。</div>"
           },
           {
             "t": "x",
@@ -15576,9 +15952,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上の<code>take_order</code>と同じで、もっと短いよ。メソッドの中に<code>Integer(text)</code>、その下に<code>nil</code>を返す<code>rescue ArgumentError</code>。<code>begin</code>はいらないんだ。合計にはブロックつきの<code>sum</code>が使えるし、<code>|| 0</code>でnilを0にできるよ。"
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.include?(\"rescue\") && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>、中に<code>Integer(text)</code>、それから<code>rescue ArgumentError</code>と<code>nil</code>、最後に<code>end</code>。そして<code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>だよ。",
-            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }"
+            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
+            "feedback": [
+              {
+                "if": "code.include?(\"exception: false\") && !code.match?(/^[^#\\n]*\\brescue\\b/)",
+                "say": "<code>exception: false</code>でも正しい値は出るね。でもこの課題は<code>rescue</code>の練習だよ。<code>Integer(text)</code>にエラーを起こさせて、<code>rescue ArgumentError</code>でつかまえてみて。"
+              },
+              {
+                "if": "(number_or_nil(\"three\") rescue :error) == 0",
+                "say": "<code>number_or_nil(\"three\")</code>が0になってるよ。これだと、0本のメモと数じゃないメモの区別がつかない。整数じゃない文字列には<code>nil</code>を返そう。"
+              },
+              {
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
+                "say": "合計がまだメモから来ていないね。メモはメソッドに読ませよう。<code>notes</code>のどのメモにも<code>number_or_nil</code>を呼んで、返ってきた数を足すんだ。"
+              },
+              {
+                "if": "!code.match?(/^\\s*total\\s*=/)",
+                "say": "セルには%{shown}と出てるけど、<code>total</code>がまだないよ。合計を変数に入れよう：<code>total = …</code>"
+              }
+            ]
           },
           {
             "t": "h",
@@ -15603,7 +15997,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Intercepter les erreurs : rescue</h2><p>Dans la leçon {{nr:fehler}}, chaque erreur arrêtait le programme, et vous répariez le code. Mais certaines erreurs ne sont pas du tout la faute du code – elles viennent de ce qui arrive de l’extérieur : quelqu’un tape « bacon » là où il faut un nombre. Ruby connaît deux façons de transformer du texte en nombre. <code>to_i</code> est la discrète : elle lit des chiffres tant qu’elle en trouve, et sinon renvoie simplement 0. <code>Integer(…)</code> est la stricte :</p>"
+            "html": "<h2>Intercepter les erreurs : rescue</h2><p>Dans la leçon {{nr:fehler}}, vous avez réparé du code qu’une erreur arrêtait. Certaines erreurs viennent pourtant de l’extérieur : quelqu’un tape « bacon » là où il faut un nombre. Ruby connaît deux façons de transformer du texte en nombre. Exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -15611,7 +16005,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>« 12 strips » devient discrètement 12, « bacon » devient discrètement 0 – pratique parfois, souvent un mensonge : le renard a-t-il vraiment mangé 0 tranche, ou a-t-il fait une faute de frappe ? <code>Integer</code> n’accepte qu’un texte qui est un nombre de bout en bout. Tout le reste, elle le signale par une erreur :</p>"
+            "html": "<p><code>to_i</code> lit des chiffres tant qu’il en trouve : « 12 strips » devient 12, « bacon » devient 0. Le renard n’a-t-il mangé aucune tranche, ou s’est-il trompé de touche ? <code>to_i</code> ne le dit pas. <code>Integer</code> est strict : il n’accepte qu’un texte qui est un nombre entier. Qu’attendez-vous de <code>Integer(\"bacon\")</code> : 0, <code>nil</code> ou autre chose ?</p>"
           },
           {
             "t": "c",
@@ -15620,7 +16014,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: invalid value for Integer(): \"bacon\"</code> – bon à savoir ! Seulement, l’erreur arrête tout le programme. Pour qu’il continue, vous <strong>interceptez</strong> l’erreur : le code qui peut mal tourner se place entre <code>begin</code> et <code>rescue</code> ; après <code>rescue</code> vient l’erreur que vous visez, et en dessous ce qui doit se passer dans ce cas :</p>"
+            "html": "<p>Autre chose : une <code>ArgumentError</code>, et le programme s’arrête. Pour qu’il continue, vous <strong>interceptez</strong> l’erreur. Le code qui peut échouer se place entre <code>begin</code> et <code>rescue</code> ; après <code>rescue</code> vient le type d’erreur, en dessous ce qu’il faut faire alors. Lesquels des trois <code>puts</code> vont s’exécuter ?</p>"
           },
           {
             "t": "c",
@@ -15628,7 +16022,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Parcourez la cellule pas à pas avec ⏯ : <code>Integer</code> lève l’erreur, et Ruby saute directement au <code>rescue</code> – le <code>puts</code> avec le nombre n’a jamais son tour. Après le <code>end</code>, le programme continue normalement. Avec <code>=&gt; e</code>, vous mettez la main sur l’erreur elle-même : <code>e.class</code> est son type, <code>e.message</code> son message. Et comme différentes choses peuvent mal tourner, il peut y avoir plusieurs <code>rescue</code> – Ruby prend le premier qui convient. Douze tranches, partagées équitablement :</p>"
+            "html": "<p>Deux. Parcourez-la avec ⏯ : après l’erreur, Ruby saute au <code>rescue</code> et passe le <code>puts</code> avec le nombre ; après le <code>end</code>, le programme continue. Remplacez <code>\"bacon\"</code> par <code>\"42\"</code> plus haut et exécutez à nouveau.</p><p>Un <code>begin</code> peut avoir plusieurs <code>rescue</code> ; Ruby prend le premier qui convient. Avec <code>=&gt; e</code>, vous tenez l’erreur elle-même : <code>e.class</code> est son type, <code>e.message</code> son message. Douze tranches, partagées équitablement :</p>"
           },
           {
             "t": "c",
@@ -15636,7 +16030,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vous pouvez aussi lever des erreurs vous-même, avec <code>raise</code> : la classe d’erreur, une virgule, votre message. Cela vaut la peine quand votre méthode ne peut rien faire d’une valeur – mieux vaut protester tout de suite qu’un résultat déroutant plus tard. Le stand de bacon de Chunky vend au moins une tranche :</p>"
+            "html": "<p>Vous pouvez aussi lever une erreur vous-même avec <code>raise</code> : le type d’erreur, une virgule, votre message. Une méthode qui ne peut rien faire d’une valeur le dit tout de suite. Le stand de bacon de Chunky vend au moins une tranche :</p>"
           },
           {
             "t": "c",
@@ -15645,7 +16039,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La voilà, votre propre <code>ArgumentError</code> avec votre propre message – rouge comme celles de Ruby, et pile à l’endroit où la mauvaise valeur est arrivée. L’intercepter fonctionne comme avant, et dans une méthode, vous n’avez même pas besoin de <code>begin</code> : un <code>rescue</code> directement dans le corps de la méthode intercepte tout ce qui tourne mal dans la méthode avant lui. Deux assistants s’ajoutent : <code>else</code> ne s’exécute que si <em>aucune</em> erreur n’est survenue, et <code>ensure</code> s’exécute <em>toujours</em> à la fin, avec ou sans erreur – l’endroit idéal pour ranger :</p>"
+            "html": "<p>Voici votre propre <code>ArgumentError</code>, en rouge comme celles de Ruby. Dans une méthode, pas besoin de <code>begin</code> : un <code>rescue</code> dans le corps de la méthode intercepte ce qui échoue au-dessus. <code>else</code> ne s’exécute que s’il n’y a pas eu d’erreur ; <code>ensure</code> s’exécute à la fin, à chaque fois. Avant d’exécuter : la note de Chunky apparaît-elle avant ou après chaque réponse ?</p>"
           },
           {
             "t": "c",
@@ -15653,7 +16047,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Parcourez les trois commandes pas à pas avec ⏯ et observez l’ordre des choses : la note de Chunky apparaît à chaque fois <em>avant</em> la réponse. <code>ensure</code> s’exécute pendant que la méthode se termine – avant même que <code>puts</code> reçoive son résultat. Il ne change cependant pas la valeur de retour : celle-ci vient du <code>rescue</code> quand une erreur est survenue, sinon du <code>else</code>.</p><p>Parfois, il suffit tout simplement de réessayer. <code>retry</code> dans le <code>rescue</code> revient au début du <code>begin</code>. Pour que cela ne dure pas éternellement, vous comptez les essais :</p>"
+            "html": "<p>Avant, à chaque fois. <code>ensure</code> s’exécute pendant que la méthode se termine, avant que <code>puts</code> reçoive la réponse. Il ne change pas la réponse : elle vient du <code>rescue</code> ou du <code>else</code>.</p><p>Dans un <code>rescue</code>, <code>retry</code> revient au début du <code>begin</code> et réessaie. Ici, la limite est de trois essais :</p>"
           },
           {
             "t": "c",
@@ -15661,7 +16055,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sans le <code>if attempts &lt; 3</code>, une erreur qui revient à chaque fois ferait réessayer <code>retry</code> à l’infini. Un <code>retry</code> a donc toujours besoin d’une limite.</p><p>Et si tout ce que vous voulez, c’est un nombre ou nil, sans aucune erreur ? Pour ce cas fréquent, <code>Integer</code> et <code>Float</code> ont un raccourci, <code>exception: false</code> :</p>"
+            "html": "<p>Sans limite, une saisie qui n’est jamais un nombre ferait réessayer <code>retry</code> sans fin. Si vous voulez seulement un nombre ou <code>nil</code>, <code>Integer</code> et <code>Float</code> acceptent <code>exception: false</code> :</p>"
           },
           {
             "t": "c",
@@ -15669,7 +16063,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une règle pratique : n’interceptez que les erreurs auxquelles vous vous attendez et face auxquelles vous pouvez faire quelque chose de sensé – <code>rescue ArgumentError</code>, pas un <code>rescue</code> tout nu. Un <code>rescue</code> tout nu intercepte presque tout, y compris la <code>NoMethodError</code> de votre faute de frappe, et vous la cherchez ensuite pendant des heures. Et une méthode qui ne peut rien faire d’une valeur le dit avec <code>raise</code> – c’est l’appelant qui décide s’il intercepte l’erreur. Vos propres classes d’erreur viendront plus tard, dans la leçon {{nr:tl-errors}}.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Exercice :</strong> Les renards ont noté combien de tranches ils ont mangées – pas tous avec des chiffres. Écrivez <code>number_or_nil(text)</code> : la méthode renvoie le nombre contenu dans le texte (<code>\"42\"</code> → 42), et si le texte n’est pas un nombre entier, elle intercepte l’erreur d’<code>Integer</code> avec <code>rescue</code> et renvoie <code>nil</code>. Utilisez-la pour additionner dans <code>total</code> les vrais nombres des notes.</div>"
+            "html": "<p>N’interceptez que les erreurs que vous attendez : <code>rescue ArgumentError</code>, pas un <code>rescue</code> tout nu. Celui-ci intercepte aussi la <code>NoMethodError</code> d’une faute de frappe, et la faute reste cachée. Vos propres classes d’erreur viendront dans la leçon {{nr:tl-errors}}.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Exercice :</strong> Les renards ont noté combien de tranches chacun a mangées – pas tous en chiffres. Écrivez <code>number_or_nil(text)</code> : elle renvoie le nombre entier du texte (<code>\"42\"</code> → 42) ; quand <code>Integer</code> lève son erreur, la méthode l’intercepte avec <code>rescue</code> et renvoie <code>nil</code>. Additionnez ensuite avec votre méthode les nombres des notes dans <code>total</code> – 9 pour ces notes.</div>"
           },
           {
             "t": "x",
@@ -15677,9 +16071,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comme <code>take_order</code> plus haut, en plus court : la méthode contient <code>Integer(text)</code>, en dessous un <code>rescue ArgumentError</code> qui renvoie <code>nil</code> – pas besoin de <code>begin</code>. Pour le total, <code>sum</code> avec un bloc vous aide, et <code>|| 0</code> transforme nil en 0."
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.include?(\"rescue\") && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>, dedans <code>Integer(text)</code>, puis <code>rescue ArgumentError</code> et <code>nil</code>, puis <code>end</code>. Et <code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>.",
-            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }"
+            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
+            "feedback": [
+              {
+                "if": "code.include?(\"exception: false\") && !code.match?(/^[^#\\n]*\\brescue\\b/)",
+                "say": "<code>exception: false</code> donne les bonnes valeurs, mais cet exercice entraîne <code>rescue</code> : laissez <code>Integer(text)</code> lever son erreur et interceptez-la avec <code>rescue ArgumentError</code>."
+              },
+              {
+                "if": "(number_or_nil(\"three\") rescue :error) == 0",
+                "say": "<code>number_or_nil(\"three\")</code> donne 0 : une note à zéro tranche et une note sans nombre se confondent. Pour un texte qui n’est pas un nombre entier, renvoyez <code>nil</code>."
+              },
+              {
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
+                "say": "Le total ne vient pas encore des notes. Laissez votre méthode les lire : appelez <code>number_or_nil</code> sur chaque note de <code>notes</code> et additionnez ce qu’elle renvoie."
+              },
+              {
+                "if": "!code.match?(/^\\s*total\\s*=/)",
+                "say": "La cellule affiche %{shown}, mais il n’y a pas encore de <code>total</code>. Gardez la somme dans une variable : <code>total = …</code>"
+              }
+            ]
           },
           {
             "t": "h",
@@ -15690,7 +16102,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# def read_strips(text)\n#   ...   # le nombre ; plus de 10 : ArgumentError \"too much bacon: 50\"\n# end\n\n# def take_orders(texts)\n#   ...   # pour chaque texte le nombre, ou le message de l'erreur\n# end\n\n# take_orders([\"3\", \"50\", \"bacon\"])",
             "hints": [
-              "<code>read_strips</code> ressemble à <code>order_strips</code> plus haut, simplement avec <code>Integer(text)</code> d’abord et la limite 10. <code>take_orders</code> transforme chaque texte en résultat avec <code>map</code> ; dans le bloc, un <code>begin</code> … <code>rescue ArgumentError =&gt; e</code> intercepte l’erreur et donne <code>e.message</code>."
+              "<code>read_strips</code> ressemble à <code>order_strips</code> plus haut, mais avec <code>Integer(text)</code> d’abord et la limite 10. <code>take_orders</code> transforme chaque texte en résultat avec <code>map</code> ; dans le bloc, un <code>begin</code> … <code>rescue ArgumentError =&gt; e</code> intercepte l’erreur et donne <code>e.message</code>."
             ],
             "check": "->(catcher) { read_strips(\"3\") == 3 && read_strips(\"10\") == 10 && catcher.(-> { read_strips(\"50\") }) == \"too much bacon: 50\" && catcher.(-> { read_strips(\"11\") }) == \"too much bacon: 11\" && catcher.(-> { read_strips(\"bacon\") }).is_a?(String) }.( ->(f) { begin; f.call; nil; rescue ArgumentError => ex; ex.message; end }) && ->(r) { r.size == 3 && r[0] == 3 && r[1] == \"too much bacon: 50\" && r[2].is_a?(String) && r[2].include?(\"bacon\") }.(take_orders([\"3\", \"50\", \"bacon\"])) && take_orders([\"10\", \"12\", \"0\"]) == [10, \"too much bacon: 12\", 0] && code.include?(\"raise\") && code.match?(/^\\s*def take_orders\\b/)",
             "hint": "<code>count = Integer(text)</code>, puis <code>raise ArgumentError, \"too much bacon: #{count}\" if count &gt; 10</code> et <code>count</code>. Dans <code>take_orders</code> : <code>texts.map do |text|</code>, dedans <code>begin</code>, <code>read_strips(text)</code>, <code>rescue ArgumentError =&gt; e</code>, <code>e.message</code>, <code>end</code> – et un <code>end</code> pour le bloc.",
@@ -15704,7 +16116,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Catturare gli errori: rescue</h2><p>Nella lezione {{nr:fehler}} ogni errore fermava il programma, e tu correggevi il codice. Ma certi errori non sono affatto colpa del codice: vengono da ciò che arriva da fuori, per esempio qualcuno scrive “bacon” dove ci va un numero. Ruby conosce due modi per trasformare un testo in un numero. <code>to_i</code> è quello silenzioso: legge cifre finché ne trova, e altrimenti restituisce semplicemente 0. <code>Integer(…)</code> è quello severo:</p>"
+            "html": "<h2>Catturare gli errori: rescue</h2><p>Nella lezione {{nr:fehler}} hai riparato codice che un errore fermava. Alcuni errori però arrivano da fuori: qualcuno scrive “bacon” dove serve un numero. Ruby ha due modi per trasformare un testo in un numero. Esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -15712,7 +16124,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“12 strips” diventa in silenzio 12, “bacon” diventa in silenzio 0: a volte comodo, spesso una bugia. La volpe ha davvero mangiato 0 strisce, o ha sbagliato a scrivere? <code>Integer</code> accetta solo un testo che sia un numero dall'inizio alla fine. Tutto il resto lo segnala con un errore:</p>"
+            "html": "<p><code>to_i</code> legge cifre finché ne trova: “12 strips” diventa 12, “bacon” diventa 0. La volpe non ha mangiato nemmeno una striscia, o ha sbagliato a scrivere? <code>to_i</code> non lo dice. <code>Integer</code> è severo: accetta solo un testo che sia un numero intero. Che cosa ti aspetti da <code>Integer(\"bacon\")</code>: 0, <code>nil</code> o altro?</p>"
           },
           {
             "t": "c",
@@ -15721,7 +16133,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>ArgumentError: invalid value for Integer(): \"bacon\"</code>: buono a sapersi! Solo che l'errore ferma tutto il programma. Per farlo andare avanti, <strong>catturi</strong> l'errore: il codice che può andare storto va tra <code>begin</code> e <code>rescue</code>; dopo <code>rescue</code> viene l'errore che intendi, e sotto che cosa deve succedere in quel caso:</p>"
+            "html": "<p>Altro: un <code>ArgumentError</code>, e il programma si ferma. Per farlo andare avanti, <strong>catturi</strong> l'errore. Il codice che può fallire va tra <code>begin</code> e <code>rescue</code>; dopo <code>rescue</code> viene il tipo di errore, sotto che cosa fare in quel caso. Quali dei tre <code>puts</code> verranno eseguiti?</p>"
           },
           {
             "t": "c",
@@ -15729,7 +16141,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Segui la cella con ⏯: <code>Integer</code> solleva l'errore e Ruby salta dritto al <code>rescue</code>; il <code>puts</code> con il numero non arriva mai al suo turno. Dopo l'<code>end</code> il programma prosegue normalmente. Con <code>=&gt; e</code> metti le mani sull'errore stesso: <code>e.class</code> è il suo tipo, <code>e.message</code> il suo messaggio. E siccome possono andare storte cose diverse, ci possono essere più <code>rescue</code>: Ruby prende il primo che va bene. Dodici strisce, divise in modo equo:</p>"
+            "html": "<p>Due. Percorrila con ⏯: dopo l'errore Ruby salta al <code>rescue</code> e scavalca il <code>puts</code> con il numero; dopo l'<code>end</code> il programma prosegue. Qui sopra, cambia <code>\"bacon\"</code> in <code>\"42\"</code> ed esegui di nuovo.</p><p>Un <code>begin</code> può avere più <code>rescue</code>: Ruby prende il primo che corrisponde. Con <code>=&gt; e</code> hai in mano l'errore stesso: <code>e.class</code> è il suo tipo, <code>e.message</code> il suo messaggio. Dodici strisce, divise in modo giusto:</p>"
           },
           {
             "t": "c",
@@ -15737,7 +16149,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Puoi anche sollevare errori tu stesso, con <code>raise</code>: la classe dell'errore, una virgola, il tuo messaggio. Conviene quando il tuo metodo non sa che farsene di un valore: meglio un errore chiaro subito che un risultato misterioso più tardi. La bancarella del bacon di Chunky vende almeno una striscia:</p>"
+            "html": "<p>Puoi anche sollevare un errore tu stesso, con <code>raise</code>: il tipo di errore, una virgola, il tuo messaggio. Un metodo che non sa che farsene di un valore lo dice subito. La bancarella di bacon di Chunky vende almeno una striscia:</p>"
           },
           {
             "t": "c",
@@ -15746,7 +16158,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eccolo, il tuo <code>ArgumentError</code> con il tuo messaggio: rosso come quelli di Ruby, e proprio nel punto in cui è arrivato il valore sbagliato. Catturarlo funziona come prima, e dentro un metodo non ti serve nemmeno <code>begin</code>: un <code>rescue</code> direttamente nel corpo del metodo cattura tutto ciò che va storto nel metodo prima di lui. Si aggiungono due aiutanti: <code>else</code> viene eseguito solo quando <em>non</em> è arrivato nessun errore, e <code>ensure</code> viene eseguito <em>sempre</em> alla fine, con o senza errore: il posto giusto per fare ordine:</p>"
+            "html": "<p>Ecco il tuo <code>ArgumentError</code>, rosso come quelli di Ruby. Dentro un metodo non serve <code>begin</code>: un <code>rescue</code> nel corpo del metodo cattura ciò che va storto più sopra. <code>else</code> viene eseguito solo se non c'è stato nessun errore; <code>ensure</code> ogni volta, alla fine. Prima di eseguire: la nota di Chunky compare prima o dopo ogni risposta?</p>"
           },
           {
             "t": "c",
@@ -15754,7 +16166,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Segui le tre ordinazioni con ⏯ e guarda l'ordine delle cose: la nota di Chunky compare ogni volta <em>prima</em> della risposta. <code>ensure</code> viene eseguito mentre il metodo sta restituendo il risultato, prima ancora che <code>puts</code> lo riceva. Però non cambia il valore di ritorno: quello viene dal <code>rescue</code> quando è arrivato un errore, altrimenti dall'<code>else</code>.</p><p>A volte basta semplicemente riprovare. <code>retry</code> nel <code>rescue</code> salta di nuovo all'inizio del <code>begin</code>. Perché non vada avanti all'infinito, tieni il conto:</p>"
+            "html": "<p>Prima, ogni volta. <code>ensure</code> viene eseguito mentre il metodo restituisce il valore, prima che <code>puts</code> riceva la risposta. La risposta però non la cambia: viene dal <code>rescue</code> o dall'<code>else</code>.</p><p>In un <code>rescue</code>, <code>retry</code> torna all'inizio del <code>begin</code> e riprova. Qui il limite è di tre tentativi:</p>"
           },
           {
             "t": "c",
@@ -15762,7 +16174,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Senza l'<code>if attempts &lt; 3</code>, un errore che si ripresenta ogni volta farebbe riprovare <code>retry</code> all'infinito. Quindi un <code>retry</code> ha sempre bisogno di un limite.</p><p>E se vuoi solo un numero oppure nil, senza nessun errore? Per questo caso frequente <code>Integer</code> e <code>Float</code> hanno una scorciatoia, <code>exception: false</code>:</p>"
+            "html": "<p>Senza un limite, un input che non è mai un numero farebbe riprovare <code>retry</code> all'infinito. Se ti basta un numero o <code>nil</code>, <code>Integer</code> e <code>Float</code> accettano <code>exception: false</code>:</p>"
           },
           {
             "t": "c",
@@ -15770,7 +16182,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Una regola pratica: cattura solo gli errori che ti aspetti e di cui sai fare qualcosa di sensato, <code>rescue ArgumentError</code> e non un <code>rescue</code> nudo. Un <code>rescue</code> nudo cattura quasi tutto, compreso il <code>NoMethodError</code> del tuo errore di battitura, e poi lo cerchi per ore. E un metodo che non sa che farsene di un valore lo dice con <code>raise</code>: chi lo chiama decide se catturare l'errore. Le classi di errore tutte tue arrivano più avanti, nella lezione {{nr:tl-errors}}.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Esercizio:</strong> Le volpi hanno annotato quante strisce hanno mangiato, non tutte con le cifre. Scrivi <code>number_or_nil(text)</code>: restituisce il numero contenuto nel testo (<code>\"42\"</code> → 42), e se il testo non è un numero intero cattura l'errore di <code>Integer</code> con <code>rescue</code> e restituisce <code>nil</code>. Usalo per sommare in <code>total</code> i numeri veri dei biglietti.</div>"
+            "html": "<p>Cattura solo gli errori che ti aspetti: <code>rescue ArgumentError</code>, non un <code>rescue</code> nudo. Uno nudo cattura anche il <code>NoMethodError</code> di un errore di battitura, e l'errore resta nascosto. Le classi di errore tutte tue arrivano nella lezione {{nr:tl-errors}}.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/exceptions_rdoc.html' target='_blank'>begin, rescue, ensure</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-Integer' target='_blank'>Kernel#Integer</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise' target='_blank'>Kernel#raise</a></div><div class='task'><strong>Esercizio:</strong> Le volpi hanno annotato quante strisce ha mangiato ciascuna, non tutte in cifre. Scrivi <code>number_or_nil(text)</code>: restituisce il numero intero nel testo (<code>\"42\"</code> → 42); quando <code>Integer</code> solleva il suo errore, il metodo lo cattura con <code>rescue</code> e restituisce <code>nil</code>. Poi, con il tuo metodo, somma in <code>total</code> i numeri dei biglietti: per questi biglietti fa 9.</div>"
           },
           {
             "t": "x",
@@ -15778,9 +16190,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Come <code>take_order</code> qui sopra, solo più corto: il metodo contiene <code>Integer(text)</code>, sotto un <code>rescue ArgumentError</code> che restituisce <code>nil</code>, senza bisogno di <code>begin</code>. Per il totale ti aiuta <code>sum</code> con un blocco, e <code>|| 0</code> trasforma nil in 0."
             ],
-            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.include?(\"rescue\") && code.match?(/^\\s*def number_or_nil\\b/)",
+            "check": "number_or_nil(\"42\") == 42 && number_or_nil(\"-7\") == -7 && number_or_nil(\"three\").nil? && number_or_nil(\"\").nil? && number_or_nil(\"4.5\").nil? && number_or_nil(\"12 strips\").nil? && total == 9 && code.match?(/^[^#\\n]*\\brescue\\b/) && code.scan(/^[^#\\n]*\\bnumber_or_nil\\b/).size >= 2 && code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code) && code.match?(/^\\s*def number_or_nil\\b/)",
             "hint": "<code>def number_or_nil(text)</code>, dentro <code>Integer(text)</code>, poi <code>rescue ArgumentError</code> e <code>nil</code>, poi <code>end</code>. E <code>total = notes.sum { |n| number_or_nil(n) || 0 }</code>.",
-            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }"
+            "solution": "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
+            "feedback": [
+              {
+                "if": "code.include?(\"exception: false\") && !code.match?(/^[^#\\n]*\\brescue\\b/)",
+                "say": "<code>exception: false</code> dà i valori giusti, ma questo esercizio allena <code>rescue</code>: lascia che <code>Integer(text)</code> sollevi il suo errore e catturalo con <code>rescue ArgumentError</code>."
+              },
+              {
+                "if": "(number_or_nil(\"three\") rescue :error) == 0",
+                "say": "<code>number_or_nil(\"three\")</code> dà 0: così un biglietto con zero strisce e uno senza numero sembrano uguali. Per un testo che non è un numero intero, restituisci <code>nil</code>."
+              },
+              {
+                "if": "code.match?(/^\\s*total\\s*=\\s*[1-9][\\d +]*$/) || code.match?(/^\\s*total\\s*\\+?=/) && !(code.scan(/^[^#\\n]*\\bnotes\\b/).size >= 2 && ->(src; names) { src = src.gsub(/#.*|\"[^\"\\n]*\"|'[^'\\n]*'/, \"\"); names = [\"notes\"]; 3.times { src.scan(/(\\w+)\\.\\w+[^\\n{|]*(?:\\{|\\bdo\\b)\\s*(?:\\|([^|]*)\\|)?/) { |r, ps| names.concat(ps ? ps.scan(/\\w+/) : [\"_1\", \"_2\", \"it\"]) if names.include?(r) }; src.scan(/\\bfor\\s+(\\w+)\\s+in\\s+(\\w+)/) { |v, r| names << v if names.include?(r) }; src.scan(/(\\w+)\\s*(?:<<|\\.(?:push|append|unshift)\\b\\(?)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |v, rhs| names << v if rhs.scan(/\\w+/).any? { |w| names.include?(w) } }; src.scan(/(?:^|[{;|])\\s*(\\w+)\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/) { |n, rhs| names << n if rhs.scan(/\\w+/).any? { |w| names.include?(w) } } }; src.scan(/(?:^|[{;|])\\s*total\\s*\\+?=(?!=)\\s*((?:[^\\n}]*[(\\[+\\-*\\/,]\\s*\\n)*[^\\n}]*)/).any? { |m| m[0].scan(/\\w+/).any? { |w| names.include?(w) } } }.(code))",
+                "say": "Il totale non viene ancora dai biglietti. Lascia che sia il metodo a leggerli: chiama <code>number_or_nil</code> su ogni biglietto di <code>notes</code> e somma ciò che restituisce."
+              },
+              {
+                "if": "!code.match?(/^\\s*total\\s*=/)",
+                "say": "La cella mostra %{shown}, ma <code>total</code> non c'è ancora. Tieni la somma in una variabile: <code>total = …</code>"
+              }
+            ]
           },
           {
             "t": "h",
@@ -15808,7 +16238,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rekursion – Methoden, die sich selbst aufrufen</h2><p>Öffnest du eine russische Puppe, steckt eine kleinere darin, und in der eine noch kleinere – bis zur winzigsten, die sich nicht mehr öffnen lässt. Eine Methode kann genauso arbeiten: Sie löst ein grosses Problem, indem sie <em>sich selbst</em> mit einem etwas kleineren aufruft, bis das Problem so klein ist, dass die Antwort auf der Hand liegt. Das heisst <strong>Rekursion</strong>. Ein Countdown:</p>"
+            "html": "<h2>Rekursion – Methoden, die sich selbst aufrufen</h2><p>Seit Lektion {{nr:methoden}} rufen deine Methoden andere Methoden auf. Eine Methode darf sich auch selbst aufrufen. <code>countdown(3)</code> gibt 3 aus und ruft dann <code>countdown(2)</code> auf. Bevor du die Zelle ausführst: Was erscheint nach der 1?</p>"
           },
           {
             "t": "c",
@@ -15816,7 +16246,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jede Rekursion hat zwei Teile. Der <strong>Basisfall</strong> (<code>n == 0</code>) ist die winzigste Puppe: Hier hört die Methode auf, sich aufzurufen. Der <strong>rekursive Schritt</strong> erledigt ein bisschen Arbeit und gibt den Rest, eine Nummer kleiner, an den nächsten Aufruf weiter. Drück bei der Zelle oben auf ⏯ Schrittweise: <code>countdown(3)</code> ruft <code>countdown(2)</code> auf, das ruft <code>countdown(1)</code> auf …</p><p>Das klassische Beispiel ist die Fakultät: 5! = 5 · 4 · 3 · 2 · 1. Anders betrachtet ist 5! einfach 5 · 4!, und 4! ist 4 · 3!, bis hinunter zu 1!, und das ist einfach 1. Dieser Satz <em>ist</em> schon die Methode:</p>"
+            "html": "<p>3, 2, 1, Chunky Bacon! Jeder Aufruf gibt seine Zahl aus und reicht eine kleinere an den nächsten Aufruf weiter, bis <code>n</code> 0 ist. Das heisst <strong>Rekursion</strong>, und sie hat zwei Teile. Der <strong>Basisfall</strong> (<code>n == 0</code>) beendet sie, wie die kleinste russische Puppe, die sich nicht mehr öffnen lässt. Der <strong>rekursive Schritt</strong> erledigt ein Stück Arbeit und gibt den Rest weiter, eine Nummer kleiner.</p><p>Die Fakultät 5! ist 5 · 4 · 3 · 2 · 1. Anders gesagt: 5! ist 5 · 4!, und 1! ist 1. Dieser Satz ist schon die Methode:</p>"
           },
           {
             "t": "c",
@@ -15824,7 +16254,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Rubys ganze Zahlen werden so gross, wie sie müssen, darum hat <code>fakultaet(30)</code> klaglos 33 Stellen. Und ohne Basisfall? Die Methode würde sich ewig selbst aufrufen, jeder Aufruf wartet auf den nächsten, bis Ruby der Platz für wartende Aufrufe ausgeht und mit <code>SystemStackError: stack level too deep</code> anhält. Wie man so eine Meldung liest, weisst du aus Lektion {{nr:fehler}}.</p><p>Rekursion glänzt bei Dingen in Dingen – einer Schachtel in einer Schachtel in einer Schachtel. Diese Methode zählt jede Zahl in einem Array zusammen, egal wie tief es verschachtelt ist:</p>"
+            "html": "<p><code>fakultaet(30)</code> hat 33 Stellen: Rubys ganze Zahlen werden so gross, wie sie müssen. Lösch jetzt oben die Zeile <code>return 1 if n &lt;= 1</code> und führ die Zelle aus. Ohne Basisfall ruft sich die Methode immer weiter auf, bis Ruby der Platz für wartende Aufrufe ausgeht und mit <code>SystemStackError: stack level too deep</code> anhält. Setz die Zeile danach wieder ein.</p><p>Rekursion passt zu Dingen in Dingen. Diese Methode zählt jede Zahl in einem Array zusammen, egal wie tief es verschachtelt ist:</p>"
           },
           {
             "t": "c",
@@ -15832,7 +16262,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Schleife müsste wissen, wie tief die Schachteln gehen. Der Rekursion ist das egal: Jeder Aufruf packt eine Schicht aus und überlässt den Rest dem nächsten Aufruf. Ordner in Ordnern, die Tags einer HTML-Seite (Lektion {{nr:html}}), ein Stammbaum – alles Dinge in Dingen.</p><p>Rekursion kann auch verschwenderisch langsam sein. Bei den Fibonacci-Zahlen – 0, 1, 1, 2, 3, 5, 8 … – ist jede die Summe der beiden davor. Als Rekursion sind das zwei Zeilen, aber <code>fib(30)</code> würde sich 2,7 Millionen Mal aufrufen, weil es dieselben Zahlen immer wieder ausrechnet. Ein Hash als Gedächtnis hilft: Was einmal berechnet ist, wird nachgeschaut (<code>||=</code> rechnet nur, wenn der Hash noch nichts hat):</p>"
+            "html": "<p>Jeder Aufruf packt eine Schicht aus und überlässt den Rest dem nächsten Aufruf; eine Schleife kann das auch, mit einer Liste der noch offenen Schachteln, aber rekursiv ist es kürzer gesagt.</p><p>Rekursion kann aber auch Arbeit verschwenden. Jede Fibonacci-Zahl (0, 1, 1, 2, 3, 5, 8 …) ist die Summe der beiden davor. Das einfache <code>fib</code> rechnet dieselben Zahlen immer wieder aus: <code>fib(30)</code> braucht 2,7 Millionen Aufrufe. <code>schnelle_fib</code> merkt sich jedes Ergebnis in einem Hash, <code>gedaechtnis</code>, und <code>||=</code> rechnet nur, was der Hash noch nicht hat:</p>"
           },
           {
             "t": "c",
@@ -15840,7 +16270,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>schnelle_fib(90)</code> kommt mit weniger als 200 Aufrufen aus; das einfache <code>fib(90)</code> würde noch rechnen, wenn die Sonne erlischt.</p><p>Zum Schluss ein Rätsel, das mit Schleifen schwer und mit Rekursion kurz ist: die Türme von Hanoi. Scheiben verschiedener Grösse liegen auf dem linken Stab, die grösste unten. Bring sie alle auf den rechten Stab – immer nur eine Scheibe, und nie eine grössere auf eine kleinere. Der Trick: Um <em>n</em> Scheiben zu bewegen, bring die <em>n - 1</em> darüber auf den freien Stab, dann die grosse, dann die <em>n - 1</em> wieder obendrauf:</p>"
+            "html": "<p><code>schnelle_fib(90)</code> kommt mit weniger als 200 Aufrufen aus. Das einfache <code>fib(90)</code> bräuchte etwa 9 · 10<sup>18</sup> Aufrufe – selbst bei einer Milliarde pro Sekunde wären das Jahrhunderte.</p><p>Zum Schluss ein Rätsel: die Türme von Hanoi. Scheiben liegen auf dem linken Stab, die grösste unten. Bring alle auf den rechten Stab, immer nur eine Scheibe, und nie eine grössere auf eine kleinere. Um <em>n</em> Scheiben zu bewegen, bring die <em>n</em> - 1 über der grössten auf den freien Stab, dann die grösste, dann die <em>n</em> - 1 wieder obendrauf. Wie viele Züge erwartest du für drei Scheiben?</p>"
           },
           {
             "t": "c",
@@ -15848,7 +16278,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sieben Züge für drei Scheiben, allgemein 2<sup>n</sup> - 1. Eine Legende erzählt von Mönchen, die 64 goldene Scheiben bewegen; mit einem Zug pro Sekunde brauchen sie 585 Milliarden Jahre. Probier <code>hanoi(4, …)</code> – oder geh <code>hanoi(2, …)</code> mit ⏯ Schritt für Schritt durch und schau, wie sich die Aufrufe stapeln und wieder abbauen. In Lektion {{nr:turtle}} zeichnet Chunky mit Rekursion: eine Schneeflocke, deren Kanten Schneeflocken sind.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Methods</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Aufgabe:</strong> Schreib eine rekursive Methode <code>hoch(basis, exponent)</code>: <code>hoch(2, 10)</code> ist 2 · 2 · … · 2, zehnmal, also 1024. Basisfall: Alles hoch 0 ist 1. Rekursiver Schritt: <code>basis</code> mal <code>hoch(basis, exponent - 1)</code>. Natürlich ohne <code>**</code>!</div>"
+            "html": "<p>Sieben: <em>n</em> Scheiben brauchen 2<sup>n</sup> - 1 Züge. Probier <code>hanoi(4, …)</code>, oder geh <code>hanoi(2, …)</code> mit ⏯ durch und schau, wie sich die Aufrufe stapeln und wieder abbauen. In Lektion {{nr:turtle}} zeichnet Chunky mit Rekursion eine Schneeflocke.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Methods</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Aufgabe:</strong> Schreib eine rekursive Methode <code>hoch(basis, exponent)</code>: <code>hoch(2, 10)</code> ist 2 · 2 · … · 2, zehnmal, also 1024. Basisfall: Alles hoch 0 ist 1. Rekursiver Schritt: <code>basis</code> mal <code>hoch(basis, exponent - 1)</code>. Lass <code>**</code> und <code>pow</code> weg: Die Methode multipliziert selbst.</div>"
           },
           {
             "t": "x",
@@ -15856,9 +16286,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Fälle, wie bei <code>fakultaet</code>: Ist <code>exponent</code> 0, ist die Antwort sofort 1; sonst multiplizierst du <code>basis</code> mit dem, was die Methode für einen um eins kleineren Exponenten sagt."
             ],
-            "check": "hoch(2, 10) == 1024 && hoch(3, 0) == 1 && hoch(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def hoch.*?^\\1end\\b/m] || code[/^\\s*def hoch.*$/]).to_s.scan(\"hoch(\").size >= 2",
+            "check": "hoch(2, 10) == 1024 && hoch(3, 0) == 1 && hoch(5, 3) == 125 && !code.include?(\"**\") && !code.match?(/\\.pow\\b/) && ->(calls, trace) { trace = TracePoint.new(:call) { |tp| calls += 1 if tp.method_id == :hoch }; trace.enable { hoch(7, 4) }; calls > 1 }.(0, nil)",
             "hint": "<code>def hoch(basis, exponent)</code>, dann <code>return 1 if exponent == 0</code> und <code>basis * hoch(basis, exponent - 1)</code>, dann <code>end</code>.",
-            "solution": "def hoch(basis, exponent)\n  return 1 if exponent == 0\n  basis * hoch(basis, exponent - 1)\nend\n\nhoch(2, 10)"
+            "solution": "def hoch(basis, exponent)\n  return 1 if exponent == 0\n  basis * hoch(basis, exponent - 1)\nend\n\nhoch(2, 10)",
+            "feedback": [
+              {
+                "if": "code.include?(\"**\") || code.match?(/\\.pow\\b/)",
+                "say": "<code>**</code> und <code>pow</code> nehmen dir das Multiplizieren ab. Lass stattdessen <code>hoch</code> sich selbst aufrufen: <code>basis</code> mal <code>hoch(basis, exponent - 1)</code>."
+              },
+              {
+                "if": "(hoch(2, 3) rescue nil) == 0",
+                "say": "<code>hoch(2, 3)</code> ergibt 0: Jeder Aufruf multipliziert mit dem, was der Basisfall zurückgibt, und das ist 0. Alles hoch 0 ist 1."
+              },
+              {
+                "if": "code.match?(/exponent\\s*(==|<=)\\s*1\\b/)",
+                "say": "Dein Basisfall liegt bei Exponent 1, darum verfehlt ihn <code>hoch(3, 0)</code>. Alles hoch 0 ist 1: Setz den Basisfall auf <code>exponent == 0</code>."
+              },
+              {
+                "if": "(hoch(2, 10) rescue nil) == 1024 && (hoch(5, 3) rescue nil) == 125 && (hoch(3, 0) rescue nil) == 1",
+                "say": "<code>hoch</code> liefert die richtigen Werte, ruft sich aber noch nicht selbst auf. Die Aufgabe übt Rekursion: <code>basis</code> mal <code>hoch(basis, exponent - 1)</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -15883,7 +16331,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Recursion – methods that call themselves</h2><p>Open a Russian doll and there is a smaller doll inside, and inside that one a smaller one still – until the tiniest, which does not open. A method can work the same way: it solves a big problem by calling <em>itself</em> with a slightly smaller one, until the problem is so small that the answer is obvious. That is called <strong>recursion</strong>. A countdown:</p>"
+            "html": "<h2>Recursion – methods that call themselves</h2><p>Your methods have called other methods since lesson {{nr:methoden}}. A method may also call itself. <code>countdown(3)</code> prints 3 and then calls <code>countdown(2)</code>. Before you run the cell: what appears after the 1?</p>"
           },
           {
             "t": "c",
@@ -15891,7 +16339,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every recursion has two parts. The <strong>base case</strong> (<code>n == 0</code>) is the tiniest doll: here the method stops calling itself. The <strong>recursive step</strong> does a little work and hands the rest, one size smaller, to the next call. Press ⏯ Step through on the cell above: <code>countdown(3)</code> calls <code>countdown(2)</code>, which calls <code>countdown(1)</code> …</p><p>The classic example is the factorial: 5! = 5 · 4 · 3 · 2 · 1. Look at it differently and 5! is just 5 · 4!, and 4! is 4 · 3!, down to 1!, which is simply 1. That sentence <em>is</em> the method already:</p>"
+            "html": "<p>3, 2, 1, Chunky bacon! Each call prints its number and hands a smaller one to the next call, until <code>n</code> is 0. That is <strong>recursion</strong>, and it has two parts. The <strong>base case</strong> (<code>n == 0</code>) stops it, like the smallest nesting doll, which doesn't open. The <strong>recursive step</strong> does a little work and passes the rest on, one size smaller.</p><p>The factorial 5! is 5 · 4 · 3 · 2 · 1. Put another way, 5! is 5 · 4!, and 1! is 1. That sentence is the method:</p>"
           },
           {
             "t": "c",
@@ -15899,7 +16347,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby's integers grow as large as they need to, so <code>factorial(30)</code> has 33 digits without complaint. And without a base case? The method would call itself forever, every call waiting for the next one, until Ruby runs out of room for waiting calls and stops with <code>SystemStackError: stack level too deep</code>. You already know how to read such a message from lesson {{nr:fehler}}.</p><p>Recursion shines with things inside things – a box in a box in a box. This method adds up every number in an array, however deep it is nested:</p>"
+            "html": "<p><code>factorial(30)</code> has 33 digits: Ruby's whole numbers grow as large as they need to. Now delete the line <code>return 1 if n &lt;= 1</code> above and run the cell. Without its base case the method calls itself until Ruby runs out of room for waiting calls and stops with <code>SystemStackError: stack level too deep</code>. Put the line back afterwards.</p><p>Recursion suits things inside things. This method adds up every number in an array, however deeply it is nested:</p>"
           },
           {
             "t": "c",
@@ -15907,7 +16355,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A loop would have to know how deep the boxes go. The recursion does not care: each call unpacks one layer and leaves the rest to the next call. Folders in folders, the tags of an HTML page (lesson {{nr:html}}), a family tree – all of them are things inside things.</p><p>Recursion can also be wastefully slow. In the Fibonacci numbers – 0, 1, 1, 2, 3, 5, 8 … – each one is the sum of the two before it. Written as a recursion that is two lines, but <code>fib(30)</code> would call itself 2.7 million times, because it works out the same numbers over and over. A hash as a memory fixes it: what has been computed once is looked up (<code>||=</code> only computes when the hash has nothing yet):</p>"
+            "html": "<p>Each call unpacks one layer and leaves the rest to the next; a loop can do it too, with a list of the boxes still to open, but recursion says it more simply.</p><p>Recursion can also waste work. Each Fibonacci number (0, 1, 1, 2, 3, 5, 8 …) is the sum of the two before it. The plain <code>fib</code> works out the same numbers again and again: <code>fib(30)</code> makes 2.7 million calls. <code>fast_fib</code> notes every result in a hash, <code>memo</code>, and <code>||=</code> computes only what the hash doesn't hold yet:</p>"
           },
           {
             "t": "c",
@@ -15915,7 +16363,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>fast_fib(90)</code> makes fewer than 200 calls; the plain <code>fib(90)</code> would still be running when the sun burns out.</p><p>Finally, a puzzle that is hard to solve with loops and short with recursion: the Towers of Hanoi. Discs of different sizes sit on the left peg, the largest at the bottom. Move them all to the right peg – one disc at a time, and never a larger disc on a smaller one. The trick: to move <em>n</em> discs, move the <em>n - 1</em> above it to the spare peg, then the big one, then the <em>n - 1</em> back on top:</p>"
+            "html": "<p><code>fast_fib(90)</code> needs fewer than 200 calls. The plain <code>fib(90)</code> would need about 9 · 10<sup>18</sup> – centuries, even at a billion calls a second.</p><p>Last, a puzzle: the Towers of Hanoi. Discs sit on the left peg, the largest at the bottom. Move them all to the right peg, one disc at a time, never a larger disc on a smaller one. To move <em>n</em> discs, move the <em>n</em> - 1 above the largest to the spare peg, then the largest, then the <em>n</em> - 1 on top of it. How many moves do you expect for three discs?</p>"
           },
           {
             "t": "c",
@@ -15923,7 +16371,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Seven moves for three discs, 2<sup>n</sup> - 1 in general. A legend tells of monks who move 64 golden discs; at one move per second they need 585 billion years. Try <code>hanoi(4, …)</code> – or step through <code>hanoi(2, …)</code> with ⏯ and watch the calls pile up and unwind. In lesson {{nr:turtle}} Chunky draws with recursion: a snowflake whose edges are snowflakes.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Methods</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Task:</strong> Write a recursive method <code>power(base, exponent)</code>: <code>power(2, 10)</code> is 2 · 2 · … · 2, ten times, so 1024. Base case: anything to the power of 0 is 1. Recursive step: <code>base</code> times <code>power(base, exponent - 1)</code>. Without <code>**</code>, of course!</div>"
+            "html": "<p>Seven: <em>n</em> discs take 2<sup>n</sup> - 1 moves. Try <code>hanoi(4, …)</code>, or step through <code>hanoi(2, …)</code> with ⏯ and watch the calls pile up and unwind. In lesson {{nr:turtle}} Chunky draws a snowflake with recursion.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Methods</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Task:</strong> Write a recursive method <code>power(base, exponent)</code>: <code>power(2, 10)</code> is 2 · 2 · … · 2, ten times, so 1024. Base case: anything to the power of 0 is 1. Recursive step: <code>base</code> times <code>power(base, exponent - 1)</code>. Leave out <code>**</code> and <code>pow</code>: the method does the multiplying itself.</div>"
           },
           {
             "t": "x",
@@ -15931,13 +16379,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two cases, like in <code>factorial</code>: when <code>exponent</code> is 0 the answer is 1 straight away; otherwise multiply <code>base</code> by what the method says about an exponent one smaller."
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.match?(/\\.pow\\b/) && ->(calls, trace) { trace = TracePoint.new(:call) { |tp| calls += 1 if tp.method_id == :power }; trace.enable { power(7, 4) }; calls > 1 }.(0, nil)",
             "hint": "<code>def power(base, exponent)</code>, then <code>return 1 if exponent == 0</code> and <code>base * power(base, exponent - 1)</code>, then <code>end</code>.",
-            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)"
+            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
+            "feedback": [
+              {
+                "if": "code.include?(\"**\") || code.match?(/\\.pow\\b/)",
+                "say": "<code>**</code> and <code>pow</code> do the multiplying for you. Let <code>power</code> call itself instead: <code>base</code> times <code>power(base, exponent - 1)</code>."
+              },
+              {
+                "if": "(power(2, 3) rescue nil) == 0",
+                "say": "<code>power(2, 3)</code> gives 0: every call multiplies by what the base case returns, and that is 0. Anything to the power of 0 is 1."
+              },
+              {
+                "if": "code.match?(/exponent\\s*(==|<=)\\s*1\\b/)",
+                "say": "Your base case is at exponent 1, so <code>power(3, 0)</code> misses it. Anything to the power of 0 is 1: let the base case be <code>exponent == 0</code>."
+              },
+              {
+                "if": "(power(2, 10) rescue nil) == 1024 && (power(5, 3) rescue nil) == 125 && (power(3, 0) rescue nil) == 1",
+                "say": "<code>power</code> gives the right values, but it doesn't call itself yet. The task practises recursion: <code>base</code> times <code>power(base, exponent - 1)</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> Write <code>unbox(thing)</code>, which unpacks any nesting into one flat list: <code>unbox([1, [2, [3, [4]]], 5])</code> gives <code>[1, 2, 3, 4, 5]</code>, and a single thing gives a list with just that thing, <code>unbox(7)</code> → <code>[7]</code>. Without <code>flatten</code> – that's the point!</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> Write <code>unbox(thing)</code>, which unpacks any nesting into one flat list: <code>unbox([1, [2, [3, [4]]], 5])</code> gives <code>[1, 2, 3, 4, 5]</code>, and a single thing gives a list with only that thing, <code>unbox(7)</code> → <code>[7]</code>. Without <code>flatten</code> – that's the point!</div>"
           },
           {
             "t": "x",
@@ -15958,7 +16424,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>再帰 – 自分を呼び出すメソッド</h2><p>マトリョーシカ人形を開けると、中にもっと小さな人形が入っていて、その中にはさらに小さな人形があります。いちばん小さな、もう開かない人形まで続きます。メソッドも同じように動けます。大きな問題を解くために、少しだけ小さくした問題で<em>自分自身</em>を呼び出し、答えが明らかなくらい問題が小さくなるまで続けるのです。これを<strong>再帰</strong>といいます。カウントダウンの例です：</p>"
+            "html": "<h2>再帰 – 自分を呼び出すメソッド</h2><p>レッスン{{nr:methoden}}から、あなたのメソッドはほかのメソッドを呼び出してきました。メソッドは自分自身を呼び出すこともできます。<code>countdown(3)</code>は3を表示してから<code>countdown(2)</code>を呼びます。実行する前に考えてみてください。1のあとには何が出るでしょうか？</p>"
           },
           {
             "t": "c",
@@ -15966,7 +16432,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>再帰には必ず2つの部分があります。<strong>基本ケース</strong>（<code>n == 0</code>）はいちばん小さな人形で、ここでメソッドは自分を呼ぶのをやめます。<strong>再帰ステップ</strong>は少しだけ仕事をして、ひとまわり小さくした残りを次の呼び出しに渡します。上のセルで⏯ ステップ実行を押してみてください。<code>countdown(3)</code>が<code>countdown(2)</code>を呼び、それが<code>countdown(1)</code>を呼び……</p><p>定番の例は階乗です。5! = 5 · 4 · 3 · 2 · 1。見方を変えると、5!は5 · 4!で、4!は4 · 3!、そして1!まで下りると、それはただの1です。この文が、そのままメソッドになっています：</p>"
+            "html": "<p>3、2、1、そしてChunky bacon!です。呼び出しのたびに自分の数を表示し、<code>n</code>が0になるまで、ひとつ小さい数を次の呼び出しに渡します。これを<strong>再帰</strong>といい、2つの部分からできています。<strong>基本ケース</strong>（<code>n == 0</code>）で再帰は止まります。入れ子人形のいちばん小さな、もう開かない人形のようなものです。<strong>再帰ステップ</strong>は少しだけ仕事をして、ひとまわり小さくした残りを次へ渡します。</p><p>階乗5!は5 · 4 · 3 · 2 · 1です。見方を変えると、5!は5 · 4!で、1!は1です。この文が、そのままメソッドになります：</p>"
           },
           {
             "t": "c",
@@ -15974,7 +16440,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Rubyの整数は必要なだけ大きくなるので、<code>factorial(30)</code>の33けたも問題ありません。では基本ケースがなかったら？メソッドは永遠に自分を呼び続け、どの呼び出しも次を待ち続けます。やがて待っている呼び出しを置く場所がなくなり、Rubyは<code>SystemStackError: stack level too deep</code>で止まります。このようなメッセージの読み方は、レッスン{{nr:fehler}}で学びました。</p><p>再帰がいちばん輝くのは、ものの中にものが入っているときです。箱の中の箱の中の箱のように。このメソッドは、どれだけ深く入れ子になっていても、配列の中の数をすべて合計します：</p>"
+            "html": "<p><code>factorial(30)</code>は33桁です。Rubyの整数は必要なだけ大きくなります。今度は上の<code>return 1 if n &lt;= 1</code>の行を消して、セルを実行してみてください。基本ケースがないと、メソッドは自分を呼び続け、待っている呼び出しの置き場所が足りなくなったところで<code>SystemStackError: stack level too deep</code>を出して止まります。試したら、その行を元に戻しておきましょう。</p><p>再帰が得意なのは、ものの中にものが入った入れ子です。このメソッドは、どれだけ深く入れ子になっていても、配列の数をすべて足し合わせます：</p>"
           },
           {
             "t": "c",
@@ -15982,7 +16448,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ループで書くなら、箱が何段あるかを知っていなければなりません。再帰は気にしません。どの呼び出しも1段だけ開けて、残りは次の呼び出しにまかせます。フォルダーの中のフォルダー、HTMLページのタグ（レッスン{{nr:html}}）、家系図。どれも、ものの中のものです。</p><p>再帰はむだに遅くなることもあります。フィボナッチ数（0、1、1、2、3、5、8……）は、どれも前の2つの和です。再帰で書けば2行ですが、<code>fib(30)</code>は同じ数を何度も計算し直すので、自分を270万回も呼び出します。ハッシュを記憶として使えば解決します。一度計算したものは調べるだけです（<code>||=</code>はハッシュにまだ何もないときだけ計算します）：</p>"
+            "html": "<p>呼び出しはそれぞれ1層だけ開けて、残りは次の呼び出しにまかせます。ループでも、まだ開けていない箱のリストを使えば書けますが、再帰のほうがすなおに書けます。</p><p>再帰はむだな仕事をすることもあります。フィボナッチ数（0, 1, 1, 2, 3, 5, 8 …）は、どれも直前の2つの和です。素直に書いた<code>fib</code>は同じ数を何度も計算し直すので、<code>fib(30)</code>では呼び出しが270万回になります。<code>fast_fib</code>は結果をハッシュ<code>memo</code>に書きとめ、<code>||=</code>でハッシュにまだないものだけを計算します：</p>"
           },
           {
             "t": "c",
@@ -15990,7 +16456,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>fast_fib(90)</code>の呼び出しは200回足らずです。ふつうの<code>fib(90)</code>なら、太陽が燃えつきてもまだ計算しているでしょう。</p><p>最後に、ループでは難しく、再帰なら短く書けるパズルです。ハノイの塔。大きさの違う円盤が左の棒に、大きいものを下にして重なっています。全部を右の棒に移しましょう。一度に動かせるのは1枚だけで、小さな円盤の上に大きな円盤を置いてはいけません。コツはこうです。<em>n</em>枚を動かすには、上の<em>n - 1</em>枚をあいている棒に移し、次にいちばん大きな1枚を動かし、それから<em>n - 1</em>枚をその上に戻します：</p>"
+            "html": "<p><code>fast_fib(90)</code>の呼び出しは200回未満です。素直な<code>fib(90)</code>なら約9 · 10<sup>18</sup>回になり、1秒に10億回呼び出せても何百年もかかります。</p><p>最後はパズル、ハノイの塔です。円盤が、大きいものを下にして左の棒に積んであります。これを全部右の棒へ移します。一度に動かせるのは1枚だけで、小さい円盤の上に大きい円盤を置いてはいけません。<em>n</em>枚を動かすには、いちばん大きな円盤の上の<em>n</em> - 1枚を空いている棒へ移し、次にいちばん大きな円盤を移し、最後に<em>n</em> - 1枚をその上へ戻します。3枚なら何手かかると思いますか？</p>"
           },
           {
             "t": "c",
@@ -15998,7 +16464,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3枚なら7手、一般には2<sup>n</sup> - 1手です。64枚の金の円盤を動かす僧侶たちの伝説があります。1秒に1手でも、5850億年かかります。<code>hanoi(4, …)</code>を試してみてください。あるいは<code>hanoi(2, …)</code>を⏯で1ステップずつ実行して、呼び出しが積み重なり、また解けていく様子を見てみましょう。レッスン{{nr:turtle}}では、Chunkyが再帰で絵を描きます。辺がまた雪の結晶になっている雪の結晶です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html' target='_blank'>メソッド定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/flat_map.html' target='_blank'>Enumerable#flat_map</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>課題：</strong>再帰メソッド<code>power(base, exponent)</code>を書きましょう。<code>power(2, 10)</code>は2 · 2 · … · 2を10回、つまり1024です。基本ケース：0乗はなんでも1です。再帰ステップ：<code>base</code>かける<code>power(base, exponent - 1)</code>です。もちろん<code>**</code>は使いません！</div>"
+            "html": "<p>7手です。<em>n</em>枚なら2<sup>n</sup> - 1手かかります。<code>hanoi(4, …)</code>も試すか、<code>hanoi(2, …)</code>を⏯で1行ずつ進めて、呼び出しが積み重なってはほどけていくようすを見てみましょう。レッスン{{nr:turtle}}では、Chunkyが再帰で雪の結晶を描きます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html' target='_blank'>メソッド定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/flat_map.html' target='_blank'>Enumerable#flat_map</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>課題：</strong>再帰メソッド<code>power(base, exponent)</code>を書きましょう。<code>power(2, 10)</code>は2 · 2 · … · 2と2を10回かけた数、つまり1024です。基本ケース：どんな数も0乗は1。再帰ステップ：<code>base</code>かける<code>power(base, exponent - 1)</code>。<code>**</code>と<code>pow</code>は使わず、かけ算はメソッド自身にさせてください。</div>"
           },
           {
             "t": "x",
@@ -16006,9 +16472,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>factorial</code>と同じで2つの場合があるよ。<code>exponent</code>が0なら答えはすぐ1。そうでなければ、指数を1つ小さくしたときにメソッドが返すものに<code>base</code>をかけてみて。"
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.match?(/\\.pow\\b/) && ->(calls, trace) { trace = TracePoint.new(:call) { |tp| calls += 1 if tp.method_id == :power }; trace.enable { power(7, 4) }; calls > 1 }.(0, nil)",
             "hint": "<code>def power(base, exponent)</code>、それから<code>return 1 if exponent == 0</code>と<code>base * power(base, exponent - 1)</code>、最後に<code>end</code>だよ。",
-            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)"
+            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
+            "feedback": [
+              {
+                "if": "code.include?(\"**\") || code.match?(/\\.pow\\b/)",
+                "say": "<code>**</code>や<code>pow</code>だと、かけ算をまかせちゃうことになるよ。かわりに<code>power</code>に自分を呼ばせよう：<code>base</code>かける<code>power(base, exponent - 1)</code>。"
+              },
+              {
+                "if": "(power(2, 3) rescue nil) == 0",
+                "say": "<code>power(2, 3)</code>が0になってるよ。どの呼び出しも基本ケースが返す値をかけるから、それが0だと全部0になるんだ。どんな数も0乗は1だよ。"
+              },
+              {
+                "if": "code.match?(/exponent\\s*(==|<=)\\s*1\\b/)",
+                "say": "基本ケースが指数1のところにあるから、<code>power(3, 0)</code>はそこを通り過ぎちゃう。どんな数も0乗は1。基本ケースは<code>exponent == 0</code>にしよう。"
+              },
+              {
+                "if": "(power(2, 10) rescue nil) == 1024 && (power(5, 3) rescue nil) == 125 && (power(3, 0) rescue nil) == 1",
+                "say": "<code>power</code>の値は合ってるけど、まだ自分を呼び出してないね。この課題は再帰の練習だよ：<code>base</code>かける<code>power(base, exponent - 1)</code>。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -16033,7 +16517,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Récursivité : des méthodes qui s'appellent elles-mêmes</h2><p>Ouvrez une poupée russe : à l'intérieur se trouve une poupée plus petite, et dans celle-ci une plus petite encore, jusqu'à la toute petite, qui ne s'ouvre pas. Une méthode peut fonctionner de la même façon : elle résout un grand problème en s'appelant <em>elle-même</em> avec un problème un peu plus petit, jusqu'à ce que le problème soit si petit que la réponse est évidente. C'est ce qu'on appelle la <strong>récursivité</strong>. Un compte à rebours :</p>"
+            "html": "<h2>Récursivité : des méthodes qui s'appellent elles-mêmes</h2><p>Depuis la leçon {{nr:methoden}}, vos méthodes en appellent d'autres. Une méthode peut aussi s'appeler elle-même. <code>countdown(3)</code> affiche 3, puis appelle <code>countdown(2)</code>. Avant d'exécuter la cellule : qu'est-ce qui s'affiche après le 1 ?</p>"
           },
           {
             "t": "c",
@@ -16041,7 +16525,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Toute récursivité comporte deux parties. Le <strong>cas de base</strong> (<code>n == 0</code>) est la plus petite poupée : ici, la méthode cesse de s'appeler elle-même. L'<strong>étape récursive</strong> fait un peu de travail et passe le reste, d'une taille plus petit, à l'appel suivant. Appuyez sur ⏯ Pas à pas dans la cellule ci-dessus : <code>countdown(3)</code> appelle <code>countdown(2)</code>, qui appelle <code>countdown(1)</code>…</p><p>L'exemple classique est la factorielle : 5! = 5 · 4 · 3 · 2 · 1. Vu autrement, 5! vaut simplement 5 · 4!, et 4! vaut 4 · 3!, jusqu'à 1!, qui vaut tout simplement 1. Cette phrase <em>est</em> déjà la méthode :</p>"
+            "html": "<p>3, 2, 1, Chunky bacon! Chaque appel affiche son nombre et passe un nombre plus petit à l'appel suivant, jusqu'à ce que <code>n</code> vaille 0. C'est la <strong>récursivité</strong>, et elle a deux parties. Le <strong>cas de base</strong> (<code>n == 0</code>) l'arrête, comme la plus petite des poupées russes, celle qui ne s'ouvre pas. L'<strong>étape récursive</strong> fait un peu de travail et transmet le reste, plus petit d'une taille.</p><p>La factorielle 5! vaut 5 · 4 · 3 · 2 · 1. Autrement dit, 5! vaut 5 · 4!, et 1! vaut 1. Cette phrase est déjà la méthode :</p>"
           },
           {
             "t": "c",
@@ -16049,7 +16533,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les nombres entiers de Ruby grandissent autant que nécessaire, si bien que <code>factorial(30)</code> affiche ses 33 chiffres sans broncher. Et sans cas de base ? La méthode s'appellerait indéfiniment, chaque appel attendant le suivant, jusqu'à ce que Ruby manque de place pour les appels en attente et s'arrête avec <code>SystemStackError: stack level too deep</code>. Vous savez déjà lire ce genre de message grâce à la leçon {{nr:fehler}}.</p><p>La récursivité excelle avec les choses imbriquées dans d'autres choses : une boîte dans une boîte dans une boîte. Cette méthode additionne tous les nombres d'un array, quelle que soit la profondeur de l'imbrication :</p>"
+            "html": "<p><code>factorial(30)</code> a 33 chiffres : les entiers de Ruby grandissent autant qu'il le faut. Supprimez maintenant la ligne <code>return 1 if n &lt;= 1</code> plus haut et exécutez la cellule. Sans cas de base, la méthode s'appelle sans fin, jusqu'à ce que Ruby manque de place pour les appels en attente et s'arrête avec <code>SystemStackError: stack level too deep</code>. Remettez ensuite la ligne.</p><p>La récursivité convient aux choses imbriquées les unes dans les autres. Cette méthode additionne tous les nombres d'un tableau, quelle que soit la profondeur de l'imbrication :</p>"
           },
           {
             "t": "c",
@@ -16057,7 +16541,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une boucle devrait savoir jusqu'à quelle profondeur vont les boîtes. La récursivité, elle, ne s'en soucie pas : chaque appel déballe une couche et laisse le reste à l'appel suivant. Des dossiers dans des dossiers, les balises d'une page HTML (leçon {{nr:html}}), un arbre généalogique : autant de choses imbriquées dans d'autres.</p><p>La récursivité peut aussi être d'une lenteur inutile. Dans la suite de Fibonacci (0, 1, 1, 2, 3, 5, 8…), chaque nombre est la somme des deux précédents. Écrite de façon récursive, elle tient en deux lignes, mais <code>fib(30)</code> s'appellerait 2,7 millions de fois, car elle recalcule sans cesse les mêmes nombres. Un hash servant de mémoire règle le problème : ce qui a été calculé une fois est retrouvé (<code>||=</code> ne calcule que si le hash ne contient encore rien) :</p>"
+            "html": "<p>Chaque appel ouvre une couche et laisse le reste à l'appel suivant ; une boucle y arrive aussi, avec une liste des boîtes encore à ouvrir, mais la récursivité le dit plus simplement.</p><p>La récursivité peut aussi gaspiller du travail. Chaque nombre de Fibonacci (0, 1, 1, 2, 3, 5, 8…) est la somme des deux précédents. Le <code>fib</code> de base recalcule sans cesse les mêmes nombres : <code>fib(30)</code> fait 2,7 millions d'appels. <code>fast_fib</code> note chaque résultat dans un hash, <code>memo</code>, et <code>||=</code> ne calcule que ce que le hash ne contient pas encore :</p>"
           },
           {
             "t": "c",
@@ -16065,7 +16549,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>fast_fib(90)</code> effectue moins de 200 appels ; la version simple <code>fib(90)</code> tournerait encore quand le Soleil s'éteindra.</p><p>Pour finir, un casse-tête difficile à résoudre avec des boucles et court avec la récursivité : les tours de Hanoï. Des disques de tailles différentes sont empilés sur le piquet de gauche, le plus grand en bas. Déplacez-les tous sur le piquet de droite, un disque à la fois, et jamais un grand disque sur un plus petit. L'astuce : pour déplacer <em>n</em> disques, déplacez les <em>n - 1</em> du dessus sur le piquet libre, puis le grand, puis remettez les <em>n - 1</em> par-dessus :</p>"
+            "html": "<p><code>fast_fib(90)</code> se contente de moins de 200 appels. Le <code>fib(90)</code> de base en demanderait environ 9 · 10<sup>18</sup> : des siècles, même à un milliard d'appels par seconde.</p><p>Pour finir, un casse-tête : les tours de Hanoï. Des disques sont empilés sur le piquet de gauche, le plus grand en bas. Déplacez-les tous sur le piquet de droite, un disque à la fois, jamais un grand sur un plus petit. Pour déplacer <em>n</em> disques, déplacez les <em>n</em> - 1 du dessus sur le piquet libre, puis le plus grand, puis les <em>n</em> - 1 par-dessus. Combien de coups attendez-vous pour trois disques ?</p>"
           },
           {
             "t": "c",
@@ -16073,7 +16557,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sept coups pour trois disques, 2<sup>n</sup> - 1 en général. Une légende raconte que des moines déplacent 64 disques d'or ; à raison d'un coup par seconde, il leur faut 585 milliards d'années. Essayez <code>hanoi(4, …)</code>, ou parcourez <code>hanoi(2, …)</code> pas à pas avec ⏯ et regardez les appels s'empiler puis se dépiler. Dans la leçon {{nr:turtle}}, Chunky dessine avec la récursivité : un flocon de neige dont les bords sont des flocons.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Méthodes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Exercice :</strong> Écrivez une méthode récursive <code>power(base, exponent)</code> : <code>power(2, 10)</code> vaut 2 · 2 · … · 2, dix fois, donc 1024. Cas de base : tout nombre à la puissance 0 vaut 1. Étape récursive : <code>base</code> fois <code>power(base, exponent - 1)</code>. Sans <code>**</code>, bien sûr !</div>"
+            "html": "<p>Sept : <em>n</em> disques demandent 2<sup>n</sup> - 1 coups. Essayez <code>hanoi(4, …)</code>, ou parcourez <code>hanoi(2, …)</code> avec ⏯ pour voir les appels s'empiler puis se défaire. Dans la leçon {{nr:turtle}}, Chunky dessine un flocon de neige par récursivité.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Méthodes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Exercice :</strong> Écrivez une méthode récursive <code>power(base, exponent)</code> : <code>power(2, 10)</code> vaut 2 · 2 · … · 2, dix fois, donc 1024. Cas de base : tout nombre à la puissance 0 vaut 1. Étape récursive : <code>base</code> fois <code>power(base, exponent - 1)</code>. Laissez de côté <code>**</code> et <code>pow</code> : c'est la méthode qui multiplie.</div>"
           },
           {
             "t": "x",
@@ -16081,9 +16565,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux cas, comme dans <code>factorial</code> : quand <code>exponent</code> vaut 0, la réponse est directement 1 ; sinon, multipliez <code>base</code> par ce que la méthode renvoie pour un exposant plus petit d'une unité."
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.match?(/\\.pow\\b/) && ->(calls, trace) { trace = TracePoint.new(:call) { |tp| calls += 1 if tp.method_id == :power }; trace.enable { power(7, 4) }; calls > 1 }.(0, nil)",
             "hint": "<code>def power(base, exponent)</code>, puis <code>return 1 if exponent == 0</code> et <code>base * power(base, exponent - 1)</code>, puis <code>end</code>.",
-            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)"
+            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
+            "feedback": [
+              {
+                "if": "code.include?(\"**\") || code.match?(/\\.pow\\b/)",
+                "say": "<code>**</code> et <code>pow</code> font la multiplication à votre place. Faites plutôt s'appeler <code>power</code> elle-même : <code>base</code> fois <code>power(base, exponent - 1)</code>."
+              },
+              {
+                "if": "(power(2, 3) rescue nil) == 0",
+                "say": "<code>power(2, 3)</code> donne 0 : chaque appel multiplie par ce que renvoie le cas de base, et c'est 0. Tout nombre à la puissance 0 vaut 1."
+              },
+              {
+                "if": "code.match?(/exponent\\s*(==|<=)\\s*1\\b/)",
+                "say": "Votre cas de base est à l'exposant 1, donc <code>power(3, 0)</code> le manque. Tout nombre à la puissance 0 vaut 1 : placez le cas de base à <code>exponent == 0</code>."
+              },
+              {
+                "if": "(power(2, 10) rescue nil) == 1024 && (power(5, 3) rescue nil) == 125 && (power(3, 0) rescue nil) == 1",
+                "say": "<code>power</code> donne les bonnes valeurs, mais ne s'appelle pas encore elle-même. L'exercice porte sur la récursivité : <code>base</code> fois <code>power(base, exponent - 1)</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -16108,7 +16610,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Ricorsione – metodi che chiamano se stessi</h2><p>Apri una matrioska e dentro c'è una bambola più piccola, e dentro quella una ancora più piccola, fino alla più minuscola, che non si apre. Un metodo può funzionare allo stesso modo: risolve un problema grande chiamando <em>se stesso</em> con uno un po' più piccolo, finché il problema è così piccolo che la risposta è ovvia. Questo si chiama <strong>ricorsione</strong>. Un conto alla rovescia:</p>"
+            "html": "<h2>Ricorsione – metodi che chiamano se stessi</h2><p>Dalla lezione {{nr:methoden}} i tuoi metodi chiamano altri metodi. Un metodo può anche chiamare se stesso. <code>countdown(3)</code> stampa 3 e poi chiama <code>countdown(2)</code>. Prima di eseguire la cella: che cosa compare dopo l'1?</p>"
           },
           {
             "t": "c",
@@ -16116,7 +16618,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni ricorsione ha due parti. Il <strong>caso base</strong> (<code>n == 0</code>) è la bambola più piccola: qui il metodo smette di chiamare se stesso. Il <strong>passo ricorsivo</strong> fa un po' di lavoro e passa il resto, di una taglia più piccolo, alla chiamata successiva. Premi ⏯ Passo per passo sulla cella qui sopra: <code>countdown(3)</code> chiama <code>countdown(2)</code>, che chiama <code>countdown(1)</code> …</p><p>L'esempio classico è il fattoriale: 5! = 5 · 4 · 3 · 2 · 1. Guardandolo in un altro modo, 5! è semplicemente 5 · 4!, e 4! è 4 · 3!, giù fino a 1!, che vale semplicemente 1. Quella frase <em>è</em> già il metodo:</p>"
+            "html": "<p>3, 2, 1, Chunky bacon! Ogni chiamata stampa il suo numero e passa un numero più piccolo alla chiamata successiva, finché <code>n</code> è 0. Questa è la <strong>ricorsione</strong>, e ha due parti. Il <strong>caso base</strong> (<code>n == 0</code>) la ferma, come la più piccola delle matrioske, quella che non si apre. Il <strong>passo ricorsivo</strong> fa un po' di lavoro e passa avanti il resto, di una taglia più piccolo.</p><p>Il fattoriale 5! è 5 · 4 · 3 · 2 · 1. Detto in un altro modo, 5! è 5 · 4!, e 1! è 1. Questa frase è già il metodo:</p>"
           },
           {
             "t": "c",
@@ -16124,7 +16626,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Gli interi di Ruby crescono quanto serve, quindi <code>factorial(30)</code> ha 33 cifre senza lamentarsi. E senza caso base? Il metodo chiamerebbe se stesso all'infinito, ogni chiamata in attesa della successiva, finché Ruby non esaurisce lo spazio per le chiamate in attesa e si ferma con <code>SystemStackError: stack level too deep</code>. Come leggere un messaggio del genere lo sai già dalla lezione {{nr:fehler}}.</p><p>La ricorsione dà il meglio con cose dentro altre cose: una scatola in una scatola in una scatola. Questo metodo somma tutti i numeri di un array, per quanto sia annidato in profondità:</p>"
+            "html": "<p><code>factorial(30)</code> ha 33 cifre: gli interi di Ruby crescono quanto serve. Ora cancella la riga <code>return 1 if n &lt;= 1</code> qui sopra ed esegui la cella. Senza caso base il metodo continua a chiamare se stesso, finché Ruby resta senza spazio per le chiamate in attesa e si ferma con <code>SystemStackError: stack level too deep</code>. Poi rimetti la riga al suo posto.</p><p>La ricorsione è fatta per le cose dentro le cose. Questo metodo somma tutti i numeri di un array, per quanto sia annidato in profondità:</p>"
           },
           {
             "t": "c",
@@ -16132,7 +16634,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un ciclo dovrebbe sapere quanto sono profonde le scatole. Alla ricorsione non importa: ogni chiamata spacchetta uno strato e lascia il resto alla chiamata successiva. Cartelle dentro cartelle, i tag di una pagina HTML (lezione {{nr:html}}), un albero genealogico: sono tutte cose dentro altre cose.</p><p>La ricorsione può anche essere lenta in modo sprecone. Nei numeri di Fibonacci (0, 1, 1, 2, 3, 5, 8 …) ognuno è la somma dei due precedenti. Scritto come ricorsione sono due righe, ma <code>fib(30)</code> chiamerebbe se stesso 2,7 milioni di volte, perché ricalcola sempre gli stessi numeri. Un hash come memoria risolve il problema: ciò che è stato calcolato una volta viene cercato lì (<code>||=</code> calcola solo quando l'hash non ha ancora niente):</p>"
+            "html": "<p>Ogni chiamata apre uno strato e lascia il resto alla successiva; ci riesce anche un ciclo, con una lista delle scatole ancora da aprire, ma con la ricorsione si scrive in modo più semplice.</p><p>La ricorsione può anche sprecare lavoro. Ogni numero di Fibonacci (0, 1, 1, 2, 3, 5, 8 …) è la somma dei due precedenti. Il <code>fib</code> di base ricalcola gli stessi numeri più e più volte: <code>fib(30)</code> fa 2,7 milioni di chiamate. <code>fast_fib</code> annota ogni risultato in un hash, <code>memo</code>, e <code>||=</code> calcola solo ciò che l'hash non ha ancora:</p>"
           },
           {
             "t": "c",
@@ -16140,7 +16642,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>fast_fib(90)</code> fa meno di 200 chiamate; il semplice <code>fib(90)</code> sarebbe ancora in esecuzione quando il sole si spegnerà.</p><p>Per finire, un rompicapo difficile da risolvere con i cicli e breve con la ricorsione: la Torre di Hanoi. Dischi di dimensioni diverse stanno sul piolo di sinistra, il più grande in fondo. Spostali tutti sul piolo di destra, un disco alla volta e mai un disco più grande su uno più piccolo. Il trucco: per spostare <em>n</em> dischi, sposta gli <em>n - 1</em> che ci stanno sopra sul piolo libero, poi quello grande, poi di nuovo gli <em>n - 1</em> sopra di esso:</p>"
+            "html": "<p><code>fast_fib(90)</code> se la cava con meno di 200 chiamate. Il <code>fib(90)</code> di base ne richiederebbe circa 9 · 10<sup>18</sup>: secoli, anche a un miliardo di chiamate al secondo.</p><p>Per finire, un rompicapo: la torre di Hanoi. I dischi stanno sul piolo di sinistra, il più grande in basso. Spostali tutti sul piolo di destra, un disco alla volta, mai uno più grande su uno più piccolo. Per spostare <em>n</em> dischi, sposta gli <em>n</em> - 1 sopra il più grande sul piolo libero, poi il più grande, poi gli <em>n</em> - 1 di nuovo sopra. Quante mosse ti aspetti per tre dischi?</p>"
           },
           {
             "t": "c",
@@ -16148,7 +16650,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sette mosse per tre dischi, in generale 2<sup>n</sup> - 1. Una leggenda racconta di monaci che spostano 64 dischi d'oro; a una mossa al secondo ci mettono 585 miliardi di anni. Prova <code>hanoi(4, …)</code>, oppure segui <code>hanoi(2, …)</code> con ⏯ e guarda le chiamate accumularsi e poi sciogliersi. Nella lezione {{nr:turtle}} Chunky disegna con la ricorsione: un fiocco di neve i cui bordi sono fiocchi di neve.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Metodi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Esercizio:</strong> scrivi un metodo ricorsivo <code>power(base, exponent)</code>: <code>power(2, 10)</code> è 2 · 2 · … · 2, dieci volte, quindi 1024. Caso base: qualsiasi numero elevato a 0 fa 1. Passo ricorsivo: <code>base</code> per <code>power(base, exponent - 1)</code>. Senza <code>**</code>, ovviamente!</div>"
+            "html": "<p>Sette: <em>n</em> dischi richiedono 2<sup>n</sup> - 1 mosse. Prova <code>hanoi(4, …)</code>, oppure percorri <code>hanoi(2, …)</code> con ⏯ e guarda le chiamate che si accumulano e poi si sciolgono. Nella lezione {{nr:turtle}} Chunky disegna un fiocco di neve con la ricorsione.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html' target='_blank'>Metodi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-flat_map' target='_blank'>Enumerable#flat_map</a> · <a href='https://docs.ruby-lang.org/en/4.0/SystemStackError.html' target='_blank'>SystemStackError</a></div><div class='task'><strong>Esercizio:</strong> Scrivi un metodo ricorsivo <code>power(base, exponent)</code>: <code>power(2, 10)</code> è 2 · 2 · … · 2, dieci volte, quindi 1024. Caso base: qualsiasi numero elevato a 0 fa 1. Passo ricorsivo: <code>base</code> per <code>power(base, exponent - 1)</code>. Lascia stare <code>**</code> e <code>pow</code>: è il metodo a moltiplicare.</div>"
           },
           {
             "t": "x",
@@ -16156,13 +16658,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due casi, come in <code>factorial</code>: quando <code>exponent</code> vale 0 la risposta è subito 1; altrimenti moltiplica <code>base</code> per ciò che il metodo dice di un esponente più piccolo di uno."
             ],
-            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.include?(\".pow\") && (code[/^([ \\t]*)def power.*?^\\1end\\b/m] || code[/^\\s*def power.*$/]).to_s.scan(\"power(\").size >= 2",
+            "check": "power(2, 10) == 1024 && power(3, 0) == 1 && power(5, 3) == 125 && !code.include?(\"**\") && !code.match?(/\\.pow\\b/) && ->(calls, trace) { trace = TracePoint.new(:call) { |tp| calls += 1 if tp.method_id == :power }; trace.enable { power(7, 4) }; calls > 1 }.(0, nil)",
             "hint": "<code>def power(base, exponent)</code>, poi <code>return 1 if exponent == 0</code> e <code>base * power(base, exponent - 1)</code>, poi <code>end</code>.",
-            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)"
+            "solution": "def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
+            "feedback": [
+              {
+                "if": "code.include?(\"**\") || code.match?(/\\.pow\\b/)",
+                "say": "<code>**</code> e <code>pow</code> fanno la moltiplicazione al posto tuo. Fai invece chiamare se stesso a <code>power</code>: <code>base</code> per <code>power(base, exponent - 1)</code>."
+              },
+              {
+                "if": "(power(2, 3) rescue nil) == 0",
+                "say": "<code>power(2, 3)</code> dà 0: ogni chiamata moltiplica per ciò che restituisce il caso base, e quello è 0. Qualsiasi numero elevato a 0 fa 1."
+              },
+              {
+                "if": "code.match?(/exponent\\s*(==|<=)\\s*1\\b/)",
+                "say": "Il tuo caso base è all'esponente 1, quindi <code>power(3, 0)</code> lo salta. Qualsiasi numero elevato a 0 fa 1: metti il caso base a <code>exponent == 0</code>."
+              },
+              {
+                "if": "(power(2, 10) rescue nil) == 1024 && (power(5, 3) rescue nil) == 125 && (power(3, 0) rescue nil) == 1",
+                "say": "<code>power</code> dà i valori giusti, ma non chiama ancora se stesso. L'esercizio allena la ricorsione: <code>base</code> per <code>power(base, exponent - 1)</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> scrivi <code>unbox(thing)</code>, che spacchetta qualsiasi annidamento in un'unica lista piatta: <code>unbox([1, [2, [3, [4]]], 5])</code> dà <code>[1, 2, 3, 4, 5]</code>, e una cosa singola dà una lista con solo quella cosa, <code>unbox(7)</code> → <code>[7]</code>. Senza <code>flatten</code>: è proprio questo il punto!</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> Scrivi <code>unbox(thing)</code>, che spacchetta qualsiasi annidamento in un'unica lista piatta: <code>unbox([1, [2, [3, [4]]], 5])</code> dà <code>[1, 2, 3, 4, 5]</code>, e una cosa singola dà una lista con solo quella cosa, <code>unbox(7)</code> → <code>[7]</code>. Senza <code>flatten</code>: è proprio questo il punto!</div>"
           },
           {
             "t": "x",
