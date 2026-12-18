@@ -745,6 +745,10 @@ WRONG = {
                       %(wort = "Lagerregal"\nrueckwaerts = "lagerregaL"   # reverse\npalindrom = true\nlaenge = 10),
                       %(wort = "Lagerregal"\nrueckwaerts = wort.reverse\npalindrom = true\nlaenge = wort.length),
                       %(wort = "Lagerregal"\nrueckwaerts = wort.reverse\npalindrom = wort.downcase == rueckwaerts.downcase\nlaenge = 10)],
+  # brueche: the three amounts of the task typed into the method, in both languages' names at
+  # once (a method a solution defined before would stay)
+  "brueche" => [%(def scale_recipe(recipe, from, to)\n  { milk: 9/8r, flour: 3/4r, eggs: 9/2r }\nend\n) +
+                %(def rezept_umrechnen(rezept, von, auf)\n  { milch: 9/8r, mehl: 3/4r, eier: 9/2r }\nend)],
   "muster" => [%(steps = "#####\\n####\\n###\\n##\\n#"\nputs steps), %(roadmap = "#####\\n####\\n###\\n##\\n#"\nputs roadmap)]
 }.merge(LIST_WRONG).freeze
 
@@ -765,7 +769,95 @@ SCHLEIFEN_FEEDBACK = [[([%(puts "Chunky Bacon!")] * 5).join("\n"), 0], [%(puts "
                       # (five of them in a loop pass without puts), never that puts is missing
                       [%(["Chunky Bacon!"] * 5), 3], [%(4.times.map { "Chunky Bacon!" }), 4], [%("Chunky Bacon!"), 4],
                       [%(5.times do\n  "Chunky Bacon!"\nend), 5]].freeze
+# gitter: the winner printed (the method's value nil), three empty fields
+# counted as a win, an each loop that returns its array when nobody won, and
+# rows and columns without the diagonals (en names; de swaps them in below)
+GITTER_FEEDBACK = [
+  [%(def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 && l[0] != "." }\n  puts line.first if line\nend\n\nwinner([%w[X X X], %w[O O .], %w[. . .]])), 0],
+  [%(def winner(board)\n  lines = board + board.transpose\n  lines << 3.times.map { |i| board[i][i] }\n  lines << 3.times.map { |i| board[i][2 - i] }\n  line = lines.find { |l| l.uniq.size == 1 }\n  line&.first\nend), 1],
+  [%(def winner(board)\n  diagonals = [[board[0][0], board[1][1], board[2][2]], [board[0][2], board[1][1], board[2][0]]]\n  (board + board.transpose + diagonals).each do |line|\n    return line[0] if line[0] != "." && line.uniq.size == 1\n  end\nend), 2],
+  [%(def winner(board)\n  (board + board.transpose).each do |line|\n    return line[0] if line[0] != "." && line.uniq.size == 1\n  end\n  false\nend), 2],
+  [%(def winner(board)\n  line = (board + board.transpose).find { |l| l.uniq.size == 1 && l[0] != "." }\n  line&.first\nend), 3]
+].freeze
+# zahlensysteme: the bytes printed (the value nil), to_i without its base, the
+# pairs left as strings, and pairs cut at the wrong places
+ZAHLEN_FEEDBACK = [
+  [%(def hex_to_rgb(colour)\n  puts colour[1, 2].to_i(16), colour[3, 2].to_i(16), colour[5, 2].to_i(16)\nend\n\nhex_to_rgb("#ff8800")), 0],
+  [%(def hex_to_rgb(colour)\n  [colour[1, 2], colour[3, 2], colour[5, 2]].map { |pair| pair.to_i }\nend), 1],
+  [%(def hex_to_rgb(colour)\n  [colour[1, 2], colour[3, 2], colour[5, 2]]\nend), 2],
+  [%(def hex_to_rgb(colour)\n  [colour[0, 2], colour[2, 2], colour[4, 2]].map { |pair| pair.to_i(16) }\nend), 3],
+  [%(def hex_to_rgb(colour)\n  [colour[1, 2], colour[2, 2], colour[3, 2]].map { |pair| pair.to_i(16) }\nend), 3]
+].freeze
+# brueche: whole-number division (amount * to / from, and to / from as the
+# factor), the old hash returned by each, decimals, the factor upside down
+BRUECHE_FEEDBACK = [
+  [%(def scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * to / from }\nend\n\np scale_recipe({ milk: 3/4r, eggs: 3 }, 4, 6)), 0],
+  [%(def scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * (to / from) }\nend), 1],
+  [%(def scale_recipe(recipe, from, to)\n  recipe.each { |item, amount| puts "\#{item}: \#{amount * Rational(to, from)}" }\nend\n\nscale_recipe({ milk: 3/4r, eggs: 3 }, 4, 6)), 1],
+  [%(def scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * to.to_f / from }\nend), 2],
+  [%(def scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * 1.5 }\nend), 2],
+  [%(def scale_recipe(recipe, from, to)\n  recipe.transform_values { |amount| amount * Rational(from, to) }\nend), 3]
+].freeze
+BRUECHE_FEEDBACK_DE = BRUECHE_FEEDBACK.map do |c, k|
+  [c.gsub("scale_recipe", "rezept_umrechnen").gsub("recipe", "rezept").gsub("amount", "menge").gsub("item", "zutat")
+    .gsub("milk", "milch").gsub("eggs", "eier").gsub(/\bfrom\b/, "von").gsub(/\bto\b/, "auf"), k]
+end.freeze
+# fehler: the 3 made a string so that + works, the sentence typed in (beside a
+# method still broken, or as the method's whole body), and the spaces lost
+# around the number
+FEHLER_FEEDBACK = [
+  [%(fox = { name: "Chunky", strips: "3" }\n\ndef sentence(animal)\n  "\#{animal[:name]} eats " + animal[:strips] + " strips of bacon."\nend\n\nsentence(fox)), 0],
+  [%(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  "\#{animal[:name]} eats " + animal[:strips] + " strips of bacon."\nend\n\nputs "Chunky eats 3 strips of bacon."), 1],
+  [%(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  "Chunky eats 3 strips of bacon."\nend\n\nsentence(fox)), 1],
+  [%(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  "\#{animal[:name]} eats" + animal[:strips].to_s + "strips of bacon."\nend\n\nsentence(fox)), 2],
+  # the sentence typed in and printed inside the method: for another fox it still says Chunky
+  [%(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  puts "Chunky eats 3 strips of bacon."\nend\n\nsentence(fox)), 1],
+  [%(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  return "Chunky eats 3 strips of bacon." if animal[:name] == "Chunky"\nend\n\nsentence(fox)), 1]
+].freeze
+FEHLER_FEEDBACK_DE = FEHLER_FEEDBACK.map do |c, k|
+  [c.gsub("fox", "fuchs").gsub("sentence", "satz").gsub("animal", "tier").gsub("strips of bacon", "Streifen Speck")
+    .gsub("strips", "streifen").gsub("eats", "isst"), k]
+end.freeze
+# ausnahmen: exception: false in place of rescue, 0 for a note without a number
+# (to_i, or a rescue that gives 0), the total typed in, the sum printed and
+# never kept in total
+AUSNAHMEN_NOTES = %(notes = ["3", "three", "4", "", "2"]\n\n).freeze
+AUSNAHMEN_METHOD = %(def number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\n).freeze
+AUSNAHMEN_FEEDBACK = [
+  [AUSNAHMEN_NOTES + %(def number_or_nil(text)\n  Integer(text, exception: false)\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }), 0],
+  [AUSNAHMEN_NOTES + %(def number_or_nil(text)\n  text.to_i\nend\n\ntotal = notes.sum { |n| number_or_nil(n) }), 1],
+  [AUSNAHMEN_NOTES + %(def number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  0\nend\n\ntotal = notes.sum { |n| number_or_nil(n) }), 1],
+  [AUSNAHMEN_NOTES + AUSNAHMEN_METHOD + %(total = 9), 2],
+  [AUSNAHMEN_NOTES + AUSNAHMEN_METHOD + %(total = 3 + 4 + 2), 2],
+  [AUSNAHMEN_NOTES + AUSNAHMEN_METHOD + %(puts notes.sum { |n| number_or_nil(n) || 0 }), 3],
+  # "rescue" only in a comment; the total from the method, but not from the notes
+  [AUSNAHMEN_NOTES + %(def number_or_nil(text)\n  Integer(text, exception: false)   # no rescue needed\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }), 0],
+  [AUSNAHMEN_NOTES + AUSNAHMEN_METHOD + %(total = number_or_nil("3") + number_or_nil("4") + number_or_nil("2")), 2],
+  [AUSNAHMEN_NOTES + AUSNAHMEN_METHOD + %(note = "number_or_nil"\ntotal = 9), 2]
+].freeze
+AUSNAHMEN_FEEDBACK_DE = AUSNAHMEN_FEEDBACK.map do |c, k|
+  [c.gsub("number_or_nil", "zahl_oder_nil").gsub("notes", "zettel").gsub("three", "drei").gsub("total", "summe"), k]
+end.freeze
+# rekursion: ** or pow doing the work, a base case that gives 0, the base
+# case at exponent 1 (power(3, 0) misses it), and a loop in place of recursion
+REKURSION_FEEDBACK = [
+  [%(def power(base, exponent)\n  base ** exponent\nend\n\npower(2, 10)), 0],
+  [%(def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\n2 ** 10), 0],
+  [%(def power(base, exponent)\n  base.pow(exponent)\nend\n\npower(2, 10)), 0],
+  [%(def power(base, exponent)\n  return 0 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)), 1],
+  [%(def power(base, exponent)\n  return base if exponent == 1\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)), 2],
+  [%(def power(base, exponent)\n  return base if exponent <= 1\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)), 2],
+  [%(def power(base, exponent)\n  result = 1\n  exponent.times { result *= base }\n  result\nend\n\npower(2, 10)), 3],
+  # a loop, with the self-call only in a comment or a string
+  [%(def power(base, exponent)\n  result = 1\n  exponent.times { result *= base }\n  result   # not power(base, exponent - 1)\nend\n\npower(2, 10)), 3],
+  [%(def power(base, exponent)\n  note = "base * power(base, exponent - 1)"\n  result = 1\n  exponent.times { result *= base }\n  result\nend\n\npower(2, 10)), 3]
+].freeze
+REKURSION_FEEDBACK_DE = REKURSION_FEEDBACK.map do |c, k|
+  [c.gsub("power", "hoch").gsub(/\bbase\b/, "basis").gsub("result", "ergebnis"), k]
+end.freeze
 FEEDBACK_WRONG = {
+  "ausnahmen" => { "en" => AUSNAHMEN_FEEDBACK, "de" => AUSNAHMEN_FEEDBACK_DE },
+  "rekursion" => { "en" => REKURSION_FEEDBACK, "de" => REKURSION_FEEDBACK_DE },
   "hallo" => {
     "en" => [[%(puts "Hello World"), 0], [%(puts "hello, world!"), 0], [%("Hello, World"), 0], [%(puts "Hi"), 1], [%(1 + 1), 1]],
     "de" => [[%(puts "Hallo Welt"), 0], [%(puts "hallo, welt!"), 0], [%("Hallo, Welt"), 0], [%(puts "Hi"), 1], [%(1 + 1), 1]]
@@ -802,7 +894,12 @@ FEEDBACK_WRONG = {
              [%(zahl = 7\nif zahl > 10\n  "gross"\nelsif zahl > 100\n  "riesig"\nelse\n  "mittel"\nend), 4],
              [W_DE.(%(elsif zahl > 8\n  "mittel"\n)), 5], [W_DE.(%(elsif zahl > 5\n)), 4]]
   },
-  "schleifen" => { "en" => SCHLEIFEN_FEEDBACK, "de" => SCHLEIFEN_FEEDBACK }
+  "schleifen" => { "en" => SCHLEIFEN_FEEDBACK, "de" => SCHLEIFEN_FEEDBACK },
+  "gitter" => { "en" => GITTER_FEEDBACK, "de" => GITTER_FEEDBACK.map { |c, k| [c.gsub("winner", "sieger").gsub("board", "brett"), k] } },
+  "fehler" => { "en" => FEHLER_FEEDBACK, "de" => FEHLER_FEEDBACK_DE },
+  "brueche" => { "en" => BRUECHE_FEEDBACK, "de" => BRUECHE_FEEDBACK_DE },
+  "zahlensysteme" => { "en" => ZAHLEN_FEEDBACK,
+                       "de" => ZAHLEN_FEEDBACK.map { |c, k| [c.gsub("hex_to_rgb", "hex_zu_rgb").gsub("colour", "farbe"), k] } }
 }.freeze
 
 # The TruffleRuby lesson's solutions (the same code in de and en), and wrong
@@ -1027,9 +1124,14 @@ SOLUTIONS = {
   },
   "rekursion" => {
     "de" => ["def hoch(basis, exponent)\n  return 1 if exponent == 0\n  basis * hoch(basis, exponent - 1)\nend\n\nhoch(2, 10)",
-             "def hoch(basis, exponent)\n  if exponent.zero?\n    1\n  else\n    basis * hoch(basis, exponent - 1)\n  end\nend\np hoch(2, 10)"],
+             "def hoch(basis, exponent)\n  if exponent.zero?\n    1\n  else\n    basis * hoch(basis, exponent - 1)\n  end\nend\np hoch(2, 10)",
+             "def hoch(basis, exponent) = exponent.zero? ? 1 : basis * hoch(basis, exponent - 1)\n\nputs hoch(2, 10)",
+             "def hoch(basis, exponent)\n  return 1 if exponent == 0 # Basisfall\n  haelfte = hoch(basis, exponent / 2)\n  exponent.even? ? haelfte * haelfte : basis * haelfte * haelfte\nend\n\nhoch(2, 10)"],
     "en" => ["def power(base, exponent)\n  return 1 if exponent == 0\n  base * power(base, exponent - 1)\nend\n\npower(2, 10)",
-             "def power(base, exponent)\n  if exponent.zero?\n    1\n  else\n    base * power(base, exponent - 1)\n  end\nend\np power(2, 10)"]
+             "def power(base, exponent)\n  if exponent.zero?\n    1\n  else\n    base * power(base, exponent - 1)\n  end\nend\np power(2, 10)",
+             "def power(base, exponent) = exponent.zero? ? 1 : base * power(base, exponent - 1)\n\nputs power(2, 10)",
+             # halving the exponent, with a comment that names the step
+             "def power(base, exponent)\n  return 1 if exponent == 0 # base case\n  half = power(base, exponent / 2)\n  exponent.even? ? half * half : base * half * half\nend\n\npower(2, 10)"]
   },
   "muster" => {
     "de" => ["5.downto(1) do |zeile|\n  puts \"#\" * zeile\nend",
@@ -1162,9 +1264,12 @@ p items)]
   },
   "ausnahmen" => {
     "de" => ["zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\nsumme = zettel.sum { |z| zahl_oder_nil(z) || 0 }",
-             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  begin\n    Integer(text)\n  rescue ArgumentError => e\n    nil\n  end\nend\n\nsumme = zettel.map { |z| zahl_oder_nil(z) }.compact.sum\np summe"],
+             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  begin\n    Integer(text)\n  rescue ArgumentError => e\n    nil\n  end\nend\n\nsumme = zettel.map { |z| zahl_oder_nil(z) }.compact.sum\np summe",
+             "zettel = [\"3\", \"drei\", \"4\", \"\", \"2\"]\n\ndef zahl_oder_nil(text)\n  Integer(text) rescue nil\nend\n\nsumme = 0\nzettel.each do |z|\n  summe += zahl_oder_nil(z) || 0\nend\nputs summe"],
     "en" => ["notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.sum { |n| number_or_nil(n) || 0 }",
-             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  begin\n    Integer(text)\n  rescue ArgumentError => e\n    nil\n  end\nend\n\ntotal = notes.map { |n| number_or_nil(n) }.compact.sum\np total"]
+             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  begin\n    Integer(text)\n  rescue ArgumentError => e\n    nil\n  end\nend\n\ntotal = notes.map { |n| number_or_nil(n) }.compact.sum\np total",
+             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text) rescue nil\nend\n\ntotal = 0\nnotes.each do |n|\n  total += number_or_nil(n) || 0\nend\nputs total",
+             "notes = [\"3\", \"three\", \"4\", \"\", \"2\"]\n\ndef number_or_nil(text)\n  Integer(text)\nrescue ArgumentError\n  nil\nend\n\ntotal = notes.filter_map { |n| number_or_nil(n) }.sum"]
   },
   "enumeratoren" => {
     "de" => ["dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  reihe = 1\n  loop do\n    summe += reihe\n    y << summe\n    reihe += 1\n  end\nend\n\ndreieckszahlen.first(6)",
@@ -1979,9 +2084,12 @@ puts best)]
   },
   "fehler" => {
     "de" => [%(fuchs = { name: "Chunky", streifen: 3 }\n\ndef satz(tier)\n  "\#{tier[:name]} isst \#{tier[:streifen]} Streifen Speck."\nend\n\nsatz(fuchs)),
-             %(fuchs = { name: "Chunky", streifen: 3 }\n\ndef satz(tier)\n  "\#{tier[:name]} isst " + tier[:streifen].to_s + " Streifen Speck."\nend\n\nputs satz(fuchs))],
+             %(fuchs = { name: "Chunky", streifen: 3 }\n\ndef satz(tier)\n  "\#{tier[:name]} isst " + tier[:streifen].to_s + " Streifen Speck."\nend\n\nputs satz(fuchs)),
+             %(fuchs = { name: "Chunky", streifen: 3 }\n\ndef satz(tier)\n  puts "\#{tier[:name]} isst \#{tier[:streifen]} Streifen Speck."\nend\n\nsatz(fuchs))],
     "en" => [%(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  "\#{animal[:name]} eats \#{animal[:strips]} strips of bacon."\nend\n\nsentence(fox)),
-             %(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  "\#{animal[:name]} eats " + animal[:strips].to_s + " strips of bacon."\nend\n\nputs sentence(fox))]
+             %(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  "\#{animal[:name]} eats " + animal[:strips].to_s + " strips of bacon."\nend\n\nputs sentence(fox)),
+             # the sentence printed inside the method
+             %(fox = { name: "Chunky", strips: 3 }\n\ndef sentence(animal)\n  puts "\#{animal[:name]} eats \#{animal[:strips]} strips of bacon."\nend\n\nsentence(fox))]
   },
   "vererbung" => {
     "de" => [%(class Waldtier\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def laut\n    "..."\n  end\n  def vorstellen\n    "Ich bin \#{name} und sage \#{laut}"\n  end\nend\n\nclass Rotfuchs < Waldtier\n  def laut\n    "Chunky Bacon!"\n  end\nend\n\nRotfuchs.new("Chunky").vorstellen)],
