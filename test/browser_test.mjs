@@ -293,7 +293,7 @@ await page.click('.run-cell[data-idx="3"]');
 await page.waitForTimeout(1500);
 check('gems panel marks chunky_png installed', (await page.textContent('#gemsList')).includes('chunky_png ✓'));
 check('demo cell renders a PNG image', await page.isVisible('#cell-out-3 img.cell-image'));
-await setExercise('install_gem "chunky_png"\nrequire "chunky_png"\nbild = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| bild[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image bild');
+await setExercise('install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| flagge[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image flagge');
 await runExercise();
 check('bacon flag exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 check('exercise shows the flag image', await page.isVisible('.cell.exercise .cell-out img.cell-image'));
@@ -358,7 +358,7 @@ check('nokogiri parses: 3 li elements', (await page.textContent('#cell-out-3')).
 await page.click('.run-cell[data-idx="5"]');
 await page.waitForTimeout(800);
 check('nokogiri css text extraction', (await page.textContent('#cell-out-5')).includes('Speck'));
-await setExercise('links = doc.css("a").map { |link| link["href"] }\nlinks');
+await setExercise('def adressen(baum)\n  baum.css("a").map { |link| link["href"] }\nend\n\nadressen(doc)');
 await runExercise();
 check('link extraction exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 
@@ -430,7 +430,7 @@ await irbType('puts "Ha"');
 check('irb shows stdout and nil', (await page.textContent('.irb-history')).includes('Ha') && (await page.textContent('.irb-history')).includes('=> nil'));
 await irbType('exit');
 check('irb exit shows playful note', (await page.textContent('.irb-history')).includes('IRB'));
-await setExercise('[4, 8, 15].map { |x| x * 3 }');
+await setExercise('def verdreifachen(zahl)\n  zahl * 3\nend\nverdreifachen(15)');
 await runExercise();
 check('irb lesson exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
 
@@ -462,15 +462,15 @@ check('the 404 page\'s style stays inside the mini browser', (await courseStyle(
 check('... and still styles the page there (its body rule applies to .mb-page)',
       (await page.$eval('#cell-out-1 .mb-page', el => { const s = getComputedStyle(el); return [s.color, s.textAlign, s.fontSize].join(' '); })) === 'rgb(136, 136, 136) center 22px');
 await runExercise();
-check('sinatra starter fails (404 on /speck)', (await page.getAttribute('#chunkyChat', 'class')).includes('fail'));
+check('sinatra starter fails (404 on /angebot/Tee)', (await page.getAttribute('#chunkyChat', 'class')).includes('fail'));
 // a wrong answer first: the corrected route has to replace it (Sinatra answers with the first match)
-await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/speck" do\n    "Speck"\n  end\nend\nshow_browser MeineSeite, "/speck"');
+await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/angebot/:gericht" do\n    "Heute gibt es Speck"\n  end\nend\nshow_browser MeineSeite, "/angebot/Tee"');
 await runExercise();
 check('sinatra wrong answer fails', (await page.getAttribute('#chunkyChat', 'class')).includes('fail'));
-await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/" do\n    "<h1>Meine Seite</h1>"\n  end\n  get "/speck" do\n    "CHUNKY BACON!"\n  end\nend\nshow_browser MeineSeite, "/speck"');
+await setExercise('install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/" do\n    "<h1>Meine Seite</h1>"\n  end\n  get "/angebot/:gericht" do\n    "Heute gibt es #{params[:gericht]}"\n  end\nend\nshow_browser MeineSeite, "/angebot/Tee"');
 await runExercise();
 check('sinatra exercise passes', (await page.getAttribute('#chunkyChat', 'class')).includes('pass'));
-check('sinatra exercise widget shows response', (await page.textContent('.cell.exercise .mb-page')).includes('CHUNKY BACON!'));
+check('sinatra exercise widget shows response', (await page.textContent('.cell.exercise .mb-page')).includes('Heute gibt es Tee'));
 // a failed run empties the cell's app: with its old code back, the cell below runs it again first
 const imbissCode = await page.evaluate(() => window.cellEditors[1].getValue());
 await page.evaluate(c => window.cellEditors[1].setValue("raise 'oops'\n" + c), imbissCode);

@@ -708,6 +708,39 @@ S_DE = ->(line) { %(lieblingsessen = "Chunky Bacon"\n#{line}) }
 # every language, after the solutions): "with a loop" is the task's point,
 # and a loop word in a variable's name, a comment or a string is no loop.
 WRONG = {
+  # bundler: the demo index's answers typed into the two methods (under the
+  # en and the de names: a method outlives the run that defined it)
+  "bundler" => [%(def newest_match(index, name, *requirements)\n  { "rack" => "3.2.7", "tilt" => "2.0.11" }[name]\nend\ndef resolve_all(index, wishes)\n  { "sinatra" => "4.2.2", "rack" => "3.1.8" }\nend\ndef neueste_passende(index, name, *anforderungen)\n  { "rack" => "3.2.7", "tilt" => "2.0.11" }[name]\nend\ndef alle_aufloesen(index, wuensche)\n  { "sinatra" => "4.2.2", "rack" => "3.1.8" }\nend)],
+  # html: the addresses typed into the method, or doc's links named by hand
+  "html" => [%(def addresses(tree)\n  ["/bacon", "/egg", "/coffee"]\nend\ndef adressen(baum)\n  ["/speck", "/ei", "/kaffee"]\nend\naddresses(doc)),
+             %(def addresses(tree)\n  %w[bacon egg coffee].map { |dish| "/\#{dish}" }\nend\ndef adressen(baum)\n  %w[speck ei kaffee].map { |essen| "/\#{essen}" }\nend\naddresses(doc))],
+  # rack: the capitals typed into the body; sinatra: one route per dish of
+  # the task (the en and the de class each: WRONG runs in every language)
+  "rack" => [%(install_gem "rack"\nrequire "rack"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, _body = @app.call(env)\n    [status, headers.merge("x-capitals" => "on"), ["<H1>HELLO, RACK!</H1>"]]\n  end\nend\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, _body = @app.call(env)\n    [status, headers.merge("x-versalien" => "an"), ["<H1>HALLO, RACK!</H1>"]]\n  end\nend)],
+  "sinatra" => [%(install_gem "sinatra"\nrequire "sinatra/base"\nclass MySite < Sinatra::Base\n  get "/special/tea" do\n    "Today we serve tea"\n  end\n  get "/special/soup" do\n    "Today we serve soup"\n  end\nend\nclass MeineSeite < Sinatra::Base\n  get "/angebot/Tee" do\n    "Heute gibt es Tee"\n  end\n  get "/angebot/Suppe" do\n    "Heute gibt es Suppe"\n  end\nend)],
+  # dateien: the list typed in beside a read in a comment or a string; the
+  # bonus: the values typed in, File.read and split only in a comment or
+  # called beside them
+  "dateien" => [%(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = ["bacon", "eggs", "bread"] # File.read),
+                %(File.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nartikel = ["Speck", "Eier", "Brot"] # File.read),
+                %(note = "File.read lines"\nFile.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = %w[bacon eggs bread]),
+                %(notiz = "File.read lines"\nFile.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nartikel = %w[Speck Eier Brot]),
+                %(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nFile.read("shopping.txt")\nitems = ["bacon", "eggs", "bread"]),
+                %(File.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nFile.read("einkauf.txt")\nartikel = ["Speck", "Eier", "Brot"]),
+                %(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nputs File.readlines("shopping.txt")\nitems = %w[bacon eggs bread]),
+                %(File.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nputs File.readlines("einkauf.txt")\nartikel = %w[Speck Eier Brot])],
+  "dateien#bonus" => [%(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\n# File.read split\ntotal = 22\nbest = "Kaz"),
+                      %(File.write("punkte.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\n# File.read split\ntotal = 22\nbester = "Kaz"),
+                      %(File.read("points.txt").split(",")\ntotal = 12 + 7 + 3\nbest = "Kaz"),
+                      %(File.read("punkte.txt").split(",")\ntotal = 12 + 7 + 3\nbester = "Kaz")],
+  # gems: one red pixel, and the demo's picture shown again
+  "gems" => [%(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\nflag[0, 0] = ChunkyPNG::Color.rgb(193, 74, 46)\nshow_image flag),
+             %(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\nflagge[0, 0] = ChunkyPNG::Color.rgb(193, 74, 46)\nshow_image flagge),
+             %(install_gem "chunky_png"\nrequire "chunky_png"\nshow_image image),
+             %(install_gem "chunky_png"\nrequire "chunky_png"\nshow_image bild),
+             # the right flag made, but the demo picture shown instead
+             %(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times { |y| 8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) } if y.even? }\nshow_image ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)),
+             %(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times { |y| 8.times { |x| flagge[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) } if y.even? }\nshow_image ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE))],
   # doku: the results typed in, the two methods named only in comments, in a
   # string, or called beside a typed-in result
   "doku" => [%(digit_sum = 10 # 2026.digits.sum\npairs = [[1, 2], [3, 4], [5, 6]] # each_slice(2)),
@@ -1239,7 +1272,98 @@ DOKU_FEEDBACK = [
   [%(digit_sum = 10\npairs = [[1, 2], [3, 4], [5, 6]]), 3]
 ].freeze
 DOKU_FEEDBACK_DE = DOKU_FEEDBACK.map { |c, k| [c.gsub("digit_sum", "quersumme").gsub("pairs", "paare"), k] }.freeze
+# dateien: the whole text, the lines with their breaks, the items on one
+# line or with an empty line, and the list typed in
+DATEIEN_FEEDBACK = [
+  [%(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = File.read("shopping.txt")), 0],
+  [%(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = File.read("shopping.txt").lines), 1],
+  [%(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = File.readlines("shopping.txt")), 1],
+  [%(File.write("shopping.txt", "bacon eggs bread")\nitems = File.read("shopping.txt").lines(chomp: true)), 2],
+  [%(File.write("shopping.txt", "bacon\\neggs\\nbread\\n\\n")\nitems = File.read("shopping.txt").lines(chomp: true)), 2],
+  [%(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = ["bacon", "eggs", "bread"]), 3],
+  [%(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nFile.read("shopping.txt")\nitems = ["bacon", "eggs", "bread"]), 3]
+].freeze
+DATEIEN_FEEDBACK_DE = DATEIEN_FEEDBACK.map { |c, k| [c.gsub("shopping.txt", "einkauf.txt").gsub("items", "artikel"), k] }.freeze
+# dateien bonus: the points compared as strings, the whole row, the values
+# typed in beside the two method names in a comment
+DATEIEN_BONUS_FEEDBACK = [
+  [%(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nrows = File.read("points.txt").lines(chomp: true).map { |line| line.split(",") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points }[0]), 0],
+  [%(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nrows = File.read("points.txt").lines(chomp: true).map { |line| line.split(",") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }), 1],
+  [%(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\n# File.read and split\ntotal = 22\nbest = "Kaz"), 2]
+].freeze
+DATEIEN_BONUS_FEEDBACK_DE = DATEIEN_BONUS_FEEDBACK.map { |c, k| [c.gsub("points.txt", "punkte.txt").gsub(/\bbest\b/, "bester"), k] }.freeze
+# gems: the whole flag red, the stripes on the odd rows, stripes as columns,
+# and the right flag never shown
+GEMS_FLAG = ->(body, show = true) { %(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n#{body}#{show ? "\nshow_image flag" : ""}) }
+GEMS_FEEDBACK = [
+  [GEMS_FLAG.(%(8.times { |y| 8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) } })), 0],
+  [GEMS_FLAG.(%(8.times { |y| 8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) if y.odd? } })), 1],
+  [GEMS_FLAG.(%((1..8).each { |y| 8.times { |x| flag[x, y - 1] = ChunkyPNG::Color.rgb(193, 74, 46) if y.even? } })), 1],
+  [GEMS_FLAG.(%(8.times { |y| 8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) if x.even? } })), 2],
+  [GEMS_FLAG.(%(8.times { |y| 8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) if y.even? } }), false), 3]
+].freeze
+GEMS_FEEDBACK_DE = GEMS_FEEDBACK.map { |c, k| [c.gsub("flag", "flagge"), k] }.freeze
+# bundler: versions compared as strings, only the first requirement, an unknown
+# gem looked up with [], and no error when nothing fits
+BUNDLER_NEWEST = %(def newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }\nend\n)
+BUNDLER_RESOLVE = %(def resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise "no version of \#{name} fits" unless version\n    [name, version]\n  end\nend\n)
+BUNDLER_FEEDBACK = [
+  [%(require "rubygems/requirement"\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max\nend\n#{BUNDLER_RESOLVE}), 0],
+  [%(require "rubygems/requirement"\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(requirements.first || ">= 0")\n  index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }\nend\n#{BUNDLER_RESOLVE}), 1],
+  [%(require "rubygems/requirement"\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index[name].select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }\nend\n#{BUNDLER_RESOLVE}), 2],
+  [%(require "rubygems/requirement"\n#{BUNDLER_NEWEST}def resolve_all(index, wishes)\n  wishes.to_h { |name, requirements| [name, newest_match(index, name, *Array(requirements))] }\nend), 3]
+].freeze
+BUNDLER_FEEDBACK_DE = BUNDLER_FEEDBACK.map { |c, k| [c.gsub("newest_match", "neueste_passende").gsub("resolve_all", "alle_aufloesen").gsub(/(?<!\/)requirements/, "anforderungen").gsub(/(?<!\/)requirement\b/, "anforderung").gsub("wishes", "wuensche").gsub("no version of", "keine Version von").gsub("fits", "passt"), k] }.freeze
+# html: the link texts, the nodes themselves, only the first link, and a
+# selector that sees doc's links alone
+HTML_FEEDBACK = [
+  [%(def addresses(tree)\n  tree.css("a").map { |link| link.text }\nend\naddresses(doc)), 0],
+  [%(def addresses(tree)\n  tree.css("a")\nend\naddresses(doc)), 1],
+  [%(def addresses(tree)\n  tree.css("a").map { |link| link }\nend\naddresses(doc)), 1],
+  [%(def addresses(tree)\n  tree.at_css("a")["href"]\nend\naddresses(doc)), 2],
+  [%(def addresses(tree)\n  tree.css("li a").map { |link| link["href"] }\nend\naddresses(doc)), 3],
+  [%(def addresses(tree)\n  ["/bacon", "/egg", "/coffee"]\nend\naddresses(doc)), 3]
+].freeze
+HTML_FEEDBACK_DE = HTML_FEEDBACK.map { |c, k| [c.gsub("addresses", "adressen").gsub("tree", "baum").gsub(%(["/bacon", "/egg", "/coffee"]), %(["/speck", "/ei", "/kaffee"])), k] }.freeze
+# rack: the body as one string, the body unchanged (also each without a new
+# array), the header missing or with capitals, the capitals typed in
+RACK_MW = ->(cls, lines) { %(install_gem "rack"\nrequire "rack"\nclass #{cls}\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n#{lines}\n  end\nend) }
+RACK_FEEDBACK = [
+  [RACK_MW.("Capitals", %(    [status, headers.merge("x-capitals" => "on"), body.join.upcase])), 0],
+  [RACK_MW.("Capitals", %(    [status, headers.merge("x-capitals" => "on"), body])), 1],
+  [RACK_MW.("Capitals", %(    body.each { |part| part.upcase }\n    [status, headers.merge("x-capitals" => "on"), body])), 1],
+  [RACK_MW.("Capitals", %(    [status, headers, body.map(&:upcase)])), 2],
+  [RACK_MW.("Capitals", %(    [status, headers.merge("X-Capitals" => "on"), body.map(&:upcase)])), 2],
+  [RACK_MW.("Capitals", %(    [status, headers.merge("x-capitals" => "on"), ["<H1>HELLO, RACK!</H1>"]])), 3],
+  [RACK_MW.("Capitals", %(    [status, { "x-capitals" => "on" }, body.map(&:upcase)])), 4]
+].freeze
+RACK_FEEDBACK_DE = RACK_FEEDBACK.map { |c, k| [c.gsub("Capitals", "Versalien").gsub("x-capitals", "x-versalien").gsub(%("on"), %("an")).gsub("HELLO", "HALLO"), k] }.freeze
+# sinatra: no placeholder (a 404), puts in place of the value, the
+# placeholder's name in the text, the dish typed in
+SINATRA_SITE = ->(cls, path, route) { %(install_gem "sinatra"\nrequire "sinatra/base"\nclass #{cls} < Sinatra::Base\n  get "/" do\n    "<h1>Site</h1>"\n  end\n#{route}\nend\nshow_browser #{cls}, "#{path}") }
+SINATRA_CASES = lambda do |cls, path, route, ph, text, other|
+  r = ->(line, at = route) { %(  get "#{at}" do\n    #{line}\n  end) }
+  [
+    [SINATRA_SITE.(cls, path, r.(%("#{text} \#{params[:#{ph}]}"), route.sub(":", ""))), 0],
+    [SINATRA_SITE.(cls, path, r.(%("#{text}"), route.sub(%r{/:.*}, ""))), 0],
+    [SINATRA_SITE.(cls, path, r.(%(puts "#{text} \#{params[:#{ph}]}"))), 1],
+    [SINATRA_SITE.(cls, path, r.(%('#{text} \#{params[:#{ph}]}'))), 2],
+    [SINATRA_SITE.(cls, path, r.(%("#{text} :#{ph}"))), 2],
+    [SINATRA_SITE.(cls, path, r.(%("#{text} #{other}"))), 3],
+    [SINATRA_SITE.(cls, path, r.(%("#{text} #{path.split("/").last}"))), 3],
+    [SINATRA_SITE.(cls, path, r.(%("#{text} #{path.split("/").last}"), path)), 3]
+  ]
+end
+SINATRA_FEEDBACK = SINATRA_CASES.("MySite", "/special/tea", "/special/:dish", "dish", "Today we serve", "bacon").freeze
+SINATRA_FEEDBACK_DE = SINATRA_CASES.("MeineSeite", "/angebot/Tee", "/angebot/:gericht", "gericht", "Heute gibt es", "Speck").freeze
 FEEDBACK_WRONG = {
+  "bundler" => { "en" => BUNDLER_FEEDBACK, "de" => BUNDLER_FEEDBACK_DE },
+  "html" => { "en" => HTML_FEEDBACK, "de" => HTML_FEEDBACK_DE },
+  "rack" => { "en" => RACK_FEEDBACK, "de" => RACK_FEEDBACK_DE },
+  "sinatra" => { "en" => SINATRA_FEEDBACK, "de" => SINATRA_FEEDBACK_DE },
+  "dateien" => { "en" => DATEIEN_FEEDBACK, "de" => DATEIEN_FEEDBACK_DE },
+  "dateien#bonus" => { "en" => DATEIEN_BONUS_FEEDBACK, "de" => DATEIEN_BONUS_FEEDBACK_DE },
+  "gems" => { "en" => GEMS_FEEDBACK, "de" => GEMS_FEEDBACK_DE },
   "irb" => { "en" => IRB_FEEDBACK, "de" => IRB_FEEDBACK_DE },
   "doku" => { "en" => DOKU_FEEDBACK, "de" => DOKU_FEEDBACK_DE },
   "module" => { "en" => MODULE_FEEDBACK, "de" => MODULE_FEEDBACK_DE },
@@ -2587,24 +2711,24 @@ puts best)]
     "en" => [%(def triple(n)\n  n * 3\nend\n\ntriple(15))]
   },
   "gems" => {
-    "de" => [%(install_gem "chunky_png"\nrequire "chunky_png"\nbild = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| bild[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image bild)],
-    "en" => [%(install_gem "chunky_png"\nrequire "chunky_png"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image)]
+    "de" => [%(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flagge[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flagge)],
+    "en" => [%(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag)]
   },
   "bundler" => {
     "de" => [%(require "rubygems/requirement"\n\ndef neueste_passende(index, name, *anforderungen)\n  anforderung = Gem::Requirement.new(*anforderungen)\n  index.fetch(name, [])\n       .select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef alle_aufloesen(index, wuensche)\n  wuensche.to_h do |name, anforderungen|\n    version = neueste_passende(index, name, *Array(anforderungen))\n    raise "keine Version von \#{name} passt zu \#{anforderungen}" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  "rack" => ["2.2.9", "3.0.0", "3.1.8", "3.2.7"],\n  "sinatra" => ["3.2.0", "4.0.0", "4.1.1", "4.2.2"],\n  "tilt" => ["1.4.1", "2.0.9", "2.0.10", "2.0.11"],\n}\np neueste_passende(index, "rack", "~> 3.1")\np neueste_passende(index, "tilt", "~> 2.0")\np neueste_passende(index, "rack", "~> 4.0")\nalle_aufloesen(index, { "sinatra" => "~> 4.1", "rack" => [">= 3.0", "< 3.2"] }))],
     "en" => [%(require "rubygems/requirement"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise "no version of \#{name} fits \#{requirements}" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  "rack" => ["2.2.9", "3.0.0", "3.1.8", "3.2.7"],\n  "sinatra" => ["3.2.0", "4.0.0", "4.1.1", "4.2.2"],\n  "tilt" => ["1.4.1", "2.0.9", "2.0.10", "2.0.11"],\n}\np newest_match(index, "rack", "~> 3.1")\np newest_match(index, "tilt", "~> 2.0")\np newest_match(index, "rack", "~> 4.0")\nresolve_all(index, { "sinatra" => "~> 4.1", "rack" => [">= 3.0", "< 3.2"] }))]
   },
   "html" => {
-    "de" => [%(links = doc.css("a").map { |link| link["href"] }\nlinks)],
-    "en" => [%(links = doc.css("a").map { |link| link["href"] }\nlinks)]
+    "de" => [%(def adressen(baum)\n  baum.css("a").map { |link| link["href"] }\nend\n\nadressen(doc))],
+    "en" => [%(def addresses(tree)\n  tree.css("a").map { |link| link["href"] }\nend\n\naddresses(doc))]
   },
   "rack" => {
     "de" => [%(install_gem "rack"\nrequire "rack"\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    gross = []\n    body.each { |stueck| gross << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge("x-versalien" => "an"), gross]\n  end\nend\nschlicht = ->(env) { [200, { "content-type" => "text/html" }, ["<h1>Hallo, Rack!</h1>"]] }\nshow_browser Versalien.new(schlicht), "/")],
     "en" => [%(install_gem "rack"\nrequire "rack"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge("x-capitals" => "on"), upper]\n  end\nend\nplain = ->(env) { [200, { "content-type" => "text/html" }, ["<h1>Hello, Rack!</h1>"]] }\nshow_browser Capitals.new(plain), "/")]
   },
   "sinatra" => {
-    "de" => [%(install_gem "sinatra"\nrequire "sinatra/base"\nclass MeineSeite < Sinatra::Base\n  get "/" do\n    "<h1>Meine Seite</h1>"\n  end\n  get "/speck" do\n    "CHUNKY BACON!"\n  end\nend\nshow_browser MeineSeite, "/speck")],
-    "en" => [%(install_gem "sinatra"\nrequire "sinatra/base"\nclass MySite < Sinatra::Base\n  get "/" do\n    "<h1>My Site</h1>"\n  end\n  get "/bacon" do\n    "CHUNKY BACON!"\n  end\nend\nshow_browser MySite, "/bacon")]
+    "de" => [%(install_gem "sinatra"\nrequire "sinatra/base"\n\nclass MeineSeite < Sinatra::Base\n  get "/" do\n    "<h1>Meine Seite</h1>"\n  end\n\n  get "/angebot/:gericht" do\n    "Heute gibt es \#{params[:gericht]}"\n  end\nend\n\nshow_browser MeineSeite, "/angebot/Tee")],
+    "en" => [%(install_gem "sinatra"\nrequire "sinatra/base"\n\nclass MySite < Sinatra::Base\n  get "/" do\n    "<h1>My Site</h1>"\n  end\n\n  get "/special/:dish" do\n    "Today we serve \#{params[:dish]}"\n  end\nend\n\nshow_browser MySite, "/special/tea")]
   },
   "http" => {
     "de" => [%(require "net/http"\nrequire "json"\ninfo = JSON.parse(Net::HTTP.get(URI("https://rubygems.org/api/v1/gems/sinatra.json")))\ninfo["downloads"])],
@@ -5496,6 +5620,108 @@ show_browser DinerApp, "/bacon")]
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
 MORE_SOLUTIONS = {
+# bundler: sort_by and last, Gem::Version objects turned back into strings,
+# a loop with each and an ArgumentError, the requirements passed as an array
+"bundler" => {
+  "en" => [%(require "rubygems/requirement"\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(requirements)\n  index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.sort_by { |v| Gem::Version.new(v) }.last\nend\ndef resolve_all(index, wishes)\n  result = {}\n  wishes.each do |name, reqs|\n    version = newest_match(index, name, *reqs)\n    raise ArgumentError, "\#{name}: nothing fits \#{reqs}" if version.nil?\n    result[name] = version\n  end\n  result\nend\np resolve_all({ "rack" => ["3.1.8"] }, { "rack" => "~> 3.1" })),
+           %(require "rubygems/requirement"\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  versions = index.fetch(name, []).map { |v| Gem::Version.new(v) }\n  best = versions.select { |v| requirement.satisfied_by?(v) }.max\n  best && best.to_s\nend\ndef resolve_all(index, wishes)\n  wishes.map do |name, reqs|\n    found = newest_match(index, name, *Array(reqs))\n    found or raise "cannot resolve \#{name}"\n    [name, found]\n  end.to_h\nend),
+           %(require "rubygems/requirement"\nclass NothingFits < StandardError\nend\ndef newest_match(index, name, *requirements)\n  rule = Gem::Requirement.create(requirements)\n  best = nil\n  (index[name] || []).each do |v|\n    next unless rule =~ Gem::Version.new(v)\n    best = v if best.nil? || Gem::Version.new(v) > Gem::Version.new(best)\n  end\n  best\nend\ndef resolve_all(index, wishes)\n  chosen = {}\n  wishes.each do |name, requirements|\n    requirements = [requirements] if requirements.is_a?(String)\n    chosen[name] = newest_match(index, name, *requirements) || raise(NothingFits, name)\n  end\n  chosen\nend)],
+  "de" => [%(require "rubygems/requirement"\ndef neueste_passende(index, name, *anforderungen)\n  anforderung = Gem::Requirement.new(anforderungen)\n  index.fetch(name, []).select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }.sort_by { |v| Gem::Version.new(v) }.last\nend\ndef alle_aufloesen(index, wuensche)\n  ergebnis = {}\n  wuensche.each do |name, anf|\n    version = neueste_passende(index, name, *anf)\n    raise ArgumentError, "\#{name}: nichts passt zu \#{anf}" if version.nil?\n    ergebnis[name] = version\n  end\n  ergebnis\nend\np alle_aufloesen({ "rack" => ["3.1.8"] }, { "rack" => "~> 3.1" })),
+           %(require "rubygems/requirement"\ndef neueste_passende(index, name, *anforderungen)\n  anforderung = Gem::Requirement.new(*anforderungen)\n  versionen = index.fetch(name, []).map { |v| Gem::Version.new(v) }\n  beste = versionen.select { |v| anforderung.satisfied_by?(v) }.max\n  beste && beste.to_s\nend\ndef alle_aufloesen(index, wuensche)\n  wuensche.map do |name, anf|\n    gefunden = neueste_passende(index, name, *Array(anf))\n    gefunden or raise "\#{name} geht nicht auf"\n    [name, gefunden]\n  end.to_h\nend),
+           %(require "rubygems/requirement"\nclass KeinePassung < StandardError\nend\ndef neueste_passende(index, name, *anforderungen)\n  regel = Gem::Requirement.create(anforderungen)\n  beste = nil\n  (index[name] || []).each do |v|\n    next unless regel =~ Gem::Version.new(v)\n    beste = v if beste.nil? || Gem::Version.new(v) > Gem::Version.new(beste)\n  end\n  beste\nend\ndef alle_aufloesen(index, wuensche)\n  gewaehlt = {}\n  wuensche.each do |name, anforderungen|\n    anforderungen = [anforderungen] if anforderungen.is_a?(String)\n    gewaehlt[name] = neueste_passende(index, name, *anforderungen) || raise(KeinePassung, name)\n  end\n  gewaehlt\nend)]
+},
+# html: XPath, attr, the attribute nodes' values, a loop with each, a[href],
+# printed with p
+"html" => {
+  "en" => [%(def addresses(tree)\n  tree.xpath("//a").map { |a| a["href"] }\nend\np addresses(doc)),
+           %(def addresses(tree)\n  tree.css("a").map { |link| link.attr("href") }\nend),
+           %(def addresses(tree) = tree.xpath("//a/@href").map(&:value)\naddresses(doc)),
+           %(def addresses(tree)\n  result = []\n  tree.css("a").each { |link| result << link["href"] }\n  result\nend\nputs addresses(doc)),
+           %(def addresses(tree)\n  tree.search("a[href]").map { |link| link["href"] }\nend\naddresses(doc)),
+           %(def addresses(tree)\n  tree.css("a").map { |a| a.attributes["href"].value }\nend\naddresses(doc)),
+           %(def addresses(page)\n  links = page.xpath(".//a")\n  links.map { |a| a.get_attribute("href") }\nend\np addresses(doc)),
+           %(def addresses(tree)\n  tree.css("a").map { |a| a[:href] }\nend)],
+  "de" => [%(def adressen(baum)\n  baum.xpath("//a").map { |a| a["href"] }\nend\np adressen(doc)),
+           %(def adressen(baum)\n  baum.css("a").map { |link| link.attr("href") }\nend),
+           %(def adressen(baum) = baum.xpath("//a/@href").map(&:value)\nadressen(doc)),
+           %(def adressen(baum)\n  ergebnis = []\n  baum.css("a").each { |link| ergebnis << link["href"] }\n  ergebnis\nend\nputs adressen(doc)),
+           %(def adressen(baum)\n  baum.search("a[href]").map { |link| link["href"] }\nend\nadressen(doc)),
+           %(def adressen(baum)\n  baum.css("a").map { |a| a.attributes["href"].value }\nend\nadressen(doc)),
+           %(def adressen(seite)\n  links = seite.xpath(".//a")\n  links.map { |a| a.get_attribute("href") }\nend\np adressen(doc)),
+           %(def adressen(baum)\n  baum.css("a").map { |a| a[:href] }\nend)]
+},
+# rack: map, the pieces joined into one, the header set on the Hash,
+# each_with_object
+"rack" => {
+  "en" => [RACK_MW.("Capitals", %(    [status, headers.merge("x-capitals" => "on"), body.map(&:upcase)])) + %(\nshow_browser Capitals.new(->(env) { [200, {}, ["hi"]] }), "/"),
+           RACK_MW.("Capitals", %(    headers["x-capitals"] = "on"\n    [status, headers, [body.to_a.join.upcase]])),
+           RACK_MW.("Capitals", %(    upper = body.each_with_object([]) { |part, all| all << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, { **headers, "x-capitals" => "on" }, upper])),
+           RACK_MW.("Capitals", %(    new_body = []\n    for part in body\n      new_body << part.upcase\n    end\n    headers = headers.merge({ "x-capitals" => "on" })\n    [status, headers, new_body])),
+           RACK_MW.("Capitals", %(    body.each(&:upcase!)\n    headers["x-capitals"] = "on"\n    [status, headers, body]))],
+  "de" => [RACK_MW.("Versalien", %(    [status, headers.merge("x-versalien" => "an"), body.map(&:upcase)])) + %(\nshow_browser Versalien.new(->(env) { [200, {}, ["hi"]] }), "/"),
+           RACK_MW.("Versalien", %(    headers["x-versalien"] = "an"\n    [status, headers, [body.to_a.join.upcase]])),
+           RACK_MW.("Versalien", %(    gross = body.each_with_object([]) { |stueck, alle| alle << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, { **headers, "x-versalien" => "an" }, gross])),
+           RACK_MW.("Versalien", %(    neu = []\n    for stueck in body\n      neu << stueck.upcase\n    end\n    headers = headers.merge({ "x-versalien" => "an" })\n    [status, headers, neu])),
+           RACK_MW.("Versalien", %(    body.each(&:upcase!)\n    headers["x-versalien"] = "an"\n    [status, headers, body]))]
+},
+# sinatra: the block parameter, braces and HTML around it with a string key,
+# +, a full stop
+"sinatra" => {
+  "en" => [SINATRA_SITE.("MySite", "/special/tea", %(  get "/special/:dish" do |dish|\n    "Today we serve \#{dish}"\n  end)),
+           SINATRA_SITE.("MySite", "/special/tea", %(  get("/special/:dish") { "<p>Today we serve \#{params["dish"]}</p>" })),
+           SINATRA_SITE.("MySite", "/special/soup", %(  get "/special/:dish" do\n    "Today we serve " + params[:dish] + "."\n  end)),
+           SINATRA_SITE.("MySite", "/special/tea", %(  get "/special/:dish" do\n    dish = params[:dish].capitalize\n    "<h1>Today we serve \#{dish}</h1>"\n  end)),
+           SINATRA_SITE.("MySite", "/special/tea", %(  get "/special/:dish" do\n    format("Today we serve %s", params[:dish])\n  end))],
+  "de" => [SINATRA_SITE.("MeineSeite", "/angebot/Tee", %(  get "/angebot/:gericht" do |gericht|\n    "Heute gibt es \#{gericht}"\n  end)),
+           SINATRA_SITE.("MeineSeite", "/angebot/Tee", %(  get("/angebot/:gericht") { "<p>Heute gibt es \#{params["gericht"]}</p>" })),
+           SINATRA_SITE.("MeineSeite", "/angebot/Suppe", %(  get "/angebot/:gericht" do\n    "Heute gibt es " + params[:gericht] + "."\n  end)),
+           SINATRA_SITE.("MeineSeite", "/angebot/Tee", %(  get "/angebot/:gericht" do\n    gericht = params[:gericht].capitalize\n    "<h1>Heute gibt es \#{gericht}</h1>"\n  end)),
+           SINATRA_SITE.("MeineSeite", "/angebot/Tee", %(  get "/angebot/:gericht" do\n    format("Heute gibt es %s", params[:gericht])\n  end))]
+},
+# dateien: appended with mode "a", written with File.open and puts, read with
+# readlines, foreach or each_line, printed
+"dateien" => {
+  "en" => [%(File.write("shopping.txt", "bacon\\n")\nFile.write("shopping.txt", "eggs\\n", mode: "a")\nFile.write("shopping.txt", "bread\\n", mode: "a")\nitems = File.readlines("shopping.txt", chomp: true)),
+           %(File.open("shopping.txt", "w") { |f| f.puts "bacon", "eggs", "bread" }\nitems = File.foreach("shopping.txt").map(&:chomp)\nputs items),
+           %(items = []\nFile.write("shopping.txt", "bacon\\neggs\\nbread")\nFile.read("shopping.txt").each_line { |line| items << line.chomp }\np items),
+           %(File.write("shopping.txt", %w[bacon eggs bread].join("\\n"))\nitems = File.read("shopping.txt").split("\\n")),
+           %(list = ["bacon", "eggs", "bread"]\nFile.write("shopping.txt", list.join("\\n") + "\\n")\nitems = File.readlines("shopping.txt").map(&:chomp)\nputs items),
+           %(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = []\nFile.foreach("shopping.txt") { |line| items.push(line.strip) })],
+  "de" => [%(File.write("einkauf.txt", "Speck\\n")\nFile.write("einkauf.txt", "Eier\\n", mode: "a")\nFile.write("einkauf.txt", "Brot\\n", mode: "a")\nartikel = File.readlines("einkauf.txt", chomp: true)),
+           %(File.open("einkauf.txt", "w") { |f| f.puts "Speck", "Eier", "Brot" }\nartikel = File.foreach("einkauf.txt").map(&:chomp)\nputs artikel),
+           %(artikel = []\nFile.write("einkauf.txt", "Speck\\nEier\\nBrot")\nFile.read("einkauf.txt").each_line { |zeile| artikel << zeile.chomp }\np artikel),
+           %(File.write("einkauf.txt", %w[Speck Eier Brot].join("\\n"))\nartikel = File.read("einkauf.txt").split("\\n")),
+           %(liste = ["Speck", "Eier", "Brot"]\nFile.write("einkauf.txt", liste.join("\\n") + "\\n")\nartikel = File.readlines("einkauf.txt").map(&:chomp)\nputs artikel),
+           %(File.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nartikel = []\nFile.foreach("einkauf.txt") { |zeile| artikel.push(zeile.strip) })]
+},
+# dateien bonus: a hash and max_by, foreach with partition and a best = ""
+# to start from
+"dateien#bonus" => {
+  "en" => [%(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nscores = File.readlines("points.txt", chomp: true).to_h { |line| name, points = line.split(","); [name, points.to_i] }\ntotal = scores.values.sum\nbest = scores.max_by { |name, points| points }.first\np total, best),
+           %(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\ntotal = 0\nbest = ""\ntop = 0\nFile.foreach("points.txt") do |line|\n  name, _, points = line.chomp.partition(",")\n  total += points.to_i\n  if points.to_i > top\n    top = points.to_i\n    best = name\n  end\nend),
+           %(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nrows = File.read("points.txt").lines.map { |line| line.chomp.split(",") }\ntotal = 0\nrows.each { |row| total += row[1].to_i }\nbest = rows.sort_by { |row| -row[1].to_i }.first.first),
+           %(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nrequire "csv"\nrows = CSV.parse(File.read("points.txt"))\ntotal = rows.sum { |row| row[1].to_i }\nbest = rows.max_by { |row| row[1].to_i }[0]\nputs best),
+           %(File.write("points.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\npairs = File.read("points.txt").scan(/(\\w+),(\\d+)/)\ntotal = pairs.sum { |_, n| n.to_i }\nbest = pairs.max_by { |_, n| n.to_i }.first)],
+  "de" => [%(File.write("punkte.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nstand = File.readlines("punkte.txt", chomp: true).to_h { |zeile| name, punkte = zeile.split(","); [name, punkte.to_i] }\ntotal = stand.values.sum\nbester = stand.max_by { |name, punkte| punkte }.first\np total, bester),
+           %(File.write("punkte.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\ntotal = 0\nbester = ""\nhoechste = 0\nFile.foreach("punkte.txt") do |zeile|\n  name, _, punkte = zeile.chomp.partition(",")\n  total += punkte.to_i\n  if punkte.to_i > hoechste\n    hoechste = punkte.to_i\n    bester = name\n  end\nend),
+           %(File.write("punkte.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nzeilen = File.read("punkte.txt").lines.map { |zeile| zeile.chomp.split(",") }\ntotal = 0\nzeilen.each { |z| total += z[1].to_i }\nbester = zeilen.sort_by { |z| -z[1].to_i }.first.first),
+           %(File.write("punkte.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\nrequire "csv"\nzeilen = CSV.parse(File.read("punkte.txt"))\ntotal = zeilen.sum { |z| z[1].to_i }\nbester = zeilen.max_by { |z| z[1].to_i }[0]\nputs bester),
+           %(File.write("punkte.txt", "Kaz,12\\nIsi,7\\nChunky,3\\n")\npaare = File.read("punkte.txt").scan(/(\\w+),(\\d+)/)\ntotal = paare.sum { |_, n| n.to_i }\nbester = paare.max_by { |_, n| n.to_i }.first)]
+},
+# gems: a wider flag, step over the even rows, width and height, the color
+# from hex, the old solution with next
+"gems" => {
+  "en" => [%(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(12, 8, ChunkyPNG::Color::WHITE)\nred = ChunkyPNG::Color.rgb(193, 74, 46)\n(0...8).step(2) { |y| 12.times { |x| flag[x, y] = red } }\nshow_image flag),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(10, 10, ChunkyPNG::Color.rgb(255, 255, 255))\nflag.height.times { |y| flag.width.times { |x| flag[x, y] = ChunkyPNG::Color.from_hex("#c14a2e") if y.even? } }\nshow_image flag),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image flag),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\nred = ChunkyPNG::Color.rgb(193, 74, 46)\n[0, 2, 4, 6].each { |y| flag.rect(0, y, 7, y, red, red) }\nshow_image flag),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\ny = 0\nwhile y < 8\n  x = 0\n  while x < 8\n    flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46)\n    x += 1\n  end\n  y += 2\nend\nshow_image flag)],
+  "de" => [%(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(12, 8, ChunkyPNG::Color::WHITE)\nrot = ChunkyPNG::Color.rgb(193, 74, 46)\n(0...8).step(2) { |y| 12.times { |x| flagge[x, y] = rot } }\nshow_image flagge),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(10, 10, ChunkyPNG::Color.rgb(255, 255, 255))\nflagge.height.times { |y| flagge.width.times { |x| flagge[x, y] = ChunkyPNG::Color.from_hex("#c14a2e") if y.even? } }\nshow_image flagge),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| flagge[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image flagge),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\nrot = ChunkyPNG::Color.rgb(193, 74, 46)\n[0, 2, 4, 6].each { |y| flagge.rect(0, y, 7, y, rot, rot) }\nshow_image flagge),
+           %(install_gem "chunky_png"\nrequire "chunky_png"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\ny = 0\nwhile y < 8\n  x = 0\n  while x < 8\n    flagge[x, y] = ChunkyPNG::Color.rgb(193, 74, 46)\n    x += 1\n  end\n  y += 2\nend\nshow_image flagge)]
+},
 # irb: endless, on one line, return, n + n + n, another parameter name, the
 # result printed or mapped
 "irb" => {
@@ -8529,7 +8755,10 @@ def run_harness(langs)
       JRubyCells.load_data if lesson["engine"] == "jruby"
       watch = FileWatch.snapshot
       # a lesson with "spinel" or "funicular": true runs each cell's code as a program (main.rb)
-      result, output, error = run_in(bind, cell_source(lesson, candidate))
+      # each attempt runs in the exercise cell, and as in main.rb that cell's
+      # Sinatra apps are emptied before it runs again: otherwise the route of
+      # an earlier attempt would answer first (Sinatra takes the first match)
+      result, output, error = RackPlayground.fresh_apps(key) { run_in(bind, cell_source(lesson, candidate)) }
       downloads = FileWatch.changes_since(watch).map(&:first) | $explicit_downloads
       if error && label != "starter" && !label.start_with?("wrong")
         puts "FAIL #{lesson["id"]}/#{lang} (#{label}): raised #{error.class}: #{error.message}"

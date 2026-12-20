@@ -25701,7 +25701,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Dateien lesen und schreiben</h2><p>Bis jetzt vergisst dein Programm alles, sobald die Zelle fertig ist. Wer sich etwas merken will – Notizen, Punktestände, Messwerte –, schreibt es in eine <strong>Datei</strong>. In Ruby ist das ein Zweizeiler: <code>File.write</code> legt die Datei an (oder überschreibt sie) und <code>File.read</code> holt den ganzen Inhalt als String zurück:</p>"
+            "html": "<h2>Dateien lesen und schreiben</h2><p>Eine Variable lebt, solange dein Programm läuft. Was beim nächsten Mal noch da sein soll – Notizen, Punktestände, eine Einkaufsliste –, kommt in eine <strong>Datei</strong>. <code>File.write</code> bekommt einen Dateinamen und den Text, der hinein soll; <code>File.read</code> gibt dir den ganzen Text als String zurück:</p>"
           },
           {
             "t": "c",
@@ -25709,7 +25709,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Datei erscheint als Download unter der Zelle – und <code>show_files</code> zeigt dir den Ordner, in dem du gerade arbeitest. Ob es eine Datei gibt, fragst du mit <code>File.exist?</code>, bevor du sie liest:</p>"
+            "html": "<p>Im Ergebnis steht jeder Zeilenumbruch als <code>\\n</code>: Die Datei hat zwei Zeilen. Unter der Zelle kannst du sie auch herunterladen. <code>show_files</code> öffnet den Ordner, in dem du arbeitest – dort liegen auch ein paar Beispieldateien der Seite –, und <code>File.exist?</code> sagt dir, ob es eine Datei gibt, bevor du sie liest:</p>"
           },
           {
             "t": "c",
@@ -25717,7 +25717,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Meistens willst du eine Datei <em>zeilenweise</em>: <code>lines</code> zerlegt den String an den Zeilenumbrüchen, <code>chomp: true</code> schneidet die Umbrüche gleich ab. Dann hast du ein Array und kannst alles damit tun, was du aus Lektion {{nr:arrays}} (Arrays) kennst:</p>"
+            "html": "<p>Meistens willst du eine Datei Zeile für Zeile. <code>lines</code> zerschneidet den String an jedem Zeilenumbruch, und <code>chomp: true</code> wirft die Umbrüche selbst weg. Heraus kommt ein Array, und damit geht alles aus Lektion {{nr:arrays}}:</p>"
           },
           {
             "t": "c",
@@ -25725,15 +25725,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vorsicht: <code>File.write</code> ersetzt den Inhalt. Willst du etwas <em>anhängen</em>, lies die Datei zuerst, häng den neuen Text an und schreib alles zurück:</p>"
+            "html": "<p>Jetzt stehen zwei Zeilen in der Datei. Die nächste Zelle schreibt noch einmal hinein, diesmal nur <code>Brot kaufen</code>. Was steht danach in der Datei: drei Zeilen oder eine? Entscheide dich, dann führ sie aus:</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notizen.txt\", File.read(\"notizen.txt\") + \"Brot kaufen\\n\")\nputs File.read(\"notizen.txt\")"
+            "code": "File.write(\"notizen.txt\", \"Brot kaufen\\n\")\nputs File.read(\"notizen.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>Eine Zeile pro Eintrag, die Felder durch Kommas getrennt – so sieht die einfachste Tabellendatei aus (CSV). Lesen heisst dann: Zeile für Zeile durchgehen, jede mit <code>split</code> zerlegen und die Teile verwenden:</p>"
+            "html": "<p>Eine: <code>File.write</code> ersetzt, was in der Datei stand – Speck und Eier sind weg. Soll der Text ans Ende, gib <code>mode: \"a\"</code> mit (a wie <em>append</em>, anhängen). Schreib in der Zelle oben <code>, mode: \"a\"</code> hinter <code>\"Brot kaufen\\n\"</code> und führ sie ein paar Mal aus: Jetzt kommt bei jedem Lauf eine Zeile dazu.</p><p>Ein Eintrag pro Zeile, die Felder durch Kommas getrennt: Das ist eine <strong>CSV</strong>-Datei, die einfachste Form einer Tabelle. Um sie zu lesen, gehst du die Zeilen durch und zerlegst jede mit <code>split</code>:</p>"
           },
           {
             "t": "c",
@@ -25741,7 +25741,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und zum Aufräumen: <code>File.delete</code> löscht eine Datei. Danach ist sie weg – <code>File.exist?</code> sagt <code>false</code>, und <code>File.read</code> würde einen Fehler melden.</p>"
+            "html": "<p><code>split(\",\")</code> zerschneidet eine Zeile an jedem Komma, und <code>artikel, preis = …</code> legt die zwei Stücke in zwei Variablen. Beide sind Strings, darum macht <code>to_f</code> aus dem Preis eine Zahl, bevor er dazugezählt wird. Zum Aufräumen löscht <code>File.delete</code> eine Datei. Führ die Zelle aus und schau, was <code>File.exist?</code> danach sagt:</p>"
           },
           {
             "t": "c",
@@ -25749,17 +25749,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='Auf deinem Computer'><p>Dort schreiben dieselben Methoden echte Dateien auf die Festplatte – <code>File.write(\"notizen.txt\", …)</code> landet im Ordner, in dem du <code>ruby</code> gestartet hast. Zum Anhängen gibt es dort auch <code>File.open(\"notizen.txt\", \"a\") { |f| f.puts \"Brot kaufen\" }</code>, und <code>Dir.glob(\"*.txt\")</code> listet alle Textdateien im Ordner. Hier im Browser leben die Dateien nur auf dieser Seite: Was eine Zelle schreibt, erscheint als Download unter ihr – so nimmst du es mit.</p></div><p>Im Aufbaukurs, Lektion {{nr:tl-formats}} (Daten speichern), speicherst du mit denselben Handgriffen ganze Datensätze als CSV, JSON und YAML.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Datei <code>einkauf.txt</code> mit drei Zeilen – in jeder ein Artikel. Lies sie danach wieder ein und speichere die drei Zeilen, ohne Zeilenumbruch, im Array <code>artikel</code>.</div>"
+            "html": "<div class='offweb' data-title='Auf deinem Computer'><p>Dort schreiben dieselben Methoden echte Dateien auf die Festplatte, in den Ordner, in dem du <code>ruby</code> gestartet hast, und die Dateien bleiben, wenn das Programm endet. Auf dieser Seite bleiben sie, bis du die Seite neu lädst: Willst du eine behalten, nimm den Download-Link unter der Zelle.</p></div><p>In Lektion {{nr:tl-formats}} speicherst du auf dieselbe Weise ganze Datensätze, als CSV, JSON und YAML.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Datei <code>einkauf.txt</code> mit drei Zeilen, in jeder ein Artikel. Lies die Datei danach wieder ein und leg ihre drei Zeilen, ohne Zeilenumbrüche, ins Array <code>artikel</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Schreib einkauf.txt mit drei Zeilen (je ein Artikel),\n# dann lies sie zurück: die Zeilen ohne Umbruch in artikel\n",
             "hints": [
-              "Zwei Schritte: Zuerst <code>File.write</code> mit einem String, in dem die drei Artikel durch Zeilenumbrüche getrennt sind. Dann <code>File.read</code>, und daraus mit <code>lines</code> ein Array machen."
+              "Zwei Schritte. Zuerst <code>File.write</code>, mit einem Text, in dem nach jedem Artikel ein Zeilenumbruch steht, <code>\\n</code>. Dann <code>File.read</code>, und aus dem Ergebnis machst du mit <code>lines</code> ein Array, wie bei den Notizen."
             ],
-            "check": "File.exist?(\"einkauf.txt\") && artikel.is_a?(Array) && artikel.length == 3 && artikel.all? { |a| a.is_a?(String) && !a.empty? && !a.include?(\"\\n\") } && artikel == File.read(\"einkauf.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"einkauf.txt\", \"Speck\\nEier\\nBrot\\n\")</code> und dann <code>artikel = File.read(\"einkauf.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"einkauf.txt\", \"Speck\\nEier\\nBrot\\n\")\nartikel = File.read(\"einkauf.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"einkauf.txt\") && artikel.is_a?(Array) && artikel.length == 3 && artikel.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && artikel == File.read(\"einkauf.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "Der Text sieht etwa so aus: <code>\"Speck\\nEier\\nBrot\\n\"</code>. Zum Zurücklesen rufst du <code>File.read(\"einkauf.txt\")</code> auf und hängst <code>.lines(chomp: true)</code> an; das kommt in <code>artikel</code>.",
+            "solution": "File.write(\"einkauf.txt\", \"Speck\\nEier\\nBrot\\n\")\nartikel = File.read(\"einkauf.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(artikel.is_a?(String) rescue false)",
+                "say": "<code>artikel</code> ist noch ein einziger String: <code>File.read</code> gibt dir den ganzen Text. <code>lines</code> macht daraus ein Array, ein Element pro Zeile."
+              },
+              {
+                "if": "(artikel.is_a?(Array) && artikel.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Deine Zeilen enden noch mit ihrem Zeilenumbruch, etwa <code>\"Speck\\n\"</code>. <code>lines(chomp: true)</code> schneidet die Umbrüche beim Zerlegen ab."
+              },
+              {
+                "if": "(artikel.is_a?(Array) && artikel.length != 3 rescue false)",
+                "say": "In <code>artikel</code> gehören genau drei Zeilen, eine pro Artikel. Schau dir den Text an, den du schreibst: nach jedem Artikel ein <code>\\n</code> und keine leere Zeile."
+              },
+              {
+                "if": "(->(src, set) { artikel.is_a?(Array) && artikel.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "Die drei Artikel sind da, aber eingetippt. Die Aufgabe will sie aus der Datei zurückgelesen haben: Lass <code>File.read</code> sie holen."
+              }
+            ]
           },
           {
             "t": "h",
@@ -25772,9 +25790,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lies die Datei mit <code>File.read</code>, zerlege sie mit <code>lines</code> und jede Zeile mit <code>split(\",\")</code> in Name und Zahl. Die Zahl ist ein String – <code>to_i</code> macht sie zum Rechnen bereit."
             ],
-            "check": "File.exist?(\"punkte.txt\") && total == 22 && bester == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"punkte.txt\") && total == 22 && bester == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbester\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>zeilen = File.read(\"punkte.txt\").lines(chomp: true).map { |zeile| zeile.split(\",\") }</code>, dann <code>total = zeilen.sum { |name, punkte| punkte.to_i }</code> und <code>bester = zeilen.max_by { |name, punkte| punkte.to_i }[0]</code>.",
-            "solution": "File.write(\"punkte.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nzeilen = File.read(\"punkte.txt\").lines(chomp: true).map { |zeile| zeile.split(\",\") }\ntotal = zeilen.sum { |name, punkte| punkte.to_i }\nbester = zeilen.max_by { |name, punkte| punkte.to_i }[0]"
+            "solution": "File.write(\"punkte.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nzeilen = File.read(\"punkte.txt\").lines(chomp: true).map { |zeile| zeile.split(\",\") }\ntotal = zeilen.sum { |name, punkte| punkte.to_i }\nbester = zeilen.max_by { |name, punkte| punkte.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(bester == \"Isi\" rescue false)",
+                "say": "Isi vor Kaz? Als Strings verglichen kommt <code>\"7\"</code> nach <code>\"12\"</code>, so wie Wörter im Wörterbuch sortiert sind. Vergleich die Punkte als Zahlen, mit <code>to_i</code>."
+              },
+              {
+                "if": "(bester == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>bester</code> enthält die ganze Zeile, <code>[\"Kaz\", \"12\"]</code>. Der Name ist ihr erstes Element: Häng <code>[0]</code> an."
+              },
+              {
+                "if": "(total == 22 && bester == \"Kaz\" rescue false)",
+                "say": "Beide Werte stimmen, sind aber eingetippt. Lass den Code sie aus der Datei ausrechnen, mit <code>File.read</code> und <code>split</code>."
+              }
+            ]
           }
         ]
       },
@@ -25784,7 +25816,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Reading and writing files</h2><p>Until now your program forgets everything as soon as the cell is done. To remember something – notes, high scores, measurements – you write it to a <strong>file</strong>. In Ruby that is two lines: <code>File.write</code> creates the file (or overwrites it) and <code>File.read</code> brings the whole content back as a string:</p>"
+            "html": "<h2>Reading and writing files</h2><p>A variable lasts as long as your program runs. What should still be there next time – notes, scores, a shopping list – goes into a <strong>file</strong>. <code>File.write</code> takes a file name and the text to store; <code>File.read</code> gives you the whole text back as a string:</p>"
           },
           {
             "t": "c",
@@ -25792,7 +25824,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The file appears as a download below the cell – and <code>show_files</code> shows you the folder you are working in. Whether a file exists you ask with <code>File.exist?</code> before reading it:</p>"
+            "html": "<p>In the result each line break shows as <code>\\n</code>: the file has two lines. Below the cell you can also download it. <code>show_files</code> opens the folder you work in, where the page keeps a few sample files too, and <code>File.exist?</code> tells you whether a file is there before you read it:</p>"
           },
           {
             "t": "c",
@@ -25800,7 +25832,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Most of the time you want a file <em>line by line</em>: <code>lines</code> splits the string at the line breaks, <code>chomp: true</code> cuts the breaks off right away. Then you have an array and can do everything you know from lesson {{nr:arrays}} (arrays) with it:</p>"
+            "html": "<p>Most of the time you want a file line by line. <code>lines</code> cuts the string at each line break, and <code>chomp: true</code> drops the breaks themselves. What you get is an array, so everything from lesson {{nr:arrays}} works on it:</p>"
           },
           {
             "t": "c",
@@ -25808,15 +25840,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Careful: <code>File.write</code> replaces the content. To <em>append</em> something, read the file first, add the new text and write it all back:</p>"
+            "html": "<p>The file holds two lines now. The next cell writes to it once more, this time only <code>buy bread</code>. What will the file hold afterwards: three lines, or one? Decide, then run it:</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>One line per entry, the fields separated by commas – that is what the simplest table file looks like (CSV). Reading it means: go through it line by line, cut each with <code>split</code> and use the parts:</p>"
+            "html": "<p>One: <code>File.write</code> replaces whatever the file held, and the bacon and eggs are gone. To add to the end instead, give it <code>mode: \"a\"</code> (a for <em>append</em>). Write <code>, mode: \"a\"</code> after <code>\"buy bread\\n\"</code> in the cell above and run it a few times: each run now adds a line.</p><p>One entry per line, its fields separated by commas: that is a <strong>CSV</strong> file, the simplest kind of table. To read one, go through the lines and cut each one with <code>split</code>:</p>"
           },
           {
             "t": "c",
@@ -25824,7 +25856,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And for tidying up: <code>File.delete</code> removes a file. After that it is gone – <code>File.exist?</code> says <code>false</code>, and <code>File.read</code> would report an error.</p>"
+            "html": "<p><code>split(\",\")</code> cuts a line at each comma, and <code>item, price = …</code> puts the two pieces into two variables. Both are strings, so <code>to_f</code> turns the price into a number before it is added. To tidy up, <code>File.delete</code> removes a file. Run the cell and see what <code>File.exist?</code> says afterwards:</p>"
           },
           {
             "t": "c",
@@ -25832,17 +25864,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='On your machine'><p>There, the same methods write real files to disk – <code>File.write(\"notes.txt\", …)</code> lands in the folder you started <code>ruby</code> in. For appending there is also <code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>, and <code>Dir.glob(\"*.txt\")</code> lists every text file in the folder. Here in the browser the files live on this page only: what a cell writes appears as a download below it – that is how you take it with you.</p></div><p>In the advanced course, lesson {{nr:tl-formats}} (saving data), you store whole records as CSV, JSON and YAML with the same moves.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Task:</strong> Write the file <code>shopping.txt</code> with three lines – one item in each. Then read it back and store the three lines, without their line breaks, in the array <code>items</code>.</div>"
+            "html": "<div class='offweb' data-title='On your machine'><p>The same methods write real files to the disk there, into the folder you started <code>ruby</code> from, and the files stay after the program ends. On this page they last until you reload it: to keep one, use its download link below the cell.</p></div><p>In lesson {{nr:tl-formats}} you store whole records the same way, as CSV, JSON and YAML.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Task:</strong> Write the file <code>shopping.txt</code> with three lines, one item on each. Then read the file back and put its three lines, without their line breaks, into the array <code>items</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Write shopping.txt with three lines (one item each),\n# then read it back: the lines, without their line breaks, in items\n",
             "hints": [
-              "Two steps: first <code>File.write</code> with a string in which the three items are separated by line breaks. Then <code>File.read</code>, and make an array of it with <code>lines</code>."
+              "Two steps. First <code>File.write</code>, with a text in which a line break, <code>\\n</code>, follows each item. Then <code>File.read</code>, and make an array of what it gives with <code>lines</code>, as you did with the notes."
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code> and then <code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "The text to write looks like <code>\"bacon\\neggs\\nbread\\n\"</code>. To read it back, call <code>File.read(\"shopping.txt\")</code> and then <code>.lines(chomp: true)</code> on the result; that goes into <code>items</code>.",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code> is still one string: <code>File.read</code> gives you the whole text. <code>lines</code> turns it into an array, one element per line."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Your lines still end in their line break, like <code>\"bacon\\n\"</code>. <code>lines(chomp: true)</code> cuts the breaks off as it splits."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "<code>items</code> should hold exactly three lines, one per item. Look at the text you write: one <code>\\n</code> after each item, and no empty line."
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "The three items are there, but typed in. The task wants them read back from the file: let <code>File.read</code> fetch them."
+              }
+            ]
           },
           {
             "t": "h",
@@ -25855,9 +25905,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Read the file with <code>File.read</code>, cut it with <code>lines</code> and every line with <code>split(\",\")</code> into name and number. The number is a string – <code>to_i</code> makes it ready for arithmetic."
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>, then <code>total = rows.sum { |name, points| points.to_i }</code> and <code>best = rows.max_by { |name, points| points.to_i }[0]</code>.",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "Isi ahead of Kaz? As strings, <code>\"7\"</code> comes after <code>\"12\"</code>, the way words are sorted in a dictionary. Compare the points as numbers, with <code>to_i</code>."
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code> holds the whole row, <code>[\"Kaz\", \"12\"]</code>. The name is its first element: add <code>[0]</code>."
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "Both values are right, but typed in. Let the code work them out from the file, with <code>File.read</code> and <code>split</code>."
+              }
+            ]
           }
         ]
       },
@@ -25867,7 +25931,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>ファイルの読み書き</h2><p>これまでのプログラムは、セルが終わるとすべて忘れてしまいます。メモ、ハイスコア、測定値など、何かを覚えておきたいときは<strong>ファイル</strong>に書きます。Rubyなら2行です。<code>File.write</code>がファイルを作り（あるいは上書きし）、<code>File.read</code>が中身全体を文字列として返します：</p>"
+            "html": "<h2>ファイルの読み書き</h2><p>変数が生きているのは、プログラムが動いているあいだだけです。メモや点数、買い物リストのように次回も残しておきたいものは、<strong>ファイル</strong>に書きます。<code>File.write</code>にはファイル名と保存するテキストを渡します。<code>File.read</code>は、そのテキスト全体を文字列として返します：</p>"
           },
           {
             "t": "c",
@@ -25875,7 +25939,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ファイルはセルの下にダウンロードとして現れます。<code>show_files</code>を使うと、今作業しているフォルダが見られます。ファイルがあるかどうかは、読む前に<code>File.exist?</code>で確かめます：</p>"
+            "html": "<p>結果の中では、改行が<code>\\n</code>と表示されます。つまり、このファイルは2行です。セルの下からダウンロードすることもできます。<code>show_files</code>は作業中のフォルダを開きます（ページが用意したサンプルファイルもいくつか入っています）。<code>File.exist?</code>を使えば、読む前にファイルがあるかどうかを確かめられます：</p>"
           },
           {
             "t": "c",
@@ -25883,7 +25947,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>たいていは、ファイルを<em>1行ずつ</em>扱いたいものです。<code>lines</code>は文字列を改行で分け、<code>chomp: true</code>は改行をその場で切り落とします。あとは配列なので、レッスン{{nr:arrays}}（配列）で学んだことが全部使えます：</p>"
+            "html": "<p>たいていは、ファイルを1行ずつ扱いたくなります。<code>lines</code>は文字列を改行ごとに切り分け、<code>chomp: true</code>は改行そのものを取りのぞきます。できあがるのは配列なので、レッスン{{nr:arrays}}で学んだことがすべて使えます：</p>"
           },
           {
             "t": "c",
@@ -25891,15 +25955,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>注意：<code>File.write</code>は中身を置きかえます。何かを<em>追加</em>したいときは、先にファイルを読んで、新しいテキストを足して、全部を書き戻します：</p>"
+            "html": "<p>いまファイルには2行あります。次のセルは、もう一度このファイルに書きこみます。今度は<code>buy bread</code>だけです。そのあと、ファイルの中身は3行でしょうか、それとも1行でしょうか？予想してから実行してみましょう：</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>1行に1件、項目はカンマ区切り。これがいちばん簡単な表のファイル（CSV）です。読むときは、1行ずつたどって、<code>split</code>で分けて、その部分を使います：</p>"
+            "html": "<p>答えは1行です。<code>File.write</code>はファイルの中身を丸ごと置きかえるので、ベーコンと卵は消えてしまいました。末尾に足したいときは<code>mode: \"a\"</code>を渡します（aはappend、「追加」のaです）。上のセルの<code>\"buy bread\\n\"</code>のうしろに<code>, mode: \"a\"</code>と書いて、何回か実行してみましょう。実行するたびに1行ずつ増えていきます。</p><p>1行に1件を書き、項目はカンマで区切ります。これが<strong>CSV</strong>ファイルで、表を書くいちばん基本的な形です。読むときは行を1つずつたどり、<code>split</code>で切り分けます：</p>"
           },
           {
             "t": "c",
@@ -25907,7 +25971,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>片づけには<code>File.delete</code>でファイルを消します。消したあとは<code>File.exist?</code>が<code>false</code>になり、<code>File.read</code>はエラーになります。</p>"
+            "html": "<p><code>split(\",\")</code>は行をカンマごとに切り分け、<code>item, price = …</code>は2つの部分を2つの変数に入れます。どちらも文字列なので、足す前に<code>to_f</code>で値段を数に変えています。片づけには<code>File.delete</code>でファイルを消します。セルを実行して、消したあとに<code>File.exist?</code>が何を返すか見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -25915,17 +25979,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='自分のコンピューターでは'><p>そこでは、同じメソッドが本物のファイルをディスクに書きます。<code>File.write(\"notes.txt\", …)</code>は、<code>ruby</code>を起動したフォルダに保存されます。追記には<code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>もあり、<code>Dir.glob(\"*.txt\")</code>はフォルダ内のテキストファイルをすべて一覧にします。このブラウザの中では、ファイルはこのページの中だけに存在します。セルが書いたファイルはそのセルの下にダウンロードとして現れるので、そこから持ち帰れます。</p></div><p>応用コースのレッスン{{nr:tl-formats}}（データの保存）では、同じ手順でデータ全体をCSV、JSON、YAMLとして保存します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/File.html' target='_blank'>File</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/IO/s/write.html' target='_blank'>File.write</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/lines.html' target='_blank'>String#lines</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>課題：</strong>3行のファイル<code>shopping.txt</code>を書きましょう。1行に品物を1つ入れます。それから読み戻して、改行を取りのぞいた3行を配列<code>items</code>に入れてください。</div>"
+            "html": "<div class='offweb' data-title='自分のコンピューターでは'><p>同じメソッドが本物のファイルをディスクに書きます。保存先は<code>ruby</code>を起動したフォルダで、プログラムが終わってもファイルは残ります。このページでは、ページを再読み込みするまでしか残りません。とっておきたいファイルは、セルの下のダウンロードリンクから保存してください。</p></div><p>レッスン{{nr:tl-formats}}では、同じやり方でデータ全体をCSV、JSON、YAMLとして保存します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/File.html' target='_blank'>File</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/IO/s/write.html' target='_blank'>File.write</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/lines.html' target='_blank'>String#lines</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/split.html' target='_blank'>String#split</a></div><div class='task'><strong>課題：</strong>ファイル<code>shopping.txt</code>を3行で書きましょう。1行に品物を1つずつ入れます。それからファイルを読み戻して、改行を取りのぞいた3行を配列<code>items</code>に入れてください。</div>"
           },
           {
             "t": "x",
             "code": "# shopping.txt に3行（1行に品物1つ）を書いて、\n# 読み戻す：改行を除いた行を items に\n",
             "hints": [
-              "2ステップだよ。まず<code>File.write</code>に、3つの品物を改行で区切った文字列を渡す。次に<code>File.read</code>で読んで、<code>lines</code>で配列にするんだ。"
+              "2ステップだよ。まず<code>File.write</code>で、品物ごとに改行<code>\\n</code>を入れた文字列を書く。次に<code>File.read</code>で読んで、メモのときと同じように<code>lines</code>で配列にしよう。"
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code>、それから<code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>だよ。",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "書く文字列は<code>\"bacon\\neggs\\nbread\\n\"</code>のような形。読み戻すには<code>File.read(\"shopping.txt\")</code>を呼んで、その結果に<code>.lines(chomp: true)</code>をつなげる。それを<code>items</code>に入れよう。",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code>はまだ1つの長い文字列だよ。<code>File.read</code>はテキスト全体を返すからね。<code>lines</code>を使うと、1行が1要素の配列になるよ。"
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "どの行の終わりにもまだ改行が残っているよ（たとえば<code>\"bacon\\n\"</code>）。<code>lines(chomp: true)</code>なら、分けるときに改行を切り落としてくれるよ。"
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "<code>items</code>には、品物1つにつき1行、ちょうど3行が入るはずだよ。書きこむ文字列を見直してみて。品物ごとに<code>\\n</code>を1つ、空の行はなし。"
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "3つの品物はそろっているけど、手で打ちこんだものだね。課題ではファイルから読み戻すことになっているよ。<code>File.read</code>に取ってきてもらおう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -25938,9 +26020,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>File.read</code>でファイルを読んで、<code>lines</code>で行に分けて、各行を<code>split(\",\")</code>で名前と数に分けてみて。数は文字列のままだから、<code>to_i</code>で計算できるようにしてね。"
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>、それから<code>total = rows.sum { |name, points| points.to_i }</code>と<code>best = rows.max_by { |name, points| points.to_i }[0]</code>だよ。",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "IsiがKazより上？文字列として比べると、辞書の並びと同じで<code>\"7\"</code>は<code>\"12\"</code>より後ろになるんだ。点数は<code>to_i</code>で数にしてから比べよう。"
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code>には行全体の<code>[\"Kaz\", \"12\"]</code>が入っているよ。名前は最初の要素だから、<code>[0]</code>をつけよう。"
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "どちらの値も合っているけど、手で打ちこんだものだね。<code>File.read</code>と<code>split</code>を使って、ファイルから計算させよう。"
+              }
+            ]
           }
         ]
       },
@@ -25950,7 +26046,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Lire et écrire des fichiers</h2><p>Jusqu'ici, votre programme oublie tout dès que la cellule est terminée. Pour retenir quelque chose (des notes, des meilleurs scores, des mesures), vous l'écrivez dans un <strong>fichier</strong>. En Ruby, cela tient en deux lignes : <code>File.write</code> crée le fichier (ou l'écrase) et <code>File.read</code> en récupère tout le contenu sous forme de chaîne :</p>"
+            "html": "<h2>Lire et écrire des fichiers</h2><p>Une variable ne vit que le temps que tourne votre programme. Ce qui doit encore être là la prochaine fois – des notes, des scores, une liste de courses – va dans un <strong>fichier</strong>. <code>File.write</code> reçoit un nom de fichier et le texte à y ranger ; <code>File.read</code> vous rend tout le texte sous forme de chaîne :</p>"
           },
           {
             "t": "c",
@@ -25958,7 +26054,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le fichier apparaît sous la cellule, prêt à être téléchargé, et <code>show_files</code> vous montre le dossier dans lequel vous travaillez. Pour savoir si un fichier existe avant de le lire, demandez-le avec <code>File.exist?</code> :</p>"
+            "html": "<p>Dans le résultat, chaque saut de ligne apparaît sous la forme <code>\\n</code> : le fichier compte deux lignes. Sous la cellule, vous pouvez aussi le télécharger. <code>show_files</code> ouvre le dossier où vous travaillez, où la page range aussi quelques fichiers d'exemple, et <code>File.exist?</code> vous dit si un fichier existe avant que vous le lisiez :</p>"
           },
           {
             "t": "c",
@@ -25966,7 +26062,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La plupart du temps, on veut lire un fichier <em>ligne par ligne</em> : <code>lines</code> découpe la chaîne aux sauts de ligne, et <code>chomp: true</code> supprime directement ces sauts. Vous obtenez alors un array, avec lequel vous pouvez faire tout ce que vous connaissez de la leçon {{nr:arrays}} (les arrays) :</p>"
+            "html": "<p>Le plus souvent, on veut un fichier ligne par ligne. <code>lines</code> coupe la chaîne à chaque saut de ligne, et <code>chomp: true</code> retire les sauts eux-mêmes. Vous obtenez un tableau, et tout ce que vous avez vu dans la leçon {{nr:arrays}} s'y applique :</p>"
           },
           {
             "t": "c",
@@ -25974,15 +26070,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Attention : <code>File.write</code> remplace le contenu. Pour <em>ajouter</em> quelque chose, lisez d'abord le fichier, ajoutez le nouveau texte et réécrivez le tout :</p>"
+            "html": "<p>Le fichier contient maintenant deux lignes. La cellule suivante y écrit encore une fois, cette fois seulement <code>buy bread</code>. Que contiendra le fichier ensuite : trois lignes, ou une seule ? Décidez, puis exécutez-la :</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>Une ligne par entrée, les champs séparés par des virgules : voilà à quoi ressemble le plus simple des fichiers de tableau (CSV). Le lire, c'est le parcourir ligne par ligne, découper chacune avec <code>split</code> et utiliser les morceaux :</p>"
+            "html": "<p>Une seule : <code>File.write</code> remplace tout ce que contenait le fichier, et le bacon et les œufs ont disparu. Pour ajouter à la fin, passez-lui <code>mode: \"a\"</code> (a comme <em>append</em>, ajouter). Écrivez <code>, mode: \"a\"</code> après <code>\"buy bread\\n\"</code> dans la cellule ci-dessus et exécutez-la plusieurs fois : chaque exécution ajoute maintenant une ligne.</p><p>Une entrée par ligne, ses champs séparés par des virgules : voilà un fichier <strong>CSV</strong>, la forme de tableau la plus simple. Pour le lire, parcourez les lignes et coupez chacune avec <code>split</code> :</p>"
           },
           {
             "t": "c",
@@ -25990,7 +26086,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et pour faire le ménage : <code>File.delete</code> supprime un fichier. Ensuite, il a disparu : <code>File.exist?</code> répond <code>false</code>, et <code>File.read</code> signalerait une erreur.</p>"
+            "html": "<p><code>split(\",\")</code> coupe une ligne à chaque virgule, et <code>item, price = …</code> range les deux morceaux dans deux variables. Ce sont des chaînes : <code>to_f</code> fait donc du prix un nombre avant de l'additionner. Pour faire le ménage, <code>File.delete</code> supprime un fichier. Exécutez la cellule et regardez ce que répond ensuite <code>File.exist?</code> :</p>"
           },
           {
             "t": "c",
@@ -25998,17 +26094,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='Sur votre machine'><p>Là, les mêmes méthodes écrivent de vrais fichiers sur le disque : <code>File.write(\"notes.txt\", …)</code> atterrit dans le dossier depuis lequel vous avez lancé <code>ruby</code>. Pour ajouter du contenu, il existe aussi <code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>, et <code>Dir.glob(\"*.txt\")</code> liste tous les fichiers texte du dossier. Ici, dans le navigateur, les fichiers n'existent que sur cette page : ce qu'une cellule écrit apparaît en téléchargement sous elle ; c'est ainsi que vous pouvez l'emporter.</p></div><p>Dans le cours avancé, la leçon {{nr:tl-formats}} (sauvegarder des données) vous fait enregistrer des enregistrements entiers en CSV, JSON et YAML avec les mêmes gestes.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Exercice :</strong> Écrivez le fichier <code>shopping.txt</code> avec trois lignes, un article par ligne. Puis relisez-le et stockez les trois lignes, sans leurs sauts de ligne, dans l'array <code>items</code>.</div>"
+            "html": "<div class='offweb' data-title='Sur votre machine'><p>Les mêmes méthodes y écrivent de vrais fichiers sur le disque, dans le dossier d'où vous avez lancé <code>ruby</code>, et les fichiers restent après la fin du programme. Sur cette page, ils durent jusqu'à ce que vous la rechargiez : pour en garder un, utilisez son lien de téléchargement sous la cellule.</p></div><p>Dans la leçon {{nr:tl-formats}}, vous enregistrerez de la même façon des données entières, en CSV, JSON et YAML.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Exercice :</strong> Écrivez le fichier <code>shopping.txt</code> avec trois lignes, un article par ligne. Puis relisez le fichier et mettez ses trois lignes, sans leurs sauts de ligne, dans le tableau <code>items</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Écrire shopping.txt avec trois lignes (un article par ligne),\n# puis le relire : les lignes, sans leurs sauts de ligne, dans items\n",
             "hints": [
-              "Deux étapes : d'abord <code>File.write</code> avec une chaîne dans laquelle les trois articles sont séparés par des sauts de ligne. Ensuite <code>File.read</code>, et transformez le résultat en array avec <code>lines</code>."
+              "Deux étapes. D'abord <code>File.write</code>, avec un texte où chaque article est suivi d'un saut de ligne, <code>\\n</code>. Puis <code>File.read</code>, et faites un tableau de ce qu'il rend avec <code>lines</code>, comme pour les notes."
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code>, puis <code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "Le texte à écrire ressemble à <code>\"bacon\\neggs\\nbread\\n\"</code>. Pour le relire, appelez <code>File.read(\"shopping.txt\")</code>, puis <code>.lines(chomp: true)</code> sur le résultat ; c'est cela qui va dans <code>items</code>.",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code> est encore une seule chaîne : <code>File.read</code> vous donne tout le texte. <code>lines</code> en fait un tableau, un élément par ligne."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Vos lignes se terminent encore par leur saut de ligne, comme <code>\"bacon\\n\"</code>. <code>lines(chomp: true)</code> retire les sauts au moment de couper."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "<code>items</code> doit contenir exactement trois lignes, une par article. Regardez le texte que vous écrivez : un <code>\\n</code> après chaque article, et pas de ligne vide."
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "Les trois articles sont là, mais tapés à la main. L'exercice veut qu'ils soient relus depuis le fichier : laissez <code>File.read</code> aller les chercher."
+              }
+            ]
           },
           {
             "t": "h",
@@ -26021,9 +26135,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lisez le fichier avec <code>File.read</code>, découpez-le avec <code>lines</code>, puis chaque ligne avec <code>split(\",\")</code> en nom et nombre. Le nombre est une chaîne : <code>to_i</code> le rend utilisable pour les calculs."
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>, puis <code>total = rows.sum { |name, points| points.to_i }</code> et <code>best = rows.max_by { |name, points| points.to_i }[0]</code>.",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "Isi devant Kaz ? Comparées comme chaînes, <code>\"7\"</code> vient après <code>\"12\"</code>, comme des mots dans un dictionnaire. Comparez les points comme des nombres, avec <code>to_i</code>."
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code> contient toute la ligne, <code>[\"Kaz\", \"12\"]</code>. Le nom en est le premier élément : ajoutez <code>[0]</code>."
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "Les deux valeurs sont justes, mais tapées à la main. Laissez le code les calculer à partir du fichier, avec <code>File.read</code> et <code>split</code>."
+              }
+            ]
           }
         ]
       },
@@ -26033,7 +26161,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Leggere e scrivere file</h2><p>Finora il tuo programma dimentica tutto non appena la cella ha finito. Per ricordare qualcosa (appunti, record, misurazioni) lo scrivi in un <strong>file</strong>. In Ruby bastano due righe: <code>File.write</code> crea il file (o lo sovrascrive) e <code>File.read</code> ne restituisce l'intero contenuto come stringa:</p>"
+            "html": "<h2>Leggere e scrivere file</h2><p>Una variabile vive finché il tuo programma è in esecuzione. Quello che deve esserci ancora la prossima volta – appunti, punteggi, una lista della spesa – va in un <strong>file</strong>. <code>File.write</code> riceve il nome del file e il testo da salvare; <code>File.read</code> ti restituisce tutto il testo come stringa:</p>"
           },
           {
             "t": "c",
@@ -26041,7 +26169,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il file compare come download sotto la cella, e <code>show_files</code> ti mostra la cartella in cui stai lavorando. Se un file esiste lo chiedi con <code>File.exist?</code> prima di leggerlo:</p>"
+            "html": "<p>Nel risultato ogni a capo appare come <code>\\n</code>: il file ha due righe. Sotto la cella puoi anche scaricarlo. <code>show_files</code> apre la cartella in cui lavori, dove la pagina tiene anche alcuni file di esempio, e <code>File.exist?</code> ti dice se un file c'è prima di leggerlo:</p>"
           },
           {
             "t": "c",
@@ -26049,7 +26177,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il più delle volte un file ti serve <em>riga per riga</em>: <code>lines</code> divide la stringa agli a capo, <code>chomp: true</code> elimina subito gli a capo. Così ottieni un array e puoi farci tutto ciò che conosci dalla lezione {{nr:arrays}} (array):</p>"
+            "html": "<p>Di solito un file lo vuoi riga per riga. <code>lines</code> taglia la stringa a ogni a capo e <code>chomp: true</code> toglie gli a capo stessi. Ottieni un array, e funziona tutto quello che hai visto nella lezione {{nr:arrays}}:</p>"
           },
           {
             "t": "c",
@@ -26057,15 +26185,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Attenzione: <code>File.write</code> sostituisce il contenuto. Per <em>aggiungere</em> qualcosa, prima leggi il file, poi aggiungi il nuovo testo e riscrivi tutto:</p>"
+            "html": "<p>Ora il file ha due righe. La cella seguente ci scrive ancora una volta, stavolta solo <code>buy bread</code>. Che cosa conterrà il file dopo: tre righe o una sola? Decidi, poi eseguila:</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>Una riga per voce, i campi separati da virgole: ecco com'è fatto il file di tabella più semplice (CSV). Leggerlo significa: percorrerlo riga per riga, tagliare ciascuna con <code>split</code> e usare le parti:</p>"
+            "html": "<p>Una sola: <code>File.write</code> sostituisce tutto quello che c'era nel file, e bacon e uova sono spariti. Per aggiungere in fondo, passagli <code>mode: \"a\"</code> (a come <em>append</em>, accodare). Nella cella qui sopra scrivi <code>, mode: \"a\"</code> dopo <code>\"buy bread\\n\"</code> ed eseguila qualche volta: ora ogni esecuzione aggiunge una riga.</p><p>Una voce per riga, i campi separati da virgole: è un file <strong>CSV</strong>, la tabella più semplice che ci sia. Per leggerlo, scorri le righe e tagliale una per una con <code>split</code>:</p>"
           },
           {
             "t": "c",
@@ -26073,7 +26201,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E per fare ordine: <code>File.delete</code> elimina un file. Dopo non c'è più: <code>File.exist?</code> dice <code>false</code>, e <code>File.read</code> segnalerebbe un errore.</p>"
+            "html": "<p><code>split(\",\")</code> taglia una riga a ogni virgola, e <code>item, price = …</code> mette i due pezzi in due variabili. Sono entrambi stringhe, quindi <code>to_f</code> trasforma il prezzo in un numero prima di sommarlo. Per fare ordine, <code>File.delete</code> cancella un file. Esegui la cella e guarda che cosa risponde poi <code>File.exist?</code>:</p>"
           },
           {
             "t": "c",
@@ -26081,17 +26209,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='Sul tuo computer'><p>Lì gli stessi metodi scrivono file veri sul disco: <code>File.write(\"notes.txt\", …)</code> finisce nella cartella da cui hai avviato <code>ruby</code>. Per aggiungere in fondo c'è anche <code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>, e <code>Dir.glob(\"*.txt\")</code> elenca tutti i file di testo nella cartella. Qui nel browser i file vivono solo in questa pagina: ciò che una cella scrive compare come download sotto di essa, ed è così che te lo porti via.</p></div><p>Nel corso avanzato, nella lezione {{nr:tl-formats}} (salvare dati), memorizzi interi record come CSV, JSON e YAML con le stesse mosse.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Esercizio:</strong> scrivi il file <code>shopping.txt</code> con tre righe, un articolo per riga. Poi rileggilo e memorizza le tre righe, senza gli a capo, nell'array <code>items</code>.</div>"
+            "html": "<div class='offweb' data-title='Sul tuo computer'><p>Lì gli stessi metodi scrivono file veri sul disco, nella cartella da cui hai avviato <code>ruby</code>, e i file restano anche quando il programma finisce. Su questa pagina durano finché non la ricarichi: per tenerne uno, usa il suo link di download sotto la cella.</p></div><p>Nella lezione {{nr:tl-formats}} salverai allo stesso modo interi insiemi di dati, in CSV, JSON e YAML.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Esercizio:</strong> scrivi il file <code>shopping.txt</code> con tre righe, un articolo per riga. Poi rileggi il file e metti le sue tre righe, senza gli a capo, nell'array <code>items</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Scrivi shopping.txt con tre righe (un articolo per riga),\n# poi rileggilo: le righe, senza gli a capo, in items\n",
             "hints": [
-              "Due passi: prima <code>File.write</code> con una stringa in cui i tre articoli sono separati da a capo. Poi <code>File.read</code>, e ricavane un array con <code>lines</code>."
+              "Due passi. Prima <code>File.write</code>, con un testo in cui dopo ogni articolo c'è un a capo, <code>\\n</code>. Poi <code>File.read</code>, e con <code>lines</code> fai un array di quello che restituisce, come con gli appunti."
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code> e poi <code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "Il testo da scrivere è tipo <code>\"bacon\\neggs\\nbread\\n\"</code>. Per rileggerlo chiama <code>File.read(\"shopping.txt\")</code> e poi <code>.lines(chomp: true)</code> sul risultato; è questo che va in <code>items</code>.",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code> è ancora una stringa sola: <code>File.read</code> ti dà tutto il testo. <code>lines</code> lo trasforma in un array, un elemento per riga."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Le tue righe finiscono ancora con il loro a capo, come <code>\"bacon\\n\"</code>. <code>lines(chomp: true)</code> toglie gli a capo mentre taglia."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "In <code>items</code> vanno esattamente tre righe, una per articolo. Guarda il testo che scrivi: un <code>\\n</code> dopo ogni articolo, e nessuna riga vuota."
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "I tre articoli ci sono, ma scritti a mano. L'esercizio vuole che siano riletti dal file: lascia che sia <code>File.read</code> a prenderli."
+              }
+            ]
           },
           {
             "t": "h",
@@ -26104,9 +26250,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Leggi il file con <code>File.read</code>, taglialo con <code>lines</code> e ogni riga con <code>split(\",\")</code> in nome e numero. Il numero è una stringa: <code>to_i</code> lo rende pronto per i calcoli."
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>, poi <code>total = rows.sum { |name, points| points.to_i }</code> e <code>best = rows.max_by { |name, points| points.to_i }[0]</code>.",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "Isi davanti a Kaz? Confrontate come stringhe, <code>\"7\"</code> viene dopo <code>\"12\"</code>, come le parole in un dizionario. Confronta i punti come numeri, con <code>to_i</code>."
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code> contiene tutta la riga, <code>[\"Kaz\", \"12\"]</code>. Il nome è il suo primo elemento: aggiungi <code>[0]</code>."
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "I due valori sono giusti, ma scritti a mano. Lascia che sia il codice a calcolarli dal file, con <code>File.read</code> e <code>split</code>."
+              }
+            ]
           }
         ]
       }
@@ -26118,7 +26278,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gems – Rubys Bausteine</h2><p>Eine <strong>Gem</strong> ist ein fertiges Ruby-Paket, das du in dein Programm laden kannst. Die zentrale Sammelstelle ist <a href='https://rubygems.org' target='_blank'>rubygems.org</a> – fast 200&nbsp;000 Gems für alles Mögliche.</p><p>Auf deinem eigenen Computer installierst du eine Gem im Terminal mit <code>gem install</code> und lädst sie danach in IRB oder deinem Programm mit <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>In richtigen Projekten listet man alle Gems in einer Datei namens <code>Gemfile</code> (eine Zeile pro Gem: <code>gem \"chunky_png\"</code>) und holt sie mit <code>bundle install</code> auf einen Schlag – das erledigt <a href='https://bundler.io' target='_blank'>Bundler</a>.</p><p>Auf dieser Seite übernimmt <code>install_gem</code> diesen Job für <em>pure-Ruby</em>-Gems, direkt im Browser (oder du nutzt das 💎-Panel links). Häufig gebrauchte Gems sind lokal zwischengespeichert (⚡) und installieren blitzschnell:</p>"
+            "html": "<h2>Gems – Rubys Bausteine</h2><p>Eine <strong>Gem</strong> ist ein Paket Ruby-Code, das jemand für andere veröffentlicht hat. Auf dieser Seite holt <code>install_gem</code> eine Gem, und <code>require</code> lädt sie in dein Programm. Führ die Zelle aus und lern die Gem dieses Kurses kennen:</p>"
           },
           {
             "t": "c",
@@ -26126,7 +26286,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das war <code>chunky_bacon</code> – die Gem dieses Kurses, zu finden auf <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. Auf deinem eigenen Computer bringt <code>gem install chunky_bacon</code> deinen Programmen die Helfer dieser Seite mit – <code>show_image</code>, <code>show_browser</code> und Co. –, und <code>chunkybacon run main.rb</code> startet ein Programm aus der Werkstatt genau wie hier.</p><p>Jetzt eine Gem, die richtig arbeitet: <code>chunky_png</code> – der Name ist natürlich kein Zufall, liebe Füchse! 🥓 – erstellt PNG-Bilder in purem Ruby. Installieren, mit <code>require</code> laden – und mit <code>show_image</code> zeigst du ein Bild direkt unter der Zelle an:</p>"
+            "html": "<p>Der Fuchs kam aus <code>chunky_bacon</code>: <code>install_gem</code> hat die Dateien der Gem auf die Seite geholt, <code>require</code> hat sie geladen, und <code>ChunkyBacon.shout</code> ist eine Methode, die die Gem mitbringt. Veröffentlicht werden Gems auf <a href='https://rubygems.org' target='_blank'>rubygems.org</a>, über 200&nbsp;000 sind es (Dezember 2026), <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a> ist eine davon.</p><p>Jetzt eine Gem, die richtig arbeitet: <code>chunky_png</code> zeichnet PNG-Bilder, und <code>show_image</code> zeigt eines unter der Zelle. Ihr Name spielt auf Chunky Bacon an, das gibt ihr README zu. Die Zelle färbt 8 Pixel eines weissen Quadrats. Welche: eine Zeile, eine Spalte oder eine Diagonale?</p>"
           },
           {
             "t": "c",
@@ -26134,17 +26294,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jeder Pixel ist ansprechbar: <code>bild[x, y] = farbe</code>. Farben baust du mit <code>ChunkyPNG::Color.rgb(rot, gruen, blau)</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://guides.rubygems.org/' target='_blank'>RubyGems-Leitfäden</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: erste Schritte</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Aufgabe:</strong> Male die Speck-Fahne! Erzeuge ein Bild <code>bild</code> (mindestens 8×8) und färbe die geraden Zeilen speckrot – <code>ChunkyPNG::Color.rgb(193, 74, 46)</code> –, die ungeraden lässt du weiss. Zeig dein Werk mit <code>show_image bild</code>.</div>"
+            "html": "<p>Eine Diagonale: In Runde <code>i</code> färbt die Zelle den Pixel <code>bild[i, i]</code>. In <code>bild[x, y]</code> zählt <code>x</code> von links und <code>y</code> von oben, beide ab 0, und <code>ChunkyPNG::Color.rgb(rot, gruen, blau)</code> mischt eine Farbe aus drei Zahlen von 0 bis 255. Ändere jetzt die Zelle so, dass die Linie von der oberen rechten Ecke nach links unten läuft: <code>bild[7 - i, i]</code>.</p><div class='offweb' data-title='Auf deinem Computer'><p>Dort installierst du eine Gem einmal, im Terminal, und danach kann jedes Programm sie mit <code>require</code> laden:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> bringt die Helfer dieser Seite, etwa <code>show_image</code>, in deine eigenen Programme. Welche Gems ein Projekt braucht, steht in einem <code>Gemfile</code>: Darum geht es in Lektion {{nr:bundler}}.</p><p>Hier vertritt <code>install_gem</code>, ein Helfer der Seite, <code>gem install</code>: Es installiert Gems ohne C-Code, und sie bleiben, bis du die Seite neu lädst. Eine Gem, die nicht im Zwischenspeicher der Seite liegt (⚡), kommt von rubygems.org; das braucht das Netz und kann dauern.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://guides.rubygems.org/' target='_blank'>RubyGems-Leitfäden</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: erste Schritte</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Aufgabe:</strong> Mal die Speckfahne! Erzeuge ein weisses Bild <code>flagge</code> mit mindestens 8×8 Pixeln und färbe seine geraden Zeilen (0, 2, 4, …) speckrot, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. Die ungeraden Zeilen bleiben weiss. Zeig es mit <code>show_image flagge</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# bild = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image bild\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flagge\n",
             "hints": [
-              "Entferne die <code>#</code>, damit <code>bild</code> erzeugt und am Ende gezeigt wird; dazwischen gehst du mit <code>times</code> die Zeilen durch und färbst mit <code>bild[x, y] =</code> nur die, bei denen <code>even?</code> zutrifft."
+              "Nimm das <code>#</code> vor der Zeile weg, die <code>flagge</code> erzeugt, und vor der, die sie zeigt. Dazwischen gehst du mit <code>times</code> die Zeilen durch; in jeder Zeile, deren Nummer <code>y</code> gerade ist (<code>even?</code>), färbst du alle Pixel."
             ],
-            "check": "defined?(ChunkyPNG) && bild.is_a?(ChunkyPNG::Image) && bild.width >= 8 && bild.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "Zum Beispiel: <code>8.times do |y|</code> … wenn <code>y.even?</code>, dann <code>8.times { |x| bild[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code> – und am Ende <code>show_image bild</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nbild = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| bild[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image bild"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flagge, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Zwei Schleifen, eine in der anderen: <code>8.times do |y|</code> geht die Zeilen durch. Darin färbt, <code>if y.even?</code>, eine zweite Schleife <code>8.times { |x| flagge[x, y] = … }</code> die Zeile speckrot. Das <code>if</code> und die äussere Schleife schliesst je ein <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flagge[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flagge",
+            "feedback": [
+              {
+                "if": "(flagge.is_a?(ChunkyPNG::Image) && flagge.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "Die ganze Fahne ist rot. Färbe nur die Zeilen, für die <code>y.even?</code> gilt, und lass die anderen weiss."
+              },
+              {
+                "if": "(flagge[0, 0] == ChunkyPNG::Color::WHITE && flagge[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Deine roten Streifen liegen auf den ungeraden Zeilen. Die Zeilen zählen ab 0, also ist die oberste, Zeile 0, gerade: Sie wird als erste rot."
+              },
+              {
+                "if": "(flagge[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flagge[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Deine Streifen laufen von oben nach unten: Du hast gefragt, ob <code>x</code> gerade ist. Eine Zeile sind alle Pixel mit demselben <code>y</code>, also frag <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flagge.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "Die Fahne ist da, aber unter der Zelle ist noch nichts zu sehen. Schliess mit <code>show_image flagge</code>."
+              }
+            ]
           }
         ]
       },
@@ -26154,7 +26332,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gems – Ruby's building blocks</h2><p>A <strong>gem</strong> is a ready-made Ruby package you can load into your program. The central collection is <a href='https://rubygems.org' target='_blank'>rubygems.org</a> – almost 200,000 gems for everything imaginable.</p><p>On your own computer you install a gem in the terminal with <code>gem install</code>, then load it in IRB or your program with <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>In real projects you list all gems in a file called <code>Gemfile</code> (one line per gem: <code>gem \"chunky_png\"</code>) and fetch them in one go with <code>bundle install</code> – that's <a href='https://bundler.io' target='_blank'>Bundler</a>'s job.</p><p>On this site, <code>install_gem</code> does that job for <em>pure-Ruby</em> gems, right in your browser (or use the 💎 panel on the left). Frequently used gems are cached locally (⚡) and install instantly:</p>"
+            "html": "<h2>Gems – Ruby's building blocks</h2><p>A <strong>gem</strong> is a package of Ruby code that someone published for others to use. On this page, <code>install_gem</code> fetches one and <code>require</code> loads it into your program. Run the cell to meet this course's own gem:</p>"
           },
           {
             "t": "c",
@@ -26162,7 +26340,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That was <code>chunky_bacon</code> – this course's own gem, on <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. On your own computer, <code>gem install chunky_bacon</code> gives your programs this page's helpers – <code>show_image</code>, <code>show_browser</code> and friends – and <code>chunkybacon run main.rb</code> runs a program from the workshop just like here.</p><p>Now a gem that does real work: <code>chunky_png</code> – the name is no coincidence, dear foxes! 🥓 – creates PNG images in pure Ruby. Install it, load it with <code>require</code> – and <code>show_image</code> displays a picture right below the cell:</p>"
+            "html": "<p>That fox came from <code>chunky_bacon</code>: <code>install_gem</code> put the gem's files on the page, <code>require</code> loaded them, and <code>ChunkyBacon.shout</code> is a method the gem defines. Gems are published on <a href='https://rubygems.org' target='_blank'>rubygems.org</a>, over 200,000 of them (December 2026), <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a> among them.</p><p>Now a gem that does real work: <code>chunky_png</code> draws PNG pictures, and <code>show_image</code> shows one below the cell. Its name is a nod to chunky bacon, its README admits. The cell colors 8 pixels of a white square. Which ones: a row, a column or a diagonal?</p>"
           },
           {
             "t": "c",
@@ -26170,17 +26348,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every pixel is addressable: <code>image[x, y] = color</code>. You build colors with <code>ChunkyPNG::Color.rgb(red, green, blue)</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://guides.rubygems.org/' target='_blank'>RubyGems guides</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: getting started</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Task:</strong> Paint the bacon flag! Create an image <code>image</code> (at least 8×8) and color the even rows bacon-red – <code>ChunkyPNG::Color.rgb(193, 74, 46)</code> – leaving the odd rows white. Show your work with <code>show_image image</code>.</div>"
+            "html": "<p>A diagonal: in round <code>i</code> the cell colors the pixel <code>image[i, i]</code>. In <code>image[x, y]</code>, <code>x</code> counts from the left and <code>y</code> from the top, both starting at 0, and <code>ChunkyPNG::Color.rgb(red, green, blue)</code> mixes a color from three numbers between 0 and 255. Now change the cell so the line runs from the top right corner down to the left: <code>image[7 - i, i]</code>.</p><div class='offweb' data-title='On your machine'><p>There you install a gem once, in the terminal, and from then on every program can load it with <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> brings this page's helpers, such as <code>show_image</code>, to your own programs. A project lists the gems it needs in a <code>Gemfile</code>: that is lesson {{nr:bundler}}.</p><p>Here <code>install_gem</code>, the page's own helper, stands in for <code>gem install</code>: it installs gems without C code, and they last until you reload the page. A gem outside the page's cache (⚡) comes from rubygems.org, which needs the network and can take a while.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://guides.rubygems.org/' target='_blank'>RubyGems guides</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: getting started</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Task:</strong> Paint the bacon flag! Make a white image <code>flag</code> of at least 8×8 pixels and color its even rows (0, 2, 4, …) bacon-red, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. The odd rows stay white. Show it with <code>show_image flag</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "Remove the <code>#</code> so <code>image</code> is created and shown at the end; in between, walk through the rows with <code>times</code> and color pixels via <code>image[x, y] =</code> only when the row is <code>even?</code>."
+              "Remove the <code>#</code> in front of the line that makes <code>flag</code> and the one that shows it. In between, go through the rows with <code>times</code>; in each row whose number <code>y</code> is <code>even?</code>, color every pixel."
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "For example: <code>8.times do |y|</code> … if <code>y.even?</code>, then <code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code> – and finally <code>show_image image</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Two loops, one inside the other: <code>8.times do |y|</code> goes through the rows. Inside it, <code>if y.even?</code>, a second loop <code>8.times { |x| flag[x, y] = … }</code> colors the row bacon-red. The <code>if</code> and the outer loop each close with <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "The whole flag is red. Color only the rows where <code>y.even?</code> holds, and leave the others white."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Your red stripes are on the odd rows. Rows count from 0, so the top row, row 0, is even: it is the first to turn red."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Your stripes run from top to bottom: you asked whether <code>x</code> is even. A row is all the pixels with the same <code>y</code>, so ask <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "The flag is there, but nothing is shown below the cell yet. End with <code>show_image flag</code>."
+              }
+            ]
           }
         ]
       },
@@ -26190,7 +26386,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>gem：Rubyの部品</h2><p><strong>gem</strong>は、プログラムに読み込んで使える、できあいのRubyパッケージです。gemが集まる中心地が<a href='https://rubygems.org' target='_blank'>rubygems.org</a>で、思いつくかぎりのあらゆる用途に、20万近いgemがそろっています。</p><p>自分のコンピューターでは、ターミナルで<code>gem install</code>を実行してgemをインストールし、IRBやプログラムの中で<code>require</code>して読み込みます：</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>本格的なプロジェクトでは、使うgemをすべて<code>Gemfile</code>というファイルに書き（1つのgemにつき1行：<code>gem \"chunky_png\"</code>）、<code>bundle install</code>でまとめて取ってきます。これは<a href='https://bundler.io' target='_blank'>Bundler</a>の仕事です。</p><p>このサイトでは、<em>ピュアRuby</em>のgemに限り、<code>install_gem</code>がその仕事をブラウザの中で直接引き受けます（左の💎パネルを使ってもかまいません）。よく使われるgemはローカルにキャッシュされていて（⚡）、一瞬でインストールできます：</p>"
+            "html": "<h2>gem：Rubyの部品</h2><p><strong>gem</strong>は、だれかがほかの人のために公開したRubyコードのパッケージです。このページでは、<code>install_gem</code>でgemを取ってきて、<code>require</code>でプログラムに読み込みます。セルを実行して、このコース自身のgemに会ってみましょう：</p>"
           },
           {
             "t": "c",
@@ -26198,7 +26394,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>いまのが<code>chunky_bacon</code>、このコース自身のgemです（<a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>で公開しています）。自分のコンピューターで<code>gem install chunky_bacon</code>すると、このページのヘルパー（<code>show_image</code>や<code>show_browser</code>など）が自分のプログラムでも使えるようになり、<code>chunkybacon run main.rb</code>で工房のプログラムをここと同じように実行できます。</p><p>次は、本格的に働くgemです。<code>chunky_png</code>は、ピュアRubyでPNG画像を作るgemです（キツネのみなさん、この名前はもちろん偶然ではありませんよ！🥓）。インストールして<code>require</code>で読み込み、<code>show_image</code>を使うと、セルのすぐ下に画像を表示できます：</p>"
+            "html": "<p>いまのキツネは<code>chunky_bacon</code>から来ました。<code>install_gem</code>がgemのファイルをページに置き、<code>require</code>がそれを読み込みました。<code>ChunkyBacon.shout</code>は、このgemが定義しているメソッドです。gemは<a href='https://rubygems.org' target='_blank'>rubygems.org</a>で公開されていて、その数は20万を超えます（2026年12月）。<a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a>もその1つです。</p><p>次は本格的に働くgemです。<code>chunky_png</code>はPNG画像を描き、<code>show_image</code>がそれをセルの下に表示します。名前がchunky baconに似ているのはわざとだと、READMEにも書いてあります。このセルは白い正方形の8つのピクセルに色をつけます。どのピクセルでしょう？横の1行、縦の1列、それとも斜めの線？</p>"
           },
           {
             "t": "c",
@@ -26206,17 +26402,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ピクセルは1つずつ指定できます：<code>image[x, y] = color</code>。色は<code>ChunkyPNG::Color.rgb(red, green, blue)</code>で作ります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://guides.rubygems.org/' target='_blank'>RubyGemsガイド（英語）</a>・<a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler入門（英語）</a>・<a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG（英語）</a></div><div class='task'><strong>課題：</strong>ベーコンの旗を描きましょう！画像<code>image</code>（8×8以上）を作り、偶数行をベーコンの赤（<code>ChunkyPNG::Color.rgb(193, 74, 46)</code>）で塗って、奇数行は白のままにします。できあがったら<code>show_image image</code>で見せてください。</div>"
+            "html": "<p>答えは斜めの線です。<code>i</code>回目のくり返しで、セルはピクセル<code>image[i, i]</code>に色をつけます。<code>image[x, y]</code>の<code>x</code>は左から、<code>y</code>は上から数え、どちらも0から始まります。<code>ChunkyPNG::Color.rgb(red, green, blue)</code>は、0から255までの3つの数から色を混ぜます。では、線が右上の角から左下へ向かうようにセルを変えてみましょう：<code>image[7 - i, i]</code>。</p><div class='offweb' data-title='自分のコンピューターでは'><p>ターミナルでgemを一度インストールすれば、あとはどのプログラムからでも<code>require</code>で読み込めます：</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code>をすると、<code>show_image</code>などこのページのヘルパーが自分のプログラムでも使えるようになります。プロジェクトで使うgemは<code>Gemfile</code>に書きます。これはレッスン{{nr:bundler}}で扱います。</p><p>このページでは、ページ独自のヘルパー<code>install_gem</code>が<code>gem install</code>の代わりをします。入れられるのはCのコードを含まないgemで、ページを再読み込みすると消えます。ページのキャッシュ（⚡）にないgemはrubygems.orgから取ってくるので、ネットワークが必要で、時間がかかることもあります。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://guides.rubygems.org/' target='_blank'>RubyGemsガイド（英語）</a>・<a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler入門（英語）</a>・<a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG（英語）</a></div><div class='task'><strong>課題：</strong>ベーコンの旗を描きましょう！8×8ピクセル以上の白い画像<code>flag</code>を作り、偶数行（0、2、4、…）をベーコンの赤<code>ChunkyPNG::Color.rgb(193, 74, 46)</code>で塗ります。奇数行は白のままです。<code>show_image flag</code>で表示してください。</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "<code>#</code>を消して、<code>image</code>を作って最後に表示するようにしよう。あいだでは<code>times</code>で行を回って、<code>even?</code>な行だけ<code>image[x, y] =</code>で色をつけてみて。"
+              "<code>#</code>を消して、<code>flag</code>を作る行と表示する行を生かそう。そのあいだで<code>times</code>を使って行を順にたどり、行番号<code>y</code>が偶数（<code>even?</code>）の行では、全部のピクセルを塗ってみて。"
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "たとえば<code>8.times do |y|</code>で1行ずつくり返して、<code>y.even?</code>のときだけ<code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code>で塗り、<code>end</code>で閉じる。最後に<code>show_image image</code>で表示しよう。",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "ループを2つ重ねるよ。<code>8.times do |y|</code>で行をたどり、その中で<code>if y.even?</code>のとき、2つめのループ<code>8.times { |x| flag[x, y] = … }</code>でその行をベーコンの赤に塗る。<code>if</code>と外側のループは、それぞれ<code>end</code>で閉じよう。",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "旗が全部赤になっているよ。<code>y.even?</code>が成り立つ行だけを塗って、ほかの行は白のままにしよう。"
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "赤いしまが奇数行にあるよ。行は0から数えるから、いちばん上の行0は偶数で、最初に赤くなる行なんだ。"
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "しまが縦になっているよ。<code>x</code>が偶数かどうかを聞いているからだね。1つの行は<code>y</code>が同じピクセルの集まりだから、<code>y.even?</code>を聞こう。"
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "旗はできているけど、セルの下にはまだ何も表示されていないよ。最後に<code>show_image flag</code>を書こう。"
+              }
+            ]
           }
         ]
       },
@@ -26226,7 +26440,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Les gems : les briques de Ruby</h2><p>Une <strong>gem</strong> est un paquet Ruby prêt à l'emploi que vous pouvez charger dans votre programme. La collection centrale est <a href='https://rubygems.org' target='_blank'>rubygems.org</a> : près de 200 000 gems pour tout ce que l'on peut imaginer.</p><p>Sur votre propre ordinateur, vous installez une gem dans le terminal avec <code>gem install</code>, puis vous la chargez dans IRB ou dans votre programme avec <code>require</code> :</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>Dans les vrais projets, on liste toutes les gems dans un fichier appelé <code>Gemfile</code> (une ligne par gem : <code>gem \"chunky_png\"</code>) et on les récupère d'un coup avec <code>bundle install</code> : c'est le travail de <a href='https://bundler.io' target='_blank'>Bundler</a>.</p><p>Sur ce site, <code>install_gem</code> se charge de ce travail pour les gems <em>en pur Ruby</em>, directement dans votre navigateur (vous pouvez aussi utiliser le panneau 💎 à gauche). Les gems fréquemment utilisées sont mises en cache localement (⚡) et s'installent instantanément :</p>"
+            "html": "<h2>Les gems : les briques de Ruby</h2><p>Une <strong>gem</strong> est un paquet de code Ruby que quelqu'un a publié pour que d'autres s'en servent. Sur cette page, <code>install_gem</code> va chercher une gem et <code>require</code> la charge dans votre programme. Exécutez la cellule pour découvrir la gem de ce cours :</p>"
           },
           {
             "t": "c",
@@ -26234,7 +26448,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>C'était <code>chunky_bacon</code>, la gem propre à ce cours, sur <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. Sur votre propre ordinateur, <code>gem install chunky_bacon</code> donne à vos programmes les assistants de cette page (<code>show_image</code>, <code>show_browser</code> et compagnie), et <code>chunkybacon run main.rb</code> exécute un programme de l'atelier exactement comme ici.</p><p>Passons à une gem qui fait un vrai travail : <code>chunky_png</code> (le nom n'est pas un hasard, chers renards ! 🥓) crée des images PNG en pur Ruby. Installez-la, chargez-la avec <code>require</code>, et <code>show_image</code> affiche une image juste sous la cellule :</p>"
+            "html": "<p>Ce renard vient de <code>chunky_bacon</code> : <code>install_gem</code> a déposé les fichiers de la gem sur la page, <code>require</code> les a chargés, et <code>ChunkyBacon.shout</code> est une méthode que définit la gem. Les gems sont publiées sur <a href='https://rubygems.org' target='_blank'>rubygems.org</a> : plus de 200&nbsp;000 (décembre 2026), dont <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a>.</p><p>Passons à une gem qui travaille vraiment : <code>chunky_png</code> dessine des images PNG, et <code>show_image</code> en affiche une sous la cellule. Son nom fait un clin d'œil à chunky bacon, son README l'avoue. La cellule colore 8 pixels d'un carré blanc. Lesquels : une ligne, une colonne ou une diagonale ?</p>"
           },
           {
             "t": "c",
@@ -26242,17 +26456,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque pixel est adressable : <code>image[x, y] = color</code>. Vous construisez les couleurs avec <code>ChunkyPNG::Color.rgb(red, green, blue)</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guides RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler : premiers pas</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Exercice :</strong> Peignez le drapeau du bacon ! Créez une image <code>image</code> (d'au moins 8×8) et coloriez les lignes paires en rouge bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>, en laissant les lignes impaires blanches. Montrez votre œuvre avec <code>show_image image</code>.</div>"
+            "html": "<p>Une diagonale : au tour <code>i</code>, la cellule colore le pixel <code>image[i, i]</code>. Dans <code>image[x, y]</code>, <code>x</code> compte depuis la gauche et <code>y</code> depuis le haut, tous deux à partir de 0, et <code>ChunkyPNG::Color.rgb(red, green, blue)</code> mélange une couleur à partir de trois nombres entre 0 et 255. Modifiez maintenant la cellule pour que la ligne parte du coin en haut à droite et descende vers la gauche : <code>image[7 - i, i]</code>.</p><div class='offweb' data-title='Sur votre machine'><p>Vous y installez une gem une seule fois, dans le terminal, et ensuite tous vos programmes peuvent la charger avec <code>require</code> :</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> apporte les assistants de cette page, comme <code>show_image</code>, à vos propres programmes. Un projet note les gems dont il a besoin dans un <code>Gemfile</code> : c'est le sujet de la leçon {{nr:bundler}}.</p><p>Ici, <code>install_gem</code>, un assistant propre à la page, remplace <code>gem install</code> : il installe les gems sans code C, et elles restent jusqu'à ce que vous rechargiez la page. Une gem absente du cache de la page (⚡) vient de rubygems.org, ce qui demande le réseau et peut prendre un moment.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guides RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler : premiers pas</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Exercice :</strong> Peignez le drapeau du bacon ! Créez une image blanche <code>flag</code> d'au moins 8×8 pixels et coloriez ses lignes paires (0, 2, 4, …) en rouge bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. Les lignes impaires restent blanches. Affichez-la avec <code>show_image flag</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "Supprimez les <code>#</code> pour que <code>image</code> soit créée puis affichée à la fin ; entre les deux, parcourez les lignes avec <code>times</code> et coloriez des pixels via <code>image[x, y] =</code> uniquement quand la ligne est paire (<code>even?</code>)."
+              "Enlevez le <code>#</code> devant la ligne qui crée <code>flag</code> et devant celle qui l'affiche. Entre les deux, parcourez les lignes avec <code>times</code> ; dans chaque ligne dont le numéro <code>y</code> est pair (<code>even?</code>), coloriez tous les pixels."
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "Par exemple : <code>8.times do |y|</code> … si <code>y.even?</code>, alors <code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code>, et enfin <code>show_image image</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Deux boucles, l'une dans l'autre : <code>8.times do |y|</code> parcourt les lignes. À l'intérieur, <code>if y.even?</code>, une seconde boucle <code>8.times { |x| flag[x, y] = … }</code> colore la ligne en rouge bacon. Le <code>if</code> et la boucle extérieure se ferment chacun par <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "Tout le drapeau est rouge. Ne coloriez que les lignes pour lesquelles <code>y.even?</code> est vrai, et laissez les autres blanches."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Vos bandes rouges sont sur les lignes impaires. Les lignes se comptent à partir de 0 : celle du haut, la ligne 0, est paire, c'est la première à devenir rouge."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Vos bandes vont de haut en bas : vous avez demandé si <code>x</code> est pair. Une ligne, ce sont tous les pixels de même <code>y</code> : demandez donc <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "Le drapeau existe, mais rien n'est encore affiché sous la cellule. Terminez par <code>show_image flag</code>."
+              }
+            ]
           }
         ]
       },
@@ -26262,7 +26494,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gem – i mattoncini di Ruby</h2><p>Una <strong>gem</strong> è un pacchetto Ruby già pronto che puoi caricare nel tuo programma. La raccolta centrale è <a href='https://rubygems.org' target='_blank'>rubygems.org</a>: quasi 200.000 gem per tutto ciò che si può immaginare.</p><p>Sul tuo computer installi una gem nel terminale con <code>gem install</code>, poi la carichi in IRB o nel tuo programma con <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>Nei progetti veri elenchi tutte le gem in un file chiamato <code>Gemfile</code> (una riga per gem: <code>gem \"chunky_png\"</code>) e le scarichi tutte in una volta con <code>bundle install</code>: è il lavoro di <a href='https://bundler.io' target='_blank'>Bundler</a>.</p><p>Su questo sito quel lavoro lo fa <code>install_gem</code> per le gem in <em>puro Ruby</em>, direttamente nel tuo browser (oppure usa il pannello 💎 a sinistra). Le gem usate spesso sono in cache in locale (⚡) e si installano all'istante:</p>"
+            "html": "<h2>Gem – i mattoncini di Ruby</h2><p>Una <strong>gem</strong> è un pacchetto di codice Ruby che qualcuno ha pubblicato perché altri lo usino. Su questa pagina <code>install_gem</code> va a prendere una gem e <code>require</code> la carica nel tuo programma. Esegui la cella e conosci la gem di questo corso:</p>"
           },
           {
             "t": "c",
@@ -26270,7 +26502,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quella era <code>chunky_bacon</code>, la gem di questo corso, su <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. Sul tuo computer, <code>gem install chunky_bacon</code> dà ai tuoi programmi gli aiutanti di questa pagina (<code>show_image</code>, <code>show_browser</code> e compagnia), e <code>chunkybacon run main.rb</code> esegue un programma del Laboratorio proprio come qui.</p><p>Ora una gem che fa un lavoro vero: <code>chunky_png</code> (il nome non è un caso, care volpi! 🥓) crea immagini PNG in puro Ruby. Installala, caricala con <code>require</code>, e <code>show_image</code> mostra un'immagine proprio sotto la cella:</p>"
+            "html": "<p>Quella volpe veniva da <code>chunky_bacon</code>: <code>install_gem</code> ha messo i file della gem sulla pagina, <code>require</code> li ha caricati e <code>ChunkyBacon.shout</code> è un metodo definito dalla gem. Le gem si pubblicano su <a href='https://rubygems.org' target='_blank'>rubygems.org</a>: sono più di 200.000 (dicembre 2026), e <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a> è una di queste.</p><p>Ora una gem che fa un lavoro vero: <code>chunky_png</code> disegna immagini PNG e <code>show_image</code> ne mostra una sotto la cella. Il nome strizza l'occhio a chunky bacon, lo ammette il suo README. La cella colora 8 pixel di un quadrato bianco. Quali: una riga, una colonna o una diagonale?</p>"
           },
           {
             "t": "c",
@@ -26278,17 +26510,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni pixel è indirizzabile: <code>image[x, y] = color</code>. I colori li costruisci con <code>ChunkyPNG::Color.rgb(red, green, blue)</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guide di RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: primi passi</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Esercizio:</strong> dipingi la bandiera del bacon! Crea un'immagine <code>image</code> (almeno 8×8) e colora le righe pari di rosso bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>, lasciando bianche le righe dispari. Mostra il tuo lavoro con <code>show_image image</code>.</div>"
+            "html": "<p>Una diagonale: al giro <code>i</code> la cella colora il pixel <code>image[i, i]</code>. In <code>image[x, y]</code>, <code>x</code> conta da sinistra e <code>y</code> dall'alto, tutti e due a partire da 0, e <code>ChunkyPNG::Color.rgb(red, green, blue)</code> mescola un colore da tre numeri tra 0 e 255. Ora cambia la cella in modo che la linea parta dall'angolo in alto a destra e scenda verso sinistra: <code>image[7 - i, i]</code>.</p><div class='offweb' data-title='Sul tuo computer'><p>Lì installi una gem una volta sola, nel terminale, e da allora ogni programma la può caricare con <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> porta gli aiutanti di questa pagina, come <code>show_image</code>, nei tuoi programmi. Le gem che servono a un progetto si elencano in un <code>Gemfile</code>: ne parla la lezione {{nr:bundler}}.</p><p>Qui <code>install_gem</code>, un aiutante della pagina, fa le veci di <code>gem install</code>: installa le gem senza codice C, e restano finché non ricarichi la pagina. Una gem che non è nella cache della pagina (⚡) arriva da rubygems.org, il che richiede la rete e può durare un po'.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guide di RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: primi passi</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Esercizio:</strong> dipingi la bandiera del bacon! Crea un'immagine bianca <code>flag</code> di almeno 8×8 pixel e colora le sue righe pari (0, 2, 4, …) di rosso bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. Le righe dispari restano bianche. Mostrala con <code>show_image flag</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "Togli i <code>#</code> in modo che <code>image</code> venga creata e alla fine mostrata; in mezzo, percorri le righe con <code>times</code> e colora i pixel con <code>image[x, y] =</code> solo quando la riga è <code>even?</code>."
+              "Togli il <code>#</code> davanti alla riga che crea <code>flag</code> e a quella che la mostra. In mezzo, scorri le righe con <code>times</code>; in ogni riga il cui numero <code>y</code> è pari (<code>even?</code>), colora tutti i pixel."
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "Per esempio: <code>8.times do |y|</code> … se <code>y.even?</code>, allora <code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code>, e infine <code>show_image image</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Due cicli, uno dentro l'altro: <code>8.times do |y|</code> scorre le righe. Dentro, <code>if y.even?</code>, un secondo ciclo <code>8.times { |x| flag[x, y] = … }</code> colora la riga di rosso bacon. L'<code>if</code> e il ciclo esterno si chiudono ciascuno con <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "Tutta la bandiera è rossa. Colora solo le righe per cui vale <code>y.even?</code> e lascia bianche le altre."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Le tue strisce rosse sono sulle righe dispari. Le righe si contano da 0, quindi quella in alto, la riga 0, è pari: è la prima a diventare rossa."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Le tue strisce vanno dall'alto in basso: hai chiesto se <code>x</code> è pari. Una riga sono tutti i pixel con la stessa <code>y</code>, quindi chiedi <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "La bandiera c'è, ma sotto la cella non si vede ancora niente. Finisci con <code>show_image flag</code>."
+              }
+            ]
           }
         ]
       }
@@ -26300,23 +26550,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile und Bundler</h2><p>In Lektion {{nr:gems}} hast du Gems einzeln installiert. Ein richtiges Projekt braucht bald ein Dutzend – und Gems brauchen selber wieder Gems: Sinatra bringt Rack, Mustermann, Tilt und ein paar weitere mit. Welche Versionen passen zusammen? Und wie kommen der Laptop deiner Kollegin und der Server zu genau denselben? Das ist die Aufgabe von <a href='https://bundler.io' target='_blank'>Bundler</a>, der seit Ruby 2.6 mit Ruby kommt. Du schreibst in eine Datei namens <code>Gemfile</code>, was du willst; Bundler sucht Versionen, die zusammenpassen, installiert sie und notiert in <code>Gemfile.lock</code>, was er gewählt hat.</p><p>Bundler selbst läuft auf dieser Seite nicht: Er braucht ganz RubyGems, und das Ruby in deinem Browser hat nur einen abgespeckten Teil davon dabei. Darum nimmt diese Lektion Bundlers Ideen auseinander und baut jede in ein paar Zeilen Ruby nach, die hier laufen – mit den echten <code>Gem::Version</code> und <code>Gem::Requirement</code>, genau den Klassen, mit denen Bundler Versionen vergleicht. Zuerst: Ein Gemfile ist keine Einstellungsdatei. Es ist Ruby.</p>"
+            "html": "<h2>Gemfile und Bundler</h2><p>In Lektion {{nr:gems}} hast du Gems einzeln installiert. Ein Projekt schreibt die Gems, die es braucht, in eine Datei namens <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, seit Ruby 2.6 mit dabei, sucht Versionen davon, die zusammenpassen, installiert sie und hält seine Wahl in <code>Gemfile.lock</code> fest.</p><p>Bundler läuft auf dieser Seite nicht: Er braucht ganz RubyGems, und das Ruby in deinem Browser hat nur einen Teil davon. Darum baust du seine Ideen hier nach, jede in ein paar Zeilen. Die erste: Ein Gemfile ist Ruby-Code.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# Ein winziger Gemfile-Leser: Jede Zeile im Gemfile wird ein Methodenaufruf\nclass GemfileLeser\n  attr_reader :quellen, :gems\n\n  def initialize\n    @quellen = []\n    @gems = []\n    @gruppen = [:default]\n  end\n\n  def source(url)\n    @quellen << url\n  end\n\n  def gem(name, *anforderungen)\n    @gems << { name: name, anforderungen: anforderungen, gruppen: @gruppen }\n  end\n\n  def group(*namen)\n    aussen = @gruppen\n    @gruppen = namen\n    yield\n  ensure\n    @gruppen = aussen\n  end\nend\n\nleser = GemfileLeser.new\nleser.instance_eval(gemfile)\nleser.gems.each { |g| p g }\nleser.quellen"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Jede Zeile des Gemfiles ruft eine dieser Methoden auf\nclass GemfileLeser\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # die Adresse braucht dieser Leser nicht\n  end\n\n  def gem(name, *anforderungen)\n    @gems[name] = anforderungen\n  end\nend\n\nleser = GemfileLeser.new\nleser.instance_eval(gemfile)\nleser.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> und <code>group</code> sehen aus wie Schlüsselwörter, sind aber gewöhnliche Methodenaufrufe ohne Klammern. <code>instance_eval</code> führt den Text des Gemfiles mit <code>self</code> = <code>leser</code> aus, also landet jedes <code>gem \"…\"</code> in <code>leser.gem</code>, und <code>group :test do … end</code> ist eine Methode, die einen Block nimmt. Bundler liest dein Gemfile genauso: Seine Klasse <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> hat die Methoden <code>source</code>, <code>gem</code>, <code>group</code> und ein paar weitere (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>) und wertet die Datei mit <code>instance_eval</code> aus. Eine kleine Sprache aus Methodenaufrufen wie diese heisst <strong>DSL</strong> (domain-specific language, eine Sprache für ein bestimmtes Gebiet). Die Gruppe markiert Gems, die du nur für die Tests brauchst – ein Server kann sie weglassen.</p><h3>Versionen sind keine Strings</h3><p>Nach dem Namen einer Gem kommen ihre <strong>Anforderungen</strong>: <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. Eine zu prüfen heisst Versionen vergleichen – und darin sind Strings schlecht:</p>"
+            "html": "<p><code>source</code> und <code>gem</code> sind Methodenaufrufe ohne Klammern. <code>instance_eval</code> führt den Text des Gemfiles aus, während <code>self</code> gleich <code>leser</code> ist. So ruft jedes <code>gem \"…\"</code> die Methode <code>leser.gem</code> auf. Genauso liest Bundlers Klasse <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> dein Gemfile. Eine kleine Sprache aus Methodenaufrufen wie diese heisst <strong>DSL</strong> (domain-specific language, Sprache für ein Fachgebiet).</p><p>Nach dem Namen einer Gem kommen ihre <strong>Anforderungen</strong>, etwa <code>\"~&gt; 4.1\"</code>. Um sie zu prüfen, muss Ruby Versionen vergleichen. Bevor du die nächste Zelle ausführst: Ist <code>\"1.10\" &gt; \"1.9\"</code> wahr oder falsch?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Als Strings verglichen: Zeichen für Zeichen\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversionen = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versionen.max\np versionen.max_by { |v| Gem::Version.new(v) }\nversionen.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Zwei Arten, Versionen zu vergleichen\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversionen = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versionen.max\np versionen.max_by { |v| Gem::Version.new(v) }\nversionen.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Strings werden Zeichen für Zeichen verglichen, und <code>\"1\"</code> kommt vor <code>\"9\"</code> – also verliert <code>\"1.10\"</code> gegen <code>\"1.9\"</code>, und <code>max</code> kürt 3.2.7 statt 3.10.0. <code>Gem::Version</code> trennt an den Punkten und vergleicht Zahl für Zahl: 10 ist mehr als 9. Vorabversionen kennt es auch: <code>\"4.0.0.beta1\"</code> kommt vor <code>\"4.0.0\"</code>.</p><p>Die meisten Gems nummerieren ihre Versionen nach <strong>Semantic Versioning</strong>, MAJOR.MINOR.PATCH: Ein neuer Patch behebt Fehler, ein neues Minor bringt Neues dazu, und nur ein neues Major darf Code kaputt machen, der die Gem benutzt. Darauf bauen die Operatoren der Anforderungen:</p>"
+            "html": "<p><code>false</code>: Strings werden Zeichen für Zeichen verglichen, und <code>\"1\"</code> kommt vor <code>\"9\"</code>. Darum wählt <code>max</code> die 3.2.7 statt der 3.10.0. <code>Gem::Version</code> vergleicht Zahl für Zahl.</p><p>Viele Gems nummerieren ihre Versionen als MAJOR.MINOR.PATCH, das nennt sich <strong>semantische Versionierung</strong>: Ein neuer Patch behebt Fehler, ein neues Minor bringt neue Funktionen, und nur ein neues Major darf Code kaputt machen, der die Gem benutzt. Darauf bauen die Anforderungen auf:</p>"
           },
           {
             "t": "c",
@@ -26324,33 +26574,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> will genau diese Version; <code>&gt;=</code> und <code>&lt;</code> meinen, was sie sagen. Der nützlichste ist <code>~&gt;</code>, der <strong>pessimistische Operator</strong>: <code>~&gt; 3.1</code> heisst «3.1 oder neuer, aber unter 4.0» – die letzte Zahl, die du hinschreibst, darf wachsen, die davor bleiben. <code>~&gt; 3.1.0</code> erlaubt darum nur 3.1.x: Fehlerbehebungen ja, Neues nein. So oder so bekommst du Updates und bist vor dem nächsten Major sicher. Mehrere Anforderungen an eine Gem müssen alle gelten, wie in <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock: überall dieselben Versionen</h3><p>Das Gemfile sagt, was passen würde, nicht, was du bekommen hast. <code>~&gt; 4.1</code> heisst heute Sinatra 4.2.2 und nächsten Monat vielleicht 4.3.0. Darum schreibt <code>bundle install</code> jede Gem mit ihrer genauen Version in <code>Gemfile.lock</code> – auch die Gems, die deine Gems mitbringen. Das nächste <code>bundle install</code>, auf deinem Computer, dem deiner Kollegin oder dem Server, installiert wieder genau diese Versionen, bis du ein Update verlangst. Darum gehört die Lock-Datei neben dem Gemfile ins Git. Hier die echte Lock-Datei, die Bundler 4.0.18 für das Gemfile oben geschrieben hat (ohne ihren Abschnitt CHECKSUMS, eine SHA-256-Prüfsumme pro Gem):</p>"
+            "html": "<p><code>~&gt;</code>, der <strong>pessimistische Operator</strong>, lässt nur die letzte Zahl wachsen, die du hinschreibst: <code>~&gt; 3.1</code> erlaubt 3.1 bis unter 4.0, <code>~&gt; 3.1.0</code> nur 3.1.x. Füg <code>\"~&gt; 2.2\"</code> zur Liste hinzu und führ die Zelle noch einmal aus.</p><p>Ein Gemfile sagt, was passen würde, nicht, was du bekommen hast. Darum schreibt <code>bundle install</code> jede Gem mit ihrer genauen Version in <code>Gemfile.lock</code>, auch die Gems, die deine Gems brauchen, und jede spätere Installation nimmt genau diese, auf jedem Rechner. Hier die Lock-Datei, die Bundler 4.0.18 im Dezember 2026 für das Gemfile oben geschrieben hat, ohne ihre Prüfsummen:</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Vier Leerzeichen eingerückt: eine Gem und die genaue Version, die Bundler gewählt hat.\n# Sechs Leerzeichen: was diese Gem selber braucht.\ngesperrt = {}\nlockfile.each_line do |zeile|\n  gesperrt[$1] = $2 if zeile =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\ngesperrt"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Vier Leerzeichen eingerückt: eine Gem und die genaue Version, die Bundler gewählt hat.\n# Sechs Leerzeichen: was diese Gem selber braucht.\ngesperrt = {}\nlockfile.each_line do |zeile|\n  gesperrt[$1] = $2 if zeile =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\ngesperrt"
           },
           {
             "t": "h",
-            "html": "<p>Aus vier Gems im Gemfile wurden zehn in der Lock-Datei: Sinatra hat die anderen sechs mitgebracht. Unter <code>DEPENDENCIES</code> wiederholt die Lock-Datei deine Anforderungen; unter <code>specs</code> steht, was Bundler entschieden hat. Diese Versionen müssen zu den Anforderungen passen – geprüft mit dem Leser aus der ersten Zelle:</p>"
+            "html": "<p>Aus drei Gems im Gemfile wurden neun in der Lock-Datei: Sechs hat Sinatra mitgebracht. <code>DEPENDENCIES</code> wiederholt deine Anforderungen, unter <code>specs</code> steht, was Bundler gewählt hat. Prüf mit dem Leser aus der ersten Zelle, ob die gewählten Versionen passen:</p>"
           },
           {
             "t": "c",
-            "code": "leser.gems.all? do |g|\n  anforderung = Gem::Requirement.new(*g[:anforderungen])\n  version = gesperrt[g[:name]]\n  passt = anforderung.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, gewünscht #{anforderung}: #{passt ? \"ok\" : \"PASST NICHT\"}\"\n  passt\nend"
+            "code": "leser.gems.all? do |name, anforderungen|\n  anforderung = Gem::Requirement.new(*anforderungen)\n  version = gesperrt[name]\n  passt = anforderung.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, gewünscht #{anforderung}: #{passt ? \"passt\" : \"passt nicht\"}\"\n  passt\nend"
           },
           {
             "t": "h",
-            "html": "<p>Diese Prüfung macht Bundler bei jedem Start als Erstes: Passt die Lock-Datei noch zum Gemfile? Hast du das Gemfile geändert, <strong>löst</strong> er neu <strong>auf</strong> – und das ist der schwierige Teil. Für jede Gem muss er eine Version finden, die alle Anforderungen an sie erfüllt, aus deinem Gemfile und aus den Abhängigkeiten aller anderen Gems, und wenn sich zwei widersprechen, geht er zurück und versucht irgendwo eine ältere Version. Bundler nimmt dafür den Algorithmus PubGrub. In der Aufgabe schreibst du seinen Kern, eine Gem nach der anderen.</p><div class='offweb' data-title='Auf deinem Computer'><p>Bundler kommt mit Ruby. In einem Projektordner:</p><ul><li><code>bundle init</code> – legt ein leeres Gemfile an</li><li><code>bundle add sinatra</code> – fügt <code>gem \"sinatra\", \"~&gt; 4.2\"</code> hinzu und installiert</li><li><code>bundle install</code> – installiert, was in <code>Gemfile.lock</code> steht (löst nötigenfalls zuerst auf)</li><li><code>bundle exec ruby app.rb</code> – läuft mit genau den gesperrten Versionen</li><li><code>bundle update rack</code> – hebt rack auf die neueste Version, die passt</li><li><code>bundle outdated</code> – zeigt Gems, von denen es neuere Versionen gibt</li><li><code>bundle config set --local without test</code> – dieser Computer lässt die Gruppe <code>:test</code> weg</li></ul><p>Wozu <code>bundle exec</code>? Ohne lädt <code>require \"rack\"</code> das neueste rack, das auf deinem Computer installiert ist – vielleicht 3.2, nicht das gesperrte 3.1.24. <code>bundle exec</code>, oder <code>require \"bundler/setup\"</code> zuoberst in einem Programm, legt nur die gesperrten Versionen auf den Ladepfad. Und für ein einzelnes Skript ohne Gemfile gibt dir <code>require \"bundler/inline\"</code> ein <code>gemfile do … end</code> direkt in der Datei.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Aufgabe:</strong> Schreib das Herz eines Resolvers, eine Gem nach der anderen. <code>index</code> ist, was ein Gem-Server weiss: zu jedem Gem-Namen die Versionen, die er hat, in beliebiger Reihenfolge. <code>neueste_passende(index, name, *anforderungen)</code> gibt die neueste Version von <code>name</code> als String zurück, die alle Anforderungen erfüllt (gar keine Anforderungen: jede Version) – oder <code>nil</code>, wenn keine passt oder die Gem unbekannt ist. Dann nimmt <code>alle_aufloesen(index, wuensche)</code> einen Hash wie ein winziges Gemfile, pro Gem eine Anforderung oder eine Liste davon: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Es gibt einen Hash aus jedem Namen und seiner gewählten Version zurück – und passt für eine Gem keine Version, löst es einen Fehler aus, dessen Meldung diese Gem nennt.</div>"
+            "html": "<p>Diese Prüfung macht Bundler bei jedem Start. Hast du das Gemfile geändert, <strong>löst</strong> er neu <strong>auf</strong>: Für jede Gem sucht er eine Version, die alle Anforderungen an sie erfüllt, deine und die der anderen Gems, und wenn sich zwei widersprechen, geht er zurück und probiert andere Versionen (Bundler nimmt dafür den Algorithmus PubGrub). Die Aufgabe baut seinen Kern nach, eine Gem nach der anderen.</p><div class='offweb' data-title='Auf deinem Computer'><p>In einem Projektordner installiert <code>bundle install</code>, was in der Lock-Datei steht, und <code>bundle exec ruby app.rb</code> startet dein Programm mit genau den festgehaltenen Versionen. Ohne <code>bundle exec</code> lädt <code>require \"rack\"</code> das neueste rack, das auf dem Rechner installiert ist, und das ist vielleicht nicht das festgehaltene.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Aufgabe:</strong> Schreib den Kern eines Resolvers, eine Gem nach der anderen. <code>index</code> ist, was ein Gem-Server weiss: zu jedem Gem-Namen seine Versionen, in beliebiger Reihenfolge. Zuerst gibt <code>neueste_passende(index, name, *anforderungen)</code> die neueste Version von <code>name</code> als String zurück, die alle Anforderungen erfüllt (ohne Anforderungen passt jede Version) – oder <code>nil</code>, wenn keine passt oder die Gem unbekannt ist. Dann nimmt <code>alle_aufloesen(index, wuensche)</code> einen Hash wie ein winziges Gemfile, mit einer Anforderung oder einer Liste davon pro Gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Sie gibt einen Hash aus jedem Namen und seiner gewählten Version zurück. Passt für eine Gem keine Version, löst sie einen Fehler aus, dessen Meldung die Gem nennt. Die Prüfung probiert beide Methoden auch mit einem anderen Index aus.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef neueste_passende(index, name, *anforderungen)\n  # die neueste Version von name in index, die alle Anforderungen erfüllt,\n  # als String - nil, wenn keine passt\nend\n\ndef alle_aufloesen(index, wuensche)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # passt für eine Gem keine Version: einen Fehler auslösen, der sie nennt\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np neueste_passende(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np neueste_passende(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np neueste_passende(index, \"rack\", \"~> 4.0\")   # nil\nalle_aufloesen(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Fang mit <code>index.fetch(name, [])</code> an, behalte die Versionen, für die <code>Gem::Requirement.new(*anforderungen)</code> <code>satisfied_by?</code> sagt, und nimm mit <code>max_by</code> die grösste – verglichen als <code>Gem::Version</code>, nicht als String."
+              "Fang in <code>neueste_passende</code> mit <code>index.fetch(name, [])</code> an: Für eine unbekannte Gem gibt das eine leere Liste. Behalte die Versionen, die die Anforderungen erlauben, wie in der Zelle mit <code>select</code> oben, und nimm die neueste – verglichen als <code>Gem::Version</code>, nicht als String."
             ],
             "check": "->(idx) { neueste_passende(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && neueste_passende(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && neueste_passende(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && neueste_passende(idx, \"rack\") == \"3.2.4\" && neueste_passende(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && neueste_passende(idx, \"rack\", \"~> 4.0\").nil? && neueste_passende(idx, \"nokogiri\", \">= 1\").nil? && alle_aufloesen(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (alle_aufloesen(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>anforderung = Gem::Requirement.new(*anforderungen)</code>, dann <code>index.fetch(name, []).select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> auf einem leeren Array gibt <code>nil</code>. In <code>alle_aufloesen</code>: <code>wuensche.to_h { |name, anforderungen| … }</code> mit <code>neueste_passende(index, name, *Array(anforderungen))</code>, und <code>raise \"keine Version von #{name} passt\"</code>, wenn das <code>nil</code> ist.",
-            "solution": "require \"rubygems/requirement\"\n\ndef neueste_passende(index, name, *anforderungen)\n  anforderung = Gem::Requirement.new(*anforderungen)\n  index.fetch(name, [])\n       .select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef alle_aufloesen(index, wuensche)\n  wuensche.to_h do |name, anforderungen|\n    version = neueste_passende(index, name, *Array(anforderungen))\n    raise \"keine Version von #{name} passt zu #{anforderungen}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np neueste_passende(index, \"rack\", \"~> 3.1\")\np neueste_passende(index, \"tilt\", \"~> 2.0\")\np neueste_passende(index, \"rack\", \"~> 4.0\")\nalle_aufloesen(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*anforderungen)</code> macht aus allen eine Anforderung; <code>select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }</code> behält die passenden Versionen, und <code>max_by { |v| Gem::Version.new(v) }</code> nimmt die neueste – oder gibt bei einer leeren Liste <code>nil</code>. In <code>alle_aufloesen</code> gehst du mit <code>to_h { |name, anforderungen| … }</code> durch <code>wuensche</code>, rufst <code>neueste_passende(index, name, *Array(anforderungen))</code> auf und machst <code>raise \"keine Version von #{name} passt\"</code>, wenn das <code>nil</code> ist.",
+            "solution": "require \"rubygems/requirement\"\n\ndef neueste_passende(index, name, *anforderungen)\n  anforderung = Gem::Requirement.new(*anforderungen)\n  index.fetch(name, [])\n       .select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef alle_aufloesen(index, wuensche)\n  wuensche.to_h do |name, anforderungen|\n    version = neueste_passende(index, name, *Array(anforderungen))\n    raise \"keine Version von #{name} passt zu #{anforderungen}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np neueste_passende(index, \"rack\", \"~> 3.1\")\np neueste_passende(index, \"tilt\", \"~> 2.0\")\np neueste_passende(index, \"rack\", \"~> 4.0\")\nalle_aufloesen(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "neueste_passende({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Dein <code>neueste_passende</code> wählt 2.9.0 statt 2.10.0: Es vergleicht die Versionen als Strings. Vergleich sie als <code>Gem::Version</code>, etwa mit <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "neueste_passende({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Dein <code>neueste_passende</code> schaut nur auf die erste Anforderung: Mit <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code> wählt es 2.0. Alle Anforderungen müssen gelten; <code>Gem::Requirement.new(*anforderungen)</code> nimmt sie alle."
+              },
+              {
+                "if": "(neueste_passende({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Für eine Gem, die nicht in <code>index</code> steht, bricht <code>neueste_passende</code> mit einem Fehler ab, weil <code>index[name]</code> dann <code>nil</code> ist. <code>index.fetch(name, [])</code> gibt stattdessen eine leere Liste, und die Methode gibt <code>nil</code> zurück."
+              },
+              {
+                "if": "alle_aufloesen({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "Passt für eine Gem keine Version, gibt <code>alle_aufloesen</code> trotzdem einen Hash zurück. Die Aufgabe will einen Fehler, der die Gem nennt: <code>raise \"keine Version von #{name} passt\"</code>."
+              }
+            ]
           }
         ]
       },
@@ -26360,23 +26628,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile and Bundler</h2><p>In lesson {{nr:gems}} you installed gems one at a time. A real project soon needs a dozen – and gems need gems of their own: Sinatra brings Rack, Mustermann, Tilt and a few more. Which versions go together? And how do your colleague's laptop and the server get exactly the same ones? That is the job of <a href='https://bundler.io' target='_blank'>Bundler</a>, which has come with Ruby since 2.6. You write what you want into a file called <code>Gemfile</code>; Bundler finds versions that fit together, installs them and notes down what it picked in <code>Gemfile.lock</code>.</p><p>Bundler itself cannot run on this page: it needs all of RubyGems, and the Ruby in your browser carries only a slimmed-down part of it. So this lesson takes Bundler's ideas apart and builds each one in a few lines of Ruby that do run here – with the real <code>Gem::Version</code> and <code>Gem::Requirement</code>, the very classes Bundler compares versions with. First: a Gemfile is not a settings file. It is Ruby.</p>"
+            "html": "<h2>Gemfile and Bundler</h2><p>In lesson {{nr:gems}} you installed gems one at a time. A project lists the gems it needs in a file called <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, part of Ruby since 2.6, finds versions of them that fit together, installs them and writes its choice into <code>Gemfile.lock</code>.</p><p>Bundler cannot run on this page: it needs all of RubyGems, and the Ruby in your browser has only part of it. So you rebuild its ideas here, a few lines each. The first: a Gemfile is Ruby code.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# A tiny Gemfile reader: every line of the Gemfile becomes a method call\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Each line of the Gemfile calls one of these methods\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # this reader does not need the address\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> and <code>group</code> look like keywords, but they are ordinary method calls without parentheses. <code>instance_eval</code> runs the Gemfile's text with <code>self</code> set to <code>reader</code>, so every <code>gem \"…\"</code> lands in <code>reader.gem</code>, and <code>group :test do … end</code> is a method that takes a block. Bundler reads your Gemfile the same way: its class <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> has the methods <code>source</code>, <code>gem</code>, <code>group</code> and a few more (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>) and evaluates the file with <code>instance_eval</code>. A little language made of method calls like this is called a <strong>DSL</strong> (domain-specific language). The group marks gems you only need for the tests – a server can leave them out.</p><h3>Versions are not strings</h3><p>After a gem's name come its <strong>requirements</strong>: <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. Checking one means comparing versions – and strings are bad at that:</p>"
+            "html": "<p><code>source</code> and <code>gem</code> are method calls without parentheses. <code>instance_eval</code> runs the Gemfile's text with <code>self</code> set to <code>reader</code>, so each <code>gem \"…\"</code> calls <code>reader.gem</code>. Bundler's class <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> reads your Gemfile the same way. A small language made of method calls like this is called a <strong>DSL</strong> (domain-specific language).</p><p>After a gem's name come its <strong>requirements</strong>, such as <code>\"~&gt; 4.1\"</code>. Checking them means comparing versions. Before you run the next cell: is <code>\"1.10\" &gt; \"1.9\"</code> true or false?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Compared as strings: character by character\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Two ways to compare versions\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Strings are compared character by character, and <code>\"1\"</code> comes before <code>\"9\"</code> – so <code>\"1.10\"</code> loses to <code>\"1.9\"</code>, and <code>max</code> crowns 3.2.7 instead of 3.10.0. <code>Gem::Version</code> splits at the dots and compares number by number: 10 is more than 9. It also knows pre-releases: <code>\"4.0.0.beta1\"</code> comes before <code>\"4.0.0\"</code>.</p><p>Most gems number their versions the <strong>semantic versioning</strong> way, MAJOR.MINOR.PATCH: a new patch fixes bugs, a new minor adds features, and only a new major may break code that uses the gem. The requirement operators build on that:</p>"
+            "html": "<p><code>false</code>: strings are compared character by character, and <code>\"1\"</code> comes before <code>\"9\"</code>. So <code>max</code> picks 3.2.7 over 3.10.0. <code>Gem::Version</code> compares number by number.</p><p>Many gems number their versions MAJOR.MINOR.PATCH, called <strong>semantic versioning</strong>: a new patch fixes bugs, a new minor adds features, and only a new major may break code that uses the gem. The requirements build on that:</p>"
           },
           {
             "t": "c",
@@ -26384,33 +26652,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> wants exactly that version; <code>&gt;=</code> and <code>&lt;</code> mean what they say. The most useful one is <code>~&gt;</code>, the <strong>pessimistic operator</strong>: <code>~&gt; 3.1</code> means \"3.1 or newer, but below 4.0\" – the last number you write may grow, the ones before it stay put. So <code>~&gt; 3.1.0</code> allows only 3.1.x: bug fixes yes, new features no. Either way you get updates and are safe from the next major. Several requirements on one gem must all hold, as in <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock: the same versions everywhere</h3><p>The Gemfile says what would fit, not what you got. <code>~&gt; 4.1</code> means Sinatra 4.2.2 today and perhaps 4.3.0 next month. So <code>bundle install</code> writes every gem with its exact version into <code>Gemfile.lock</code> – the gems your gems pull in too. The next <code>bundle install</code>, on your computer, your colleague's or the server, installs exactly those versions again until you ask for an update. That is why the lock file goes into git next to the Gemfile. Here is the real lock file Bundler 4.0.18 wrote for the Gemfile above (without its CHECKSUMS section, a SHA-256 checksum per gem):</p>"
+            "html": "<p><code>~&gt;</code>, the <strong>pessimistic operator</strong>, lets only the last number you write grow: <code>~&gt; 3.1</code> allows 3.1 up to below 4.0, <code>~&gt; 3.1.0</code> only 3.1.x. Add <code>\"~&gt; 2.2\"</code> to the list and run the cell again.</p><p>A Gemfile says what would fit, not what you got. So <code>bundle install</code> writes every gem with its exact version into <code>Gemfile.lock</code>, including the gems your gems need, and every later install, on any computer, takes exactly those. This is the lock file Bundler 4.0.18 wrote for the Gemfile above in December 2026, without its checksums:</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Four spaces in: a gem and the exact version Bundler picked.\n# Six spaces: what that gem needs itself.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Four spaces in: a gem and the exact version Bundler picked.\n# Six spaces: what that gem needs itself.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Four gems in the Gemfile became ten in the lock: Sinatra pulled in the other six. Under <code>DEPENDENCIES</code> the lock file repeats your requirements; under <code>specs</code> stands what Bundler decided. Those versions must fit the requirements – checked with the reader from the first cell:</p>"
+            "html": "<p>Three gems in the Gemfile became nine in the lock: Sinatra brought six. <code>DEPENDENCIES</code> repeats your requirements, <code>specs</code> holds what Bundler chose. Check that the chosen versions fit, with the reader from the first cell:</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>That check is the first thing Bundler does on every start: does the lock still fit the Gemfile? If you have changed the Gemfile, it <strong>resolves</strong> again – and that is the hard part. For every gem it has to find a version that satisfies all requirements on it, from your Gemfile and from the dependencies of every other gem, and when two of them disagree it backs off and tries an older version somewhere. Bundler uses the PubGrub algorithm for that. In the task you write its core, one gem at a time.</p><div class='offweb' data-title='On your machine'><p>Bundler comes with Ruby. In a project folder:</p><ul><li><code>bundle init</code> – creates an empty Gemfile</li><li><code>bundle add sinatra</code> – adds <code>gem \"sinatra\", \"~&gt; 4.2\"</code> and installs it</li><li><code>bundle install</code> – installs what <code>Gemfile.lock</code> says (resolves first if needed)</li><li><code>bundle exec ruby app.rb</code> – runs with exactly the locked versions</li><li><code>bundle update rack</code> – moves rack to the newest version that fits</li><li><code>bundle outdated</code> – lists gems that have newer versions</li><li><code>bundle config set --local without test</code> – this computer leaves out group <code>:test</code></li></ul><p>Why <code>bundle exec</code>? Without it, <code>require \"rack\"</code> loads the newest rack installed on your computer – maybe 3.2, not the locked 3.1.24. <code>bundle exec</code>, or <code>require \"bundler/setup\"</code> at the top of a program, puts only the locked versions on the load path. And for a single script without a Gemfile, <code>require \"bundler/inline\"</code> gives you <code>gemfile do … end</code> right inside the file.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Task:</strong> Write the heart of a resolver, one gem at a time. <code>index</code> is what a gem server knows: for every gem name the versions it has, in any order. <code>newest_match(index, name, *requirements)</code> returns the newest version of <code>name</code>, as a string, that satisfies every requirement (no requirements at all: any version) – or <code>nil</code> if none does or the gem is unknown. Then <code>resolve_all(index, wishes)</code> takes a hash like a tiny Gemfile, one requirement or a list of them per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. It returns a hash of each name and its chosen version – and if a gem has no fitting version, it raises an error whose message names that gem.</div>"
+            "html": "<p>Bundler makes this check every time it starts. If you have changed the Gemfile, it <strong>resolves</strong> again: for every gem it looks for a version that meets all requirements on it, yours and those of the other gems, and when two clash, it goes back and tries other versions (Bundler uses the PubGrub algorithm). The task builds its core, one gem at a time.</p><div class='offweb' data-title='On your machine'><p>In a project folder, <code>bundle install</code> installs what the lock says, and <code>bundle exec ruby app.rb</code> runs your program with exactly the locked versions. Without <code>bundle exec</code>, <code>require \"rack\"</code> loads the newest rack installed on the computer, which may not be the locked one.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Task:</strong> Write the core of a resolver, one gem at a time. <code>index</code> is what a gem server knows: for each gem name, its versions in any order. First, <code>newest_match(index, name, *requirements)</code> returns, as a string, the newest version of <code>name</code> that meets every requirement (with no requirements, any version will do) – or <code>nil</code> if none does or the gem is unknown. Then <code>resolve_all(index, wishes)</code> takes a hash like a tiny Gemfile, with one requirement or a list of them per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. It returns a hash of each name and its chosen version. If no version of a gem fits, it raises an error whose message names that gem. The check tries both methods on another index too.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # the newest version of name in index that satisfies every requirement,\n  # as a String - nil if there is none\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # raise an error naming the gem when no version of it fits\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Start with <code>index.fetch(name, [])</code>, keep the versions that <code>Gem::Requirement.new(*requirements)</code> is <code>satisfied_by?</code> and take the biggest with <code>max_by</code> – compared as <code>Gem::Version</code>, not as strings."
+              "In <code>newest_match</code>, start from <code>index.fetch(name, [])</code>: for an unknown gem it gives an empty list. Keep the versions the requirements accept, as the cell with <code>select</code> above does, and take the newest – compared as <code>Gem::Version</code>, not as strings."
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>, then <code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> on an empty array gives <code>nil</code>. In <code>resolve_all</code>: <code>wishes.to_h { |name, requirements| … }</code> with <code>newest_match(index, name, *Array(requirements))</code>, and <code>raise \"no version of #{name} fits\"</code> when that is <code>nil</code>.",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code> makes one requirement of all of them; <code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code> keeps the versions that fit, and <code>max_by { |v| Gem::Version.new(v) }</code> takes the newest – or gives <code>nil</code> for an empty list. In <code>resolve_all</code>, go through <code>wishes</code> with <code>to_h { |name, requirements| … }</code>, call <code>newest_match(index, name, *Array(requirements))</code> and <code>raise \"no version of #{name} fits\"</code> when it returns <code>nil</code>.",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Your <code>newest_match</code> picks 2.9.0 over 2.10.0: it compares the versions as strings. Compare them as <code>Gem::Version</code>, as in <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Your <code>newest_match</code> looks only at the first requirement: given <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code> it picks 2.0. Every requirement must hold; <code>Gem::Requirement.new(*requirements)</code> takes them all."
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "For a gem that is not in <code>index</code>, <code>newest_match</code> stops with an error, because <code>index[name]</code> is <code>nil</code>. <code>index.fetch(name, [])</code> gives an empty list instead, and the method returns <code>nil</code>."
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "When no version of a gem fits, <code>resolve_all</code> still returns a hash. The task asks for an error that names the gem: <code>raise \"no version of #{name} fits\"</code>."
+              }
+            ]
           }
         ]
       },
@@ -26420,23 +26706,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>GemfileとBundler</h2><p>レッスン{{nr:gems}}では、gemを1つずつインストールしました。本格的なプロジェクトでは、すぐに十数個のgemが必要になります。しかもgem自身がまた別のgemを必要とします。SinatraはRack、Mustermann、Tiltなどを連れてきます。どのバージョン同士なら一緒に動くのでしょう？　同僚のノートパソコンやサーバーに、まったく同じバージョンをそろえるにはどうすればよいでしょう？　それが<a href='https://bundler.io' target='_blank'>Bundler</a>の仕事です。BundlerはRuby 2.6からRubyに付属しています。ほしいものを<code>Gemfile</code>というファイルに書くと、Bundlerは互いに合うバージョンを探してインストールし、選んだものを<code>Gemfile.lock</code>に書き留めます。</p><p>Bundler自体はこのページでは動きません。BundlerはRubyGems全体を必要としますが、ブラウザーの中のRubyにはその一部しか入っていないからです。そこでこのレッスンでは、Bundlerの考え方を分解し、それぞれをここで動く数行のRubyで作り直します。使うのは本物の<code>Gem::Version</code>と<code>Gem::Requirement</code>、Bundlerがバージョンを比べるのに使っているクラスそのものです。まず、Gemfileは設定ファイルではありません。Rubyです。</p>"
+            "html": "<h2>GemfileとBundler</h2><p>レッスン{{nr:gems}}では、gemを1つずつインストールしました。プロジェクトでは、必要なgemを<code>Gemfile</code>というファイルに書いておきます。Ruby 2.6から標準で付いてくる<a href='https://bundler.io' target='_blank'>Bundler</a>が、互いに合うバージョンを探してインストールし、選んだ結果を<code>Gemfile.lock</code>に書き残します。</p><p>Bundlerは、このページでは動きません。RubyGemsがまるごと必要なのに、ブラウザーのRubyにはその一部しか入っていないからです。そこで、Bundlerの考え方を数行ずつ組み立ててみます。まずは、GemfileがRubyのコードだというところからです。</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# 小さなGemfileリーダー：Gemfileの各行がメソッド呼び出しになります\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Gemfileの各行は、これらのメソッドのどれかを呼び出します\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # このリーダーにアドレスは要りません\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>、<code>gem</code>、<code>group</code>はキーワードのように見えますが、括弧を省いたふつうのメソッド呼び出しです。<code>instance_eval</code>は、<code>self</code>を<code>reader</code>にしてGemfileのテキストを実行します。だから<code>gem \"…\"</code>はすべて<code>reader.gem</code>に届き、<code>group :test do … end</code>はブロックを受け取るメソッドです。BundlerもGemfileを同じように読みます。<a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a>クラスには<code>source</code>、<code>gem</code>、<code>group</code>のほか、いくつかのメソッド（<code>ruby</code>、<code>gemspec</code>、<code>git</code>、<code>path</code>）があり、ファイルを<code>instance_eval</code>で評価します。このようにメソッド呼び出しでできた小さな言語を<strong>DSL</strong>（ドメイン固有言語）と呼びます。groupは、テストのときだけ必要なgemの印です。サーバーではそれを省けます。</p><h3>バージョンは文字列ではない</h3><p>gemの名前のあとには<strong>バージョン条件</strong>が続きます：<code>\"~&gt; 4.1\"</code>、<code>\"&gt;= 3.0\"</code>。条件を確かめるにはバージョンを比べる必要がありますが、文字列はそれが苦手です：</p>"
+            "html": "<p><code>source</code>や<code>gem</code>は、かっこを省いたメソッド呼び出しです。<code>instance_eval</code>は、<code>self</code>を<code>reader</code>にしたうえでGemfileのテキストを実行します。そのため、<code>gem \"…\"</code>のたびに<code>reader.gem</code>が呼ばれます。Bundlerのクラス<a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a>も、同じようにGemfileを読んでいます。このように、メソッド呼び出しでできた小さな言語を<strong>DSL</strong>（ドメイン固有言語）と呼びます。</p><p>gemの名前のあとには、<code>\"~&gt; 4.1\"</code>のような<strong>バージョン条件</strong>が続きます。条件を確かめるには、バージョンどうしを比べる必要があります。次のセルを実行する前に考えてみてください。<code>\"1.10\" &gt; \"1.9\"</code>はtrueでしょうか、falseでしょうか？</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# 文字列として比べると、1文字ずつの比較になります\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# バージョンを比べる2つの方法\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>文字列は1文字ずつ比べられ、<code>\"1\"</code>は<code>\"9\"</code>より前です。そのため<code>\"1.10\"</code>は<code>\"1.9\"</code>に負け、<code>max</code>は3.10.0ではなく3.2.7を選んでしまいます。<code>Gem::Version</code>はドットで区切り、数ごとに比べます。10は9より大きいのです。プレリリース版も知っていて、<code>\"4.0.0.beta1\"</code>は<code>\"4.0.0\"</code>より前になります。</p><p>ほとんどのgemは<strong>セマンティックバージョニング</strong>（MAJOR.MINOR.PATCH）でバージョンを付けます。新しいPATCHはバグを直し、新しいMINORは機能を足し、gemを使うコードを壊してよいのは新しいMAJORだけです。条件の演算子はこれを前提にしています：</p>"
+            "html": "<p>答えは<code>false</code>です。文字列は1文字ずつ比べられ、<code>\"1\"</code>は<code>\"9\"</code>より前に来ます。だから<code>max</code>は3.10.0ではなく3.2.7を選びます。<code>Gem::Version</code>は数ごとに比べます。</p><p>多くのgemは、バージョンをMAJOR.MINOR.PATCHの形で付けています。これを<strong>セマンティックバージョニング</strong>と言います。PATCHが上がればバグ修正、MINORが上がれば機能の追加で、gemを使うコードを壊してよいのはMAJORが上がるときだけです。バージョン条件は、この約束の上に成り立っています。</p>"
           },
           {
             "t": "c",
@@ -26444,33 +26730,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code>はそのバージョンちょうどを求めます。<code>&gt;=</code>と<code>&lt;</code>は見たとおりの意味です。いちばん役に立つのは<code>~&gt;</code>、<strong>悲観的演算子</strong>（pessimistic operator）です。<code>~&gt; 3.1</code>は「3.1以上、ただし4.0未満」という意味で、最後に書いた数だけが増えてよく、その前の数は変わりません。だから<code>~&gt; 3.1.0</code>は3.1.xしか許しません。バグ修正は受け取り、新機能は受け取らない、ということです。どちらにしても更新は受け取れて、次のMAJORからは守られます。1つのgemに複数の条件があるときは、<code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>のように、すべてを満たす必要があります。</p><h3>Gemfile.lock：どこでも同じバージョン</h3><p>Gemfileに書いてあるのは「何なら合うか」で、「何を手に入れたか」ではありません。<code>~&gt; 4.1</code>は、今日ならSinatra 4.2.2、来月には4.3.0かもしれません。そこで<code>bundle install</code>は、すべてのgemを正確なバージョンとともに<code>Gemfile.lock</code>に書きます。gemが連れてきたgemも含めてです。次の<code>bundle install</code>は、自分のコンピューターでも、同僚のでも、サーバーでも、更新を頼むまではまったく同じバージョンをインストールします。だからロックファイルはGemfileと一緒にgitに入れます。これは、上のGemfileに対してBundler 4.0.18が書いた本物のロックファイルです（gemごとのSHA-256チェックサムが並ぶCHECKSUMSの部分は省いています）：</p>"
+            "html": "<p><code>~&gt;</code>は<strong>悲観的バージョン演算子</strong>と呼ばれ、最後に書いた数だけが大きくなってよい、という意味です。<code>~&gt; 3.1</code>なら3.1以上4.0未満、<code>~&gt; 3.1.0</code>なら3.1.xだけです。リストに<code>\"~&gt; 2.2\"</code>を足して、もう一度実行してみてください。</p><p>Gemfileに書くのは「合いそうなもの」で、実際に入ったものではありません。そこで<code>bundle install</code>は、gemが必要とするgemも含めて、すべてのgemを正確なバージョンとともに<code>Gemfile.lock</code>に書き込みます。あとでどのコンピューターでインストールしても、まったく同じバージョンが入ります。これは、上のGemfileに対してBundler 4.0.18が2026年12月に書いたロックファイルです（チェックサムは省いています）。</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# 4文字のインデント：gemと、Bundlerが選んだ正確なバージョン\n# 6文字のインデント：そのgem自身が必要とするもの\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# 4文字のインデント：gemと、Bundlerが選んだ正確なバージョン\n# 6文字のインデント：そのgem自身が必要とするもの\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Gemfileの4つのgemが、ロックファイルでは10個になりました。残りの6つはSinatraが連れてきたものです。<code>DEPENDENCIES</code>の下にはGemfileの条件がくり返され、<code>specs</code>の下にはBundlerが決めたものが並びます。そのバージョンは条件に合っていなければなりません。最初のセルのリーダーで確かめてみましょう：</p>"
+            "html": "<p>Gemfileの3つのgemが、ロックファイルでは9つになりました。そのうち6つはSinatraが連れてきたものです。<code>DEPENDENCIES</code>にはGemfileの条件が、<code>specs</code>にはBundlerが選んだものが並びます。選ばれたバージョンが条件に合っているか、最初のセルのリーダーで確かめてみましょう。</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>この確認は、Bundlerが起動するたびに最初にすることです。ロックファイルはまだGemfileに合っているか？　Gemfileを変えていれば、Bundlerはもう一度<strong>依存関係を解決</strong>します。ここが難しいところです。それぞれのgemについて、Gemfileからの条件と、ほかのすべてのgemの依存関係からの条件を全部満たすバージョンを見つけなければならず、2つの条件がぶつかったら引き返して、どこかで古いバージョンを試します。Bundlerはこれに PubGrub というアルゴリズムを使っています。課題では、その核となる部分を、1つのgemずつ書きます。</p><div class='offweb' data-title='自分のコンピューターでは'><p>BundlerはRubyに付属しています。プロジェクトのフォルダーで：</p><ul><li><code>bundle init</code> – 空のGemfileを作る</li><li><code>bundle add sinatra</code> – <code>gem \"sinatra\", \"~&gt; 4.2\"</code> を追加してインストール</li><li><code>bundle install</code> – <code>Gemfile.lock</code>のとおりにインストール（必要なら先に解決）</li><li><code>bundle exec ruby app.rb</code> – ロックされたバージョンだけで実行</li><li><code>bundle update rack</code> – rackを、条件に合う最新バージョンに上げる</li><li><code>bundle outdated</code> – 新しいバージョンがあるgemを一覧にする</li><li><code>bundle config set --local without test</code> – このコンピューターでは group <code>:test</code> を省く</li></ul><p>なぜ<code>bundle exec</code>なのでしょう？　これがないと、<code>require \"rack\"</code>はコンピューターに入っているいちばん新しいrackを読み込みます。ロックされた3.1.24ではなく、3.2かもしれません。<code>bundle exec</code>、またはプログラムの先頭の<code>require \"bundler/setup\"</code>は、ロックされたバージョンだけをロードパスに置きます。Gemfileのない1つのスクリプトなら、<code>require \"bundler/inline\"</code>でファイルの中に直接<code>gemfile do … end</code>を書けます。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a>・<a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a>・<a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a>・<a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aVersion.html' target='_blank'>Gem::Version</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aRequirement.html' target='_blank'>Gem::Requirement</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/BasicObject/i/instance_eval.html' target='_blank'>instance_eval</a></div><div class='task'><strong>課題：</strong>リゾルバーの心臓部を、1つのgemずつ書きましょう。<code>index</code>はgemサーバーが知っていることです。gemの名前ごとに、あるバージョンが順不同で並んでいます。<code>newest_match(index, name, *requirements)</code>は、すべての条件を満たす<code>name</code>の最新バージョンを文字列で返します（条件がまったくなければ、どのバージョンでも構いません）。合うものがないときやgemが知られていないときは<code>nil</code>を返します。次に<code>resolve_all(index, wishes)</code>は、小さなGemfileのようなハッシュを受け取ります。gemごとに条件が1つ、またはそのリストです：<code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>。名前と選んだバージョンのハッシュを返し、合うバージョンがないgemがあれば、そのgemの名前をメッセージに含むエラーを発生させます。</div>"
+            "html": "<p>この確認は、Bundlerが起動するたびに行います。Gemfileを変えていれば、もう一度<strong>依存関係を解決</strong>します。それぞれのgemについて、自分の条件とほかのgemからの条件をすべて満たすバージョンを探し、2つの条件がぶつかったら引き返して別のバージョンを試します（Bundlerはこれに PubGrub というアルゴリズムを使っています）。課題では、その核となる部分を1つのgemずつ作ります。</p><div class='offweb' data-title='自分のコンピューターでは'><p>プロジェクトのフォルダーで<code>bundle install</code>を実行すると、ロックファイルにあるとおりにインストールされます。<code>bundle exec ruby app.rb</code>は、ロックされたバージョンでプログラムを動かします。<code>bundle exec</code>を使わないと、<code>require \"rack\"</code>はそのコンピューターにある一番新しいrackを読み込みます。それがロックされたバージョンとは限りません。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a>・<a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a>・<a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a>・<a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aVersion.html' target='_blank'>Gem::Version</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aRequirement.html' target='_blank'>Gem::Requirement</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/BasicObject/i/instance_eval.html' target='_blank'>instance_eval</a></div><div class='task'><strong>課題：</strong>リゾルバーの核となる部分を、1つのgemずつ書きましょう。<code>index</code>はgemサーバーが知っていることで、gemの名前ごとにバージョンが順不同で並んでいます。まず<code>newest_match(index, name, *requirements)</code>は、すべての条件を満たす<code>name</code>の最新バージョンを文字列で返します（条件がなければ、どのバージョンでも構いません）。合うものがないときや、知らないgemのときは<code>nil</code>を返します。次に<code>resolve_all(index, wishes)</code>は、小さなGemfileのようなハッシュを受け取ります。gemごとに条件が1つ、またはそのリストです：<code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>。名前と選んだバージョンのハッシュを返し、合うバージョンがないgemがあれば、そのgemの名前をメッセージに含むエラーを発生させます。チェックでは、別のindexでも両方のメソッドを試します。</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # index の中で name のバージョンのうち、すべての条件を満たす最新のものを\n  # Stringで返す。ひとつもなければ nil\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # 合うバージョンがないgemがあれば、そのgemの名前を含むエラーを発生させる\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "まずは<code>index.fetch(name, [])</code>から。<code>Gem::Requirement.new(*requirements)</code>が<code>satisfied_by?</code>で認めるバージョンだけ残して、<code>max_by</code>でいちばん大きいのを取るんだ。文字列じゃなくて<code>Gem::Version</code>で比べてね。"
+              "<code>newest_match</code>は<code>index.fetch(name, [])</code>から始めてみて。知らないgemなら空のリストになるよ。上の<code>select</code>のセルと同じように条件に合うバージョンだけを残して、一番新しいものを選ぼう。比べるときは文字列じゃなくて<code>Gem::Version</code>でね。"
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>、それから<code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code>だよ。空の配列の<code>max_by</code>は<code>nil</code>になるんだ。<code>resolve_all</code>では<code>wishes.to_h { |name, requirements| … }</code>の中で<code>newest_match(index, name, *Array(requirements))</code>を呼んで、<code>nil</code>なら<code>raise \"no version of #{name} fits\"</code>だよ。",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code>で全部の条件を1つにまとめられるよ。<code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code>で合うバージョンを残して、<code>max_by { |v| Gem::Version.new(v) }</code>で一番新しいものを取ろう。リストが空なら<code>nil</code>になるよ。<code>resolve_all</code>では<code>to_h { |name, requirements| … }</code>で<code>wishes</code>を回して、<code>newest_match(index, name, *Array(requirements))</code>を呼び、それが<code>nil</code>なら<code>raise \"no version of #{name} fits\"</code>しよう。",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "<code>newest_match</code>が2.10.0じゃなくて2.9.0を選んでいるよ。バージョンを文字列として比べているからだね。<code>max_by { |v| Gem::Version.new(v) }</code>みたいに、<code>Gem::Version</code>として比べよう。"
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "<code>newest_match</code>が最初の条件しか見ていないよ。<code>\"&gt;= 1.0\", \"&lt; 2.0\"</code>を渡すと2.0を選んじゃう。条件は全部満たさないとだめなんだ。<code>Gem::Requirement.new(*requirements)</code>なら全部まとめて扱えるよ。"
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "<code>index</code>にないgemだと、<code>newest_match</code>がエラーで止まっちゃうよ。<code>index[name]</code>が<code>nil</code>になるからだね。<code>index.fetch(name, [])</code>なら空のリストが返って、メソッドは<code>nil</code>を返せるよ。"
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "合うバージョンがないgemがあるのに、<code>resolve_all</code>がハッシュを返しているよ。課題が求めているのは、そのgemの名前が入ったエラーなんだ：<code>raise \"no version of #{name} fits\"</code>。"
+              }
+            ]
           }
         ]
       },
@@ -26480,23 +26784,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile et Bundler</h2><p>Dans la leçon {{nr:gems}}, vous avez installé des gems une par une. Un vrai projet en demande vite une douzaine – et les gems ont elles-mêmes besoin d'autres gems : Sinatra amène Rack, Mustermann, Tilt et quelques autres. Quelles versions vont ensemble ? Et comment le portable de votre collègue et le serveur obtiennent-ils exactement les mêmes ? C'est le travail de <a href='https://bundler.io' target='_blank'>Bundler</a>, livré avec Ruby depuis la version 2.6. Vous écrivez ce que vous voulez dans un fichier nommé <code>Gemfile</code> ; Bundler cherche des versions compatibles, les installe et note ce qu'il a choisi dans <code>Gemfile.lock</code>.</p><p>Bundler lui-même ne peut pas tourner sur cette page : il a besoin de tout RubyGems, et le Ruby de votre navigateur n'en contient qu'une partie allégée. Cette leçon démonte donc les idées de Bundler et reconstruit chacune en quelques lignes de Ruby qui tournent ici – avec les vrais <code>Gem::Version</code> et <code>Gem::Requirement</code>, les classes mêmes avec lesquelles Bundler compare les versions. D'abord : un Gemfile n'est pas un fichier de configuration. C'est du Ruby.</p>"
+            "html": "<h2>Gemfile et Bundler</h2><p>Dans la leçon {{nr:gems}}, vous avez installé des gems une par une. Un projet note les gems dont il a besoin dans un fichier nommé <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, fourni avec Ruby depuis la version 2.6, en cherche des versions compatibles entre elles, les installe et consigne son choix dans <code>Gemfile.lock</code>.</p><p>Bundler ne tourne pas sur cette page : il lui faut RubyGems en entier, et le Ruby de votre navigateur n'en contient qu'une partie. Vous allez donc reconstruire ses idées, chacune en quelques lignes. Première idée : un Gemfile, c'est du code Ruby.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# Un minuscule lecteur de Gemfile : chaque ligne du Gemfile devient un appel de méthode\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Chaque ligne du Gemfile appelle l'une de ces méthodes\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # ce lecteur n'a pas besoin de l'adresse\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> et <code>group</code> ressemblent à des mots-clés, mais ce sont de simples appels de méthode sans parenthèses. <code>instance_eval</code> exécute le texte du Gemfile avec <code>self</code> égal à <code>reader</code> : chaque <code>gem \"…\"</code> arrive donc dans <code>reader.gem</code>, et <code>group :test do … end</code> est une méthode qui prend un bloc. Bundler lit votre Gemfile de la même façon : sa classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> a les méthodes <code>source</code>, <code>gem</code>, <code>group</code> et quelques autres (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>), et évalue le fichier avec <code>instance_eval</code>. Un petit langage fait d'appels de méthode comme celui-ci s'appelle un <strong>DSL</strong> (langage dédié). Le groupe marque les gems dont vous n'avez besoin que pour les tests – un serveur peut s'en passer.</p><h3>Les versions ne sont pas des chaînes</h3><p>Après le nom d'une gem viennent ses <strong>exigences</strong> : <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. En vérifier une, c'est comparer des versions – et les chaînes s'y prennent mal :</p>"
+            "html": "<p><code>source</code> et <code>gem</code> sont des appels de méthode sans parenthèses. <code>instance_eval</code> exécute le texte du Gemfile avec <code>self</code> égal à <code>reader</code> : chaque <code>gem \"…\"</code> appelle donc <code>reader.gem</code>. La classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> de Bundler lit votre Gemfile de la même façon. Un petit langage fait d'appels de méthode comme celui-ci s'appelle un <strong>DSL</strong> (de l'anglais <em>domain-specific language</em>, langage dédié).</p><p>Après le nom d'une gem viennent ses <strong>exigences</strong> de version, comme <code>\"~&gt; 4.1\"</code>. Pour les vérifier, Ruby doit comparer des versions. Avant d'exécuter la cellule suivante : <code>\"1.10\" &gt; \"1.9\"</code>, vrai ou faux ?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Comparées comme chaînes : caractère par caractère\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Deux façons de comparer des versions\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Les chaînes se comparent caractère par caractère, et <code>\"1\"</code> vient avant <code>\"9\"</code> : <code>\"1.10\"</code> perd donc contre <code>\"1.9\"</code>, et <code>max</code> couronne 3.2.7 au lieu de 3.10.0. <code>Gem::Version</code> coupe aux points et compare nombre par nombre : 10 est plus grand que 9. Il connaît aussi les préversions : <code>\"4.0.0.beta1\"</code> vient avant <code>\"4.0.0\"</code>.</p><p>La plupart des gems numérotent leurs versions selon le <strong>versionnage sémantique</strong>, MAJEUR.MINEUR.CORRECTIF : un nouveau correctif répare des bugs, une nouvelle mineure ajoute des fonctionnalités, et seule une nouvelle majeure a le droit de casser le code qui utilise la gem. Les opérateurs des exigences reposent là-dessus :</p>"
+            "html": "<p><code>false</code> : les chaînes se comparent caractère par caractère, et <code>\"1\"</code> vient avant <code>\"9\"</code>. C'est pourquoi <code>max</code> choisit 3.2.7 plutôt que 3.10.0. <code>Gem::Version</code>, lui, compare nombre par nombre.</p><p>Beaucoup de gems numérotent leurs versions MAJEUR.MINEUR.CORRECTIF, selon le <strong>versionnage sémantique</strong> (<em>semantic versioning</em>) : un nouveau correctif répare des bugs, une nouvelle version mineure ajoute des fonctionnalités, et seule une nouvelle version majeure a le droit de casser le code qui utilise la gem. Les exigences reposent là-dessus :</p>"
           },
           {
             "t": "c",
@@ -26504,33 +26808,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> veut exactement cette version ; <code>&gt;=</code> et <code>&lt;</code> veulent dire ce qu'ils disent. Le plus utile est <code>~&gt;</code>, l'<strong>opérateur pessimiste</strong> : <code>~&gt; 3.1</code> signifie « 3.1 ou plus récent, mais en dessous de 4.0 » – le dernier nombre écrit peut grandir, ceux d'avant restent fixes. <code>~&gt; 3.1.0</code> n'autorise donc que 3.1.x : les corrections oui, les nouveautés non. Dans les deux cas, vous recevez des mises à jour tout en restant à l'abri de la prochaine majeure. Plusieurs exigences sur une même gem doivent toutes être remplies, comme dans <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock : les mêmes versions partout</h3><p>Le Gemfile dit ce qui conviendrait, pas ce que vous avez obtenu. <code>~&gt; 4.1</code>, c'est Sinatra 4.2.2 aujourd'hui et peut-être 4.3.0 le mois prochain. C'est pourquoi <code>bundle install</code> écrit chaque gem avec sa version exacte dans <code>Gemfile.lock</code> – y compris les gems qu'amènent vos gems. Le <code>bundle install</code> suivant, sur votre ordinateur, celui de votre collègue ou le serveur, réinstalle exactement ces versions, jusqu'à ce que vous demandiez une mise à jour. Voilà pourquoi le fichier lock va dans git à côté du Gemfile. Voici le vrai fichier lock que Bundler 4.0.18 a écrit pour le Gemfile ci-dessus (sans sa section CHECKSUMS, une somme de contrôle SHA-256 par gem) :</p>"
+            "html": "<p><code>~&gt;</code>, l'<strong>opérateur pessimiste</strong>, ne laisse grandir que le dernier nombre écrit : <code>~&gt; 3.1</code> accepte de 3.1 jusqu'à 4.0 exclu, <code>~&gt; 3.1.0</code> seulement les 3.1.x. Ajoutez <code>\"~&gt; 2.2\"</code> à la liste et relancez la cellule.</p><p>Le Gemfile dit ce qui conviendrait, pas ce que vous avez obtenu. C'est pourquoi <code>bundle install</code> écrit chaque gem avec sa version exacte dans <code>Gemfile.lock</code>, y compris les gems dont vos gems ont besoin, et chaque installation suivante, sur n'importe quel ordinateur, reprend exactement ces versions. Voici le fichier lock que Bundler 4.0.18 a écrit en décembre 2026 pour le Gemfile ci-dessus, sans ses sommes de contrôle :</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quatre espaces de retrait : une gem et la version exacte choisie par Bundler.\n# Six espaces : ce dont cette gem a besoin elle-même.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quatre espaces de retrait : une gem et la version exacte choisie par Bundler.\n# Six espaces : ce dont cette gem a besoin elle-même.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Quatre gems dans le Gemfile sont devenues dix dans le fichier lock : Sinatra a amené les six autres. Sous <code>DEPENDENCIES</code>, le fichier lock répète vos exigences ; sous <code>specs</code> figure ce que Bundler a décidé. Ces versions doivent respecter les exigences – vérifions avec le lecteur de la première cellule :</p>"
+            "html": "<p>Les trois gems du Gemfile sont devenues neuf dans le fichier lock : Sinatra en a amené six. <code>DEPENDENCIES</code> reprend vos exigences, <code>specs</code> contient ce que Bundler a choisi. Vérifiez avec le lecteur de la première cellule que les versions choisies conviennent :</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>Cette vérification est la première chose que fait Bundler à chaque démarrage : le fichier lock correspond-il encore au Gemfile ? Si vous avez modifié le Gemfile, il <strong>résout</strong> à nouveau les dépendances – et c'est là la partie difficile. Pour chaque gem, il doit trouver une version qui remplit toutes les exigences qui pèsent sur elle, celles de votre Gemfile et celles des dépendances de toutes les autres gems ; et quand deux d'entre elles se contredisent, il revient en arrière et essaie une version plus ancienne quelque part. Bundler utilise pour cela l'algorithme PubGrub. Dans l'exercice, vous en écrivez le cœur, une gem à la fois.</p><div class='offweb' data-title='Sur votre machine'><p>Bundler est livré avec Ruby. Dans le dossier d'un projet :</p><ul><li><code>bundle init</code> – crée un Gemfile vide</li><li><code>bundle add sinatra</code> – ajoute <code>gem \"sinatra\", \"~&gt; 4.2\"</code> et l'installe</li><li><code>bundle install</code> – installe ce que dit <code>Gemfile.lock</code> (résout d'abord si besoin)</li><li><code>bundle exec ruby app.rb</code> – tourne avec exactement les versions verrouillées</li><li><code>bundle update rack</code> – fait passer rack à la version la plus récente qui convient</li><li><code>bundle outdated</code> – liste les gems qui ont des versions plus récentes</li><li><code>bundle config set --local without test</code> – cet ordinateur laisse de côté le groupe <code>:test</code></li></ul><p>Pourquoi <code>bundle exec</code> ? Sans lui, <code>require \"rack\"</code> charge le rack le plus récent installé sur votre ordinateur – peut-être 3.2, pas le 3.1.24 verrouillé. <code>bundle exec</code>, ou <code>require \"bundler/setup\"</code> en tête d'un programme, ne met que les versions verrouillées sur le chemin de chargement. Et pour un script isolé sans Gemfile, <code>require \"bundler/inline\"</code> vous donne <code>gemfile do … end</code> directement dans le fichier.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Exercice :</strong> Écrivez le cœur d'un résolveur, une gem à la fois. <code>index</code> est ce que sait un serveur de gems : pour chaque nom de gem, les versions disponibles, dans n'importe quel ordre. <code>newest_match(index, name, *requirements)</code> renvoie, sous forme de chaîne, la version la plus récente de <code>name</code> qui remplit toutes les exigences (aucune exigence : n'importe quelle version) – ou <code>nil</code> si aucune ne convient ou si la gem est inconnue. Ensuite, <code>resolve_all(index, wishes)</code> prend un hash qui ressemble à un minuscule Gemfile, avec une exigence ou une liste d'exigences par gem : <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Elle renvoie un hash de chaque nom et de sa version choisie – et si une gem n'a aucune version qui convient, elle lève une erreur dont le message nomme cette gem.</div>"
+            "html": "<p>Bundler fait cette vérification à chaque démarrage. Si vous avez modifié le Gemfile, il <strong>résout</strong> à nouveau les dépendances : pour chaque gem, il cherche une version qui remplit toutes les exigences qui pèsent sur elle, les vôtres et celles des autres gems, et quand deux se contredisent, il revient en arrière et essaie d'autres versions (Bundler utilise pour cela l'algorithme PubGrub). L'exercice en reconstruit le cœur, une gem à la fois.</p><div class='offweb' data-title='Sur votre machine'><p>Dans le dossier d'un projet, <code>bundle install</code> installe ce que dit le fichier lock, et <code>bundle exec ruby app.rb</code> lance votre programme avec exactement les versions verrouillées. Sans <code>bundle exec</code>, <code>require \"rack\"</code> charge le rack le plus récent installé sur l'ordinateur, qui n'est pas forcément celui du fichier lock.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Exercice :</strong> Écrivez le cœur d'un résolveur, une gem à la fois. <code>index</code> est ce que sait un serveur de gems : pour chaque nom de gem, ses versions, dans n'importe quel ordre. D'abord, <code>newest_match(index, name, *requirements)</code> renvoie, sous forme de chaîne, la version la plus récente de <code>name</code> qui remplit toutes les exigences (sans exigence, n'importe quelle version convient) – ou <code>nil</code> si aucune ne convient ou si la gem est inconnue. Ensuite, <code>resolve_all(index, wishes)</code> prend un hash qui ressemble à un tout petit Gemfile, avec une exigence ou une liste d'exigences par gem : <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Elle renvoie un hash de chaque nom et de la version choisie. Si aucune version d'une gem ne convient, elle lève une erreur dont le message nomme cette gem. La vérification essaie aussi les deux méthodes sur un autre index.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # la version la plus récente de name dans index qui remplit toutes les exigences,\n  # sous forme de String - nil s'il n'y en a aucune\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # lever une erreur qui nomme la gem quand aucune de ses versions ne convient\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Commencez par <code>index.fetch(name, [])</code>, gardez les versions pour lesquelles <code>Gem::Requirement.new(*requirements)</code> répond oui à <code>satisfied_by?</code> et prenez la plus grande avec <code>max_by</code> – comparées comme <code>Gem::Version</code>, pas comme chaînes."
+              "Dans <code>newest_match</code>, partez de <code>index.fetch(name, [])</code> : pour une gem inconnue, cela donne une liste vide. Gardez les versions que les exigences acceptent, comme la cellule avec <code>select</code> plus haut, et prenez la plus récente – comparée en tant que <code>Gem::Version</code>, pas en tant que chaîne."
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>, puis <code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> sur un array vide donne <code>nil</code>. Dans <code>resolve_all</code> : <code>wishes.to_h { |name, requirements| … }</code> avec <code>newest_match(index, name, *Array(requirements))</code>, et <code>raise \"no version of #{name} fits\"</code> quand le résultat est <code>nil</code>.",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code> réunit toutes les exigences en une seule ; <code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code> garde les versions qui conviennent, et <code>max_by { |v| Gem::Version.new(v) }</code> prend la plus récente – ou donne <code>nil</code> pour une liste vide. Dans <code>resolve_all</code>, parcourez <code>wishes</code> avec <code>to_h { |name, requirements| … }</code>, appelez <code>newest_match(index, name, *Array(requirements))</code> et faites <code>raise \"no version of #{name} fits\"</code> quand le résultat est <code>nil</code>.",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Votre <code>newest_match</code> préfère 2.9.0 à 2.10.0 : il compare les versions comme des chaînes. Comparez-les en tant que <code>Gem::Version</code>, par exemple avec <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Votre <code>newest_match</code> ne regarde que la première exigence : avec <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code>, il choisit 2.0. Toutes les exigences doivent être remplies ; <code>Gem::Requirement.new(*requirements)</code> les prend toutes."
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Pour une gem absente de <code>index</code>, <code>newest_match</code> s'arrête sur une erreur, car <code>index[name]</code> vaut alors <code>nil</code>. <code>index.fetch(name, [])</code> donne plutôt une liste vide, et la méthode renvoie <code>nil</code>."
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "Quand aucune version d'une gem ne convient, <code>resolve_all</code> renvoie quand même un hash. L'exercice demande une erreur qui nomme la gem : <code>raise \"no version of #{name} fits\"</code>."
+              }
+            ]
           }
         ]
       },
@@ -26540,23 +26862,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile e Bundler</h2><p>Nella lezione {{nr:gems}} hai installato le gem una alla volta. Un progetto vero ne richiede presto una dozzina – e le gem hanno bisogno a loro volta di altre gem: Sinatra si porta dietro Rack, Mustermann, Tilt e qualcun'altra. Quali versioni vanno d'accordo? E come fanno il portatile della tua collega e il server ad avere esattamente le stesse? È il lavoro di <a href='https://bundler.io' target='_blank'>Bundler</a>, che arriva insieme a Ruby dalla 2.6. Scrivi quello che vuoi in un file chiamato <code>Gemfile</code>; Bundler trova versioni compatibili, le installa e annota in <code>Gemfile.lock</code> quello che ha scelto.</p><p>Bundler in sé non può girare in questa pagina: gli serve RubyGems per intero, e il Ruby del tuo browser ne contiene solo una parte alleggerita. Così questa lezione smonta le idee di Bundler e ricostruisce ciascuna in poche righe di Ruby che qui girano – con i veri <code>Gem::Version</code> e <code>Gem::Requirement</code>, proprio le classi con cui Bundler confronta le versioni. Per prima cosa: un Gemfile non è un file di impostazioni. È Ruby.</p>"
+            "html": "<h2>Gemfile e Bundler</h2><p>Nella lezione {{nr:gems}} hai installato le gem una alla volta. Un progetto elenca le gem che gli servono in un file chiamato <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, incluso in Ruby dalla versione 2.6, ne cerca versioni che vadano d'accordo tra loro, le installa e annota la sua scelta in <code>Gemfile.lock</code>.</p><p>Bundler non gira in questa pagina: gli serve RubyGems per intero, e il Ruby del tuo browser ne ha solo una parte. Perciò qui ne ricostruisci le idee, ognuna in poche righe. La prima: un Gemfile è codice Ruby.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# Un minuscolo lettore di Gemfile: ogni riga del Gemfile diventa una chiamata di metodo\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Ogni riga del Gemfile chiama uno di questi metodi\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # a questo lettore l'indirizzo non serve\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> e <code>group</code> sembrano parole chiave, ma sono normali chiamate di metodo senza parentesi. <code>instance_eval</code> esegue il testo del Gemfile con <code>self</code> uguale a <code>reader</code>, quindi ogni <code>gem \"…\"</code> finisce in <code>reader.gem</code>, e <code>group :test do … end</code> è un metodo che prende un blocco. Bundler legge il tuo Gemfile allo stesso modo: la sua classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> ha i metodi <code>source</code>, <code>gem</code>, <code>group</code> e qualcun altro (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>) e valuta il file con <code>instance_eval</code>. Un piccolo linguaggio fatto di chiamate di metodo come questo si chiama <strong>DSL</strong> (linguaggio specifico di dominio). Il gruppo segna le gem che ti servono solo per i test – un server può farne a meno.</p><h3>Le versioni non sono stringhe</h3><p>Dopo il nome di una gem vengono i suoi <strong>requisiti</strong>: <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. Verificarne uno vuol dire confrontare versioni – e le stringhe in questo sono pessime:</p>"
+            "html": "<p><code>source</code> e <code>gem</code> sono chiamate di metodo senza parentesi. <code>instance_eval</code> esegue il testo del Gemfile con <code>self</code> uguale a <code>reader</code>, quindi ogni <code>gem \"…\"</code> chiama <code>reader.gem</code>. La classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> di Bundler legge il tuo Gemfile allo stesso modo. Un piccolo linguaggio fatto di chiamate di metodo come questo si chiama <strong>DSL</strong> (dall'inglese <em>domain-specific language</em>, linguaggio specifico di dominio).</p><p>Dopo il nome di una gem vengono i suoi <strong>requisiti</strong> di versione, come <code>\"~&gt; 4.1\"</code>. Per verificarli, Ruby deve confrontare delle versioni. Prima di eseguire la cella successiva: <code>\"1.10\" &gt; \"1.9\"</code> è vero o falso?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Confrontate come stringhe: carattere per carattere\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Due modi di confrontare le versioni\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Le stringhe si confrontano carattere per carattere, e <code>\"1\"</code> viene prima di <code>\"9\"</code>: così <code>\"1.10\"</code> perde contro <code>\"1.9\"</code>, e <code>max</code> incorona 3.2.7 invece di 3.10.0. <code>Gem::Version</code> divide ai punti e confronta numero per numero: 10 è più di 9. Conosce anche le versioni preliminari: <code>\"4.0.0.beta1\"</code> viene prima di <code>\"4.0.0\"</code>.</p><p>La maggior parte delle gem numera le versioni secondo il <strong>versionamento semantico</strong>, MAJOR.MINOR.PATCH: una nuova patch corregge bug, una nuova minor aggiunge funzionalità, e solo una nuova major può rompere il codice che usa la gem. Gli operatori dei requisiti si basano su questo:</p>"
+            "html": "<p><code>false</code>: le stringhe si confrontano carattere per carattere, e <code>\"1\"</code> viene prima di <code>\"9\"</code>. Per questo <code>max</code> sceglie 3.2.7 invece di 3.10.0. <code>Gem::Version</code> invece confronta numero per numero.</p><p>Molte gem numerano le versioni come MAJOR.MINOR.PATCH, secondo il <strong>versionamento semantico</strong>: una nuova patch corregge bug, una nuova minor aggiunge funzionalità, e solo una nuova major può rompere il codice che usa la gem. I requisiti si basano su questo:</p>"
           },
           {
             "t": "c",
@@ -26564,33 +26886,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> vuole esattamente quella versione; <code>&gt;=</code> e <code>&lt;</code> significano ciò che dicono. Il più utile è <code>~&gt;</code>, l'<strong>operatore pessimista</strong>: <code>~&gt; 3.1</code> significa «3.1 o più recente, ma sotto la 4.0» – l'ultimo numero che scrivi può crescere, quelli prima restano fermi. Perciò <code>~&gt; 3.1.0</code> permette solo 3.1.x: correzioni sì, novità no. In entrambi i casi ricevi aggiornamenti e sei al riparo dalla prossima major. Più requisiti su una gem devono valere tutti, come in <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock: le stesse versioni ovunque</h3><p>Il Gemfile dice cosa andrebbe bene, non cosa hai ottenuto. <code>~&gt; 4.1</code> oggi vuol dire Sinatra 4.2.2, il mese prossimo forse 4.3.0. Per questo <code>bundle install</code> scrive ogni gem con la sua versione esatta in <code>Gemfile.lock</code> – anche le gem che si portano dietro le tue gem. Il <code>bundle install</code> successivo, sul tuo computer, su quello della tua collega o sul server, installa di nuovo esattamente quelle versioni, finché non chiedi un aggiornamento. Ecco perché il file lock va in git accanto al Gemfile. Questo è il vero file lock che Bundler 4.0.18 ha scritto per il Gemfile qui sopra (senza la sezione CHECKSUMS, un checksum SHA-256 per gem):</p>"
+            "html": "<p><code>~&gt;</code>, l'<strong>operatore pessimista</strong>, lascia crescere solo l'ultimo numero che scrivi: <code>~&gt; 3.1</code> ammette da 3.1 fino a sotto 4.0, <code>~&gt; 3.1.0</code> solo le 3.1.x. Aggiungi <code>\"~&gt; 2.2\"</code> alla lista ed esegui di nuovo la cella.</p><p>Il Gemfile dice che cosa andrebbe bene, non che cosa hai ottenuto. Per questo <code>bundle install</code> scrive ogni gem con la sua versione esatta in <code>Gemfile.lock</code>, comprese le gem che servono alle tue gem, e ogni installazione successiva, su qualsiasi computer, prende esattamente quelle. Ecco il file lock che Bundler 4.0.18 ha scritto a dicembre 2026 per il Gemfile qui sopra, senza i checksum:</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quattro spazi di rientro: una gem e la versione esatta scelta da Bundler.\n# Sei spazi: ciò di cui quella gem ha bisogno a sua volta.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quattro spazi di rientro: una gem e la versione esatta scelta da Bundler.\n# Sei spazi: ciò di cui quella gem ha bisogno a sua volta.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Quattro gem nel Gemfile sono diventate dieci nel file lock: le altre sei le ha portate Sinatra. Sotto <code>DEPENDENCIES</code> il file lock ripete i tuoi requisiti; sotto <code>specs</code> c'è ciò che ha deciso Bundler. Quelle versioni devono rispettare i requisiti – verifichiamolo con il lettore della prima cella:</p>"
+            "html": "<p>Le tre gem del Gemfile sono diventate nove nel file lock: sei le ha portate Sinatra. <code>DEPENDENCIES</code> ripete i tuoi requisiti, <code>specs</code> contiene ciò che Bundler ha scelto. Verifica con il lettore della prima cella che le versioni scelte vadano bene:</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>Questa verifica è la prima cosa che Bundler fa a ogni avvio: il file lock va ancora d'accordo con il Gemfile? Se hai cambiato il Gemfile, <strong>risolve</strong> di nuovo le dipendenze – ed è questa la parte difficile. Per ogni gem deve trovare una versione che soddisfi tutti i requisiti che la riguardano, quelli del tuo Gemfile e quelli delle dipendenze di tutte le altre gem, e quando due si contraddicono torna indietro e prova da qualche parte una versione più vecchia. Bundler usa per questo l'algoritmo PubGrub. Nell'esercizio ne scrivi il cuore, una gem alla volta.</p><div class='offweb' data-title='Sul tuo computer'><p>Bundler arriva insieme a Ruby. In una cartella di progetto:</p><ul><li><code>bundle init</code> – crea un Gemfile vuoto</li><li><code>bundle add sinatra</code> – aggiunge <code>gem \"sinatra\", \"~&gt; 4.2\"</code> e lo installa</li><li><code>bundle install</code> – installa ciò che dice <code>Gemfile.lock</code> (se serve, prima risolve)</li><li><code>bundle exec ruby app.rb</code> – gira con esattamente le versioni bloccate</li><li><code>bundle update rack</code> – porta rack alla versione più recente che va bene</li><li><code>bundle outdated</code> – elenca le gem che hanno versioni più recenti</li><li><code>bundle config set --local without test</code> – questo computer lascia fuori il gruppo <code>:test</code></li></ul><p>Perché <code>bundle exec</code>? Senza, <code>require \"rack\"</code> carica il rack più recente installato sul tuo computer – magari 3.2, non il 3.1.24 bloccato. <code>bundle exec</code>, oppure <code>require \"bundler/setup\"</code> all'inizio di un programma, mette sul percorso di caricamento solo le versioni bloccate. E per un singolo script senza Gemfile, <code>require \"bundler/inline\"</code> ti dà <code>gemfile do … end</code> direttamente nel file.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Esercizio:</strong> scrivi il cuore di un resolver, una gem alla volta. <code>index</code> è ciò che sa un server di gem: per ogni nome di gem le versioni che ha, in qualsiasi ordine. <code>newest_match(index, name, *requirements)</code> restituisce come stringa la versione più recente di <code>name</code> che soddisfa tutti i requisiti (nessun requisito: qualsiasi versione) – oppure <code>nil</code> se nessuna va bene o la gem è sconosciuta. Poi <code>resolve_all(index, wishes)</code> prende un hash simile a un minuscolo Gemfile, con un requisito o una lista di requisiti per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Restituisce un hash con ogni nome e la versione scelta – e se per una gem nessuna versione va bene, solleva un errore il cui messaggio nomina quella gem.</div>"
+            "html": "<p>Bundler fa questa verifica a ogni avvio. Se hai cambiato il Gemfile, <strong>risolve</strong> di nuovo le dipendenze: per ogni gem cerca una versione che soddisfi tutti i requisiti che la riguardano, i tuoi e quelli delle altre gem, e quando due si contraddicono torna indietro e prova altre versioni (Bundler usa per questo l'algoritmo PubGrub). L'esercizio ne ricostruisce il cuore, una gem alla volta.</p><div class='offweb' data-title='Sul tuo computer'><p>Nella cartella di un progetto, <code>bundle install</code> installa quello che dice il file lock, e <code>bundle exec ruby app.rb</code> avvia il tuo programma esattamente con le versioni bloccate. Senza <code>bundle exec</code>, <code>require \"rack\"</code> carica il rack più recente installato sul computer, che potrebbe non essere quello del file lock.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Esercizio:</strong> scrivi il cuore di un resolver, una gem alla volta. <code>index</code> è ciò che sa un server di gem: per ogni nome di gem le sue versioni, in qualsiasi ordine. Prima, <code>newest_match(index, name, *requirements)</code> restituisce come stringa la versione più recente di <code>name</code> che soddisfa tutti i requisiti (senza requisiti va bene qualsiasi versione), oppure <code>nil</code> se nessuna va bene o la gem è sconosciuta. Poi <code>resolve_all(index, wishes)</code> riceve un hash simile a un piccolo Gemfile, con un requisito o una lista di requisiti per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Restituisce un hash con ogni nome e la versione scelta. Se per una gem non va bene nessuna versione, solleva un errore il cui messaggio nomina quella gem. La verifica prova i due metodi anche su un altro index.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # la versione più recente di name in index che soddisfa tutti i requisiti,\n  # come String - nil se non ce n'è nessuna\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # solleva un errore che nomina la gem quando nessuna sua versione va bene\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Parti da <code>index.fetch(name, [])</code>, tieni le versioni per cui <code>Gem::Requirement.new(*requirements)</code> risponde sì a <code>satisfied_by?</code> e prendi la più grande con <code>max_by</code> – confrontate come <code>Gem::Version</code>, non come stringhe."
+              "In <code>newest_match</code> parti da <code>index.fetch(name, [])</code>: per una gem sconosciuta dà una lista vuota. Tieni le versioni che i requisiti accettano, come nella cella con <code>select</code> qui sopra, e prendi la più recente, confrontata come <code>Gem::Version</code> e non come stringa."
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>, poi <code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> su un array vuoto dà <code>nil</code>. In <code>resolve_all</code>: <code>wishes.to_h { |name, requirements| … }</code> con <code>newest_match(index, name, *Array(requirements))</code>, e <code>raise \"no version of #{name} fits\"</code> quando il risultato è <code>nil</code>.",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code> riunisce tutti i requisiti in uno; <code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code> tiene le versioni che vanno bene, e <code>max_by { |v| Gem::Version.new(v) }</code> prende la più recente, oppure dà <code>nil</code> se la lista è vuota. In <code>resolve_all</code> scorri <code>wishes</code> con <code>to_h { |name, requirements| … }</code>, chiama <code>newest_match(index, name, *Array(requirements))</code> e fai <code>raise \"no version of #{name} fits\"</code> quando restituisce <code>nil</code>.",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Il tuo <code>newest_match</code> sceglie 2.9.0 invece di 2.10.0: confronta le versioni come stringhe. Confrontale come <code>Gem::Version</code>, per esempio con <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Il tuo <code>newest_match</code> guarda solo il primo requisito: con <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code> sceglie 2.0. Devono valere tutti i requisiti; <code>Gem::Requirement.new(*requirements)</code> li prende tutti."
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Per una gem che non è in <code>index</code>, <code>newest_match</code> si ferma con un errore, perché <code>index[name]</code> è <code>nil</code>. <code>index.fetch(name, [])</code> dà invece una lista vuota, e il metodo restituisce <code>nil</code>."
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "Quando per una gem non va bene nessuna versione, <code>resolve_all</code> restituisce comunque un hash. L'esercizio chiede un errore che nomini la gem: <code>raise \"no version of #{name} fits\"</code>."
+              }
+            ]
           }
         ]
       }
@@ -26602,7 +26942,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>HTML parsen – wie die Profis</h2><p>Ruby wird oft benutzt, um Webseiten auszulesen (<em>Scraping</em>). Das berühmteste Werkzeug dafür heisst <strong>Nokogiri</strong> – fast jedes Ruby-Programm, das HTML oder XML liest, benutzt es:</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>Auf deinem Rechner ist Nokogiri zu grossen Teilen <strong>C</strong>: Es bringt die C-Bibliotheken <em>libxml2</em> und <em>gumbo</em> mit. Hier im Browser läuft Ruby als WebAssembly, und dort lassen sich zur Laufzeit nur Gems in purem Ruby installieren. Darum bekommst du hier <strong>nokogiri-pure</strong>: dasselbe Nokogiri, nur sind seine C-Teile nach Ruby übersetzt. Es ist langsamer, liefert aber dieselben Ergebnisse – und Gems, die Nokogiri brauchen (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …), laufen damit auch hier.</p>"
+            "html": "<h2>HTML parsen – wie die Profis</h2><p>Eine Webseite ist Text voller Tags. Um etwas daraus herauszuholen, etwa jeden Link oder jeden Preis auf einer Speisekarte, nehmen Ruby-Programme oft <strong>Nokogiri</strong>, eine Gem für HTML und XML, die über 1,3 Milliarden Mal von rubygems.org heruntergeladen wurde (Dezember 2026). Installier sie:</p>"
           },
           {
             "t": "c",
@@ -26610,7 +26950,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Idee: erst <em>parsen</em> (aus Text wird ein Baum), dann mit <strong>CSS-Selektoren</strong> suchen. <code>Nokogiri::HTML5</code> liest HTML so, wie es ein moderner Browser tut:</p>"
+            "html": "<p>Die erste Installation kann ein paar Sekunden dauern. Auf deinem eigenen Rechner besteht Nokogiri zu einem grossen Teil aus C: Es bringt die C-Bibliotheken libxml2 und gumbo mit. Das Ruby auf dieser Seite läuft als WebAssembly und kann nur Gems installieren, die in Ruby geschrieben sind. Darum bekommst du hier <strong>nokogiri-pure</strong>: Nokogiri, dessen C-Teile in Ruby neu geschrieben sind. Es ist langsamer; seine Tests vergleichen seine Ergebnisse mit denen des echten Nokogiri.</p><p>HTML lesen geht in zwei Schritten: zuerst <em>parsen</em>, also aus dem Text einen Baum machen, dann den Baum mit <strong>CSS-Selektoren</strong> durchsuchen, denselben wie in einem Stylesheet. Wie viele Elemente findet <code>doc.css(\"li\")</code>?</p>"
           },
           {
             "t": "c",
@@ -26618,7 +26958,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> findet alle <code>&lt;li&gt;</code>-Elemente – wie in einem Stylesheet. Jeder Treffer ist ein Knoten: <code>text</code> liefert seinen Text, und ein Attribut liest du wie bei einem Hash, mit <code>link[\"href\"]</code>:</p>"
+            "html": "<p>Drei, eines pro Eintrag auf der Karte. <code>css</code> gibt alle passenden Elemente zurück, und jedes ist ein <strong>Knoten</strong> (node) des Baums. <code>text</code> liefert den Text eines Knotens, und ein Attribut liest du wie einen Wert in einem Hash: <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26626,7 +26966,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> findet alle Treffer, <code>at_css</code> nur den ersten – praktisch, wenn es ein Element sowieso nur einmal gibt. Neben CSS versteht Nokogiri auch <strong>XPath</strong>, eine eigene Abfragesprache für solche Bäume: <code>//a[@href='/ei']</code> heisst „irgendwo ein <code>a</code>, dessen <code>href</code> gleich <code>/ei</code> ist“:</p>"
+            "html": "<p><code>css</code> findet alle Treffer, <code>at_css</code> nur den ersten – praktisch für ein Element, das es nur einmal gibt. Nokogiri versteht auch <strong>XPath</strong>, eine Abfragesprache für solche Bäume: <code>//a[@href='/ei']</code> heisst „ein <code>a</code> irgendwo, dessen <code>href</code> gleich <code>/ei</code> ist“. Ändere die Zeile so, dass sie den Kaffee findet.</p>"
           },
           {
             "t": "c",
@@ -26634,7 +26974,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri kann den Baum auch verändern und wieder als HTML ausgeben – hier sollen alle Links in einem neuen Tab aufgehen:</p>"
+            "html": "<p>Nokogiri kann den Baum auch ändern. Die nächste Zelle gibt jedem Link das Attribut <code>target=\"_blank\"</code>, damit er sich in einem neuen Tab öffnet, und gibt danach die Liste aus. Was erwartest du: die Links so, wie sie im String <code>html</code> stehen, oder mit dem neuen Attribut?</p>"
           },
           {
             "t": "c",
@@ -26642,7 +26982,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und umgekehrt baut ein <strong>Builder</strong> neues HTML aus Ruby-Code: Jeder Methodenaufruf im Block wird zu einem Element, ein Block darunter zu seinem Inhalt:</p>"
+            "html": "<p>Mit dem neuen Attribut: <code>to_html</code> schreibt den Baum aus, und der Baum hat sich geändert. Der String <code>html</code> bleibt, wie er war. Umgekehrt macht ein <strong>Builder</strong> aus Ruby-Code neues HTML: Jeder Methodenaufruf im Block wird zu einem Element, ein Block darunter zu dessen Inhalt:</p>"
           },
           {
             "t": "c",
@@ -26650,17 +26990,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsen</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: suchen mit CSS und XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Aufgabe:</strong> Sammle alle <strong>Link-Adressen</strong> aus dem Dokument: Baue mit <code>map</code> ein Array <code>links</code> aller <code>href</code>-Werte. An ein Attribut kommst du mit <code>link[\"href\"]</code>. Ergebnis: <code>[\"/speck\", \"/ei\", \"/kaffee\"]</code>. (Führe zuerst die Zellen oben aus, damit <code>doc</code> existiert.)</div>"
+            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsen</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: suchen mit CSS und XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Aufgabe:</strong> Schreib eine Methode <code>adressen(baum)</code>, die ein geparstes Dokument nimmt und das <code>href</code> jedes Links darin als Array zurückgibt. <code>adressen(doc)</code> ergibt <code>[\"/speck\", \"/ei\", \"/kaffee\"]</code>; die Prüfung gibt deiner Methode auch eine andere Seite.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def adressen(baum)\n  # das href jedes Links in baum, als Array\nend\n\nadressen(doc)",
             "hints": [
-              "Führ zuerst die Zellen oben aus, damit <code>doc</code> da ist; dann entfernst du das <code>#</code> und ersetzst die Punkte im Block – aus jedem <code>link</code> willst du das Attribut <code>href</code> holen, mit eckigen Klammern."
+              "Durchsuch in der Methode <code>baum</code> so, wie die Zellen oben <code>doc</code> durchsucht haben: <code>css</code> findet die Links, und <code>map</code> macht aus jedem Link, was du von ihm willst."
             ],
-            "check": "links == [\"/speck\", \"/ei\", \"/kaffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – und vorher die Demo-Zellen ausführen, damit <code>doc</code> existiert.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(andere) { adressen(andere) == [\"/karte\", \"/speck?beilage=ei\", \"https://example.org/\"] && adressen(doc) == [\"/speck\", \"/ei\", \"/kaffee\"] }.(Nokogiri::HTML5(\"<p><a href='/karte'>Karte</a></p><div><a href='/speck?beilage=ei'>Speck mit Ei</a> <a href='https://example.org/'>Büro</a></div>\"))",
+            "hint": "<code>baum.css(\"a\")</code> gibt alle Links. Im Block von <code>map</code> liest <code>link[\"href\"]</code> die Adresse eines Links. Die Methode gibt ihren letzten Wert zurück, du brauchst also kein <code>return</code>.",
+            "solution": "def adressen(baum)\n  baum.css(\"a\").map { |link| link[\"href\"] }\nend\n\nadressen(doc)",
+            "feedback": [
+              {
+                "if": "adressen(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "Die Zelle zeigt %{shown}: die Texte der Links. Die Adresse ist ein Attribut jedes Links: <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "adressen(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Deine Methode gibt Knoten des Baums zurück, nicht ihre Adressen. Lass <code>map</code> aus jedem Link sein <code>href</code> machen, einen String."
+              },
+              {
+                "if": "adressen(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Deine Methode gibt nur eine Adresse zurück: <code>at_css</code> hört beim ersten Treffer auf. <code>css</code> findet alle Links."
+              },
+              {
+                "if": "adressen(doc) == [\"/speck\", \"/ei\", \"/kaffee\"]",
+                "say": "Für <code>doc</code> stimmt es. Die Prüfung gibt deiner Methode aber auch eine andere Seite, mit Links auch ausserhalb einer Liste, und erwartet jedes <code>href</code> darauf. Lies sie aus <code>baum</code>, mit <code>baum.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       },
@@ -26670,7 +27028,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Parsing HTML – like the pros</h2><p>Ruby is often used to read websites (<em>scraping</em>). The most famous tool for that is <strong>Nokogiri</strong> – almost every Ruby program that reads HTML or XML uses it:</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>On your machine Nokogiri is largely <strong>C</strong>: it ships the C libraries <em>libxml2</em> and <em>gumbo</em>. In this browser Ruby runs as WebAssembly, where only pure-Ruby gems can be installed at runtime. So here you get <strong>nokogiri-pure</strong>: the same Nokogiri with its C parts translated to Ruby. It is slower, but gives the same results – and gems that need Nokogiri (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …) run here too.</p>"
+            "html": "<h2>Parsing HTML – like the pros</h2><p>A web page is text full of tags. To pull something out of it, such as every link or every price on a menu, Ruby programs often use <strong>Nokogiri</strong>, a gem for HTML and XML that has been downloaded more than 1.3 billion times from rubygems.org (December 2026). Install it:</p>"
           },
           {
             "t": "c",
@@ -26678,7 +27036,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The idea: first <em>parse</em> (text becomes a tree), then search with <strong>CSS selectors</strong>. <code>Nokogiri::HTML5</code> reads HTML the way a modern browser does:</p>"
+            "html": "<p>The first install can take a few seconds. On your own computer Nokogiri is largely C: it brings the C libraries libxml2 and gumbo. The Ruby on this page runs as WebAssembly and can install only gems written in Ruby, so here you get <strong>nokogiri-pure</strong>, Nokogiri with its C parts rewritten in Ruby. It is slower; its tests compare its results with the real Nokogiri's.</p><p>Reading HTML takes two steps: first <em>parse</em> it, which turns the text into a tree, then search the tree with <strong>CSS selectors</strong>, the same ones a stylesheet uses. How many elements will <code>doc.css(\"li\")</code> find?</p>"
           },
           {
             "t": "c",
@@ -26686,7 +27044,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> finds all <code>&lt;li&gt;</code> elements – just like in a stylesheet. Every match is a node: <code>text</code> gives its text, and you read an attribute like a hash, with <code>link[\"href\"]</code>:</p>"
+            "html": "<p>Three, one per item on the menu. <code>css</code> returns every element that matches, and each one is a <strong>node</strong> of the tree. <code>text</code> gives a node's text, and you read an attribute like a value in a hash: <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26694,7 +27052,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> finds every match, <code>at_css</code> only the first one – handy when an element exists only once anyway. Besides CSS, Nokogiri also understands <strong>XPath</strong>, a query language of its own for such trees: <code>//a[@href='/egg']</code> means “an <code>a</code> anywhere whose <code>href</code> equals <code>/egg</code>”:</p>"
+            "html": "<p><code>css</code> finds every match, <code>at_css</code> only the first – handy for an element that appears once. Nokogiri also understands <strong>XPath</strong>, a query language for such trees: <code>//a[@href='/egg']</code> means “an <code>a</code> anywhere whose <code>href</code> is <code>/egg</code>”. Change it to find the coffee.</p>"
           },
           {
             "t": "c",
@@ -26702,7 +27060,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri can also change the tree and write it out as HTML again – here every link should open in a new tab:</p>"
+            "html": "<p>Nokogiri can also change the tree. The next cell gives every link the attribute <code>target=\"_blank\"</code>, so that it opens in a new tab, and then prints the list. What do you expect: the links as they stand in the string <code>html</code>, or with the new attribute?</p>"
           },
           {
             "t": "c",
@@ -26710,7 +27068,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And the other way round, a <strong>builder</strong> makes new HTML from Ruby code: every method call in the block becomes an element, a block below it becomes its content:</p>"
+            "html": "<p>With the new attribute: <code>to_html</code> writes out the tree, and the tree has changed. The string <code>html</code> stays as it was. The other way round, a <strong>builder</strong> makes new HTML from Ruby code: each method call in the block becomes an element, and a block below it becomes its content:</p>"
           },
           {
             "t": "c",
@@ -26718,17 +27076,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: searching with CSS and XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Task:</strong> Collect all <strong>link addresses</strong> from the document: use <code>map</code> to build an array <code>links</code> of all <code>href</code> values. You reach an attribute via <code>link[\"href\"]</code>. Expected result: <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>. (Run the cells above first so <code>doc</code> exists.)</div>"
+            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: searching with CSS and XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Task:</strong> Write a method <code>addresses(tree)</code> that takes a parsed document and returns the <code>href</code> of every link in it, as an array. <code>addresses(doc)</code> gives <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>; the check also hands your method another page.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # the href of every link in tree, as an array\nend\n\naddresses(doc)",
             "hints": [
-              "Run the cells above first so <code>doc</code> exists; then remove the <code>#</code> and replace the dots in the block – from each <code>link</code> you want the <code>href</code> attribute, using square brackets."
+              "Inside the method, search <code>tree</code> the way the cells above searched <code>doc</code>: <code>css</code> finds the links, and <code>map</code> turns each link into what you want from it."
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – and run the demo cells first so <code>doc</code> exists.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code> gives every link. In the block of <code>map</code>, <code>link[\"href\"]</code> reads a link's address. The method returns its last value, so you need no <code>return</code>.",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "The cell shows %{shown}: the texts of the links. The address is an attribute of each link: <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Your method returns nodes of the tree, not their addresses. Let <code>map</code> turn each link into its <code>href</code>, a string."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Your method returns only one address: <code>at_css</code> stops at the first match. <code>css</code> finds every link."
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "Right for <code>doc</code>. The check also hands your method another page, with links outside a list too, and expects every <code>href</code> on it. Read them from <code>tree</code>, with <code>tree.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       },
@@ -26738,7 +27114,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>プロと同じ道具でHTMLをパースする</h2><p>Rubyは、Webサイトから情報を読み取る用途（<em>スクレイピング</em>）によく使われます。そのための道具として最も有名なのが<strong>Nokogiri</strong>です。HTMLやXMLを読むRubyプログラムのほとんどが、これを使っています。</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>自分のコンピューターにインストールするNokogiriは、大部分が<strong>C</strong>で書かれています。Cのライブラリである<em>libxml2</em>と<em>gumbo</em>を同梱しているのです。一方、このブラウザの中のRubyはWebAssemblyとして動いていて、実行中にインストールできるのはピュアRubyのgemだけです。そこでここでは<strong>nokogiri-pure</strong>を使います。Nokogiriそのままで、Cの部分だけをRubyに書き直したものです。速度は落ちますが結果は同じで、Nokogiriを必要とするgem（<code>loofah</code>、<code>sanitize</code>、<code>premailer</code>、<code>rubyXL</code>など）もここで動きます。</p>"
+            "html": "<h2>プロと同じ道具でHTMLをパースする</h2><p>Webページは、タグがたくさん入ったテキストです。そこからリンクやメニューの値段などを取り出すとき、Rubyのプログラムでよく使われるのが<strong>Nokogiri</strong>です。HTMLとXMLを扱うgemで、rubygems.orgからのダウンロードは13億回を超えています（2026年12月）。インストールしてみましょう。</p>"
           },
           {
             "t": "c",
@@ -26746,7 +27122,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>考え方はシンプルです。まずテキストを<em>パース</em>して木構造にし、それから<strong>CSSセレクター</strong>で検索します。<code>Nokogiri::HTML5</code>は、最新のブラウザと同じやり方でHTMLを読み込みます。</p>"
+            "html": "<p>最初のインストールには数秒かかることがあります。自分のコンピューターでは、Nokogiriの多くの部分はCで書かれていて、Cのライブラリーlibxml2とgumboを同梱しています。このページのRubyはWebAssemblyとして動いていて、Rubyで書かれたgemしかインストールできません。そこでここでは、Cの部分をRubyで書き直したNokogiri、<strong>nokogiri-pure</strong>を使います。速度は落ちますが、テストで本物のNokogiriと結果を比べています。</p><p>HTMLを読む作業は2段階です。まずテキストを<em>パース</em>して木の形にし、次にその木を<strong>CSSセレクター</strong>で探します。スタイルシートで使うのと同じセレクターです。<code>doc.css(\"li\")</code>はいくつの要素を見つけるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -26754,7 +27130,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code>は、すべての<code>&lt;li&gt;</code>要素を見つけます。スタイルシートとまったく同じ書き方です。見つかった要素はそれぞれノードで、<code>text</code>でそのテキストを取り出せます。属性はハッシュと同じように、<code>link[\"href\"]</code>で読み取ります。</p>"
+            "html": "<p>答えは3つ、メニューの項目ごとに1つです。<code>css</code>は合う要素をすべて返し、そのひとつひとつが木の<strong>ノード</strong>です。<code>text</code>でノードのテキストが取れ、属性はハッシュの値のように<code>link[\"href\"]</code>で読めます。</p>"
           },
           {
             "t": "c",
@@ -26762,7 +27138,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code>は一致するものをすべて、<code>at_css</code>は最初の1つだけを見つけます。もともと1つしかない要素を探すときに便利です。NokogiriはCSSのほかに、木構造のための問い合わせ言語<strong>XPath</strong>も理解します。<code>//a[@href='/egg']</code>は「どこかにある<code>a</code>で、<code>href</code>が<code>/egg</code>のもの」という意味です：</p>"
+            "html": "<p><code>css</code>は合うものをすべて、<code>at_css</code>は最初の1つだけを見つけます。1つしかない要素を探すときに便利です。Nokogiriは<strong>XPath</strong>も理解します。こうした木に問い合わせるための言語で、<code>//a[@href='/egg']</code>は「どこかにある、<code>href</code>が<code>/egg</code>の<code>a</code>」という意味です。コーヒーを見つけるように書き換えてみてください。</p>"
           },
           {
             "t": "c",
@@ -26770,7 +27146,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiriは木を書きかえて、もう一度HTMLとして書き出すこともできます。ここでは、すべてのリンクが新しいタブで開くようにしてみます：</p>"
+            "html": "<p>Nokogiriは木を書き換えることもできます。次のセルは、すべてのリンクに属性<code>target=\"_blank\"</code>を付けて新しいタブで開くようにし、そのあとリストを表示します。表示されるのは、文字列<code>html</code>にあるとおりのリンクでしょうか、それとも新しい属性の付いたリンクでしょうか？</p>"
           },
           {
             "t": "c",
@@ -26778,7 +27154,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>逆に<strong>ビルダー</strong>を使うと、Rubyのコードから新しいHTMLを組み立てられます。ブロックの中のメソッド呼び出しが1つずつ要素になり、その下のブロックが要素の中身になります：</p>"
+            "html": "<p>新しい属性が付いています。<code>to_html</code>が書き出すのは木で、その木が変わったからです。文字列<code>html</code>はもとのままです。逆向きに、<strong>ビルダー</strong>を使うとRubyのコードから新しいHTMLを作れます。ブロックの中のメソッド呼び出しがそれぞれ要素になり、その下のブロックが要素の中身になります。</p>"
           },
           {
             "t": "c",
@@ -26786,17 +27162,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri：パース（英語）</a>・<a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri：CSSとXPathで探す（英語）</a>・<a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder（英語）</a></div><div class='task'><strong>課題：</strong>ドキュメントから<strong>リンク先のアドレス</strong>をすべて集めましょう。<code>map</code>を使って、<code>href</code>の値をすべて集めた配列<code>links</code>を作ってください。属性は<code>link[\"href\"]</code>で取り出せます。結果は<code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>になるはずです。（先に上のセルを実行して、<code>doc</code>を作っておいてください。）</div>"
+            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri：パース（英語）</a>・<a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri：CSSとXPathで探す（英語）</a>・<a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder（英語）</a></div><div class='task'><strong>課題：</strong>パースしたドキュメントを受け取り、その中のすべてのリンクの<code>href</code>を配列で返すメソッド<code>addresses(tree)</code>を書きましょう。<code>addresses(doc)</code>は<code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>になります。チェックでは、別のページもメソッドに渡します。</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # treeにあるすべてのリンクのhrefを、配列で返す\nend\n\naddresses(doc)",
             "hints": [
-              "先に上のセルを実行して<code>doc</code>を作っておいてね。それから<code>#</code>を消して、ブロックの中の点々を、<code>link</code>から角かっこで<code>href</code>属性を取り出す式に書きかえてみて。"
+              "メソッドの中で、上のセルが<code>doc</code>を探したのと同じように<code>tree</code>を探してみて。<code>css</code>でリンクが見つかって、<code>map</code>でそれぞれのリンクから欲しいものに変えられるよ。"
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "こう書いてみて：<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code>。それと、<code>doc</code>ができるように、先に上のデモのセルを実行しておいてね。",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code>で全部のリンクが取れるよ。<code>map</code>のブロックの中では、<code>link[\"href\"]</code>でリンクのアドレスが読めるね。メソッドは最後の値を返すから、<code>return</code>は要らないよ。",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "セルには%{shown}と出ているね。これはリンクのテキストだよ。アドレスはリンクの属性だから、<code>link[\"href\"]</code>で読もう。"
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "メソッドが木のノードをそのまま返していて、アドレスになっていないよ。<code>map</code>で、それぞれのリンクを<code>href</code>の文字列に変えよう。"
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "メソッドがアドレスを1つしか返していないよ。<code>at_css</code>は最初に見つけたところで止まるんだ。リンクを全部見つけるのは<code>css</code>だよ。"
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "<code>doc</code>なら合っているね。でもチェックでは別のページもメソッドに渡すよ。そこにはリストの外にもリンクがあって、その<code>href</code>が全部必要なんだ。<code>tree.css(\"a\")</code>みたいに、<code>tree</code>から読み取ろう。"
+              }
+            ]
           }
         ]
       },
@@ -26806,7 +27200,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Analyser du HTML – comme les pros</h2><p>Ruby sert souvent à lire des sites web (<em>scraping</em>). L'outil le plus connu pour cela est <strong>Nokogiri</strong> – presque tous les programmes Ruby qui lisent du HTML ou du XML l'utilisent :</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>Sur votre machine, Nokogiri est en grande partie écrit en <strong>C</strong> : il embarque les bibliothèques C <em>libxml2</em> et <em>gumbo</em>. Dans ce navigateur, Ruby tourne en WebAssembly, où seules des gems en pur Ruby peuvent être installées à l'exécution. Vous disposez donc ici de <strong>nokogiri-pure</strong> : le même Nokogiri, dont les parties en C ont été traduites en Ruby. Il est plus lent, mais donne les mêmes résultats – et les gems qui ont besoin de Nokogiri (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …) fonctionnent ici aussi.</p>"
+            "html": "<h2>Analyser du HTML – comme les pros</h2><p>Une page web, c'est du texte plein de balises. Pour en extraire quelque chose, par exemple chaque lien ou chaque prix d'un menu, les programmes Ruby utilisent souvent <strong>Nokogiri</strong>, une gem pour le HTML et le XML téléchargée plus de 1,3 milliard de fois depuis rubygems.org (décembre 2026). Installez-la :</p>"
           },
           {
             "t": "c",
@@ -26814,7 +27208,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le principe : d'abord <em>analyser</em> (le texte devient un arbre), puis chercher avec des <strong>sélecteurs CSS</strong>. <code>Nokogiri::HTML5</code> lit le HTML comme le fait un navigateur moderne :</p>"
+            "html": "<p>La première installation peut prendre quelques secondes. Sur votre ordinateur, Nokogiri est en grande partie écrit en C : il embarque les bibliothèques C libxml2 et gumbo. Le Ruby de cette page tourne en WebAssembly et ne peut installer que des gems écrites en Ruby. Ici, vous avez donc <strong>nokogiri-pure</strong> : Nokogiri avec ses parties C réécrites en Ruby. Il est plus lent ; ses tests comparent ses résultats à ceux du vrai Nokogiri.</p><p>Lire du HTML se fait en deux temps : d'abord <em>analyser</em> (<em>parse</em>) le texte, ce qui en fait un arbre, puis chercher dans l'arbre avec des <strong>sélecteurs CSS</strong>, les mêmes que dans une feuille de style. Combien d'éléments <code>doc.css(\"li\")</code> va-t-il trouver ?</p>"
           },
           {
             "t": "c",
@@ -26822,7 +27216,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> trouve tous les éléments <code>&lt;li&gt;</code> – exactement comme dans une feuille de style. Chaque résultat est un nœud : <code>text</code> donne son texte, et vous lisez un attribut comme dans un hash, avec <code>link[\"href\"]</code> :</p>"
+            "html": "<p>Trois, un par article du menu. <code>css</code> renvoie tous les éléments qui correspondent, et chacun est un <strong>nœud</strong> (<em>node</em>) de l'arbre. <code>text</code> donne le texte d'un nœud, et on lit un attribut comme une valeur de hash : <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26830,7 +27224,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> trouve toutes les correspondances, <code>at_css</code> seulement la première – pratique quand un élément n'existe de toute façon qu'une fois. En plus de CSS, Nokogiri comprend aussi <strong>XPath</strong>, un langage de requête dédié à ce genre d'arbres : <code>//a[@href='/egg']</code> signifie « un <code>a</code> n'importe où, dont le <code>href</code> vaut <code>/egg</code> » :</p>"
+            "html": "<p><code>css</code> trouve toutes les correspondances, <code>at_css</code> seulement la première – pratique pour un élément qui n'apparaît qu'une fois. Nokogiri comprend aussi <strong>XPath</strong>, un langage de requête pour ces arbres : <code>//a[@href='/egg']</code> signifie « un <code>a</code> n'importe où dont le <code>href</code> vaut <code>/egg</code> ». Modifiez-le pour trouver le café.</p>"
           },
           {
             "t": "c",
@@ -26838,7 +27232,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri peut aussi modifier l'arbre et le réécrire en HTML – ici, chaque lien doit s'ouvrir dans un nouvel onglet :</p>"
+            "html": "<p>Nokogiri peut aussi modifier l'arbre. La cellule suivante donne à chaque lien l'attribut <code>target=\"_blank\"</code>, pour qu'il s'ouvre dans un nouvel onglet, puis affiche la liste. Qu'attendez-vous : les liens tels qu'ils sont dans la chaîne <code>html</code>, ou avec le nouvel attribut ?</p>"
           },
           {
             "t": "c",
@@ -26846,7 +27240,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et dans l'autre sens, un <strong>builder</strong> produit du nouveau HTML à partir de code Ruby : chaque appel de méthode dans le bloc devient un élément, et un bloc en dessous devient son contenu :</p>"
+            "html": "<p>Avec le nouvel attribut : <code>to_html</code> écrit l'arbre, et l'arbre a changé. La chaîne <code>html</code>, elle, reste telle quelle. Dans l'autre sens, un <strong>builder</strong> fabrique du HTML neuf à partir de code Ruby : chaque appel de méthode dans le bloc devient un élément, et un bloc en dessous devient son contenu :</p>"
           },
           {
             "t": "c",
@@ -26854,17 +27248,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri : analyse</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri : recherche avec CSS et XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Exercice :</strong> Récupérez toutes les <strong>adresses de liens</strong> du document : utilisez <code>map</code> pour construire un array <code>links</code> contenant toutes les valeurs <code>href</code>. Vous accédez à un attribut via <code>link[\"href\"]</code>. Résultat attendu : <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>. (Exécutez d'abord les cellules ci-dessus pour que <code>doc</code> existe.)</div>"
+            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri : analyse</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri : recherche avec CSS et XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Exercice :</strong> Écrivez une méthode <code>addresses(tree)</code> qui prend un document analysé et renvoie, dans un array, le <code>href</code> de chaque lien qu'il contient. <code>addresses(doc)</code> donne <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code> ; la vérification passe aussi une autre page à votre méthode.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # le href de chaque lien de tree, dans un array\nend\n\naddresses(doc)",
             "hints": [
-              "Exécutez d'abord les cellules ci-dessus pour que <code>doc</code> existe ; puis retirez le <code>#</code> et remplacez les points dans le bloc – de chaque <code>link</code>, vous voulez l'attribut <code>href</code>, avec des crochets."
+              "Dans la méthode, cherchez dans <code>tree</code> comme les cellules ci-dessus ont cherché dans <code>doc</code> : <code>css</code> trouve les liens, et <code>map</code> transforme chaque lien en ce que vous voulez en tirer."
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – et exécutez d'abord les cellules de démonstration pour que <code>doc</code> existe.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code> donne tous les liens. Dans le bloc de <code>map</code>, <code>link[\"href\"]</code> lit l'adresse d'un lien. La méthode renvoie sa dernière valeur : pas besoin de <code>return</code>.",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "La cellule affiche %{shown} : ce sont les textes des liens. L'adresse est un attribut de chaque lien : <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Votre méthode renvoie des nœuds de l'arbre, pas leurs adresses. Laissez <code>map</code> transformer chaque lien en son <code>href</code>, une chaîne."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Votre méthode ne renvoie qu'une seule adresse : <code>at_css</code> s'arrête à la première correspondance. <code>css</code> trouve tous les liens."
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "C'est juste pour <code>doc</code>. Mais la vérification passe aussi une autre page à votre méthode, avec des liens hors d'une liste, et attend chaque <code>href</code> de cette page. Lisez-les dans <code>tree</code>, avec <code>tree.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       },
@@ -26874,7 +27286,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Analizzare l'HTML – come i professionisti</h2><p>Ruby si usa spesso per leggere siti web (<em>scraping</em>). Lo strumento più famoso per farlo è <strong>Nokogiri</strong>: quasi ogni programma Ruby che legge HTML o XML lo usa:</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>Sul tuo computer Nokogiri è in gran parte scritto in <strong>C</strong>: include le librerie C <em>libxml2</em> e <em>gumbo</em>. In questo browser Ruby gira come WebAssembly, dove a runtime si possono installare solo gem in puro Ruby. Per questo qui trovi <strong>nokogiri-pure</strong>: lo stesso Nokogiri con le parti in C tradotte in Ruby. È più lento, ma dà gli stessi risultati, e anche le gem che hanno bisogno di Nokogiri (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …) funzionano qui.</p>"
+            "html": "<h2>Analizzare l'HTML – come i professionisti</h2><p>Una pagina web è testo pieno di tag. Per tirarne fuori qualcosa, per esempio ogni link o ogni prezzo di un menu, i programmi Ruby usano spesso <strong>Nokogiri</strong>, una gem per HTML e XML scaricata più di 1,3 miliardi di volte da rubygems.org (dicembre 2026). Installala:</p>"
           },
           {
             "t": "c",
@@ -26882,7 +27294,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'idea: prima si fa il <em>parsing</em> (il testo diventa un albero), poi si cerca con i <strong>selettori CSS</strong>. <code>Nokogiri::HTML5</code> legge l'HTML come fa un browser moderno:</p>"
+            "html": "<p>La prima installazione può richiedere qualche secondo. Sul tuo computer Nokogiri è in gran parte scritto in C: porta con sé le librerie C libxml2 e gumbo. Il Ruby di questa pagina gira come WebAssembly e può installare solo gem scritte in Ruby, quindi qui hai <strong>nokogiri-pure</strong>: Nokogiri con le parti in C riscritte in Ruby. È più lento; i suoi test confrontano i risultati con quelli del vero Nokogiri.</p><p>Leggere l'HTML richiede due passi: prima il <em>parsing</em>, che trasforma il testo in un albero, poi la ricerca nell'albero con i <strong>selettori CSS</strong>, gli stessi di un foglio di stile. Quanti elementi troverà <code>doc.css(\"li\")</code>?</p>"
           },
           {
             "t": "c",
@@ -26890,7 +27302,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> trova tutti gli elementi <code>&lt;li&gt;</code>, proprio come in un foglio di stile. Ogni risultato è un nodo: <code>text</code> ne restituisce il testo, e un attributo si legge come in un hash, con <code>link[\"href\"]</code>:</p>"
+            "html": "<p>Tre, uno per voce del menu. <code>css</code> restituisce tutti gli elementi che corrispondono, e ognuno è un <strong>nodo</strong> dell'albero. <code>text</code> dà il testo di un nodo, e un attributo si legge come un valore in un hash: <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26898,7 +27310,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> trova tutte le corrispondenze, <code>at_css</code> solo la prima: comodo quando un elemento esiste comunque una sola volta. Oltre ai CSS, Nokogiri capisce anche <strong>XPath</strong>, un linguaggio di interrogazione apposito per questi alberi: <code>//a[@href='/egg']</code> significa «un <code>a</code> in qualsiasi punto il cui <code>href</code> è uguale a <code>/egg</code>»:</p>"
+            "html": "<p><code>css</code> trova tutte le corrispondenze, <code>at_css</code> solo la prima: comodo per un elemento che c'è una volta sola. Nokogiri capisce anche <strong>XPath</strong>, un linguaggio di interrogazione per questi alberi: <code>//a[@href='/egg']</code> vuol dire «un <code>a</code> ovunque, il cui <code>href</code> è <code>/egg</code>». Modificalo per trovare il caffè.</p>"
           },
           {
             "t": "c",
@@ -26906,7 +27318,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri può anche modificare l'albero e riscriverlo come HTML; qui ogni link deve aprirsi in una nuova scheda:</p>"
+            "html": "<p>Nokogiri può anche modificare l'albero. La cella seguente dà a ogni link l'attributo <code>target=\"_blank\"</code>, così si apre in una nuova scheda, e poi stampa la lista. Che cosa ti aspetti: i link come stanno nella stringa <code>html</code>, o con il nuovo attributo?</p>"
           },
           {
             "t": "c",
@@ -26914,7 +27326,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E nella direzione opposta, un <strong>builder</strong> crea nuovo HTML a partire da codice Ruby: ogni chiamata di metodo nel blocco diventa un elemento, e un blocco al suo interno ne diventa il contenuto:</p>"
+            "html": "<p>Con il nuovo attributo: <code>to_html</code> scrive l'albero, e l'albero è cambiato. La stringa <code>html</code> resta com'era. Al contrario, un <strong>builder</strong> crea HTML nuovo dal codice Ruby: ogni chiamata di metodo nel blocco diventa un elemento, e un blocco sotto di essa ne diventa il contenuto:</p>"
           },
           {
             "t": "c",
@@ -26922,17 +27334,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: ricerca con CSS e XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Esercizio:</strong> raccogli tutti gli <strong>indirizzi dei link</strong> del documento: usa <code>map</code> per costruire un array <code>links</code> con tutti i valori di <code>href</code>. Arrivi a un attributo con <code>link[\"href\"]</code>. Risultato atteso: <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>. (Esegui prima le celle qui sopra, così <code>doc</code> esiste.)</div>"
+            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: ricerca con CSS e XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Esercizio:</strong> scrivi un metodo <code>addresses(tree)</code> che riceve un documento analizzato e restituisce in un array l'<code>href</code> di ogni link che contiene. <code>addresses(doc)</code> dà <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>; la verifica passa al tuo metodo anche un'altra pagina.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # l'href di ogni link di tree, in un array\nend\n\naddresses(doc)",
             "hints": [
-              "Esegui prima le celle qui sopra, così <code>doc</code> esiste; poi togli il <code>#</code> e sostituisci i puntini nel blocco: di ogni <code>link</code> ti serve l'attributo <code>href</code>, con le parentesi quadre."
+              "Nel metodo, cerca in <code>tree</code> come le celle qui sopra hanno cercato in <code>doc</code>: <code>css</code> trova i link, e <code>map</code> trasforma ogni link in ciò che ti serve."
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – ed esegui prima le celle dimostrative, così <code>doc</code> esiste.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code> dà tutti i link. Nel blocco di <code>map</code>, <code>link[\"href\"]</code> legge l'indirizzo di un link. Il metodo restituisce il suo ultimo valore, quindi non serve <code>return</code>.",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "La cella mostra %{shown}: sono i testi dei link. L'indirizzo è un attributo di ogni link: <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Il tuo metodo restituisce nodi dell'albero, non i loro indirizzi. Fai trasformare a <code>map</code> ogni link nel suo <code>href</code>, una stringa."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Il tuo metodo restituisce un solo indirizzo: <code>at_css</code> si ferma alla prima corrispondenza. <code>css</code> trova tutti i link."
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "Per <code>doc</code> è giusto. Ma la verifica passa al tuo metodo anche un'altra pagina, con link anche fuori da una lista, e si aspetta ogni <code>href</code> di quella pagina. Leggili da <code>tree</code>, con <code>tree.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       }
@@ -26944,7 +27374,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – der Vertrag unter jeder Ruby-Web-App</h2><p>Auf der einen Seite Puma, Falcon oder WEBrick, auf der anderen Sinatra, Roda, Hanami oder Rails – und jedes passt zu jedem. Das klappt, weil alle einen kleinen Vertrag einhalten: <strong>Rack</strong> (Christian Neukirchen, 2007, nach dem Vorbild von Pythons WSGI). Eine Web-App ist <em>jedes Objekt, das auf <code>call(env)</code> antwortet</em>. <code>env</code> ist ein Hash, der die Anfrage beschreibt; zurück kommt ein Array aus drei Dingen: der <strong>Status</strong> (200, 404, …), die <strong>Header</strong> (ein Hash) und der <strong>Body</strong> – etwas mit <code>each</code>, das Strings liefert, meistens ein Array.</p><p>Das kleinste Objekt mit einer <code>call</code>-Methode ist ein Lambda. Das hier ist also eine vollständige Web-App:</p>"
+            "html": "<h2>Rack – der Vertrag unter jeder Ruby-Web-App</h2><p>Ein Webserver wie Puma und ein Framework wie Sinatra oder Rails lassen sich beliebig kombinieren, weil beide einen kleinen Vertrag einhalten: <strong>Rack</strong>. Eine Web-App ist jedes Objekt, das auf <code>call(env)</code> antwortet und ein Array aus drei Teilen zurückgibt. Das kleinste Objekt mit einer Methode <code>call</code> ist ein Lambda. Führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -26952,41 +27382,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das ausgegebene Dreier-Array ist die ganze Antwort; der Mini-Browser macht daraus eine Seite. Rack 3 will Header-Namen kleingeschrieben (<code>content-type</code>), wie HTTP/2.</p><h3>Das env, Rack::Request und Rack::Response</h3><p>Ein Server liest die HTTP-Anfrage vom Netz und macht daraus den Hash <code>env</code>: <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (der Pfad), <code>QUERY_STRING</code> (was nach dem <code>?</code> steht), ein <code>HTTP_…</code>-Schlüssel pro Header der Anfrage und <code>rack.input</code> für den Inhalt eines Formulars. <code>Rack::MockRequest.env_for</code> baut so einen Hash ganz ohne Server – praktisch zum Ausprobieren und für Tests.</p><p>Strings aus einem Hash zu klauben wird schnell mühsam. <code>Rack::Request</code> verpackt das env (<code>path_info</code>, <code>get?</code>, <code>params</code> mit dem schon entschlüsselten Query-String), und <code>Rack::Response</code> sammelt Status, Header und Body und gibt mit <code>finish</code> das Dreier-Array zurück. Mit einem <code>case</code> auf den Pfad hast du schon einen Router:</p>"
+            "html": "<p>Das ausgegebene Array ist die ganze Antwort: der <strong>Status</strong> (200 heisst OK), die <strong>Header</strong>, ein Hash, dessen Namen Rack 3 kleingeschrieben haben will, und der <strong>Body</strong>, etwas mit <code>each</code>, das Strings liefert. Der Mini-Browser macht aus der Antwort eine Seite. Übers Netz geht dabei nichts: Er baut die Anfrage hier in der Seite und ruft <code>hallo.call</code> selbst auf.</p><p>Die Anfrage kommt als <code>env</code> an, ein Hash. <code>Rack::MockRequest.env_for</code> baut einen ohne Server, und <code>Rack::Request</code> liest ihn für dich:</p>"
           },
           {
             "t": "c",
-            "code": "# Was ein Server der App für http://localhost/hallo?name=Ada übergibt\nenv = Rack::MockRequest.env_for(\"/hallo?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |schluessel, wert|\n  puts \"#{schluessel} = #{wert.inspect}\"\nend\n\n# Rack::Request liest das env, Rack::Response baut das Dreier-Array\nbegruesser = ->(env) do\n  anfrage = Rack::Request.new(env)\n  antwort = Rack::Response.new\n  antwort[\"content-type\"] = \"text/html\"\n  case anfrage.path_info\n  when \"/\"\n    antwort.write \"<h1>Begrüsser</h1><a href='/hallo?name=Ada'>Ada begrüssen</a>\"\n  when \"/hallo\"\n    wer = Rack::Utils.escape_html(anfrage.params.fetch(\"name\", \"Fremde\"))\n    antwort.write \"<p>Hallo, #{wer}!</p><a href='/'>Zurück</a>\"\n  else\n    antwort.status = 404\n    antwort.write \"<p>Hier gibt es nichts.</p><a href='/'>Zurück</a>\"\n  end\n  antwort.finish\nend\n\np begruesser.call(env)\nshow_browser begruesser, \"/hallo?name=Ada\""
+            "code": "# Was ein Server der App für http://localhost/hallo?name=Ada übergibt\nenv = Rack::MockRequest.env_for(\"/hallo?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request liest das env für dich\nbegruesser = ->(env) do\n  anfrage = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(anfrage.params.fetch(\"name\", \"Fremde\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hallo, #{name}!</p>\"]]\nend\n\nshow_browser begruesser, \"/hallo?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Probier <code>/hallo?name=Chunky</code> und <code>/pizza</code> in der Adresszeile. <code>Rack::Utils.escape_html</code> sorgt dafür, dass ein Name wie <code>&lt;script&gt;</code> als Text ankommt und nicht als Code.</p><h3>Middleware: eine App um eine App</h3><p>Weil jede App dieselbe Form hat, kann man eine <em>um</em> eine andere legen. Eine <strong>Middleware</strong> bekommt die innere App in <code>initialize</code>, und ihr eigenes <code>call</code> reicht das env weiter, wartet auf das Dreier-Array und darf es auf dem Rückweg ändern – oder selbst antworten, ohne die innere App überhaupt zu fragen. So kommen Logging, Sessions, Kompression oder Schutz vor Angriffen zu jeder Rack-App, egal mit welchem Framework sie geschrieben ist. Zwei kleine:</p>"
+            "html": "<p><code>params</code> enthält, was nach dem <code>?</code> steht, schon entschlüsselt. <code>escape_html</code> macht aus einem Namen wie <code>&lt;b&gt;</code> harmlosen Text. Tipp <code>/hallo?name=Chunky</code> in die Adresszeile, dann <code>/hallo</code> ohne Namen.</p><h3>Middleware</h3><p>Jede App hat dieselbe Form, also kann eine um eine andere herum sitzen. Eine <strong>Middleware</strong> bekommt die innere App in <code>initialize</code>. Ihr eigenes <code>call</code> reicht die Anfrage weiter und darf die Antwort auf dem Rückweg ändern – diese hier schreibt eine Zeile ins Logbuch und fügt einen Header hinzu:</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware: misst, wie lange die innere App braucht\nclass Zeitmesser\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    start = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    dauer = Process.clock_gettime(Process::CLOCK_MONOTONIC) - start\n    headers[\"x-runtime\"] = format(\"%.6f\", dauer)\n    [status, headers, body]\n  end\nend\n\n# Middleware: schreibt jede Anfrage ins Logbuch\nclass Logbuch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# Eine Zwiebel: Logbuch aussen, Zeitmesser drin, begruesser im Kern\napp = Logbuch.new(Zeitmesser.new(begruesser))\nergebnis = Rack::MockRequest.new(app).get(\"/hallo?name=Ada\")\nputs ergebnis.status, ergebnis.headers[\"x-runtime\"], ergebnis.body\nergebnis = Rack::MockRequest.new(app).get(\"/pizza\")\nputs ergebnis.status"
+            "code": "# Middleware: umhüllt eine innere App\nclass Logbuch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # auf dem Rückweg: eine Zeile ins Logbuch, ein Header mehr\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-geloggt\" => \"ja\"), body]\n  end\nend\n\napp = Logbuch.new(begruesser)\nantwort = Rack::MockRequest.new(app).get(\"/hallo?name=Ada\")\np antwort.status, antwort.headers[\"x-geloggt\"], antwort.body"
           },
           {
             "t": "h",
-            "html": "<p>Die Anfrage geht durch die Schichten hinein wie durch eine Zwiebel, und die Antwort kommt denselben Weg wieder heraus: <code>Logbuch</code> sieht den Status erst, wenn <code>Zeitmesser</code> und <code>begruesser</code> fertig sind. <code>Rack::MockRequest</code> ruft die App auf wie ein Server und verpackt die Antwort in ein Objekt mit <code>status</code>, <code>headers</code> und <code>body</code>.</p><h3>Rack::Builder: use, run, map</h3><p>Verschachtelte <code>new</code>-Aufrufe werden schnell unleserlich. <code>Rack::Builder</code> sagt dasselbe mit drei Wörtern: <code>use</code> fügt eine Middleware hinzu (die erste ist die äusserste), <code>run</code> nennt die App im Kern, und <code>map</code> hängt eine weitere App unter einem Pfad-Präfix ein:</p>"
+            "html": "<p><code>Rack::MockRequest</code> ruft die App auf, wie ein Server es täte, und gibt die Antwort mit <code>status</code>, <code>headers</code> und <code>body</code> zurück. Ändere den Wert des Headers und führ die Zelle noch einmal aus.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> setzt eine Website zusammen: <code>use</code> fügt eine Middleware hinzu, <code>map</code> hängt eine App unter einen Pfad, <code>run</code> nennt die App für alles andere. Was erwartest du: Welchen <code>PATH_INFO</code> sieht die Laden-App bei <code>/laden/speck</code> – <code>/laden/speck</code> oder <code>/speck</code>?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder: dieselbe Zwiebel, als Liste geschrieben\nseite = Rack::Builder.app do\n  use Logbuch\n  use Zeitmesser\n\n  map \"/laden\" do\n    run ->(env) {\n      wo = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{wo}</p><a href='/'>Zurück</a>\"]]\n    }\n  end\n\n  run begruesser\nend\n\nputs Rack::MockRequest.new(seite).get(\"/laden/speck\").body\nshow_browser seite, \"/laden/speck\""
+            "code": "# Rack::Builder: eine Middleware, eine eingehängte App, die App für den Rest\nseite = Rack::Builder.app do\n  use Logbuch\n\n  map \"/laden\" do\n    run ->(env) {\n      wo = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [wo]]\n    }\n  end\n\n  run begruesser\nend\n\nputs Rack::MockRequest.new(seite).get(\"/laden/speck\").body\nshow_browser seite, \"/laden/speck\""
           },
           {
             "t": "h",
-            "html": "<p>Unter <code>map \"/laden\"</code> sieht die innere App nur den Rest des Pfads: Das Präfix wandert von <code>PATH_INFO</code> nach <code>SCRIPT_NAME</code>, so muss eine eingehängte App nicht wissen, wo sie hängt. Die Zeilen, die <code>Logbuch</code> ausgibt, zeigt der Mini-Browser unter der Seite.</p><h3>Sinatra, Roda und Rails sind Rack-Apps</h3><p>Die Frameworks der nächsten Lektionen sind genau das, mit viel Komfort obendrauf. Eine Sinatra-App (Lektion {{nr:sinatra}}) und eine Roda-App (Lektion {{nr:roda}}) sind Klassen mit einer Klassenmethode <code>call(env)</code>; bei Rails (Lektion {{nr:rails}}) ist es <code>Rails.application.call(env)</code>, hinter einem Stapel von rund 25 Middlewares (<code>bin/rails middleware</code> listet sie auf). Jede davon kann hinter <code>run</code> stehen, unter <code>map</code> hängen oder hinter deinem eigenen <code>use</code> sitzen. Und der Mini-Browser? Er ist ein winziger Rack-Server: Er baut aus der Adresszeile ein env, ruft <code>call</code> auf und zeichnet den Body.</p><div class='offweb'><strong>Auf deinem Rechner</strong> steht eine Rack-App in einer Datei namens <code>config.ru</code> – sie ist das Innere eines <code>Rack::Builder</code>-Blocks:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Mit <code>gem install rackup puma</code> und dann <code>rackup</code> in diesem Ordner läuft sie unter <code>localhost:9292</code>. Auch <code>puma</code> allein liest <code>config.ru</code> – wie jeder Rack-Server: eine Datei für alle.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack-Spezifikation</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Aufgabe:</strong> Mach die Middleware <code>Versalien</code> fertig: Sie soll jedes Stück des Bodys der inneren App in Grossbuchstaben verwandeln (<code>upcase</code>) und den Header <code>x-versalien</code> mit dem Wert <code>an</code> hinzufügen; Status und die übrigen Header bleiben, wie sie sind. Der Mini-Browser unten zeigt die schlichte App durch die Middleware.</div>"
+            "html": "<p><code>/speck</code>. <code>map</code> schiebt das Präfix von <code>PATH_INFO</code> nach <code>SCRIPT_NAME</code>; so muss eine eingehängte App nicht wissen, wo sie hängt. <code>Logbuch</code> sitzt ausserhalb von <code>map</code> und schreibt den ganzen Pfad auf, <code>/laden/speck</code>; im Mini-Browser stehen seine Zeilen unter der Seite.</p><p>Sinatra, Roda und Rails, die Frameworks der nächsten Lektionen, sind ebenfalls Rack-Apps: Jedes antwortet auf <code>call(env)</code>, also kann jedes nach <code>run</code> stehen oder hinter deinem eigenen <code>use</code>.</p><div class='offweb'><strong>Auf deinem Computer</strong> steht eine Rack-App meist in einer Datei namens <code>config.ru</code>, geschrieben wie das Innere eines <code>Rack::Builder</code>-Blocks:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hallo aus config.ru!\"]] }</code></pre><code>Rack::Runtime</code> ist eine Middleware, die Rack mitbringt; sie setzt den Header <code>x-runtime</code>. Nach <code>gem install rackup puma</code> liefert der Befehl <code>rackup</code> in diesem Ordner sie unter <code>localhost:9292</code> aus.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack-Spezifikation</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Aufgabe:</strong> Mach die Middleware <code>Versalien</code> fertig: Sie verwandelt jedes Stück des Bodys der inneren App in Grossbuchstaben (<code>upcase</code>) und fügt den Header <code>x-versalien</code> mit dem Wert <code>an</code> hinzu. Status und die übrigen Header bleiben, wie sie sind. Der Check steckt zwei andere Apps in <code>Versalien</code>, sie muss also für jede innere App funktionieren; der Mini-Browser unten zeigt eine dritte.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # Jedes Stück des Bodys in Grossbuchstaben, dazu der Header x-versalien: an\n    [status, headers, body]\n  end\nend\n\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\"",
             "hints": [
-              "Der Body ist etwas mit <code>each</code>: Fang mit einem leeren Array <code>gross = []</code> an und leg jedes <code>stueck.upcase</code> hinein – <code>gross</code> ist dann das dritte Element der Antwort."
+              "Bau einen neuen Body: ein Array mit jedem Stück von <code>body</code> in Grossbuchstaben – <code>each</code> oder <code>map</code> gehen die Stücke durch. Den Header fügst du so hinzu, wie <code>Logbuch</code> seinen eigenen hinzugefügt hat."
             ],
             "check": "->(innen, fehlt, gross = nil, weg = nil) { gross = RackPlayground.request(Versalien.new(innen), \"/\"); weg = RackPlayground.request(Versalien.new(fehlt), \"/nichts\"); gross[0] == 200 && gross[1][\"content-type\"] == \"text/plain\" && gross[1][\"x-versalien\"] == \"an\" && gross[2] == \"HALLO, RACK!\" && weg[0] == 404 && weg[2] == \"GIBT ES NICHT\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hallo, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"gibt es nicht\"]] })",
             "hint": "<code>gross = []</code>, dann <code>body.each { |stueck| gross &lt;&lt; stueck.upcase }</code> und als Antwort <code>[status, headers.merge(\"x-versalien\" =&gt; \"an\"), gross]</code>. Rack will noch, dass ein ersetzter Body <code>close</code> bekommt, falls er es kann: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    gross = []\n    body.each { |stueck| gross << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-versalien\" => \"an\"), gross]\n  end\nend\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    gross = []\n    body.each { |stueck| gross << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-versalien\" => \"an\"), gross]\n  end\nend\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\"",
+            "feedback": [
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Deine Middleware gibt den Body als einen einzigen String zurück. Rack will etwas mit <code>each</code>, das Strings liefert, etwa ein Array: Setz den String in eckige Klammern, <code>[…]</code>."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "Der Body kommt unverändert zurück. Bau ein neues Array mit <code>stueck.upcase</code> für jedes Stück und gib es als drittes Element zurück."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-versalien\"] != \"an\"",
+                "say": "Der Header <code>x-versalien</code> mit dem Wert <code>an</code> fehlt in der Antwort. Füg ihn hinzu, wie <code>Logbuch</code> seinen Header hinzugefügt hat; Rack 3 will Header-Namen als Strings in Kleinbuchstaben."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HALLO\")",
+                "say": "Im Body steht ein Text, den du selbst geschrieben hast. Die Middleware muss für jede innere App funktionieren: Verwandle in Grossbuchstaben, was <code>body</code> mitbringt."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "Die übrigen Header der inneren App gehen verloren, etwa <code>content-type</code>. Behalte sie und füg <code>x-versalien</code> hinzu, so wie <code>Logbuch</code> es mit <code>merge</code> gemacht hat."
+              }
+            ]
           }
         ]
       },
@@ -26996,7 +27448,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – the contract under every Ruby web app</h2><p>Puma, Falcon or WEBrick on one side, Sinatra, Roda, Hanami or Rails on the other – and any of them fits any other. That works because they all keep one small contract: <strong>Rack</strong> (Christian Neukirchen, 2007, after Python's WSGI). A web app is <em>any object that answers <code>call(env)</code></em>. <code>env</code> is a Hash describing the request; the answer is an Array of three things: the <strong>status</strong> (200, 404, …), the <strong>headers</strong> (a Hash) and the <strong>body</strong> – something with <code>each</code> that yields strings, usually an Array.</p><p>The smallest object with a <code>call</code> method is a lambda. So this is a complete web app:</p>"
+            "html": "<h2>Rack – the contract under every Ruby web app</h2><p>A web server such as Puma and a framework such as Sinatra or Rails can be combined freely because both keep one small contract: <strong>Rack</strong>. A web app is any object that answers <code>call(env)</code> and returns an Array of three things. The smallest object with a <code>call</code> method is a lambda. Run the cell:</p>"
           },
           {
             "t": "c",
@@ -27004,41 +27456,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The printed triple is the whole answer; the mini browser turns it into a page. Rack 3 wants header names in lower case (<code>content-type</code>), as HTTP/2 does.</p><h3>The env, Rack::Request and Rack::Response</h3><p>A server reads the HTTP request off the network and turns it into the <code>env</code> Hash: <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (the path), <code>QUERY_STRING</code> (what follows the <code>?</code>), one <code>HTTP_…</code> key per request header, and <code>rack.input</code> for the contents of a form. <code>Rack::MockRequest.env_for</code> builds such a Hash without any server – handy for trying things out and for tests.</p><p>Picking strings out of a Hash soon gets tedious. <code>Rack::Request</code> wraps the env (<code>path_info</code>, <code>get?</code>, <code>params</code> with the query string already decoded), and <code>Rack::Response</code> collects status, headers and body and hands back the triple with <code>finish</code>. With a <code>case</code> on the path you already have a router:</p>"
+            "html": "<p>The printed Array is the whole answer: the <strong>status</strong> (200 means OK), the <strong>headers</strong>, a Hash whose names Rack 3 wants in lower case, and the <strong>body</strong>, something with <code>each</code> that yields strings. The mini browser turns the answer into a page. Nothing goes over a network: it builds the request inside this page and calls <code>hello.call</code> itself.</p><p>The request arrives as <code>env</code>, a Hash. <code>Rack::MockRequest.env_for</code> builds one without a server, and <code>Rack::Request</code> reads it for you:</p>"
           },
           {
             "t": "c",
-            "code": "# What a server hands the app for http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Request reads the env, Rack::Response builds the triple\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# What a server hands the app for http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request reads the env for you\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Try <code>/hello?name=Chunky</code> and <code>/pizza</code> in the address bar. <code>Rack::Utils.escape_html</code> makes sure a name like <code>&lt;script&gt;</code> arrives as text, not as code.</p><h3>Middleware: an app around an app</h3><p>Because every app has the same shape, you can put one <em>around</em> another. A <strong>middleware</strong> gets the inner app in <code>initialize</code>, and its own <code>call</code> passes the env on, waits for the triple and may change it on the way back – or answer by itself without asking the inner app at all. That's how logging, sessions, compression or protection against attacks get into any Rack app, whatever framework it is written in. Two small ones:</p>"
+            "html": "<p><code>params</code> holds what follows the <code>?</code>, already decoded. <code>escape_html</code> turns a name like <code>&lt;b&gt;</code> into harmless text. Type <code>/hello?name=Chunky</code> into the address bar, then <code>/hello</code> without a name.</p><h3>Middleware</h3><p>Every app has the same shape, so one can sit around another. A <strong>middleware</strong> gets the inner app in <code>initialize</code>. Its own <code>call</code> passes the request on and may change the answer on the way back – this one writes a log line and adds a header:</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware: measures how long the inner app takes\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# Middleware: writes every request to the log\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# An onion: RequestLog outside, Stopwatch inside, greeter at the core\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# Middleware: wraps an inner app\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # on the way back: a log line and one more header\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>The request goes in through the layers like through an onion, and the answer comes back out the same way: <code>RequestLog</code> sees the status only once <code>Stopwatch</code> and <code>greeter</code> are done. <code>Rack::MockRequest</code> calls the app the way a server would and wraps the answer in an object with <code>status</code>, <code>headers</code> and <code>body</code>.</p><h3>Rack::Builder: use, run, map</h3><p>Nested <code>new</code> calls soon get hard to read. <code>Rack::Builder</code> says the same with three words: <code>use</code> adds a middleware (the first one is the outermost), <code>run</code> names the app at the core, and <code>map</code> mounts another app under a path prefix:</p>"
+            "html": "<p><code>Rack::MockRequest</code> calls the app the way a server would and hands back the answer with <code>status</code>, <code>headers</code> and <code>body</code>. Change the header's value and run the cell again.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> puts a site together: <code>use</code> adds a middleware, <code>map</code> mounts an app under a path, <code>run</code> names the app for everything else. What do you expect the shop app to see in <code>PATH_INFO</code> for <code>/shop/bacon</code>: <code>/shop/bacon</code>, or <code>/bacon</code>?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder: the same onion, written as a list\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder: a middleware, a mounted app, the app for the rest\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p>Under <code>map \"/shop\"</code> the inner app sees only the rest of the path: the prefix moves from <code>PATH_INFO</code> to <code>SCRIPT_NAME</code>, so a mounted app need not know where it is mounted. The lines <code>RequestLog</code> prints appear under the page in the mini browser.</p><h3>Sinatra, Roda and Rails are Rack apps</h3><p>The frameworks of the next lessons are exactly this, with a lot of comfort on top. In Rails (lesson {{nr:rails}}) the app is <code>Rails.application</code>, and its <code>call(env)</code> sits behind a stack of some 25 middlewares (<code>bin/rails middleware</code> lists them). A Sinatra app (lesson {{nr:sinatra}}) is a class with a class method <code>call(env)</code>, and so is a Roda app (lesson {{nr:roda}}). Each of them can stand after <code>run</code>, hang under <code>map</code> or sit behind your own <code>use</code>. And the mini browser? It is a tiny Rack server: it builds an env from the address bar, calls <code>call</code> and draws the body.</p><div class='offweb'><strong>On your machine</strong> a Rack app lives in a file named <code>config.ru</code> – the inside of a <code>Rack::Builder</code> block:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>After <code>gem install rackup puma</code>, <code>rackup</code> in that folder serves it at <code>localhost:9292</code>. <code>puma</code> alone reads <code>config.ru</code> too – as does every Rack server: one file for all of them.</div><div class='docs'><strong>Look it up:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack specification</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Task:</strong> Finish the middleware <code>Capitals</code>: it should turn every piece of the inner app's body into capital letters (<code>upcase</code>) and add the header <code>x-capitals</code> with the value <code>on</code>; the status and the other headers stay as they are. The mini browser below shows the plain app through the middleware.</div>"
+            "html": "<p><code>/bacon</code>. <code>map</code> moves the prefix from <code>PATH_INFO</code> to <code>SCRIPT_NAME</code>, so a mounted app need not know where it hangs. <code>RequestLog</code> sits outside the <code>map</code> and logs the whole path, <code>/shop/bacon</code>; in the mini browser its lines appear under the page.</p><p>Sinatra, Roda and Rails, the frameworks of the next lessons, are Rack apps too: each answers <code>call(env)</code>, so each can stand after <code>run</code> or behind your own <code>use</code>.</p><div class='offweb'><strong>On your computer</strong> a Rack app usually lives in a file named <code>config.ru</code>, written like the inside of a <code>Rack::Builder</code> block:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code> is a middleware that comes with Rack; it adds the header <code>x-runtime</code>. After <code>gem install rackup puma</code>, the command <code>rackup</code> in that folder serves it at <code>localhost:9292</code>.</div><div class='docs'><strong>Look it up:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack specification</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Task:</strong> Finish the middleware <code>Capitals</code>: it turns every piece of the inner app's body into capital letters (<code>upcase</code>) and adds the header <code>x-capitals</code> with the value <code>on</code>. Status and the other headers stay as they are. The check wraps two other apps in <code>Capitals</code>, so it has to work for any inner app; the mini browser below shows a third.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # upper-case every piece of the body, and add the header x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "The body is something with <code>each</code>: start with an empty Array <code>upper = []</code> and put each <code>part.upcase</code> into it – <code>upper</code> is then the third element of the answer."
+              "Build a new body: an Array with every piece of <code>body</code> in capitals – <code>each</code> or <code>map</code> can walk through the pieces. The header goes in the way <code>RequestLog</code> added its own."
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>, then <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, and as the answer <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack also wants a body you replace to get <code>close</code> if it has one: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Your middleware returns the body as one string. Rack wants something with <code>each</code> that yields strings, such as an Array: put the string in brackets, <code>[…]</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "The body comes back unchanged. Make a new Array with <code>part.upcase</code> for every piece and return it as the third element."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "The header <code>x-capitals</code> with the value <code>on</code> is missing from the answer. Add it the way <code>RequestLog</code> added its header; Rack 3 wants header names as strings in lower case."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "The body holds a text you wrote yourself. The middleware has to work for any inner app: turn into capitals what <code>body</code> brings."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "The inner app's other headers are lost, such as <code>content-type</code>. Keep them and add <code>x-capitals</code> to them, as <code>RequestLog</code> did with <code>merge</code>."
+              }
+            ]
           }
         ]
       },
@@ -27048,7 +27522,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack：RubyのあらゆるWebアプリの下にある約束</h2><p>片側にPuma、Falcon、WEBrick、もう片側にSinatra、Roda、Hanami、Rails。どれとどれを組み合わせても動きます。それは、みんなが小さな約束をひとつ守っているからです。それが<strong>Rack</strong>です（Christian Neukirchenが2007年に、PythonのWSGIを手本に作りました）。Webアプリとは<em><code>call(env)</code>に答えるオブジェクトなら何でもよい</em>のです。<code>env</code>はリクエストを表すハッシュで、答えは3つの要素の配列です。<strong>ステータス</strong>（200、404 …）、<strong>ヘッダー</strong>（ハッシュ）、そして<strong>ボディ</strong>（文字列を返す<code>each</code>を持つもの。たいていは配列）です。</p><p><code>call</code>メソッドを持ついちばん小さなオブジェクトはラムダです。ですから、これだけで立派なWebアプリです：</p>"
+            "html": "<h2>Rack：RubyのあらゆるWebアプリの下にある約束</h2><p>PumaのようなWebサーバーと、SinatraやRailsのようなフレームワークは、自由に組み合わせられます。どちらも<strong>Rack</strong>という小さな約束を守っているからです。Webアプリとは、<code>call(env)</code>に答えて、3つの要素からなる配列を返すオブジェクトのことです。<code>call</code>メソッドを持ついちばん小さなオブジェクトはラムダです。セルを実行してみましょう。</p>"
           },
           {
             "t": "c",
@@ -27056,41 +27530,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>表示された3つ組が答えのすべてで、ミニブラウザがそれをページにします。Rack 3では、HTTP/2と同じくヘッダー名を小文字で書きます（<code>content-type</code>）。</p><h3>env、Rack::Request、Rack::Response</h3><p>サーバーはネットワークからHTTPリクエストを読み、<code>env</code>ハッシュにします。<code>REQUEST_METHOD</code>（GET、POST …）、<code>PATH_INFO</code>（パス）、<code>QUERY_STRING</code>（<code>?</code>のあとの部分）、リクエストヘッダーごとの<code>HTTP_…</code>キー、フォームの中身を読む<code>rack.input</code>などです。<code>Rack::MockRequest.env_for</code>を使うと、サーバーなしでこのハッシュを作れます。試すときにもテストにも便利です。</p><p>ハッシュから文字列を拾い出すのはすぐに面倒になります。<code>Rack::Request</code>はenvを包んでくれます（<code>path_info</code>、<code>get?</code>、クエリ文字列をデコード済みの<code>params</code>）。<code>Rack::Response</code>はステータス、ヘッダー、ボディを集めて、<code>finish</code>で3つ組を返します。パスで<code>case</code>を書けば、もうルーターのできあがりです：</p>"
+            "html": "<p>表示された配列が答えのすべてです。<strong>ステータス</strong>（200は「OK」）、<strong>ヘッダー</strong>（ハッシュで、Rack 3では名前を小文字で書きます）、そして<strong>ボディ</strong>（<code>each</code>で文字列を渡してくれるもの）です。ミニブラウザはこの答えをページにして見せます。ネットワークは通りません。このページの中でリクエストを組み立て、<code>hello.call</code>を自分で呼んでいるのです。</p><p>リクエストは<code>env</code>というハッシュで届きます。<code>Rack::MockRequest.env_for</code>を使えばサーバーなしで作れて、<code>Rack::Request</code>が中身を読んでくれます。</p>"
           },
           {
             "t": "c",
-            "code": "# http://localhost/hello?name=Ada のときにサーバーがアプリに渡すもの\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Requestがenvを読み、Rack::Responseが3つ組を組み立てる\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# http://localhost/hello?name=Ada のとき、サーバーがアプリに渡すもの\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request が env を読んでくれる\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>アドレスバーで<code>/hello?name=Chunky</code>や<code>/pizza</code>も試してみましょう。<code>Rack::Utils.escape_html</code>のおかげで、<code>&lt;script&gt;</code>のような名前もコードではなく文字として届きます。</p><h3>ミドルウェア：アプリを包むアプリ</h3><p>どのアプリも同じ形をしているので、あるアプリを別のアプリで<em>包む</em>ことができます。<strong>ミドルウェア</strong>は<code>initialize</code>で内側のアプリを受け取り、自分の<code>call</code>でenvを渡して3つ組を待ち、帰り道でそれを変えることができます。内側のアプリに聞かずに自分で答えてもかまいません。ログ、セッション、圧縮、攻撃からの防御は、こうしてどのフレームワークで書かれたRackアプリにも加えられます。小さな例を2つ見てみましょう：</p>"
+            "html": "<p><code>params</code>には<code>?</code>のあとの部分が、デコードされた形で入っています。<code>escape_html</code>は、<code>&lt;b&gt;</code>のような名前を無害な文字に変えます。アドレスバーに<code>/hello?name=Chunky</code>と入力し、次に名前なしの<code>/hello</code>も試してみましょう。</p><h3>ミドルウェア</h3><p>どのアプリも同じ形なので、あるアプリを別のアプリで包めます。<strong>ミドルウェア</strong>は<code>initialize</code>で内側のアプリを受け取ります。自分の<code>call</code>でリクエストを内側へ渡し、戻ってきた答えを変えることもできます。次の例は、ログに1行書き、ヘッダーをひとつ加えます。</p>"
           },
           {
             "t": "c",
-            "code": "# ミドルウェア：内側のアプリにかかった時間を測る\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# ミドルウェア：リクエストを1件ずつログに書く\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# タマネギ：外側にRequestLog、その内側にStopwatch、芯にgreeter\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# ミドルウェア：内側のアプリを包む\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # 帰り道で：ログを1行、ヘッダーを1つ追加\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>リクエストはタマネギのように層を通って中へ入り、答えは同じ道を通って外へ出てきます。<code>RequestLog</code>がステータスを見るのは、<code>Stopwatch</code>と<code>greeter</code>が終わってからです。<code>Rack::MockRequest</code>はサーバーと同じようにアプリを呼び、答えを<code>status</code>、<code>headers</code>、<code>body</code>を持つオブジェクトに包みます。</p><h3>Rack::Builder：use、run、map</h3><p><code>new</code>を入れ子にするとすぐに読みにくくなります。<code>Rack::Builder</code>なら同じことを3つの言葉で書けます。<code>use</code>はミドルウェアを加え（最初のものがいちばん外側）、<code>run</code>は芯になるアプリを指定し、<code>map</code>は別のアプリをパスの前置きの下に取り付けます：</p>"
+            "html": "<p><code>Rack::MockRequest</code>はサーバーと同じようにアプリを呼び、<code>status</code>、<code>headers</code>、<code>body</code>を持つ答えを返します。ヘッダーの値を変えて、もう一度セルを実行してみましょう。</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code>はサイトを組み立てます。<code>use</code>でミドルウェアを加え、<code>map</code>でアプリをパスの下に取り付け、<code>run</code>でそれ以外のすべてに答えるアプリを決めます。<code>/shop/bacon</code>を開いたとき、shopのアプリに見える<code>PATH_INFO</code>は何だと思いますか？<code>/shop/bacon</code>でしょうか、それとも<code>/bacon</code>でしょうか？</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder：同じタマネギをリストとして書く\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder：ミドルウェア、取り付けたアプリ、残りを受け持つアプリ\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p><code>map \"/shop\"</code>の下では、内側のアプリにはパスの残りしか見えません。前置きは<code>PATH_INFO</code>から<code>SCRIPT_NAME</code>へ移るので、取り付けられたアプリは自分がどこにいるかを知らなくてよいのです。<code>RequestLog</code>が出力した行は、ミニブラウザのページの下に表示されます。</p><h3>Sinatra、Roda、RailsもRackアプリ</h3><p>次のレッスンのフレームワークは、まさにこれに便利な機能をたくさん重ねたものです。Rails（レッスン{{nr:rails}}）ではアプリは<code>Rails.application</code>で、その<code>call(env)</code>の前に25個ほどのミドルウェアが積み重なっています（<code>bin/rails middleware</code>で一覧できます）。Sinatraのアプリ（レッスン{{nr:sinatra}}）は、クラスメソッド<code>call(env)</code>を持つ、ごくふつうのクラスです。Rodaのアプリ（レッスン{{nr:roda}}）も同じです。どれも<code>run</code>のあとに置いたり、<code>map</code>の下に取り付けたり、自分の<code>use</code>の内側に入れたりできます。では、ミニブラウザは？これは小さなRackサーバーです。アドレスバーからenvを作り、<code>call</code>を呼び、ボディを描いているのです。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Rackアプリは<code>config.ru</code>というファイルに書きます。中身は<code>Rack::Builder</code>のブロックの内側と同じです：<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>gem install rackup puma</code>のあと、そのフォルダーで<code>rackup</code>を実行すると、<code>localhost:9292</code>で動きます。<code>puma</code>だけでも<code>config.ru</code>を読みます。どのRackサーバーも同じファイルを使えるのです。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rackの仕様（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder（英語）</a></div><div class='task'><strong>課題：</strong>ミドルウェア<code>Capitals</code>を完成させましょう。内側のアプリのボディの各部分を大文字にし（<code>upcase</code>）、値が<code>on</code>のヘッダー<code>x-capitals</code>を加えます。ステータスとほかのヘッダーはそのままです。下のミニブラウザには、このミドルウェアを通した元のアプリが表示されます。</div>"
+            "html": "<p>答えは<code>/bacon</code>です。<code>map</code>はパスの前の部分を<code>PATH_INFO</code>から<code>SCRIPT_NAME</code>へ移します。だから、取り付けられたアプリは自分がどこにあるかを知らなくてかまいません。<code>RequestLog</code>は<code>map</code>の外側にいるので、パス全体の<code>/shop/bacon</code>を記録します。ミニブラウザでは、その行がページの下に出ます。</p><p>次のレッスンで学ぶSinatra、Roda、RailsもRackアプリです。どれも<code>call(env)</code>に答えるので、<code>run</code>のあとに置くことも、自分で書いた<code>use</code>の内側に入れることもできます。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Rackアプリはふつう<code>config.ru</code>というファイルに書きます。書き方は<code>Rack::Builder</code>のブロックの中身と同じです：<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code>はRackに付いてくるミドルウェアで、ヘッダー<code>x-runtime</code>を加えます。<code>gem install rackup puma</code>のあと、そのフォルダーで<code>rackup</code>コマンドを実行すると、<code>localhost:9292</code>でアプリが動きます。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rackの仕様（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder（英語）</a></div><div class='task'><strong>課題：</strong>ミドルウェア<code>Capitals</code>を完成させましょう。内側のアプリのボディの各部分を大文字にし（<code>upcase</code>）、値が<code>on</code>のヘッダー<code>x-capitals</code>を加えます。ステータスとほかのヘッダーはそのままです。チェックでは別のアプリを2つ<code>Capitals</code>で包むので、どんな内側のアプリでも動くようにしてください。下のミニブラウザには3つ目のアプリが表示されます。</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # ボディの各部分を大文字にして、ヘッダー x-capitals: on を加える\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "ボディは<code>each</code>を持つものだよ。まず空の配列<code>upper = []</code>を用意して、<code>part.upcase</code>をひとつずつ入れていこう。その<code>upper</code>が答えの3番目になるんだ。"
+              "新しいボディを作ろう。<code>body</code>の各部分を大文字にした配列だよ。部分をひとつずつたどるには<code>each</code>か<code>map</code>が使えるね。ヘッダーは、<code>RequestLog</code>が自分のヘッダーを加えたのと同じやり方で足そう。"
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>のあと<code>body.each { |part| upper &lt;&lt; part.upcase }</code>、答えは<code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>だよ。取り替えたボディが<code>close</code>を持っていたら呼ぶのもRackのお約束：<code>body.close if body.respond_to?(:close)</code>。",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "ミドルウェアがボディを1つの文字列として返しているよ。Rackが欲しいのは、<code>each</code>で文字列を渡せるもの、たとえば配列なんだ。文字列を角かっこで囲もう：<code>[…]</code>。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "ボディが変わらないまま戻っているよ。各部分を<code>part.upcase</code>にした新しい配列を作って、答えの3番目にしよう。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "答えにヘッダー<code>x-capitals</code>（値は<code>on</code>）が入っていないよ。<code>RequestLog</code>がヘッダーを加えたのと同じように足そう。Rack 3では、ヘッダー名は小文字の文字列で書くんだ。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "ボディに自分で書いた文が入っているよ。ミドルウェアはどんな内側のアプリでも動かなきゃいけないから、<code>body</code>が持ってきたものを大文字にしよう。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "内側のアプリのほかのヘッダー（たとえば<code>content-type</code>）が消えているよ。それは残したまま、<code>RequestLog</code>が<code>merge</code>でやったように<code>x-capitals</code>を足そう。"
+              }
+            ]
           }
         ]
       },
@@ -27100,7 +27596,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – le contrat sous chaque application web Ruby</h2><p>D'un côté Puma, Falcon ou WEBrick, de l'autre Sinatra, Roda, Hanami ou Rails – et chacun va avec chacun. Cela marche parce que tous respectent un petit contrat : <strong>Rack</strong> (Christian Neukirchen, 2007, sur le modèle de WSGI en Python). Une application web, c'est <em>n'importe quel objet qui répond à <code>call(env)</code></em>. <code>env</code> est un Hash qui décrit la requête ; la réponse est un tableau de trois éléments : le <strong>statut</strong> (200, 404, …), les <strong>en-têtes</strong> (un Hash) et le <strong>body</strong> – quelque chose avec <code>each</code> qui fournit des chaînes, le plus souvent un tableau.</p><p>Le plus petit objet doté d'une méthode <code>call</code> est un lambda. Voici donc une application web complète :</p>"
+            "html": "<h2>Rack – le contrat sous chaque application web Ruby</h2><p>Un serveur web comme Puma et un framework comme Sinatra ou Rails se combinent librement, parce que tous deux respectent un petit contrat : <strong>Rack</strong>. Une application web, c'est n'importe quel objet qui répond à <code>call(env)</code> et renvoie un tableau de trois éléments. Le plus petit objet doté d'une méthode <code>call</code> est un lambda. Exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -27108,41 +27604,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le triplet affiché est toute la réponse ; le mini-navigateur en fait une page. Rack 3 veut des noms d'en-têtes en minuscules (<code>content-type</code>), comme HTTP/2.</p><h3>L'env, Rack::Request et Rack::Response</h3><p>Un serveur lit la requête HTTP sur le réseau et en fait le Hash <code>env</code> : <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (le chemin), <code>QUERY_STRING</code> (ce qui suit le <code>?</code>), une clé <code>HTTP_…</code> par en-tête de la requête et <code>rack.input</code> pour le contenu d'un formulaire. <code>Rack::MockRequest.env_for</code> construit un tel Hash sans aucun serveur – pratique pour essayer et pour les tests.</p><p>Extraire des chaînes d'un Hash devient vite fastidieux. <code>Rack::Request</code> enveloppe l'env (<code>path_info</code>, <code>get?</code>, <code>params</code> avec la query string déjà décodée), et <code>Rack::Response</code> rassemble statut, en-têtes et body et rend le triplet avec <code>finish</code>. Avec un <code>case</code> sur le chemin, vous avez déjà un routeur :</p>"
+            "html": "<p>Le tableau affiché est toute la réponse : le <strong>statut</strong> (200 veut dire OK), les <strong>en-têtes</strong>, un Hash dont Rack 3 veut les noms en minuscules, et le <strong>body</strong>, quelque chose avec <code>each</code> qui fournit des chaînes. Le mini-navigateur fait de cette réponse une page. Rien ne passe par le réseau : il construit la requête dans cette page et appelle lui-même <code>hello.call</code>.</p><p>La requête arrive sous la forme d'<code>env</code>, un Hash. <code>Rack::MockRequest.env_for</code> en construit un sans serveur, et <code>Rack::Request</code> le lit pour vous :</p>"
           },
           {
             "t": "c",
-            "code": "# Ce qu'un serveur passe à l'app pour http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Request lit l'env, Rack::Response construit le triplet\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# Ce qu'un serveur passe à l'app pour http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request lit l'env pour vous\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Essayez <code>/hello?name=Chunky</code> et <code>/pizza</code> dans la barre d'adresse. <code>Rack::Utils.escape_html</code> fait qu'un nom comme <code>&lt;script&gt;</code> arrive comme du texte et non comme du code.</p><h3>Middleware : une app autour d'une app</h3><p>Comme toutes les apps ont la même forme, on peut en placer une <em>autour</em> d'une autre. Un <strong>middleware</strong> reçoit l'app intérieure dans <code>initialize</code>, et son propre <code>call</code> transmet l'env, attend le triplet et peut le modifier au retour – ou répondre lui-même sans même interroger l'app intérieure. C'est ainsi que la journalisation, les sessions, la compression ou la protection contre les attaques s'ajoutent à n'importe quelle app Rack, quel que soit son framework. En voici deux petits :</p>"
+            "html": "<p><code>params</code> contient ce qui suit le <code>?</code>, déjà décodé. <code>escape_html</code> transforme un nom comme <code>&lt;b&gt;</code> en texte inoffensif. Tapez <code>/hello?name=Chunky</code> dans la barre d'adresse, puis <code>/hello</code> sans nom.</p><h3>Middleware</h3><p>Toutes les apps ont la même forme, on peut donc en placer une autour d'une autre. Un <strong>middleware</strong> reçoit l'app intérieure dans <code>initialize</code>. Son propre <code>call</code> transmet la requête et peut modifier la réponse au retour – celui-ci écrit une ligne dans le journal et ajoute un en-tête :</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware : mesure le temps que prend l'app intérieure\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# Middleware : note chaque requête dans le journal\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# Un oignon : RequestLog à l'extérieur, Stopwatch dedans, greeter au cœur\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# Middleware : enveloppe une app intérieure\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # au retour : une ligne de journal et un en-tête de plus\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>La requête entre à travers les couches comme dans un oignon, et la réponse ressort par le même chemin : <code>RequestLog</code> ne voit le statut qu'une fois <code>Stopwatch</code> et <code>greeter</code> terminés. <code>Rack::MockRequest</code> appelle l'app comme le ferait un serveur et emballe la réponse dans un objet avec <code>status</code>, <code>headers</code> et <code>body</code>.</p><h3>Rack::Builder : use, run, map</h3><p>Des appels <code>new</code> imbriqués deviennent vite illisibles. <code>Rack::Builder</code> dit la même chose en trois mots : <code>use</code> ajoute un middleware (le premier est le plus extérieur), <code>run</code> désigne l'app au cœur, et <code>map</code> monte une autre app sous un préfixe de chemin :</p>"
+            "html": "<p><code>Rack::MockRequest</code> appelle l'app comme le ferait un serveur et rend la réponse avec <code>status</code>, <code>headers</code> et <code>body</code>. Changez la valeur de l'en-tête et exécutez à nouveau la cellule.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> assemble un site : <code>use</code> ajoute un middleware, <code>map</code> monte une app sous un chemin, <code>run</code> désigne l'app pour tout le reste. À votre avis, que verra l'app de la boutique dans <code>PATH_INFO</code> pour <code>/shop/bacon</code> : <code>/shop/bacon</code>, ou <code>/bacon</code> ?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder : le même oignon, écrit comme une liste\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder : un middleware, une app montée, l'app pour le reste\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p>Sous <code>map \"/shop\"</code>, l'app intérieure ne voit que le reste du chemin : le préfixe passe de <code>PATH_INFO</code> à <code>SCRIPT_NAME</code>, si bien qu'une app montée n'a pas besoin de savoir où elle l'est. Les lignes qu'affiche <code>RequestLog</code> apparaissent sous la page du mini-navigateur.</p><h3>Sinatra, Roda et Rails sont des apps Rack</h3><p>Les frameworks des leçons suivantes sont exactement cela, avec beaucoup de confort en plus. Avec Rails (leçon {{nr:rails}}), l'app est <code>Rails.application</code>, et son <code>call(env)</code> se trouve derrière une pile d'environ 25 middlewares (<code>bin/rails middleware</code> les énumère). Une app Sinatra (leçon {{nr:sinatra}}) est une classe dotée d'une méthode de classe <code>call(env)</code>, tout comme une app Roda (leçon {{nr:roda}}). Chacune peut se placer après <code>run</code>, sous <code>map</code> ou derrière votre propre <code>use</code>. Et le mini-navigateur ? C'est un minuscule serveur Rack : il construit un env à partir de la barre d'adresse, appelle <code>call</code> et dessine le body.</p><div class='offweb'><strong>Sur votre machine</strong>, une app Rack vit dans un fichier nommé <code>config.ru</code> – l'intérieur d'un bloc <code>Rack::Builder</code> :<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Après <code>gem install rackup puma</code>, <code>rackup</code> dans ce dossier la sert sur <code>localhost:9292</code>. <code>puma</code> seul lit aussi <code>config.ru</code> – comme tout serveur Rack : un seul fichier pour tous.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Spécification Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Exercice :</strong> Terminez le middleware <code>Capitals</code> : il doit mettre en majuscules (<code>upcase</code>) chaque morceau du body de l'app intérieure et ajouter l'en-tête <code>x-capitals</code> avec la valeur <code>on</code> ; le statut et les autres en-têtes restent tels quels. Le mini-navigateur ci-dessous montre l'app d'origine à travers le middleware.</div>"
+            "html": "<p><code>/bacon</code>. <code>map</code> déplace le préfixe de <code>PATH_INFO</code> vers <code>SCRIPT_NAME</code> : une app montée n'a donc pas besoin de savoir où elle se trouve. <code>RequestLog</code> se tient hors du <code>map</code> et note le chemin entier, <code>/shop/bacon</code> ; dans le mini-navigateur, ses lignes apparaissent sous la page.</p><p>Sinatra, Roda et Rails, les frameworks des leçons suivantes, sont eux aussi des apps Rack : chacun répond à <code>call(env)</code>, chacun peut donc se placer après <code>run</code> ou derrière votre propre <code>use</code>.</p><div class='offweb'><strong>Sur votre ordinateur</strong>, une app Rack vit en général dans un fichier nommé <code>config.ru</code>, écrit comme l'intérieur d'un bloc <code>Rack::Builder</code> :<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code> est un middleware fourni avec Rack ; il ajoute l'en-tête <code>x-runtime</code>. Après <code>gem install rackup puma</code>, la commande <code>rackup</code> lancée dans ce dossier la sert sur <code>localhost:9292</code>.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Spécification Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Exercice :</strong> Terminez le middleware <code>Capitals</code> : il met en majuscules (<code>upcase</code>) chaque morceau du body de l'app intérieure et ajoute l'en-tête <code>x-capitals</code> avec la valeur <code>on</code>. Le statut et les autres en-têtes restent tels quels. La vérification enveloppe deux autres apps dans <code>Capitals</code> : il doit donc marcher pour n'importe quelle app intérieure ; le mini-navigateur ci-dessous en montre une troisième.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # mettez chaque morceau du body en majuscules et ajoutez l'en-tête x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "Le body est quelque chose qui a <code>each</code> : commencez par un tableau vide <code>upper = []</code> et mettez-y chaque <code>part.upcase</code> – <code>upper</code> devient alors le troisième élément de la réponse."
+              "Construisez un nouveau body : un tableau avec chaque morceau de <code>body</code> en majuscules – <code>each</code> ou <code>map</code> parcourent les morceaux. L'en-tête s'ajoute comme <code>RequestLog</code> a ajouté le sien."
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>, puis <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, et comme réponse <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack demande aussi qu'un body remplacé reçoive <code>close</code> s'il le connaît : <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Votre middleware renvoie le body comme une seule chaîne. Rack veut quelque chose avec <code>each</code> qui fournit des chaînes, par exemple un tableau : mettez la chaîne entre crochets, <code>[…]</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "Le body revient inchangé. Construisez un nouveau tableau avec <code>part.upcase</code> pour chaque morceau et renvoyez-le comme troisième élément."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "L'en-tête <code>x-capitals</code> avec la valeur <code>on</code> manque dans la réponse. Ajoutez-le comme <code>RequestLog</code> a ajouté le sien ; Rack 3 veut des noms d'en-têtes en chaînes et en minuscules."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "Le body contient un texte que vous avez écrit vous-même. Le middleware doit marcher pour n'importe quelle app intérieure : mettez en majuscules ce qu'apporte <code>body</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "Les autres en-têtes de l'app intérieure se perdent, par exemple <code>content-type</code>. Gardez-les et ajoutez-y <code>x-capitals</code>, comme <code>RequestLog</code> l'a fait avec <code>merge</code>."
+              }
+            ]
           }
         ]
       },
@@ -27152,7 +27670,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – il contratto sotto ogni app web Ruby</h2><p>Da una parte Puma, Falcon o WEBrick, dall'altra Sinatra, Roda, Hanami o Rails: e ognuno si abbina a ognuno. Funziona perché tutti rispettano un piccolo contratto: <strong>Rack</strong> (Christian Neukirchen, 2007, sul modello di WSGI di Python). Un'app web è <em>qualsiasi oggetto che risponda a <code>call(env)</code></em>. <code>env</code> è un Hash che descrive la richiesta; la risposta è un array di tre cose: lo <strong>status</strong> (200, 404, …), gli <strong>header</strong> (un Hash) e il <strong>body</strong>, qualcosa con <code>each</code> che fornisce stringhe, di solito un array.</p><p>L'oggetto più piccolo con un metodo <code>call</code> è una lambda. Quindi questa è un'app web completa:</p>"
+            "html": "<h2>Rack – il contratto sotto ogni app web Ruby</h2><p>Un server web come Puma e un framework come Sinatra o Rails si combinano liberamente, perché entrambi rispettano un piccolo contratto: <strong>Rack</strong>. Un'app web è qualsiasi oggetto che risponde a <code>call(env)</code> e restituisce un array di tre elementi. L'oggetto più piccolo con un metodo <code>call</code> è una lambda. Esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -27160,41 +27678,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La terna stampata è tutta la risposta; il mini browser la trasforma in una pagina. Rack 3 vuole i nomi degli header in minuscolo (<code>content-type</code>), come HTTP/2.</p><h3>L'env, Rack::Request e Rack::Response</h3><p>Un server legge la richiesta HTTP dalla rete e la trasforma nell'Hash <code>env</code>: <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (il percorso), <code>QUERY_STRING</code> (ciò che segue il <code>?</code>), una chiave <code>HTTP_…</code> per ogni header della richiesta e <code>rack.input</code> per il contenuto di un modulo. <code>Rack::MockRequest.env_for</code> costruisce un Hash così senza alcun server: comodo per provare e per i test.</p><p>Pescare stringhe da un Hash diventa presto noioso. <code>Rack::Request</code> avvolge l'env (<code>path_info</code>, <code>get?</code>, <code>params</code> con la query string già decodificata), e <code>Rack::Response</code> raccoglie status, header e body e restituisce la terna con <code>finish</code>. Con un <code>case</code> sul percorso hai già un router:</p>"
+            "html": "<p>L'array stampato è tutta la risposta: lo <strong>status</strong> (200 vuol dire OK), gli <strong>header</strong>, un Hash di cui Rack 3 vuole i nomi in minuscolo, e il <strong>body</strong>, qualcosa con <code>each</code> che fornisce stringhe. Il mini browser trasforma la risposta in una pagina. Non passa nulla dalla rete: costruisce la richiesta dentro questa pagina e chiama <code>hello.call</code> da sé.</p><p>La richiesta arriva come <code>env</code>, un Hash. <code>Rack::MockRequest.env_for</code> ne costruisce uno senza server, e <code>Rack::Request</code> lo legge per te:</p>"
           },
           {
             "t": "c",
-            "code": "# Ciò che un server passa all'app per http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Request legge l'env, Rack::Response costruisce la terna\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# Cosa passa un server all'app per http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request legge l'env per te\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Prova <code>/hello?name=Chunky</code> e <code>/pizza</code> nella barra degli indirizzi. <code>Rack::Utils.escape_html</code> fa sì che un nome come <code>&lt;script&gt;</code> arrivi come testo e non come codice.</p><h3>Middleware: un'app attorno a un'app</h3><p>Siccome ogni app ha la stessa forma, puoi metterne una <em>attorno</em> a un'altra. Un <strong>middleware</strong> riceve l'app interna in <code>initialize</code>, e il suo <code>call</code> passa avanti l'env, aspetta la terna e può modificarla al ritorno, oppure rispondere da solo senza nemmeno chiedere all'app interna. È così che logging, sessioni, compressione o protezione dagli attacchi si aggiungono a qualsiasi app Rack, con qualunque framework sia scritta. Eccone due piccoli:</p>"
+            "html": "<p><code>params</code> contiene ciò che segue il <code>?</code>, già decodificato. <code>escape_html</code> trasforma un nome come <code>&lt;b&gt;</code> in testo innocuo. Scrivi <code>/hello?name=Chunky</code> nella barra degli indirizzi, poi <code>/hello</code> senza nome.</p><h3>Middleware</h3><p>Ogni app ha la stessa forma, quindi una può stare attorno a un'altra. Un <strong>middleware</strong> riceve l'app interna in <code>initialize</code>. Il suo <code>call</code> passa avanti la richiesta e può cambiare la risposta al ritorno: questo scrive una riga nel log e aggiunge un header:</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware: misura quanto impiega l'app interna\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# Middleware: scrive ogni richiesta nel log\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# Una cipolla: RequestLog fuori, Stopwatch dentro, greeter al centro\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# Middleware: avvolge un'app interna\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # al ritorno: una riga di log e un header in più\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>La richiesta entra attraverso gli strati come in una cipolla e la risposta esce per la stessa strada: <code>RequestLog</code> vede lo status solo quando <code>Stopwatch</code> e <code>greeter</code> hanno finito. <code>Rack::MockRequest</code> chiama l'app come farebbe un server e impacchetta la risposta in un oggetto con <code>status</code>, <code>headers</code> e <code>body</code>.</p><h3>Rack::Builder: use, run, map</h3><p>Chiamate <code>new</code> annidate diventano presto illeggibili. <code>Rack::Builder</code> dice lo stesso con tre parole: <code>use</code> aggiunge un middleware (il primo è il più esterno), <code>run</code> indica l'app al centro e <code>map</code> monta un'altra app sotto un prefisso di percorso:</p>"
+            "html": "<p><code>Rack::MockRequest</code> chiama l'app come farebbe un server e restituisce la risposta con <code>status</code>, <code>headers</code> e <code>body</code>. Cambia il valore dell'header ed esegui di nuovo la cella.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> mette insieme un sito: <code>use</code> aggiunge un middleware, <code>map</code> monta un'app sotto un percorso, <code>run</code> indica l'app per tutto il resto. Secondo te, che cosa vedrà l'app del negozio in <code>PATH_INFO</code> per <code>/shop/bacon</code>: <code>/shop/bacon</code> o <code>/bacon</code>?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder: la stessa cipolla, scritta come elenco\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder: un middleware, un'app montata, l'app per il resto\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p>Sotto <code>map \"/shop\"</code> l'app interna vede solo il resto del percorso: il prefisso passa da <code>PATH_INFO</code> a <code>SCRIPT_NAME</code>, così un'app montata non deve sapere dove si trova. Le righe che stampa <code>RequestLog</code> compaiono sotto la pagina nel mini browser.</p><h3>Sinatra, Roda e Rails sono app Rack</h3><p>I framework delle prossime lezioni sono proprio questo, con molte comodità in più. In Rails (lezione {{nr:rails}}) l'app è <code>Rails.application</code>, e il suo <code>call(env)</code> sta dietro una pila di circa 25 middleware (<code>bin/rails middleware</code> li elenca). Un'app Sinatra (lezione {{nr:sinatra}}) è una classe con un metodo di classe <code>call(env)</code>, e così pure un'app Roda (lezione {{nr:roda}}). Ognuna può stare dopo <code>run</code>, sotto <code>map</code> o dietro il tuo <code>use</code>. E il mini browser? È un minuscolo server Rack: costruisce un env dalla barra degli indirizzi, chiama <code>call</code> e disegna il body.</p><div class='offweb'><strong>Sul tuo computer</strong> un'app Rack vive in un file chiamato <code>config.ru</code>, l'interno di un blocco <code>Rack::Builder</code>:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Dopo <code>gem install rackup puma</code>, <code>rackup</code> in quella cartella la serve su <code>localhost:9292</code>. Anche <code>puma</code> da solo legge <code>config.ru</code>, come ogni server Rack: un solo file per tutti.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Specifica di Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Esercizio:</strong> completa il middleware <code>Capitals</code>: deve trasformare in maiuscolo (<code>upcase</code>) ogni pezzo del body dell'app interna e aggiungere l'header <code>x-capitals</code> con il valore <code>on</code>; lo status e gli altri header restano come sono. Il mini browser qui sotto mostra l'app originale attraverso il middleware.</div>"
+            "html": "<p><code>/bacon</code>. <code>map</code> sposta il prefisso da <code>PATH_INFO</code> a <code>SCRIPT_NAME</code>, così un'app montata non deve sapere dove si trova. <code>RequestLog</code> sta fuori dal <code>map</code> e registra il percorso intero, <code>/shop/bacon</code>; nel mini browser le sue righe compaiono sotto la pagina.</p><p>Sinatra, Roda e Rails, i framework delle prossime lezioni, sono anch'essi app Rack: ognuno risponde a <code>call(env)</code>, quindi ognuno può stare dopo <code>run</code> o dietro il tuo <code>use</code>.</p><div class='offweb'><strong>Sul tuo computer</strong> un'app Rack di solito vive in un file chiamato <code>config.ru</code>, scritto come l'interno di un blocco <code>Rack::Builder</code>:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code> è un middleware che arriva con Rack; aggiunge l'header <code>x-runtime</code>. Dopo <code>gem install rackup puma</code>, il comando <code>rackup</code> in quella cartella la serve su <code>localhost:9292</code>.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Specifica di Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Esercizio:</strong> completa il middleware <code>Capitals</code>: trasforma in maiuscolo (<code>upcase</code>) ogni pezzo del body dell'app interna e aggiunge l'header <code>x-capitals</code> con il valore <code>on</code>. Lo status e gli altri header restano come sono. Il controllo avvolge altre due app in <code>Capitals</code>, quindi deve funzionare con qualsiasi app interna; il mini browser qui sotto ne mostra una terza.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # metti ogni pezzo del body in maiuscolo e aggiungi l'header x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "Il body è qualcosa con <code>each</code>: parti da un array vuoto <code>upper = []</code> e mettici dentro ogni <code>part.upcase</code>; <code>upper</code> diventa poi il terzo elemento della risposta."
+              "Costruisci un nuovo body: un array con ogni pezzo di <code>body</code> in maiuscolo; <code>each</code> o <code>map</code> scorrono i pezzi. L'header si aggiunge come <code>RequestLog</code> ha aggiunto il suo."
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>, poi <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, e come risposta <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack vuole anche che un body sostituito riceva <code>close</code>, se lo conosce: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Il tuo middleware restituisce il body come un'unica stringa. Rack vuole qualcosa con <code>each</code> che fornisca stringhe, per esempio un array: metti la stringa tra parentesi quadre, <code>[…]</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "Il body torna indietro invariato. Costruisci un nuovo array con <code>part.upcase</code> per ogni pezzo e restituiscilo come terzo elemento."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "Nella risposta manca l'header <code>x-capitals</code> con il valore <code>on</code>. Aggiungilo come <code>RequestLog</code> ha aggiunto il suo; Rack 3 vuole i nomi degli header come stringhe in minuscolo."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "Nel body c'è un testo che hai scritto tu. Il middleware deve funzionare con qualsiasi app interna: trasforma in maiuscolo ciò che porta <code>body</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "Gli altri header dell'app interna vanno persi, per esempio <code>content-type</code>. Tienili e aggiungi <code>x-capitals</code>, come ha fatto <code>RequestLog</code> con <code>merge</code>."
+              }
+            ]
           }
         ]
       }
@@ -27206,7 +27746,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Webseiten bauen – Request und Response</h2><p>Bisher lief dein Code einfach von oben nach unten. Ein <strong>Webserver</strong> arbeitet anders: Er wartet auf <em>Anfragen</em> (Requests) wie <code>GET /speisekarte</code> und schickt <em>Antworten</em> (Responses) zurück – meistens HTML. Welcher Code auf welchen Pfad reagiert, bestimmen <strong>Routen</strong>.</p><p><strong>Sinatra</strong> ist seit 2007 der Klassiker unter Rubys Web-Frameworks: Eine Route ist einfach ein Methodenaufruf mit Block. Führ die Zelle aus – darunter erscheint ein kleiner Browser:</p>"
+            "html": "<h2>Sinatra – eine Route pro Seite</h2><p>In der Rack-Lektion hat deine App die Anfrage selbst aus <code>env</code> gelesen. <strong>Sinatra</strong> nimmt dir das ab: Du schreibst für jeden Pfad eine <strong>Route</strong>, einen Methodenaufruf mit Block, und was der Block zurückgibt, wird die Seite. Die Klasse unten hat Routen für <code>/</code>, <code>/speisekarte</code> und <code>/hallo/:name</code>. Bevor du sie ausführst: Was zeigt der Mini-Browser wohl für <code>/pizza</code>, einen Pfad, den keine Route nennt?</p>"
           },
           {
             "t": "c",
@@ -27214,17 +27754,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Der Mini-Browser spricht direkt mit deiner App: Klick auf die Links, oder tipp einen Pfad in die Adressleiste – probier <code>/hallo/Kaz</code> oder auch <code>/pizza</code> (ergibt 404!).</p><p>So funktioniert es: <code>get \"/pfad\" do … end</code> registriert eine Route, der <strong>Rückgabewert des Blocks</strong> wird die Antwort. Teile mit Doppelpunkt wie <code>:name</code> sind Platzhalter und landen in <code>params</code>. Auf einem richtigen Server startest du so eine App mit <code>ruby app.rb</code> und besuchst <code>localhost:4567</code> – hier ruft der Mini-Browser die App direkt auf (beide sprechen <em>Rack</em>, Rubys Web-Standard).</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra-Einführung</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Aufgabe:</strong> Ergänze die Route <code>get \"/speck\"</code>, die <code>CHUNKY BACON!</code> zurückgibt. Der Mini-Browser unten zeigt <code>/speck</code> – im Moment noch ein 404.</div>"
+            "html": "<p>Zu <code>/pizza</code> passt keine Route, also antwortet Sinatra mit Status 404 und einer eigenen „nicht gefunden“-Seite. Klick die Links an, dann tipp <code>/pizza</code> und <code>/hallo/Kaz</code> in die Adresszeile.</p><p><code>get \"/speisekarte\" do … end</code> legt eine Route für GET-Anfragen an, die Art, die ein Browser schickt, wenn er eine Seite öffnet. Ein Teil mit Doppelpunkt wie <code>:name</code> ist ein <strong>Platzhalter</strong>: Bei <code>/hallo/Kaz</code> legt Sinatra <code>\"Kaz\"</code> in <code>params[:name]</code>. Ändere den Gruss und führ die Zelle noch einmal aus.</p><div class='offweb'><strong>Auf deinem Computer</strong> braucht Sinatra einen Server: <code>gem install sinatra rackup puma</code>. Mit <code>Imbiss.run!</code> als letzter Zeile der Datei liefert <code>ruby imbiss.rb</code> die App unter <code>localhost:4567</code> aus. Hier ruft der Mini-Browser die App direkt auf, wie in der Rack-Lektion.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra-Einführung</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Aufgabe:</strong> Füg <code>MeineSeite</code> die Route <code>get \"/angebot/:gericht\"</code> hinzu. Für <code>/angebot/Tee</code> steht auf der Seite <code>Heute gibt es Tee</code>, für <code>/angebot/Suppe</code> <code>Heute gibt es Suppe</code> – das Gericht kommt immer aus dem Pfad. Der Mini-Browser unten zeigt <code>/angebot/Tee</code>, vorerst ein 404.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n\n  # get \"/speck\" do\n  #   ...\n  # end\nend\n\nshow_browser MeineSeite, \"/speck\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n\n  # get \"/angebot/:gericht\" do\n  #   ...\n  # end\nend\n\nshow_browser MeineSeite, \"/angebot/Tee\"",
             "hints": [
-              "Entferne die <code>#</code> vor dem zweiten <code>get</code>-Block und schreib zwischen <code>do</code> und <code>end</code> nur den Text, den die Route zurückgeben soll – dann die Zelle neu ausführen."
+              "Die Route <code>/hallo/:name</code> des Imbisses ist dein Vorbild. Entferne die <code>#</code> und lass den Block einen String zurückgeben, in dem der Wert des Platzhalters steht."
             ],
-            "check": "s1, _ = mock_get(MeineSeite, \"/\"); s2, b2 = mock_get(MeineSeite, \"/speck\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Genau wie die anderen Routen: <code>get \"/speck\" do</code>, darunter <code>\"CHUNKY BACON!\"</code>, dann <code>end</code>. Danach die Zelle neu ausführen.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n  get \"/speck\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MeineSeite, \"/speck\""
+            "check": "->(tee, anderes) { tee[0] == 200 && tee[1].downcase.include?(\"heute gibt es tee\") && anderes[0] == 200 && anderes[1].downcase.include?(\"heute gibt es pfannkuchen\") }.(mock_get(MeineSeite, \"/angebot/Tee\"), mock_get(MeineSeite, \"/angebot/Pfannkuchen\"))",
+            "hint": "<code>params[:gericht]</code> enthält das Wort nach <code>/angebot/</code>. Setz es mit <code>#{}</code> in den Text: Die einzige Zeile im Block ist <code>\"Heute gibt es #{params[:gericht]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n\n  get \"/angebot/:gericht\" do\n    \"Heute gibt es #{params[:gericht]}\"\n  end\nend\n\nshow_browser MeineSeite, \"/angebot/Tee\"",
+            "feedback": [
+              {
+                "if": "mock_get(MeineSeite, \"/angebot/Tee\")[0] == 404",
+                "say": "<code>/angebot/Tee</code> ist noch ein 404: Keine Route passt dazu. Entferne die <code>#</code> und behalte den Doppelpunkt in <code>/angebot/:gericht</code> – er macht <code>:gericht</code> zum Platzhalter."
+              },
+              {
+                "if": "mock_get(MeineSeite, \"/angebot/Tee\") == [200, \"\"]",
+                "say": "Die Seite für <code>/angebot/Tee</code> ist leer. <code>puts</code> schreibt ins Logbuch unter dem Mini-Browser; die Seite ist, was der Block zurückgibt. Mach den String zur letzten Zeile des Blocks, ohne <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":gericht\") || page.include?('#{') }.(mock_get(MeineSeite, \"/angebot/Tee\")[1])",
+                "say": "Die Seite zeigt den Namen des Platzhalters statt seines Werts. Ruby setzt einen Wert nur innerhalb von <code>#{}</code> in einen String ein, und nur zwischen doppelten Anführungszeichen."
+              },
+              {
+                "if": "->(tee, anderes) { tee[0] == 200 && tee[1].downcase.include?(\"heute gibt es\") && !anderes[1].downcase.include?(\"heute gibt es pfannkuchen\") }.(mock_get(MeineSeite, \"/angebot/Tee\"), mock_get(MeineSeite, \"/angebot/Pfannkuchen\"))",
+                "say": "Deine Seite ändert sich nicht mit dem Pfad: Für <code>/angebot/Pfannkuchen</code> steht dort nicht <code>Heute gibt es Pfannkuchen</code>. Nimm das Gericht aus dem Pfad: Mit dem Platzhalter in <code>get \"/angebot/:gericht\"</code> enthält <code>params[:gericht]</code> das Wort nach <code>/angebot/</code>."
+              }
+            ]
           }
         ]
       },
@@ -27234,7 +27792,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Building websites – request and response</h2><p>So far your code simply ran top to bottom. A <strong>web server</strong> works differently: it waits for <em>requests</em> like <code>GET /menu</code> and sends back <em>responses</em> – usually HTML. Which code answers which path is decided by <strong>routes</strong>.</p><p><strong>Sinatra</strong> has been the classic among Ruby's web frameworks since 2007: a route is just a method call with a block. Run the cell – a little browser appears below it:</p>"
+            "html": "<h2>Sinatra – a route for every page</h2><p>In the Rack lesson your app read the request out of <code>env</code> itself. <strong>Sinatra</strong> does that part for you: you write a <strong>route</strong> for each path, a method call with a block, and what the block returns becomes the page. The class below has routes for <code>/</code>, <code>/menu</code> and <code>/hello/:name</code>. Before you run it: what will the mini browser show for <code>/pizza</code>, a path no route names?</p>"
           },
           {
             "t": "c",
@@ -27242,17 +27800,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The mini browser talks directly to your app: click the links, or type a path into the address bar – try <code>/hello/Kaz</code> or even <code>/pizza</code> (a 404!).</p><p>How it works: <code>get \"/path\" do … end</code> registers a route, and the <strong>block's return value</strong> becomes the response. Parts with a colon like <code>:name</code> are placeholders and end up in <code>params</code>. On a real server you'd start such an app with <code>ruby app.rb</code> and visit <code>localhost:4567</code> – here the mini browser calls the app directly (both speak <em>Rack</em>, Ruby's web standard).</p><div class='docs'><strong>Look it up:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra intro</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Task:</strong> Add the route <code>get \"/bacon\"</code> returning <code>CHUNKY BACON!</code>. The mini browser below shows <code>/bacon</code> – a 404 for now.</div>"
+            "html": "<p>For <code>/pizza</code> no route matches, so Sinatra answers with status 404 and a \"not found\" page of its own. Click the links, then type <code>/pizza</code> and <code>/hello/Kaz</code> into the address bar.</p><p><code>get \"/menu\" do … end</code> registers a route for GET requests, the kind a browser sends when it opens a page. A part with a colon, like <code>:name</code>, is a <strong>placeholder</strong>: for <code>/hello/Kaz</code> Sinatra puts <code>\"Kaz\"</code> into <code>params[:name]</code>. Change the greeting and run the cell again.</p><div class='offweb'><strong>On your computer</strong> Sinatra needs a server: <code>gem install sinatra rackup puma</code>. With <code>Diner.run!</code> as the last line of the file, <code>ruby diner.rb</code> serves the app at <code>localhost:4567</code>. Here the mini browser calls the app directly, as in the Rack lesson.</div><div class='docs'><strong>Look it up:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra intro</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Task:</strong> Add the route <code>get \"/special/:dish\"</code> to <code>MySite</code>. For <code>/special/tea</code> the page says <code>Today we serve tea</code>, for <code>/special/soup</code> it says <code>Today we serve soup</code> – the dish always comes from the path. The mini browser below shows <code>/special/tea</code>, a 404 for now.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "Remove the <code>#</code> from the second <code>get</code> block and put just the text the route should return between <code>do</code> and <code>end</code> – then run the cell again."
+              "The diner's route <code>/hello/:name</code> is your model. Remove the <code>#</code> signs and let the block return a string with the placeholder's value in it."
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Just like the other routes: <code>get \"/bacon\" do</code>, below it <code>\"CHUNKY BACON!\"</code>, then <code>end</code>. Then run the cell again.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code> holds the word after <code>/special/</code>. Put it into the text with <code>#{}</code>: the block's only line is <code>\"Today we serve #{params[:dish]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code> is still a 404: no route matches it yet. Remove the <code>#</code> signs, and keep the colon in <code>/special/:dish</code> – it makes <code>:dish</code> a placeholder."
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "The page for <code>/special/tea</code> is empty. <code>puts</code> writes into the log under the mini browser; the page is what the block returns. Make the string the block's last line, without <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "The page shows the placeholder's name instead of its value. Ruby fills a value into a string only inside <code>#{}</code>, and only between double quotes."
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "Your page does not change with the path: for <code>/special/pancakes</code> it does not say <code>Today we serve pancakes</code>. Take the dish from the path: with the placeholder in <code>get \"/special/:dish\"</code>, <code>params[:dish]</code> holds the word after <code>/special/</code>."
+              }
+            ]
           }
         ]
       },
@@ -27262,7 +27838,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Webサイトを作る：リクエストとレスポンス</h2><p>これまでのコードは、上から下へ順番に実行されるだけでした。<strong>Webサーバー</strong>の動き方は違います。<code>GET /menu</code>のような<em>リクエスト</em>が来るのを待ち、<em>レスポンス</em>を返します。レスポンスの中身は、たいていHTMLです。どのパスにどのコードが応えるかは、<strong>ルート</strong>で決めます。</p><p><strong>Sinatra</strong>は2007年から使われ続けている、RubyのWebフレームワークの定番です。ルートといっても、ブロック付きのメソッド呼び出しにすぎません。セルを実行してみてください。下に小さなブラウザが現れます。</p>"
+            "html": "<h2>Sinatra：ページごとにルートを1つ</h2><p>Rackのレッスンでは、アプリが<code>env</code>からリクエストを自分で読み取りました。<strong>Sinatra</strong>はそこを引き受けてくれます。パスごとに<strong>ルート</strong>を1つ書きます。ルートはブロック付きのメソッド呼び出しで、ブロックが返したものがページになります。下のクラスには<code>/</code>、<code>/menu</code>、<code>/hello/:name</code>のルートがあります。実行する前に考えてみましょう。どのルートにもないパス<code>/pizza</code>を開くと、ミニブラウザには何が出るでしょうか？</p>"
           },
           {
             "t": "c",
@@ -27270,17 +27846,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>このミニブラウザは、あなたのアプリと直接やりとりします。リンクをクリックしたり、アドレスバーにパスを入力したりしてみましょう。<code>/hello/Kaz</code>や、あえて<code>/pizza</code>（404になります！）も試してみてください。</p><p>しくみはこうです。<code>get \"/path\" do … end</code>でルートを登録すると、<strong>ブロックの戻り値</strong>がレスポンスになります。<code>:name</code>のようにコロンで始まる部分はプレースホルダーで、実際の値は<code>params</code>に入ります。本物のサーバーなら、このアプリは<code>ruby app.rb</code>で起動して、ブラウザで<code>localhost:4567</code>を開きます。ここでは、ミニブラウザがアプリを直接呼び出しています（ミニブラウザもアプリも、RubyのWeb標準である<em>Rack</em>に従っているからです）。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra入門（英語）</a>・<a href='https://github.com/rack/rack' target='_blank'>Rack（英語）</a></div><div class='task'><strong>課題：</strong><code>CHUNKY BACON!</code>を返すルート<code>get \"/bacon\"</code>を追加しましょう。下のミニブラウザは<code>/bacon</code>を表示していますが、今はまだ404です。</div>"
+            "html": "<p><code>/pizza</code>に合うルートはないので、Sinatraはステータス404と、自前の「見つかりません」ページを返します。リンクをクリックしてから、アドレスバーに<code>/pizza</code>と<code>/hello/Kaz</code>を入力してみましょう。</p><p><code>get \"/menu\" do … end</code>は、GETリクエスト（ブラウザがページを開くときに送る種類のリクエスト）のためのルートを登録します。<code>:name</code>のようにコロンの付いた部分は<strong>プレースホルダー</strong>です。<code>/hello/Kaz</code>なら、Sinatraは<code>\"Kaz\"</code>を<code>params[:name]</code>に入れます。あいさつの文を変えて、もう一度セルを実行してみましょう。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Sinatraを動かすのにサーバーが要ります：<code>gem install sinatra rackup puma</code>。ファイルの最後の行に<code>Diner.run!</code>と書けば、<code>ruby diner.rb</code>で<code>localhost:4567</code>にアプリが立ち上がります。ここでは、Rackのレッスンと同じように、ミニブラウザがアプリを直接呼び出しています。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra入門（英語）</a>・<a href='https://github.com/rack/rack' target='_blank'>Rack（英語）</a></div><div class='task'><strong>課題：</strong><code>MySite</code>にルート<code>get \"/special/:dish\"</code>を加えましょう。<code>/special/tea</code>ならページに<code>Today we serve tea</code>、<code>/special/soup</code>なら<code>Today we serve soup</code>と出ます。料理の名前はいつもパスから取ります。下のミニブラウザは<code>/special/tea</code>を表示していて、今はまだ404です。</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "2つ目の<code>get</code>ブロックの<code>#</code>を消して、<code>do</code>と<code>end</code>のあいだにルートが返す文だけを書いてみて。書けたらセルをもう一度実行だよ。"
+              "お店のルート<code>/hello/:name</code>がお手本だよ。<code>#</code>を消して、プレースホルダーの値が入った文字列をブロックから返そう。"
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "ほかのルートと同じだよ。<code>get \"/bacon\" do</code>と書いて、その下に<code>\"CHUNKY BACON!\"</code>、最後に<code>end</code>。書けたら、もう一度セルを実行してね。",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code>には<code>/special/</code>のあとの言葉が入っているよ。<code>#{}</code>で文の中に入れよう。ブロックの中身は<code>\"Today we serve #{params[:dish]}\"</code>の1行だけ。",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code>はまだ404だよ。合うルートがまだないんだ。<code>#</code>を消して、<code>/special/:dish</code>のコロンは残そう。コロンがあるから<code>:dish</code>がプレースホルダーになるんだよ。"
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "<code>/special/tea</code>のページが空っぽだよ。<code>puts</code>はミニブラウザの下のログに書くだけで、ページになるのはブロックが返すものなんだ。<code>puts</code>を付けずに、文字列をブロックの最後の行にしよう。"
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "ページにプレースホルダーの値ではなく、名前が出ているよ。Rubyが文字列に値を埋め込むのは<code>#{}</code>の中だけ、それもダブルクォートで囲んだときだけなんだ。"
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "ページがパスによって変わっていないよ。<code>/special/pancakes</code>でも<code>Today we serve pancakes</code>と出ないんだ。料理の名前はパスから取ろう。<code>get \"/special/:dish\"</code>のようにプレースホルダーを書けば、<code>params[:dish]</code>に<code>/special/</code>のあとの言葉が入るよ。"
+              }
+            ]
           }
         ]
       },
@@ -27290,7 +27884,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Créer des sites web – requête et réponse</h2><p>Jusqu'ici, votre code s'exécutait simplement de haut en bas. Un <strong>serveur web</strong> fonctionne autrement : il attend des <em>requêtes</em> comme <code>GET /menu</code> et renvoie des <em>réponses</em> – généralement du HTML. Ce sont les <strong>routes</strong> qui décident quel code répond à quel chemin.</p><p><strong>Sinatra</strong> est le classique parmi les frameworks web Ruby depuis 2007 : une route n'est qu'un appel de méthode avec un bloc. Exécutez la cellule – un petit navigateur apparaît en dessous :</p>"
+            "html": "<h2>Sinatra – une route par page</h2><p>Dans la leçon sur Rack, votre app lisait elle-même la requête dans <code>env</code>. <strong>Sinatra</strong> s'en charge pour vous : vous écrivez une <strong>route</strong> par chemin, un appel de méthode avec un bloc, et ce que le bloc renvoie devient la page. La classe ci-dessous a des routes pour <code>/</code>, <code>/menu</code> et <code>/hello/:name</code>. Avant de l'exécuter : qu'affichera le mini-navigateur pour <code>/pizza</code>, un chemin qu'aucune route ne nomme ?</p>"
           },
           {
             "t": "c",
@@ -27298,17 +27892,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le mini-navigateur parle directement à votre application : cliquez sur les liens, ou tapez un chemin dans la barre d'adresse – essayez <code>/hello/Kaz</code> ou même <code>/pizza</code> (une erreur 404 !).</p><p>Comment ça marche : <code>get \"/path\" do … end</code> enregistre une route, et la <strong>valeur de retour du bloc</strong> devient la réponse. Les parties précédées de deux-points comme <code>:name</code> sont des paramètres et se retrouvent dans <code>params</code>. Sur un vrai serveur, vous lanceriez une telle application avec <code>ruby app.rb</code> et ouvririez <code>localhost:4567</code> – ici, le mini-navigateur appelle directement l'application (les deux parlent <em>Rack</em>, le standard web de Ruby).</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduction à Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Exercice :</strong> Ajoutez la route <code>get \"/bacon\"</code> qui renvoie <code>CHUNKY BACON!</code>. Le mini-navigateur ci-dessous affiche <code>/bacon</code> – pour l'instant une erreur 404.</div>"
+            "html": "<p>Pour <code>/pizza</code>, aucune route ne correspond : Sinatra répond avec le statut 404 et sa propre page « introuvable ». Cliquez sur les liens, puis tapez <code>/pizza</code> et <code>/hello/Kaz</code> dans la barre d'adresse.</p><p><code>get \"/menu\" do … end</code> enregistre une route pour les requêtes GET, celles qu'envoie un navigateur quand il ouvre une page. Une partie précédée de deux-points, comme <code>:name</code>, est un <strong>paramètre de chemin</strong> : pour <code>/hello/Kaz</code>, Sinatra met <code>\"Kaz\"</code> dans <code>params[:name]</code>. Modifiez la salutation et exécutez à nouveau la cellule.</p><div class='offweb'><strong>Sur votre ordinateur</strong>, Sinatra a besoin d'un serveur : <code>gem install sinatra rackup puma</code>. Avec <code>Diner.run!</code> en dernière ligne du fichier, <code>ruby diner.rb</code> sert l'app sur <code>localhost:4567</code>. Ici, le mini-navigateur appelle l'app directement, comme dans la leçon sur Rack.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduction à Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Exercice :</strong> Ajoutez à <code>MySite</code> la route <code>get \"/special/:dish\"</code>. Pour <code>/special/tea</code>, la page affiche <code>Today we serve tea</code>, pour <code>/special/soup</code> <code>Today we serve soup</code> – le plat vient toujours du chemin. Le mini-navigateur ci-dessous montre <code>/special/tea</code>, pour l'instant une erreur 404.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "Retirez le <code>#</code> du second bloc <code>get</code> et placez entre <code>do</code> et <code>end</code> uniquement le texte que la route doit renvoyer – puis exécutez à nouveau la cellule."
+              "La route <code>/hello/:name</code> du diner vous sert de modèle. Retirez les <code>#</code> et faites renvoyer au bloc une chaîne qui contient la valeur du paramètre."
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Exactement comme les autres routes : <code>get \"/bacon\" do</code>, en dessous <code>\"CHUNKY BACON!\"</code>, puis <code>end</code>. Exécutez ensuite la cellule à nouveau.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code> contient le mot qui suit <code>/special/</code>. Insérez-le dans le texte avec <code>#{}</code> : la seule ligne du bloc est <code>\"Today we serve #{params[:dish]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code> donne encore une 404 : aucune route ne correspond. Retirez les <code>#</code> et gardez les deux-points dans <code>/special/:dish</code> – ce sont eux qui font de <code>:dish</code> un paramètre."
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "La page de <code>/special/tea</code> est vide. <code>puts</code> écrit dans le journal sous le mini-navigateur ; la page, c'est ce que le bloc renvoie. Faites de la chaîne la dernière ligne du bloc, sans <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "La page affiche le nom du paramètre au lieu de sa valeur. Ruby n'insère une valeur dans une chaîne qu'à l'intérieur de <code>#{}</code>, et seulement entre guillemets doubles."
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "Votre page ne change pas avec le chemin : pour <code>/special/pancakes</code>, elle n'affiche pas <code>Today we serve pancakes</code>. Prenez le plat dans le chemin : avec le paramètre de chemin de <code>get \"/special/:dish\"</code>, <code>params[:dish]</code> contient le mot qui suit <code>/special/</code>."
+              }
+            ]
           }
         ]
       },
@@ -27318,7 +27930,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Costruire siti web – richiesta e risposta</h2><p>Finora il tuo codice veniva semplicemente eseguito dall'alto verso il basso. Un <strong>server web</strong> funziona in modo diverso: aspetta <em>richieste</em> come <code>GET /menu</code> e restituisce <em>risposte</em>, di solito HTML. Quale codice risponde a quale percorso lo decidono le <strong>route</strong>.</p><p><strong>Sinatra</strong> è dal 2007 il classico tra i framework web per Ruby: una route è semplicemente una chiamata di metodo con un blocco. Esegui la cella: sotto comparirà un piccolo browser.</p>"
+            "html": "<h2>Sinatra – una route per ogni pagina</h2><p>Nella lezione su Rack la tua app leggeva da sé la richiesta in <code>env</code>. <strong>Sinatra</strong> lo fa per te: scrivi una <strong>route</strong> per ogni percorso, una chiamata di metodo con un blocco, e ciò che il blocco restituisce diventa la pagina. La classe qui sotto ha route per <code>/</code>, <code>/menu</code> e <code>/hello/:name</code>. Prima di eseguirla: che cosa mostrerà il mini browser per <code>/pizza</code>, un percorso che nessuna route nomina?</p>"
           },
           {
             "t": "c",
@@ -27326,17 +27938,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il mini browser parla direttamente con la tua app: clicca sui link oppure scrivi un percorso nella barra degli indirizzi; prova <code>/hello/Kaz</code> o perfino <code>/pizza</code> (un 404!).</p><p>Come funziona: <code>get \"/path\" do … end</code> registra una route, e il <strong>valore di ritorno del blocco</strong> diventa la risposta. Le parti con i due punti come <code>:name</code> sono segnaposto e finiscono in <code>params</code>. Su un server vero avvieresti un'app del genere con <code>ruby app.rb</code> e apriresti <code>localhost:4567</code>; qui il mini browser chiama l'app direttamente (entrambi parlano <em>Rack</em>, lo standard web di Ruby).</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduzione a Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Esercizio:</strong> aggiungi la route <code>get \"/bacon\"</code> che restituisce <code>CHUNKY BACON!</code>. Il mini browser qui sotto mostra <code>/bacon</code>: per ora un 404.</div>"
+            "html": "<p>Per <code>/pizza</code> nessuna route corrisponde, quindi Sinatra risponde con lo status 404 e una sua pagina «non trovato». Clicca sui link, poi scrivi <code>/pizza</code> e <code>/hello/Kaz</code> nella barra degli indirizzi.</p><p><code>get \"/menu\" do … end</code> registra una route per le richieste GET, quelle che un browser manda quando apre una pagina. Una parte con i due punti, come <code>:name</code>, è un <strong>segnaposto</strong>: per <code>/hello/Kaz</code> Sinatra mette <code>\"Kaz\"</code> in <code>params[:name]</code>. Cambia il saluto ed esegui di nuovo la cella.</p><div class='offweb'><strong>Sul tuo computer</strong> Sinatra ha bisogno di un server: <code>gem install sinatra rackup puma</code>. Con <code>Diner.run!</code> come ultima riga del file, <code>ruby diner.rb</code> serve l'app su <code>localhost:4567</code>. Qui il mini browser chiama l'app direttamente, come nella lezione su Rack.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduzione a Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Esercizio:</strong> aggiungi a <code>MySite</code> la route <code>get \"/special/:dish\"</code>. Per <code>/special/tea</code> la pagina dice <code>Today we serve tea</code>, per <code>/special/soup</code> <code>Today we serve soup</code>: il piatto viene sempre dal percorso. Il mini browser qui sotto mostra <code>/special/tea</code>, per ora un 404.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "Togli il <code>#</code> dal secondo blocco <code>get</code> e metti tra <code>do</code> ed <code>end</code> solo il testo che la route deve restituire, poi esegui di nuovo la cella."
+              "La route <code>/hello/:name</code> del diner è il tuo modello. Togli i <code>#</code> e fai restituire al blocco una stringa con dentro il valore del segnaposto."
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Proprio come le altre route: <code>get \"/bacon\" do</code>, sotto <code>\"CHUNKY BACON!\"</code>, poi <code>end</code>. Quindi esegui di nuovo la cella.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code> contiene la parola dopo <code>/special/</code>. Inseriscila nel testo con <code>#{}</code>: l'unica riga del blocco è <code>\"Today we serve #{params[:dish]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code> è ancora un 404: nessuna route corrisponde. Togli i <code>#</code> e tieni i due punti in <code>/special/:dish</code>: sono loro a fare di <code>:dish</code> un segnaposto."
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "La pagina di <code>/special/tea</code> è vuota. <code>puts</code> scrive nel log sotto il mini browser; la pagina è ciò che il blocco restituisce. Fai della stringa l'ultima riga del blocco, senza <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "La pagina mostra il nome del segnaposto invece del suo valore. Ruby inserisce un valore in una stringa solo dentro <code>#{}</code>, e solo tra virgolette doppie."
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "La tua pagina non cambia con il percorso: per <code>/special/pancakes</code> non dice <code>Today we serve pancakes</code>. Prendi il piatto dal percorso: con il segnaposto in <code>get \"/special/:dish\"</code>, <code>params[:dish]</code> contiene la parola dopo <code>/special/</code>."
+              }
+            ]
           }
         ]
       }
@@ -58821,13 +59451,13 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "il file esiste?"
         },
         {
-          "c": "File.open(\"log.txt\", \"a\") { |f| f.puts \"new\" }",
+          "c": "File.write(\"notes.txt\", \"more\\n\", mode: \"a\")",
           "l": "dateien",
-          "de": "anhängen; der Block schliesst die Datei wieder",
-          "en": "append; the block closes the file again",
-          "ja": "追記。ブロックが終わるとファイルを閉じる",
-          "fr": "ajouter à la fin ; le bloc referme le fichier",
-          "it": "aggiungere in fondo; il blocco richiude il file"
+          "de": "ans Ende anhängen",
+          "en": "append to the end",
+          "ja": "末尾に追記する",
+          "fr": "ajouter à la fin",
+          "it": "aggiungere in fondo"
         },
         {
           "c": "Dir.glob(\"**/*.rb\")",
