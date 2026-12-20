@@ -16706,7 +16706,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Knobeleien</h2><p>Manche kleinen Probleme sind so berühmt, dass Programmiererinnen auf der ganzen Welt sie kennen: Sie tauchen in Programmierclubs, Vorstellungsgesprächen und Mathewettbewerben auf. In der Schleifen-Lektion bist du FizzBuzz schon in Verkleidung begegnet, in der String-Lektion einem Palindrom – einem Wort, das rückwärts gleich lautet. Hier ist ein besserer Palindrom-Test, der Grossbuchstaben, Leerzeichen und Satzzeichen übergeht, damit ganze Sätze zählen. <code>delete(\"^a-z\")</code> löscht alles, was <em>kein</em> kleiner Buchstabe ist:</p>"
+            "html": "<h2>Knobeleien</h2><p>Manche kleinen Probleme kennen Programmiererinnen und Programmierer auf der ganzen Welt. Das erste ist das <strong>Palindrom</strong>: ein Wort, das rückwärts gleich lautet. Der Test unten übergeht Grossbuchstaben, Leerzeichen und Satzzeichen. Welche der drei Zeilen ergibt wohl <code>true</code>?</p>"
           },
           {
             "t": "c",
@@ -16714,7 +16714,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zwei Wörter sind <strong>Anagramme</strong>, wenn sie aus genau denselben Buchstaben bestehen: „Lampe“ und „Palme“. Der Trick: die Buchstaben beider Wörter sortieren und vergleichen – das Sortieren aus Lektion {{nr:sortieren}} erledigt die ganze Arbeit:</p>"
+            "html": "<p>Die erste und die letzte. <code>delete(\"^a-z\")</code> löscht alles, was <em>kein</em> kleiner Buchstabe ist; so schrumpft der Satz auf „einesellesenie“. <code>reverse</code> dreht ihn um, und er lautet in beide Richtungen gleich. Zwei Wörter sind <strong>Anagramme</strong>, wenn sie aus denselben Buchstaben bestehen: „Lampe“ und „Palme“. Sortier die Buchstaben beider Wörter wie in Lektion {{nr:sortieren}} und vergleiche:</p>"
           },
           {
             "t": "c",
@@ -16722,7 +16722,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine <strong>Primzahl</strong> ist eine Zahl über 1, die nur durch 1 und sich selbst ohne Rest teilbar ist: 2, 3, 5, 7, 11 … Um eine Zahl zu prüfen, probierst du jeden Teiler ab 2 – und du kannst bei ihrer Quadratwurzel aufhören, denn ein grösserer Teiler hätte einen kleineren Partner, den du schon probiert hast. <code>none?</code> ist wahr, wenn der Block für keinen wahr ist:</p>"
+            "html": "<p>Eine <strong>Primzahl</strong> ist eine Zahl über 1, die nur durch 1 und sich selbst ohne Rest teilbar ist: 2, 3, 5, 7, 11 … Um 91 zu prüfen, probierst du die Teiler ab 2. Bei 9 kannst du aufhören, denn 10 · 10 ist schon mehr als 91: Ein grösserer Teiler bräuchte einen kleineren Partner, und den hast du schon probiert (91 = 7 · 13). <code>Math.sqrt(n)</code>, die Quadratwurzel, liefert diese Grenze. <code>none?</code> ist wahr, wenn der Block für keinen wahr ist:</p>"
           },
           {
             "t": "c",
@@ -16730,7 +16730,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und jetzt ein Rätsel, das niemand auf der Welt gelöst hat: die <strong>Collatz-Vermutung</strong>. Nimm irgendeine positive Zahl. Ist sie gerade, halbiere sie; ist sie ungerade, verdreifache sie und zähl 1 dazu. Wiederhole. Bisher ist jede Zahl bei 1 gelandet – Mathematiker haben Zahlen weit über eine Trillion geprüft –, aber niemand hat bewiesen, dass es jede muss. Geh die Zelle mit ⏯ durch und schau, wie 27 klettert:</p>"
+            "html": "<p>Jetzt ein Rätsel, das niemand gelöst hat: die <strong>Collatz-Vermutung</strong>. Nimm eine positive ganze Zahl. Ist sie gerade, halbiere sie; ist sie ungerade, nimm sie mal 3 und zähl 1 dazu. Wiederhole das. Bisher ist jede geprüfte Zahl bei 1 gelandet – Computer haben alle Zahlen bis über hundert Trillionen geprüft –, aber bewiesen hat es niemand. Die Zelle zählt die Schritte von 27 bis 1. Was schätzt du: ein Dutzend oder über hundert?</p>"
           },
           {
             "t": "c",
@@ -16738,7 +16738,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>27 braucht 111 Schritte und klettert unterwegs bis 9232 – probier andere Startzahlen. Solche Knobeleien sind die perfekte Übung: kurz, leicht zu überprüfen, und es gibt immer noch einen zweiten Weg, sie zu lösen.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Aufgabe:</strong> Eine Zahl ist <strong>vollkommen</strong>, wenn ihre Teiler unter ihr selbst zusammen die Zahl ergeben: 6 = 1 + 2 + 3. Schreib <code>vollkommen?(n)</code> und finde alle vollkommenen Zahlen bis 500. (Es gibt nur drei – und schon die alten Griechen kannten sie.)</div>"
+            "html": "<p>111 Schritte, und unterwegs klettert die Zahl bis 9232. Probier andere Startzahlen, oder geh die Zelle mit ⏯ durch und schau, wie <code>n</code> steigt und fällt. Solche Knobeleien sind gute Übung: kurz, schnell überprüft, und es gibt immer einen zweiten Lösungsweg.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Aufgabe:</strong> Eine Zahl ist <strong>vollkommen</strong>, wenn ihre Teiler unter ihr selbst zusammen die Zahl ergeben: 6 = 1 + 2 + 3. Schreib <code>vollkommen?(n)</code>, das das für jedes <code>n</code> ausrechnet, und finde mit <code>select</code> alle vollkommenen Zahlen bis 500. (Es sind drei. Die vierte, 8128, kannte man schon im alten Griechenland.)</div>"
           },
           {
             "t": "x",
@@ -16746,9 +16746,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Sammle zuerst die Teiler: die Zahlen von 1 bis unter <code>n</code> (<code>1...n</code>, drei Punkte), die <code>n</code> ohne Rest teilen – <code>select</code> mit <code>n % t == 0</code>. Dann vergleichst du ihre <code>sum</code> mit <code>n</code>."
             ],
-            "check": "(1..500).select { |n| vollkommen?(n) } == [6, 28, 496] && vollkommen?(8128) && !vollkommen?(12)",
+            "check": "(1..500).select { |n| vollkommen?(n) } == [6, 28, 496] && vollkommen?(8128) && !vollkommen?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| vollkommen?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def vollkommen?(n)</code>, darin <code>(1...n).select { |t| n % t == 0 }.sum == n</code>, dann <code>end</code>.",
-            "solution": "def vollkommen?(n)\n  teiler = (1...n).select { |t| n % t == 0 }\n  teiler.sum == n\nend\n\n(1..500).select { |n| vollkommen?(n) }"
+            "solution": "def vollkommen?(n)\n  teiler = (1...n).select { |t| n % t == 0 }\n  teiler.sum == n\nend\n\n(1..500).select { |n| vollkommen?(n) }",
+            "feedback": [
+              {
+                "if": "code.match?(/\\(\\s*1\\s*\\.\\.\\s*n\\s*\\)/) && (2..30).none? { |n| vollkommen?(n) }",
+                "say": "<code>vollkommen?</code> sagt sogar bei 6 nein. Mit zwei Punkten zählt <code>(1..n)</code> auch <code>n</code> selbst zu den Teilern, und die Summe ist immer zu gross. Drei Punkte, <code>(1...n)</code>, hören vor <code>n</code> auf."
+              },
+              {
+                "if": "(1..30).all? { |n| vollkommen?(n) }",
+                "say": "<code>vollkommen?</code> sagt zu jeder Zahl ja. Die Methode gibt die Teiler oder ihre Summe zurück, und Ruby zählt jede Zahl und jede Liste als wahr. Lass sie mit einem Vergleich enden: die Summe <code>== n</code>."
+              },
+              {
+                "if": "vollkommen?(28) && !vollkommen?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| vollkommen?(n) } }; events <= 300 }.(0, nil)",
+                "say": "<code>vollkommen?</code> kennt die Antworten, rechnet sie aber nicht aus. Lass die Methode die Teiler von <code>n</code> zusammenzählen: Dann kann sie jede Zahl beurteilen, auch über 500."
+              }
+            ]
           },
           {
             "t": "h",
@@ -16773,7 +16787,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Classic puzzles</h2><p>Some little problems are so famous that programmers all over the world know them: they turn up in coding clubs, job interviews and maths competitions alike. In the loops lesson you already met FizzBuzz in disguise, and in the strings lesson a palindrome – a word that reads the same backwards. Here is a better palindrome test, one that ignores capitals, spaces and punctuation, so that whole sentences count. <code>delete(\"^a-z\")</code> deletes everything that is <em>not</em> a small letter:</p>"
+            "html": "<h2>Classic puzzles</h2><p>Some small problems are known to programmers all over the world. The first is the <strong>palindrome</strong>, which reads the same backwards. The test below ignores capitals, spaces and punctuation. Which of the three lines do you expect to be <code>true</code>?</p>"
           },
           {
             "t": "c",
@@ -16781,7 +16795,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Two words are <strong>anagrams</strong> when they are made of exactly the same letters: “listen” and “silent”. The trick: sort the letters of both words and compare – sorting from lesson {{nr:sortieren}} does all the work:</p>"
+            "html": "<p>The first and the last. <code>delete(\"^a-z\")</code> deletes everything that is <em>not</em> a small letter, so the sentence shrinks to “wasitacaroracatisaw”. <code>reverse</code> turns it around, and it reads the same both ways. Two words are <strong>anagrams</strong> when they are made of the same letters: “listen” and “silent”. Sort the letters of both, as in lesson {{nr:sortieren}}, and compare:</p>"
           },
           {
             "t": "c",
@@ -16789,7 +16803,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A <strong>prime</strong> is a number above 1 that only 1 and itself divide without a remainder: 2, 3, 5, 7, 11 … To test a number, try every divisor from 2 upwards – and you can stop at its square root, because a bigger divisor would have a smaller partner you have tried already. <code>none?</code> is true when the block is true for none of them:</p>"
+            "html": "<p>A <strong>prime</strong> is a number above 1 that only 1 and itself divide without a remainder: 2, 3, 5, 7, 11 … To test 91, try the divisors from 2 upwards. You can stop at 9, because 10 · 10 is already more than 91: a bigger divisor needs a smaller partner, and you tried that one already (91 = 7 · 13). <code>Math.sqrt(n)</code>, the square root, gives this limit. <code>none?</code> is true when the block is true for none of them:</p>"
           },
           {
             "t": "c",
@@ -16797,7 +16811,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And now a puzzle that nobody in the world has solved, the <strong>Collatz conjecture</strong>. Take any positive number. If it is even, halve it; if it is odd, triple it and add 1. Repeat. So far every number has ended at 1 – mathematicians have checked numbers far beyond a billion billion – but nobody has proved that every number must. Step through the cell with ⏯ and watch 27 climb:</p>"
+            "html": "<p>Now a puzzle that nobody has solved, the <strong>Collatz conjecture</strong>. Take a positive whole number. If it is even, halve it; if it is odd, triple it and add 1. Repeat. Every number tried so far has reached 1 – computers have checked every number up to more than a hundred billion billion – but nobody has proved that every number must. The cell counts the steps from 27 down to 1. Before you run it: a dozen, or more than a hundred?</p>"
           },
           {
             "t": "c",
@@ -16805,7 +16819,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>27 needs 111 steps and climbs as high as 9232 on the way – try other starting numbers. Puzzles like these are perfect practice: short, easy to check, and there is always a second way to solve them.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Task:</strong> A number is <strong>perfect</strong> when its divisors below itself add up to the number: 6 = 1 + 2 + 3. Write <code>perfect?(n)</code> and find all perfect numbers up to 500. (There are only three – and the ancient Greeks already knew them.)</div>"
+            "html": "<p>111 steps, and on the way the number climbs as high as 9232. Try other starting numbers, or step through the cell with ⏯ and watch <code>n</code> rise and fall. Puzzles like these make good practice: short, quick to check, and there is always a second way to solve them.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Task:</strong> A number is <strong>perfect</strong> when its divisors below itself add up to the number: 6 = 1 + 2 + 3. Write <code>perfect?(n)</code>, which works this out for any <code>n</code>, and find all perfect numbers up to 500 with <code>select</code>. (There are three. The fourth, 8128, was already known in ancient Greece.)</div>"
           },
           {
             "t": "x",
@@ -16813,9 +16827,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Collect the divisors first: the numbers from 1 to below <code>n</code> (<code>1...n</code>, three dots) that divide <code>n</code> without a remainder – <code>select</code> with <code>n % d == 0</code>. Then compare their <code>sum</code> with <code>n</code>."
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>, inside <code>(1...n).select { |d| n % d == 0 }.sum == n</code>, then <code>end</code>.",
-            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }"
+            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
+            "feedback": [
+              {
+                "if": "code.match?(/\\(\\s*1\\s*\\.\\.\\s*n\\s*\\)/) && (2..30).none? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code> says no even to 6. With two dots, <code>(1..n)</code> counts <code>n</code> itself among the divisors, so the sum is always too big. Three dots, <code>(1...n)</code>, stop before <code>n</code>."
+              },
+              {
+                "if": "(1..30).all? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code> says yes to every number. It returns the divisors or their sum, and Ruby counts any number or list as true. End the method with a comparison: the sum <code>== n</code>."
+              },
+              {
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
+                "say": "<code>perfect?</code> knows the answers but doesn't work them out. Let it add up the divisors of <code>n</code>: then it can judge any number, also those beyond 500."
+              }
+            ]
           },
           {
             "t": "h",
@@ -16840,7 +16868,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>定番パズル</h2><p>小さな問題の中には、世界中のプログラマーが知っているほど有名なものがあります。プログラミングクラブにも、就職の面接にも、数学のコンテストにも出てきます。ループのレッスンでは変装したFizzBuzzに、文字列のレッスンでは回文（逆から読んでも同じ単語）に、もう出会いました。ここでは、大文字、空白、句読点を無視して、文全体も回文として数えられる、よりよいテストを作ります。<code>delete(\"^a-z\")</code>は、小文字<em>ではない</em>ものをすべて消します：</p>"
+            "html": "<h2>定番パズル</h2><p>小さな問題の中には、世界中のプログラマーが知っているものがあります。最初は<strong>回文</strong>、逆から読んでも同じになる言葉です。下のテストは、大文字、空白、句読点を無視します。3行のうち、<code>true</code>になるのはどれだと思いますか？</p>"
           },
           {
             "t": "c",
@@ -16848,7 +16876,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2つの単語がまったく同じ文字でできているとき、それらは<strong>アナグラム</strong>です。“listen”と“silent”のように。コツは、両方の単語の文字を並べかえて比べることです。仕事はレッスン{{nr:sortieren}}の並べかえが全部してくれます：</p>"
+            "html": "<p>1行目と3行目です。<code>delete(\"^a-z\")</code>は小文字<em>ではない</em>ものをすべて消すので、文は“wasitacaroracatisaw”に縮みます。<code>reverse</code>で逆にしても、同じ並びです。“listen”と“silent”のように、同じ文字でできた2つの単語を<strong>アナグラム</strong>といいます。レッスン{{nr:sortieren}}と同じように両方の文字を並べかえて、比べます：</p>"
           },
           {
             "t": "c",
@@ -16856,7 +16884,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>素数</strong>は、1と自分自身でしか割り切れない、1より大きい数です。2、3、5、7、11……。ある数を調べるには、2から順に割ってみます。平方根まで調べればやめてかまいません。それより大きな約数があれば、もう試したもっと小さな相方がいるはずだからです。<code>none?</code>は、ブロックがどれにも真にならないときに真です：</p>"
+            "html": "<p><strong>素数</strong>は、1と自分自身でしか割り切れない、1より大きい数です。2、3、5、7、11……。91を調べるには、2から順に割ってみます。9まで試せば十分です。10 · 10はもう91より大きいからです。それより大きな約数には、もう試した小さな相方がいます（91 = 7 · 13）。この境目は平方根<code>Math.sqrt(n)</code>でわかります。<code>none?</code>は、ブロックがどれにも真にならないときに真です：</p>"
           },
           {
             "t": "c",
@@ -16864,7 +16892,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>そして、世界のだれも解いていないパズル、<strong>コラッツ予想</strong>です。好きな正の数をとります。偶数なら半分に、奇数なら3倍して1をたします。これをくり返します。これまで、どの数も最後は1になりました。数学者たちは途方もなく大きな数まで調べましたが、どの数も必ずそうなることは、まだだれも証明していません。⏯でセルを1ステップずつ実行して、27がのぼっていく様子を見てみましょう：</p>"
+            "html": "<p>次は、まだだれも解いていないパズル、<strong>コラッツ予想</strong>です。正の整数をひとつ選びます。偶数なら半分に、奇数なら3倍して1をたします。これをくり返します。これまで試した数は、どれも1にたどり着きました。コンピューターで1垓（1京の1万倍）を超える数まで調べてありますが、どの数でもそうなるという証明はまだありません。セルは27から1までのステップを数えます。実行する前に予想してください。十数回でしょうか、100回以上でしょうか？</p>"
           },
           {
             "t": "c",
@@ -16872,7 +16900,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>27は111ステップかかり、とちゅうで9232までのぼります。ほかの数でも試してみてください。こうしたパズルは最高の練習です。短く、正しいかどうか確かめやすく、いつでも別の解き方があります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/String/i/reverse.html' target='_blank'>String#reverse</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/delete.html' target='_blank'>String#delete</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/none=3f.html' target='_blank'>Enumerable#none?</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=25.html' target='_blank'>Integer#%</a></div><div class='task'><strong>課題：</strong>自分より小さい約数の和が自分自身になる数を<strong>完全数</strong>といいます。6 = 1 + 2 + 3です。<code>perfect?(n)</code>を書いて、500までの完全数をすべて見つけましょう（3つしかありません。古代ギリシャの人たちも知っていました）。</div>"
+            "html": "<p>111ステップです。とちゅうで9232までのぼります。ほかの数でも試してみてください。⏯で1ステップずつ実行すると、<code>n</code>が上がったり下がったりする様子が見られます。こうしたパズルはよい練習になります。短く、すぐ確かめられて、いつも別の解き方があります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/String/i/reverse.html' target='_blank'>String#reverse</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/delete.html' target='_blank'>String#delete</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/none=3f.html' target='_blank'>Enumerable#none?</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=25.html' target='_blank'>Integer#%</a></div><div class='task'><strong>課題：</strong>自分より小さい約数の和が自分自身になる数を<strong>完全数</strong>といいます。6 = 1 + 2 + 3です。どんな<code>n</code>でも計算で判定する<code>perfect?(n)</code>を書いて、<code>select</code>で500までの完全数をすべて見つけましょう（3つあります。4つ目の8128は、古代ギリシャですでに知られていました）。</div>"
           },
           {
             "t": "x",
@@ -16880,9 +16908,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず約数を集めよう。1から<code>n</code>の手前まで（<code>1...n</code>、点が3つ）で、<code>n</code>を割り切る数だよ。<code>n % d == 0</code>で<code>select</code>してね。それから、その<code>sum</code>を<code>n</code>と比べるんだ。"
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>、中に<code>(1...n).select { |d| n % d == 0 }.sum == n</code>、それから<code>end</code>だよ。",
-            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }"
+            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
+            "feedback": [
+              {
+                "if": "code.match?(/\\(\\s*1\\s*\\.\\.\\s*n\\s*\\)/) && (2..30).none? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code>が6にもfalseを返してるよ。点2つの<code>(1..n)</code>だと<code>n</code>自身も約数に入るから、和がいつも大きすぎるんだ。点3つの<code>(1...n)</code>なら<code>n</code>の手前で止まるよ。"
+              },
+              {
+                "if": "(1..30).all? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code>がどの数にもtrueを返してるよ。約数かその和を返していて、Rubyではどんな数も配列も真として扱われるんだ。最後は比較で終わらせよう：和<code>== n</code>。"
+              },
+              {
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
+                "say": "<code>perfect?</code>は答えを知ってるけど、計算してないね。<code>n</code>の約数をたし合わせるようにしよう。そうすれば500より大きい数も含めて、どんな数でも判定できるよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -16907,7 +16949,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Casse-têtes classiques</h2><p>Certains petits problèmes sont si célèbres que les programmeurs du monde entier les connaissent : on les retrouve aussi bien dans les clubs de code que dans les entretiens d'embauche et les concours de mathématiques. Dans la leçon sur les boucles, vous avez déjà rencontré FizzBuzz sous un déguisement, et dans la leçon sur les chaînes, un palindrome : un mot qui se lit de la même façon à l'envers. Voici un meilleur test de palindrome, qui ignore les majuscules, les espaces et la ponctuation, de sorte que des phrases entières comptent aussi. <code>delete(\"^a-z\")</code> supprime tout ce qui n'est <em>pas</em> une lettre minuscule :</p>"
+            "html": "<h2>Casse-têtes classiques</h2><p>Certains petits problèmes sont connus des programmeurs du monde entier. Le premier : le <strong>palindrome</strong>, qui se lit de la même façon dans les deux sens. Le test ci-dessous ignore les majuscules, les espaces et la ponctuation. D'après vous, lesquelles des trois lignes donneront <code>true</code> ?</p>"
           },
           {
             "t": "c",
@@ -16915,7 +16957,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux mots sont des <strong>anagrammes</strong> quand ils sont formés exactement des mêmes lettres : « listen » et « silent ». L'astuce : triez les lettres des deux mots et comparez ; le tri de la leçon {{nr:sortieren}} fait tout le travail :</p>"
+            "html": "<p>La première et la dernière. <code>delete(\"^a-z\")</code> supprime tout ce qui n'est <em>pas</em> une lettre minuscule : la phrase se réduit à « wasitacaroracatisaw ». <code>reverse</code> la retourne, et elle reste identique dans les deux sens. Deux mots sont des <strong>anagrammes</strong> quand ils sont faits des mêmes lettres, comme « listen » et « silent » en anglais. Triez les lettres des deux mots, comme dans la leçon {{nr:sortieren}}, puis comparez :</p>"
           },
           {
             "t": "c",
@@ -16923,7 +16965,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un <strong>nombre premier</strong> est un nombre supérieur à 1 qui n'est divisible sans reste que par 1 et par lui-même : 2, 3, 5, 7, 11… Pour tester un nombre, essayez chaque diviseur à partir de 2, et vous pouvez vous arrêter à sa racine carrée, car un diviseur plus grand aurait un partenaire plus petit que vous avez déjà essayé. <code>none?</code> est vrai quand le bloc n'est vrai pour aucun d'entre eux :</p>"
+            "html": "<p>Un <strong>nombre premier</strong> est un nombre supérieur à 1 que seuls 1 et lui-même divisent sans reste : 2, 3, 5, 7, 11… Pour tester 91, essayez les diviseurs à partir de 2. Vous pouvez vous arrêter à 9, car 10 · 10 dépasse déjà 91 : un diviseur plus grand aurait un partenaire plus petit, que vous avez déjà essayé (91 = 7 · 13). <code>Math.sqrt(n)</code>, la racine carrée, donne cette limite. <code>none?</code> est vrai quand le bloc n'est vrai pour aucun d'eux :</p>"
           },
           {
             "t": "c",
@@ -16931,7 +16973,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et maintenant, un casse-tête que personne au monde n'a résolu : la <strong>conjecture de Syracuse</strong> (ou de Collatz). Prenez n'importe quel nombre positif. S'il est pair, divisez-le par deux ; s'il est impair, multipliez-le par trois et ajoutez 1. Recommencez. Jusqu'ici, chaque nombre a fini par arriver à 1 (les mathématiciens ont vérifié des nombres bien au-delà d'un milliard de milliards), mais personne n'a prouvé que ce doit être le cas pour tous. Parcourez la cellule pas à pas avec ⏯ et regardez 27 grimper :</p>"
+            "html": "<p>Voici un casse-tête que personne n'a résolu : la <strong>conjecture de Collatz</strong>. Prenez un nombre entier positif. S'il est pair, divisez-le par deux ; s'il est impair, multipliez-le par 3 et ajoutez 1. Recommencez. Tous les nombres essayés jusqu'ici sont arrivés à 1 – des ordinateurs ont vérifié tous les nombres jusqu'au-delà de cent trillions –, mais personne n'a prouvé que ce soit vrai pour tous. La cellule compte les étapes de 27 jusqu'à 1. Avant de l'exécuter : une douzaine, ou plus de cent ?</p>"
           },
           {
             "t": "c",
@@ -16939,7 +16981,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>27 a besoin de 111 étapes et grimpe jusqu'à 9232 en chemin ; essayez d'autres nombres de départ. Ce genre de casse-tête est un entraînement idéal : court, facile à vérifier, et il existe toujours une deuxième façon de le résoudre.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Exercice :</strong> Un nombre est <strong>parfait</strong> quand la somme de ses diviseurs inférieurs à lui-même est égale à ce nombre : 6 = 1 + 2 + 3. Écrivez <code>perfect?(n)</code> et trouvez tous les nombres parfaits jusqu'à 500. (Il n'y en a que trois, et les Grecs de l'Antiquité les connaissaient déjà.)</div>"
+            "html": "<p>111 étapes, et en chemin le nombre grimpe jusqu'à 9232. Essayez d'autres nombres de départ, ou parcourez la cellule pas à pas avec ⏯ pour voir <code>n</code> monter et descendre. Ces casse-têtes sont un bon entraînement : courts, vite vérifiés, et il y a toujours une deuxième façon de les résoudre.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Exercice :</strong> Un nombre est <strong>parfait</strong> quand la somme de ses diviseurs inférieurs à lui-même est égale à ce nombre : 6 = 1 + 2 + 3. Écrivez <code>perfect?(n)</code>, qui le calcule pour n'importe quel <code>n</code>, puis trouvez avec <code>select</code> tous les nombres parfaits jusqu'à 500. (Il y en a trois. Le quatrième, 8128, était déjà connu dans la Grèce antique.)</div>"
           },
           {
             "t": "x",
@@ -16947,9 +16989,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Rassemblez d'abord les diviseurs : les nombres de 1 jusqu'à <code>n</code> exclu (<code>1...n</code>, trois points) qui divisent <code>n</code> sans reste, avec <code>select</code> et <code>n % d == 0</code>. Puis comparez leur <code>sum</code> avec <code>n</code>."
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>, à l'intérieur <code>(1...n).select { |d| n % d == 0 }.sum == n</code>, puis <code>end</code>.",
-            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }"
+            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
+            "feedback": [
+              {
+                "if": "code.match?(/\\(\\s*1\\s*\\.\\.\\s*n\\s*\\)/) && (2..30).none? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code> répond non même pour 6. Avec deux points, <code>(1..n)</code> compte <code>n</code> lui-même parmi les diviseurs, et la somme est toujours trop grande. Avec trois points, <code>(1...n)</code> s'arrête avant <code>n</code>."
+              },
+              {
+                "if": "(1..30).all? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code> répond oui pour tous les nombres. La méthode renvoie les diviseurs ou leur somme, et Ruby considère tout nombre et toute liste comme vrais. Terminez-la par une comparaison : la somme <code>== n</code>."
+              },
+              {
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
+                "say": "<code>perfect?</code> connaît les réponses, mais ne les calcule pas. Faites-lui additionner les diviseurs de <code>n</code> : elle pourra alors juger n'importe quel nombre, même au-delà de 500."
+              }
+            ]
           },
           {
             "t": "h",
@@ -16974,7 +17030,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rompicapi classici</h2><p>Alcuni piccoli problemi sono così famosi che li conoscono programmatori di tutto il mondo: saltano fuori nei club di programmazione, nei colloqui di lavoro e nelle gare di matematica. Nella lezione sui cicli hai già incontrato FizzBuzz sotto mentite spoglie, e nella lezione sulle stringhe un palindromo, una parola che si legge uguale anche al contrario. Ecco un test per palindromi migliore, che ignora maiuscole, spazi e punteggiatura, così valgono anche frasi intere. <code>delete(\"^a-z\")</code> cancella tutto ciò che <em>non</em> è una lettera minuscola:</p>"
+            "html": "<h2>Rompicapi classici</h2><p>Alcuni piccoli problemi li conoscono i programmatori di tutto il mondo. Il primo è il <strong>palindromo</strong>, che si legge uguale anche al contrario. Il test qui sotto ignora maiuscole, spazi e punteggiatura. Quali delle tre righe pensi che diano <code>true</code>?</p>"
           },
           {
             "t": "c",
@@ -16982,7 +17038,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due parole sono <strong>anagrammi</strong> quando sono fatte esattamente delle stesse lettere: “listen” e “silent”. Il trucco: ordina le lettere di entrambe le parole e confrontale. L'ordinamento della lezione {{nr:sortieren}} fa tutto il lavoro:</p>"
+            "html": "<p>La prima e l'ultima. <code>delete(\"^a-z\")</code> cancella tutto ciò che <em>non</em> è una lettera minuscola: la frase si riduce a “wasitacaroracatisaw”. <code>reverse</code> la gira al contrario, e resta uguale nei due sensi. Due parole sono <strong>anagrammi</strong> quando sono fatte delle stesse lettere, come le inglesi “listen” e “silent”. Ordina le lettere di tutte e due, come nella lezione {{nr:sortieren}}, e confrontale:</p>"
           },
           {
             "t": "c",
@@ -16990,7 +17046,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un <strong>numero primo</strong> è un numero maggiore di 1 divisibile senza resto solo per 1 e per se stesso: 2, 3, 5, 7, 11 … Per verificare un numero, prova tutti i divisori a partire da 2, e puoi fermarti alla sua radice quadrata, perché un divisore più grande avrebbe un compagno più piccolo che hai già provato. <code>none?</code> è vero quando il blocco non è vero per nessuno di essi:</p>"
+            "html": "<p>Un <strong>numero primo</strong> è un numero maggiore di 1 che si divide senza resto solo per 1 e per se stesso: 2, 3, 5, 7, 11… Per controllare 91, prova i divisori a partire da 2. Puoi fermarti a 9, perché 10 · 10 supera già 91: un divisore più grande avrebbe un compagno più piccolo, che hai già provato (91 = 7 · 13). <code>Math.sqrt(n)</code>, la radice quadrata, dà questo limite. <code>none?</code> è vero quando il blocco non è vero per nessuno:</p>"
           },
           {
             "t": "c",
@@ -16998,7 +17054,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E ora un rompicapo che nessuno al mondo ha risolto: la <strong>congettura di Collatz</strong>. Prendi un numero positivo qualsiasi. Se è pari, dividilo a metà; se è dispari, triplicalo e aggiungi 1. Ripeti. Finora ogni numero è arrivato a 1 (i matematici hanno controllato numeri ben oltre un miliardo di miliardi), ma nessuno ha dimostrato che debba succedere per ogni numero. Segui la cella con ⏯ e guarda il 27 salire:</p>"
+            "html": "<p>Ora un rompicapo che nessuno ha risolto: la <strong>congettura di Collatz</strong>. Prendi un numero intero positivo. Se è pari, dimezzalo; se è dispari, moltiplicalo per 3 e aggiungi 1. Ripeti. Finora ogni numero provato è arrivato a 1: i computer hanno controllato tutti i numeri fino a oltre cento trilioni, ma nessuno ha dimostrato che debba succedere per ogni numero. La cella conta i passi da 27 a 1. Prima di eseguirla: una dozzina o più di cento?</p>"
           },
           {
             "t": "c",
@@ -17006,7 +17062,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Al 27 servono 111 passi e lungo la strada sale fino a 9232: prova con altri numeri di partenza. Rompicapi come questi sono un allenamento perfetto: brevi, facili da verificare, e c'è sempre un secondo modo per risolverli.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Esercizio:</strong> un numero è <strong>perfetto</strong> quando la somma dei suoi divisori minori di lui dà il numero stesso: 6 = 1 + 2 + 3. Scrivi <code>perfect?(n)</code> e trova tutti i numeri perfetti fino a 500. (Sono solo tre, e li conoscevano già gli antichi Greci.)</div>"
+            "html": "<p>111 passi, e lungo la strada il numero sale fino a 9232. Prova altri numeri di partenza, oppure esegui la cella passo passo con ⏯ e guarda <code>n</code> salire e scendere. Rompicapi come questi sono un buon allenamento: brevi, veloci da verificare, e c'è sempre un secondo modo di risolverli.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-reverse' target='_blank'>String#reverse</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-delete' target='_blank'>String#delete</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-none-3F' target='_blank'>Enumerable#none?</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Esercizio:</strong> un numero è <strong>perfetto</strong> quando la somma dei suoi divisori minori di lui dà il numero stesso: 6 = 1 + 2 + 3. Scrivi <code>perfect?(n)</code>, che lo calcoli per qualsiasi <code>n</code>, e trova con <code>select</code> tutti i numeri perfetti fino a 500. (Sono tre. Il quarto, 8128, era già noto nell'antica Grecia.)</div>"
           },
           {
             "t": "x",
@@ -17014,9 +17070,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima raccogli i divisori: i numeri da 1 fino a <code>n</code> escluso (<code>1...n</code>, tre punti) che dividono <code>n</code> senza resto, con <code>select</code> e <code>n % d == 0</code>. Poi confronta la loro somma (<code>sum</code>) con <code>n</code>."
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>, dentro <code>(1...n).select { |d| n % d == 0 }.sum == n</code>, poi <code>end</code>.",
-            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }"
+            "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
+            "feedback": [
+              {
+                "if": "code.match?(/\\(\\s*1\\s*\\.\\.\\s*n\\s*\\)/) && (2..30).none? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code> dice no perfino a 6. Con due punti, <code>(1..n)</code> conta anche <code>n</code> tra i divisori, e la somma è sempre troppo grande. Con tre punti, <code>(1...n)</code> si ferma prima di <code>n</code>."
+              },
+              {
+                "if": "(1..30).all? { |n| perfect?(n) }",
+                "say": "<code>perfect?</code> dice sì a ogni numero. Il metodo restituisce i divisori o la loro somma, e Ruby considera vero ogni numero e ogni lista. Fallo finire con un confronto: la somma <code>== n</code>."
+              },
+              {
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
+                "say": "<code>perfect?</code> conosce le risposte, ma non le calcola. Fagli sommare i divisori di <code>n</code>: così potrà giudicare qualsiasi numero, anche oltre 500."
+              }
+            ]
           },
           {
             "t": "h",
@@ -17044,7 +17114,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Endlose Listen: Enumerator und lazy</h2><p>Was passiert eigentlich, wenn du <code>each</code> aufrufst und den Block weglässt? Kein Fehler – du bekommst einen <strong>Enumerator</strong> zurück: ein Objekt, das durch die Liste gehen kann und sich merkt, wo es gerade steht. Mit <code>next</code> holst du dir ein Element nach dem anderen, ganz wann du willst:</p>"
+            "html": "<h2>Endlose Listen: Enumerator und lazy</h2><p>Du hast <code>each</code> schon oft einen Block mitgegeben. Lass den Block weg, und Ruby gibt dir einen <strong>Enumerator</strong>: ein Objekt, das Schritt für Schritt durch die Liste geht und sich merkt, wo es steht. <code>next</code> holt das nächste Element:</p>"
           },
           {
             "t": "c",
@@ -17052,7 +17122,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jedes <code>next</code> rückt eins weiter. Nach dem letzten Element ist Schluss: Ein viertes <code>teller.next</code> löst den Fehler <code>StopIteration</code> aus („iteration reached an end“) – probier es aus. Genau diesen Fehler fängt <code>loop</code> ab: <code>loop do … end</code> wiederholt seinen Block endlos, bis ein <code>break</code> kommt – oder eben ein <code>StopIteration</code>. Dann hört es einfach still auf:</p>"
+            "html": "<p>Jedes <code>next</code> rückt eins weiter. Häng ein viertes <code>teller.next</code> an und führ die Zelle aus: Der Teller ist leer, und Ruby meldet <code>StopIteration</code>. <code>loop do … end</code> wiederholt seinen Block, bis ein <code>break</code> kommt – oder ein <code>StopIteration</code>, das es abfängt, bevor es still aufhört:</p>"
           },
           {
             "t": "c",
@@ -17060,7 +17130,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nicht nur <code>each</code> gibt ohne Block einen Enumerator zurück, sondern auch <code>map</code>, <code>select</code> und viele andere. Daran kannst du weitere Methoden hängen. Am nützlichsten ist <code>with_index</code>: Es gibt dem Block die Nummer dazu, und anders als <code>each_with_index</code> aus Lektion {{nr:arrays}} darf es bei 1 anfangen und passt an jede dieser Methoden – auch an <code>map</code>:</p>"
+            "html": "<p>Auch <code>map</code>, <code>select</code> und viele andere Methoden geben ohne Block einen Enumerator zurück. Daran kannst du eine weitere Methode hängen: <code>with_index(1)</code> gibt dem Block eine Nummer mit, die bei 1 anfängt, bei <code>each</code> genauso wie bei <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -17068,7 +17138,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Speck einmal, Ei zweimal, Toast dreimal. Und jetzt wird es endlos: <code>cycle</code> geht im Kreis durch eine Liste, nach dem letzten Element wieder das erste, immer weiter. Praktisch für alles, wo man sich abwechselt – wer wäscht heute ab? Einen endlosen Enumerator darfst du nie ganz durchlaufen; ein <code>each</code> darauf hörte nie auf. Du nimmst dir, was du brauchst: <code>first(5)</code> oder <code>take(5)</code> holen die ersten fünf, und <code>zip</code> nimmt genau so viele, wie die andere Liste lang ist:</p>"
+            "html": "<p>Speck einmal, Ei zweimal, Toast dreimal. Jetzt wird es endlos: <code>cycle</code> geht immer wieder im Kreis durch eine Liste, praktisch für einen Abwaschplan. Frag einen endlosen Enumerator nie nach allen Elementen: Ein <code>each</code> darauf hörte nie auf. <code>first(5)</code> nimmt fünf, und <code>zip</code> nimmt so viele, wie die andere Liste lang ist:</p>"
           },
           {
             "t": "c",
@@ -17076,7 +17146,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eigene endlose Listen baust du mit <code>Enumerator.new</code>. Sein Block bekommt einen Helfer, meist <code>y</code> genannt, und <code>y &lt;&lt; wert</code> gibt den nächsten Wert heraus – ganz ähnlich wie <code>yield</code> aus Lektion {{nr:bloecke}}. Im Block darf sogar ein endloses <code>loop</code> stehen: Es läuft nur so weit, wie jemand Werte haben will, und wartet dann:</p>"
+            "html": "<p>Eigene endlose Listen baust du mit <code>Enumerator.new</code>. Sein Block bekommt einen Helfer, meist <code>y</code> genannt, und <code>y &lt;&lt; wert</code> gibt den nächsten Wert heraus. Das <code>loop</code> darin endet nie von selbst. Wie viele Werte gibt der Block wohl heraus?</p>"
           },
           {
             "t": "c",
@@ -17084,7 +17154,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>first(10)</code> wollte zehn Werte, also hat der Block zehn Werte herausgegeben – keinen einzigen mehr. Ein Klassiker zum Selberbauen sind die <strong>Fibonacci-Zahlen</strong>: Jede ist die Summe der zwei davor, 0, 1, 1, 2, 3, 5, 8 … <code>a, b = b, a + b</code> rückt beide auf einmal weiter. Und <code>take_while</code> nimmt Werte, <em>solange</em> sie eine Bedingung erfüllen, und hört beim ersten auf, der es nicht tut. Ein <code>select</code> dagegen würde eine endlose Liste ewig weiter durchsuchen:</p>"
+            "html": "<p>Zehn, keinen mehr: Der Block läuft nur so weit, wie jemand fragt, und wartet dann. Die Fibonacci-Zahlen aus Lektion {{nr:rekursion}} gehen genauso; <code>a, b = b, a + b</code> rückt beide Zahlen auf einmal weiter. <code>take_while</code> nimmt Werte, solange der Block wahr sagt, und hört beim ersten Falsch auf. Ein <code>select</code> würde die endlose Liste ewig durchsuchen:</p>"
           },
           {
             "t": "c",
@@ -17092,7 +17162,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und wenn du eine endlose Liste doch umwandeln und aussieben willst? Normalerweise arbeitet jede Methode einer Kette die ganze Liste ab, bevor die nächste drankommt – bei einer endlosen Liste hiesse das: nie. <code>lazy</code> („faul“) dreht das um: Jedes Element wandert einzeln durch die ganze Kette, und erst das <code>first</code> am Ende sagt, wann Schluss ist. Schau, in welcher Reihenfolge gerechnet wird:</p>"
+            "html": "<p>Normalerweise arbeitet jede Methode einer Kette die ganze Liste ab, bevor die nächste drankommt. <code>lazy</code> („faul“) schickt ein Element nach dem anderen durch die ganze Kette, und das <code>first</code> am Ende sagt, wann Schluss ist. Bevor du die Zelle ausführst: Wie viele „rechne“-Zeilen gibt jede Kette aus?</p>"
           },
           {
             "t": "c",
@@ -17100,7 +17170,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die eifrige Kette rechnet alle vier Zahlen, obwohl nur zwei gebraucht werden; die faule genau zwei. Mit <code>(1..)</code> – einem Bereich ohne Ende – statt <code>(1..4)</code> würde die eifrige nie fertig, und die Zelle liefe, bis du die Seite neu lädst (⚡ Live hält sie nach einer Sekunde an, ▶ nicht). Probier das lieber nicht aus. Die faule dagegen kommt mit dem Endlosen gut zurecht – hier mit allen Zahlen ab 1 und mit den Quadratzahlen von oben: Welche lesen sich rückwärts gleich, wie die Palindrome aus Lektion {{nr:knobeln}}?</p>"
+            "html": "<p>Die eifrige Kette rechnet alle vier, die faule nur die zwei, die sie braucht. Mit dem endlosen Bereich <code>(1..)</code> statt <code>(1..4)</code> würde die eifrige nie fertig (⚡ Live hält sie nach einer Sekunde an, ▶ nicht). Die faule kommt damit zurecht: hier die Vielfachen von 7 und die Quadratzahlen, die rückwärts gleich lauten, wie die Palindrome aus Lektion {{nr:knobeln}}:</p>"
           },
           {
             "t": "c",
@@ -17108,7 +17178,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Faustregel: Ein Enumerator ist eine Liste, deren Werte erst entstehen, wenn jemand nach ihnen fragt – darum darf sie endlos sein. Frag eine endlose Liste nie nach <em>allem</em> (<code>each</code>, <code>map</code>, <code>select</code>, <code>to_a</code>, <code>sum</code>), sondern nur nach so viel, wie du brauchst: mit <code>next</code>, <code>first</code>, <code>take_while</code> oder <code>zip</code>. Und wer unterwegs umwandeln oder aussieben will, schaltet vorher <code>lazy</code> ein.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Aufgabe:</strong> Chunky legt Speckstreifen zu Dreiecken: oben einer, darunter zwei, darunter drei … Wie viele Streifen ein ganzes Dreieck braucht, sagen die <strong>Dreieckszahlen</strong> 1, 3, 6, 10, 15 … – jede ist die vorige plus die Länge der neuen Reihe. Bau mit <code>Enumerator.new</code> den endlosen Enumerator <code>dreieckszahlen</code>: <code>dreieckszahlen.first(6)</code> soll <code>[1, 3, 6, 10, 15, 21]</code> ergeben.</div>"
+            "html": "<p>Kurz gesagt: Ein Enumerator macht jeden Wert erst, wenn jemand danach fragt, darum darf er endlos sein. Frag einen endlosen nur nach dem, was du brauchst – mit <code>next</code>, <code>first</code>, <code>take_while</code> oder <code>zip</code> –, und setz <code>lazy</code> davor, bevor du <code>map</code> oder <code>select</code> anhängst.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Aufgabe:</strong> Chunky legt Speckstreifen zu Dreiecken: oben einer, darunter zwei, darunter drei … Wie viele Streifen ein ganzes Dreieck braucht, sagen die <strong>Dreieckszahlen</strong> 1, 3, 6, 10, 15 … – jede ist die vorige plus die Länge der neuen Reihe. Bau mit <code>Enumerator.new</code> den endlosen Enumerator <code>dreieckszahlen</code>: <code>dreieckszahlen.first(6)</code> soll <code>[1, 3, 6, 10, 15, 21]</code> ergeben.</div>"
           },
           {
             "t": "x",
@@ -17116,9 +17186,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Wie <code>quadrate</code> oben, nur mit zwei Variablen: <code>summe</code> und <code>reihe</code>. In jeder Runde von <code>loop</code> zählst du die Reihe zur Summe, gibst die Summe mit <code>y &lt;&lt;</code> heraus und zählst die Reihe eins hoch."
             ],
-            "check": "dreieckszahlen.is_a?(Enumerator) && dreieckszahlen.first(6) == [1, 3, 6, 10, 15, 21] && dreieckszahlen.first(100).last == 5050 && dreieckszahlen.take_while { |d| d < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.include?(\"Enumerator.new\")",
+            "check": "dreieckszahlen.is_a?(Enumerator) && dreieckszahlen.first(6) == [1, 3, 6, 10, 15, 21] && dreieckszahlen.first(100).last == 5050 && dreieckszahlen.take_while { |d| d < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>summe = 0</code> und <code>reihe = 1</code>, dann <code>loop do</code> mit <code>summe += reihe</code>, <code>y &lt;&lt; summe</code> und <code>reihe += 1</code>, dann zweimal <code>end</code>.",
-            "solution": "dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  reihe = 1\n  loop do\n    summe += reihe\n    y << summe\n    reihe += 1\n  end\nend\n\ndreieckszahlen.first(6)"
+            "solution": "dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  reihe = 1\n  loop do\n    summe += reihe\n    y << summe\n    reihe += 1\n  end\nend\n\ndreieckszahlen.first(6)",
+            "feedback": [
+              {
+                "if": "(dreieckszahlen.first(6) rescue nil).then { |t| t.is_a?(Array) && t.size < 6 }",
+                "say": "<code>dreieckszahlen</code> hört vor sechs Werten auf: Der Block läuft einmal durch und endet. Setz das Dazuzählen und das Herausgeben in <code>loop do … end</code>, wie bei <code>quadrate</code> oben."
+              },
+              {
+                "if": "(dreieckszahlen.first(6) rescue nil) == [0, 1, 3, 6, 10, 15]",
+                "say": "Der erste Wert ist 0: Der Block gibt die Summe heraus, bevor er die Reihe dazuzählt. Zuerst dazuzählen, dann <code>y &lt;&lt; summe</code>."
+              },
+              {
+                "if": "(dreieckszahlen.first(6) rescue nil) == [1, 2, 3, 4, 5, 6]",
+                "say": "<code>dreieckszahlen</code> ergibt 1, 2, 3, 4 …, jedes Mal eins mehr. Gib die Summe heraus, nicht die Reihe, und lass die Reihe in jeder Runde um eins wachsen."
+              },
+              {
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (dreieckszahlen.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "say": "Die Werte stimmen, aber die Aufgabe übt <code>Enumerator.new</code>: Bau <code>dreieckszahlen</code> damit und gib jede Summe mit <code>y &lt;&lt;</code> heraus."
+              }
+            ]
           },
           {
             "t": "h",
@@ -17143,7 +17231,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Endless lists: Enumerator and lazy</h2><p>What actually happens when you call <code>each</code> and leave out the block? No error – you get an <strong>Enumerator</strong> back: an object that can walk through the list and remembers where it currently is. With <code>next</code> you fetch one element after the other, whenever you like:</p>"
+            "html": "<h2>Endless lists: Enumerator and lazy</h2><p>You have called <code>each</code> with a block many times. Leave the block out, and Ruby hands you an <strong>Enumerator</strong>: an object that walks through the list one step at a time and remembers where it is. <code>next</code> fetches the next element:</p>"
           },
           {
             "t": "c",
@@ -17151,7 +17239,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every <code>next</code> moves on by one. After the last element it's over: a fourth <code>plate.next</code> raises the error <code>StopIteration</code> (“iteration reached an end”) – try it. And that is exactly the error <code>loop</code> catches: <code>loop do … end</code> repeats its block forever, until a <code>break</code> comes – or a <code>StopIteration</code>. Then it simply stops, quietly:</p>"
+            "html": "<p>Each <code>next</code> moves on by one. Add a fourth <code>plate.next</code> and run the cell: the plate is empty, and Ruby raises <code>StopIteration</code>. <code>loop do … end</code> repeats its block until a <code>break</code> – or until a <code>StopIteration</code>, which it catches before it stops quietly:</p>"
           },
           {
             "t": "c",
@@ -17159,7 +17247,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Not only <code>each</code> returns an Enumerator without a block – <code>map</code>, <code>select</code> and many others do too. You can hang further methods onto it. The most useful one is <code>with_index</code>: it hands the block the number as well, and unlike <code>each_with_index</code> from lesson {{nr:arrays}} it may start at 1 and fits onto any of these methods – <code>map</code> too:</p>"
+            "html": "<p><code>map</code>, <code>select</code> and many other methods hand you an Enumerator without a block too. You can hang another method onto it: <code>with_index(1)</code> gives the block a number that counts from 1, on <code>each</code> and on <code>map</code> alike:</p>"
           },
           {
             "t": "c",
@@ -17167,7 +17255,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bacon once, egg twice, toast three times. And now it gets endless: <code>cycle</code> goes round and round a list – after the last element the first one again, on and on. Handy for anything where you take turns – who does the dishes today? An endless Enumerator must never be walked through completely; an <code>each</code> on it would never stop. You take what you need: <code>first(5)</code> or <code>take(5)</code> fetch the first five, and <code>zip</code> takes exactly as many as the other list is long:</p>"
+            "html": "<p>Bacon once, egg twice, toast three times. Now endless: <code>cycle</code> goes round a list forever, which suits taking turns at the dishes. Never ask an endless Enumerator for all its elements: an <code>each</code> on it would never stop. <code>first(5)</code> takes five, and <code>zip</code> takes as many as the other list is long:</p>"
           },
           {
             "t": "c",
@@ -17175,7 +17263,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>You build endless lists of your own with <code>Enumerator.new</code>. Its block gets a helper, usually called <code>y</code>, and <code>y &lt;&lt; value</code> hands out the next value – much like <code>yield</code> from lesson {{nr:bloecke}}. The block may even hold an endless <code>loop</code>: it only runs as far as someone wants values, and then waits:</p>"
+            "html": "<p><code>Enumerator.new</code> builds an endless list of your own. Its block gets a helper, usually called <code>y</code>, and <code>y &lt;&lt; value</code> hands out the next value. The <code>loop</code> inside never ends by itself. How many values do you expect the block to hand out?</p>"
           },
           {
             "t": "c",
@@ -17183,7 +17271,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>first(10)</code> wanted ten values, so the block handed out ten values – not a single one more. A classic to build yourself is the <strong>Fibonacci numbers</strong>: each is the sum of the two before it, 0, 1, 1, 2, 3, 5, 8 … <code>a, b = b, a + b</code> moves both on at once. And <code>take_while</code> takes values <em>as long as</em> they meet a condition, and stops at the first one that doesn't. A <code>select</code>, on the other hand, would go on searching an endless list forever:</p>"
+            "html": "<p>Ten, not one more: the block runs only as far as someone asks, then waits. The Fibonacci numbers from lesson {{nr:rekursion}} work the same way; <code>a, b = b, a + b</code> moves both numbers on at once. <code>take_while</code> takes values while the block says true and stops at the first false. A <code>select</code> would search the endless list forever:</p>"
           },
           {
             "t": "c",
@@ -17191,7 +17279,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And if you do want to transform and sift an endless list? Normally every method in a chain works through the whole list before the next one gets its turn – for an endless list that would mean: never. <code>lazy</code> turns this around: each element travels through the whole chain on its own, and only the <code>first</code> at the end says when to stop. Watch the order in which things get computed:</p>"
+            "html": "<p>Normally each method in a chain works through the whole list before the next one starts. <code>lazy</code> sends one element at a time through the whole chain, and the <code>first</code> at the end says when to stop. Before you run it: how many “compute” lines will each chain print?</p>"
           },
           {
             "t": "c",
@@ -17199,7 +17287,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The eager chain computes all four numbers although only two are needed; the lazy one exactly two. With <code>(1..)</code> – a range without an end – instead of <code>(1..4)</code>, the eager one would never finish, and the cell would run until you reload the page (⚡ Live stops it after a second, ▶ doesn't). Better not try it. The lazy one, though, copes with the endless just fine – here with all the numbers from 1 and with the square numbers from above: which of them read the same backwards, like the palindromes from lesson {{nr:knobeln}}?</p>"
+            "html": "<p>The eager chain computes all four, the lazy one only the two it needs. With the endless range <code>(1..)</code> in place of <code>(1..4)</code>, the eager one would never finish (⚡ Live stops it after a second, ▶ does not). The lazy one copes: here are the multiples of 7, and the squares that read the same backwards, like the palindromes in lesson {{nr:knobeln}}:</p>"
           },
           {
             "t": "c",
@@ -17207,7 +17295,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A rule of thumb: an Enumerator is a list whose values only come into being when someone asks for them – that's why it may be endless. Never ask an endless list for <em>everything</em> (<code>each</code>, <code>map</code>, <code>select</code>, <code>to_a</code>, <code>sum</code>), only for as much as you need: with <code>next</code>, <code>first</code>, <code>take_while</code> or <code>zip</code>. And if you want to transform or sift along the way, switch on <code>lazy</code> first.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Task:</strong> Chunky lays bacon strips out in triangles: one at the top, two below it, three below that … How many strips a whole triangle takes is told by the <strong>triangular numbers</strong> 1, 3, 6, 10, 15 … – each is the one before plus the length of the new row. Build the endless Enumerator <code>triangles</code> with <code>Enumerator.new</code>: <code>triangles.first(6)</code> should give <code>[1, 3, 6, 10, 15, 21]</code>.</div>"
+            "html": "<p>In short: an Enumerator makes each value only when someone asks for it, so it may be endless. Ask an endless one only for what you need – with <code>next</code>, <code>first</code>, <code>take_while</code> or <code>zip</code> – and put <code>lazy</code> in front before you <code>map</code> or <code>select</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Task:</strong> Chunky lays bacon strips out in triangles: one at the top, two below it, three below that … How many strips a whole triangle takes is told by the <strong>triangular numbers</strong> 1, 3, 6, 10, 15 … – each is the one before plus the length of the new row. Build the endless Enumerator <code>triangles</code> with <code>Enumerator.new</code>: <code>triangles.first(6)</code> should give <code>[1, 3, 6, 10, 15, 21]</code>.</div>"
           },
           {
             "t": "x",
@@ -17215,9 +17303,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Like <code>squares</code> above, only with two variables: <code>total</code> and <code>row</code>. In every round of the <code>loop</code> you add the row to the total, hand out the total with <code>y &lt;&lt;</code> and count the row up by one."
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code> and <code>row = 1</code>, then <code>loop do</code> with <code>total += row</code>, <code>y &lt;&lt; total</code> and <code>row += 1</code>, then <code>end</code> twice.",
-            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)"
+            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
+            "feedback": [
+              {
+                "if": "(triangles.first(6) rescue nil).then { |t| t.is_a?(Array) && t.size < 6 }",
+                "say": "<code>triangles</code> runs out before six values: its block runs through once and ends. Put the adding and the handing out inside <code>loop do … end</code>, like <code>squares</code> above."
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [0, 1, 3, 6, 10, 15]",
+                "say": "The first value is 0: the block hands out the total before it adds the row. Add first, then <code>y &lt;&lt; total</code>."
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [1, 2, 3, 4, 5, 6]",
+                "say": "<code>triangles</code> gives 1, 2, 3, 4 …, one more each time. Hand out the total, not the row, and let the row grow by one every round."
+              },
+              {
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "say": "The values are right, but the task practises <code>Enumerator.new</code>: build <code>triangles</code> with it and hand out each total with <code>y &lt;&lt;</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -17242,7 +17348,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>終わりのない列：Enumeratorとlazy</h2><p>ブロックをつけずに<code>each</code>を呼ぶと、どうなるのでしょう？エラーにはなりません。<strong>Enumerator</strong>（列挙子）が返ってきます。リストを順にたどることができて、今どこにいるかを覚えているオブジェクトです。<code>next</code>を使えば、好きなときに要素を1つずつ取り出せます：</p>"
+            "html": "<h2>終わりのない列：Enumeratorとlazy</h2><p><code>each</code>には、これまで何度もブロックを渡してきました。ブロックをつけずに呼ぶと、Rubyは<strong>Enumerator</strong>（列挙子）を返します。リストを1歩ずつたどり、今どこにいるかを覚えているオブジェクトです。<code>next</code>で次の要素を取り出します：</p>"
           },
           {
             "t": "c",
@@ -17250,7 +17356,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>next</code>のたびに1つ先へ進みます。最後の要素のあとはおしまいです。4回目の<code>plate.next</code>は、<code>StopIteration</code>というエラーを起こします（「iteration reached an end」）。試してみてください。そして、まさにこのエラーをつかまえるのが<code>loop</code>です。<code>loop do … end</code>は、<code>break</code>が来るまで、あるいは<code>StopIteration</code>が来るまで、ブロックを終わりなくくり返します。そうなったら、静かに止まります：</p>"
+            "html": "<p><code>next</code>のたびに1つ先へ進みます。4回目の<code>plate.next</code>を書きたして、実行してみてください。皿はもう空なので、Rubyは<code>StopIteration</code>を起こします。<code>loop do … end</code>は、<code>break</code>が来るまでブロックをくり返します。<code>StopIteration</code>が来たときも、それをつかまえて静かに止まります：</p>"
           },
           {
             "t": "c",
@@ -17258,7 +17364,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ブロックなしでEnumeratorを返すのは<code>each</code>だけではありません。<code>map</code>や<code>select</code>など、ほかの多くのメソッドもそうです。そこにさらにメソッドをつなげられます。いちばん便利なのは<code>with_index</code>です。ブロックに番号もいっしょに渡してくれます。レッスン{{nr:arrays}}の<code>each_with_index</code>とちがって1から数え始められ、こうしたメソッドのどれにでもつなげられます。<code>map</code>にもです：</p>"
+            "html": "<p><code>map</code>や<code>select</code>など、ほかの多くのメソッドも、ブロックなしで呼ぶとEnumeratorを返します。そこにメソッドをつなげられます。<code>with_index(1)</code>は、1から数える番号をブロックに渡します。<code>each</code>でも<code>map</code>でも使えます：</p>"
           },
           {
             "t": "c",
@@ -17266,7 +17372,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ベーコンは1回、卵は2回、トーストは3回です。そして、ここから終わりがなくなります。<code>cycle</code>はリストをぐるぐる回ります。最後の要素のあとはまた最初から、いつまでも続きます。交代で何かをするときに便利です。今日の皿洗いはだれ？終わりのないEnumeratorを、最後までたどろうとしてはいけません。<code>each</code>をすると、いつまでも止まりません。必要な分だけ取りましょう。<code>first(5)</code>や<code>take(5)</code>は最初の5つを取り出し、<code>zip</code>はもう一方のリストの長さの分だけ取ります：</p>"
+            "html": "<p>ベーコンは1回、卵は2回、トーストは3回です。ここから終わりがなくなります。<code>cycle</code>はリストをいつまでもぐるぐる回ります。皿洗いの当番を交代で決めるのにぴったりです。終わりのないEnumeratorに、全部の要素をたずねてはいけません。<code>each</code>をすると、いつまでも止まりません。<code>first(5)</code>は5つ取り、<code>zip</code>はもう一方のリストの長さの分だけ取ります：</p>"
           },
           {
             "t": "c",
@@ -17274,7 +17380,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>自分だけの終わりのない列は、<code>Enumerator.new</code>で作ります。そのブロックは、ふつう<code>y</code>と呼ばれる助っ人を受け取ります。<code>y &lt;&lt; value</code>は次の値を差し出します。レッスン{{nr:bloecke}}の<code>yield</code>によく似ています。ブロックの中には、終わりのない<code>loop</code>を書いてもかまいません。だれかが値をほしがる分だけ進んで、そこで待つからです：</p>"
+            "html": "<p>自分だけの終わりのない列は、<code>Enumerator.new</code>で作ります。そのブロックは、ふつう<code>y</code>と呼ばれる助っ人を受け取ります。<code>y &lt;&lt; value</code>で次の値を差し出します。中の<code>loop</code>は自分では終わりません。ブロックはいくつの値を差し出すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -17282,7 +17388,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>first(10)</code>が値を10個ほしがったので、ブロックはちょうど10個の値を差し出しました。1つも多くありません。自分で作ってみたい定番は<strong>フィボナッチ数</strong>です。どの数も、前の2つの和になっています。0、1、1、2、3、5、8……。<code>a, b = b, a + b</code>は2つを一度に先へ進めます。そして<code>take_while</code>は、条件を満たす<em>あいだ</em>値を取り、満たさない最初の値で止まります。<code>select</code>だと、終わりのない列をいつまでも探し続けてしまいます：</p>"
+            "html": "<p>ちょうど10個で、1つも多くありません。ブロックはたずねられた分だけ進み、そこで待ちます。レッスン{{nr:rekursion}}のフィボナッチ数も同じように作れます。<code>a, b = b, a + b</code>は2つの数を一度に先へ進めます。<code>take_while</code>は、ブロックが真を返す<em>あいだ</em>値を取り、最初の偽で止まります。<code>select</code>だと、終わりのない列をいつまでも探し続けてしまいます：</p>"
           },
           {
             "t": "c",
@@ -17290,7 +17396,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>それでも、終わりのない列を変換したり、ふるい分けたりしたいときは？ふつう、つながったメソッドは、それぞれがリスト全体を処理してから次のメソッドに渡します。終わりのない列なら、それは「永遠に終わらない」ということです。<code>lazy</code>（「なまけもの」）はこれを逆にします。要素が1つずつ、つながり全体を通っていき、いつ終わるかは最後の<code>first</code>が決めます。どんな順番で計算されるか見てみましょう：</p>"
+            "html": "<p>ふつう、つながったメソッドは、それぞれがリスト全体を処理してから次に渡します。<code>lazy</code>（なまけもの）をつけると、要素を1つずつ、つながり全体に通します。いつ終わるかは、最後の<code>first</code>が決めます。実行する前に予想してください。それぞれ“compute”の行をいくつ出すでしょう？</p>"
           },
           {
             "t": "c",
@@ -17298,7 +17404,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>せっかちなほうは、2つしかいらないのに4つとも計算します。なまけもののほうは、ちょうど2つです。<code>(1..4)</code>のかわりに終わりのない範囲<code>(1..)</code>を使うと、せっかちなほうはいつまでも終わらず、ページを読みこみ直すまでセルが動き続けます（⚡ライブは1秒で止めてくれますが、▶は止めません）。試さないほうがいいでしょう。なまけもののほうは、終わりのない列ともうまくつきあえます。ここでは1から始まるすべての数と、上の平方数を使います。レッスン{{nr:knobeln}}の回文のように、逆から読んでも同じになる平方数はどれでしょう？</p>"
+            "html": "<p>せっかちなほうは4つとも計算し、なまけもののほうは必要な2つだけです。<code>(1..4)</code>のかわりに終わりのない範囲<code>(1..)</code>を使うと、せっかちなほうはいつまでも終わりません（⚡ライブは1秒で止めますが、▶は止めません）。なまけもののほうは大丈夫です。ここでは7の倍数と、レッスン{{nr:knobeln}}の回文のように逆から読んでも同じ平方数を探します：</p>"
           },
           {
             "t": "c",
@@ -17306,7 +17412,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>目安はこうです。Enumeratorは、だれかが値をたずねたときにはじめて値ができるリストです。だから終わりがなくてもかまいません。終わりのない列には、<em>全部</em>をたずねてはいけません（<code>each</code>、<code>map</code>、<code>select</code>、<code>to_a</code>、<code>sum</code>）。<code>next</code>、<code>first</code>、<code>take_while</code>、<code>zip</code>で、必要な分だけたずねましょう。とちゅうで変換したり、ふるい分けたりしたいなら、先に<code>lazy</code>をつけます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Enumerator.html' target='_blank'>Enumerator</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Enumerator=3a=3aLazy.html' target='_blank'>Enumerator::Lazy</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/cycle.html' target='_blank'>Array#cycle</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/take_while.html' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>課題：</strong>Chunkyはベーコンを三角形に並べます。いちばん上に1本、その下に2本、さらにその下に3本……。三角形全体に何本いるかは<strong>三角数</strong>1、3、6、10、15……が教えてくれます。どれも、1つ前の数に新しい段の長さをたしたものです。<code>Enumerator.new</code>で、終わりのないEnumerator<code>triangles</code>を作りましょう。<code>triangles.first(6)</code>が<code>[1, 3, 6, 10, 15, 21]</code>になるようにします。</div>"
+            "html": "<p>まとめると、Enumeratorは、たずねられたときにはじめて値を作ります。だから終わりがなくてもかまいません。終わりのない列には、<code>next</code>、<code>first</code>、<code>take_while</code>、<code>zip</code>で必要な分だけたずねましょう。<code>map</code>や<code>select</code>をつなぐ前には、<code>lazy</code>をつけます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Enumerator.html' target='_blank'>Enumerator</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Enumerator=3a=3aLazy.html' target='_blank'>Enumerator::Lazy</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/cycle.html' target='_blank'>Array#cycle</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/take_while.html' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>課題：</strong>Chunkyはベーコンを三角形に並べます。いちばん上に1本、その下に2本、さらにその下に3本……。三角形全体に何本いるかは<strong>三角数</strong>1、3、6、10、15……が教えてくれます。どれも、1つ前の数に新しい段の長さをたしたものです。<code>Enumerator.new</code>で、終わりのないEnumerator<code>triangles</code>を作りましょう。<code>triangles.first(6)</code>が<code>[1, 3, 6, 10, 15, 21]</code>になるようにします。</div>"
           },
           {
             "t": "x",
@@ -17314,9 +17420,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上の<code>squares</code>と同じで、変数を2つ使うんだ。<code>total</code>と<code>row</code>だよ。<code>loop</code>の1回ごとに、段の長さを合計にたして、<code>y &lt;&lt;</code>で合計を差し出して、段を1つ増やそう。"
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code>と<code>row = 1</code>、それから<code>loop do</code>の中に<code>total += row</code>、<code>y &lt;&lt; total</code>、<code>row += 1</code>。最後に<code>end</code>を2つだよ。",
-            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)"
+            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
+            "feedback": [
+              {
+                "if": "(triangles.first(6) rescue nil).then { |t| t.is_a?(Array) && t.size < 6 }",
+                "say": "<code>triangles</code>が6個より前に終わっちゃうよ。ブロックが1回通って終わってるんだ。たし算と差し出しを、上の<code>squares</code>みたいに<code>loop do … end</code>の中に入れよう。"
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [0, 1, 3, 6, 10, 15]",
+                "say": "最初の値が0になってるよ。段をたす前に合計を差し出してるんだ。先にたして、それから<code>y &lt;&lt; total</code>だよ。"
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [1, 2, 3, 4, 5, 6]",
+                "say": "<code>triangles</code>が1、2、3、4……と1つずつしか増えてないね。段じゃなくて合計を差し出して、段は毎回1つ増やそう。"
+              },
+              {
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "say": "値は合ってるけど、この課題は<code>Enumerator.new</code>の練習だよ。それで<code>triangles</code>を作って、合計を<code>y &lt;&lt;</code>で差し出そう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -17341,7 +17465,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Listes sans fin : Enumerator et lazy</h2><p>Que se passe-t-il au juste quand vous appelez <code>each</code> en oubliant le bloc ? Pas d’erreur – vous récupérez un <strong>Enumerator</strong> : un objet capable de parcourir la liste et qui se souvient de l’endroit où il en est. Avec <code>next</code>, vous allez chercher un élément après l’autre, quand vous le voulez :</p>"
+            "html": "<h2>Listes sans fin : Enumerator et lazy</h2><p>Vous avez souvent donné un bloc à <code>each</code>. Sans bloc, Ruby vous rend un <strong>Enumerator</strong> : un objet qui parcourt la liste pas à pas et se souvient de l’endroit où il en est. <code>next</code> va chercher l’élément suivant :</p>"
           },
           {
             "t": "c",
@@ -17349,7 +17473,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque <code>next</code> avance d’un cran. Après le dernier élément, c’est fini : un quatrième <code>plate.next</code> lève l’erreur <code>StopIteration</code> (« l’itération est arrivée au bout ») – essayez. Et c’est justement l’erreur que <code>loop</code> attrape : <code>loop do … end</code> répète son bloc indéfiniment, jusqu’à ce qu’arrive un <code>break</code> – ou une <code>StopIteration</code>. Alors il s’arrête, tout simplement, sans bruit :</p>"
+            "html": "<p>Chaque <code>next</code> avance d’un cran. Ajoutez un quatrième <code>plate.next</code> et exécutez la cellule : l’assiette est vide, et Ruby lève <code>StopIteration</code>. <code>loop do … end</code> répète son bloc jusqu’à un <code>break</code> – ou jusqu’à une <code>StopIteration</code>, qu’il attrape avant de s’arrêter sans bruit :</p>"
           },
           {
             "t": "c",
@@ -17357,7 +17481,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il n’y a pas que <code>each</code> qui renvoie un Enumerator sans bloc – <code>map</code>, <code>select</code> et bien d’autres le font aussi. Vous pouvez y accrocher d’autres méthodes. La plus utile est <code>with_index</code> : elle passe aussi le numéro au bloc et, contrairement à <code>each_with_index</code> de la leçon {{nr:arrays}}, elle peut commencer à 1 et s’accroche à n’importe laquelle de ces méthodes – <code>map</code> compris :</p>"
+            "html": "<p><code>map</code>, <code>select</code> et bien d’autres méthodes renvoient elles aussi un Enumerator sans bloc. Vous pouvez y accrocher une autre méthode : <code>with_index(1)</code> donne au bloc un numéro qui commence à 1, aussi bien avec <code>each</code> qu’avec <code>map</code> :</p>"
           },
           {
             "t": "c",
@@ -17365,7 +17489,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le bacon une fois, l’œuf deux fois, le toast trois fois. Et maintenant, ça devient sans fin : <code>cycle</code> tourne en rond sur une liste – après le dernier élément revient le premier, encore et encore. Pratique pour tout ce qui se fait à tour de rôle – qui fait la vaisselle aujourd’hui ? Un Enumerator sans fin ne doit jamais être parcouru en entier ; un <code>each</code> dessus ne s’arrêterait jamais. Vous prenez ce dont vous avez besoin : <code>first(5)</code> ou <code>take(5)</code> vont chercher les cinq premiers, et <code>zip</code> en prend exactement autant que l’autre liste est longue :</p>"
+            "html": "<p>Le bacon une fois, l’œuf deux fois, le toast trois fois. Passons à l’infini : <code>cycle</code> tourne en rond sur une liste, sans fin, ce qui convient bien à un tour de vaisselle. Ne demandez jamais tous ses éléments à un Enumerator sans fin : un <code>each</code> ne s’arrêterait jamais. <code>first(5)</code> en prend cinq, et <code>zip</code> en prend autant que l’autre liste a d’éléments :</p>"
           },
           {
             "t": "c",
@@ -17373,7 +17497,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vous construisez vos propres listes sans fin avec <code>Enumerator.new</code>. Son bloc reçoit un assistant, appelé d’habitude <code>y</code>, et <code>y &lt;&lt; value</code> livre la valeur suivante – un peu comme <code>yield</code> dans la leçon {{nr:bloecke}}. Le bloc peut même contenir un <code>loop</code> sans fin : il ne tourne que tant que quelqu’un réclame des valeurs, puis il attend :</p>"
+            "html": "<p>Vos propres listes sans fin, vous les construisez avec <code>Enumerator.new</code>. Son bloc reçoit un assistant, appelé d’habitude <code>y</code>, et <code>y &lt;&lt; value</code> livre la valeur suivante. Le <code>loop</code> à l’intérieur ne s’arrête jamais de lui-même. D’après vous, combien de valeurs le bloc va-t-il livrer ?</p>"
           },
           {
             "t": "c",
@@ -17381,7 +17505,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>first(10)</code> voulait dix valeurs, alors le bloc a livré dix valeurs – pas une de plus. Un classique à construire soi-même, ce sont les <strong>nombres de Fibonacci</strong> : chacun est la somme des deux précédents, 0, 1, 1, 2, 3, 5, 8 … <code>a, b = b, a + b</code> fait avancer les deux d’un coup. Et <code>take_while</code> prend des valeurs <em>tant qu’</em>elles remplissent une condition, et s’arrête à la première qui ne la remplit pas. Un <code>select</code>, en revanche, continuerait à chercher dans une liste sans fin pour toujours :</p>"
+            "html": "<p>Dix, pas une de plus : le bloc n’avance que tant qu’on lui demande des valeurs, puis il attend. Les nombres de Fibonacci de la leçon {{nr:rekursion}} se construisent de la même façon ; <code>a, b = b, a + b</code> fait avancer les deux nombres d’un coup. <code>take_while</code> prend des valeurs tant que le bloc répond vrai et s’arrête au premier faux. Un <code>select</code> chercherait sans fin dans la liste :</p>"
           },
           {
             "t": "c",
@@ -17389,7 +17513,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et si vous voulez quand même transformer et filtrer une liste sans fin ? Normalement, chaque méthode d’une chaîne traite toute la liste avant que la suivante ait son tour – pour une liste sans fin, cela voudrait dire : jamais. <code>lazy</code> renverse les choses : chaque élément traverse seul toute la chaîne, et c’est seulement le <code>first</code> à la fin qui dit quand s’arrêter. Regardez dans quel ordre les calculs se font :</p>"
+            "html": "<p>D’habitude, chaque méthode d’une chaîne traite toute la liste avant que la suivante prenne le relais. <code>lazy</code> (« paresseux ») fait passer les éléments un par un dans toute la chaîne, et le <code>first</code> final dit quand s’arrêter. Avant d’exécuter : combien de lignes « compute » chaque chaîne va-t-elle afficher ?</p>"
           },
           {
             "t": "c",
@@ -17397,7 +17521,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La chaîne pressée (<em>eager</em>) calcule les quatre nombres alors que deux seulement sont nécessaires ; la paresseuse (<em>lazy</em>) exactement deux. Avec <code>(1..)</code> – un range sans fin – au lieu de <code>(1..4)</code>, la pressée ne finirait jamais, et la cellule tournerait jusqu’à ce que vous rechargiez la page (⚡ Live l’arrête au bout d’une seconde, ▶ non). Mieux vaut ne pas essayer. La paresseuse, elle, s’en sort très bien avec l’infini – ici avec tous les nombres à partir de 1 et avec les carrés de tout à l’heure : lesquels se lisent pareil à l’envers, comme les palindromes de la leçon {{nr:knobeln}} ?</p>"
+            "html": "<p>La chaîne pressée calcule les quatre, la paresseuse seulement les deux dont elle a besoin. Avec l’intervalle sans fin <code>(1..)</code> à la place de <code>(1..4)</code>, la pressée ne finirait jamais (⚡ Live l’arrête au bout d’une seconde, ▶ non). La paresseuse s’en sort : voici les multiples de 7, et les carrés qui se lisent pareil dans les deux sens, comme les palindromes de la leçon {{nr:knobeln}} :</p>"
           },
           {
             "t": "c",
@@ -17405,17 +17529,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une règle simple : un Enumerator est une liste dont les valeurs ne naissent qu’au moment où quelqu’un les demande – c’est pour cela qu’elle peut être sans fin. Ne demandez jamais <em>tout</em> à une liste sans fin (<code>each</code>, <code>map</code>, <code>select</code>, <code>to_a</code>, <code>sum</code>), seulement ce dont vous avez besoin : avec <code>next</code>, <code>first</code>, <code>take_while</code> ou <code>zip</code>. Et si vous voulez transformer ou filtrer en chemin, activez d’abord <code>lazy</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Exercice :</strong> Chunky dispose des tranches de bacon en triangles : une en haut, deux en dessous, trois encore en dessous … Combien de tranches il faut pour un triangle entier, ce sont les <strong>nombres triangulaires</strong> qui le disent : 1, 3, 6, 10, 15 … – chacun vaut le précédent plus la longueur de la nouvelle rangée. Construisez l’Enumerator sans fin <code>triangles</code> avec <code>Enumerator.new</code> : <code>triangles.first(6)</code> doit donner <code>[1, 3, 6, 10, 15, 21]</code>.</div>"
+            "html": "<p>En bref : un Enumerator ne crée chaque valeur qu’au moment où on la lui demande ; c’est pourquoi il peut être sans fin. À une liste sans fin, demandez seulement ce dont vous avez besoin – avec <code>next</code>, <code>first</code>, <code>take_while</code> ou <code>zip</code> – et placez <code>lazy</code> devant avant d’enchaîner <code>map</code> ou <code>select</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Exercice :</strong> Chunky dispose des tranches de bacon en triangles : une en haut, deux en dessous, trois encore en dessous … Combien de tranches il faut pour un triangle entier, ce sont les <strong>nombres triangulaires</strong> qui le disent : 1, 3, 6, 10, 15 … – chacun vaut le précédent plus la longueur de la nouvelle rangée. Construisez l’Enumerator sans fin <code>triangles</code> avec <code>Enumerator.new</code> : <code>triangles.first(6)</code> doit donner <code>[1, 3, 6, 10, 15, 21]</code>.</div>"
           },
           {
             "t": "x",
             "code": "# triangles = Enumerator.new do |y|\n#   ...   # commencer avec 0 tranche et la rangée 1,\n#   ...   # puis sans fin : ajouter la rangée, livrer la somme, rangée suivante\n# end\n\n# triangles.first(6)",
             "hints": [
-              "Comme <code>squares</code> plus haut, mais avec deux variables : <code>total</code> et <code>row</code>. À chaque tour du <code>loop</code>, tu ajoutes la rangée au total, tu livres le total avec <code>y &lt;&lt;</code> et tu augmentes la rangée de un."
+              "Comme <code>squares</code> plus haut, mais avec deux variables : <code>total</code> et <code>row</code>. À chaque tour du <code>loop</code>, ajoutez la rangée au total, livrez le total avec <code>y &lt;&lt;</code> et augmentez la rangée de un."
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code> et <code>row = 1</code>, puis <code>loop do</code> avec <code>total += row</code>, <code>y &lt;&lt; total</code> et <code>row += 1</code>, puis deux fois <code>end</code>.",
-            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)"
+            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
+            "feedback": [
+              {
+                "if": "(triangles.first(6) rescue nil).then { |t| t.is_a?(Array) && t.size < 6 }",
+                "say": "<code>triangles</code> s’arrête avant six valeurs : son bloc passe une seule fois et se termine. Placez l’ajout et la livraison dans <code>loop do … end</code>, comme pour <code>squares</code> plus haut."
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [0, 1, 3, 6, 10, 15]",
+                "say": "La première valeur est 0 : le bloc livre le total avant d’y ajouter la rangée. Ajoutez d’abord, puis <code>y &lt;&lt; total</code>."
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [1, 2, 3, 4, 5, 6]",
+                "say": "<code>triangles</code> donne 1, 2, 3, 4…, un de plus à chaque fois. Livrez le total, pas la rangée, et faites grandir la rangée de un à chaque tour."
+              },
+              {
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "say": "Les valeurs sont justes, mais l’exercice porte sur <code>Enumerator.new</code> : construisez <code>triangles</code> avec lui et livrez chaque total avec <code>y &lt;&lt;</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -17440,7 +17582,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Liste infinite: Enumerator e lazy</h2><p>Che cosa succede davvero quando chiami <code>each</code> senza il blocco? Nessun errore: ottieni un <strong>Enumerator</strong>, un oggetto che sa percorrere la lista e si ricorda a che punto è arrivato. Con <code>next</code> prendi un elemento dopo l'altro, quando vuoi tu:</p>"
+            "html": "<h2>Liste infinite: Enumerator e lazy</h2><p>Hai già passato tante volte un blocco a <code>each</code>. Se lo togli, Ruby ti restituisce un <strong>Enumerator</strong>: un oggetto che percorre la lista un passo alla volta e si ricorda dov'è arrivato. <code>next</code> prende l'elemento successivo:</p>"
           },
           {
             "t": "c",
@@ -17448,7 +17590,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni <code>next</code> va avanti di uno. Dopo l'ultimo elemento è finita: un quarto <code>plate.next</code> solleva l'errore <code>StopIteration</code> (“l'iterazione è arrivata alla fine”). Provalo! Ed è proprio l'errore che <code>loop</code> intercetta: <code>loop do … end</code> ripete il suo blocco all'infinito, finché non arriva un <code>break</code>, oppure uno <code>StopIteration</code>. A quel punto si ferma e basta, senza fare storie:</p>"
+            "html": "<p>Ogni <code>next</code> va avanti di uno. Aggiungi un quarto <code>plate.next</code> ed esegui la cella: il piatto è vuoto, e Ruby solleva <code>StopIteration</code>. <code>loop do … end</code> ripete il suo blocco finché arriva un <code>break</code>, oppure uno <code>StopIteration</code>, che intercetta prima di fermarsi senza errori:</p>"
           },
           {
             "t": "c",
@@ -17456,7 +17598,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Non solo <code>each</code> restituisce un Enumerator se manca il blocco: lo fanno anche <code>map</code>, <code>select</code> e molti altri. A questo Enumerator puoi agganciare altri metodi. Il più utile è <code>with_index</code>: passa al blocco anche il numero e, a differenza di <code>each_with_index</code> della lezione {{nr:arrays}}, può partire da 1 e si aggancia a uno qualsiasi di questi metodi, anche a <code>map</code>:</p>"
+            "html": "<p>Anche <code>map</code>, <code>select</code> e molti altri metodi restituiscono un Enumerator se manca il blocco. Puoi agganciarci un altro metodo: <code>with_index(1)</code> passa al blocco un numero che parte da 1, sia con <code>each</code> sia con <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -17464,7 +17606,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il bacon una volta, l'uovo due volte, il toast tre volte. E adesso si va all'infinito: <code>cycle</code> gira in tondo su una lista: dopo l'ultimo elemento ricomincia dal primo, ancora e ancora. Comodo per tutto ciò che si fa a turno: chi lava i piatti oggi? Un Enumerator infinito non va mai percorso fino in fondo; un <code>each</code> non si fermerebbe mai. Prendi solo quello che ti serve: <code>first(5)</code> o <code>take(5)</code> prendono i primi cinque, e <code>zip</code> ne prende esattamente quanti sono gli elementi dell'altra lista:</p>"
+            "html": "<p>Il bacon una volta, l'uovo due, il toast tre. Ora si va all'infinito: <code>cycle</code> gira in tondo su una lista, senza fine, ed è comodo per fare i turni dei piatti. A un Enumerator infinito non chiedere mai tutti gli elementi: un <code>each</code> non si fermerebbe mai. <code>first(5)</code> ne prende cinque, e <code>zip</code> ne prende tanti quanti sono gli elementi dell'altra lista:</p>"
           },
           {
             "t": "c",
@@ -17472,7 +17614,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le tue liste infinite le costruisci con <code>Enumerator.new</code>. Il suo blocco riceve un aiutante, di solito chiamato <code>y</code>, e <code>y &lt;&lt; value</code> consegna il valore successivo, un po' come <code>yield</code> nella lezione {{nr:bloecke}}. Il blocco può contenere perfino un <code>loop</code> infinito: va avanti solo finché qualcuno chiede valori, poi aspetta:</p>"
+            "html": "<p>Le tue liste infinite le costruisci con <code>Enumerator.new</code>. Il suo blocco riceve un aiutante, di solito chiamato <code>y</code>, e <code>y &lt;&lt; value</code> consegna il valore successivo. Il <code>loop</code> lì dentro non finisce mai da solo. Quanti valori pensi che consegnerà il blocco?</p>"
           },
           {
             "t": "c",
@@ -17480,7 +17622,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>first(10)</code> voleva dieci valori, quindi il blocco ha consegnato dieci valori, nemmeno uno di più. Un classico da costruire da soli sono i <strong>numeri di Fibonacci</strong>: ognuno è la somma dei due precedenti, 0, 1, 1, 2, 3, 5, 8 … <code>a, b = b, a + b</code> li fa avanzare tutti e due in un colpo. E <code>take_while</code> prende valori <em>finché</em> soddisfano una condizione, e si ferma al primo che non la soddisfa. Un <code>select</code>, invece, continuerebbe a cercare in una lista infinita per sempre:</p>"
+            "html": "<p>Dieci, nemmeno uno di più: il blocco va avanti solo finché qualcuno chiede, poi aspetta. Allo stesso modo si costruiscono i numeri di Fibonacci della lezione {{nr:rekursion}}; <code>a, b = b, a + b</code> fa avanzare i due numeri in un colpo. <code>take_while</code> prende valori finché il blocco dice vero e si ferma al primo falso. Un <code>select</code> cercherebbe nella lista infinita per sempre:</p>"
           },
           {
             "t": "c",
@@ -17488,7 +17630,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E se vuoi comunque trasformare e filtrare una lista infinita? Di solito ogni metodo di una catena elabora tutta la lista prima che tocchi al successivo: con una lista infinita vorrebbe dire mai. <code>lazy</code> ribalta le cose: ogni elemento attraversa da solo tutta la catena, e solo il <code>first</code> alla fine dice quando fermarsi. Guarda in che ordine vengono fatti i calcoli:</p>"
+            "html": "<p>Di solito ogni metodo di una catena elabora tutta la lista prima che tocchi al successivo. <code>lazy</code> (“pigro”) fa passare gli elementi uno alla volta per tutta la catena, e il <code>first</code> alla fine dice quando fermarsi. Prima di eseguire: quante righe “compute” stamperà ciascuna catena?</p>"
           },
           {
             "t": "c",
@@ -17496,7 +17638,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La catena impaziente (<em>eager</em>) calcola tutti e quattro i numeri anche se ne servono solo due; quella pigra (<em>lazy</em>) esattamente due. Con <code>(1..)</code>, un range senza fine, al posto di <code>(1..4)</code>, quella impaziente non finirebbe mai, e la cella continuerebbe a girare finché non ricarichi la pagina (⚡ Live la ferma dopo un secondo, ▶ no). Meglio non provarci. Quella pigra, invece, se la cava benissimo con l'infinito: qui con tutti i numeri da 1 in poi e con i quadrati di prima. Quali si leggono uguali anche al contrario, come i palindromi della lezione {{nr:knobeln}}?</p>"
+            "html": "<p>La catena impaziente li calcola tutti e quattro, quella pigra solo i due che le servono. Con il range infinito <code>(1..)</code> al posto di <code>(1..4)</code>, quella impaziente non finirebbe mai (⚡ Live la ferma dopo un secondo, ▶ no). Quella pigra se la cava: ecco i multipli di 7 e i quadrati che si leggono uguali al contrario, come i palindromi della lezione {{nr:knobeln}}:</p>"
           },
           {
             "t": "c",
@@ -17504,7 +17646,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Una regola pratica: un Enumerator è una lista i cui valori nascono solo quando qualcuno li chiede, ed è per questo che può essere infinita. A una lista infinita non chiedere mai <em>tutto</em> (<code>each</code>, <code>map</code>, <code>select</code>, <code>to_a</code>, <code>sum</code>), ma solo quanto ti serve: con <code>next</code>, <code>first</code>, <code>take_while</code> o <code>zip</code>. E se vuoi trasformare o filtrare strada facendo, attiva prima <code>lazy</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Esercizio:</strong> Chunky dispone le strisce di bacon a triangolo: una in cima, due sotto, tre ancora più sotto … Quante strisce servono per un triangolo intero te lo dicono i <strong>numeri triangolari</strong> 1, 3, 6, 10, 15 …: ognuno è il precedente più la lunghezza della nuova fila. Costruisci con <code>Enumerator.new</code> l'Enumerator infinito <code>triangles</code>: <code>triangles.first(6)</code> deve dare <code>[1, 3, 6, 10, 15, 21]</code>.</div>"
+            "html": "<p>In breve: un Enumerator crea ogni valore solo quando qualcuno lo chiede, per questo può essere infinito. A una lista infinita chiedi solo quello che ti serve, con <code>next</code>, <code>first</code>, <code>take_while</code> o <code>zip</code>, e metti <code>lazy</code> davanti prima di agganciare <code>map</code> o <code>select</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerator.html' target='_blank'>Enumerator</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerator/Lazy.html' target='_blank'>Enumerator::Lazy</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-cycle' target='_blank'>Array#cycle</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-take_while' target='_blank'>Enumerable#take_while</a></div><div class='task'><strong>Esercizio:</strong> Chunky dispone le strisce di bacon a triangolo: una in cima, due sotto, tre ancora più sotto … Quante strisce servono per un triangolo intero te lo dicono i <strong>numeri triangolari</strong> 1, 3, 6, 10, 15 …: ognuno è il precedente più la lunghezza della nuova fila. Costruisci con <code>Enumerator.new</code> l'Enumerator infinito <code>triangles</code>: <code>triangles.first(6)</code> deve dare <code>[1, 3, 6, 10, 15, 21]</code>.</div>"
           },
           {
             "t": "x",
@@ -17512,9 +17654,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Come <code>squares</code> qui sopra, solo con due variabili: <code>total</code> e <code>row</code>. A ogni giro del <code>loop</code> aggiungi la fila al totale, consegni il totale con <code>y &lt;&lt;</code> e aumenti la fila di uno."
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code> e <code>row = 1</code>, poi <code>loop do</code> con <code>total += row</code>, <code>y &lt;&lt; total</code> e <code>row += 1</code>, poi due volte <code>end</code>.",
-            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)"
+            "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
+            "feedback": [
+              {
+                "if": "(triangles.first(6) rescue nil).then { |t| t.is_a?(Array) && t.size < 6 }",
+                "say": "<code>triangles</code> si ferma prima di sei valori: il blocco passa una volta sola e finisce. Metti l'aggiunta e la consegna dentro <code>loop do … end</code>, come in <code>squares</code> qui sopra."
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [0, 1, 3, 6, 10, 15]",
+                "say": "Il primo valore è 0: il blocco consegna il totale prima di aggiungere la fila. Prima aggiungi, poi <code>y &lt;&lt; total</code>."
+              },
+              {
+                "if": "(triangles.first(6) rescue nil) == [1, 2, 3, 4, 5, 6]",
+                "say": "<code>triangles</code> dà 1, 2, 3, 4…, uno in più ogni volta. Consegna il totale, non la fila, e fai crescere la fila di uno a ogni giro."
+              },
+              {
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "say": "I valori sono giusti, ma l'esercizio allena <code>Enumerator.new</code>: costruisci <code>triangles</code> con quello e consegna ogni totale con <code>y &lt;&lt;</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -17542,7 +17702,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Malen mit Chunky</h2><p>In den 1960ern erfanden Seymour Papert und seine Kollegen die Sprache Logo: Kinder steuerten darin eine <em>Schildkröte</em> (englisch <em>turtle</em>), die beim Laufen eine Spur zog. Hier ist Chunky die Schildkröte. Was du in <code>turtle do</code> … <code>end</code> schreibst, sind Befehle an Chunky:</p><ul><li><code>forward 100</code> – 100 Schritte geradeaus, und dabei zeichnen</li><li><code>right 90</code>, <code>left 90</code> – sich um 90 Grad drehen</li><li><code>pen_up</code>, <code>pen_down</code>, <code>color \"red\"</code>, <code>pen_width 5</code></li></ul><p>Chunky startet in der Mitte und schaut nach oben. Ein Quadrat ist viermal „vor und rechts drehen“ – eine Schleife wie in Lektion {{nr:schleifen}}:</p>"
+            "html": "<h2>Malen mit Chunky</h2><p>In dieser Lektion zeichnet Chunky, der Fuchs. In <code>turtle do</code> … <code>end</code> gibst du die Befehle: <code>forward 100</code> geht 100 Schritte und zieht dabei einen Strich, <code>right 90</code> dreht um 90 Grad nach rechts. Chunky startet in der Mitte und schaut nach oben. Bevor du die Zelle ausführst: Was entsteht, wenn Chunky viermal vorwärts geht und sich nach rechts dreht?</p>"
           },
           {
             "t": "c",
@@ -17550,23 +17710,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das <code>=&gt; #&lt;Turtle 4 lines …&gt;</code> darunter ist Chunkys Protokoll: jeder Strich wird mitgeschrieben. Bei einem Vieleck dreht sich Chunky einmal ganz herum, also um 360 Grad – an jeder Ecke um <code>360.0 / ecken</code>. Das wird eine Methode wie in Lektion {{nr:methoden}}, diesmal mit zwei Parametern – und Methoden, die du selbst schreibst, kennt Chunky im <code>turtle</code>-Block auch. Neu sind zwei Dinge: <code>(3..8).each</code> geht die Zahlen von 3 bis 8 durch (ein <em>Range</em>), und <code>{ … }</code> ist die kurze Schreibweise für <code>do</code> … <code>end</code>:</p>"
+            "html": "<p>Ein Quadrat. Die Idee stammt aus Logo, einer Programmiersprache für Kinder, die Seymour Papert und seine Kollegen Ende der 1960er-Jahre entwickelt haben: Dort zog eine Schildkröte (englisch <em>turtle</em>) eine Spur hinter sich her. Die Zeile unter dem Bild ist Chunkys Protokoll, auf Englisch: 4 Striche (<em>lines</em>), zurück bei (0, 0), und „looking 0°“ heisst: Blick wieder nach oben. Jedes regelmässige Vieleck geht so: Chunky dreht sich einmal ganz herum, 360 Grad, an jeder Ecke also um <code>360.0 / ecken</code>. Eine Methode wie in Lektion {{nr:methoden}} zeichnet sie alle, und deine eigenen Methoden funktionieren auch in <code>turtle</code>:</p>"
           },
           {
             "t": "c",
-            "code": "def vieleck(ecken, seite)\n  ecken.times do\n    forward seite\n    right 360.0 / ecken\n  end\nend\n\nturtle do\n  (3..8).each do |ecken|\n    color \"hsl(#{ecken * 45}, 70%, 45%)\"\n    vieleck(ecken, 60)\n  end\nend\n\n# dreht sich Chunky insgesamt zweimal ganz herum, wird es ein Stern\nturtle { 5.times { forward 150; right 144 } }"
+            "code": "def vieleck(ecken, seite)\n  ecken.times do\n    forward seite\n    right 360.0 / ecken\n  end\nend\n\nturtle do\n  (3..8).each do |ecken|\n    color \"hsl(#{ecken * 45}, 70%, 45%)\"   # jede Form in neuer Farbe\n    vieleck(ecken, 60)\n  end\nend"
           },
           {
             "t": "h",
-            "html": "<p>Jetzt wird es magisch: eine Methode, die sich <strong>selbst aufruft</strong>. Ein Baum ist ein Stamm mit zwei kleineren Bäumen darauf – und jeder davon ist wieder ein Stamm mit zwei noch kleineren Bäumen … Damit das aufhört, braucht die Methode eine <strong>Abbruchbedingung</strong>: <code>return if tiefe == 0</code> beendet sie sofort, wenn die Tiefe 0 ist – dann zeichnet sie nichts mehr. Das heisst <strong>Rekursion</strong>. Am Schluss geht Chunky mit <code>back</code> zurück, damit der Aufrufer dort weitermacht, wo er aufgehört hat.</p>"
+            "html": "<p>Auch die Rekursion aus Lektion {{nr:rekursion}} kann zeichnen. Ein Baum ist ein Stamm mit zwei kleineren Bäumen darauf, und <code>return if tiefe == 0</code> ist der Basisfall. Neu ist ein Befehl: <code>back</code> geht rückwärts. Chunky läuft den Stamm wieder hinunter und endet dort, wo der Baum begann – wie beim Quadrat:</p>"
           },
           {
             "t": "c",
-            "code": "def baum(laenge, tiefe)\n  return if tiefe == 0   # die Abbruchbedingung\n\n  forward laenge\n  left 25\n  baum(laenge * 0.7, tiefe - 1)   # der linke kleine Baum\n  right 50\n  baum(laenge * 0.7, tiefe - 1)   # der rechte kleine Baum\n  left 25\n  back laenge                     # zurück zum Anfang des Stamms\nend\n\nturtle do\n  color \"#3a8d3a\"\n  baum(80, 7)\nend"
+            "code": "def baum(laenge, tiefe)\n  return if tiefe == 0   # der Basisfall\n\n  forward laenge\n  left 25\n  baum(laenge * 0.7, tiefe - 1)   # der linke kleine Baum\n  right 50\n  baum(laenge * 0.7, tiefe - 1)   # der rechte kleine Baum\n  left 25\n  back laenge                     # zurück zum Anfang des Stamms\nend\n\nturtle { color \"#3a8d3a\"; baum(80, 7) }"
           },
           {
             "t": "h",
-            "html": "<div class='task'><strong>Aufgabe:</strong> Zeichne die <strong>Koch-Schneeflocke</strong>. Eine Koch-Kurve der Tiefe 0 ist ein gerader Strich. Eine Kurve der Tiefe <code>n</code> besteht aus vier Kurven der Tiefe <code>n - 1</code>, jede ein Drittel so lang, mit <code>left 60</code>, <code>right 120</code> und <code>left 60</code> dazwischen. Ergänze den <code>else</code>-Zweig – drei Kurven der Tiefe 3 ergeben die Flocke.</div>"
+            "html": "<p>Lösch jetzt die Zeile <code>back laenge</code> und zeichne den Baum noch einmal: Jeder kleine Baum beginnt dort, wo der vorige aufgehört hat, und die Äste laufen kreuz und quer. Setz die Zeile danach wieder ein.</p><div class='task'><strong>Aufgabe:</strong> Zeichne die <strong>Koch-Schneeflocke</strong>. Eine Koch-Kurve der Tiefe 0 ist ein gerader Strich. Eine Kurve der Tiefe <code>n</code> besteht aus vier Kurven der Tiefe <code>n - 1</code>, jede ein Drittel so lang, mit <code>left 60</code>, <code>right 120</code> und <code>left 60</code> dazwischen. Ergänze den <code>else</code>-Zweig – drei Kurven der Tiefe 3 ergeben die Flocke.</div>"
           },
           {
             "t": "x",
@@ -17574,13 +17734,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Im <code>else</code>-Zweig steht viermal ein Aufruf von <code>koch</code> mit einem Drittel der <code>laenge</code> und <code>tiefe - 1</code>; zwischen je zwei Aufrufen kommt eine Drehung mit <code>left</code> oder <code>right</code>, wie in der Aufgabe beschrieben."
             ],
-            "check": "(t = Turtle.from(images).last) && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && (t.corners.map(&:round) - [60, -60, 120, -120]).empty?",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Vier Aufrufe, drei Drehungen: <code>koch(laenge / 3.0, tiefe - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
-            "solution": "def koch(laenge, tiefe)\n  if tiefe == 0\n    forward laenge\n  else\n    koch(laenge / 3.0, tiefe - 1)\n    left 60\n    koch(laenge / 3.0, tiefe - 1)\n    right 120\n    koch(laenge / 3.0, tiefe - 1)\n    left 60\n    koch(laenge / 3.0, tiefe - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend"
+            "solution": "def koch(laenge, tiefe)\n  if tiefe == 0\n    forward laenge\n  else\n    koch(laenge / 3.0, tiefe - 1)\n    left 60\n    koch(laenge / 3.0, tiefe - 1)\n    right 120\n    koch(laenge / 3.0, tiefe - 1)\n    left 60\n    koch(laenge / 3.0, tiefe - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
+            "feedback": [
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && t.edges.size == 12 }",
+                "say": "Chunky hat 12 Striche gezeichnet: Jede Seite hat nur einen Zacken. Ruf im <code>else</code>-Zweig statt <code>forward</code> wieder <code>koch</code> auf, mit <code>tiefe - 1</code> – so bekommt jedes Stück eigene Zacken."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) }",
+                "say": "Die Flocke schliesst sich, aber ihre Zacken stimmen nicht. Prüf die drei Drehungen zwischen den vier Aufrufen: <code>left 60</code>, <code>right 120</code>, <code>left 60</code>, in dieser Reihenfolge."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.edges.size > 12 && !t.closed? }",
+                "say": "Chunky kommt nicht zum Anfang zurück. Im <code>else</code>-Zweig braucht es vier Aufrufe von <code>koch</code> mit genau drei Drehungen dazwischen: <code>left 60</code>, <code>right 120</code>, <code>left 60</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> Ein Stern mit sieben Zacken. Der fünfzackige Stern oben dreht sich an jeder Spitze um 144° – in fünf Drehungen kommt er zweimal herum, 2 · 360 / 5. Zeichne einen siebenzackigen Stern mit sieben Kanten von 150, der in seinen sieben Drehungen <em>dreimal</em> herumkommt. Wie viele Grad ist jede Drehung? Lass Ruby rechnen – geteilt durch <code>7.0</code> bleibt der Bruch erhalten.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> Sterne. <code>turtle { 5.times { forward 150; right 144 } }</code> zeichnet einen fünfzackigen Stern: An jeder Spitze dreht sich Chunky um 144°, und in fünf Drehungen kommt er zweimal herum, 2 · 360 / 5. Zeichne einen siebenzackigen Stern mit sieben Kanten von 150, der in seinen sieben Drehungen <em>dreimal</em> herumkommt. Wie viele Grad ist jede Drehung? Lass Ruby rechnen – geteilt durch <code>7.0</code> bleibt der Bruch erhalten.</div>"
           },
           {
             "t": "x",
@@ -17601,7 +17775,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Drawing with Chunky</h2><p>In the 1960s Seymour Papert and his colleagues invented the Logo language: children steered a <em>turtle</em> that left a trail wherever it walked. Here Chunky is the turtle. What you write in <code>turtle do</code> … <code>end</code> are commands for Chunky:</p><ul><li><code>forward 100</code> – walk 100 steps straight ahead, drawing as you go</li><li><code>right 90</code>, <code>left 90</code> – turn by 90 degrees</li><li><code>pen_up</code>, <code>pen_down</code>, <code>color \"red\"</code>, <code>pen_width 5</code></li></ul><p>Chunky starts in the middle, looking up. A square is “forward and turn right” four times – a loop, as in lesson {{nr:schleifen}}:</p>"
+            "html": "<h2>Drawing with Chunky</h2><p>In this lesson Chunky the fox draws. Inside <code>turtle do</code> … <code>end</code> you give the commands: <code>forward 100</code> walks 100 steps and leaves a line, <code>right 90</code> turns right by 90 degrees. Chunky starts in the middle, looking up. Before you run the cell: what will four rounds of “forward, turn right” draw?</p>"
           },
           {
             "t": "c",
@@ -17609,23 +17783,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The <code>=&gt; #&lt;Turtle 4 lines …&gt;</code> below is Chunky's log: every line is recorded. Walking round a polygon, Chunky turns all the way round once, 360 degrees – <code>360.0 / corners</code> at each corner. That makes a method as in lesson {{nr:methoden}}, this time with two parameters – and the methods you write yourself work inside the <code>turtle</code> block too. Two things are new: <code>(3..8).each</code> walks through the numbers 3 to 8 (a <em>range</em>), and <code>{ … }</code> is the short way of writing <code>do</code> … <code>end</code>:</p>"
+            "html": "<p>A square. The idea comes from Logo, a programming language for children that Seymour Papert and his colleagues created in the late 1960s: there a turtle left a trail wherever it walked. The line below the picture is Chunky's log: 4 lines, back at (0, 0), and “looking 0°”, that is, up again. Every regular shape works this way: Chunky turns all the way round once, 360 degrees, so <code>360.0 / corners</code> at each corner. A method as in lesson {{nr:methoden}} draws them all, and your own methods work inside <code>turtle</code> too:</p>"
           },
           {
             "t": "c",
-            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"\n    polygon(corners, 60)\n  end\nend\n\n# turn twice all the way round and it becomes a star\nturtle { 5.times { forward 150; right 144 } }"
+            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"   # a colour for each shape\n    polygon(corners, 60)\n  end\nend"
           },
           {
             "t": "h",
-            "html": "<p>Now for some magic: a method that <strong>calls itself</strong>. A tree is a trunk with two smaller trees on top – and each of those is a trunk with two even smaller trees … To stop somewhere, the method needs a <strong>base case</strong>: <code>return if depth == 0</code> ends it right away when the depth is 0 – then it draws nothing. This is called <strong>recursion</strong>. At the end Chunky walks <code>back</code>, so the caller carries on where it left off.</p>"
+            "html": "<p>Recursion from lesson {{nr:rekursion}} draws too. A tree is a trunk with two smaller trees on top, and <code>return if depth == 0</code> is the base case. One command is new: <code>back</code> walks backwards. Chunky goes back down the trunk and ends where the tree began, as the square did:</p>"
           },
           {
             "t": "c",
-            "code": "def tree(length, depth)\n  return if depth == 0   # the base case\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # the small tree on the left\n  right 50\n  tree(length * 0.7, depth - 1)   # the small tree on the right\n  left 25\n  back length                     # back to the foot of the trunk\nend\n\nturtle do\n  color \"#3a8d3a\"\n  tree(80, 7)\nend"
+            "code": "def tree(length, depth)\n  return if depth == 0   # the base case\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # the small tree on the left\n  right 50\n  tree(length * 0.7, depth - 1)   # the small tree on the right\n  left 25\n  back length                     # back to the foot of the trunk\nend\n\nturtle { color \"#3a8d3a\"; tree(80, 7) }"
           },
           {
             "t": "h",
-            "html": "<div class='task'><strong>Task:</strong> Draw the <strong>Koch snowflake</strong>. A Koch curve of depth 0 is a straight line. A curve of depth <code>n</code> is four curves of depth <code>n - 1</code>, each a third as long, with <code>left 60</code>, <code>right 120</code> and <code>left 60</code> in between. Fill in the <code>else</code> branch – three curves of depth 3 make the flake.</div>"
+            "html": "<p>Now delete the line <code>back length</code> and run the tree again: each small tree starts where the one before it stopped, and the branches go astray. Put the line back afterwards.</p><div class='task'><strong>Task:</strong> Draw the <strong>Koch snowflake</strong>. A Koch curve of depth 0 is a straight line. A curve of depth <code>n</code> is four curves of depth <code>n - 1</code>, each a third as long, with <code>left 60</code>, <code>right 120</code> and <code>left 60</code> in between. Fill in the <code>else</code> branch – three curves of depth 3 make the flake.</div>"
           },
           {
             "t": "x",
@@ -17633,13 +17807,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "In the <code>else</code> branch, call <code>koch</code> four times with a third of <code>length</code> and <code>depth - 1</code>; between each pair of calls, put one turn with <code>left</code> or <code>right</code> as the task describes."
             ],
-            "check": "(t = Turtle.from(images).last) && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && (t.corners.map(&:round) - [60, -60, 120, -120]).empty?",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Four calls, three turns: <code>koch(length / 3.0, depth - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
-            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend"
+            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
+            "feedback": [
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && t.edges.size == 12 }",
+                "say": "Chunky drew 12 lines: each side got one bump only. In the <code>else</code> branch, call <code>koch</code> with <code>depth - 1</code> in place of <code>forward</code>, so that every piece gets bumps of its own."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) }",
+                "say": "The flake closes, but its bumps are not the right ones. Check the three turns between the four calls: <code>left 60</code>, <code>right 120</code>, <code>left 60</code>, in this order."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.edges.size > 12 && !t.closed? }",
+                "say": "Chunky doesn't get back to the start. The <code>else</code> branch needs four calls of <code>koch</code> with exactly three turns between them: <code>left 60</code>, <code>right 120</code>, <code>left 60</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> A star with seven points. The five-pointed star above turns 144° at every point – in five turns it goes twice around, 2 · 360 / 5. Draw a seven-pointed star with seven edges of 150 that goes <em>three</em> times around in its seven turns. How many degrees is each turn? Let Ruby work it out – dividing by <code>7.0</code> keeps the fraction.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> Stars. <code>turtle { 5.times { forward 150; right 144 } }</code> draws a five-pointed star: Chunky turns 144° at every point and goes twice around in five turns, 2 · 360 / 5. Draw a seven-pointed star with seven edges of 150 that goes <em>three</em> times around in its seven turns. How many degrees is each turn? Let Ruby work it out – dividing by <code>7.0</code> keeps the fraction.</div>"
           },
           {
             "t": "x",
@@ -17660,7 +17848,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Chunkyとお絵かき</h2><p>1960年代、シーモア・パパートたちはLogoという言語を作りました。子どもたちは、歩いたあとに線をのこす<em>カメ</em>（タートル）を動かして絵をかきました。ここではChunkyがそのカメです。<code>turtle do</code> … <code>end</code>の中に書くのは、Chunkyへの命令です：</p><ul><li><code>forward 100</code> – まっすぐ100歩進んで、線をかく</li><li><code>right 90</code>、<code>left 90</code> – 90度向きを変える</li><li><code>pen_up</code>、<code>pen_down</code>、<code>color \"red\"</code>、<code>pen_width 5</code></li></ul><p>Chunkyはまんなかから、上を向いてスタートします。正方形は「進んで右を向く」を4回くり返すだけです。レッスン{{nr:schleifen}}のループを使います：</p>"
+            "html": "<h2>Chunkyとお絵かき</h2><p>このレッスンでは、キツネのChunkyが絵を描きます。<code>turtle do</code> … <code>end</code>の中に命令を書きます。<code>forward 100</code>は100歩進んで線を引き、<code>right 90</code>は右に90度向きを変えます。Chunkyは真ん中で上を向いてスタートします。実行する前に考えてみてください：「進んで右を向く」を4回くり返すと、何が描けるでしょう？</p>"
           },
           {
             "t": "c",
@@ -17668,23 +17856,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>下に出る<code>=&gt; #&lt;Turtle 4 lines …&gt;</code>はChunkyの記録です。かいた線は、ぜんぶ記録されています。多角形をひとまわりすると、Chunkyはちょうど1回転、つまり360度まわります。角ごとに<code>360.0 / corners</code>度です。これをレッスン{{nr:methoden}}のようなメソッドにします。今回は引数が2つです。自分で書いたメソッドも、<code>turtle</code>ブロックの中で使えます。新しいことが2つあります。<code>(3..8).each</code>は3から8までの数を順にたどります（<em>範囲</em>、Range）。<code>{ … }</code>は<code>do</code> … <code>end</code>の短い書き方です：</p>"
+            "html": "<p>正方形です。このアイデアは、1960年代の終わりにシーモア・パパートたちが作った子ども向けのプログラミング言語、Logoから来ています。Logoでは、カメが歩いたあとに線を残しました。絵の下の行は、英語で書かれたChunkyの記録です。線（lines）が4本、(0, 0)に戻っていて、“looking 0°”は、また上を向いているという意味です。正多角形はどれも同じしくみです。Chunkyはちょうど1周、360度回るので、角ごとに<code>360.0 / corners</code>度ずつ曲がります。レッスン{{nr:methoden}}のようなメソッドにすれば全部描けますし、自分で書いたメソッドは<code>turtle</code>の中でも使えます：</p>"
           },
           {
             "t": "c",
-            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"\n    polygon(corners, 60)\n  end\nend\n\n# ぐるっと2回まわると、星になります\nturtle { 5.times { forward 150; right 144 } }"
+            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"   # 図形ごとに色を変える\n    polygon(corners, 60)\n  end\nend"
           },
           {
             "t": "h",
-            "html": "<p>ここからが魔法です。<strong>自分自身を呼び出す</strong>メソッドです。木は、幹の上に小さな木が2本のったものです。その小さな木も、また幹の上にもっと小さな木が2本……。どこかで止めるために、メソッドには<strong>終了条件</strong>が必要です。<code>return if depth == 0</code>は、深さが0ならメソッドをすぐに終わらせます。そのときは何もかきません。これを<strong>再帰</strong>といいます。最後にChunkyは<code>back</code>でもどるので、呼び出した側は続きからかけます。</p>"
+            "html": "<p>レッスン{{nr:rekursion}}の再帰でも絵が描けます。木は、幹の上に小さな木が2本のったものです。<code>return if depth == 0</code>が基本ケースです。新しい命令は<code>back</code>で、後ろ向きに歩きます。Chunkyは幹を下まで戻り、正方形と同じように、描き始めた場所で終わります：</p>"
           },
           {
             "t": "c",
-            "code": "def tree(length, depth)\n  return if depth == 0   # 終了条件\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # 左の小さな木\n  right 50\n  tree(length * 0.7, depth - 1)   # 右の小さな木\n  left 25\n  back length                     # 幹の根もとへもどる\nend\n\nturtle do\n  color \"#3a8d3a\"\n  tree(80, 7)\nend"
+            "code": "def tree(length, depth)\n  return if depth == 0   # 基本ケース\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # 左の小さな木\n  right 50\n  tree(length * 0.7, depth - 1)   # 右の小さな木\n  left 25\n  back length                     # 幹の根もとへもどる\nend\n\nturtle { color \"#3a8d3a\"; tree(80, 7) }"
           },
           {
             "t": "h",
-            "html": "<div class='task'><strong>課題：</strong><strong>コッホ雪片</strong>をかきましょう。深さ0のコッホ曲線は、まっすぐな線です。深さ<code>n</code>の曲線は、長さ3分の1の深さ<code>n - 1</code>の曲線4本でできていて、あいだに<code>left 60</code>、<code>right 120</code>、<code>left 60</code>が入ります。<code>else</code>の中を書いてください。深さ3の曲線3本で、雪の結晶になります。</div>"
+            "html": "<p>次に、<code>back length</code>の行を消して、もう一度木を描いてみてください。小さな木がそれぞれ前の木の終わったところから始まるので、枝がばらばらになります。終わったら行を元に戻しましょう。</p><div class='task'><strong>課題：</strong><strong>コッホ雪片</strong>をかきましょう。深さ0のコッホ曲線は、まっすぐな線です。深さ<code>n</code>の曲線は、長さ3分の1の深さ<code>n - 1</code>の曲線4本でできていて、あいだに<code>left 60</code>、<code>right 120</code>、<code>left 60</code>が入ります。<code>else</code>の中を書いてください。深さ3の曲線3本で、雪の結晶になります。</div>"
           },
           {
             "t": "x",
@@ -17692,13 +17880,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>else</code>の中で、<code>length</code>を3分の1に、<code>depth - 1</code>にして<code>koch</code>を4回呼んでみて。呼び出しのあいだには、課題にある<code>left</code>か<code>right</code>の回転を1つずつ入れるんだよ。"
             ],
-            "check": "(t = Turtle.from(images).last) && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && (t.corners.map(&:round) - [60, -60, 120, -120]).empty?",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "呼び出し4回に、回転3回だよ：<code>koch(length / 3.0, depth - 1)</code>、<code>left 60</code>、<code>koch(…)</code>、<code>right 120</code>、<code>koch(…)</code>、<code>left 60</code>、<code>koch(…)</code>！",
-            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend"
+            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
+            "feedback": [
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && t.edges.size == 12 }",
+                "say": "Chunkyが描いた線は12本で、どの辺にもとがりが1つしかないよ。<code>else</code>の中で<code>forward</code>のかわりに<code>koch</code>を<code>depth - 1</code>で呼んでみて。そうすれば、どの部分にもとがりができるよ。"
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) }",
+                "say": "雪の結晶は閉じたけど、とがりの形がちがうみたい。4回の呼び出しのあいだにある3つの回転を確かめてみて：<code>left 60</code>、<code>right 120</code>、<code>left 60</code>の順だよ。"
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.edges.size > 12 && !t.closed? }",
+                "say": "Chunkyがスタート地点に戻ってこないよ。<code>else</code>の中には<code>koch</code>の呼び出しが4回いるし、そのあいだにちょうど3つの回転がいるんだ：<code>left 60</code>、<code>right 120</code>、<code>left 60</code>。"
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>ボーナス：</strong>7つのとがりがある星です。上の五芒星は、とがりごとに144°曲がります。5回曲がるあいだに2周するので、2 · 360 / 5です。長さ150の辺が7本あって、7回曲がるあいだに<em>3</em>周する七芒星を描きましょう。1回に何度曲がればよいでしょう？計算はRubyにまかせましょう。<code>7.0</code>で割れば小数が残ります。</div>"
+            "html": "<div class='task bonus'><strong>ボーナス：</strong>星を描きます。<code>turtle { 5.times { forward 150; right 144 } }</code>は五芒星を描きます。Chunkyはとがりごとに144°曲がり、5回曲がるあいだに2周します（2 · 360 / 5）。長さ150の辺が7本あって、7回曲がるあいだに<em>3</em>周する七芒星を描きましょう。1回に何度曲がればよいでしょう？計算はRubyにまかせましょう。<code>7.0</code>で割れば小数が残ります。</div>"
           },
           {
             "t": "x",
@@ -17719,7 +17921,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Dessiner avec Chunky</h2><p>Dans les années 1960, Seymour Papert et ses collègues ont inventé le langage Logo : des enfants pilotaient une <em>tortue</em> qui laissait une trace partout où elle passait. Ici, la tortue, c'est Chunky. Ce que vous écrivez dans <code>turtle do</code> … <code>end</code>, ce sont des ordres pour Chunky :</p><ul><li><code>forward 100</code> : avancer de 100 pas tout droit, en dessinant au passage</li><li><code>right 90</code>, <code>left 90</code> : tourner de 90 degrés</li><li><code>pen_up</code>, <code>pen_down</code>, <code>color \"red\"</code>, <code>pen_width 5</code></li></ul><p>Chunky part du milieu, le regard tourné vers le haut. Un carré, c'est quatre fois « avancer et tourner à droite » : une boucle, comme dans la leçon {{nr:schleifen}} :</p>"
+            "html": "<h2>Dessiner avec Chunky</h2><p>Dans cette leçon, Chunky le renard dessine. Dans <code>turtle do</code> … <code>end</code>, vous lui donnez des ordres : <code>forward 100</code> avance de 100 pas en traçant un trait, <code>right 90</code> tourne de 90 degrés vers la droite. Chunky part du milieu, tourné vers le haut. Avant d'exécuter la cellule : que vont dessiner quatre tours de « avancer, tourner à droite » ?</p>"
           },
           {
             "t": "c",
@@ -17727,23 +17929,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le <code>=&gt; #&lt;Turtle 4 lines …&gt;</code> ci-dessous est le journal de Chunky : chaque trait y est enregistré. En faisant le tour d'un polygone, Chunky tourne une fois complètement sur lui-même, soit 360 degrés : <code>360.0 / corners</code> à chaque coin. Cela donne une méthode comme dans la leçon {{nr:methoden}}, cette fois avec deux paramètres ; et les méthodes que vous écrivez vous-même fonctionnent aussi dans le bloc <code>turtle</code>. Deux nouveautés : <code>(3..8).each</code> parcourt les nombres de 3 à 8 (un <em>range</em>, ou intervalle), et <code>{ … }</code> est la forme abrégée de <code>do</code> … <code>end</code> :</p>"
+            "html": "<p>Un carré. L'idée vient de Logo, un langage de programmation pour enfants créé à la fin des années 1960 par Seymour Papert et ses collègues : une tortue (en anglais <em>turtle</em>) y laissait une trace partout où elle passait. La ligne sous le dessin est le journal de Chunky, en anglais : 4 traits (<em>lines</em>), retour en (0, 0), et « looking 0° » veut dire : de nouveau tourné vers le haut. Tout polygone régulier se dessine ainsi : Chunky fait exactement un tour complet, 360 degrés, donc <code>360.0 / corners</code> à chaque coin. Une méthode, comme dans la leçon {{nr:methoden}}, les dessine tous, et vos propres méthodes fonctionnent aussi dans <code>turtle</code> :</p>"
           },
           {
             "t": "c",
-            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"\n    polygon(corners, 60)\n  end\nend\n\n# faites deux tours complets, et cela devient une étoile\nturtle { 5.times { forward 150; right 144 } }"
+            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"   # une couleur par forme\n    polygon(corners, 60)\n  end\nend"
           },
           {
             "t": "h",
-            "html": "<p>Place maintenant à un peu de magie : une méthode qui <strong>s'appelle elle-même</strong>. Un arbre, c'est un tronc surmonté de deux arbres plus petits, et chacun d'eux est un tronc surmonté de deux arbres encore plus petits… Pour s'arrêter quelque part, la méthode a besoin d'un <strong>cas de base</strong> : <code>return if depth == 0</code> la termine immédiatement quand la profondeur vaut 0 ; elle ne dessine alors rien. C'est ce qu'on appelle la <strong>récursivité</strong>. À la fin, Chunky revient en arrière avec <code>back</code>, pour que l'appelant reprenne là où il s'était arrêté.</p>"
+            "html": "<p>La récursivité de la leçon {{nr:rekursion}} sait dessiner, elle aussi. Un arbre, c'est un tronc avec deux arbres plus petits dessus, et <code>return if depth == 0</code> est le cas de base. Une commande est nouvelle : <code>back</code> recule. Chunky redescend le long du tronc et finit là où l'arbre a commencé, comme pour le carré :</p>"
           },
           {
             "t": "c",
-            "code": "def tree(length, depth)\n  return if depth == 0   # le cas de base\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # le petit arbre à gauche\n  right 50\n  tree(length * 0.7, depth - 1)   # le petit arbre à droite\n  left 25\n  back length                     # retour au pied du tronc\nend\n\nturtle do\n  color \"#3a8d3a\"\n  tree(80, 7)\nend"
+            "code": "def tree(length, depth)\n  return if depth == 0   # le cas de base\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # le petit arbre à gauche\n  right 50\n  tree(length * 0.7, depth - 1)   # le petit arbre à droite\n  left 25\n  back length                     # retour au pied du tronc\nend\n\nturtle { color \"#3a8d3a\"; tree(80, 7) }"
           },
           {
             "t": "h",
-            "html": "<div class='task'><strong>Exercice :</strong> Dessinez le <strong>flocon de Koch</strong>. Une courbe de Koch de profondeur 0 est un segment de droite. Une courbe de profondeur <code>n</code>, ce sont quatre courbes de profondeur <code>n - 1</code>, chacune trois fois plus courte, avec <code>left 60</code>, <code>right 120</code> et <code>left 60</code> entre elles. Complétez la branche <code>else</code> : trois courbes de profondeur 3 forment le flocon.</div>"
+            "html": "<p>Supprimez maintenant la ligne <code>back length</code> et redessinez l'arbre : chaque petit arbre part de l'endroit où le précédent s'est arrêté, et les branches partent dans tous les sens. Remettez ensuite la ligne.</p><div class='task'><strong>Exercice :</strong> Dessinez le <strong>flocon de Koch</strong>. Une courbe de Koch de profondeur 0 est un segment de droite. Une courbe de profondeur <code>n</code>, ce sont quatre courbes de profondeur <code>n - 1</code>, chacune trois fois plus courte, avec <code>left 60</code>, <code>right 120</code> et <code>left 60</code> entre elles. Complétez la branche <code>else</code> : trois courbes de profondeur 3 forment le flocon.</div>"
           },
           {
             "t": "x",
@@ -17751,13 +17953,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Dans la branche <code>else</code>, appelez <code>koch</code> quatre fois avec un tiers de <code>length</code> et <code>depth - 1</code> ; entre deux appels, placez un virage avec <code>left</code> ou <code>right</code>, comme le décrit l'exercice."
             ],
-            "check": "(t = Turtle.from(images).last) && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && (t.corners.map(&:round) - [60, -60, 120, -120]).empty?",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Quatre appels, trois virages : <code>koch(length / 3.0, depth - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
-            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend"
+            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
+            "feedback": [
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && t.edges.size == 12 }",
+                "say": "Chunky a tracé 12 traits : chaque côté n'a qu'une seule pointe. Dans la branche <code>else</code>, appelez <code>koch</code> avec <code>depth - 1</code> à la place de <code>forward</code> : chaque morceau aura alors ses propres pointes."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) }",
+                "say": "Le flocon se referme, mais ses pointes ne sont pas les bonnes. Vérifiez les trois virages entre les quatre appels : <code>left 60</code>, <code>right 120</code>, <code>left 60</code>, dans cet ordre."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.edges.size > 12 && !t.closed? }",
+                "say": "Chunky ne revient pas à son point de départ. La branche <code>else</code> a besoin de quatre appels à <code>koch</code>, avec exactement trois virages entre eux : <code>left 60</code>, <code>right 120</code>, <code>left 60</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus :</strong> Une étoile à sept branches. L'étoile à cinq branches ci-dessus tourne de 144° à chaque pointe : en cinq virages, elle fait deux tours, 2 · 360 / 5. Dessinez une étoile à sept branches avec sept côtés de 150 qui fait <em>trois</em> tours en ses sept virages. De combien de degrés est chaque virage ? Laissez Ruby faire le calcul : diviser par <code>7.0</code> conserve la partie décimale.</div>"
+            "html": "<div class='task bonus'><strong>Bonus :</strong> Des étoiles. <code>turtle { 5.times { forward 150; right 144 } }</code> dessine une étoile à cinq branches : Chunky tourne de 144° à chaque pointe et fait deux tours en cinq virages, 2 · 360 / 5. Dessinez une étoile à sept branches avec sept côtés de 150 qui fait <em>trois</em> tours en ses sept virages. De combien de degrés est chaque virage ? Laissez Ruby faire le calcul : diviser par <code>7.0</code> conserve la partie décimale.</div>"
           },
           {
             "t": "x",
@@ -17778,7 +17994,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Disegnare con Chunky</h2><p>Negli anni Sessanta Seymour Papert e i suoi colleghi inventarono il linguaggio Logo: i bambini guidavano una <em>tartaruga</em> che lasciava una traccia ovunque camminasse. Qui la tartaruga è Chunky. Ciò che scrivi in <code>turtle do</code> … <code>end</code> sono comandi per Chunky:</p><ul><li><code>forward 100</code>: cammina 100 passi dritto davanti a sé, disegnando strada facendo</li><li><code>right 90</code>, <code>left 90</code>: gira di 90 gradi</li><li><code>pen_up</code>, <code>pen_down</code>, <code>color \"red\"</code>, <code>pen_width 5</code></li></ul><p>Chunky parte dal centro, guardando verso l'alto. Un quadrato è “avanti e gira a destra” per quattro volte: un ciclo, come nella lezione {{nr:schleifen}}:</p>"
+            "html": "<h2>Disegnare con Chunky</h2><p>In questa lezione disegna Chunky, la volpe. Dentro <code>turtle do</code> … <code>end</code> scrivi i comandi: <code>forward 100</code> fa 100 passi avanti e lascia una linea, <code>right 90</code> gira a destra di 90 gradi. Chunky parte dal centro e guarda in alto. Prima di eseguire la cella: che cosa disegnano quattro giri di “avanti, gira a destra”?</p>"
           },
           {
             "t": "c",
@@ -17786,23 +18002,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il <code>=&gt; #&lt;Turtle 4 lines …&gt;</code> qui sotto è il registro di Chunky: ogni linea viene annotata. Percorrendo un poligono, Chunky fa un giro completo, 360 gradi: <code>360.0 / corners</code> a ogni angolo. Ne viene fuori un metodo come nella lezione {{nr:methoden}}, questa volta con due parametri, e i metodi che scrivi tu funzionano anche dentro il blocco <code>turtle</code>. Due cose sono nuove: <code>(3..8).each</code> percorre i numeri da 3 a 8 (un <em>range</em>, cioè un intervallo), e <code>{ … }</code> è il modo breve di scrivere <code>do</code> … <code>end</code>:</p>"
+            "html": "<p>Un quadrato. L'idea viene da Logo, un linguaggio di programmazione per bambini creato alla fine degli anni Sessanta da Seymour Papert e dai suoi colleghi: lì una tartaruga (in inglese <em>turtle</em>) lasciava una traccia ovunque andasse. La riga sotto il disegno è il diario di Chunky, in inglese: 4 linee (<em>lines</em>), di nuovo in (0, 0), e “looking 0°” vuol dire: di nuovo con lo sguardo in alto. Ogni poligono regolare funziona così: Chunky fa esattamente un giro completo, 360 gradi, quindi gira di <code>360.0 / corners</code> a ogni angolo. Un metodo, come nella lezione {{nr:methoden}}, li disegna tutti, e i metodi che scrivi tu funzionano anche dentro <code>turtle</code>:</p>"
           },
           {
             "t": "c",
-            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"\n    polygon(corners, 60)\n  end\nend\n\n# fai due giri completi e diventa una stella\nturtle { 5.times { forward 150; right 144 } }"
+            "code": "def polygon(corners, side)\n  corners.times do\n    forward side\n    right 360.0 / corners\n  end\nend\n\nturtle do\n  (3..8).each do |corners|\n    color \"hsl(#{corners * 45}, 70%, 45%)\"   # un colore per forma\n    polygon(corners, 60)\n  end\nend"
           },
           {
             "t": "h",
-            "html": "<p>E ora un po' di magia: un metodo che <strong>chiama se stesso</strong>. Un albero è un tronco con sopra due alberi più piccoli, e ciascuno di questi è un tronco con due alberi ancora più piccoli … Per fermarsi da qualche parte, il metodo ha bisogno di un <strong>caso base</strong>: <code>return if depth == 0</code> lo termina subito quando la profondità è 0, e allora non disegna niente. Questo si chiama <strong>ricorsione</strong>. Alla fine Chunky torna indietro con <code>back</code>, così chi ha chiamato il metodo riprende da dove si era fermato.</p>"
+            "html": "<p>Anche la ricorsione della lezione {{nr:rekursion}} sa disegnare. Un albero è un tronco con sopra due alberi più piccoli, e <code>return if depth == 0</code> è il caso base. C'è un comando nuovo: <code>back</code> cammina all'indietro. Chunky ridiscende il tronco e finisce dove l'albero è cominciato, come per il quadrato:</p>"
           },
           {
             "t": "c",
-            "code": "def tree(length, depth)\n  return if depth == 0   # il caso base\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # l'alberello a sinistra\n  right 50\n  tree(length * 0.7, depth - 1)   # l'alberello a destra\n  left 25\n  back length                     # di nuovo alla base del tronco\nend\n\nturtle do\n  color \"#3a8d3a\"\n  tree(80, 7)\nend"
+            "code": "def tree(length, depth)\n  return if depth == 0   # il caso base\n\n  forward length\n  left 25\n  tree(length * 0.7, depth - 1)   # l'alberello a sinistra\n  right 50\n  tree(length * 0.7, depth - 1)   # l'alberello a destra\n  left 25\n  back length                     # di nuovo alla base del tronco\nend\n\nturtle { color \"#3a8d3a\"; tree(80, 7) }"
           },
           {
             "t": "h",
-            "html": "<div class='task'><strong>Esercizio:</strong> disegna il <strong>fiocco di neve di Koch</strong>. Una curva di Koch di profondità 0 è una linea retta. Una curva di profondità <code>n</code> è fatta di quattro curve di profondità <code>n - 1</code>, ciascuna lunga un terzo, con <code>left 60</code>, <code>right 120</code> e <code>left 60</code> in mezzo. Completa il ramo <code>else</code>: tre curve di profondità 3 formano il fiocco.</div>"
+            "html": "<p>Ora cancella la riga <code>back length</code> e disegna di nuovo l'albero: ogni alberello parte da dove si è fermato il precedente e i rami vanno per conto loro. Poi rimetti la riga al suo posto.</p><div class='task'><strong>Esercizio:</strong> disegna il <strong>fiocco di neve di Koch</strong>. Una curva di Koch di profondità 0 è una linea retta. Una curva di profondità <code>n</code> è fatta di quattro curve di profondità <code>n - 1</code>, ciascuna lunga un terzo, con <code>left 60</code>, <code>right 120</code> e <code>left 60</code> in mezzo. Completa il ramo <code>else</code>: tre curve di profondità 3 formano il fiocco.</div>"
           },
           {
             "t": "x",
@@ -17810,13 +18026,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Nel ramo <code>else</code> chiama <code>koch</code> quattro volte con un terzo di <code>length</code> e <code>depth - 1</code>; tra una chiamata e l'altra metti una svolta con <code>left</code> o <code>right</code>, come descritto nell'esercizio."
             ],
-            "check": "(t = Turtle.from(images).last) && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && (t.corners.map(&:round) - [60, -60, 120, -120]).empty?",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Quattro chiamate, tre svolte: <code>koch(length / 3.0, depth - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
-            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend"
+            "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
+            "feedback": [
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && t.edges.size == 12 }",
+                "say": "Chunky ha tracciato 12 linee: ogni lato ha una punta sola. Nel ramo <code>else</code> chiama <code>koch</code> con <code>depth - 1</code> al posto di <code>forward</code>: così ogni pezzo avrà le sue punte."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) }",
+                "say": "Il fiocco si chiude, ma le punte non sono quelle giuste. Controlla le tre svolte tra le quattro chiamate: <code>left 60</code>, <code>right 120</code>, <code>left 60</code>, in quest'ordine."
+              },
+              {
+                "if": "Turtle.from(images).last.then { |t| !t.nil? && t.edges.size > 12 && !t.closed? }",
+                "say": "Chunky non torna al punto di partenza. Nel ramo <code>else</code> servono quattro chiamate a <code>koch</code>, con esattamente tre svolte in mezzo: <code>left 60</code>, <code>right 120</code>, <code>left 60</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> una stella a sette punte. La stella a cinque punte qui sopra gira di 144° a ogni punta: in cinque svolte fa due giri, 2 · 360 / 5. Disegna una stella a sette punte con sette lati da 150 che nelle sue sette svolte fa <em>tre</em> giri. Di quanti gradi è ogni svolta? Lascia fare il calcolo a Ruby: dividendo per <code>7.0</code> la parte decimale resta.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> stelle. <code>turtle { 5.times { forward 150; right 144 } }</code> disegna una stella a cinque punte: a ogni punta Chunky gira di 144° e in cinque svolte fa due giri, 2 · 360 / 5. Disegna una stella a sette punte con sette lati da 150 che nelle sue sette svolte fa <em>tre</em> giri. Di quanti gradi è ogni svolta? Lascia fare il calcolo a Ruby: dividendo per <code>7.0</code> la parte decimale resta.</div>"
           },
           {
             "t": "x",
@@ -17840,7 +18070,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Sortieren von Hand</h2><p>In Lektion {{nr:sortieren}} hat ein einziges Wort sortiert: <code>sort</code>. Aber wie macht Ruby das? Ein Computer sieht nicht wie du mit einem Blick, welche Karte die kleinste ist. Er kann nur zwei Dinge auf einmal vergleichen und sie verschieben. Sortieren wir also einmal von Hand, Schritt für Schritt – mit Zahlenkarten auf dem Tisch.</p><p>Das erste Verfahren macht es wie du: Such die kleinste Karte auf dem Tisch, leg sie in deine Reihe, und wiederhol das mit dem Rest, bis der Tisch leer ist. Das heisst <strong>Sortieren durch Auswahl</strong> (Selection Sort). <code>delete_at(i)</code> nimmt die Karte an der Stelle <code>i</code> vom Tisch:</p>"
+            "html": "<h2>Sortieren von Hand</h2><p>In Lektion {{nr:sortieren}} hat ein einziges Wort sortiert: <code>sort</code>. Aber wie? Ein Computer sieht die kleinste Karte nicht auf einen Blick; er vergleicht immer zwei Dinge und verschiebt sie. Sortier darum Zahlenkarten einmal von Hand: Nimm die kleinste Karte vom Tisch, leg sie in eine Reihe und wiederhol das. <code>delete_at(i)</code> nimmt die Karte an Stelle <code>i</code> weg:</p>"
           },
           {
             "t": "c",
@@ -17848,7 +18078,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Geh die Zelle mit ⏯ durch: In jeder Runde wird der Tisch um eine Karte kürzer und die Reihe um eine länger. (Warum nicht einfach <code>delete(kleinste)</code>? Das nähme <em>alle</em> Karten mit diesem Wert weg – von zwei gleichen Karten ginge eine verloren.)</p><p>Ein bisschen geschummelt war das allerdings: <code>min</code> hat die eigentliche Arbeit gemacht, und auch <code>min</code> muss Karte für Karte vergleichen. Von Hand hat ein Sortierverfahren nur zwei Werkzeuge: <strong>zwei Karten vergleichen</strong> und <strong>zwei Karten tauschen</strong>. Zum Tauschen brauchst du keine Hilfsvariable wie in Lektion {{nr:variablen}}: <code>a, b = b, a</code> weist beide auf einmal zu. Hier dasselbe Verfahren mitten in der Liste: Für jede Stelle <code>i</code> such die kleinste Karte ab <code>i</code> und tausch sie nach vorn. Ein Zähler zählt die Vergleiche mit:</p>"
+            "html": "<p>Geh die Zelle mit ⏯ durch: In jeder Runde verliert der Tisch eine Karte, und die Reihe bekommt eine dazu. Das ist <strong>Sortieren durch Auswahl</strong>. Die eigentliche Arbeit hat aber <code>min</code> gemacht. Von Hand hast du nur zwei Züge: zwei Karten <strong>vergleichen</strong> und zwei Karten <strong>tauschen</strong>. <code>a, b = b, a</code> tauscht in einer Zeile, ohne die Hilfsvariable aus Lektion {{nr:variablen}}. Hier tauscht das Verfahren in der Liste selbst, und ein Zähler zählt die Vergleiche:</p>"
           },
           {
             "t": "c",
@@ -17856,7 +18086,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 Vergleiche für 6 Karten: Für die erste Stelle braucht es 5 Vergleiche, für die zweite 4, dann 3, 2 und 1 – zusammen 15.</p><p>Das berühmteste Verfahren ist <strong>Bubblesort</strong>: Geh die Reihe entlang und vergleich immer zwei Nachbarn. Stehen sie falsch herum, tausch sie. Nach einem Durchgang ist die grösste Zahl ganz nach hinten geblubbert, wie eine Blase im Wasser nach oben steigt. Wiederhol die Durchgänge, bis einer ohne Tausch auskommt:</p>"
+            "html": "<p>15 Vergleiche für 6 Karten: 5 für den ersten Platz, dann 4, 3, 2 und 1. Das bekannteste Verfahren ist <strong>Bubblesort</strong>: Geh die Reihe entlang und tausch zwei Nachbarn, wenn sie falsch herum liegen. Wiederhol das, bis ein Durchgang nichts mehr tauscht:</p>"
           },
           {
             "t": "c",
@@ -17864,7 +18094,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nach dem ersten Durchgang steht die 9 hinten, nach dem zweiten die 8 davor; der vierte Durchgang tauscht nichts mehr, und die Schleife hört auf. Bubblesort ist einfach, aber langsam – er schiebt eine Karte immer nur einen Platz weit.</p><p>Das dritte Verfahren kennst du vom Kartenspielen: <strong>Sortieren durch Einfügen</strong> (Insertion Sort). Du nimmst eine Karte nach der anderen auf und steckst jede in deiner Hand an die richtige Stelle – vor die erste Karte, die grösser ist. Zwei Werkzeuge dafür: <code>index</code> mit einem Block findet die Stelle der ersten Karte, für die der Block wahr ist (oder <code>nil</code>, wenn keine passt), und <code>insert</code> steckt eine Karte an eine Stelle, die anderen rücken nach rechts:</p>"
+            "html": "<p>Jeder Durchgang schiebt die grösste übrige Zahl nach hinten, wie eine Blase, die im Wasser aufsteigt; der vierte Durchgang tauscht nichts mehr. Vom Kartenspielen kennst du das <strong>Sortieren durch Einfügen</strong>: Du nimmst eine Karte nach der anderen auf und steckst jede vor die erste grössere Karte in deiner Hand. <code>index</code> mit Block gibt die Stelle der ersten Karte, für die der Block wahr ist, oder <code>nil</code>; <code>insert</code> steckt eine Karte an einer Stelle hinein:</p>"
           },
           {
             "t": "c",
@@ -17872,7 +18102,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das ganze Verfahren schreibst du am Ende selbst. Vorher die wichtigste Frage: Wie viel Arbeit ist Sortieren? Zählen wir die Vergleiche von <code>auswahl_sortieren</code> für 8, 16 und 32 Karten – <code>shuffle</code> aus Lektion {{nr:zufall}} mischt sie:</p>"
+            "html": "<p>Wie viel Arbeit ist Sortieren? <code>auswahl_sortieren</code> brauchte für 6 Karten 15 Vergleiche. Jetzt bekommt es 8, 16 und 32 Karten, gemischt mit <code>shuffle</code> aus Lektion {{nr:zufall}}. Doppelt so viele Karten: doppelt so viele Vergleiche, oder mehr? Rate, dann führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -17880,7 +18110,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>28, 120, 496: Doppelt so viele Karten machen viermal so viel Arbeit. Allgemein sind es n · (n - 1) / 2 Vergleiche – das wächst wie n². Für 1000 Karten ist das fast eine halbe Million, für eine Million Karten 500 Milliarden. Bubblesort und Sortieren durch Einfügen spielen in derselben Liga.</p><p>Schneller geht es mit einem Trick: Zwei Stapel, die <em>schon sortiert</em> sind, lassen sich ganz leicht zu einem verschmelzen. Schau auf die oberste Karte beider Stapel, nimm die kleinere, wiederhole. <code>shift</code> nimmt die erste Karte eines Arrays heraus:</p>"
+            "html": "<p>28, 120, 496: doppelt so viele Karten, etwa viermal so viel Arbeit. Für n Karten sind es n · (n - 1) / 2 Vergleiche, für eine Million Karten 500 Milliarden. Bubblesort und Sortieren durch Einfügen wachsen genauso. Ein Trick hilft: Zwei Stapel, die <em>schon sortiert</em> sind, lassen sich schnell verschmelzen. Vergleich die obersten Karten, nimm die kleinere, wiederhol das. <code>shift</code> nimmt die erste Karte aus einem Array:</p>"
           },
           {
             "t": "c",
@@ -17888,7 +18118,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sobald ein Stapel leer ist, kommt der Rest des anderen einfach dahinter – <code>links + rechts</code>, einer der beiden ist ja leer. Und woher kommen die sortierten Stapel? Aus der Rekursion von Lektion {{nr:rekursion}}: Teil die Karten in zwei Hälften, sortiere jede Hälfte <em>auf dieselbe Weise</em> und verschmilz sie. Der Basisfall: Eine einzelne Karte (oder keine) ist schon sortiert. Das ist <strong>Mergesort</strong>. <code>first(mitte)</code> nimmt die erste Hälfte, <code>drop(mitte)</code> lässt sie weg und gibt den Rest:</p>"
+            "html": "<p>Ist ein Stapel leer, kommt der Rest des anderen dahinter. Und woher kommen die sortierten Stapel? Aus der Rekursion von Lektion {{nr:rekursion}}: Teil die Karten in zwei Hälften, sortier jede auf dieselbe Weise und verschmilz sie. Eine einzelne Karte ist schon sortiert: Das ist der Basisfall. So funktioniert <strong>Mergesort</strong>. <code>first(mitte)</code> nimmt die erste Hälfte, <code>drop(mitte)</code> den Rest:</p>"
           },
           {
             "t": "c",
@@ -17896,7 +18126,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>8 Karten werden dreimal halbiert, bis nur noch einzelne übrig sind, und auf jeder Stufe wird jede Karte einmal verschmolzen: weniger als 8 · 3 = 24 Vergleiche statt 28. Bei 32 Karten sind es weniger als 32 · 5 = 160 statt 496, bei einer Million rund 20 Millionen statt 500 Milliarden. Und Rubys eigenes <code>sort</code>? Gib ihm einen Block, und Ruby ruft ihn für jeden Vergleich auf – so kannst du mitzählen:</p>"
+            "html": "<p>8 Karten werden dreimal halbiert, und auf jeder der drei Ebenen wird jede Karte einmal verschmolzen: weniger als 8 · 3 = 24 Vergleiche statt 28. Bei einer Million Karten sind es etwa 20 Millionen statt 500 Milliarden. Und Rubys <code>sort</code>? Mit einem Block ruft es den Block bei jedem Vergleich auf, also kannst du mitzählen:</p>"
           },
           {
             "t": "c",
@@ -17904,17 +18134,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Etwa 15, 50 und 125 – je nach Mischung ein paar mehr oder weniger, aber weit unter 28, 120 und 496 und ungefähr so viele, wie Mergesort braucht. Rubys <code>sort</code> teilt die Arbeit ähnlich klug auf und ist dazu in C geschrieben, das viel schneller läuft als Ruby-Code. Die Faustregel: In echten Programmen nimm immer <code>sort</code>. Von Hand sortiert man, um zu verstehen, wie es geht – und weil die Frage „Wie viele Schritte braucht das?“ bei jedem Programm wichtig ist.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>einsortieren(liste)</code>, das Sortieren durch Einfügen: Nimm die Karten von <code>liste</code> eine nach der anderen in die Hand und steck jede vor die erste Karte, die grösser ist – gibt es keine, kommt sie ans Ende. Ohne <code>sort</code>, <code>sort_by</code>, <code>min</code> und <code>max</code>! Es muss auch mit doppelten Karten und mit einer leeren Liste klappen.</div>"
+            "html": "<p>Im Schnitt etwa 16, 46 und 125, je nach Mischung ein paar mehr oder weniger: ungefähr so viele wie bei Mergesort. Auch Rubys <code>sort</code> teilt die Arbeit geschickt auf, und es ist in C geschrieben. In deinen Programmen nimmst du also <code>sort</code>; von Hand sortieren zeigt dir, was es kostet.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>einsortieren(liste)</code>, das Sortieren durch Einfügen: Nimm die Karten von <code>liste</code> eine nach der anderen in die Hand und steck jede vor die erste Karte, die grösser ist – gibt es keine, kommt sie ans Ende. Ohne <code>sort</code>, <code>sort_by</code>, <code>min</code> und <code>max</code>! Es muss auch mit doppelten Karten und mit einer leeren Liste klappen.</div>"
           },
           {
             "t": "x",
             "code": "# def einsortieren(liste)\n#   hand = []\n#   ...   # jede Karte von liste vor die erste grössere in der Hand stecken\n#   hand\n# end\n\n# einsortieren([5, 2, 8, 1, 9, 3])\n",
             "hints": [
-              "Fang mit einer leeren <code>hand</code> an und geh <code>liste</code> mit <code>each</code> durch. Für jede Karte sucht <code>hand.index { |k| k &gt; karte }</code> die Stelle; gibt <code>index</code> nil, nimmt <code>|| hand.size</code> das Ende."
+              "Fang mit einer leeren <code>hand</code> an und geh <code>liste</code> mit <code>each</code> durch. Für jede Karte findet <code>index</code> mit einem Block die erste grössere Karte in der Hand, wie in der Demo mit <code>[2, 5, 8]</code>. Gibt es keine, liefert <code>index</code> <code>nil</code>, und die Karte kommt ans Ende, an Stelle <code>hand.size</code>."
             ],
-            "check": "einsortieren([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && einsortieren([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && einsortieren([]) == [] && einsortieren([7]) == [7] && einsortieren(%w[Speck Ei Toast]) == %w[Ei Speck Toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| einsortieren(l.dup) == l.sort } && !code.match?(/\\.(sort|min|max)/)",
+            "check": "einsortieren([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && einsortieren([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && einsortieren([]) == [] && einsortieren([7]) == [7] && einsortieren(%w[Speck Ei Toast]) == %w[Ei Speck Toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| einsortieren(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>stelle = hand.index { |k| k &gt; karte } || hand.size</code>, dann <code>hand.insert(stelle, karte)</code> – beides im <code>each</code> über <code>liste</code>. Am Ende gibt die Methode <code>hand</code> zurück.",
-            "solution": "def einsortieren(liste)\n  hand = []\n  liste.each do |karte|\n    stelle = hand.index { |k| k > karte } || hand.size\n    hand.insert(stelle, karte)\n  end\n  hand\nend\n\neinsortieren([5, 2, 8, 1, 9, 3])"
+            "solution": "def einsortieren(liste)\n  hand = []\n  liste.each do |karte|\n    stelle = hand.index { |k| k > karte } || hand.size\n    hand.insert(stelle, karte)\n  end\n  hand\nend\n\neinsortieren([5, 2, 8, 1, 9, 3])",
+            "feedback": [
+              {
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
+                "say": "<code>sort</code>, <code>min</code> und <code>max</code> nehmen dir das Sortieren ab. Hier sortiert deine Hand: <code>index</code> findet die Stelle, <code>insert</code> steckt die Karte hinein."
+              },
+              {
+                "if": "(einsortieren([3, 1, 2]) rescue nil) == [3, 2, 1]",
+                "say": "<code>einsortieren([3, 1, 2])</code> gibt <code>[3, 2, 1]</code>: Die Karten kommen verkehrt herum heraus. Steck jede Karte vor die erste Karte, die <em>grösser</em> ist: <code>k &gt; karte</code>."
+              },
+              {
+                "if": "(einsortieren([1, 2]) rescue nil) == [2, 1]",
+                "say": "Eine Karte, zu der es keine grössere in der Hand gibt, landet vorne. Sie gehört ans Ende: Gibt <code>index</code> <code>nil</code>, nimm <code>hand.size</code>."
+              },
+              {
+                "if": "(einsortieren([3, 1, 2]) rescue nil) == [3, 1, 2]",
+                "say": "<code>einsortieren</code> gibt die Liste zurück, wie sie gekommen ist: <code>each</code> liefert die Liste, die es durchgegangen ist. Schreib <code>hand</code> in die letzte Zeile der Methode."
+              }
+            ]
           },
           {
             "t": "h",
@@ -17939,7 +18187,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Sorting by hand</h2><p>In lesson {{nr:sortieren}} a single word did the sorting: <code>sort</code>. But how does Ruby do it? A computer can't see at a glance, the way you can, which card is the smallest. It can only compare two things at a time and move them around. So let's sort by hand for once, step by step – with number cards on a table.</p><p>The first method does it the way you would: find the smallest card on the table, put it in your row, and repeat with the rest until the table is empty. It is called <strong>selection sort</strong>. <code>delete_at(i)</code> takes the card at position <code>i</code> off the table:</p>"
+            "html": "<h2>Sorting by hand</h2><p>In lesson {{nr:sortieren}} one word did the sorting: <code>sort</code>. But how? A computer can't see the smallest card at a glance; it compares two things at a time and moves them. So sort number cards by hand: take the smallest card off the table, lay it in a row, repeat. <code>delete_at(i)</code> removes the card at position <code>i</code>:</p>"
           },
           {
             "t": "c",
@@ -17947,7 +18195,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Step through the cell with ⏯: each round the table gets one card shorter and the row one card longer. (Why not simply <code>delete(smallest)</code>? It would take away <em>every</em> card with that value – of two equal cards, one would get lost.)</p><p>That was cheating a little, though: <code>min</code> did the real work, and <code>min</code> has to compare card after card too. By hand, a sorting method has only two tools: <strong>compare two cards</strong> and <strong>swap two cards</strong>. For swapping you don't need a helper variable as in lesson {{nr:variablen}}: <code>a, b = b, a</code> assigns both at once. Here is the same method inside the list itself: for every position <code>i</code>, find the smallest card from <code>i</code> on and swap it to the front. A counter counts the comparisons:</p>"
+            "html": "<p>Step through it with ⏯: each round, the table loses a card and the row gains one. This is <strong>selection sort</strong>. But <code>min</code> did the real work. By hand you have two moves only: <strong>compare</strong> two cards and <strong>swap</strong> two cards. <code>a, b = b, a</code> swaps in one line, without the helper variable from lesson {{nr:variablen}}. Here selection sort swaps inside the list, and a counter counts the comparisons:</p>"
           },
           {
             "t": "c",
@@ -17955,7 +18203,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 comparisons for 6 cards: the first position takes 5 comparisons, the second 4, then 3, 2 and 1 – 15 in all.</p><p>The most famous method is <strong>bubble sort</strong>: walk along the row and compare two neighbours at a time. If they are the wrong way round, swap them. After one pass the largest number has bubbled up to the very end, the way a bubble rises in water. Repeat the passes until one gets by without a swap:</p>"
+            "html": "<p>15 comparisons for 6 cards: 5 for the first place, then 4, 3, 2 and 1. The best-known method is <strong>bubble sort</strong>: walk along the row and swap two neighbours whenever they are the wrong way round. Repeat until a pass swaps nothing:</p>"
           },
           {
             "t": "c",
@@ -17963,7 +18211,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>After the first pass the 9 is at the back, after the second the 8 sits in front of it; the fourth pass swaps nothing, and the loop stops. Bubble sort is simple but slow – it only ever moves a card one place at a time.</p><p>You know the third method from card games: <strong>insertion sort</strong>. You pick up one card after the other and slip each one into the right place in your hand – in front of the first card that is bigger. Two tools for it: <code>index</code> with a block finds the position of the first card for which the block is true (or <code>nil</code> if none is), and <code>insert</code> slips a card in at a position, the others move along to the right:</p>"
+            "html": "<p>Each pass carries the largest number left to the back, like a bubble rising in water; the fourth pass swaps nothing. Card players use <strong>insertion sort</strong>: pick up one card after another and slip each in front of the first bigger card in your hand. <code>index</code> with a block gives the position of the first card for which the block is true, or <code>nil</code>; <code>insert</code> slips a card in at a position:</p>"
           },
           {
             "t": "c",
@@ -17971,7 +18219,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>You will write the whole method yourself at the end. First the most important question: how much work is sorting? Let's count the comparisons of <code>selection_sort</code> for 8, 16 and 32 cards – <code>shuffle</code> from lesson {{nr:zufall}} mixes them up:</p>"
+            "html": "<p>How much work is sorting? <code>selection_sort</code> needed 15 comparisons for 6 cards. Now it gets 8, 16 and 32 cards, mixed with <code>shuffle</code> from lesson {{nr:zufall}}. Twice the cards: twice the comparisons, or more? Guess, then run:</p>"
           },
           {
             "t": "c",
@@ -17979,7 +18227,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>28, 120, 496: twice as many cards make four times as much work. In general it is n · (n - 1) / 2 comparisons – that grows like n². For 1000 cards that is almost half a million, for a million cards 500 billion. Bubble sort and insertion sort play in the same league.</p><p>A trick makes it faster: two piles that are <em>already sorted</em> are easy to merge into one. Look at the top card of both piles, take the smaller one, repeat. <code>shift</code> takes the first card out of an array:</p>"
+            "html": "<p>28, 120, 496: twice the cards, about four times the work. For n cards it is n · (n - 1) / 2 comparisons, for a million cards 500 billion. Bubble sort and insertion sort grow the same way. A trick helps: two piles that are <em>already sorted</em> merge quickly. Compare the top cards, take the smaller one, repeat. <code>shift</code> takes the first card out of an array:</p>"
           },
           {
             "t": "c",
@@ -17987,7 +18235,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>As soon as one pile is empty, the rest of the other simply goes behind – <code>left + right</code>, since one of the two is empty anyway. And where do the sorted piles come from? From the recursion of lesson {{nr:rekursion}}: split the cards into two halves, sort each half <em>the same way</em> and merge them. The base case: a single card (or none) is sorted already. That is <strong>merge sort</strong>. <code>first(middle)</code> takes the first half, <code>drop(middle)</code> leaves it out and gives the rest:</p>"
+            "html": "<p>When one pile is empty, the rest of the other goes behind. And where do sorted piles come from? From recursion, as in lesson {{nr:rekursion}}: split the cards in half, sort each half the same way, merge them. A single card is sorted already: that is the base case. This is <strong>merge sort</strong>. <code>first(middle)</code> takes the first half, <code>drop(middle)</code> the rest:</p>"
           },
           {
             "t": "c",
@@ -17995,7 +18243,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>8 cards are halved three times until only single cards are left, and on every level each card is merged once: fewer than 8 · 3 = 24 comparisons instead of 28. With 32 cards it is fewer than 32 · 5 = 160 instead of 496, with a million about 20 million instead of 500 billion. And Ruby's own <code>sort</code>? Give it a block and Ruby calls it for every comparison – so you can count along:</p>"
+            "html": "<p>8 cards halve three times, and on each of the three levels every card is merged once: fewer than 8 · 3 = 24 comparisons, not 28. For a million cards it is about 20 million instead of 500 billion. And Ruby's <code>sort</code>? Given a block, it calls the block for every comparison, so you can count along:</p>"
           },
           {
             "t": "c",
@@ -18003,17 +18251,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>About 15, 50 and 125 – a few more or fewer depending on the shuffle, but far below 28, 120 and 496, and about as many as merge sort needs. Ruby's <code>sort</code> splits the work just as cleverly, and on top of that it is written in C, which runs much faster than Ruby code. The rule of thumb: in real programs, always use <code>sort</code>. You sort by hand to understand how it works – and because the question “how many steps does this take?” matters for every program.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Task:</strong> Write <code>insertion_sort(list)</code>: take the cards of <code>list</code> into your hand one after the other and slip each one in front of the first card that is bigger – if there is none, it goes at the end. Without <code>sort</code>, <code>sort_by</code>, <code>min</code> and <code>max</code>! It must work with duplicate cards and with an empty list too.</div>"
+            "html": "<p>About 16, 46 and 125 on average, a few more or fewer with each shuffle: about as many as merge sort. Ruby's <code>sort</code> splits the work cleverly too, and it is written in C. So in your programs, use <code>sort</code>; sorting by hand shows you what it costs.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Task:</strong> Write <code>insertion_sort(list)</code>: take the cards of <code>list</code> into your hand one after the other and slip each one in front of the first card that is bigger – if there is none, it goes at the end. Without <code>sort</code>, <code>sort_by</code>, <code>min</code> and <code>max</code>! It must work with duplicate cards and with an empty list too.</div>"
           },
           {
             "t": "x",
             "code": "# def insertion_sort(list)\n#   hand = []\n#   ...   # slip each card of list in front of the first bigger one in hand\n#   hand\n# end\n\n# insertion_sort([5, 2, 8, 1, 9, 3])\n",
             "hints": [
-              "Start with an empty <code>hand</code> and walk through <code>list</code> with <code>each</code>. For every card, <code>hand.index { |c| c &gt; card }</code> finds the place; if <code>index</code> gives nil, <code>|| hand.size</code> takes the end."
+              "Start with an empty <code>hand</code> and walk through <code>list</code> with <code>each</code>. For each card, <code>index</code> with a block finds the first bigger card in the hand, as in the demo with <code>[2, 5, 8]</code>. If there is none, <code>index</code> gives <code>nil</code> and the card goes at the end, at <code>hand.size</code>."
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.match?(/\\.(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>, then <code>hand.insert(place, card)</code> – both inside the <code>each</code> over <code>list</code>. At the end the method returns <code>hand</code>.",
-            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])"
+            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
+            "feedback": [
+              {
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
+                "say": "<code>sort</code>, <code>min</code> and <code>max</code> do the sorting for you. Here your hand does it: <code>index</code> finds the place, <code>insert</code> slips the card in."
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 2, 1]",
+                "say": "<code>insertion_sort([3, 1, 2])</code> gives <code>[3, 2, 1]</code>: the cards come out the wrong way round. Slip each card in front of the first card that is <em>bigger</em>: <code>c &gt; card</code>."
+              },
+              {
+                "if": "(insertion_sort([1, 2]) rescue nil) == [2, 1]",
+                "say": "A card with no bigger card in the hand lands at the front. It belongs at the end: when <code>index</code> gives <code>nil</code>, take <code>hand.size</code>."
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 1, 2]",
+                "say": "<code>insertion_sort</code> gives the list back as it came: <code>each</code> returns the list it walked through. Put <code>hand</code> on the last line of the method."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18038,7 +18304,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>並べかえのしくみ</h2><p>レッスン{{nr:sortieren}}では、<code>sort</code>というたった1語で並べかえができました。でも、Rubyはそれをどうやっているのでしょう？コンピューターは、あなたのようにひと目でいちばん小さいカードを見つけることはできません。一度に比べられるのは2つだけで、あとはそれを動かすことしかできないのです。そこで一度、自分の手で1ステップずつ並べかえてみましょう。テーブルの上の数字のカードを使います。</p><p>最初の方法は、あなたがするのと同じやり方です。テーブルの上でいちばん小さいカードを探して自分の列に置き、テーブルが空になるまで残りでくり返します。これを<strong>選択ソート</strong>といいます。<code>delete_at(i)</code>は、位置<code>i</code>のカードをテーブルから取りのぞきます：</p>"
+            "html": "<h2>並べかえのしくみ</h2><p>レッスン{{nr:sortieren}}では、<code>sort</code>の1語で並べかえができました。では、どうやっているのでしょう？コンピューターは、いちばん小さいカードをひと目で見つけられません。一度に2つを比べて、動かすことしかできないのです。そこで今回は、数字カードを手で並べかえてみましょう。テーブルからいちばん小さいカードを取って列に置き、これをくり返します。<code>delete_at(i)</code>は位置<code>i</code>のカードを取りのぞきます：</p>"
           },
           {
             "t": "c",
@@ -18046,7 +18312,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>⏯でセルを1ステップずつ実行してみてください。1回ごとにテーブルのカードが1枚減り、列が1枚長くなります（どうして<code>delete(smallest)</code>ではいけないのでしょう？それだと、その値のカードが<em>全部</em>取りのぞかれてしまいます。同じ数のカードが2枚あると、1枚がなくなってしまうのです）。</p><p>とはいえ、これは少しずるでした。本当の仕事は<code>min</code>がしていたからです。<code>min</code>も、カードを1枚ずつ比べなければなりません。手で並べかえるとき、使える道具は2つだけです。<strong>2枚のカードを比べる</strong>ことと、<strong>2枚のカードを入れかえる</strong>ことです。入れかえるのに、レッスン{{nr:variablen}}のような補助の変数はいりません。<code>a, b = b, a</code>で両方をいっぺんに代入できます。ここでは同じ方法を、リストの中でそのまま行います。どの位置<code>i</code>についても、<code>i</code>から先でいちばん小さいカードを探し、前に入れかえます。カウンターが比較の回数を数えます：</p>"
+            "html": "<p>⏯でステップ実行してみてください。1回ごとにテーブルのカードが1枚へり、列が1枚ふえます。これが<strong>選択ソート</strong>です。ただし、本当の仕事をしたのは<code>min</code>でした。手で並べかえるときの操作は2つです。2枚のカードを<strong>比べる</strong>ことと、<strong>入れかえる</strong>ことです。<code>a, b = b, a</code>を使えば、レッスン{{nr:variablen}}のような助けの変数なしで、1行で入れかえられます。次のセルでは、選択ソートがリストの中でカードを入れかえ、カウンターが比べた回数を数えます：</p>"
           },
           {
             "t": "c",
@@ -18054,7 +18320,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6枚で15回の比較です。最初の位置で5回、2番目で4回、それから3回、2回、1回、合わせて15回です。</p><p>いちばん有名な方法は<strong>バブルソート</strong>です。列にそって、となり同士の2つを順に比べていきます。順番が逆なら入れかえます。1回通ると、いちばん大きい数が、水の中の泡がのぼるように、いちばん後ろまで進みます。入れかえが1回もなくなるまで、これをくり返します：</p>"
+            "html": "<p>6枚で15回です。1番目の場所に5回、次に4回、3回、2回、1回比べます。いちばん有名な方法は<strong>バブルソート</strong>です。列にそって進み、となり合う2枚の順番が逆なら入れかえます。入れかえが1回も起きなくなるまで、これをくり返します：</p>"
           },
           {
             "t": "c",
@@ -18062,7 +18328,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1回目のあとで9がいちばん後ろに、2回目のあとで8がその前に来ます。4回目は何も入れかえないので、ループが終わります。バブルソートは簡単ですが遅い方法です。カードを1回に1つ分ずつしか動かさないからです。</p><p>3つ目の方法は、トランプ遊びで知っているはずです。<strong>挿入ソート</strong>です。カードを1枚ずつ手に取り、手札の正しい場所、つまり最初に出てくるもっと大きいカードの前に差しこみます。そのための道具が2つあります。ブロックつきの<code>index</code>は、ブロックが真になる最初のカードの位置を返します（どれも当てはまらなければ<code>nil</code>です）。<code>insert</code>はある位置にカードを差しこみ、ほかのカードは右にずれます：</p>"
+            "html": "<p>列を1回たどるごとに、残りでいちばん大きい数が後ろへ運ばれます。水の中で泡が浮かび上がるようすから付いた名前です。4回目は何も入れかえません。トランプでおなじみなのが<strong>挿入ソート</strong>です。カードを1枚ずつ手に取り、手札の中で自分より大きい最初のカードの前に差しこみます。ブロックつきの<code>index</code>は、ブロックが真になる最初のカードの位置を返します（なければ<code>nil</code>）。<code>insert</code>は、その位置にカードを差しこみます：</p>"
           },
           {
             "t": "c",
@@ -18070,7 +18336,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>この方法全体は、最後に自分で書いてもらいます。その前に、いちばん大事な質問です。並べかえはどれくらいの仕事なのでしょう？8枚、16枚、32枚のカードで、<code>selection_sort</code>の比較の回数を数えてみましょう。レッスン{{nr:zufall}}の<code>shuffle</code>でカードを混ぜます：</p>"
+            "html": "<p>並べかえにはどれくらい手間がかかるのでしょう？<code>selection_sort</code>は6枚で15回比べました。今度はレッスン{{nr:zufall}}の<code>shuffle</code>でまぜた8枚、16枚、32枚です。カードが2倍になると、比べる回数も2倍でしょうか、それとももっと多いでしょうか？予想してから実行してください：</p>"
           },
           {
             "t": "c",
@@ -18078,7 +18344,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>28、120、496。カードが2倍になると、仕事は4倍になります。一般にはn · (n - 1) / 2回の比較で、これはn²のように増えていきます。1000枚ならほぼ50万回、100万枚なら5000億回です。バブルソートも挿入ソートも同じくらいです。</p><p>ひと工夫すると速くなります。<em>もう並べかえてある</em>2つの山は、かんたんに1つにまとめられます（マージ）。両方の山のいちばん上のカードを見て、小さいほうを取り、これをくり返すだけです。<code>shift</code>は配列の最初のカードを取り出します：</p>"
+            "html": "<p>28、120、496。カードが2倍になると、手間はおよそ4倍です。n枚なら n · (n - 1) / 2 回で、100万枚なら5000億回になります。バブルソートと挿入ソートも同じように増えます。速くする工夫があります。<em>すでに並んでいる</em>2つの山は、すぐに1つにまとめられるのです。両方のいちばん上のカードを比べ、小さいほうを取る、これをくり返します。<code>shift</code>は配列から最初のカードを取り出します：</p>"
           },
           {
             "t": "c",
@@ -18086,7 +18352,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>片方の山が空になったら、もう片方の残りをそのまま後ろにつなげます。<code>left + right</code>のどちらかは空だからです。では、並べかえた山はどこから来るのでしょう？レッスン{{nr:rekursion}}の再帰からです。カードを半分に分け、それぞれの半分を<em>同じやり方で</em>並べかえて、マージします。基本ケースは、1枚（または0枚）のカードはもう並んでいる、ということです。これが<strong>マージソート</strong>です。<code>first(middle)</code>は前半を取り、<code>drop(middle)</code>は前半をとばして残りを返します：</p>"
+            "html": "<p>片方の山が空になったら、もう片方の残りを後ろにつなげます。では、並んだ山はどこから来るのでしょう？レッスン{{nr:rekursion}}の再帰です。カードを半分に分け、それぞれを同じやり方で並べかえてから、まとめます。1枚なら最初から並んでいます。これが基本ケースです。この方法を<strong>マージソート</strong>といいます。<code>first(middle)</code>は前半を、<code>drop(middle)</code>は残りを返します：</p>"
           },
           {
             "t": "c",
@@ -18094,7 +18360,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>8枚のカードは、1枚ずつになるまで3回半分にされ、どの段でもカードは1回ずつマージされます。比較は8 · 3 = 24回より少なくてすみます（選択ソートは28回）。32枚なら32 · 5 = 160回未満（選択ソートは496回）、100万枚でも2000万回ほどです（選択ソートは5000億回）。では、Ruby自身の<code>sort</code>は？ブロックを渡すと、Rubyは比較のたびにそれを呼び出します。だから、いっしょに数えられるのです：</p>"
+            "html": "<p>8枚は3回半分にすると1枚ずつになり、3つの段のそれぞれで、どのカードも1回ずつまとめられます。比べる回数は8 · 3 = 24回より少なく、28回にはなりません。100万枚なら、5000億回ではなく約2000万回です。では、Rubyの<code>sort</code>はどうでしょう？ブロックをわたすと、比べるたびにそのブロックを呼ぶので、回数を数えられます：</p>"
           },
           {
             "t": "c",
@@ -18102,17 +18368,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>だいたい15、50、125回です。混ぜ方によって少し増えたり減ったりしますが、28、120、496回よりずっと少なく、マージソートとほぼ同じです。Rubyの<code>sort</code>も同じくらい上手に仕事を分けますし、そのうえ、Rubyのコードよりずっと速く動くCで書かれています。目安：本物のプログラムでは、いつも<code>sort</code>を使いましょう。手で並べかえるのは、しくみを理解するためです。そして「これは何ステップかかる？」という問いは、どんなプログラムにも大切だからです。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/insert.html' target='_blank'>Array#insert</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/index.html' target='_blank'>Array#index</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/shift.html' target='_blank'>Array#shift</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/partition.html' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>課題：</strong>挿入ソート<code>insertion_sort(list)</code>を書きましょう。<code>list</code>のカードを1枚ずつ手に取り、手札の中で最初に出てくるもっと大きいカードの前に差しこみます。そういうカードがなければ、いちばん後ろに置きます。<code>sort</code>、<code>sort_by</code>、<code>min</code>、<code>max</code>は使いません！同じ数のカードがあっても、空のリストでも動くようにしてください。</div>"
+            "html": "<p>平均でおよそ16回、46回、125回です。まぜ方によって少し増えたり減ったりしますが、マージソートとほぼ同じです。Rubyの<code>sort</code>も仕事をうまく分けていて、しかもC言語で書かれています。ですから、ふだんのプログラムでは<code>sort</code>を使いましょう。手で並べかえてみると、それにどれだけ手間がかかるかが見えてきます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/insert.html' target='_blank'>Array#insert</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/index.html' target='_blank'>Array#index</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/shift.html' target='_blank'>Array#shift</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/partition.html' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>課題：</strong>挿入ソート<code>insertion_sort(list)</code>を書きましょう。<code>list</code>のカードを1枚ずつ手に取り、手札の中で最初に出てくるもっと大きいカードの前に差しこみます。そういうカードがなければ、いちばん後ろに置きます。<code>sort</code>、<code>sort_by</code>、<code>min</code>、<code>max</code>は使いません！同じ数のカードがあっても、空のリストでも動くようにしてください。</div>"
           },
           {
             "t": "x",
             "code": "# def insertion_sort(list)\n#   hand = []\n#   ...   # listのカードを、handの最初の大きいカードの前へ\n#   hand\n# end\n\n# insertion_sort([5, 2, 8, 1, 9, 3])\n",
             "hints": [
-              "空の<code>hand</code>から始めて、<code>list</code>を<code>each</code>でたどろう。カードごとに<code>hand.index { |c| c &gt; card }</code>で場所を探して、<code>index</code>がnilなら<code>|| hand.size</code>でいちばん後ろにするんだ。"
+              "空の<code>hand</code>から始めて、<code>list</code>を<code>each</code>でたどろう。カードごとに、ブロックつきの<code>index</code>で手札の中の最初の大きいカードを探すんだ。<code>[2, 5, 8]</code>の例と同じだよ。見つからないと<code>index</code>は<code>nil</code>を返すから、そのカードはいちばん後ろ、<code>hand.size</code>の位置に入れよう。"
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.match?(/\\.(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>、それから<code>hand.insert(place, card)</code>。どちらも<code>list</code>の<code>each</code>の中だよ。最後にメソッドは<code>hand</code>を返すんだ。",
-            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])"
+            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
+            "feedback": [
+              {
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
+                "say": "<code>sort</code>や<code>min</code>、<code>max</code>を使うと、並べかえをまかせてしまうことになるよ。ここでは手で並べよう：<code>index</code>で場所を探して、<code>insert</code>でカードを差しこむんだ。"
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 2, 1]",
+                "say": "<code>insertion_sort([3, 1, 2])</code>が<code>[3, 2, 1]</code>になったよ。順番が逆だね。それぞれのカードは、自分より<em>大きい</em>最初のカードの前に差しこもう：<code>c &gt; card</code>。"
+              },
+              {
+                "if": "(insertion_sort([1, 2]) rescue nil) == [2, 1]",
+                "say": "手札に自分より大きいカードがないと、カードがいちばん前に入っちゃうよ。そういうカードはいちばん後ろだよ：<code>index</code>が<code>nil</code>なら<code>hand.size</code>を使おう。"
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 1, 2]",
+                "say": "<code>insertion_sort</code>が、受け取ったリストをそのまま返しているよ。<code>each</code>は、たどったリストを返すんだ。メソッドの最後の行に<code>hand</code>を書こう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -18137,7 +18421,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Trier à la main</h2><p>Dans la leçon {{nr:sortieren}}, un seul mot suffisait pour trier : <code>sort</code>. Mais comment Ruby s’y prend-il ? Un ordinateur ne voit pas d’un coup d’œil, comme vous, quelle carte est la plus petite. Il ne sait que comparer deux choses à la fois et les déplacer. Alors, pour une fois, trions à la main, pas à pas – avec des cartes numérotées sur une table.</p><p>La première méthode fait comme vous le feriez : trouver la plus petite carte sur la table, la poser dans votre rangée, et recommencer avec le reste jusqu’à ce que la table soit vide. On l’appelle le <strong>tri par sélection</strong> (<em>selection sort</em>). <code>delete_at(i)</code> retire de la table la carte à la position <code>i</code> :</p>"
+            "html": "<h2>Trier à la main</h2><p>Dans la leçon {{nr:sortieren}}, un seul mot triait : <code>sort</code>. Mais comment ? Un ordinateur ne voit pas d'un coup d'œil la plus petite carte : il compare deux choses à la fois et les déplace. Triez donc des cartes numérotées à la main : prenez la plus petite carte sur la table, posez-la dans une rangée, et recommencez. <code>delete_at(i)</code> retire la carte à la position <code>i</code> :</p>"
           },
           {
             "t": "c",
@@ -18145,7 +18429,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Parcourez la cellule pas à pas avec ⏯ : à chaque tour, la table perd une carte et la rangée en gagne une. (Pourquoi pas simplement <code>delete(smallest)</code> ? Cela retirerait <em>toutes</em> les cartes de cette valeur – sur deux cartes égales, l’une se perdrait.)</p><p>Mais c’était un peu de la triche : <code>min</code> a fait le vrai travail, et <code>min</code> doit lui aussi comparer carte après carte. À la main, une méthode de tri n’a que deux outils : <strong>comparer deux cartes</strong> et <strong>échanger deux cartes</strong>. Pour échanger, pas besoin de variable auxiliaire comme dans la leçon {{nr:variablen}} : <code>a, b = b, a</code> affecte les deux d’un coup. Voici la même méthode à l’intérieur de la liste elle-même : pour chaque position <code>i</code>, trouver la plus petite carte à partir de <code>i</code> et l’échanger pour l’amener devant. Un compteur compte les comparaisons :</p>"
+            "html": "<p>Parcourez la cellule pas à pas avec ⏯ : à chaque tour, la table perd une carte et la rangée en gagne une. C'est le <strong>tri par sélection</strong>. Mais c'est <code>min</code> qui a fait le vrai travail. À la main, vous n'avez que deux gestes : <strong>comparer</strong> deux cartes et les <strong>échanger</strong>. <code>a, b = b, a</code> échange en une ligne, sans la variable auxiliaire de la leçon {{nr:variablen}}. Ici, le tri par sélection échange dans la liste elle-même, et un compteur compte les comparaisons :</p>"
           },
           {
             "t": "c",
@@ -18153,7 +18437,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 comparaisons pour 6 cartes : la première position demande 5 comparaisons, la deuxième 4, puis 3, 2 et 1 – 15 en tout.</p><p>La méthode la plus célèbre est le <strong>tri à bulles</strong> (<em>bubble sort</em>) : parcourez la rangée et comparez deux voisines à la fois. Si elles sont dans le mauvais ordre, échangez-les. Après un passage, le plus grand nombre est remonté tout au bout, comme une bulle qui monte dans l’eau. Répétez les passages jusqu’à ce que l’un d’eux se passe de tout échange :</p>"
+            "html": "<p>15 comparaisons pour 6 cartes : 5 pour la première place, puis 4, 3, 2 et 1. La méthode la plus connue est le <strong>tri à bulles</strong> : parcourez la rangée et échangez deux voisines chaque fois qu'elles sont dans le mauvais ordre. Recommencez jusqu'à ce qu'un passage n'échange plus rien :</p>"
           },
           {
             "t": "c",
@@ -18161,7 +18445,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Après le premier passage, le 9 est au fond ; après le deuxième, le 8 est juste devant lui ; le quatrième passage n’échange plus rien, et la boucle s’arrête. Le tri à bulles est simple mais lent – il ne déplace jamais une carte que d’une place à la fois.</p><p>La troisième méthode, vous la connaissez des jeux de cartes : le <strong>tri par insertion</strong> (<em>insertion sort</em>). Vous prenez les cartes une par une et glissez chacune au bon endroit dans votre main – devant la première carte plus grande. Deux outils pour cela : <code>index</code> avec un bloc trouve la position de la première carte pour laquelle le bloc est vrai (ou <code>nil</code> s’il n’y en a aucune), et <code>insert</code> glisse une carte à une position, les autres se décalant vers la droite :</p>"
+            "html": "<p>Chaque passage pousse le plus grand nombre restant vers la fin, comme une bulle qui monte dans l'eau ; le quatrième passage n'échange plus rien. Les joueurs de cartes, eux, font un <strong>tri par insertion</strong> : ils prennent les cartes une à une et glissent chacune devant la première carte plus grande de leur main. <code>index</code> avec un bloc donne la position de la première carte pour laquelle le bloc est vrai, ou <code>nil</code> ; <code>insert</code> glisse une carte à une position :</p>"
           },
           {
             "t": "c",
@@ -18169,7 +18453,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La méthode complète, vous l’écrirez vous-même à la fin. D’abord la question la plus importante : combien de travail demande un tri ? Comptons les comparaisons de <code>selection_sort</code> pour 8, 16 et 32 cartes – <code>shuffle</code> de la leçon {{nr:zufall}} les mélange :</p>"
+            "html": "<p>Combien de travail demande un tri ? <code>selection_sort</code> a fait 15 comparaisons pour 6 cartes. Il reçoit maintenant 8, 16 et 32 cartes, mélangées avec <code>shuffle</code> de la leçon {{nr:zufall}}. Deux fois plus de cartes : deux fois plus de comparaisons, ou davantage ? Faites une hypothèse, puis exécutez :</p>"
           },
           {
             "t": "c",
@@ -18177,7 +18461,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>28, 120, 496 : deux fois plus de cartes, quatre fois plus de travail. En général, c’est n · (n - 1) / 2 comparaisons – cela grandit comme n². Pour 1000 cartes, c’est presque un demi-million ; pour un million de cartes, 500 milliards. Le tri à bulles et le tri par insertion jouent dans la même catégorie.</p><p>Une astuce rend les choses plus rapides : deux piles <em>déjà triées</em> se fusionnent facilement en une seule. Regardez la carte du dessus des deux piles, prenez la plus petite, recommencez. <code>shift</code> retire la première carte d’un array :</p>"
+            "html": "<p>28, 120, 496 : deux fois plus de cartes, environ quatre fois plus de travail. Pour n cartes, il faut n · (n - 1) / 2 comparaisons, soit 500 milliards pour un million de cartes. Le tri à bulles et le tri par insertion croissent de la même façon. Une astuce aide : deux piles <em>déjà triées</em> se fusionnent vite. Comparez les cartes du dessus, prenez la plus petite, recommencez. <code>shift</code> retire la première carte d'un tableau :</p>"
           },
           {
             "t": "c",
@@ -18185,7 +18469,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dès qu’une pile est vide, le reste de l’autre se met simplement derrière – <code>left + right</code>, puisque l’une des deux est vide de toute façon. Et d’où viennent les piles triées ? De la récursion de la leçon {{nr:rekursion}} : partagez les cartes en deux moitiés, triez chaque moitié <em>de la même façon</em> et fusionnez-les. Le cas de base : une seule carte (ou aucune) est déjà triée. C’est le <strong>tri fusion</strong> (<em>merge sort</em>). <code>first(middle)</code> prend la première moitié, <code>drop(middle)</code> la laisse de côté et donne le reste :</p>"
+            "html": "<p>Quand une pile est vide, le reste de l'autre se met derrière. Et d'où viennent les piles triées ? De la récursivité de la leçon {{nr:rekursion}} : coupez les cartes en deux, triez chaque moitié de la même façon, puis fusionnez. Une seule carte est déjà triée : c'est le cas de base. Voilà le <strong>tri fusion</strong>. <code>first(middle)</code> prend la première moitié, <code>drop(middle)</code> le reste :</p>"
           },
           {
             "t": "c",
@@ -18193,7 +18477,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>8 cartes sont coupées en deux trois fois jusqu’à ce qu’il ne reste que des cartes seules, et à chaque niveau chaque carte est fusionnée une fois : moins de 8 · 3 = 24 comparaisons au lieu de 28. Avec 32 cartes, c’est moins de 32 · 5 = 160 au lieu de 496 ; avec un million, environ 20 millions au lieu de 500 milliards. Et le <code>sort</code> de Ruby ? Donnez-lui un bloc, et Ruby l’appelle à chaque comparaison – vous pouvez donc compter avec lui :</p>"
+            "html": "<p>8 cartes se coupent trois fois en deux, et à chacun des trois niveaux, chaque carte est fusionnée une fois : moins de 8 · 3 = 24 comparaisons, au lieu de 28. Pour un million de cartes, environ 20 millions au lieu de 500 milliards. Et le <code>sort</code> de Ruby ? Avec un bloc, il appelle le bloc à chaque comparaison : vous pouvez donc compter :</p>"
           },
           {
             "t": "c",
@@ -18201,17 +18485,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Environ 15, 50 et 125 – quelques-unes de plus ou de moins selon le mélange, mais bien en dessous de 28, 120 et 496, et à peu près autant qu’il en faut au tri fusion. Le <code>sort</code> de Ruby répartit le travail tout aussi astucieusement et, en plus, il est écrit en C, qui tourne bien plus vite que du code Ruby. La règle simple : dans de vrais programmes, utilisez toujours <code>sort</code>. On trie à la main pour comprendre comment ça marche – et parce que la question « combien d’étapes cela prend-il ? » compte pour chaque programme.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>insertion_sort(list)</code> : prenez en main les cartes de <code>list</code> une par une et glissez chacune devant la première carte plus grande – s’il n’y en a aucune, elle va à la fin. Sans <code>sort</code>, <code>sort_by</code>, <code>min</code> ni <code>max</code> ! Cela doit aussi marcher avec des cartes en double et avec une liste vide.</div>"
+            "html": "<p>En moyenne environ 16, 46 et 125, un peu plus ou un peu moins selon le mélange : à peu près autant que le tri fusion. Le <code>sort</code> de Ruby découpe lui aussi le travail habilement, et il est écrit en C. Dans vos programmes, utilisez donc <code>sort</code> ; trier à la main vous montre ce que cela coûte.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>insertion_sort(list)</code> : prenez en main les cartes de <code>list</code> une par une et glissez chacune devant la première carte plus grande – s’il n’y en a aucune, elle va à la fin. Sans <code>sort</code>, <code>sort_by</code>, <code>min</code> ni <code>max</code> ! Cela doit aussi marcher avec des cartes en double et avec une liste vide.</div>"
           },
           {
             "t": "x",
             "code": "# def insertion_sort(list)\n#   hand = []\n#   ...   # glisser chaque carte de list devant la première plus grande dans hand\n#   hand\n# end\n\n# insertion_sort([5, 2, 8, 1, 9, 3])\n",
             "hints": [
-              "Commence avec une <code>hand</code> vide et parcours <code>list</code> avec <code>each</code>. Pour chaque carte, <code>hand.index { |c| c &gt; card }</code> trouve la place ; si <code>index</code> donne nil, <code>|| hand.size</code> prend la fin."
+              "Commencez avec une <code>hand</code> vide et parcourez <code>list</code> avec <code>each</code>. Pour chaque carte, <code>index</code> avec un bloc trouve la première carte plus grande dans la main, comme dans l'exemple avec <code>[2, 5, 8]</code>. S'il n'y en a pas, <code>index</code> donne <code>nil</code> et la carte va à la fin, à la position <code>hand.size</code>."
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.match?(/\\.(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>, puis <code>hand.insert(place, card)</code> – les deux dans le <code>each</code> sur <code>list</code>. À la fin, la méthode renvoie <code>hand</code>.",
-            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])"
+            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
+            "feedback": [
+              {
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
+                "say": "<code>sort</code>, <code>min</code> et <code>max</code> trient à votre place. Ici, c'est votre main qui trie : <code>index</code> trouve la place, <code>insert</code> y glisse la carte."
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 2, 1]",
+                "say": "<code>insertion_sort([3, 1, 2])</code> donne <code>[3, 2, 1]</code> : les cartes sortent dans l'ordre inverse. Glissez chaque carte devant la première carte <em>plus grande</em> : <code>c &gt; card</code>."
+              },
+              {
+                "if": "(insertion_sort([1, 2]) rescue nil) == [2, 1]",
+                "say": "Une carte sans carte plus grande dans la main se retrouve devant. Sa place est à la fin : quand <code>index</code> donne <code>nil</code>, prenez <code>hand.size</code>."
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 1, 2]",
+                "say": "<code>insertion_sort</code> renvoie la liste telle qu'elle est arrivée : <code>each</code> renvoie la liste qu'il a parcourue. Mettez <code>hand</code> sur la dernière ligne de la méthode."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18222,7 +18524,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# def quicksort(list)\n#   return list if list.size <= 1\n#   pivot = list.first\n#   ...   # répartir le reste : plus petites que pivot, et les autres\n#   ...   # trier les deux piles, les assembler avec [pivot] au milieu\n# end\n\n# quicksort([5, 2, 8, 1, 9, 3, 7, 4])\n",
             "hints": [
-              "Le cas de base est déjà là : zéro ou une carte, c’est trié de toute façon. Le reste sans le pivot, c’est <code>list.drop(1)</code>. <code>partition</code> renvoie deux arrays – attrape-les avec <code>small, big = …</code>."
+              "Le cas de base est déjà là : zéro ou une carte, c’est trié de toute façon. Le reste sans le pivot, c’est <code>list.drop(1)</code>. <code>partition</code> renvoie deux arrays – récupérez-les avec <code>small, big = …</code>."
             ],
             "check": "quicksort([5, 2, 8, 1, 9, 3, 7, 4]) == [1, 2, 3, 4, 5, 7, 8, 9] && quicksort([3, 1, 3, 2, 3]) == [1, 2, 3, 3, 3] && quicksort([]) == [] && quicksort([7]) == [7] && quicksort([5, 5, 5, 5]) == [5, 5, 5, 5] && quicksort(%w[toast bacon egg bacon]) == %w[bacon bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, (1..30).map { |i| i * 17 % 31 }, [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| quicksort(l.dup) == l.sort } && !code.match?(/\\.(sort|min|max)/)",
             "hint": "<code>small, big = list.drop(1).partition { |c| c &lt; pivot }</code>, puis <code>quicksort(small) + [pivot] + quicksort(big)</code>.",
@@ -18236,7 +18538,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Ordinare a mano</h2><p>Nella lezione {{nr:sortieren}} bastava una sola parola per ordinare: <code>sort</code>. Ma come fa Ruby? Un computer non vede a colpo d'occhio, come fai tu, qual è la carta più piccola. Sa solo confrontare due cose alla volta e spostarle. Quindi, per una volta, ordiniamo a mano, passo dopo passo, con delle carte numerate su un tavolo.</p><p>Il primo metodo fa come faresti tu: trova la carta più piccola sul tavolo, mettila nella tua fila e ripeti con il resto finché il tavolo non è vuoto. Si chiama <strong>ordinamento per selezione</strong> (<em>selection sort</em>). <code>delete_at(i)</code> toglie dal tavolo la carta in posizione <code>i</code>:</p>"
+            "html": "<h2>Ordinare a mano</h2><p>Nella lezione {{nr:sortieren}} bastava una parola per ordinare: <code>sort</code>. Ma come funziona? Un computer non vede a colpo d'occhio la carta più piccola: confronta due cose alla volta e le sposta. Allora ordina a mano delle carte numerate: prendi la carta più piccola dal tavolo, mettila in una fila e ripeti. <code>delete_at(i)</code> toglie la carta in posizione <code>i</code>:</p>"
           },
           {
             "t": "c",
@@ -18244,7 +18546,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Esegui la cella passo passo con ⏯: a ogni giro il tavolo ha una carta in meno e la fila una in più. (Perché non semplicemente <code>delete(smallest)</code>? Toglierebbe <em>tutte</em> le carte con quel valore: di due carte uguali, una andrebbe persa.)</p><p>Però era un po' un imbroglio: il vero lavoro l'ha fatto <code>min</code>, e anche <code>min</code> deve confrontare una carta dopo l'altra. A mano, un metodo di ordinamento ha solo due attrezzi: <strong>confrontare due carte</strong> e <strong>scambiare due carte</strong>. Per scambiare non ti serve una variabile d'appoggio come nella lezione {{nr:variablen}}: <code>a, b = b, a</code> assegna tutte e due in un colpo. Ecco lo stesso metodo dentro la lista stessa: per ogni posizione <code>i</code>, trova la carta più piccola da <code>i</code> in poi e portala davanti con uno scambio. Un contatore conta i confronti:</p>"
+            "html": "<p>Esegui la cella passo per passo con ⏯: a ogni giro il tavolo perde una carta e la fila ne guadagna una. È l'<strong>ordinamento per selezione</strong>. Ma il lavoro vero l'ha fatto <code>min</code>. A mano hai solo due mosse: <strong>confrontare</strong> due carte e <strong>scambiarle</strong>. <code>a, b = b, a</code> scambia in una riga, senza la variabile d'appoggio della lezione {{nr:variablen}}. Qui l'ordinamento per selezione scambia dentro la lista stessa, e un contatore conta i confronti:</p>"
           },
           {
             "t": "c",
@@ -18252,7 +18554,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 confronti per 6 carte: la prima posizione richiede 5 confronti, la seconda 4, poi 3, 2 e 1, in tutto 15.</p><p>Il metodo più famoso è il <strong>bubble sort</strong> (ordinamento a bolle): percorri la fila e confronta due vicine alla volta. Se sono nell'ordine sbagliato, scambiale. Dopo un passaggio il numero più grande è salito fino in fondo, come una bolla che sale nell'acqua. Ripeti i passaggi finché uno non fila liscio senza nessuno scambio:</p>"
+            "html": "<p>15 confronti per 6 carte: 5 per il primo posto, poi 4, 3, 2 e 1. Il metodo più famoso è il <strong>bubble sort</strong>: percorri la fila e scambia due carte vicine ogni volta che sono nell'ordine sbagliato. Ripeti finché un passaggio non scambia più niente:</p>"
           },
           {
             "t": "c",
@@ -18260,7 +18562,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dopo il primo passaggio il 9 è in fondo, dopo il secondo l'8 gli sta davanti; il quarto passaggio non scambia più niente, e il ciclo si ferma. Il bubble sort è semplice ma lento: sposta una carta sempre e solo di un posto alla volta.</p><p>Il terzo metodo lo conosci dai giochi di carte: l'<strong>ordinamento per inserimento</strong> (<em>insertion sort</em>). Prendi in mano una carta dopo l'altra e infili ognuna al posto giusto, davanti alla prima carta più grande. Due attrezzi per farlo: <code>index</code> con un blocco trova la posizione della prima carta per cui il blocco è vero (oppure <code>nil</code> se non ce n'è nessuna), e <code>insert</code> infila una carta in una posizione, mentre le altre scorrono a destra:</p>"
+            "html": "<p>Ogni passaggio porta in fondo il numero più grande rimasto, come una bolla che sale nell'acqua; il quarto passaggio non scambia niente. Chi gioca a carte usa l'<strong>ordinamento per inserimento</strong>: prende le carte una alla volta e infila ognuna davanti alla prima carta più grande che ha in mano. <code>index</code> con un blocco dà la posizione della prima carta per cui il blocco è vero, oppure <code>nil</code>; <code>insert</code> infila una carta in una posizione:</p>"
           },
           {
             "t": "c",
@@ -18268,7 +18570,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il metodo completo lo scriverai tu alla fine. Prima la domanda più importante: quanto lavoro costa ordinare? Contiamo i confronti di <code>selection_sort</code> per 8, 16 e 32 carte; <code>shuffle</code> della lezione {{nr:zufall}} le mescola:</p>"
+            "html": "<p>Quanto lavoro costa ordinare? <code>selection_sort</code> ha fatto 15 confronti per 6 carte. Ora riceve 8, 16 e 32 carte, mescolate con <code>shuffle</code> della lezione {{nr:zufall}}. Il doppio delle carte: il doppio dei confronti, o di più? Fai la tua ipotesi, poi esegui:</p>"
           },
           {
             "t": "c",
@@ -18276,7 +18578,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>28, 120, 496: con il doppio delle carte, il lavoro quadruplica. In generale sono n · (n - 1) / 2 confronti, che crescono come n². Per 1000 carte sono quasi mezzo milione, per un milione di carte 500 miliardi. Bubble sort e ordinamento per inserimento giocano nello stesso campionato.</p><p>Un trucco rende tutto più veloce: due mazzetti <em>già ordinati</em> si fondono facilmente in uno solo. Guarda la carta in cima a entrambi i mazzetti, prendi la più piccola, ripeti. <code>shift</code> toglie la prima carta da un array:</p>"
+            "html": "<p>28, 120, 496: il doppio delle carte, circa il quadruplo del lavoro. Per n carte servono n · (n - 1) / 2 confronti: per un milione di carte, 500 miliardi. Bubble sort e ordinamento per inserimento crescono allo stesso modo. Un trucco aiuta: due mazzetti <em>già ordinati</em> si uniscono in fretta. Confronta le carte in cima, prendi la più piccola, ripeti. <code>shift</code> toglie la prima carta da un array:</p>"
           },
           {
             "t": "c",
@@ -18284,7 +18586,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Appena un mazzetto è vuoto, il resto dell'altro va semplicemente in coda: <code>left + right</code>, tanto uno dei due è vuoto. E da dove vengono i mazzetti ordinati? Dalla ricorsione della lezione {{nr:rekursion}}: dividi le carte in due metà, ordina ciascuna metà <em>nello stesso modo</em> e fondile. Il caso base: una carta sola (o nessuna) è già ordinata. Questo è il <strong>merge sort</strong> (ordinamento per fusione). <code>first(middle)</code> prende la prima metà, <code>drop(middle)</code> la salta e dà il resto:</p>"
+            "html": "<p>Quando un mazzetto è vuoto, il resto dell'altro va in coda. E da dove vengono i mazzetti ordinati? Dalla ricorsione della lezione {{nr:rekursion}}: dividi le carte a metà, ordina ogni metà allo stesso modo e uniscile. Una carta sola è già ordinata: è il caso base. Questo è il <strong>merge sort</strong>. <code>first(middle)</code> prende la prima metà, <code>drop(middle)</code> il resto:</p>"
           },
           {
             "t": "c",
@@ -18292,7 +18594,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>8 carte vengono dimezzate tre volte finché non restano carte singole, e a ogni livello ogni carta viene fusa una volta: meno di 8 · 3 = 24 confronti invece di 28. Con 32 carte sono meno di 32 · 5 = 160 invece di 496, con un milione circa 20 milioni invece di 500 miliardi. E il <code>sort</code> di Ruby? Se gli dai un blocco, Ruby lo chiama a ogni confronto, così puoi contare anche tu:</p>"
+            "html": "<p>8 carte si dimezzano tre volte, e su ognuno dei tre livelli ogni carta viene unita una volta: meno di 8 · 3 = 24 confronti invece di 28. Per un milione di carte, circa 20 milioni invece di 500 miliardi. E il <code>sort</code> di Ruby? Con un blocco, Ruby chiama il blocco a ogni confronto, così puoi contare:</p>"
           },
           {
             "t": "c",
@@ -18300,17 +18602,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Circa 15, 50 e 125, qualcuno in più o in meno a seconda del mescolamento, ma molto meno di 28, 120 e 496, e più o meno quanti ne servono al merge sort. Il <code>sort</code> di Ruby divide il lavoro in modo altrettanto furbo e, per di più, è scritto in C, che gira molto più veloce del codice Ruby. La regola pratica: nei programmi veri usa sempre <code>sort</code>. Si ordina a mano per capire come funziona, e perché la domanda “quanti passi ci vogliono?” conta per ogni programma.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>insertion_sort(list)</code>: prendi in mano le carte di <code>list</code> una dopo l'altra e infila ciascuna davanti alla prima carta più grande; se non ce n'è nessuna, va in fondo. Senza <code>sort</code>, <code>sort_by</code>, <code>min</code> e <code>max</code>! Deve funzionare anche con carte doppie e con una lista vuota.</div>"
+            "html": "<p>In media circa 16, 46 e 125, qualcuno in più o in meno a seconda del mescolamento: più o meno quanti ne servono al merge sort. Anche il <code>sort</code> di Ruby divide il lavoro con astuzia, ed è scritto in C. Nei tuoi programmi usa quindi <code>sort</code>; ordinare a mano ti mostra quanto costa.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-insert' target='_blank'>Array#insert</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-partition' target='_blank'>Enumerable#partition</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>insertion_sort(list)</code>: prendi in mano le carte di <code>list</code> una dopo l'altra e infila ciascuna davanti alla prima carta più grande; se non ce n'è nessuna, va in fondo. Senza <code>sort</code>, <code>sort_by</code>, <code>min</code> e <code>max</code>! Deve funzionare anche con carte doppie e con una lista vuota.</div>"
           },
           {
             "t": "x",
             "code": "# def insertion_sort(list)\n#   hand = []\n#   ...   # infila ogni carta di list davanti alla prima più grande in hand\n#   hand\n# end\n\n# insertion_sort([5, 2, 8, 1, 9, 3])\n",
             "hints": [
-              "Parti con una <code>hand</code> vuota e percorri <code>list</code> con <code>each</code>. Per ogni carta, <code>hand.index { |c| c &gt; card }</code> trova il posto; se <code>index</code> dà nil, <code>|| hand.size</code> prende la fine."
+              "Parti con una <code>hand</code> vuota e percorri <code>list</code> con <code>each</code>. Per ogni carta, <code>index</code> con un blocco trova la prima carta più grande nella mano, come nell'esempio con <code>[2, 5, 8]</code>. Se non c'è, <code>index</code> dà <code>nil</code> e la carta va in fondo, alla posizione <code>hand.size</code>."
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.match?(/\\.(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>, poi <code>hand.insert(place, card)</code>, tutti e due dentro l'<code>each</code> su <code>list</code>. Alla fine il metodo restituisce <code>hand</code>.",
-            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])"
+            "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
+            "feedback": [
+              {
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
+                "say": "<code>sort</code>, <code>min</code> e <code>max</code> ordinano al posto tuo. Qui ordina la tua mano: <code>index</code> trova il posto, <code>insert</code> ci infila la carta."
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 2, 1]",
+                "say": "<code>insertion_sort([3, 1, 2])</code> dà <code>[3, 2, 1]</code>: le carte escono al contrario. Infila ogni carta davanti alla prima carta <em>più grande</em>: <code>c &gt; card</code>."
+              },
+              {
+                "if": "(insertion_sort([1, 2]) rescue nil) == [2, 1]",
+                "say": "Una carta senza carte più grandi in mano finisce davanti. Il suo posto è in fondo: quando <code>index</code> dà <code>nil</code>, prendi <code>hand.size</code>."
+              },
+              {
+                "if": "(insertion_sort([3, 1, 2]) rescue nil) == [3, 1, 2]",
+                "say": "<code>insertion_sort</code> restituisce la lista così com'è arrivata: <code>each</code> restituisce la lista che ha percorso. Metti <code>hand</code> nell'ultima riga del metodo."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18338,7 +18658,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Alle Möglichkeiten: Kombinatorik</h2><p>Chunky packt für einen Ausflug in die Berge: drei Hüte und zwei Schals. Wie viele verschiedene Outfits kann er damit anziehen? Jeder Hut passt zu jedem Schal – und genau das bildet <code>product</code>: alle Paare aus einem Element des ersten und einem des zweiten Arrays:</p>"
+            "html": "<h2>Alle Möglichkeiten: Kombinatorik</h2><p>Chunky packt für die Berge: drei Hüte und zwei Schals. Wie viele verschiedene Outfits kann er daraus zusammenstellen? Führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -18346,7 +18666,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3 Hüte mal 2 Schals gibt 6 Outfits – beim Produkt multiplizieren sich die Anzahlen, daher der Name. Mit zwei Würfeln ist es dasselbe: jede Augenzahl des ersten mit jeder des zweiten. Wie oft ergeben sie zusammen 7?</p>"
+            "html": "<p>Jeder Hut mit jedem Schal: <code>product</code> bildet alle Paare, ein Element aus jedem Array. 3 Hüte mal 2 Schals ergeben 6 Outfits, daher der Name. Zwei Würfel ergeben 6 mal 6 = 36 Würfe. Wie viele davon ergeben zusammen 7? Rate zuerst, dann führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -18354,7 +18674,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6 von 36 Würfen – jeder sechste. Keine andere Summe kommt so oft vor; probier 2 oder 12.</p><p>Jetzt ein Tischtennisturnier: Vier Füchse, und jeder spielt einmal gegen jeden. Mit <code>product</code> ginge das schief – Chunky spielte gegen sich selbst, und jedes Spiel käme doppelt vor, Chunky gegen Kaz und Kaz gegen Chunky. <code>combination(2)</code> wählt je 2 aus, und die Reihenfolge spielt keine Rolle:</p>"
+            "html": "<p>6 von 36; keine andere Summe kommt so oft vor (probier 2 oder 12). Jetzt spielen vier Füchse Tischtennis, jeder einmal gegen jeden. Mit <code>product</code> spielte Chunky gegen sich selbst, und jedes Spiel käme doppelt vor, Chunky gegen Kaz und Kaz gegen Chunky. <code>combination(2)</code> wählt je 2 aus, egal in welcher Reihenfolge:</p>"
           },
           {
             "t": "c",
@@ -18362,7 +18682,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sechs Spiele. Bei einem Fest mit 10 Gästen, die sich alle einmal die Hand geben, ist es genauso: Der erste schüttelt 9 Hände, der zweite noch 8 neue, dann 7 … zusammen 10 · 9 / 2 = 45 – dieselbe Rechnung wie bei den Vergleichen in Lektion {{nr:sortierverfahren}}. Und <code>combination(3)</code> wählt Dreierteams:</p>"
+            "html": "<p>Sechs Spiele. Wenn sich 10 Gäste alle die Hand geben, schüttelt der erste 9 Hände, der zweite 8 neue, dann 7 …: 10 · 9 / 2 = 45, die Formel für die Vergleiche beim Sortieren durch Auswahl in Lektion {{nr:sortierverfahren}}. <code>combination(3)</code> wählt Dreierteams:</p>"
           },
           {
             "t": "c",
@@ -18370,7 +18690,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bei einer Auswahl zählt nur, <em>wer</em> dabei ist. Auf der Bank vor der Bäckerei zählt auch, wer wo sitzt: <code>permutation</code> gibt alle Reihenfolgen. Für den linken Platz gibt es 3 Füchse zur Wahl, für den mittleren noch 2, für den rechten den letzten – 3 · 2 · 1 = 6, die Fakultät 3! aus Lektion {{nr:rekursion}}:</p>"
+            "html": "<p>Bei einer Auswahl zählt nur, <em>wer</em> dabei ist. Auf der Bank vor der Bäckerei zählt auch, wer wo sitzt, und <code>permutation</code> gibt jede Reihenfolge. Wie viele erwartest du für drei Füchse?</p>"
           },
           {
             "t": "c",
@@ -18378,7 +18698,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Mit den Buchstaben eines Wortes gibt <code>permutation</code> alle Anagramme. Aber Vorsicht bei doppelten Buchstaben: Die zwei e in „ernte“ sind für Ruby verschiedene Elemente, also kommt jedes Wort zweimal heraus – <code>uniq</code> wirft die Doppelten weg. Und welche Anagramme sind echte Wörter? So funktioniert <strong>Brute Force</strong>, rohe Gewalt: alle Möglichkeiten durchprobieren und behalten, was passt. Ein kleines Wörterbuch entscheidet:</p>"
+            "html": "<p>Sechs: 3 zur Wahl für den linken Platz, 2 für den mittleren, 1 für den rechten, die Fakultät 3! = 3 · 2 · 1 aus Lektion {{nr:rekursion}}. Die Reihenfolgen der Buchstaben eines Wortes sind seine Anagramme. Alles durchprobieren und behalten, was passt, heisst <strong>Brute Force</strong>, rohe Gewalt; hier sagt ein Wörterbuch, was passt. Für Ruby sind die zwei e in „ernte“ verschiedene Elemente, darum kommt jedes Wort zweimal, und <code>uniq</code> wirft die Doppelten weg:</p>"
           },
           {
             "t": "c",
@@ -18386,15 +18706,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>120 Kandidaten, 60 verschiedene, zwei Treffer. Bei einem Velo-Zahlenschloss mit drei Rädchen darf jede Ziffer mehrmals vorkommen: <code>repeated_permutation(3)</code> gibt Reihenfolgen mit Wiederholung, 10 · 10 · 10 = 1000 Codes. Hier lohnt sich ein Unterschied: <code>count</code> baut jede Möglichkeit und zählt sie, <code>size</code> rechnet die Anzahl mit der Formel aus, ohne eine einzige zu bauen. Und wie oft ergeben drei Würfel zusammen 10?</p>"
+            "html": "<p>120 Kandidaten, 60 verschiedene, zwei Wörter. Bei einem Velo-Zahlenschloss mit drei Rädchen darf eine Ziffer mehrmals vorkommen: <code>repeated_permutation(3)</code> gibt Reihenfolgen mit Wiederholung, 10 · 10 · 10 = 1000 Codes. Die letzte Zeile zählt die Würfe mit drei Würfeln, die zusammen 10 ergeben:</p>"
           },
           {
             "t": "c",
-            "code": "ziffern = (0..9).to_a\np ziffern.repeated_permutation(3).size\np ziffern.repeated_permutation(4).size\ndrei_wuerfel = (1..6).to_a.repeated_permutation(3)\ndrei_wuerfel.count { |w| w.sum == 10 }"
+            "code": "ziffern = (0..9).to_a\np ziffern.repeated_permutation(3).count\np ziffern.repeated_permutation(4).count\ndrei_wuerfel = (1..6).to_a.repeated_permutation(3)\ndrei_wuerfel.count { |w| w.sum == 10 }"
           },
           {
             "t": "h",
-            "html": "<p>27 von 216 Würfen. Eine vierstellige PIN hat 10 000 Möglichkeiten – darum sperrt das Handy nach ein paar falschen Versuchen. Wie schnell solche Zahlen wachsen, zeigt <code>size</code> ohne Wartezeit:</p>"
+            "html": "<p>27 von 216. Eine vierstellige PIN hat 10 000 Codes. <code>count</code> baut jede Möglichkeit; <code>size</code> rechnet die Anzahl aus, ohne eine zu bauen, und zeigt so sofort, wie schnell solche Zahlen wachsen:</p>"
           },
           {
             "t": "c",
@@ -18402,7 +18722,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>10 Füchse lassen sich auf 3,6 Millionen Arten in eine Reihe stellen, 20 schon auf über 2 Trillionen – <code>count</code> würde damit nie fertig, und beim Lotto gibt es über 5 Millionen Tipps. Die Faustregel: Ein paar Tausend Möglichkeiten probiert Ruby im Nu durch, Millionen dauern Sekunden, und darüber hilft rohe Gewalt nicht mehr – erst zählen (mit <code>size</code>), dann probieren. Zum Merken: <code>product</code> = jedes mit jedem, <code>combination</code> = auswählen (Reihenfolge egal), <code>permutation</code> = anordnen (Reihenfolge zählt), <code>repeated_permutation</code> = anordnen mit Wiederholung.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Aufgabe:</strong> Die Pizzeria hat Beläge mit Preisen in Franken. Schreib <code>pizzen(belaege, budget)</code>: alle Pizzen mit drei <em>verschiedenen</em> Belägen, die zusammen höchstens <code>budget</code> kosten – jede als Array mit den drei Namen. Wie viele gibt es für 5 Franken?</div>"
+            "html": "<p>10 Füchse lassen sich auf 3,6 Millionen Arten in eine Reihe stellen, 20 auf über 2 Trillionen: Bei einer Milliarde pro Sekunde dauerte es über 70 Jahre, sie alle zu bauen. Beim Schweizer Lotto gibt es über 5 Millionen Tipps. Darum zuerst mit <code>size</code> zählen. Kurz: <code>product</code> = jedes mit jedem, <code>combination</code> = auswählen, <code>permutation</code> = anordnen (Reihenfolge zählt), <code>repeated_permutation</code> = anordnen mit Wiederholung.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Aufgabe:</strong> Die Pizzeria hat Beläge mit Preisen in Franken. Schreib <code>pizzen(belaege, budget)</code>: Es gibt jede Pizza mit drei <em>verschiedenen</em> Belägen zurück, die zusammen höchstens <code>budget</code> kosten, jede Pizza als Array mit den drei Namen. <code>pizzen(belaege, 5).size</code> sagt dir dann, wie viele es für 5 Franken gibt.</div>"
           },
           {
             "t": "x",
@@ -18410,9 +18730,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>belaege.keys</code> sind die Namen. <code>combination(3)</code> wählt drei davon aus, und <code>select</code> behält die Auswahlen, deren Preise zusammen höchstens <code>budget</code> ergeben."
             ],
-            "check": "->(s) { s.(pizzen({\"Speck\"=>3, \"Pilze\"=>2, \"Ananas\"=>2, \"Oliven\"=>1, \"Salami\"=>3, \"Käse\"=>1}, 5)) == [[\"Ananas\", \"Käse\", \"Oliven\"], [\"Ananas\", \"Käse\", \"Pilze\"], [\"Ananas\", \"Oliven\", \"Pilze\"], [\"Käse\", \"Oliven\", \"Pilze\"], [\"Käse\", \"Oliven\", \"Salami\"], [\"Käse\", \"Oliven\", \"Speck\"]] && s.(pizzen({\"Speck\"=>3, \"Pilze\"=>2, \"Ananas\"=>2, \"Oliven\"=>1, \"Salami\"=>3, \"Käse\"=>1}, 4)) == [[\"Ananas\", \"Käse\", \"Oliven\"], [\"Käse\", \"Oliven\", \"Pilze\"]] && s.(pizzen({\"Ei\"=>2, \"Mais\"=>1, \"Rucola\"=>3, \"Tomate\"=>1, \"Thon\"=>4}, 6)) == [[\"Ei\", \"Mais\", \"Rucola\"], [\"Ei\", \"Mais\", \"Tomate\"], [\"Ei\", \"Rucola\", \"Tomate\"], [\"Mais\", \"Rucola\", \"Tomate\"], [\"Mais\", \"Thon\", \"Tomate\"]] && s.(pizzen({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzen({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzen({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l }) && code.include?(\"combination\")",
+            "check": "->(s) { s.(pizzen({\"Speck\"=>3, \"Pilze\"=>2, \"Ananas\"=>2, \"Oliven\"=>1, \"Salami\"=>3, \"Käse\"=>1}, 5)) == [[\"Ananas\", \"Käse\", \"Oliven\"], [\"Ananas\", \"Käse\", \"Pilze\"], [\"Ananas\", \"Oliven\", \"Pilze\"], [\"Käse\", \"Oliven\", \"Pilze\"], [\"Käse\", \"Oliven\", \"Salami\"], [\"Käse\", \"Oliven\", \"Speck\"]] && s.(pizzen({\"Speck\"=>3, \"Pilze\"=>2, \"Ananas\"=>2, \"Oliven\"=>1, \"Salami\"=>3, \"Käse\"=>1}, 4)) == [[\"Ananas\", \"Käse\", \"Oliven\"], [\"Käse\", \"Oliven\", \"Pilze\"]] && s.(pizzen({\"Ei\"=>2, \"Mais\"=>1, \"Rucola\"=>3, \"Tomate\"=>1, \"Thon\"=>4}, 6)) == [[\"Ei\", \"Mais\", \"Rucola\"], [\"Ei\", \"Mais\", \"Tomate\"], [\"Ei\", \"Rucola\", \"Tomate\"], [\"Mais\", \"Rucola\", \"Tomate\"], [\"Mais\", \"Thon\", \"Tomate\"]] && s.(pizzen({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzen({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzen({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l })",
             "hint": "<code>belaege.keys.combination(3).select { |pizza| pizza.sum { |b| belaege[b] } &lt;= budget }</code> – das ist schon die ganze Methode.",
-            "solution": "belaege = { \"Speck\" => 3, \"Pilze\" => 2, \"Ananas\" => 2,\n            \"Oliven\" => 1, \"Salami\" => 3, \"Käse\" => 1 }\n\ndef pizzen(belaege, budget)\n  belaege.keys.combination(3).select do |pizza|\n    pizza.sum { |b| belaege[b] } <= budget\n  end\nend\n\npizzen(belaege, 5)"
+            "solution": "belaege = { \"Speck\" => 3, \"Pilze\" => 2, \"Ananas\" => 2,\n            \"Oliven\" => 1, \"Salami\" => 3, \"Käse\" => 1 }\n\ndef pizzen(belaege, budget)\n  belaege.keys.combination(3).select do |pizza|\n    pizza.sum { |b| belaege[b] } <= budget\n  end\nend\n\npizzen(belaege, 5)",
+            "feedback": [
+              {
+                "if": "(pizzen({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil).is_a?(Integer)",
+                "say": "<code>pizzen</code> gibt eine Zahl zurück. Die Aufgabe will die Pizzen selbst, jede als Array mit drei Namen; <code>pizzen(belaege, 5).size</code> zählt sie danach."
+              },
+              {
+                "if": "(pizzen({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3).flatten.include?(1) rescue false)",
+                "say": "Deine Pizzen tragen noch ihre Preise mit. Jede Pizza soll nur aus den drei Namen bestehen: Wähl aus <code>belaege.keys</code> und schlag einen Preis mit <code>belaege[b]</code> nach."
+              },
+              {
+                "if": "(pizzen({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil) == []",
+                "say": "Eine Pizza, die genau das Budget kostet, fehlt. „Höchstens <code>budget</code>“ schliesst das Budget selbst ein: <code>&lt;=</code>, nicht <code>&lt;</code>."
+              },
+              {
+                "if": "(pizzen({\"A\" => 1, \"B\" => 1, \"C\" => 1, \"D\" => 1}, 3).size > 4 rescue false)",
+                "say": "Vier Beläge zu je 1 Franken ergeben 4 verschiedene Pizzen mit drei Belägen, deine Methode findet aber mehr: Eine Pizza kommt doppelt vor oder hat einen Belag zweimal. <code>combination(3)</code> wählt jede Dreiergruppe genau einmal."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18437,7 +18775,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Every possibility: combinations</h2><p>Chunky is packing for a trip to the mountains: three hats and two scarves. How many different outfits can he put together? Every hat goes with every scarf – and that is exactly what <code>product</code> builds: all pairs of one element from the first array and one from the second:</p>"
+            "html": "<h2>Every possibility: combinations</h2><p>Chunky is packing for the mountains: three hats and two scarves. How many different outfits can he put together? Run the cell:</p>"
           },
           {
             "t": "c",
@@ -18445,7 +18783,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3 hats times 2 scarves makes 6 outfits – in a product the numbers multiply, hence the name. Two dice work the same way: every number on the first with every number on the second. How often do they add up to 7?</p>"
+            "html": "<p>Every hat with every scarf: <code>product</code> builds all pairs, one element from each array. 3 hats times 2 scarves make 6 outfits, hence the name. Two dice make 6 times 6 = 36 throws. How many of them add up to 7? Guess, then run it:</p>"
           },
           {
             "t": "c",
@@ -18453,7 +18791,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6 out of 36 throws – one in six. No other total comes up that often; try 2 or 12.</p><p>Now a table tennis tournament: four foxes, and each one plays every other one once. <code>product</code> would get that wrong – Chunky would play against himself, and every match would turn up twice, Chunky against Kaz and Kaz against Chunky. <code>combination(2)</code> picks 2 at a time, and the order does not matter:</p>"
+            "html": "<p>6 of the 36; no other total comes up as often (try 2 or 12). Now four foxes play table tennis, each against every other one once. <code>product</code> would let Chunky play himself and list every match twice, Chunky against Kaz and Kaz against Chunky. <code>combination(2)</code> picks 2 at a time, in any order:</p>"
           },
           {
             "t": "c",
@@ -18461,7 +18799,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Six matches. At a party with 10 guests who all shake hands once, it is just the same: the first one shakes 9 hands, the second 8 new ones, then 7 … 10 · 9 / 2 = 45 in all – the same sum as for the comparisons in lesson {{nr:sortierverfahren}}. And <code>combination(3)</code> picks teams of three:</p>"
+            "html": "<p>Six matches. When 10 guests all shake hands, the first shakes 9 hands, the second 8 new ones, then 7 …: 10 · 9 / 2 = 45, the formula for selection sort's comparisons in lesson {{nr:sortierverfahren}}. <code>combination(3)</code> picks teams of three:</p>"
           },
           {
             "t": "c",
@@ -18469,7 +18807,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In a selection all that counts is <em>who</em> is in it. On the bench in front of the bakery it also counts who sits where: <code>permutation</code> gives every order. For the left seat there are 3 foxes to choose from, for the middle one 2, for the right one the last – 3 · 2 · 1 = 6, the factorial 3! from lesson {{nr:rekursion}}:</p>"
+            "html": "<p>In a choice, all that counts is <em>who</em> is in it. On the bench in front of the bakery it also counts who sits where, and <code>permutation</code> gives every order. How many orders do you expect for three foxes?</p>"
           },
           {
             "t": "c",
@@ -18477,7 +18815,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>With the letters of a word, <code>permutation</code> gives every anagram. But watch out for repeated letters: to Ruby the two e's in “steel” are different elements, so every word comes out twice – <code>uniq</code> throws the duplicates away. And which anagrams are real words? That is how <strong>brute force</strong> works: try every possibility and keep what fits. A little dictionary decides:</p>"
+            "html": "<p>Six: 3 choices for the left seat, 2 for the middle, 1 for the right, the factorial 3! = 3 · 2 · 1 from lesson {{nr:rekursion}}. The orders of a word's letters are its anagrams. Trying every possibility and keeping what fits is <strong>brute force</strong>; here a dictionary says what fits. To Ruby the two e's in “steel” are different elements, so each word comes twice, and <code>uniq</code> drops the repeats:</p>"
           },
           {
             "t": "c",
@@ -18485,15 +18823,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>120 candidates, 60 different ones, two hits. On a bike lock with three dials, each digit may come up more than once: <code>repeated_permutation(3)</code> gives orders with repetition, 10 · 10 · 10 = 1000 codes. Here a difference matters: <code>count</code> builds every possibility and counts them, <code>size</code> works the number out with the formula without building a single one. And how often do three dice add up to 10?</p>"
+            "html": "<p>120 candidates, 60 different ones, two words. On a bike lock with three dials a digit may come up more than once: <code>repeated_permutation(3)</code> gives orders with repetition, 10 · 10 · 10 = 1000 codes. The last line counts the throws of three dice that add up to 10:</p>"
           },
           {
             "t": "c",
-            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).size\np digits.repeated_permutation(4).size\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
+            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).count\np digits.repeated_permutation(4).count\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
           },
           {
             "t": "h",
-            "html": "<p>27 out of 216 throws. A four-digit PIN has 10,000 possibilities – that is why a phone locks after a few wrong tries. How fast such numbers grow, <code>size</code> shows without any waiting:</p>"
+            "html": "<p>27 of the 216. A four-digit PIN has 10,000 codes. <code>count</code> builds every possibility; <code>size</code> works the number out without building any, so it shows at once how fast such numbers grow:</p>"
           },
           {
             "t": "c",
@@ -18501,7 +18839,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>10 foxes can stand in a row in 3.6 million ways, 20 in over 2 quintillion – <code>count</code> would never finish, and a lottery ticket has almost 14 million possible picks. The rule of thumb: a few thousand possibilities Ruby tries in no time, millions take seconds, and beyond that brute force no longer helps – count first (with <code>size</code>), then try. To remember: <code>product</code> = every with every, <code>combination</code> = choose (order doesn't matter), <code>permutation</code> = arrange (order counts), <code>repeated_permutation</code> = arrange with repetition.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Task:</strong> The pizzeria has toppings with prices in francs. Write <code>pizzas(toppings, budget)</code>: every pizza with three <em>different</em> toppings that cost at most <code>budget</code> together – each one as an array of the three names. How many are there for 5 francs?</div>"
+            "html": "<p>10 foxes can stand in a row in 3.6 million ways, 20 in over 2 quintillion: at a billion a second, building them all would take more than 70 years. A lottery ticket has almost 14 million possible picks. So count with <code>size</code> first. In short: <code>product</code> pairs every with every, <code>combination</code> chooses, <code>permutation</code> arranges (order counts), <code>repeated_permutation</code> arranges with repetition.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Task:</strong> The pizzeria lists its toppings with prices in francs. Write <code>pizzas(toppings, budget)</code>: it returns every pizza with three <em>different</em> toppings that cost at most <code>budget</code> together, each pizza as an array of the three names. <code>pizzas(toppings, 5).size</code> then tells you how many there are for 5 francs.</div>"
           },
           {
             "t": "x",
@@ -18509,9 +18847,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>toppings.keys</code> are the names. <code>combination(3)</code> picks three of them, and <code>select</code> keeps the choices whose prices add up to at most <code>budget</code>."
             ],
-            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l }) && code.include?(\"combination\")",
+            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l })",
             "hint": "<code>toppings.keys.combination(3).select { |pizza| pizza.sum { |t| toppings[t] } &lt;= budget }</code> – that is the whole method.",
-            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)"
+            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)",
+            "feedback": [
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil).is_a?(Integer)",
+                "say": "<code>pizzas</code> returns a number. The task wants the pizzas themselves, each an array of three names; <code>pizzas(toppings, 5).size</code> counts them afterwards."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3).flatten.include?(1) rescue false)",
+                "say": "Your pizzas still carry their prices. Make each pizza the three names alone: choose from <code>toppings.keys</code> and look a price up with <code>toppings[t]</code>."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil) == []",
+                "say": "A pizza that costs exactly the budget is missing. “At most <code>budget</code>” includes the budget itself: <code>&lt;=</code>, not <code>&lt;</code>."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1, \"D\" => 1}, 3).size > 4 rescue false)",
+                "say": "Four toppings at 1 franc each make 4 different pizzas of three, but your method finds more: a pizza comes twice, or has a topping twice. <code>combination(3)</code> picks each set of three once."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18536,7 +18892,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>すべての組み合わせ</h2><p>Chunkyは山へ出かける準備をしています。ぼうしが3つ、マフラーが2本。ちがうコーディネートは、いくつできるでしょう？どのぼうしも、どのマフラーにも合います。<code>product</code>が作るのはまさにそれです。1つ目の配列から1つ、2つ目の配列から1つ取った、すべての組です：</p>"
+            "html": "<h2>すべての組み合わせ</h2><p>Chunkyは山へ出かける準備をしています。ぼうしが3つ、マフラーが2本。ちがうコーディネートはいくつできるでしょう？セルを実行してみてください：</p>"
           },
           {
             "t": "c",
@@ -18544,7 +18900,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ぼうし3つ × マフラー2本で、6とおりです。直積（product）では数がかけ算になります。名前の由来はそこです。サイコロ2つも同じです。1つ目のどの目も、2つ目のどの目と組になります。合計が7になるのは何回でしょう？</p>"
+            "html": "<p>どのぼうしも、どのマフラーと組になります。<code>product</code>は、それぞれの配列から1つずつ取った組をすべて作ります。ぼうし3つ × マフラー2本で6とおりです。かけ算になるので、この名前（直積）です。サイコロ2つなら6 × 6 = 36とおりです。そのうち合計が7になるのは何とおりでしょう？予想してから実行してください：</p>"
           },
           {
             "t": "c",
@@ -18552,7 +18908,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>36とおりのうち6とおり、6回に1回です。こんなによく出る合計はほかにありません。2や12でも試してみてください。</p><p>今度は卓球の大会です。キツネが4匹いて、どのキツネもほかの全員と1回ずつ対戦します。<code>product</code>ではうまくいきません。Chunkyが自分と対戦することになりますし、どの試合も2回出てきます。ChunkyとKaz、KazとChunkyです。<code>combination(2)</code>は2つずつ選び、順番は関係ありません：</p>"
+            "html": "<p>36とおりのうち6とおり。こんなによく出る合計はほかにありません（2や12でも試してみてください）。今度はキツネ4匹が卓球で、どのキツネもほかの全員と1回ずつ対戦します。<code>product</code>だと、Chunkyが自分と対戦してしまい、どの試合もChunky対Kaz、Kaz対Chunkyと2回出てきます。<code>combination(2)</code>は2つずつ選び、順番は気にしません：</p>"
           },
           {
             "t": "c",
@@ -18560,7 +18916,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6試合です。10人のお客さんがみんな1回ずつ握手するパーティーも同じです。1人目は9人と握手し、2人目は新しく8人、それから7人……合わせて10 · 9 / 2 = 45回。レッスン{{nr:sortierverfahren}}の比較の回数と同じ計算です。そして<code>combination(3)</code>なら3人のチームを選びます：</p>"
+            "html": "<p>6試合です。10人がみんなで握手すると、1人目は9人、2人目は新しく8人、その次は7人……で、10 · 9 / 2 = 45回です。レッスン{{nr:sortierverfahren}}の選択ソートの比較回数と同じ式です。<code>combination(3)</code>なら3人のチームを選びます：</p>"
           },
           {
             "t": "c",
@@ -18568,7 +18924,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>選ぶときに大事なのは、<em>だれが</em>入っているかだけです。パン屋さんの前のベンチでは、だれがどこに座るかも大事です。<code>permutation</code>はすべての並び順を返します。左の席には3匹から選べて、まん中には2匹、右には最後の1匹。3 · 2 · 1 = 6、レッスン{{nr:rekursion}}の階乗3!です：</p>"
+            "html": "<p>選ぶときに大事なのは、<em>だれが</em>入っているかだけです。パン屋さんの前のベンチでは、だれがどこに座るかも大事になります。<code>permutation</code>はすべての並び順を返します。キツネ3匹なら何とおりだと思いますか？</p>"
           },
           {
             "t": "c",
@@ -18576,7 +18932,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>単語の文字に<code>permutation</code>を使うと、すべてのアナグラムができます。でも、同じ文字があるときは気をつけましょう。Rubyにとって“steel”の2つのeは別の要素なので、どの単語も2回ずつ出てきます。<code>uniq</code>で重なりを捨てます。では、本物の単語はどれでしょう？これが<strong>総当たり</strong>（ブルートフォース）のやり方です。すべての可能性を試して、合うものだけを残します。小さな辞書が決めます：</p>"
+            "html": "<p>6とおりです。左の席は3匹から、まん中は2匹から、右は残りの1匹。レッスン{{nr:rekursion}}の階乗3! = 3 · 2 · 1です。単語の文字の並び順は、その単語のアナグラムです。すべての可能性を試して、合うものだけを残すのが<strong>総当たり</strong>（ブルートフォース）。ここでは辞書が、合うかどうかを決めます。Rubyにとって“steel”の2つのeは別の要素なので、どの単語も2回出てきます。<code>uniq</code>で重なりを取りのぞきます：</p>"
           },
           {
             "t": "c",
@@ -18584,15 +18940,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>候補は120個、ちがうものは60個、当たりは2つです。3つのダイヤルがある自転車の番号錠では、同じ数字が何度出てもかまいません。<code>repeated_permutation(3)</code>は重複を許す並び順で、10 · 10 · 10 = 1000とおりです。ここで、ちがいがひとつ大事になります。<code>count</code>はすべての可能性を作ってから数えますが、<code>size</code>は1つも作らずに、公式で数を計算します。では、サイコロ3つの合計が10になるのは何回でしょう？</p>"
+            "html": "<p>候補は120個、ちがうものは60個、本物の単語は2つです。3つのダイヤルがある自転車の番号錠では、同じ数字が何度出てもかまいません。<code>repeated_permutation(3)</code>は重複ありの並び順で、10 · 10 · 10 = 1000とおりです。最後の行は、サイコロ3つの合計が10になる出方を数えます：</p>"
           },
           {
             "t": "c",
-            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).size\np digits.repeated_permutation(4).size\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
+            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).count\np digits.repeated_permutation(4).count\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
           },
           {
             "t": "h",
-            "html": "<p>216とおりのうち27とおりです。4けたのPINには10,000とおりあります。だからスマートフォンは、何回かまちがえるとロックされるのです。こうした数がどれくらい速く大きくなるか、<code>size</code>なら待たずに見られます：</p>"
+            "html": "<p>216とおりのうち27とおりです。4けたのPINなら10,000とおりです。<code>count</code>はすべての可能性を作りますが、<code>size</code>は1つも作らずに数を計算するので、こうした数がどれほど速く大きくなるかをすぐに見せてくれます：</p>"
           },
           {
             "t": "c",
@@ -18600,7 +18956,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>10匹のキツネを1列に並べる方法は約360万とおり、20匹なら243京とおり以上です。<code>count</code>では終わりませんし、宝くじの選び方も1400万とおり近くあります。目安：数千とおりならRubyは一瞬で試せますが、数百万とおりなら数秒かかり、それ以上になると総当たりではもう無理です。まず（<code>size</code>で）数えて、それから試しましょう。覚えておくこと：<code>product</code>はすべてとすべて、<code>combination</code>は選ぶ（順番は関係ない）、<code>permutation</code>は並べる（順番が大事）、<code>repeated_permutation</code>は重複ありで並べる、です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/product.html' target='_blank'>Array#product</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/combination.html' target='_blank'>Array#combination</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/permutation.html' target='_blank'>Array#permutation</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/repeated_permutation.html' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>課題：</strong>ピザ屋さんには、値段のついたトッピングがあります（単位はフラン）。<code>pizzas(toppings, budget)</code>を書きましょう。<em>ちがう</em>トッピングを3つのせて、合計が<code>budget</code>以下になるピザをすべて返します。どのピザも、トッピング3つの名前の配列にします。5フランでは何とおりあるでしょう？</div>"
+            "html": "<p>10匹のキツネを1列に並べる方法は約360万とおり、20匹なら243京とおり以上です。1秒に10億とおり作れても、全部作るには70年以上かかります。宝くじの選び方も1400万とおり近くあります。だから、まず<code>size</code>で数えましょう。まとめ：<code>product</code>はすべてとすべての組、<code>combination</code>は選ぶ、<code>permutation</code>は並べる（順番が大事）、<code>repeated_permutation</code>は重複ありで並べる、です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/product.html' target='_blank'>Array#product</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/combination.html' target='_blank'>Array#combination</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/permutation.html' target='_blank'>Array#permutation</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/repeated_permutation.html' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>課題：</strong>ピザ屋さんには、値段のついたトッピングがあります（単位はフラン）。<code>pizzas(toppings, budget)</code>を書きましょう。<em>ちがう</em>トッピングを3つのせて、合計が<code>budget</code>以下になるピザをすべて返します。どのピザも、トッピング3つの名前の配列にします。5フランで何とおりあるかは、そのあと<code>pizzas(toppings, 5).size</code>でわかります。</div>"
           },
           {
             "t": "x",
@@ -18608,9 +18964,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>toppings.keys</code>が名前だよ。<code>combination(3)</code>でそこから3つ選んで、値段の合計が<code>budget</code>以下になる選び方だけを<code>select</code>で残そう。"
             ],
-            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l }) && code.include?(\"combination\")",
+            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l })",
             "hint": "<code>toppings.keys.combination(3).select { |pizza| pizza.sum { |t| toppings[t] } &lt;= budget }</code>。これでメソッドは全部だよ。",
-            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)"
+            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)",
+            "feedback": [
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil).is_a?(Integer)",
+                "say": "<code>pizzas</code>が数を返してるよ。課題がほしいのはピザそのもの、名前3つの配列のリストなんだ。何とおりあるかは、あとで<code>pizzas(toppings, 5).size</code>で数えよう。"
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3).flatten.include?(1) rescue false)",
+                "say": "ピザに値段がくっついたままだよ。ピザは名前3つだけにしよう。<code>toppings.keys</code>から選んで、値段は<code>toppings[t]</code>で調べるんだ。"
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil) == []",
+                "say": "合計がちょうど予算と同じピザが入ってないよ。「<code>budget</code>以下」には予算ちょうども入るから、<code>&lt;</code>じゃなくて<code>&lt;=</code>だね。"
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1, \"D\" => 1}, 3).size > 4 rescue false)",
+                "say": "1フランのトッピングが4つなら、3つのせのピザは4とおりなのに、きみのメソッドはもっと見つけてるよ。同じピザが2回出たり、同じトッピングが2回のったりしてるんだ。<code>combination(3)</code>なら、3つの組を1回ずつ選べるよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -18635,7 +19009,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Toutes les possibilités : la combinatoire</h2><p>Chunky fait ses bagages pour une excursion en montagne : trois chapeaux et deux écharpes. Combien de tenues différentes peut-il composer ? Chaque chapeau va avec chaque écharpe – et c’est exactement ce que construit <code>product</code> : toutes les paires formées d’un élément du premier array et d’un élément du second :</p>"
+            "html": "<h2>Toutes les possibilités : la combinatoire</h2><p>Chunky fait son sac pour la montagne : trois chapeaux et deux écharpes. Combien de tenues différentes peut-il composer ? Exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -18643,7 +19017,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3 chapeaux fois 2 écharpes, cela fait 6 tenues – dans un produit, les nombres se multiplient, d’où le nom. Deux dés fonctionnent de la même façon : chaque face du premier avec chaque face du second. Combien de fois font-ils 7 au total ?</p>"
+            "html": "<p>Chaque chapeau avec chaque écharpe : <code>product</code> forme toutes les paires, un élément de chaque array. 3 chapeaux fois 2 écharpes donnent 6 tenues, d’où le nom de « produit ». Deux dés donnent 6 fois 6 = 36 lancers. Combien font 7 au total ? Faites votre pronostic, puis exécutez :</p>"
           },
           {
             "t": "c",
@@ -18651,7 +19025,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6 lancers sur 36 – un sur six. Aucun autre total ne sort aussi souvent ; essayez 2 ou 12.</p><p>Maintenant, un tournoi de ping-pong : quatre renards, et chacun joue une fois contre chacun des autres. <code>product</code> se tromperait – Chunky jouerait contre lui-même, et chaque match apparaîtrait deux fois, Chunky contre Kaz et Kaz contre Chunky. <code>combination(2)</code> en choisit 2 à la fois, et l’ordre ne compte pas :</p>"
+            "html": "<p>6 sur 36 ; aucun autre total ne sort aussi souvent (essayez 2 ou 12). Maintenant, quatre renards jouent au ping-pong, chacun une fois contre chacun des autres. Avec <code>product</code>, Chunky jouerait contre lui-même et chaque match apparaîtrait deux fois, Chunky contre Kaz et Kaz contre Chunky. <code>combination(2)</code> en choisit 2 à la fois, dans n’importe quel ordre :</p>"
           },
           {
             "t": "c",
@@ -18659,7 +19033,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Six matchs. À une fête de 10 invités où chacun serre la main de chacun une fois, c’est pareil : le premier serre 9 mains, le deuxième 8 nouvelles, puis 7 … 10 · 9 / 2 = 45 en tout – la même somme que pour les comparaisons de la leçon {{nr:sortierverfahren}}. Et <code>combination(3)</code> forme des équipes de trois :</p>"
+            "html": "<p>Six matchs. Quand 10 invités se serrent tous la main, le premier serre 9 mains, le deuxième 8 nouvelles, puis 7 … : 10 · 9 / 2 = 45, la formule des comparaisons du tri par sélection de la leçon {{nr:sortierverfahren}}. <code>combination(3)</code> forme des équipes de trois :</p>"
           },
           {
             "t": "c",
@@ -18667,7 +19041,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dans une sélection, seul compte <em>qui</em> en fait partie. Sur le banc devant la boulangerie, on regarde aussi qui est assis où : <code>permutation</code> donne tous les ordres possibles. Pour la place de gauche, il y a 3 renards au choix, pour celle du milieu 2, pour celle de droite le dernier – 3 · 2 · 1 = 6, la factorielle 3! de la leçon {{nr:rekursion}} :</p>"
+            "html": "<p>Dans une sélection, seul compte <em>qui</em> en fait partie. Sur le banc devant la boulangerie, on regarde aussi qui s’assoit où, et <code>permutation</code> donne tous les ordres. Combien en attendez-vous pour trois renards ?</p>"
           },
           {
             "t": "c",
@@ -18675,7 +19049,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Avec les lettres d’un mot, <code>permutation</code> donne toutes les anagrammes. Mais attention aux lettres répétées : pour Ruby, les deux e de « steel » sont des éléments différents, donc chaque mot sort deux fois – <code>uniq</code> jette les doublons. Et quelles anagrammes sont de vrais mots ? C’est ainsi que fonctionne la <strong>force brute</strong> : essayer toutes les possibilités et garder ce qui convient. Un petit dictionnaire (anglais) tranche :</p>"
+            "html": "<p>Six : 3 choix pour la place de gauche, 2 pour celle du milieu, 1 pour celle de droite, la factorielle 3! = 3 · 2 · 1 de la leçon {{nr:rekursion}}. Les façons d’ordonner les lettres d’un mot donnent ses anagrammes. Tout essayer et garder ce qui convient, c’est la <strong>force brute</strong> ; ici, un petit dictionnaire (anglais) dit ce qui convient. Pour Ruby, les deux e de « steel » sont des éléments différents : chaque mot sort deux fois, et <code>uniq</code> retire les doublons :</p>"
           },
           {
             "t": "c",
@@ -18683,15 +19057,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>120 candidats, 60 différents, deux trouvailles. Sur un cadenas de vélo à trois molettes, chaque chiffre peut revenir plusieurs fois : <code>repeated_permutation(3)</code> donne les ordres avec répétition, 10 · 10 · 10 = 1000 codes. Ici, une différence compte : <code>count</code> construit toutes les possibilités et les compte, <code>size</code> calcule le nombre avec la formule sans en construire une seule. Et combien de fois trois dés font-ils 10 au total ?</p>"
+            "html": "<p>120 candidats, 60 différents, deux mots. Sur un cadenas de vélo à trois molettes, un chiffre peut revenir plusieurs fois : <code>repeated_permutation(3)</code> donne les ordres avec répétition, 10 · 10 · 10 = 1000 codes. La dernière ligne compte les lancers de trois dés qui font 10 au total :</p>"
           },
           {
             "t": "c",
-            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).size\np digits.repeated_permutation(4).size\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
+            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).count\np digits.repeated_permutation(4).count\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
           },
           {
             "t": "h",
-            "html": "<p>27 lancers sur 216. Un code PIN à quatre chiffres a 10 000 possibilités – c’est pour cela qu’un téléphone se verrouille après quelques essais ratés. À quelle vitesse ces nombres grandissent, <code>size</code> le montre sans la moindre attente :</p>"
+            "html": "<p>27 sur 216. Un code PIN à quatre chiffres a 10 000 possibilités. <code>count</code> construit chaque possibilité ; <code>size</code> calcule le nombre sans en construire aucune, et montre ainsi tout de suite à quelle vitesse ces nombres grandissent :</p>"
           },
           {
             "t": "c",
@@ -18699,7 +19073,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>10 renards peuvent se mettre en rang de 3,6 millions de façons, 20 de plus de 2 trillions – <code>count</code> ne finirait jamais, et un billet de loterie offre près de 14 millions de choix possibles. La règle simple : quelques milliers de possibilités, Ruby les essaie en un clin d’œil ; des millions prennent des secondes ; au-delà, la force brute ne sert plus à rien – comptez d’abord (avec <code>size</code>), essayez ensuite. À retenir : <code>product</code> = chacun avec chacun, <code>combination</code> = choisir (l’ordre ne compte pas), <code>permutation</code> = ranger (l’ordre compte), <code>repeated_permutation</code> = ranger avec répétition.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Exercice :</strong> La pizzeria propose des garnitures avec leurs prix en francs. Écrivez <code>pizzas(toppings, budget)</code> : toutes les pizzas avec trois garnitures <em>différentes</em> qui coûtent ensemble au plus <code>budget</code> – chacune sous forme d’array des trois noms. Combien y en a-t-il pour 5 francs ?</div>"
+            "html": "<p>10 renards peuvent se mettre en rang de 3,6 millions de façons, 20 de plus de 2 trillions : à un milliard par seconde, les construire toutes prendrait plus de 70 ans. Un billet de loterie offre près de 14 millions de choix. Comptez donc d’abord avec <code>size</code>. En bref : <code>product</code> = chacun avec chacun, <code>combination</code> = choisir, <code>permutation</code> = ranger (l’ordre compte), <code>repeated_permutation</code> = ranger avec répétition.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Exercice :</strong> La pizzeria affiche ses garnitures avec leurs prix en francs. Écrivez <code>pizzas(toppings, budget)</code> : elle renvoie toutes les pizzas à trois garnitures <em>différentes</em> qui coûtent ensemble au plus <code>budget</code>, chaque pizza sous forme d’array des trois noms. <code>pizzas(toppings, 5).size</code> vous dit ensuite combien il y en a pour 5 francs.</div>"
           },
           {
             "t": "x",
@@ -18707,9 +19081,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>toppings.keys</code>, ce sont les noms. <code>combination(3)</code> en choisit trois, et <code>select</code> garde les choix dont les prix font au plus <code>budget</code> au total."
             ],
-            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l }) && code.include?(\"combination\")",
+            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l })",
             "hint": "<code>toppings.keys.combination(3).select { |pizza| pizza.sum { |t| toppings[t] } &lt;= budget }</code> – c’est toute la méthode.",
-            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)"
+            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)",
+            "feedback": [
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil).is_a?(Integer)",
+                "say": "<code>pizzas</code> renvoie un nombre. L’exercice veut les pizzas elles-mêmes, chacune un array de trois noms ; <code>pizzas(toppings, 5).size</code> les compte ensuite."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3).flatten.include?(1) rescue false)",
+                "say": "Vos pizzas portent encore leurs prix. Chaque pizza ne doit contenir que les trois noms : choisissez dans <code>toppings.keys</code> et cherchez un prix avec <code>toppings[t]</code>."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil) == []",
+                "say": "Il manque une pizza qui coûte exactement le budget. « Au plus <code>budget</code> » inclut le budget lui-même : <code>&lt;=</code>, pas <code>&lt;</code>."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1, \"D\" => 1}, 3).size > 4 rescue false)",
+                "say": "Quatre garnitures à 1 franc donnent 4 pizzas différentes à trois garnitures, mais votre méthode en trouve plus : une pizza revient deux fois, ou porte deux fois la même garniture. <code>combination(3)</code> choisit chaque groupe de trois une seule fois."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18734,7 +19126,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Tutte le possibilità: combinatoria</h2><p>Chunky fa i bagagli per una gita in montagna: tre cappelli e due sciarpe. Quanti abbinamenti diversi può mettere insieme? Ogni cappello sta bene con ogni sciarpa, ed è esattamente quello che costruisce <code>product</code>: tutte le coppie formate da un elemento del primo array e uno del secondo:</p>"
+            "html": "<h2>Tutte le possibilità: combinatoria</h2><p>Chunky prepara lo zaino per la montagna: tre cappelli e due sciarpe. Quanti abbinamenti diversi può mettere insieme? Esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -18742,7 +19134,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3 cappelli per 2 sciarpe fa 6 abbinamenti: in un prodotto i numeri si moltiplicano, da qui il nome. Con due dadi funziona allo stesso modo: ogni faccia del primo con ogni faccia del secondo. Quante volte la somma fa 7?</p>"
+            "html": "<p>Ogni cappello con ogni sciarpa: <code>product</code> forma tutte le coppie, un elemento da ogni array. 3 cappelli per 2 sciarpe fanno 6 abbinamenti, da qui il nome “prodotto”. Due dadi fanno 6 per 6 = 36 lanci. Quanti danno 7 in tutto? Prova a indovinare, poi esegui:</p>"
           },
           {
             "t": "c",
@@ -18750,7 +19142,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6 lanci su 36, cioè uno su sei. Nessun'altra somma esce così spesso; prova con 2 o 12.</p><p>Adesso un torneo di ping-pong: quattro volpi, e ognuna gioca una volta contro ciascuna delle altre. <code>product</code> sbaglierebbe: Chunky giocherebbe contro sé stesso, e ogni partita comparirebbe due volte, Chunky contro Kaz e Kaz contro Chunky. <code>combination(2)</code> ne sceglie 2 alla volta, e l'ordine non conta:</p>"
+            "html": "<p>6 su 36; nessun'altra somma esce così spesso (prova con 2 o 12). Ora quattro volpi giocano a ping-pong, ognuna una volta contro ciascuna delle altre. Con <code>product</code> Chunky giocherebbe contro sé stesso e ogni partita comparirebbe due volte, Chunky contro Kaz e Kaz contro Chunky. <code>combination(2)</code> ne sceglie 2 alla volta, in qualsiasi ordine:</p>"
           },
           {
             "t": "c",
@@ -18758,7 +19150,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sei partite. A una festa con 10 invitati che si stringono tutti la mano una volta succede lo stesso: il primo stringe 9 mani, il secondo 8 nuove, poi 7 … 10 · 9 / 2 = 45 in tutto, la stessa somma dei confronti della lezione {{nr:sortierverfahren}}. E <code>combination(3)</code> forma squadre da tre:</p>"
+            "html": "<p>Sei partite. Se 10 invitati si stringono tutti la mano, il primo stringe 9 mani, il secondo 8 nuove, poi 7 …: 10 · 9 / 2 = 45, la formula dei confronti dell'ordinamento per selezione della lezione {{nr:sortierverfahren}}. <code>combination(3)</code> forma squadre da tre:</p>"
           },
           {
             "t": "c",
@@ -18766,7 +19158,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In una scelta conta solo <em>chi</em> ne fa parte. Sulla panchina davanti al panificio conta anche chi siede dove: <code>permutation</code> dà tutti gli ordini possibili. Per il posto a sinistra ci sono 3 volpi tra cui scegliere, per quello in mezzo 2, per quello a destra l'ultima: 3 · 2 · 1 = 6, il fattoriale 3! della lezione {{nr:rekursion}}:</p>"
+            "html": "<p>In una scelta conta solo <em>chi</em> ne fa parte. Sulla panchina davanti al panificio conta anche chi siede dove, e <code>permutation</code> dà tutti gli ordini. Quanti te ne aspetti per tre volpi?</p>"
           },
           {
             "t": "c",
@@ -18774,7 +19166,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Con le lettere di una parola, <code>permutation</code> dà tutti gli anagrammi. Ma attenzione alle lettere ripetute: per Ruby le due e di “steel” sono elementi diversi, quindi ogni parola esce due volte; <code>uniq</code> butta via i doppioni. E quali anagrammi sono parole vere? Così funziona la <strong>forza bruta</strong>: provare tutte le possibilità e tenere quello che va bene. Decide un piccolo dizionario (inglese):</p>"
+            "html": "<p>Sei: 3 scelte per il posto a sinistra, 2 per quello in mezzo, 1 per quello a destra, il fattoriale 3! = 3 · 2 · 1 della lezione {{nr:rekursion}}. Gli ordini delle lettere di una parola sono i suoi anagrammi. Provare tutto e tenere quello che va bene è la <strong>forza bruta</strong>; qui un piccolo dizionario (inglese) dice che cosa va bene. Per Ruby le due e di “steel” sono elementi diversi, quindi ogni parola esce due volte, e <code>uniq</code> toglie i doppioni:</p>"
           },
           {
             "t": "c",
@@ -18782,15 +19174,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>120 candidati, 60 diversi, due centri. Su un lucchetto per bici con tre rotelle, ogni cifra può comparire più volte: <code>repeated_permutation(3)</code> dà gli ordini con ripetizione, 10 · 10 · 10 = 1000 combinazioni. Qui c'è una differenza importante: <code>count</code> costruisce tutte le possibilità e le conta, <code>size</code> calcola il numero con la formula senza costruirne nemmeno una. E quante volte tre dadi fanno 10 in tutto?</p>"
+            "html": "<p>120 candidati, 60 diversi, due parole. Su un lucchetto da bici con tre rotelle una cifra può tornare più volte: <code>repeated_permutation(3)</code> dà gli ordini con ripetizione, 10 · 10 · 10 = 1000 combinazioni. L'ultima riga conta i lanci di tre dadi che danno 10 in tutto:</p>"
           },
           {
             "t": "c",
-            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).size\np digits.repeated_permutation(4).size\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
+            "code": "digits = (0..9).to_a\np digits.repeated_permutation(3).count\np digits.repeated_permutation(4).count\nthree_dice = (1..6).to_a.repeated_permutation(3)\nthree_dice.count { |t| t.sum == 10 }"
           },
           {
             "t": "h",
-            "html": "<p>27 lanci su 216. Un PIN di quattro cifre ha 10.000 possibilità: è per questo che un telefono si blocca dopo qualche tentativo sbagliato. Quanto velocemente crescono questi numeri te lo mostra <code>size</code>, senza farti aspettare:</p>"
+            "html": "<p>27 su 216. Un PIN di quattro cifre ha 10.000 combinazioni. <code>count</code> costruisce ogni possibilità; <code>size</code> calcola il numero senza costruirne nessuna, e così mostra subito quanto crescono in fretta questi numeri:</p>"
           },
           {
             "t": "c",
@@ -18798,7 +19190,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>10 volpi possono mettersi in fila in 3,6 milioni di modi, 20 in oltre 2 trilioni: <code>count</code> non finirebbe mai, e una schedina della lotteria ha quasi 14 milioni di scelte possibili. La regola pratica: qualche migliaio di possibilità Ruby le prova in un attimo, i milioni richiedono secondi, e oltre la forza bruta non serve più. Prima conta (con <code>size</code>), poi prova. Da ricordare: <code>product</code> = ognuno con ognuno, <code>combination</code> = scegliere (l'ordine non conta), <code>permutation</code> = disporre (l'ordine conta), <code>repeated_permutation</code> = disporre con ripetizione.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Esercizio:</strong> La pizzeria ha degli ingredienti con i prezzi in franchi. Scrivi <code>pizzas(toppings, budget)</code>: tutte le pizze con tre ingredienti <em>diversi</em> che insieme costano al massimo <code>budget</code>, ognuna come array dei tre nomi. Quante ce ne sono con 5 franchi?</div>"
+            "html": "<p>10 volpi possono mettersi in fila in 3,6 milioni di modi, 20 in oltre 2 trilioni: a un miliardo al secondo, costruirli tutti richiederebbe più di 70 anni. Una schedina della lotteria ha quasi 14 milioni di scelte possibili. Quindi prima conta con <code>size</code>. In breve: <code>product</code> = ognuno con ognuno, <code>combination</code> = scegliere, <code>permutation</code> = disporre (l'ordine conta), <code>repeated_permutation</code> = disporre con ripetizione.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-combination' target='_blank'>Array#combination</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-permutation' target='_blank'>Array#permutation</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-repeated_permutation' target='_blank'>Array#repeated_permutation</a></div><div class='task'><strong>Esercizio:</strong> La pizzeria ha degli ingredienti con i prezzi in franchi. Scrivi <code>pizzas(toppings, budget)</code>: restituisce tutte le pizze con tre ingredienti <em>diversi</em> che insieme costano al massimo <code>budget</code>, ognuna come array dei tre nomi. <code>pizzas(toppings, 5).size</code> ti dice poi quante sono con 5 franchi.</div>"
           },
           {
             "t": "x",
@@ -18806,9 +19198,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>toppings.keys</code> sono i nomi. <code>combination(3)</code> ne sceglie tre, e <code>select</code> tiene le scelte i cui prezzi sommati fanno al massimo <code>budget</code>."
             ],
-            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l }) && code.include?(\"combination\")",
+            "check": "->(s) { s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 5)) == [[\"bacon\", \"cheese\", \"olives\"], [\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"mushrooms\", \"pineapple\"], [\"cheese\", \"olives\", \"pineapple\"], [\"cheese\", \"olives\", \"salami\"], [\"mushrooms\", \"olives\", \"pineapple\"]] && s.(pizzas({\"bacon\"=>3, \"mushrooms\"=>2, \"pineapple\"=>2, \"olives\"=>1, \"salami\"=>3, \"cheese\"=>1}, 4)) == [[\"cheese\", \"mushrooms\", \"olives\"], [\"cheese\", \"olives\", \"pineapple\"]] && s.(pizzas({\"egg\"=>2, \"corn\"=>1, \"rocket\"=>3, \"tomato\"=>1, \"tuna\"=>4}, 6)) == [[\"corn\", \"egg\", \"rocket\"], [\"corn\", \"egg\", \"tomato\"], [\"corn\", \"rocket\", \"tomato\"], [\"corn\", \"tomato\", \"tuna\"], [\"egg\", \"rocket\", \"tomato\"]] && s.(pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 3)) == [[\"A\", \"B\", \"C\"]] && pizzas({ \"A\" => 1, \"B\" => 1, \"C\" => 1 }, 2) == [] && pizzas({ \"A\" => 1, \"B\" => 2 }, 9) == [] }.(->(l) { l.is_a?(Array) ? l.map { |x| Array(x).sort }.sort : l })",
             "hint": "<code>toppings.keys.combination(3).select { |pizza| pizza.sum { |t| toppings[t] } &lt;= budget }</code>: ecco tutto il metodo.",
-            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)"
+            "solution": "toppings = { \"bacon\" => 3, \"mushrooms\" => 2, \"pineapple\" => 2,\n             \"olives\" => 1, \"salami\" => 3, \"cheese\" => 1 }\n\ndef pizzas(toppings, budget)\n  toppings.keys.combination(3).select do |pizza|\n    pizza.sum { |t| toppings[t] } <= budget\n  end\nend\n\npizzas(toppings, 5)",
+            "feedback": [
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil).is_a?(Integer)",
+                "say": "<code>pizzas</code> restituisce un numero. L'esercizio vuole le pizze stesse, ognuna un array di tre nomi; <code>pizzas(toppings, 5).size</code> le conta dopo."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3).flatten.include?(1) rescue false)",
+                "say": "Le tue pizze si portano ancora dietro i prezzi. Ogni pizza deve essere solo i tre nomi: scegli da <code>toppings.keys</code> e cerca un prezzo con <code>toppings[t]</code>."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1}, 3) rescue nil) == []",
+                "say": "Manca una pizza che costa esattamente il budget. “Al massimo <code>budget</code>” comprende il budget stesso: <code>&lt;=</code>, non <code>&lt;</code>."
+              },
+              {
+                "if": "(pizzas({\"A\" => 1, \"B\" => 1, \"C\" => 1, \"D\" => 1}, 3).size > 4 rescue false)",
+                "say": "Quattro ingredienti da 1 franco danno 4 pizze diverse da tre, ma il tuo metodo ne trova di più: una pizza compare due volte, o ha due volte lo stesso ingrediente. <code>combination(3)</code> sceglie ogni gruppo di tre una volta sola."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18836,7 +19246,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Backtracking: probieren und zurückgehen</h2><p>Wie findest du aus einem Labyrinth heraus? Du gehst los, und an jeder Abzweigung nimmst du einen Weg. Landest du in einer Sackgasse, gehst du zurück bis zur letzten Abzweigung und probierst dort den nächsten Weg. Das ist <strong>Backtracking</strong>. Brute Force aus Lektion {{nr:kombinatorik}} baut jede Möglichkeit fertig und prüft sie erst dann; Backtracking gibt einen Weg auf, sobald klar ist, dass er nicht zum Ziel führt.</p><p>Das berühmteste Beispiel ist das <strong>Damenproblem</strong>: Stell n Damen so auf ein n×n-Schachbrett, dass keine eine andere schlagen kann. Eine Dame zieht waagrecht, senkrecht und schräg – also darf in keiner Zeile, keiner Spalte und keiner Diagonale mehr als eine stehen. Zuerst mit roher Gewalt, für 4 Damen. In jede Zeile kommt eine Dame; <code>spalten[z]</code> sagt, in welcher Spalte die Dame der Zeile <code>z</code> steht:</p>"
+            "html": "<h2>Backtracking: probieren und zurückgehen</h2><p>Brute Force (Lektion {{nr:kombinatorik}}) baut jede Möglichkeit fertig und prüft sie erst am Schluss. Probier es am <strong>Damenproblem</strong>: Stell 4 Damen so auf ein 4×4-Schachbrett, dass keine zwei in derselben Zeile, Spalte oder Diagonale stehen. Eine Dame pro Zeile; <code>spalten[z]</code> ist die Spalte der Dame in Zeile <code>z</code>. Führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -18844,7 +19254,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Weil eine Permutation jede Spalte genau einmal benutzt, teilen sich zwei Damen nie eine Zeile oder Spalte – nur die Diagonalen bleiben zu prüfen: Zwei Damen stehen schräg zueinander, wenn sie so viele Zeilen auseinander sind wie Spalten. <code>abs</code> macht eine Zahl positiv, <code>(-2).abs</code> ist 2. Zwei Lösungen unter 24 Kandidaten.</p><p>Für 8 Damen wären es schon 40 320 Kandidaten, für 12 fast 480 Millionen. Backtracking stellt die Damen lieber Zeile für Zeile auf und prüft <em>sofort</em>, ob die neue Dame sicher steht. <code>damen</code> sind die Spalten der Damen, die schon stehen; die neue kommt in die nächste Zeile:</p>"
+            "html": "<p>2 Lösungen unter 24 Kandidaten. Eine Permutation benutzt jede Spalte einmal, also bleiben nur die Diagonalen: Zwei Damen stehen auf einer, wenn sie so viele Zeilen auseinander sind wie Spalten. <code>abs</code> lässt das Minus weg: <code>(-2).abs</code> ist 2.</p><p>8 Damen hätten 40 320 Kandidaten, 12 fast 480 Millionen. Schneller: Stell die Damen Zeile für Zeile auf und prüf jede neue sofort. <code>sicher?</code> bekommt die Spalten der Damen, die schon stehen, und eine Spalte für die nächste Zeile:</p>"
           },
           {
             "t": "c",
@@ -18852,7 +19262,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In Zeile 2, Spalte 0 ist die neue Dame sicher; in Spalte 2 stünde sie schräg neben der Dame in Zeile 1. Jetzt das Backtracking selbst, als Rekursion: Stehen schon <code>n</code> Damen, ist die Lösung gefunden. Sonst probier in der nächsten Zeile jede sichere Spalte: Dame hinstellen (<code>&lt;&lt;</code>), mit dem Rest weitersuchen – und wenn das nirgends hinführt, die Dame wieder wegnehmen (<code>pop</code> nimmt das letzte Element heraus) und die nächste Spalte probieren. Passt gar keine Spalte, ist das eine Sackgasse: <code>nil</code>, und der Aufruf darüber probiert weiter. Die <code>puts</code>-Zeile zeigt jeden Versuch, eingerückt nach seiner Zeile:</p>"
+            "html": "<p>In Zeile 2 ist Spalte 0 sicher; Spalte 2 liegt auf einer Diagonale mit der Dame in Zeile 1. Jetzt die Suche. Sie stellt eine Dame in die erste sichere Spalte (<code>&lt;&lt;</code>) und ruft sich selbst für die nächste Zeile auf. Findet dieser Aufruf nichts, nimmt sie die Dame zurück (<code>pop</code> entfernt das letzte Element) und probiert die nächste Spalte. Eine Zeile ohne sichere Spalte ist eine Sackgasse: <code>nil</code>. Dieses Zurückgehen, wie aus einer Sackgasse im Labyrinth, heisst <strong>Backtracking</strong>. Die <code>puts</code>-Zeile zeigt jeden Versuch, eingerückt nach seiner Zeile:</p>"
           },
           {
             "t": "c",
@@ -18860,7 +19270,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Lies die Spur von oben: Die erste Dame steht in Spalte 0, die zweite in Spalte 2 – und in Zeile 2 ist nichts mehr sicher. Zurück! Die zweite Dame rückt auf Spalte 3, die dritte findet Spalte 1, aber für die vierte ist wieder kein Platz. Zurück, und noch einmal zurück: Mit der ersten Dame in Spalte 0 geht es überhaupt nicht. Mit Spalte 1 klappt es dann in einem Zug. 8 Damen hingestellt statt 24 fertige Bretter geprüft. Und wenn es gar keine Lösung gibt, geht die Suche bis ganz an den Anfang zurück – drei Damen auf einem 3×3-Brett:</p>"
+            "html": "<p>Lies die Spur von oben. Spalte 0 und 2, dann ist in Zeile 2 kein Feld sicher: zurück. Die zweite Dame rückt auf Spalte 3, die dritte findet Spalte 1, die vierte nichts: zweimal zurück, denn mit der ersten Dame in Spalte 0 geht es nicht. Mit der ersten Dame in Spalte 1 klappt es in einem Zug: 8 Damen hingestellt statt 24 Bretter geprüft. Was erwartest du für 3 Damen auf einem 3×3-Brett?</p>"
           },
           {
             "t": "c",
@@ -18868,7 +19278,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jeder Weg endet in einer Sackgasse, also gibt <code>damen(3)</code> <code>nil</code> zurück. Eine Lösung als Liste von Spalten ist schwer zu lesen – zeichnen wir das Brett: <code>D</code> für eine Dame, <code>.</code> für ein leeres Feld. Bei 5 Damen geht übrigens schon der allererste Versuch glatt durch, die Spur hat nur fünf Zeilen:</p>"
+            "html": "<p><code>nil</code>: Jeder Weg endet in einer Sackgasse, und die Suche geht bis ganz an den Anfang zurück. Eine Liste von Spalten ist schwer zu lesen, darum zeichnet <code>brett</code> das Brett, <code>D</code> für eine Dame und <code>.</code> für ein leeres Feld:</p>"
           },
           {
             "t": "c",
@@ -18876,7 +19286,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und wie viele Lösungen gibt es? Statt bei der ersten aufzuhören, sucht <code>alle_damen</code> weiter und zählt. Der Unterschied steckt in zwei Zeilen: Eine fertige Aufstellung zählt 1, und nach jedem Versuch wird die Dame <em>immer</em> zurückgenommen:</p>"
+            "html": "<p>Bei 5 Damen klappt schon der allererste Versuch. Wie viele Lösungen gibt es insgesamt? <code>alle_damen</code> hört nicht bei der ersten auf: Ein volles Brett zählt 1, und jede Dame wird zurückgenommen. Führ die Zelle aus und rate, bevor du <code>alle_damen(6)</code> ausprobierst: mehr Lösungen als bei 5 oder weniger?</p>"
           },
           {
             "t": "c",
@@ -18884,17 +19294,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2 und 10 Lösungen. Probier auch <code>alle_damen(6)</code>: Sechs Damen haben nur 4 – weniger als fünf! –, und 8 Damen haben 92. Das Rezept für jedes Backtracking: <strong>1.</strong> Ist die Lösung fertig? Dann gib sie zurück. <strong>2.</strong> Sonst probier jede Möglichkeit für den nächsten Schritt, die noch erlaubt ist: hinsetzen, weitersuchen, und wenn das scheitert, zurücknehmen. <strong>3.</strong> Passt nichts, gib <code>nil</code> zurück – dann probiert der Schritt davor seine nächste Möglichkeit. Je früher du merkst, dass ein Weg scheitert, desto mehr Arbeit sparst du.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Aufgabe:</strong> Chunky packt den Picknickkorb. Die Speckpakete wiegen 8, 6, 7, 5 und 3 (in 100 g), und genau 1,6 kg sollen hinein. Schreib <code>korb_fuellen(pakete, ziel)</code>: Es gibt eine Auswahl der Pakete zurück, die zusammen genau <code>ziel</code> wiegt, oder <code>nil</code>, wenn es keine gibt. Mit Backtracking: Probier es <em>mit</em> dem ersten Paket und such für den Rest weiter; klappt das nicht, such <em>ohne</em> das erste Paket weiter. Gib einen Weg auf, sobald das Ziel überschritten ist.</div>"
+            "html": "<p>2 und 10; sechs Damen haben nur 4, acht haben 92. Jedes Backtracking folgt demselben Rezept. <strong>1.</strong> Fertig? Gib die Lösung zurück. <strong>2.</strong> Sonst probier jeden erlaubten nächsten Schritt: hinsetzen, weitersuchen, zurücknehmen, wenn es scheitert. <strong>3.</strong> Passt nichts? Gib <code>nil</code> zurück, und der Schritt davor probiert seine nächste Möglichkeit.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Aufgabe:</strong> Chunky packt den Picknickkorb. Die Speckpakete wiegen 8, 6, 7, 5 und 3 (in 100 g), und genau 1,6 kg sollen hinein. Schreib <code>korb_fuellen(pakete, ziel)</code>: Es gibt Pakete zurück, die zusammen genau <code>ziel</code> wiegen, als Array, oder <code>nil</code>, wenn keine Auswahl passt. Mit Backtracking: Probier es <em>mit</em> dem ersten Paket und such für den Rest weiter; scheitert das, such <em>ohne</em> es weiter. Die zwei <code>return</code>-Zeilen der Vorlage beenden schon einen Weg, der fertig oder zu schwer ist.</div>"
           },
           {
             "t": "x",
             "code": "# def korb_fuellen(pakete, ziel)\n#   return [] if ziel == 0                   # geschafft: nichts fehlt mehr\n#   return nil if ziel < 0 || pakete.empty?  # zu schwer, oder nichts mehr\n#   ...   # mit dem ersten Paket: korb_fuellen(der Rest, ziel - das erste)\n#   ...   # klappt das nicht: korb_fuellen(der Rest, ziel), ohne das erste\n# end\n\n# korb_fuellen([8, 6, 7, 5, 3], 16)\n",
             "hints": [
-              "Der Rest ohne das erste Paket ist <code>pakete.drop(1)</code>. Gibt <code>korb_fuellen(rest, ziel - erstes)</code> ein Array zurück, kommt das erste Paket vorne dazu: <code>[erstes] + mit</code>."
+              "Teil die Pakete auf: das erste, <code>pakete.first</code>, und den Rest, <code>pakete.drop(1)</code>. Frag <code>korb_fuellen</code> nach dem Rest, mit einem Ziel, das um das erste Paket kleiner ist. Findet es eine Auswahl, gehört das erste Paket auch dazu."
             ],
             "check": "->(good) { good.([8, 6, 7, 5, 3], 16) && good.([8, 6, 7, 5, 3], 3) && good.([5, 10, 12, 13, 15, 18], 30) && good.([4, 4, 4], 8) && good.([2, 9, 4, 7, 1, 6, 3], 27) && good.([7], 7) }.(->(pk, z) { ->(w) { w.is_a?(Array) && w.sum == z && w.all? { |x| w.count(x) <= pk.count(x) } }.(korb_fuellen(pk, z)) }) && korb_fuellen([8, 6, 7, 5, 3], 2).nil? && korb_fuellen([4, 4, 4], 5).nil? && korb_fuellen([], 3).nil? && korb_fuellen([2, 4, 6, 8, 10, 12, 14, 16], 33).nil?",
             "hint": "Nach den zwei <code>return</code>-Zeilen: <code>erstes = pakete.first</code>, <code>rest = pakete.drop(1)</code>, <code>mit = korb_fuellen(rest, ziel - erstes)</code>, <code>return [erstes] + mit if mit</code> und als letzte Zeile <code>korb_fuellen(rest, ziel)</code>.",
-            "solution": "def korb_fuellen(pakete, ziel)\n  return [] if ziel == 0\n  return nil if ziel < 0 || pakete.empty?\n  erstes = pakete.first\n  rest = pakete.drop(1)\n  mit = korb_fuellen(rest, ziel - erstes)\n  return [erstes] + mit if mit\n  korb_fuellen(rest, ziel)\nend\n\nkorb_fuellen([8, 6, 7, 5, 3], 16)"
+            "solution": "def korb_fuellen(pakete, ziel)\n  return [] if ziel == 0\n  return nil if ziel < 0 || pakete.empty?\n  erstes = pakete.first\n  rest = pakete.drop(1)\n  mit = korb_fuellen(rest, ziel - erstes)\n  return [erstes] + mit if mit\n  korb_fuellen(rest, ziel)\nend\n\nkorb_fuellen([8, 6, 7, 5, 3], 16)",
+            "feedback": [
+              {
+                "if": "(korb_fuellen([4], 4) rescue nil) == []",
+                "say": "<code>korb_fuellen([4], 4)</code> ergibt <code>[]</code>: Das genommene Paket geht auf dem Rückweg verloren. Wenn die Suche mit dem ersten Paket klappt, setz das erste Paket vor das, was sie gefunden hat."
+              },
+              {
+                "if": "->(r) { r == true || r.is_a?(Integer) }.((korb_fuellen([4], 4) rescue nil))",
+                "say": "<code>korb_fuellen</code> soll die Pakete selbst zurückgeben, als Array: <code>[4]</code> für <code>korb_fuellen([4], 4)</code> und <code>nil</code>, wenn nichts passt."
+              },
+              {
+                "if": "(korb_fuellen([8, 6, 7, 5, 3], 16) rescue nil).nil? && (korb_fuellen([5], 5) rescue nil) == [5]",
+                "say": "<code>korb_fuellen([8, 6, 7, 5, 3], 16)</code> ergibt <code>nil</code>, dabei ist 8 + 5 + 3 genau 16. Wenn der Weg mit dem ersten Paket scheitert, such ein zweites Mal ohne es: <code>korb_fuellen(rest, ziel)</code>."
+              },
+              {
+                "if": "!(korb_fuellen([4], 5) rescue nil).nil?",
+                "say": "Keine Auswahl aus <code>[4]</code> wiegt 5, also soll <code>korb_fuellen([4], 5)</code> <code>nil</code> ergeben. Nur Ziel 0 heisst fertig (<code>[]</code>); eine Sackgasse gibt <code>nil</code> zurück."
+              }
+            ]
           },
           {
             "t": "h",
@@ -18919,7 +19347,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Backtracking: try, and step back</h2><p>How do you find your way out of a maze? You set off, and at every fork you take one path. If you end up in a dead end, you go back to the last fork and try the next path there. That is <strong>backtracking</strong>. Brute force from lesson {{nr:kombinatorik}} builds every possibility to the end and only then checks it; backtracking gives up on a path as soon as it is clear that it cannot lead to the goal.</p><p>The most famous example is the <strong>queens puzzle</strong>: place n queens on an n×n chessboard so that none can take another. A queen moves along rows, columns and diagonals – so no row, no column and no diagonal may hold more than one. First by brute force, for 4 queens. Each row gets one queen; <code>cols[r]</code> says in which column the queen of row <code>r</code> stands:</p>"
+            "html": "<h2>Backtracking: try, and step back</h2><p>Brute force (lesson {{nr:kombinatorik}}) builds every possibility and checks it at the end. Try it on the <strong>queens puzzle</strong>: place 4 queens on a 4×4 chessboard so that no two share a row, a column or a diagonal. One queen per row; <code>cols[r]</code> is the column of the queen in row <code>r</code>. Run the cell:</p>"
           },
           {
             "t": "c",
@@ -18927,7 +19355,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Because a permutation uses every column exactly once, two queens never share a row or a column – only the diagonals are left to check: two queens are on a diagonal when they are as many rows apart as columns. <code>abs</code> makes a number positive, <code>(-2).abs</code> is 2. Two solutions among 24 candidates.</p><p>For 8 queens there would already be 40,320 candidates, for 12 almost 480 million. Backtracking would rather place the queens row by row and check <em>at once</em> whether the new queen is safe. <code>queens</code> are the columns of the queens already standing; the new one goes into the next row:</p>"
+            "html": "<p>2 solutions among 24 candidates. A permutation uses each column once, so only the diagonals are left: two queens share one when they are as many rows apart as columns. <code>abs</code> drops the minus sign: <code>(-2).abs</code> is 2.</p><p>8 queens would give 40,320 candidates, 12 almost 480 million. Quicker: place the queens row by row and check each new one at once. <code>safe?</code> gets the columns of the queens already standing and a column for the next row:</p>"
           },
           {
             "t": "c",
@@ -18935,7 +19363,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In row 2, column 0 the new queen is safe; in column 2 it would stand diagonally next to the queen in row 1. Now the backtracking itself, as a recursion: if <code>n</code> queens are standing, the solution is found. Otherwise try every safe column in the next row: place the queen (<code>&lt;&lt;</code>), search on with the rest – and if that leads nowhere, take the queen away again (<code>pop</code> takes out the last element) and try the next column. If no column fits at all, it is a dead end: <code>nil</code>, and the call above tries on. The <code>puts</code> line shows every try, indented by its row:</p>"
+            "html": "<p>Column 0 is safe in row 2; column 2 shares a diagonal with the queen in row 1. Now the search. It puts a queen in the first safe column (<code>&lt;&lt;</code>) and calls itself for the next row. If that call finds nothing, it takes the queen back (<code>pop</code> removes the last element) and tries the next column. A row with no safe column is a dead end: <code>nil</code>. Stepping back, as from a dead end in a maze, is <strong>backtracking</strong>. The <code>puts</code> line shows each try, indented by its row:</p>"
           },
           {
             "t": "c",
@@ -18943,7 +19371,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Read the trace from the top: the first queen stands in column 0, the second in column 2 – and in row 2 nothing is safe any more. Back! The second queen moves on to column 3, the third finds column 1, but there is no room for the fourth again. Back, and back once more: with the first queen in column 0 it doesn't work at all. With column 1 it then works in one go. 8 queens placed instead of 24 finished boards checked. And if there is no solution at all, the search goes back all the way to the start – three queens on a 3×3 board:</p>"
+            "html": "<p>Read the trace from the top. Columns 0 and 2, then row 2 has no safe square: back. The second queen moves to column 3, the third finds column 1, the fourth nothing: back twice, because the first queen in column 0 leads nowhere. With the first queen in column 1 it goes through in one go: 8 queens placed instead of 24 boards checked. What do you expect for 3 queens on a 3×3 board?</p>"
           },
           {
             "t": "c",
@@ -18951,7 +19379,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every path ends in a dead end, so <code>queens(3)</code> returns <code>nil</code>. A solution as a list of columns is hard to read – let's draw the board: <code>Q</code> for a queen, <code>.</code> for an empty square. With 5 queens, by the way, the very first try goes straight through; the trace has only five lines:</p>"
+            "html": "<p><code>nil</code>: every path ends in a dead end, and the search steps back all the way to the start. A list of columns is hard to read, so <code>board</code> draws the board, <code>Q</code> for a queen and <code>.</code> for an empty square:</p>"
           },
           {
             "t": "c",
@@ -18959,7 +19387,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And how many solutions are there? Instead of stopping at the first, <code>all_queens</code> searches on and counts. The difference is in two lines: a finished board counts 1, and after every try the queen is <em>always</em> taken back:</p>"
+            "html": "<p>For 5 queens the very first try works. How many solutions are there in all? <code>all_queens</code> doesn't stop at the first: a full board counts 1, and every queen is taken back. Run it, then guess before you try <code>all_queens(6)</code>: more solutions than for 5, or fewer?</p>"
           },
           {
             "t": "c",
@@ -18967,17 +19395,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2 and 10 solutions. Try <code>all_queens(6)</code> as well: six queens have only 4 – fewer than five! – and 8 queens have 92. The recipe for every backtracking: <strong>1.</strong> Is the solution complete? Then return it. <strong>2.</strong> Otherwise try every possibility for the next step that is still allowed: put it in, search on, and if that fails, take it back. <strong>3.</strong> If nothing fits, return <code>nil</code> – then the step before tries its next possibility. The sooner you notice that a path fails, the more work you save.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Task:</strong> Chunky is packing the picnic basket. The bacon packets weigh 8, 6, 7, 5 and 3 (in 100 g), and exactly 1.6 kg should go in. Write <code>fill_basket(packets, target)</code>: it returns a selection of the packets that weighs exactly <code>target</code> together, or <code>nil</code> if there is none. With backtracking: try it <em>with</em> the first packet and search on for the rest; if that doesn't work, search on <em>without</em> the first packet. Give up on a path as soon as the target is exceeded.</div>"
+            "html": "<p>2 and 10; six queens have only 4, eight have 92. Every backtracking search follows one recipe. <strong>1.</strong> Complete? Return it. <strong>2.</strong> Otherwise try each allowed next step: put it in, search on, take it back if that fails. <strong>3.</strong> Nothing fits? Return <code>nil</code>, and the step before tries its next option.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Task:</strong> Chunky is packing the picnic basket. The bacon packets weigh 8, 6, 7, 5 and 3 (in 100 g), and exactly 1.6 kg should go in. Write <code>fill_basket(packets, target)</code>: it returns packets that weigh exactly <code>target</code> together, as an array, or <code>nil</code> if no selection does. Backtrack: try it <em>with</em> the first packet and search on for the rest; if that fails, search on <em>without</em> it. The starter's two <code>return</code> lines already end a path that is done or too heavy.</div>"
           },
           {
             "t": "x",
             "code": "# def fill_basket(packets, target)\n#   return [] if target == 0                    # done: nothing is missing\n#   return nil if target < 0 || packets.empty?  # too heavy, or none left\n#   ...   # with the first packet: fill_basket(the rest, target - the first)\n#   ...   # if that fails: fill_basket(the rest, target), without the first\n# end\n\n# fill_basket([8, 6, 7, 5, 3], 16)\n",
             "hints": [
-              "The rest without the first packet is <code>packets.drop(1)</code>. If <code>fill_basket(rest, target - first)</code> returns an array, the first packet joins it at the front: <code>[first] + with</code>."
+              "Split the packets into the first one, <code>packets.first</code>, and the rest, <code>packets.drop(1)</code>. Ask <code>fill_basket</code> about the rest, with a target smaller by the first packet. If that finds a selection, the first packet belongs to it as well."
             ],
             "check": "->(good) { good.([8, 6, 7, 5, 3], 16) && good.([8, 6, 7, 5, 3], 3) && good.([5, 10, 12, 13, 15, 18], 30) && good.([4, 4, 4], 8) && good.([2, 9, 4, 7, 1, 6, 3], 27) && good.([7], 7) }.(->(pk, z) { ->(w) { w.is_a?(Array) && w.sum == z && w.all? { |x| w.count(x) <= pk.count(x) } }.(fill_basket(pk, z)) }) && fill_basket([8, 6, 7, 5, 3], 2).nil? && fill_basket([4, 4, 4], 5).nil? && fill_basket([], 3).nil? && fill_basket([2, 4, 6, 8, 10, 12, 14, 16], 33).nil?",
             "hint": "After the two <code>return</code> lines: <code>first = packets.first</code>, <code>rest = packets.drop(1)</code>, <code>with = fill_basket(rest, target - first)</code>, <code>return [first] + with if with</code>, and as the last line <code>fill_basket(rest, target)</code>.",
-            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)"
+            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)",
+            "feedback": [
+              {
+                "if": "(fill_basket([4], 4) rescue nil) == []",
+                "say": "<code>fill_basket([4], 4)</code> gives <code>[]</code>: the packet it took gets lost on the way back. When the search with the first packet succeeds, put the first packet in front of what it found."
+              },
+              {
+                "if": "->(r) { r == true || r.is_a?(Integer) }.((fill_basket([4], 4) rescue nil))",
+                "say": "<code>fill_basket</code> should return the packets themselves, as an array: <code>[4]</code> for <code>fill_basket([4], 4)</code>, and <code>nil</code> when nothing fits."
+              },
+              {
+                "if": "(fill_basket([8, 6, 7, 5, 3], 16) rescue nil).nil? && (fill_basket([5], 5) rescue nil) == [5]",
+                "say": "<code>fill_basket([8, 6, 7, 5, 3], 16)</code> gives <code>nil</code>, but 8 + 5 + 3 is 16. When the path with the first packet fails, search a second time without it: <code>fill_basket(rest, target)</code>."
+              },
+              {
+                "if": "!(fill_basket([4], 5) rescue nil).nil?",
+                "say": "No selection of <code>[4]</code> weighs 5, so <code>fill_basket([4], 5)</code> should give <code>nil</code>. Only a target of 0 means done (<code>[]</code>); a dead end returns <code>nil</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -19002,7 +19448,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>バックトラッキング：試して、戻る</h2><p>迷路から出るには、どうすればいいでしょう？歩きはじめて、分かれ道に来るたびに道を1つ選びます。行き止まりに着いたら、最後の分かれ道まで戻って、そこで次の道を試します。これが<strong>バックトラッキング</strong>です。レッスン{{nr:kombinatorik}}の総当たりは、可能性をひとつ残らず最後まで作ってから調べます。バックトラッキングは、ゴールにつながらないとわかったとたんに、その道をあきらめます。</p><p>いちばん有名な例は<strong>Nクイーン問題</strong>です。n×nのチェス盤にn個のクイーンを、どれもほかのクイーンを取れないように置きます。クイーンは縦、横、斜めに動けるので、どの行にも、どの列にも、どの斜めの線にも、クイーンは1つまでです。まずは総当たりで、4個のクイーンを置いてみます。どの行にもクイーンを1つ置きます。<code>cols[r]</code>は、行<code>r</code>のクイーンがどの列にあるかを表します：</p>"
+            "html": "<h2>バックトラッキング：試して、戻る</h2><p>総当たり（レッスン{{nr:kombinatorik}}）は、すべての可能性を最後まで作ってから確かめます。<strong>Nクイーン問題</strong>で試してみましょう。4×4のチェス盤にクイーンを4つ、どの2つも同じ行・同じ列・同じ斜めの線に並ばないように置きます。各行に1つずつ置き、<code>cols[r]</code>は行<code>r</code>のクイーンがいる列です。セルを実行してください：</p>"
           },
           {
             "t": "c",
@@ -19010,7 +19456,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>順列はどの列もちょうど1回ずつ使うので、2つのクイーンが同じ行や列に並ぶことはありません。調べるのは斜めだけです。2つのクイーンは、離れている行の数と列の数が同じとき、斜めに並んでいます。<code>abs</code>は数を正の数にします。<code>(-2).abs</code>は2です。24個の候補のうち、解は2つです。</p><p>クイーンが8個なら候補はもう40,320個、12個なら4億8千万個近くになります。バックトラッキングでは、クイーンを1行ずつ置いていき、新しいクイーンが安全かどうかを<em>すぐに</em>調べます。<code>queens</code>はもう置いてあるクイーンの列で、新しいクイーンは次の行に置きます：</p>"
+            "html": "<p>24個の候補のうち、解は2つです。順列はどの列も1回ずつ使うので、調べるのは斜めだけです。離れている行の数と列の数が同じなら、2つのクイーンは斜めに並んでいます。<code>abs</code>はマイナスの符号を取ります。<code>(-2).abs</code>は2です。</p><p>クイーンが8個なら候補は40,320個、12個なら4億8千万個近くになります。もっと速いのは、1行ずつ置きながら、新しいクイーンをそのたびにすぐ調べるやり方です。<code>safe?</code>は、もう置いてあるクイーンの列と、次の行に置きたい列を受け取ります：</p>"
           },
           {
             "t": "c",
@@ -19018,7 +19464,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>行2の列0なら、新しいクイーンは安全です。列2だと、行1のクイーンの斜めとなりになってしまいます。いよいよバックトラッキングそのものを、再帰で書きます。<code>n</code>個のクイーンが置けたら、解が見つかりました。そうでなければ、次の行で安全な列をすべて試します。クイーンを置き（<code>&lt;&lt;</code>）、残りを探しつづけます。それでうまくいかなければ、クイーンをまた取りのぞき（<code>pop</code>は最後の要素を取り出します）、次の列を試します。どの列も合わなければ行き止まりです。<code>nil</code>を返すと、ひとつ上の呼び出しが続きを試します。<code>puts</code>の行は、試したことを行ごとに字下げして表示します：</p>"
+            "html": "<p>行2なら列0は安全で、列2は行1のクイーンと斜めに並んでしまいます。いよいよ探索です。最初の安全な列にクイーンを置き（<code>&lt;&lt;</code>）、次の行のために自分自身を呼び出します。その呼び出しが何も見つけられなければ、クイーンを取りのぞき（<code>pop</code>は最後の要素を取り出します）、次の列を試します。安全な列がない行は行き止まりで、<code>nil</code>を返します。迷路の行き止まりから引き返すように戻るこのやり方が、<strong>バックトラッキング</strong>です。<code>puts</code>の行は、試したことを行ごとに字下げして表示します：</p>"
           },
           {
             "t": "c",
@@ -19026,7 +19472,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>上から順に読んでみましょう。1つ目のクイーンは列0、2つ目は列2。すると行2にはもう安全な場所がありません。戻ります！2つ目のクイーンが列3に移ると、3つ目は列1に置けますが、4つ目の場所がまたありません。戻って、もう一度戻ります。1つ目のクイーンが列0では、そもそもうまくいかないのです。列1にすると、今度は一気に解けます。できあがった盤を24個調べるかわりに、クイーンを置いたのは8回だけです。解がまったくないときは、探索はいちばん最初まで戻ります。3×3の盤に3個のクイーンです：</p>"
+            "html": "<p>上から読んでみましょう。列0と列2に置くと、行2には安全なマスがありません。戻ります。2つ目のクイーンが列3に移ると、3つ目は列1に置けますが、4つ目は置けません。2回戻ります。1つ目のクイーンが列0では、どうやってもだめなのです。1つ目のクイーンを列1に置くと、一気に解けます。盤を24個調べるかわりに、クイーンを置いたのは8回だけです。では、3×3の盤にクイーン3つならどうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -19034,7 +19480,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どの道も行き止まりなので、<code>queens(3)</code>は<code>nil</code>を返します。列のリストでは解が読みにくいので、盤を描いてみましょう。クイーンは<code>Q</code>、空いたマスは<code>.</code>です。ちなみにクイーンが5個なら、いちばん最初の試しがそのまま通ります。記録は5行だけです：</p>"
+            "html": "<p><code>nil</code>です。どの道も行き止まりで、探索はいちばん最初まで戻ります。列のリストは読みにくいので、<code>board</code>で盤を描きます。クイーンは<code>Q</code>、空いたマスは<code>.</code>です：</p>"
           },
           {
             "t": "c",
@@ -19042,7 +19488,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>では、解はいくつあるのでしょう？<code>all_queens</code>は最初の解で止まらずに探しつづけ、数えます。ちがいは2行です。できあがった盤は1と数え、試したあとはクイーンを<em>いつも</em>取りのぞきます：</p>"
+            "html": "<p>クイーン5個では、いちばん最初の試しがそのまま通ります。では、解は全部でいくつあるのでしょう？<code>all_queens</code>は最初の解で止まりません。できあがった盤を1と数え、どのクイーンもかならず取りのぞきます。実行したら、<code>all_queens(6)</code>を試す前に予想してください。解は5個のときより多いでしょうか、少ないでしょうか？</p>"
           },
           {
             "t": "c",
@@ -19050,17 +19496,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>解は2個と10個です。<code>all_queens(6)</code>も試してみてください。6個のクイーンの解はたった4個で、5個より少ないのです！8個なら92個あります。バックトラッキングのレシピはいつも同じです。<strong>1.</strong> 解はできあがりましたか？それなら、それを返します。<strong>2.</strong> そうでなければ、次の一歩でまだ許される可能性をすべて試します。置いて、探しつづけ、だめなら取りのぞきます。<strong>3.</strong> 何も合わなければ<code>nil</code>を返します。すると、ひとつ前の一歩が次の可能性を試します。道がだめだと早く気づくほど、手間がはぶけます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/pop.html' target='_blank'>Array#pop</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/abs.html' target='_blank'>Integer#abs</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fcontrol.html#next' target='_blank'>next</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/index.html' target='_blank'>Array#index</a></div><div class='task'><strong>課題：</strong>Chunkyがピクニックのかごにつめています。ベーコンのパックの重さは8、6、7、5、3（100 g単位）で、かごにはちょうど1.6 kg入れたいのです。<code>fill_basket(packets, target)</code>を書きましょう。合計がちょうど<code>target</code>になるパックの選び方を1つ返し、なければ<code>nil</code>を返します。バックトラッキングで：最初のパックを<em>入れて</em>、残りで探しつづけます。うまくいかなければ、最初のパックを<em>入れずに</em>探しつづけます。重さが目標を超えたら、すぐにその道をあきらめます。</div>"
+            "html": "<p>2個と10個です。6個のクイーンの解はたった4個、8個なら92個です。バックトラッキングのレシピはいつも同じです。<strong>1.</strong> できあがった？それなら返します。<strong>2.</strong> そうでなければ、許される次の一歩をすべて試します。置いて、探しつづけ、だめなら取りのぞきます。<strong>3.</strong> 何も合わない？<code>nil</code>を返すと、ひとつ前の一歩が次の可能性を試します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/pop.html' target='_blank'>Array#pop</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/abs.html' target='_blank'>Integer#abs</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fcontrol.html#next' target='_blank'>next</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/index.html' target='_blank'>Array#index</a></div><div class='task'><strong>課題：</strong>Chunkyがピクニックのかごにつめています。ベーコンのパックの重さは8、6、7、5、3（100 g単位）で、かごにはちょうど1.6 kg入れたいのです。<code>fill_basket(packets, target)</code>を書きましょう。合計がちょうど<code>target</code>になるパックを配列で返し、そんな選び方がなければ<code>nil</code>を返します。バックトラッキングで：最初のパックを<em>入れて</em>、残りで探しつづけます。だめなら、最初のパックを<em>入れずに</em>探しつづけます。できあがった道と重すぎる道は、ひな形の2つの<code>return</code>の行がもう終わらせてくれます。</div>"
           },
           {
             "t": "x",
             "code": "# def fill_basket(packets, target)\n#   return [] if target == 0                    # できた：足りないものはない\n#   return nil if target < 0 || packets.empty?  # 重すぎる、または残りなし\n#   ...   # 最初のパックを入れる：fill_basket(残り, target - 最初のパック)\n#   ...   # だめなら：fill_basket(残り, target)、最初のパックなしで\n# end\n\n# fill_basket([8, 6, 7, 5, 3], 16)\n",
             "hints": [
-              "最初のパックをのぞいた残りは<code>packets.drop(1)</code>だよ。<code>fill_basket(rest, target - first)</code>が配列を返したら、その前に最初のパックをつけよう。<code>[first] + with</code>だね。"
+              "パックを、最初の1つ<code>packets.first</code>と、残り<code>packets.drop(1)</code>に分けよう。残りについて<code>fill_basket</code>に聞くんだ。目標は最初のパックの分だけ小さくしてね。選び方が見つかったら、最初のパックもその仲間だよ。"
             ],
             "check": "->(good) { good.([8, 6, 7, 5, 3], 16) && good.([8, 6, 7, 5, 3], 3) && good.([5, 10, 12, 13, 15, 18], 30) && good.([4, 4, 4], 8) && good.([2, 9, 4, 7, 1, 6, 3], 27) && good.([7], 7) }.(->(pk, z) { ->(w) { w.is_a?(Array) && w.sum == z && w.all? { |x| w.count(x) <= pk.count(x) } }.(fill_basket(pk, z)) }) && fill_basket([8, 6, 7, 5, 3], 2).nil? && fill_basket([4, 4, 4], 5).nil? && fill_basket([], 3).nil? && fill_basket([2, 4, 6, 8, 10, 12, 14, 16], 33).nil?",
             "hint": "2つの<code>return</code>の行のあとに、<code>first = packets.first</code>、<code>rest = packets.drop(1)</code>、<code>with = fill_basket(rest, target - first)</code>、<code>return [first] + with if with</code>、そして最後の行は<code>fill_basket(rest, target)</code>だよ。",
-            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)"
+            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)",
+            "feedback": [
+              {
+                "if": "(fill_basket([4], 4) rescue nil) == []",
+                "say": "<code>fill_basket([4], 4)</code>が<code>[]</code>になってるよ。入れたパックが、もどる途中でなくなっちゃうんだ。最初のパックを入れた探索がうまくいったら、見つかったものの前に最初のパックをつけよう。"
+              },
+              {
+                "if": "->(r) { r == true || r.is_a?(Integer) }.((fill_basket([4], 4) rescue nil))",
+                "say": "<code>fill_basket</code>はパックそのものを配列で返そう。<code>fill_basket([4], 4)</code>なら<code>[4]</code>、何も合わなければ<code>nil</code>だよ。"
+              },
+              {
+                "if": "(fill_basket([8, 6, 7, 5, 3], 16) rescue nil).nil? && (fill_basket([5], 5) rescue nil) == [5]",
+                "say": "<code>fill_basket([8, 6, 7, 5, 3], 16)</code>が<code>nil</code>になってるけど、8 + 5 + 3で16になるよ。最初のパックを入れた道がだめだったら、入れずにもう一度探そう：<code>fill_basket(rest, target)</code>。"
+              },
+              {
+                "if": "!(fill_basket([4], 5) rescue nil).nil?",
+                "say": "<code>[4]</code>からは5になる選び方がないから、<code>fill_basket([4], 5)</code>は<code>nil</code>にしよう。完成を表すのは目標が0のとき（<code>[]</code>）だけ。行き止まりでは<code>nil</code>を返すんだ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -19085,7 +19549,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Backtracking : essayer et revenir en arrière</h2><p>Comment trouver la sortie d’un labyrinthe ? Vous partez, et à chaque embranchement vous prenez un chemin. Si vous tombez sur une impasse, vous revenez au dernier embranchement et y essayez le chemin suivant. C’est le <strong>backtracking</strong> (retour sur trace). La force brute de la leçon {{nr:kombinatorik}} construit chaque possibilité jusqu’au bout et ne la vérifie qu’ensuite ; le backtracking abandonne un chemin dès qu’il est clair qu’il ne peut pas mener au but.</p><p>L’exemple le plus célèbre est le <strong>problème des reines</strong> : placer n reines sur un échiquier n×n de façon qu’aucune ne puisse en prendre une autre. Une reine se déplace sur les rangées, les colonnes et les diagonales – donc aucune rangée, aucune colonne et aucune diagonale ne doit en contenir plus d’une. D’abord par force brute, pour 4 reines. Chaque rangée reçoit une reine ; <code>cols[r]</code> indique dans quelle colonne se trouve la reine de la rangée <code>r</code> :</p>"
+            "html": "<h2>Backtracking : essayer et revenir en arrière</h2><p>La force brute (leçon {{nr:kombinatorik}}) construit chaque possibilité et ne la vérifie qu’à la fin. Essayons-la sur le <strong>problème des reines</strong> : placer 4 reines sur un échiquier 4×4 sans que deux d’entre elles partagent une rangée, une colonne ou une diagonale. Une reine par rangée ; <code>cols[r]</code> est la colonne de la reine de la rangée <code>r</code>. Exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -19093,7 +19557,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Comme une permutation utilise chaque colonne exactement une fois, deux reines ne partagent jamais une rangée ni une colonne – il ne reste qu’à vérifier les diagonales : deux reines sont sur une diagonale quand elles sont séparées d’autant de rangées que de colonnes. <code>abs</code> rend un nombre positif, <code>(-2).abs</code> vaut 2. Deux solutions parmi 24 candidats.</p><p>Pour 8 reines, il y aurait déjà 40 320 candidats, pour 12 près de 480 millions. Le backtracking préfère placer les reines rangée par rangée et vérifier <em>tout de suite</em> si la nouvelle reine est en sécurité. <code>queens</code>, ce sont les colonnes des reines déjà placées ; la nouvelle va dans la rangée suivante :</p>"
+            "html": "<p>2 solutions parmi 24 candidats. Une permutation utilise chaque colonne une fois, il ne reste donc que les diagonales : deux reines en partagent une quand elles sont séparées d’autant de rangées que de colonnes. <code>abs</code> enlève le signe moins : <code>(-2).abs</code> vaut 2.</p><p>8 reines donneraient 40 320 candidats, 12 près de 480 millions. Plus rapide : placer les reines rangée par rangée et vérifier chaque nouvelle tout de suite. <code>safe?</code> reçoit les colonnes des reines déjà placées et une colonne pour la rangée suivante :</p>"
           },
           {
             "t": "c",
@@ -19101,7 +19565,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dans la rangée 2, colonne 0, la nouvelle reine est en sécurité ; en colonne 2, elle serait en diagonale juste à côté de la reine de la rangée 1. Maintenant le backtracking lui-même, sous forme de récursion : si <code>n</code> reines sont placées, la solution est trouvée. Sinon, essayez chaque colonne sûre de la rangée suivante : posez la reine (<code>&lt;&lt;</code>), cherchez la suite – et si cela ne mène nulle part, reprenez la reine (<code>pop</code> retire le dernier élément) et essayez la colonne suivante. Si aucune colonne ne convient, c’est une impasse : <code>nil</code>, et l’appel du dessus continue d’essayer. La ligne <code>puts</code> affiche chaque essai, en retrait selon sa rangée (« row » = rangée, « column » = colonne) :</p>"
+            "html": "<p>Dans la rangée 2, la colonne 0 est sûre ; la colonne 2 partage une diagonale avec la reine de la rangée 1. Passons à la recherche. Elle pose une reine dans la première colonne sûre (<code>&lt;&lt;</code>) et s’appelle elle-même pour la rangée suivante. Si cet appel ne trouve rien, elle reprend la reine (<code>pop</code> retire le dernier élément) et essaie la colonne suivante. Une rangée sans colonne sûre est une impasse : <code>nil</code>. Revenir ainsi sur ses pas, comme dans un labyrinthe, c’est le <strong>backtracking</strong>. La ligne <code>puts</code> affiche chaque essai, en retrait selon sa rangée (« row » = rangée, « column » = colonne) :</p>"
           },
           {
             "t": "c",
@@ -19109,7 +19573,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Lisez la trace depuis le haut : la première reine est en colonne 0, la deuxième en colonne 2 – et dans la rangée 2, plus rien n’est sûr. Retour ! La deuxième reine passe à la colonne 3, la troisième trouve la colonne 1, mais il n’y a de nouveau plus de place pour la quatrième. Retour, et encore retour : avec la première reine en colonne 0, ça ne marche pas du tout. Avec la colonne 1, ça marche ensuite d’un seul coup. 8 reines posées au lieu de 24 échiquiers complets vérifiés. Et s’il n’y a aucune solution, la recherche revient jusqu’au tout début – trois reines sur un échiquier 3×3 :</p>"
+            "html": "<p>Lisez la trace depuis le haut. Colonnes 0 et 2, puis aucune case sûre dans la rangée 2 : retour. La deuxième reine passe en colonne 3, la troisième trouve la colonne 1, la quatrième rien : deux retours, car la première reine en colonne 0 ne mène nulle part. Avec la première reine en colonne 1, tout passe d’un coup : 8 reines posées au lieu de 24 échiquiers vérifiés. À quoi vous attendez-vous pour 3 reines sur un échiquier 3×3 ?</p>"
           },
           {
             "t": "c",
@@ -19117,7 +19581,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque chemin finit dans une impasse, donc <code>queens(3)</code> renvoie <code>nil</code>. Une solution sous forme de liste de colonnes est difficile à lire – dessinons l’échiquier : <code>Q</code> pour une reine, <code>.</code> pour une case vide. Avec 5 reines, d’ailleurs, le tout premier essai passe directement ; la trace n’a que cinq lignes :</p>"
+            "html": "<p><code>nil</code> : chaque chemin finit dans une impasse, et la recherche revient jusqu’au tout début. Une liste de colonnes se lit mal, alors <code>board</code> dessine l’échiquier, <code>Q</code> pour une reine et <code>.</code> pour une case vide :</p>"
           },
           {
             "t": "c",
@@ -19125,7 +19589,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et combien de solutions y a-t-il ? Au lieu de s’arrêter à la première, <code>all_queens</code> continue de chercher et compte. La différence tient en deux lignes : un échiquier complet compte pour 1, et après chaque essai la reine est <em>toujours</em> reprise :</p>"
+            "html": "<p>Avec 5 reines, le tout premier essai réussit. Combien de solutions y a-t-il en tout ? <code>all_queens</code> ne s’arrête pas à la première : un échiquier complet compte pour 1, et chaque reine est reprise. Exécutez la cellule, puis faites un pronostic avant de lancer <code>all_queens(6)</code> : plus de solutions que pour 5, ou moins ?</p>"
           },
           {
             "t": "c",
@@ -19133,17 +19597,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2 et 10 solutions. Essayez aussi <code>all_queens(6)</code> : six reines n’en ont que 4 – moins que cinq ! – et 8 reines en ont 92. La recette de tout backtracking : <strong>1.</strong> La solution est-elle complète ? Alors renvoyez-la. <strong>2.</strong> Sinon, essayez chaque possibilité encore permise pour l’étape suivante : posez-la, cherchez la suite et, si cela échoue, reprenez-la. <strong>3.</strong> Si rien ne convient, renvoyez <code>nil</code> – l’étape d’avant essaie alors sa possibilité suivante. Plus vite vous remarquez qu’un chemin échoue, plus vous économisez de travail.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Exercice :</strong> Chunky prépare le panier de pique-nique. Les paquets de bacon pèsent 8, 6, 7, 5 et 3 (en centaines de grammes), et il faut y mettre exactement 1,6 kg. Écrivez <code>fill_basket(packets, target)</code> : elle renvoie une sélection de paquets qui pèse exactement <code>target</code> au total, ou <code>nil</code> s’il n’y en a aucune. Avec du backtracking : essayez <em>avec</em> le premier paquet et cherchez la suite pour le reste ; si ça ne marche pas, cherchez la suite <em>sans</em> le premier paquet. Abandonnez un chemin dès que le but est dépassé.</div>"
+            "html": "<p>2 et 10 ; six reines n’en ont que 4, huit en ont 92. Tout backtracking suit la même recette. <strong>1.</strong> C’est complet ? Renvoyez la solution. <strong>2.</strong> Sinon, essayez chaque étape suivante permise : posez-la, cherchez la suite, reprenez-la si cela échoue. <strong>3.</strong> Rien ne convient ? Renvoyez <code>nil</code>, et l’étape d’avant essaie sa possibilité suivante.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Exercice :</strong> Chunky prépare le panier de pique-nique. Les paquets de bacon pèsent 8, 6, 7, 5 et 3 (en centaines de grammes), et il faut y mettre exactement 1,6 kg. Écrivez <code>fill_basket(packets, target)</code> : elle renvoie des paquets qui pèsent ensemble exactement <code>target</code>, sous forme d’array, ou <code>nil</code> si aucune sélection ne convient. Avec du backtracking : essayez <em>avec</em> le premier paquet et cherchez la suite pour le reste ; si cela échoue, cherchez <em>sans</em> lui. Les deux lignes <code>return</code> du modèle arrêtent déjà un chemin terminé ou trop lourd.</div>"
           },
           {
             "t": "x",
             "code": "# def fill_basket(packets, target)\n#   return [] if target == 0                    # fini : il ne manque rien\n#   return nil if target < 0 || packets.empty?  # trop lourd, ou plus rien\n#   ...   # avec le premier paquet : fill_basket(le reste, target - le premier)\n#   ...   # si ça échoue : fill_basket(le reste, target), sans le premier\n# end\n\n# fill_basket([8, 6, 7, 5, 3], 16)\n",
             "hints": [
-              "Le reste sans le premier paquet, c’est <code>packets.drop(1)</code>. Si <code>fill_basket(rest, target - first)</code> renvoie un array, le premier paquet s’y ajoute devant : <code>[first] + with</code>."
+              "Séparez les paquets : le premier, <code>packets.first</code>, et le reste, <code>packets.drop(1)</code>. Demandez à <code>fill_basket</code> une sélection pour le reste, avec un but diminué du premier paquet. S’il en trouve une, le premier paquet en fait partie aussi."
             ],
             "check": "->(good) { good.([8, 6, 7, 5, 3], 16) && good.([8, 6, 7, 5, 3], 3) && good.([5, 10, 12, 13, 15, 18], 30) && good.([4, 4, 4], 8) && good.([2, 9, 4, 7, 1, 6, 3], 27) && good.([7], 7) }.(->(pk, z) { ->(w) { w.is_a?(Array) && w.sum == z && w.all? { |x| w.count(x) <= pk.count(x) } }.(fill_basket(pk, z)) }) && fill_basket([8, 6, 7, 5, 3], 2).nil? && fill_basket([4, 4, 4], 5).nil? && fill_basket([], 3).nil? && fill_basket([2, 4, 6, 8, 10, 12, 14, 16], 33).nil?",
             "hint": "Après les deux lignes <code>return</code> : <code>first = packets.first</code>, <code>rest = packets.drop(1)</code>, <code>with = fill_basket(rest, target - first)</code>, <code>return [first] + with if with</code>, et comme dernière ligne <code>fill_basket(rest, target)</code>.",
-            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)"
+            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)",
+            "feedback": [
+              {
+                "if": "(fill_basket([4], 4) rescue nil) == []",
+                "say": "<code>fill_basket([4], 4)</code> donne <code>[]</code> : le paquet pris se perd au retour. Quand la recherche avec le premier paquet réussit, placez ce premier paquet devant ce qu’elle a trouvé."
+              },
+              {
+                "if": "->(r) { r == true || r.is_a?(Integer) }.((fill_basket([4], 4) rescue nil))",
+                "say": "<code>fill_basket</code> doit renvoyer les paquets eux-mêmes, sous forme d’array : <code>[4]</code> pour <code>fill_basket([4], 4)</code>, et <code>nil</code> quand rien ne convient."
+              },
+              {
+                "if": "(fill_basket([8, 6, 7, 5, 3], 16) rescue nil).nil? && (fill_basket([5], 5) rescue nil) == [5]",
+                "say": "<code>fill_basket([8, 6, 7, 5, 3], 16)</code> donne <code>nil</code>, pourtant 8 + 5 + 3 font 16. Quand le chemin avec le premier paquet échoue, cherchez une deuxième fois sans lui : <code>fill_basket(rest, target)</code>."
+              },
+              {
+                "if": "!(fill_basket([4], 5) rescue nil).nil?",
+                "say": "Aucune sélection de <code>[4]</code> ne pèse 5 : <code>fill_basket([4], 5)</code> doit donc donner <code>nil</code>. Seul un but de 0 veut dire « terminé » (<code>[]</code>) ; une impasse renvoie <code>nil</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -19168,7 +19650,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Backtracking: provare e tornare indietro</h2><p>Come si trova l'uscita da un labirinto? Ti metti in cammino, e a ogni bivio prendi una strada. Se finisci in un vicolo cieco, torni all'ultimo bivio e lì provi la strada successiva. Questo è il <strong>backtracking</strong>. La forza bruta della lezione {{nr:kombinatorik}} costruisce ogni possibilità fino in fondo e solo dopo la controlla; il backtracking abbandona una strada appena è chiaro che non può portare alla meta.</p><p>L'esempio più famoso è il <strong>problema delle regine</strong>: mettere n regine su una scacchiera n×n in modo che nessuna possa mangiarne un'altra. Una regina si muove lungo righe, colonne e diagonali, quindi nessuna riga, nessuna colonna e nessuna diagonale può contenerne più di una. Prima con la forza bruta, per 4 regine. Ogni riga riceve una regina; <code>cols[r]</code> dice in quale colonna sta la regina della riga <code>r</code>:</p>"
+            "html": "<h2>Backtracking: provare e tornare indietro</h2><p>La forza bruta (lezione {{nr:kombinatorik}}) costruisce ogni possibilità e la controlla solo alla fine. Proviamola sul <strong>problema delle regine</strong>: mettere 4 regine su una scacchiera 4×4 in modo che due di loro non stiano mai sulla stessa riga, colonna o diagonale. Una regina per riga; <code>cols[r]</code> è la colonna della regina nella riga <code>r</code>. Esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -19176,7 +19658,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Siccome una permutazione usa ogni colonna esattamente una volta, due regine non condividono mai una riga o una colonna: restano da controllare solo le diagonali. Due regine sono sulla stessa diagonale quando sono distanti tante righe quante colonne. <code>abs</code> rende positivo un numero, <code>(-2).abs</code> fa 2. Due soluzioni su 24 candidati.</p><p>Per 8 regine ci sarebbero già 40.320 candidati, per 12 quasi 480 milioni. Il backtracking preferisce mettere le regine riga per riga e controllare <em>subito</em> se la nuova regina è al sicuro. <code>queens</code> sono le colonne delle regine già piazzate; la nuova va nella riga successiva:</p>"
+            "html": "<p>2 soluzioni su 24 candidati. Una permutazione usa ogni colonna una volta, quindi restano solo le diagonali: due regine ne condividono una quando sono distanti tante righe quante colonne. <code>abs</code> toglie il segno meno: <code>(-2).abs</code> fa 2.</p><p>Con 8 regine i candidati sarebbero 40.320, con 12 quasi 480 milioni. Più svelto: mettere le regine riga per riga e controllare subito ogni nuova. <code>safe?</code> riceve le colonne delle regine già piazzate e una colonna per la riga successiva:</p>"
           },
           {
             "t": "c",
@@ -19184,7 +19666,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nella riga 2, colonna 0, la nuova regina è al sicuro; nella colonna 2 starebbe in diagonale proprio accanto alla regina della riga 1. Ora il backtracking vero e proprio, come ricorsione: se ci sono <code>n</code> regine piazzate, la soluzione è trovata. Altrimenti prova ogni colonna sicura nella riga successiva: metti la regina (<code>&lt;&lt;</code>), continua a cercare con il resto e, se non porta da nessuna parte, togli di nuovo la regina (<code>pop</code> toglie l'ultimo elemento) e prova la colonna successiva. Se non va bene nessuna colonna, è un vicolo cieco: <code>nil</code>, e la chiamata di sopra continua a provare. La riga con <code>puts</code> mostra ogni tentativo, rientrato secondo la sua riga (“row” = riga, “column” = colonna):</p>"
+            "html": "<p>Nella riga 2 la colonna 0 è sicura; la colonna 2 condivide una diagonale con la regina della riga 1. Ora la ricerca. Mette una regina nella prima colonna sicura (<code>&lt;&lt;</code>) e chiama se stessa per la riga successiva. Se quella chiamata non trova niente, toglie la regina (<code>pop</code> toglie l'ultimo elemento) e prova la colonna successiva. Una riga senza colonne sicure è un vicolo cieco: <code>nil</code>. Tornare indietro così, come da un vicolo cieco in un labirinto, è il <strong>backtracking</strong>. La riga con <code>puts</code> mostra ogni tentativo, rientrato secondo la sua riga (“row” = riga, “column” = colonna):</p>"
           },
           {
             "t": "c",
@@ -19192,7 +19674,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Leggi la traccia dall'alto: la prima regina sta nella colonna 0, la seconda nella colonna 2, e nella riga 2 non c'è più niente di sicuro. Indietro! La seconda regina passa alla colonna 3, la terza trova la colonna 1, ma di nuovo non c'è posto per la quarta. Indietro, e ancora indietro: con la prima regina nella colonna 0 non funziona proprio. Con la colonna 1, poi, funziona tutto d'un fiato. 8 regine piazzate invece di 24 scacchiere complete controllate. E se una soluzione non c'è affatto, la ricerca torna indietro fino all'inizio: tre regine su una scacchiera 3×3:</p>"
+            "html": "<p>Leggi la traccia dall'alto. Colonne 0 e 2, poi nella riga 2 nessuna casella è sicura: indietro. La seconda regina passa alla colonna 3, la terza trova la colonna 1, la quarta niente: due volte indietro, perché la prima regina nella colonna 0 non porta da nessuna parte. Con la prima regina nella colonna 1 va tutto d'un fiato: 8 regine piazzate invece di 24 scacchiere controllate. Che cosa ti aspetti per 3 regine su una scacchiera 3×3?</p>"
           },
           {
             "t": "c",
@@ -19200,7 +19682,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni strada finisce in un vicolo cieco, quindi <code>queens(3)</code> restituisce <code>nil</code>. Una soluzione come lista di colonne è difficile da leggere: disegniamo la scacchiera, <code>Q</code> per una regina, <code>.</code> per una casella vuota. Con 5 regine, tra l'altro, il primissimo tentativo va dritto alla meta; la traccia ha solo cinque righe:</p>"
+            "html": "<p><code>nil</code>: ogni strada finisce in un vicolo cieco, e la ricerca torna indietro fino all'inizio. Una lista di colonne si legge male, quindi <code>board</code> disegna la scacchiera, <code>Q</code> per una regina e <code>.</code> per una casella vuota:</p>"
           },
           {
             "t": "c",
@@ -19208,7 +19690,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E quante soluzioni ci sono? Invece di fermarsi alla prima, <code>all_queens</code> continua a cercare e conta. La differenza sta in due righe: una scacchiera completa conta 1, e dopo ogni tentativo la regina viene <em>sempre</em> tolta di nuovo:</p>"
+            "html": "<p>Con 5 regine il primissimo tentativo riesce. Quante soluzioni ci sono in tutto? <code>all_queens</code> non si ferma alla prima: una scacchiera completa conta 1, e ogni regina viene tolta. Esegui la cella, poi prova a indovinare prima di lanciare <code>all_queens(6)</code>: più soluzioni che con 5, o meno?</p>"
           },
           {
             "t": "c",
@@ -19216,17 +19698,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2 e 10 soluzioni. Prova anche <code>all_queens(6)</code>: sei regine ne hanno solo 4 (meno di cinque!), e 8 regine ne hanno 92. La ricetta di ogni backtracking: <strong>1.</strong> La soluzione è completa? Allora restituiscila. <strong>2.</strong> Altrimenti prova ogni possibilità ancora consentita per il passo successivo: mettila, continua a cercare e, se fallisce, toglila. <strong>3.</strong> Se non va bene niente, restituisci <code>nil</code>: allora il passo precedente prova la sua possibilità successiva. Prima ti accorgi che una strada non porta da nessuna parte, più lavoro risparmi.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Esercizio:</strong> Chunky prepara il cestino da picnic. I pacchetti di bacon pesano 8, 6, 7, 5 e 3 (in etti), e dentro devono andarci esattamente 1,6 kg. Scrivi <code>fill_basket(packets, target)</code>: restituisce una scelta di pacchetti che insieme pesa esattamente <code>target</code>, oppure <code>nil</code> se non ce n'è nessuna. Con il backtracking: prova <em>con</em> il primo pacchetto e continua a cercare per il resto; se non funziona, continua a cercare <em>senza</em> il primo pacchetto. Abbandona una strada appena il target viene superato.</div>"
+            "html": "<p>2 e 10; sei regine ne hanno solo 4, otto ne hanno 92. Ogni backtracking segue la stessa ricetta. <strong>1.</strong> È completo? Restituisci la soluzione. <strong>2.</strong> Altrimenti prova ogni passo successivo consentito: mettilo, continua a cercare, toglilo se fallisce. <strong>3.</strong> Non va bene niente? Restituisci <code>nil</code>, e il passo precedente prova la sua possibilità successiva.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-abs' target='_blank'>Integer#abs</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/control_expressions_rdoc.html#label-next+Statement' target='_blank'>next</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-index' target='_blank'>Array#index</a></div><div class='task'><strong>Esercizio:</strong> Chunky prepara il cestino da picnic. I pacchetti di bacon pesano 8, 6, 7, 5 e 3 (in etti), e dentro devono andarci esattamente 1,6 kg. Scrivi <code>fill_basket(packets, target)</code>: restituisce dei pacchetti che insieme pesano esattamente <code>target</code>, come array, oppure <code>nil</code> se nessuna scelta va bene. Con il backtracking: prova <em>con</em> il primo pacchetto e continua a cercare per il resto; se fallisce, cerca <em>senza</em>. Le due righe con <code>return</code> del modello chiudono già una strada finita o troppo pesante.</div>"
           },
           {
             "t": "x",
             "code": "# def fill_basket(packets, target)\n#   return [] if target == 0                    # fatto: non manca niente\n#   return nil if target < 0 || packets.empty?  # troppo pesante, o non ne resta nessuno\n#   ...   # con il primo pacchetto: fill_basket(il resto, target - il primo)\n#   ...   # se non va: fill_basket(il resto, target), senza il primo\n# end\n\n# fill_basket([8, 6, 7, 5, 3], 16)\n",
             "hints": [
-              "Il resto senza il primo pacchetto è <code>packets.drop(1)</code>. Se <code>fill_basket(rest, target - first)</code> restituisce un array, il primo pacchetto ci si aggiunge davanti: <code>[first] + with</code>."
+              "Dividi i pacchetti nel primo, <code>packets.first</code>, e nel resto, <code>packets.drop(1)</code>. Chiedi a <code>fill_basket</code> una scelta per il resto, con un target più piccolo del peso del primo pacchetto. Se ne trova una, anche il primo pacchetto ne fa parte."
             ],
             "check": "->(good) { good.([8, 6, 7, 5, 3], 16) && good.([8, 6, 7, 5, 3], 3) && good.([5, 10, 12, 13, 15, 18], 30) && good.([4, 4, 4], 8) && good.([2, 9, 4, 7, 1, 6, 3], 27) && good.([7], 7) }.(->(pk, z) { ->(w) { w.is_a?(Array) && w.sum == z && w.all? { |x| w.count(x) <= pk.count(x) } }.(fill_basket(pk, z)) }) && fill_basket([8, 6, 7, 5, 3], 2).nil? && fill_basket([4, 4, 4], 5).nil? && fill_basket([], 3).nil? && fill_basket([2, 4, 6, 8, 10, 12, 14, 16], 33).nil?",
             "hint": "Dopo le due righe con <code>return</code>: <code>first = packets.first</code>, <code>rest = packets.drop(1)</code>, <code>with = fill_basket(rest, target - first)</code>, <code>return [first] + with if with</code>, e come ultima riga <code>fill_basket(rest, target)</code>.",
-            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)"
+            "solution": "def fill_basket(packets, target)\n  return [] if target == 0\n  return nil if target < 0 || packets.empty?\n  first = packets.first\n  rest = packets.drop(1)\n  with = fill_basket(rest, target - first)\n  return [first] + with if with\n  fill_basket(rest, target)\nend\n\nfill_basket([8, 6, 7, 5, 3], 16)",
+            "feedback": [
+              {
+                "if": "(fill_basket([4], 4) rescue nil) == []",
+                "say": "<code>fill_basket([4], 4)</code> dà <code>[]</code>: il pacchetto preso si perde sulla via del ritorno. Quando la ricerca con il primo pacchetto riesce, metti il primo pacchetto davanti a quello che ha trovato."
+              },
+              {
+                "if": "->(r) { r == true || r.is_a?(Integer) }.((fill_basket([4], 4) rescue nil))",
+                "say": "<code>fill_basket</code> deve restituire i pacchetti stessi, come array: <code>[4]</code> per <code>fill_basket([4], 4)</code>, e <code>nil</code> quando non va bene niente."
+              },
+              {
+                "if": "(fill_basket([8, 6, 7, 5, 3], 16) rescue nil).nil? && (fill_basket([5], 5) rescue nil) == [5]",
+                "say": "<code>fill_basket([8, 6, 7, 5, 3], 16)</code> dà <code>nil</code>, eppure 8 + 5 + 3 fa 16. Quando la strada con il primo pacchetto fallisce, cerca una seconda volta senza: <code>fill_basket(rest, target)</code>."
+              },
+              {
+                "if": "!(fill_basket([4], 5) rescue nil).nil?",
+                "say": "Nessuna scelta da <code>[4]</code> pesa 5, quindi <code>fill_basket([4], 5)</code> deve dare <code>nil</code>. Solo un target di 0 vuol dire “fatto” (<code>[]</code>); un vicolo cieco restituisce <code>nil</code>."
+              }
+            ]
           },
           {
             "t": "h",
