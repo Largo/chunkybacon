@@ -101,6 +101,18 @@ const codeCells = page => page.$$eval('.run-cell', list => list.map(b => b.getAt
   await ctx.close();
 }
 
+// a check that plays a game stops after the game's shorter limit
+// (html/main.rb GAME_TICK_LIMIT * 2) and says so
+{
+  const ctx = await browser.newContext({ locale: 'en-US' });
+  const page = await open(ctx, '#snake');
+  const idx = await page.getAttribute('.cell.exercise .run-cell', 'data-idx');
+  const r = await run(page, idx, 'show_game(width: 16, height: 12) do |g|\n  g.every(0.15) do\n    n = 1\n    n += 1 while n > 0\n  end\nend');
+  const said = r.out + await page.innerText('#chunkyText');
+  check("a game's check that runs forever stops and says so", /check stopped your code after 2 seconds/.test(said), `${r.seconds}s ${said}`);
+  await ctx.close();
+}
+
 await browser.close();
 console.log(failures ? `${failures} FAILED` : 'ALL PASSED');
 process.exit(failures ? 1 : 0);

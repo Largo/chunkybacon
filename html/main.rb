@@ -2700,11 +2700,12 @@ class ChunkyApp
   # lesson, where no learner's variable of that name is overwritten by it
   def check_exercise(cell, code, output, result, board: nil)
     @feedback = nil
-    @check_too_long = false
+    @check_too_long = nil
     return true if check_passes?(cell, code, output, result, board: board)
     if @check_too_long
-      # the check called the learner's code, and it did not end
-      @feedback = format(ui["checkTooLong"].to_s, AutoRun::RUN_LIMIT)
+      # the check called the learner's code, and it did not end: stopped
+      # after @check_too_long seconds (a game's check has a shorter limit)
+      @feedback = format(ui["checkTooLong"].to_s, @check_too_long)
       return false
     end
 
@@ -2753,7 +2754,13 @@ class ChunkyApp
       !!eval(cell["check"], @bind, "check.rb")
     end
   rescue AutoRun::TooLong
-    @check_too_long = true
+    @check_too_long = AutoRun::RUN_LIMIT
+    false
+  rescue AutoRun::SilentLoop
+    false # a loop the check compiled itself: the check's own fault
+  rescue AutoRun::Stopped
+    # a game's check, stopped by its own limit
+    @check_too_long = GAME_TICK_LIMIT * 2
     false
   rescue Exception
     false
