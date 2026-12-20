@@ -55,7 +55,7 @@ def run_cell(item)
       # any other runs under the ▶ time limit (shortened here)
       raise AutoRun::SilentLoop if AutoRun.silent_loop?(item[:code], bind.local_variables)
 
-      AutoRun.with_time_limit([FILE], 0.2, error: AutoRun::TooLong) { eval(item[:code], bind, FILE) }
+      AutoRun.with_run_limit([FILE], 0.2) { eval(item[:code], bind, FILE) }
     else
       eval(item[:code], bind, FILE)
     end

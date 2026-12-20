@@ -1358,12 +1358,15 @@ shell does the timing, the kernel the guarding:
   second later, which then writes its output without a stepper. Recording
   on every pause would cost up to 0.25 s a run (the cap), and the line
   numbers of a half-typed cell move under the slider.
-- **▶ has no time limit**: TracePoint costs ~3x on gem-heavy code, so a
-  manual run still can hang the page on an endless loop, as before.
-  An endless loop that raises no TracePoint event and that `runnable?` does
-  not recognise would hang a live run the same way - add its shape there
-  (to probe a shape, run it in a child process with a timeout: an event-less
-  loop hangs the tracing parent too).
+- **▶ has its own, longer limit** (`with_run_limit`, RUN_LIMIT seconds, see
+  "▶ has a time limit too" above). Loops that raise no TracePoint event are
+  refused before they start (`silent_loop?`, and for code an `eval`
+  compiles while running, the `:script_compiled` hook). Still outside every
+  limit: a Processing sketch's `draw`, called frame by frame from
+  processing.js. An endless loop that raises no event and that `runnable?`
+  and `silent_loop?` do not recognise would hang the page - add its shape
+  there (to probe a shape, run it in a child process with a timeout: an
+  event-less loop hangs the tracing parent too).
 
 ## 6c. Offline mode
 
@@ -4124,8 +4127,8 @@ What was decided:
   `show_three`, `show_game`, `turtle`, `show_audio` show nothing - their
   widgets come with their own ▶ - and a Processing sketch never starts.
   `show_shoes` still loads lacci, so the binding gets what the cell below
-  needs. A cell above with an endless loop hangs ▶ as its own ▶ would (▶
-  has no time limit, §6b).
+  needs. A cell above with an endless loop stops after ▶'s limit, as its
+  own ▶ would (§6b); the cell below then runs.
 - **Live runs** rehearse the cells above together with the cell: one time
   limit for all, their files taken back, nothing recorded - so every live
   run of the cell rehearses them again until a ▶, and their time counts as
