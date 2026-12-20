@@ -55,7 +55,9 @@ class AutoRunTest < Minitest::Test
      "begin\n  raise 'x'\nrescue\n  while true do x = 1 end\nend", "begin\n  1\nensure\n  x = 1 while true\nend",
      "def f\n  1\nrescue\n  while true do y = 2 end\nend",
      # a call that a branch skips on every round
-     "flag = false\nwhile true do flag && puts(1) end", "flag = false\nwhile true do puts(1) if flag end"].each do |code|
+     "flag = false\nwhile true do flag && puts(1) end", "flag = false\nwhile true do puts(1) if flag end",
+     # a case whose else way calls nothing (opt_case_dispatch is no call)
+     "x = 1\nwhile true do case x when 2 then puts(1) end end"].each do |code|
       assert AutoRun.silent_loop?(code), code
     end
   end
@@ -280,8 +282,9 @@ class AutoRunTest < Minitest::Test
   end
 
   def test_callable_tells_pieces_that_leave_code_behind
-    yes = ["def f = 1", "class Fox; end", "l = -> { 1 }", "[1].each { |x| x }", "def self.x = 1"]
-    no = ["y = 1", "puts 1 + 2", "x = [1, 2].max"]
+    yes = ["def f = 1", "class Fox; end", "l = -> { 1 }", "[1].each { |x| x }", "def self.x = 1",
+           "begin\n  raise 'x'\nrescue\n  def g = 1\nend", "begin\n  1\nensure\n  def h = 2\nend"]
+    no = ["y = 1", "puts 1 + 2", "x = [1, 2].max", "begin\n  1\nrescue\n  y = 2\nend"]
     yes.each { |code| assert AutoRun.send(:callable?, RubyVM::InstructionSequence.compile(code).to_a), code }
     no.each { |code| refute AutoRun.send(:callable?, RubyVM::InstructionSequence.compile(code).to_a), code }
   end

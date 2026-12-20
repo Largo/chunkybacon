@@ -71,7 +71,7 @@ module AutoRun
     # Not these: a constant read (`String`), a frozen literal (`"a".freeze`,
     # `-"a"`, `[1].freeze`, `{}.freeze`, `[1, 2].include?(x)`) and `"#{s}"`
     # with a String in it make no event, so a loop of only those is silent.
-    NO_CALL = %w[getconstant_path str_freeze str_uminus ary_freeze hash_freeze duparray_send].freeze
+    NO_CALL = %w[case_dispatch getconstant_path str_freeze str_uminus ary_freeze hash_freeze duparray_send].freeze
     CALLS = /\A(?:send|opt_(?!(?:#{NO_CALL.join('|')})\z)|invoke|yield|sendforward)/
     LOOP_JUMPS = %i[jump branchif branchunless branchnil].freeze
 
@@ -359,7 +359,10 @@ module AutoRun
     # method, a block (a stored lambda) or a class body
     def callable?(data)
       body = data.last
-      body.is_a?(Array) && body.any? { |item| item.is_a?(Array) && item.any? { |arg| nested?(arg) } }
+      return true if body.is_a?(Array) && body.any? { |item| item.is_a?(Array) && item.any? { |arg| nested?(arg) } }
+
+      # a method defined in a rescue or ensure body (the catch table)
+      Array(data[12]).any? { |entry| entry.is_a?(Array) && nested?(entry[1]) && callable?(entry[1]) }
     end
 
     def nested?(arg) = arg.is_a?(Array) && arg.first == "YARVInstructionSequence/SimpleDataFormat"
