@@ -478,7 +478,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "Das Programm schrieb nach stderr:",
       "hintAsk": "Brauchst du mehr? Der 💡-Knopf an der Zelle hat den nächsten Tipp.",
       "starterComment": "In der Zelle steht noch nichts von dir. Schreib deine Zeile unter die Zeile mit dem #, dann ▶ Ausführen.",
-      "starterSame": "Die Zelle ist noch so, wie sie war. Ändere den Code so, wie es die Aufgabe verlangt, dann ▶ Ausführen."
+      "starterSame": "Die Zelle ist noch so, wie sie war. Ändere den Code so, wie es die Aufgabe verlangt, dann ▶ Ausführen.",
+      "runTooLong": "Nach %d Sekunden angehalten – hört eine Schleife nie auf?",
+      "runSilentLoop": "Nicht ausgeführt: Hörte diese Schleife nie auf, könnte nichts sie anhalten, und die Seite würde hängen. Schreib ihren Inhalt in eine eigene Zeile – dann führt ▶ sie aus und hält sie notfalls an.",
+      "checkTooLong": "Die Prüfung hat deinen Code nach %d Sekunden angehalten – hört eine Schleife darin nie auf?"
     },
     "en": {
       "title": "Let's Ruby",
@@ -945,7 +948,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "The program wrote to stderr:",
       "hintAsk": "Need more? The 💡 button on the cell has the next hint.",
       "starterComment": "The cell has nothing of yours yet. Write your line under the line that starts with #, then ▶ Run.",
-      "starterSame": "The cell is still as it was. Change the code the way the task asks, then ▶ Run."
+      "starterSame": "The cell is still as it was. Change the code the way the task asks, then ▶ Run.",
+      "runTooLong": "Stopped after %d seconds – does a loop never end?",
+      "runSilentLoop": "Not run: if this loop never ended, nothing could stop it and the page would freeze. Put its body on a line of its own – then ▶ runs it and stops it if need be.",
+      "checkTooLong": "The check stopped your code after %d seconds – does a loop in it never end?"
     },
     "ja": {
       "title": "Let's Ruby",
@@ -1412,7 +1418,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "プログラムがstderrに書いたもの：",
       "hintAsk": "もっと知りたいときは、セルの💡ボタンに次のヒントがあるよ。",
       "starterComment": "セルにはまだ何も書かれていないよ。# で始まる行の下にコードを書いて、▶ 実行を押してね。",
-      "starterSame": "セルはまだ最初のままだよ。課題に合わせてコードを書きかえてから、▶ 実行を押してね。"
+      "starterSame": "セルはまだ最初のままだよ。課題に合わせてコードを書きかえてから、▶ 実行を押してね。",
+      "runTooLong": "%d秒たっても終わらないので止めました。終わらないループはありませんか?",
+      "runSilentLoop": "実行しませんでした。このループが終わらないと止める方法がなく、ページが固まってしまいます。ループの中身を別の行に書けば、▶ で実行でき、必要なら止められます。",
+      "checkTooLong": "チェック中にコードが%d秒たっても終わらなかったので止めました。終わらないループはありませんか?"
     },
     "fr": {
       "title": "Let's Ruby",
@@ -1879,7 +1888,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "Le programme a écrit sur stderr :",
       "hintAsk": "Besoin d'aide ? Le bouton 💡 de la cellule donne l'indice suivant.",
       "starterComment": "La cellule ne contient encore rien de vous. Écrivez votre ligne sous celle qui commence par #, puis ▶ Exécuter.",
-      "starterSame": "La cellule est encore telle quelle. Modifiez le code comme le demande l'exercice, puis ▶ Exécuter."
+      "starterSame": "La cellule est encore telle quelle. Modifiez le code comme le demande l'exercice, puis ▶ Exécuter.",
+      "runTooLong": "Arrêté au bout de %d secondes – une boucle ne s'arrête-t-elle jamais ?",
+      "runSilentLoop": "Non exécuté : si cette boucle ne s'arrêtait jamais, rien ne pourrait l'interrompre et la page se figerait. Mettez son contenu sur une ligne à part – ▶ l'exécutera alors et l'arrêtera si besoin.",
+      "checkTooLong": "La vérification a arrêté votre code au bout de %d secondes – une boucle ne s'y arrête-t-elle jamais ?"
     },
     "it": {
       "title": "Let's Ruby",
@@ -2346,7 +2358,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "Il programma ha scritto su stderr:",
       "hintAsk": "Ti serve altro? Il pulsante 💡 della cella ha il prossimo suggerimento.",
       "starterComment": "Nella cella non c'è ancora niente di tuo. Scrivi la tua riga sotto quella che inizia con #, poi ▶ Esegui.",
-      "starterSame": "La cella è ancora com'era. Modifica il codice come chiede l'esercizio, poi ▶ Esegui."
+      "starterSame": "La cella è ancora com'era. Modifica il codice come chiede l'esercizio, poi ▶ Esegui.",
+      "runTooLong": "Interrotto dopo %d secondi – c'è un ciclo che non finisce mai?",
+      "runSilentLoop": "Non eseguito: se questo ciclo non finisse mai, niente potrebbe fermarlo e la pagina si bloccherebbe. Metti il suo contenuto su una riga a sé: allora ▶ lo esegue e, se serve, lo ferma.",
+      "checkTooLong": "Il controllo ha interrotto il tuo codice dopo %d secondi – c'è un ciclo che non finisce mai?"
     }
   },
   "lessons": [
@@ -19754,7 +19769,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Stapel und Warteschlangen</h2><p>Chunky backt Pfannkuchen und legt jeden frischen oben auf den Stapel. Gegessen wird auch von oben – der zuletzt gebackene kommt zuerst dran. So ein <strong>Stapel</strong> (englisch <em>stack</em>) ist eine der nützlichsten Ideen beim Programmieren, und in Ruby ist jedes Array einer: <code>push</code> legt etwas oben drauf (ans Ende), <code>pop</code> nimmt das Oberste herunter, und <code>last</code> schaut nur nach, was oben liegt:</p>"
+            "html": "<h2>Stapel und Warteschlangen</h2><p>Chunky backt Pfannkuchen und legt jeden frischen oben auf den Stapel. In Ruby kann jedes Array so ein <strong>Stapel</strong> (englisch <em>stack</em>) sein: <code>push</code> legt etwas oben drauf (ans Ende des Arrays), <code>pop</code> nimmt das Oberste herunter, und <code>last</code> schaut nur nach. Drei Pfannkuchen kommen auf den Stapel. Welchen nimmt <code>pop</code> herunter – Pfannkuchen 1 oder Pfannkuchen 3?</p>"
           },
           {
             "t": "c",
@@ -19762,7 +19777,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Wer zuletzt kam, geht zuerst – auf Englisch <em>last in, first out</em>, kurz LIFO. Darum dreht ein Stapel alles um: Leg die Buchstaben eines Wortes einzeln drauf und nimm sie wieder herunter, bis der Stapel leer ist (<code>pop</code> auf einem leeren Stapel gäbe einfach <code>nil</code>):</p>"
+            "html": "<p>Pfannkuchen 3, den zuletzt gebackenen: Was zuletzt kam, geht zuerst – <em>last in, first out</em>, kurz LIFO. Darum dreht ein Stapel alles um. Leg die Buchstaben eines Wortes einzeln drauf und nimm sie wieder herunter, bis der Stapel leer ist (<code>pop</code> auf einem leeren Stapel gibt <code>nil</code>):</p>"
           },
           {
             "t": "c",
@@ -19770,7 +19785,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Den Stapel kennst du aus jedem Editor: <em>Rückgängig</em>. Vor jeder Änderung legt das Programm den alten Stand auf einen Stapel, und Rückgängig nimmt den obersten wieder herunter – immer die letzte Änderung zuerst:</p>"
+            "html": "<p>Jeder Editor hat einen Stapel: <em>Rückgängig</em>. Vor jeder Änderung legt das Programm den alten Stand auf einen Stapel, und Rückgängig nimmt den obersten wieder herunter – die letzte Änderung zuerst:</p>"
           },
           {
             "t": "c",
@@ -19778,7 +19793,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Auch Ruby selbst führt einen Stapel: den <strong>Aufrufstapel</strong>. Ruft eine Methode eine andere auf, kommt der neue Aufruf oben drauf; ist er fertig, wird er heruntergenommen, und Ruby macht dort weiter, wo es unterbrochen hat. <code>caller_locations</code> zeigt den Stapel von innen, das Oberste zuerst:</p>"
+            "html": "<p>Auch Ruby führt einen Stapel, den <strong>Aufrufstapel</strong>. Ruft eine Methode eine andere auf, kommt der neue Aufruf oben drauf; ist er fertig, kommt er wieder herunter, und Ruby macht dort weiter, wo es stehen geblieben ist. <code>caller_locations</code> zeigt den Stapel von innen, das Oberste zuerst:</p>"
           },
           {
             "t": "c",
@@ -19786,7 +19801,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das ist der Platz für wartende Aufrufe aus Lektion {{nr:rekursion}}: Eine Rekursion ohne Basisfall legt Aufruf um Aufruf auf den Stapel, bis er überläuft – <code>SystemStackError: stack level too deep</code>, „Stapel zu hoch“. Und dass eine Fehlermeldung weiss, in welcher Methode und Zeile es geknallt hat (Lektion {{nr:fehler}}), verdankt sie auch dem Aufrufstapel.</p><p>Das Gegenstück zum Stapel ist die <strong>Warteschlange</strong> (englisch <em>queue</em>), wie in der Bäckerei: Wer zuerst kommt, wird zuerst bedient – <em>first in, first out</em>, FIFO. Neue stellen sich hinten an (<code>push</code>), bedient wird vorne (<code>shift</code>):</p>"
+            "html": "<p>Eine Rekursion ohne Basisfall (Lektion {{nr:rekursion}}) legt Aufruf um Aufruf auf diesen Stapel, bis er überläuft: <code>SystemStackError: stack level too deep</code>.</p><p>Das Gegenstück zum Stapel ist die <strong>Warteschlange</strong> (englisch <em>queue</em>), wie an der Bäckertheke: Wer zuerst kommt, wird zuerst bedient – <em>first in, first out</em>, FIFO. Neue stellen sich mit <code>push</code> hinten an, und <code>shift</code> bedient, wer vorne steht:</p>"
           },
           {
             "t": "c",
@@ -19794,7 +19809,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Kaz ist jetzt vorne, Bo ganz hinten. Mit einer Warteschlange kommt jeder der Reihe nach dran, auch im Kreis: Wer dran war, stellt sich hinten wieder an – <code>schlange.push(schlange.shift)</code>. So funktioniert ein Abzählreim im Kreis: Die ersten zwei stellen sich hinten wieder an, der dritte ist raus – bis nur noch einer übrig ist:</p>"
+            "html": "<p>Chunky ist bedient; jetzt steht Kaz vorne und Bo ganz hinten. Im Kreis stellt sich, wer dran war, hinten wieder an: <code>schlange.push(schlange.shift)</code>. So geht ein Abzählreim: Zwei stellen sich hinten wieder an, der Dritte ist raus, bis nur noch einer übrig ist. Wer gewinnt, was meinst du?</p>"
           },
           {
             "t": "c",
@@ -19802,7 +19817,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bo gewinnt. Und jetzt zurück zum Stapel, für eine Aufgabe, die jeder Code-Editor erledigt: Stimmen die Klammern? Für eine Sorte Klammern reicht ein Zähler: <code>(</code> zählt hoch, <code>)</code> zählt herunter. Er darf nie unter 0 fallen (dann ginge eine Klammer zu, die nie aufging), und am Ende muss er 0 sein:</p>"
+            "html": "<p>Bo. Zurück zum Stapel, für eine Aufgabe, die jeder Code-Editor erledigt: Passen die Klammern zusammen? Für eine Sorte Klammern reicht ein Zähler: <code>(</code> zählt hoch, <code>)</code> zählt herunter. Er darf nie unter 0 fallen und muss am Ende 0 sein. Was erwartest du für die letzte Zeile, <code>([)]</code> – <code>true</code> oder <code>false</code>?</p>"
           },
           {
             "t": "c",
@@ -19810,17 +19825,39 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das letzte <code>true</code> ist falsch: In <code>([)]</code> stimmen die runden Klammern für sich, aber die <code>]</code> schliesst, während innen noch die <code>(</code> offen ist. Mit drei Sorten Klammern hilft kein Zähler mehr – auch drei Zähler nicht. Es kommt auf die <em>Reihenfolge</em> an, und die merkt sich ein Stapel: Jede öffnende Klammer kommt drauf, und jede schliessende muss zur obersten passen.</p><p>Die Faustregel: Musst du immer das <em>Neueste</em> zuerst erledigen – Rückgängig, Klammern, Aufrufe, das Zurückgehen beim Backtracking in Lektion {{nr:backtracking}} –, nimm einen Stapel: <code>push</code> und <code>pop</code>. Kommt das <em>Älteste</em> zuerst dran – Kunden, Spieler, Aufträge –, nimm eine Warteschlange: <code>push</code> und <code>shift</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>ausgeglichen?(text)</code>: <code>true</code>, wenn alle runden, eckigen und geschweiften Klammern im Text richtig zusammenpassen, sonst <code>false</code>. Alles andere im Text zählt nicht. Leg jede öffnende Klammer auf einen Stapel; bei einer schliessenden muss oben ihre Partnerin liegen – nimm sie herunter. Am Ende muss der Stapel leer sein.</div>"
+            "html": "<p><code>true</code>, und das ist falsch: Die <code>)</code> schliesst, während die <code>[</code> in ihr noch offen ist. Bei drei Sorten Klammern helfen Zähler nicht mehr, denn es kommt auf die <em>Reihenfolge</em> an. Die merkt sich ein Stapel: Jede öffnende Klammer kommt oben drauf, und jede schliessende muss zur obersten passen.</p><p>Die Faustregel: Kommt das <em>Neueste</em> zuerst dran (Rückgängig, Klammern, Aufrufe), nimm einen Stapel, <code>push</code> und <code>pop</code>. Kommt das <em>Älteste</em> zuerst dran (Kundschaft, Druckaufträge), nimm eine Warteschlange, <code>push</code> und <code>shift</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>ausgeglichen?(text)</code>: <code>true</code>, wenn alle runden, eckigen und geschweiften Klammern im Text zusammenpassen, sonst <code>false</code>. Buchstaben, Leerzeichen und alles andere zählen nicht. Leg jede öffnende Klammer auf einen Stapel; bei einer schliessenden muss oben ihre Partnerin liegen, und du nimmst sie herunter. Am Ende muss der Stapel leer sein.</div>"
           },
           {
             "t": "x",
             "code": "# def ausgeglichen?(text)\n#   partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n#   stapel = []\n#   ...   # öffnende Klammer: auf den Stapel\n#   ...   # schliessende: oben muss ihre Partnerin liegen – herunternehmen\n#   ...   # am Ende: ist der Stapel leer?\n# end\n\n# ausgeglichen?(\"{Speck [mit (Ei)]}\")\n",
             "hints": [
-              "Geh mit <code>text.each_char</code> durch die Zeichen. <code>\"([{\".include?(z)</code> erkennt eine öffnende Klammer, und bei einer schliessenden ist <code>partner[z]</code> ihre Partnerin (bei allem anderen nil)."
+              "Geh mit <code>each_char</code> durch die Zeichen. Eine öffnende Klammer kommt auf den Stapel. Bei einer schliessenden sagt <code>partner</code>, welche öffnende oben liegen muss."
             ],
-            "check": "ausgeglichen?(\"{Speck [(Speck)]}\") && ausgeglichen?(\"\") && ausgeglichen?(\"Chunky\") && ausgeglichen?(\"{[()()]}()\") && !ausgeglichen?(\"([)]\") && !ausgeglichen?(\"((\") && !ausgeglichen?(\"))\") && !ausgeglichen?(\"}{\") && !ausgeglichen?(\"(]\") && !ausgeglichen?(\"[Speck\") && !ausgeglichen?(\"Speck)\") && !ausgeglichen?(\"{[(])}\") && code.include?(\"pop\")",
-            "hint": "Öffnend: <code>stapel.push(z)</code>. Schliessend: <code>return false if stapel.pop != partner[z]</code>. Nach der Schleife: <code>stapel.empty?</code>.",
-            "solution": "def ausgeglichen?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stapel = []\n  text.each_char do |z|\n    if \"([{\".include?(z)\n      stapel.push(z)\n    elsif partner[z]\n      return false if stapel.pop != partner[z]\n    end\n  end\n  stapel.empty?\nend\n\nausgeglichen?(\"{Speck [mit (Ei)]}\")"
+            "check": "ausgeglichen?(\"{Speck [(Speck)]}\") && ausgeglichen?(\"\") && ausgeglichen?(\"Chunky\") && ausgeglichen?(\"{[()()]}()\") && !ausgeglichen?(\"([)]\") && !ausgeglichen?(\"((\") && !ausgeglichen?(\"))\") && !ausgeglichen?(\"}{\") && !ausgeglichen?(\"(]\") && !ausgeglichen?(\"[Speck\") && !ausgeglichen?(\"Speck)\") && !ausgeglichen?(\"{[(])}\")",
+            "hint": "Öffnend (<code>\"([{\".include?(z)</code>): <code>stapel.push(z)</code>. Schliessend (<code>partner[z]</code> ist nicht nil): <code>return false if stapel.pop != partner[z]</code>. Nach der Schleife: <code>stapel.empty?</code>.",
+            "solution": "def ausgeglichen?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stapel = []\n  text.each_char do |z|\n    if \"([{\".include?(z)\n      stapel.push(z)\n    elsif partner[z]\n      return false if stapel.pop != partner[z]\n    end\n  end\n  stapel.empty?\nend\n\nausgeglichen?(\"{Speck [mit (Ei)]}\")",
+            "feedback": [
+              {
+                "if": "(ausgeglichen?(\"([)]\") rescue nil) == true",
+                "say": "<code>ausgeglichen?(\"([)]\")</code> gibt <code>true</code>, aber die <code>)</code> schliesst, während die <code>[</code> in ihr noch offen ist. Zählen reicht hier nicht: Leg jede öffnende Klammer auf den Stapel und vergleiche jede schliessende mit der obersten."
+              },
+              {
+                "if": "!!(ausgeglichen?(\"((\") rescue nil)",
+                "say": "<code>ausgeglichen?(\"((\")</code> sollte <code>false</code> geben: Zwei Klammern gehen auf und nie zu. Frag nach der Schleife, ob der Stapel leer ist: <code>stapel.empty?</code>."
+              },
+              {
+                "if": "(ausgeglichen?(\"\") rescue nil) == true && (ausgeglichen?(\"()\") rescue nil) == false",
+                "say": "<code>ausgeglichen?(\"()\")</code> gibt <code>false</code>. Nimm bei einer schliessenden Klammer die oberste mit <code>pop</code> herunter und vergleiche sie mit der Partnerin der schliessenden, <code>partner[z]</code>, nicht mit der schliessenden selbst."
+              },
+              {
+                "if": "(ausgeglichen?(\"()\") rescue nil) == true && (ausgeglichen?(\"(a)\") rescue nil) == false",
+                "say": "<code>ausgeglichen?(\"(a)\")</code> gibt <code>false</code>, aber Buchstaben und Leerzeichen zählen nicht. Fass den Stapel nur bei einer Klammer an; bei jedem anderen Zeichen ist <code>partner[z]</code> <code>nil</code>."
+              },
+              {
+                "if": "(ausgeglichen?(\"()\") rescue false).nil?",
+                "say": "<code>ausgeglichen?(\"()\")</code> gibt <code>nil</code>. Endet die Methode mit <code>puts</code>? <code>puts</code> zeigt die Antwort und gibt <code>nil</code>. Stell <code>stapel.empty?</code> in die letzte Zeile der Methode und gib erst ausserhalb der Methode etwas aus."
+              }
+            ]
           },
           {
             "t": "h",
@@ -19845,7 +19882,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Stacks and queues</h2><p>Chunky is making pancakes and puts each fresh one on top of the pile. They get eaten from the top as well – the one baked last comes first. Such a <strong>stack</strong> is one of the most useful ideas in programming, and in Ruby every array is one: <code>push</code> puts something on top (at the end), <code>pop</code> takes the top one off, and <code>last</code> just looks at what is on top:</p>"
+            "html": "<h2>Stacks and queues</h2><p>Chunky is making pancakes and puts each fresh one on top of the pile. In Ruby every array can be such a <strong>stack</strong>: <code>push</code> puts something on top (at the end of the array), <code>pop</code> takes the top one off, and <code>last</code> only looks. Three pancakes go on the pile. Which one does <code>pop</code> take off, pancake 1 or pancake 3?</p>"
           },
           {
             "t": "c",
@@ -19853,7 +19890,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Last in, first out – LIFO for short. That's why a stack turns everything round: put the letters of a word on one by one and take them off again until the stack is empty (<code>pop</code> on an empty stack would simply give <code>nil</code>):</p>"
+            "html": "<p>Pancake 3, the one baked last: last in, first out, LIFO for short. That is why a stack turns things round. Put the letters of a word on it one by one, then take them off until the stack is empty (<code>pop</code> on an empty stack gives <code>nil</code>):</p>"
           },
           {
             "t": "c",
@@ -19861,7 +19898,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>You know the stack from every editor: <em>undo</em>. Before each change, the program puts the old state on a stack, and undo takes the top one off again – always the latest change first:</p>"
+            "html": "<p>Every editor has a stack: <em>undo</em>. Before each change the program puts the old state on a stack, and undo takes the top one off, the latest change first:</p>"
           },
           {
             "t": "c",
@@ -19869,7 +19906,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby itself keeps a stack too: the <strong>call stack</strong>. When a method calls another, the new call goes on top; when it is done, it is taken off, and Ruby carries on where it was interrupted. <code>caller_locations</code> shows the stack from the inside, the top first:</p>"
+            "html": "<p>Ruby keeps a stack of its own, the <strong>call stack</strong>. When a method calls another, the new call goes on top; when it is done, it comes off, and Ruby carries on where it left off. <code>caller_locations</code> shows the stack from inside, the top first:</p>"
           },
           {
             "t": "c",
@@ -19877,7 +19914,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That is the room for waiting calls from lesson {{nr:rekursion}}: a recursion without a base case puts call after call on the stack until it overflows – <code>SystemStackError: stack level too deep</code>. And that an error message knows in which method and line things went wrong (lesson {{nr:fehler}}) is thanks to the call stack too.</p><p>The counterpart of the stack is the <strong>queue</strong>, as at the bakery: whoever comes first is served first – first in, first out, FIFO. Newcomers join at the back (<code>push</code>), serving happens at the front (<code>shift</code>):</p>"
+            "html": "<p>A recursion without a base case (lesson {{nr:rekursion}}) puts call after call on this stack until it overflows: <code>SystemStackError: stack level too deep</code>.</p><p>The opposite of a stack is a <strong>queue</strong>, as at the bakery counter: first in, first out, FIFO. Newcomers join at the back with <code>push</code>, and <code>shift</code> serves whoever is at the front:</p>"
           },
           {
             "t": "c",
@@ -19885,7 +19922,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Kaz is at the front now, Bo at the very back. With a queue everyone takes their turn, in a circle too: whoever has had a turn joins the back again – <code>queue.push(queue.shift)</code>. That is how a counting-out rhyme in a circle works: the first two join the back again, the third is out – until only one is left:</p>"
+            "html": "<p>Chunky is served; now Kaz is at the front and Bo at the back. In a circle, whoever has had a turn joins the back again: <code>queue.push(queue.shift)</code>. A counting-out rhyme works like that: two join the back, the third is out, until one is left. Who do you think wins?</p>"
           },
           {
             "t": "c",
@@ -19893,7 +19930,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bo wins. And now back to the stack, for a job every code editor does: do the brackets match? For one kind of bracket a counter is enough: <code>(</code> counts up, <code>)</code> counts down. It must never drop below 0 (a bracket would close that never opened), and at the end it must be 0:</p>"
+            "html": "<p>Bo. Back to the stack, for a job every code editor does: do the brackets match? For one kind of bracket a counter is enough: <code>(</code> counts up, <code>)</code> counts down. It must never drop below 0 and must end at 0. What do you expect for the last line, <code>([)]</code>: <code>true</code> or <code>false</code>?</p>"
           },
           {
             "t": "c",
@@ -19901,17 +19938,39 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The last <code>true</code> is wrong: in <code>([)]</code> the round brackets match on their own, but the <code>]</code> closes while the <code>(</code> inside is still open. With three kinds of bracket no counter helps any more – not even three counters. What matters is the <em>order</em>, and a stack remembers it: every opening bracket goes on top, and every closing one must match the top one.</p><p>The rule of thumb: if you always have to deal with the <em>newest</em> thing first – undo, brackets, calls, stepping back in the backtracking of lesson {{nr:backtracking}} – use a stack: <code>push</code> and <code>pop</code>. If the <em>oldest</em> comes first – customers, players, jobs – use a queue: <code>push</code> and <code>shift</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Task:</strong> Write <code>balanced?(text)</code>: <code>true</code> when all round, square and curly brackets in the text match up properly, otherwise <code>false</code>. Everything else in the text doesn't count. Put every opening bracket on a stack; at a closing one, its partner must be on top – take it off. At the end the stack must be empty.</div>"
+            "html": "<p><code>true</code>, and that is wrong: the <code>)</code> closes while the <code>[</code> inside it is still open. With three kinds of bracket, counters no longer help, because the <em>order</em> matters. A stack remembers the order: each opening bracket goes on top, and each closing one must match the top one.</p><p>The rule of thumb: when the <em>newest</em> comes first (undo, brackets, calls), use a stack, <code>push</code> and <code>pop</code>. When the <em>oldest</em> comes first (customers, print jobs), use a queue, <code>push</code> and <code>shift</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Task:</strong> Write <code>balanced?(text)</code>: <code>true</code> when all round, square and curly brackets in the text match up, otherwise <code>false</code>. Letters, spaces and everything else don't count. Put every opening bracket on a stack; at a closing one, its partner must be on top, and you take it off. At the end the stack must be empty.</div>"
           },
           {
             "t": "x",
             "code": "# def balanced?(text)\n#   partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n#   stack = []\n#   ...   # an opening bracket: onto the stack\n#   ...   # a closing one: its partner must be on top – take it off\n#   ...   # at the end: is the stack empty?\n# end\n\n# balanced?(\"{bacon [and (egg)]}\")\n",
             "hints": [
-              "Walk through the characters with <code>text.each_char</code>. <code>\"([{\".include?(ch)</code> spots an opening bracket, and for a closing one <code>partner[ch]</code> is its partner (for everything else nil)."
+              "Walk through the characters with <code>each_char</code>. An opening bracket goes on the stack. For a closing one, <code>partner</code> says which opening bracket must lie on top."
             ],
-            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\") && code.include?(\"pop\")",
-            "hint": "Opening: <code>stack.push(ch)</code>. Closing: <code>return false if stack.pop != partner[ch]</code>. After the loop: <code>stack.empty?</code>.",
-            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")"
+            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\")",
+            "hint": "Opening (<code>\"([{\".include?(ch)</code>): <code>stack.push(ch)</code>. Closing (<code>partner[ch]</code> is not nil): <code>return false if stack.pop != partner[ch]</code>. After the loop: <code>stack.empty?</code>.",
+            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")",
+            "feedback": [
+              {
+                "if": "(balanced?(\"([)]\") rescue nil) == true",
+                "say": "<code>balanced?(\"([)]\")</code> gives <code>true</code>, but the <code>)</code> closes while the <code>[</code> inside it is still open. Counting is not enough here: put each opening bracket on the stack, and compare each closing one with the top one."
+              },
+              {
+                "if": "!!(balanced?(\"((\") rescue nil)",
+                "say": "<code>balanced?(\"((\")</code> should give <code>false</code>: two brackets open and never close. After the loop, ask whether the stack is empty: <code>stack.empty?</code>."
+              },
+              {
+                "if": "(balanced?(\"\") rescue nil) == true && (balanced?(\"()\") rescue nil) == false",
+                "say": "<code>balanced?(\"()\")</code> gives <code>false</code>. At a closing bracket, take the top one off with <code>pop</code> and compare it with the closing bracket's partner, <code>partner[ch]</code>, not with the closing bracket itself."
+              },
+              {
+                "if": "(balanced?(\"()\") rescue nil) == true && (balanced?(\"(a)\") rescue nil) == false",
+                "say": "<code>balanced?(\"(a)\")</code> gives <code>false</code>, but letters and spaces don't count. Touch the stack only for a bracket; for any other character <code>partner[ch]</code> is <code>nil</code>."
+              },
+              {
+                "if": "(balanced?(\"()\") rescue false).nil?",
+                "say": "<code>balanced?(\"()\")</code> gives <code>nil</code>. Does the method end with <code>puts</code>? <code>puts</code> shows the answer and gives <code>nil</code>. Put <code>stack.empty?</code> on the method's last line, and print outside the method."
+              }
+            ]
           },
           {
             "t": "h",
@@ -19936,7 +19995,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>スタックとキュー</h2><p>Chunkyがパンケーキを焼いて、焼きたてを1枚ずつ山のいちばん上にのせていきます。食べるのも上からです。最後に焼いたものが最初に食べられます。このような<strong>スタック</strong>（積み重ね）は、プログラミングでいちばん役に立つ考え方のひとつで、Rubyではどの配列もスタックになります。<code>push</code>はいちばん上（末尾）にのせ、<code>pop</code>はいちばん上を取り、<code>last</code>はいちばん上に何があるかを見るだけです：</p>"
+            "html": "<h2>スタックとキュー</h2><p>Chunkyがパンケーキを焼いて、焼きたてを1枚ずつ山のいちばん上にのせていきます。Rubyでは、どの配列もこのような<strong>スタック</strong>（積み重ね）として使えます。<code>push</code>はいちばん上（配列の末尾）にのせ、<code>pop</code>はいちばん上を取り、<code>last</code>は見るだけです。3枚のパンケーキを山にのせます。<code>pop</code>が取るのは、パンケーキ1でしょうか、パンケーキ3でしょうか？</p>"
           },
           {
             "t": "c",
@@ -19944,7 +20003,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>最後に来たものが最初に出ていきます。英語ではlast in, first out、略してLIFO（後入れ先出し）です。だからスタックは何でも逆にします。単語の文字を1つずつのせて、スタックが空になるまでまた取っていきましょう（空のスタックに<code>pop</code>すると、単に<code>nil</code>が返ります）：</p>"
+            "html": "<p>パンケーキ3、最後に焼いた1枚です。最後に入れたものが最初に出ます。last in, first out、略してLIFO（後入れ先出し）です。だからスタックは順番を逆にします。単語の文字を1つずつのせて、スタックが空になるまで取り出してみましょう（空のスタックに<code>pop</code>すると<code>nil</code>が返ります）：</p>"
           },
           {
             "t": "c",
@@ -19952,7 +20011,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>スタックはどのエディターにもあります。<em>元に戻す</em>（アンドゥ）です。プログラムは変更のたびに、前の状態をスタックにのせておきます。元に戻すと、いちばん上の状態を取り出します。いつも最新の変更からです：</p>"
+            "html": "<p>どのエディターにもスタックがあります。<em>元に戻す</em>（アンドゥ）です。プログラムは変更のたびに前の状態をスタックにのせます。元に戻すときは、いちばん上を取り出します。いつも最新の変更からです：</p>"
           },
           {
             "t": "c",
@@ -19960,7 +20019,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby自身もスタックを持っています。<strong>コールスタック</strong>（呼び出しスタック）です。メソッドがほかのメソッドを呼ぶと、新しい呼び出しがいちばん上にのります。それが終わると取りのぞかれ、Rubyは中断したところから続けます。<code>caller_locations</code>は、スタックを内側から、いちばん上から順に見せてくれます：</p>"
+            "html": "<p>Ruby自身もスタックを持っています。<strong>コールスタック</strong>（呼び出しスタック）です。メソッドがほかのメソッドを呼ぶと、新しい呼び出しがいちばん上にのります。終わると取りのぞかれ、Rubyは中断したところから続けます。<code>caller_locations</code>は、このスタックを内側から、上から順に見せてくれます：</p>"
           },
           {
             "t": "c",
@@ -19968,7 +20027,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>これが、レッスン{{nr:rekursion}}の「待っている呼び出しを置く場所」です。基本ケースのない再帰は、スタックがあふれるまで呼び出しを積み重ねます。<code>SystemStackError: stack level too deep</code>、「スタックが深すぎる」です。そして、エラーメッセージがどのメソッドのどの行で起きたかを知っているのも（レッスン{{nr:fehler}}）、コールスタックのおかげです。</p><p>スタックの反対は<strong>キュー</strong>（待ち行列）です。パン屋さんの行列のように、先に来た人が先に買えます。first in, first out、FIFO（先入れ先出し）です。新しく来た人は後ろに並び（<code>push</code>）、前から順に呼ばれます（<code>shift</code>）：</p>"
+            "html": "<p>基本ケースのない再帰（レッスン{{nr:rekursion}}）は、このスタックがあふれるまで呼び出しを積み重ねます。<code>SystemStackError: stack level too deep</code>です。</p><p>スタックの反対は<strong>キュー</strong>（待ち行列）です。パン屋さんのレジの列のように、先に来た人が先に呼ばれます。first in, first out、FIFO（先入れ先出し）です。新しく来た人は<code>push</code>で後ろに並び、<code>shift</code>で先頭の人が呼ばれます：</p>"
           },
           {
             "t": "c",
@@ -19976,7 +20035,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>いまはKazが先頭で、Boがいちばん後ろです。キューを使えば、輪になっていても全員に順番が回ります。順番が終わった人は、また後ろに並びます。<code>queue.push(queue.shift)</code>です。輪になって数える数え歌も、こうして動きます。最初の2人はまた後ろに並び、3人目が抜けます。最後の1人になるまでです：</p>"
+            "html": "<p>Chunkyが呼ばれ、いまはKazが先頭、Boがいちばん後ろです。輪になっているなら、順番が終わった人はまた後ろに並びます。<code>queue.push(queue.shift)</code>です。数え歌もこうして動きます。2人はまた後ろに並び、3人目が抜けます。最後の1人になるまで続けます。だれが残ると思いますか？</p>"
           },
           {
             "t": "c",
@@ -19984,7 +20043,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Boの勝ちです。では、スタックに戻りましょう。どのコードエディターもしている仕事です。かっこは合っているでしょうか？かっこが1種類なら、カウンターで足ります。<code>(</code>で1増やし、<code>)</code>で1減らします。0より小さくなってはいけません（開いていないかっこが閉じたことになります）。そして最後は0でなければなりません：</p>"
+            "html": "<p>Boです。ではスタックに戻りましょう。どのコードエディターもしている仕事です。かっこは正しく対になっているでしょうか？かっこが1種類なら、カウンターで足ります。<code>(</code>で1増やし、<code>)</code>で1減らします。0より小さくなってはいけません。そして最後は0でなければなりません。最後の行の<code>([)]</code>は、<code>true</code>と<code>false</code>のどちらになると思いますか？</p>"
           },
           {
             "t": "c",
@@ -19992,17 +20051,39 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>最後の<code>true</code>はまちがいです。<code>([)]</code>では丸かっこだけを見れば合っていますが、内側の<code>(</code>がまだ開いているのに<code>]</code>が閉じています。かっこが3種類になると、カウンターでは、たとえ3つ使っても、もう役に立ちません。大事なのは<em>順番</em>で、それを覚えておけるのがスタックです。開きかっこはどれもスタックにのせ、閉じかっこは、いちばん上のかっこと対になっていなければなりません。</p><p>目安：いつも<em>いちばん新しい</em>ものから片づけるなら（元に戻す、かっこ、呼び出し、レッスン{{nr:backtracking}}のバックトラッキングで戻ること）、スタックを使いましょう。<code>push</code>と<code>pop</code>です。<em>いちばん古い</em>ものから順番が来るなら（お客さん、プレーヤー、注文）、キューを使いましょう。<code>push</code>と<code>shift</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/push.html' target='_blank'>Array#push</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/pop.html' target='_blank'>Array#pop</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/shift.html' target='_blank'>Array#shift</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/caller_locations.html' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>課題：</strong><code>balanced?(text)</code>を書きましょう。文の中の丸かっこ、角かっこ、波かっこがすべて正しく対になっていれば<code>true</code>、そうでなければ<code>false</code>を返します。ほかの文字は関係ありません。開きかっこはどれもスタックにのせます。閉じかっこが来たら、いちばん上にその相方がなければなりません。それを取りのぞきます。最後に、スタックが空でなければなりません。</div>"
+            "html": "<p><code>true</code>ですが、これはまちがいです。<code>)</code>が閉じたとき、その内側の<code>[</code>はまだ開いています。かっこが3種類になると、カウンターではもう役に立ちません。大事なのは<em>順番</em>だからです。順番を覚えておけるのがスタックです。開きかっこはどれもスタックにのせます。閉じかっこは、いちばん上のかっこと対になっていなければなりません。</p><p>目安：<em>いちばん新しい</em>ものから片づけるなら（元に戻す、かっこ、呼び出し）、スタック、つまり<code>push</code>と<code>pop</code>を使います。<em>いちばん古い</em>ものからなら（お客さん、印刷の順番）、キュー、つまり<code>push</code>と<code>shift</code>を使います。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/push.html' target='_blank'>Array#push</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/pop.html' target='_blank'>Array#pop</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/shift.html' target='_blank'>Array#shift</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Kernel/m/caller_locations.html' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>課題：</strong><code>balanced?(text)</code>を書きましょう。文字列の中の丸かっこ、角かっこ、波かっこがすべて正しく対になっていれば<code>true</code>、そうでなければ<code>false</code>を返します。文字や空白など、かっこ以外は数えません。開きかっこはスタックにのせます。閉じかっこでは、その相方がいちばん上にあるはずなので、それを取り出します。最後にスタックが空でなければなりません。</div>"
           },
           {
             "t": "x",
             "code": "# def balanced?(text)\n#   partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n#   stack = []\n#   ...   # 開きかっこ：スタックにのせる\n#   ...   # 閉じかっこ：いちばん上が相方のはず。取りのぞく\n#   ...   # 最後に：スタックは空？\n# end\n\n# balanced?(\"{bacon [and (egg)]}\")\n",
             "hints": [
-              "<code>text.each_char</code>で1文字ずつたどろう。<code>\"([{\".include?(ch)</code>で開きかっこがわかるし、閉じかっこなら<code>partner[ch]</code>がその相方だよ（ほかの文字ならnil）。"
+              "<code>each_char</code>で1文字ずつたどろう。開きかっこはスタックにのせる。閉じかっこなら、いちばん上にあるべき開きかっこを<code>partner</code>が教えてくれるよ。"
             ],
-            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\") && code.include?(\"pop\")",
-            "hint": "開きかっこなら<code>stack.push(ch)</code>。閉じかっこなら<code>return false if stack.pop != partner[ch]</code>。ループのあとは<code>stack.empty?</code>だよ。",
-            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")"
+            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\")",
+            "hint": "開きかっこ（<code>\"([{\".include?(ch)</code>）なら<code>stack.push(ch)</code>。閉じかっこ（<code>partner[ch]</code>がnilでない）なら<code>return false if stack.pop != partner[ch]</code>。ループのあとは<code>stack.empty?</code>だよ。",
+            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")",
+            "feedback": [
+              {
+                "if": "(balanced?(\"([)]\") rescue nil) == true",
+                "say": "<code>balanced?(\"([)]\")</code>が<code>true</code>になってるよ。でも<code>)</code>が閉じたとき、その内側の<code>[</code>はまだ開いているんだ。数えるだけじゃ足りないよ。開きかっこをスタックにのせて、閉じかっこはいちばん上のかっこと比べよう。"
+              },
+              {
+                "if": "!!(balanced?(\"((\") rescue nil)",
+                "say": "<code>balanced?(\"((\")</code>は<code>false</code>になるはずだよ。2つのかっこが開いたまま、閉じていないんだ。ループのあとで、スタックが空かどうかを聞こう。<code>stack.empty?</code>だね。"
+              },
+              {
+                "if": "(balanced?(\"\") rescue nil) == true && (balanced?(\"()\") rescue nil) == false",
+                "say": "<code>balanced?(\"()\")</code>が<code>false</code>になってるよ。閉じかっこが来たら、いちばん上のかっこを<code>pop</code>で取り出そう。比べる相手は閉じかっこそのものじゃなくて、その相方の<code>partner[ch]</code>だよ。"
+              },
+              {
+                "if": "(balanced?(\"()\") rescue nil) == true && (balanced?(\"(a)\") rescue nil) == false",
+                "say": "<code>balanced?(\"(a)\")</code>が<code>false</code>になってるよ。でも文字や空白は数えないんだ。スタックにさわるのは、かっこのときだけにしよう。かっこ以外の文字では、<code>partner[ch]</code>は<code>nil</code>だよ。"
+              },
+              {
+                "if": "(balanced?(\"()\") rescue false).nil?",
+                "say": "<code>balanced?(\"()\")</code>が<code>nil</code>になってるよ。メソッドの最後が<code>puts</code>になっていないかな？<code>puts</code>は答えを表示して、<code>nil</code>を返すんだ。メソッドの最後の行は<code>stack.empty?</code>にして、表示はメソッドの外でしよう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -20027,7 +20108,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Piles et files d’attente</h2><p>Chunky fait des pancakes et pose chaque nouveau sur le dessus de la pile. On les mange aussi par le dessus – le dernier cuit passe en premier. Une telle <strong>pile</strong> (<em>stack</em>) est l’une des idées les plus utiles en programmation, et en Ruby chaque array en est une : <code>push</code> pose quelque chose sur le dessus (à la fin), <code>pop</code> retire celui du dessus, et <code>last</code> regarde simplement ce qu’il y a dessus :</p>"
+            "html": "<h2>Piles et files d’attente</h2><p>Chunky fait des pancakes et pose chaque nouveau sur le dessus de la pile. En Ruby, chaque array peut servir de <strong>pile</strong> (en anglais <em>stack</em>) : <code>push</code> pose quelque chose sur le dessus (à la fin de l’array), <code>pop</code> retire celui du dessus, et <code>last</code> se contente de regarder. Trois pancakes vont sur la pile. Lequel <code>pop</code> retire-t-il : le pancake 1 ou le pancake 3 ?</p>"
           },
           {
             "t": "c",
@@ -20035,7 +20116,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dernier entré, premier sorti – en anglais <em>last in, first out</em>, LIFO en abrégé. C’est pourquoi une pile retourne tout : empilez les lettres d’un mot une par une et retirez-les jusqu’à ce que la pile soit vide (<code>pop</code> sur une pile vide donnerait simplement <code>nil</code>) :</p>"
+            "html": "<p>Le pancake 3, le dernier cuit : dernier entré, premier sorti, en anglais <em>last in, first out</em>, LIFO. C’est pourquoi une pile met tout à l’envers. Posez les lettres d’un mot une à une, puis retirez-les jusqu’à ce que la pile soit vide (<code>pop</code> sur une pile vide donne <code>nil</code>) :</p>"
           },
           {
             "t": "c",
@@ -20043,7 +20124,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vous connaissez la pile de n’importe quel éditeur : <em>annuler</em>. Avant chaque modification, le programme pose l’ancien état sur une pile, et « annuler » retire celui du dessus – toujours la modification la plus récente d’abord :</p>"
+            "html": "<p>Chaque éditeur a une pile : <em>annuler</em>. Avant chaque modification, le programme pose l’ancien état sur une pile, et « annuler » retire celui du dessus, la dernière modification d’abord :</p>"
           },
           {
             "t": "c",
@@ -20051,7 +20132,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby lui-même tient aussi une pile : la <strong>pile d’appels</strong> (<em>call stack</em>). Quand une méthode en appelle une autre, le nouvel appel va sur le dessus ; quand il est terminé, on le retire, et Ruby reprend là où il avait été interrompu. <code>caller_locations</code> montre la pile de l’intérieur, le dessus d’abord :</p>"
+            "html": "<p>Ruby a aussi sa propre pile, la <strong>pile d’appels</strong>. Quand une méthode en appelle une autre, le nouvel appel va sur le dessus ; quand il est fini, il est retiré, et Ruby reprend là où il s’était arrêté. <code>caller_locations</code> montre cette pile de l’intérieur, le dessus d’abord :</p>"
           },
           {
             "t": "c",
@@ -20059,7 +20140,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>C’est la place pour les appels en attente de la leçon {{nr:rekursion}} : une récursion sans cas de base empile appel sur appel jusqu’à ce que la pile déborde – <code>SystemStackError: stack level too deep</code>. Et si un message d’erreur sait dans quelle méthode et à quelle ligne les choses ont mal tourné (leçon {{nr:fehler}}), c’est aussi grâce à la pile d’appels.</p><p>Le pendant de la pile, c’est la <strong>file d’attente</strong> (<em>queue</em>), comme à la boulangerie : qui arrive le premier est servi le premier – premier entré, premier sorti, FIFO (<em>first in, first out</em>). Les nouveaux venus se mettent au bout (<code>push</code>), on sert à l’avant (<code>shift</code>) :</p>"
+            "html": "<p>Une récursion sans cas de base (leçon {{nr:rekursion}}) empile appel sur appel jusqu’à ce que la pile déborde : <code>SystemStackError: stack level too deep</code>.</p><p>Le contraire d’une pile est une <strong>file d’attente</strong> (en anglais <em>queue</em>), comme au comptoir de la boulangerie : premier arrivé, premier servi, en anglais FIFO. Les nouveaux se placent au bout avec <code>push</code>, et <code>shift</code> sert la personne en tête :</p>"
           },
           {
             "t": "c",
@@ -20067,7 +20148,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Kaz est maintenant devant, Bo tout au bout. Avec une file d’attente, chacun passe à son tour, en cercle aussi : qui a eu son tour se remet au bout – <code>queue.push(queue.shift)</code>. C’est ainsi que fonctionne une comptine pour désigner quelqu’un dans un cercle : les deux premiers se remettent au bout, le troisième est éliminé – jusqu’à ce qu’il n’en reste qu’un :</p>"
+            "html": "<p>Chunky est servi ; Kaz est maintenant en tête, Bo tout au bout. En cercle, celui dont c’était le tour se replace au bout : <code>queue.push(queue.shift)</code>. Une comptine pour désigner quelqu’un fonctionne ainsi : deux se replacent au bout, le troisième sort, jusqu’à ce qu’il n’en reste qu’un. Qui gagne, à votre avis ?</p>"
           },
           {
             "t": "c",
@@ -20075,7 +20156,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bo gagne. Et maintenant, retour à la pile, pour une tâche que fait tout éditeur de code : les parenthèses vont-elles ensemble ? Pour une seule sorte de parenthèse, un compteur suffit : <code>(</code> compte vers le haut, <code>)</code> vers le bas. Il ne doit jamais descendre sous 0 (une parenthèse se fermerait sans avoir jamais été ouverte), et à la fin il doit valoir 0 :</p>"
+            "html": "<p>Bo. Revenons à la pile, pour une tâche que fait tout éditeur de code : les parenthèses vont-elles bien ensemble ? Pour une seule sorte, un compteur suffit : <code>(</code> ajoute un, <code>)</code> en retire un. Il ne doit jamais passer sous 0 et doit finir à 0. Qu’attendez-vous pour la dernière ligne, <code>([)]</code> : <code>true</code> ou <code>false</code> ?</p>"
           },
           {
             "t": "c",
@@ -20083,17 +20164,39 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le dernier <code>true</code> est faux : dans <code>([)]</code>, les parenthèses rondes vont bien ensemble prises seules, mais le <code>]</code> se ferme alors que la <code>(</code> à l’intérieur est encore ouverte. Avec trois sortes de parenthèses, aucun compteur n’aide plus – pas même trois compteurs. Ce qui compte, c’est l’<em>ordre</em>, et une pile le retient : chaque parenthèse ouvrante va sur le dessus, et chaque fermante doit correspondre à celle du dessus.</p><p>La règle simple : si vous devez toujours traiter d’abord la chose la plus <em>récente</em> – annuler, parenthèses, appels, retour en arrière dans le backtracking de la leçon {{nr:backtracking}} –, prenez une pile : <code>push</code> et <code>pop</code>. Si c’est la plus <em>ancienne</em> qui passe d’abord – clients, joueurs, tâches –, prenez une file d’attente : <code>push</code> et <code>shift</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>balanced?(text)</code> : <code>true</code> quand toutes les parenthèses rondes, carrées (crochets) et les accolades du texte vont correctement ensemble, sinon <code>false</code>. Tout le reste du texte ne compte pas. Posez chaque parenthèse ouvrante sur une pile ; à une fermante, sa partenaire doit être sur le dessus – retirez-la. À la fin, la pile doit être vide.</div>"
+            "html": "<p><code>true</code>, et c’est faux : la <code>)</code> se ferme alors que le <code>[</code> à l’intérieur est encore ouvert. Avec trois sortes de parenthèses, les compteurs ne suffisent plus, car c’est l’<em>ordre</em> qui compte. Une pile retient cet ordre : chaque parenthèse ouvrante va sur le dessus, et chaque fermante doit correspondre à celle du dessus.</p><p>La règle pratique : quand le plus <em>récent</em> passe d’abord (annuler, parenthèses, appels), prenez une pile, <code>push</code> et <code>pop</code>. Quand le plus <em>ancien</em> passe d’abord (clients, impressions), prenez une file, <code>push</code> et <code>shift</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>balanced?(text)</code> : <code>true</code> quand toutes les parenthèses, tous les crochets et toutes les accolades du texte vont bien ensemble, sinon <code>false</code>. Les lettres, les espaces et tout le reste ne comptent pas. Posez chaque parenthèse ouvrante sur une pile ; à une fermante, sa partenaire doit être sur le dessus, et vous la retirez. À la fin, la pile doit être vide.</div>"
           },
           {
             "t": "x",
             "code": "# def balanced?(text)\n#   partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n#   stack = []\n#   ...   # une parenthèse ouvrante : sur la pile\n#   ...   # une fermante : sa partenaire doit être sur le dessus – la retirer\n#   ...   # à la fin : la pile est-elle vide ?\n# end\n\n# balanced?(\"{bacon [and (egg)]}\")\n",
             "hints": [
-              "Parcours les caractères avec <code>text.each_char</code>. <code>\"([{\".include?(ch)</code> repère une parenthèse ouvrante, et pour une fermante <code>partner[ch]</code> est sa partenaire (pour tout le reste nil)."
+              "Parcourez les caractères avec <code>each_char</code>. Une parenthèse ouvrante va sur la pile. Pour une fermante, <code>partner</code> indique quelle ouvrante doit se trouver sur le dessus."
             ],
-            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\") && code.include?(\"pop\")",
-            "hint": "Ouvrante : <code>stack.push(ch)</code>. Fermante : <code>return false if stack.pop != partner[ch]</code>. Après la boucle : <code>stack.empty?</code>.",
-            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")"
+            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\")",
+            "hint": "Ouvrante (<code>\"([{\".include?(ch)</code>) : <code>stack.push(ch)</code>. Fermante (<code>partner[ch]</code> n’est pas nil) : <code>return false if stack.pop != partner[ch]</code>. Après la boucle : <code>stack.empty?</code>.",
+            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")",
+            "feedback": [
+              {
+                "if": "(balanced?(\"([)]\") rescue nil) == true",
+                "say": "<code>balanced?(\"([)]\")</code> donne <code>true</code>, mais la <code>)</code> se ferme alors que le <code>[</code> à l’intérieur est encore ouvert. Compter ne suffit pas ici : posez chaque ouvrante sur la pile, et comparez chaque fermante avec celle du dessus."
+              },
+              {
+                "if": "!!(balanced?(\"((\") rescue nil)",
+                "say": "<code>balanced?(\"((\")</code> devrait donner <code>false</code> : deux parenthèses s’ouvrent et ne se ferment jamais. Après la boucle, demandez si la pile est vide : <code>stack.empty?</code>."
+              },
+              {
+                "if": "(balanced?(\"\") rescue nil) == true && (balanced?(\"()\") rescue nil) == false",
+                "say": "<code>balanced?(\"()\")</code> donne <code>false</code>. À une fermante, retirez celle du dessus avec <code>pop</code> et comparez-la avec la partenaire de la fermante, <code>partner[ch]</code>, et non avec la fermante elle-même."
+              },
+              {
+                "if": "(balanced?(\"()\") rescue nil) == true && (balanced?(\"(a)\") rescue nil) == false",
+                "say": "<code>balanced?(\"(a)\")</code> donne <code>false</code>, mais les lettres et les espaces ne comptent pas. Ne touchez à la pile que pour une parenthèse ; pour tout autre caractère, <code>partner[ch]</code> vaut <code>nil</code>."
+              },
+              {
+                "if": "(balanced?(\"()\") rescue false).nil?",
+                "say": "<code>balanced?(\"()\")</code> donne <code>nil</code>. La méthode se termine-t-elle par <code>puts</code> ? <code>puts</code> affiche la réponse et donne <code>nil</code>. Mettez <code>stack.empty?</code> sur la dernière ligne de la méthode, et affichez en dehors de la méthode."
+              }
+            ]
           },
           {
             "t": "h",
@@ -20104,7 +20207,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# def rpn(text)\n#   stack = []\n#   text.split.each do |part|\n#     ...   # un opérateur : right = stack.pop, left = stack.pop, calculer\n#     ...   # sinon c'est un nombre : part.to_i sur la pile\n#   end\n#   stack.last\n# end\n\n# rpn(\"3 4 + 2 *\")\n",
             "hints": [
-              "<code>text.split</code> découpe le texte aux espaces. Si une partie est un opérateur, <code>%w[+ - * /].include?(part)</code> te le dit ; lequel, c’est un <code>case</code> qui décide."
+              "<code>text.split</code> découpe le texte aux espaces. Si une partie est un opérateur, <code>%w[+ - * /].include?(part)</code> vous le dit ; lequel, c’est un <code>case</code> qui décide."
             ],
             "check": "rpn(\"3 4 + 2 *\") == 14 && rpn(\"5 1 2 + 4 * + 3 -\") == 14 && rpn(\"10 4 -\") == 6 && rpn(\"12 3 /\") == 4 && rpn(\"2 3 4 * -\") == -10 && rpn(\"7\") == 7 && rpn(\"1 2 3 4 + + +\") == 10 && rpn(\"6 2 / 5 *\") == 15 && rpn(\"100 7 5 - /\") == 50",
             "hint": "Dans le bloc : <code>if %w[+ - * /].include?(part)</code>, puis <code>right = stack.pop</code>, <code>left = stack.pop</code> et <code>stack.push(case part when \"+\" then left + right … end)</code> ; sinon <code>stack.push(part.to_i)</code>.",
@@ -20118,7 +20221,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Pile e code</h2><p>Chunky prepara i pancake e mette ognuno appena fatto in cima alla pila. Anche quando si mangiano si parte dall'alto: l'ultimo cotto è il primo a sparire. Una <strong>pila</strong> così (<em>stack</em>) è una delle idee più utili della programmazione, e in Ruby ogni array lo è: <code>push</code> mette qualcosa in cima (alla fine), <code>pop</code> toglie quello in cima, e <code>last</code> guarda soltanto cosa c'è in cima:</p>"
+            "html": "<h2>Pile e code</h2><p>Chunky prepara i pancake e mette ognuno appena fatto in cima alla pila. In Ruby ogni array può fare da <strong>pila</strong> (in inglese <em>stack</em>): <code>push</code> mette qualcosa in cima (alla fine dell'array), <code>pop</code> toglie quello in cima, e <code>last</code> guarda soltanto. Sulla pila vanno tre pancake. Quale toglie <code>pop</code>: il pancake 1 o il pancake 3?</p>"
           },
           {
             "t": "c",
@@ -20126,7 +20229,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'ultimo che entra è il primo che esce: in inglese <em>last in, first out</em>, in breve LIFO. Per questo una pila rovescia tutto: metti sulla pila le lettere di una parola una alla volta e poi toglile finché la pila non è vuota (<code>pop</code> su una pila vuota darebbe semplicemente <code>nil</code>):</p>"
+            "html": "<p>Il pancake 3, l'ultimo cotto: l'ultimo che entra è il primo che esce, in inglese <em>last in, first out</em>, LIFO. Per questo una pila rovescia tutto. Metti sulla pila le lettere di una parola una alla volta, poi toglile finché la pila è vuota (<code>pop</code> su una pila vuota dà <code>nil</code>):</p>"
           },
           {
             "t": "c",
@@ -20134,7 +20237,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La pila la conosci da qualsiasi editor: <em>annulla</em>. Prima di ogni modifica il programma mette lo stato vecchio su una pila, e “annulla” toglie di nuovo quello in cima: sempre prima la modifica più recente:</p>"
+            "html": "<p>Ogni editor ha una pila: <em>annulla</em>. Prima di ogni modifica il programma mette lo stato precedente su una pila, e \"annulla\" toglie quello in cima, cioè l'ultima modifica:</p>"
           },
           {
             "t": "c",
@@ -20142,7 +20245,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Anche Ruby stesso tiene una pila: lo <strong>stack delle chiamate</strong> (<em>call stack</em>). Quando un metodo ne chiama un altro, la nuova chiamata va in cima; quando ha finito, viene tolta, e Ruby continua da dove era stato interrotto. <code>caller_locations</code> mostra la pila dall'interno, prima la cima:</p>"
+            "html": "<p>Anche Ruby ha una pila tutta sua, la <strong>pila delle chiamate</strong>. Quando un metodo ne chiama un altro, la nuova chiamata va in cima; quando ha finito viene tolta, e Ruby riprende da dove si era fermato. <code>caller_locations</code> mostra la pila dall'interno, partendo dalla cima:</p>"
           },
           {
             "t": "c",
@@ -20150,7 +20253,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>È lo spazio per le chiamate in attesa della lezione {{nr:rekursion}}: una ricorsione senza caso base mette chiamata su chiamata sulla pila finché non trabocca: <code>SystemStackError: stack level too deep</code>. E se un messaggio d'errore sa in quale metodo e in quale riga qualcosa è andato storto (lezione {{nr:fehler}}), è merito anche dello stack delle chiamate.</p><p>Il contrario della pila è la <strong>coda</strong> (<em>queue</em>), come dal panettiere: chi arriva prima viene servito per primo. Il primo che entra è il primo che esce, FIFO (<em>first in, first out</em>). Chi arriva si mette in fondo (<code>push</code>), si serve davanti (<code>shift</code>):</p>"
+            "html": "<p>Una ricorsione senza caso base (lezione {{nr:rekursion}}) mette chiamata su chiamata su questa pila finché trabocca: <code>SystemStackError: stack level too deep</code>.</p><p>Il contrario di una pila è una <strong>coda</strong> (in inglese <em>queue</em>), come al bancone del panettiere: chi arriva prima è servito per primo, in inglese FIFO. Chi arriva si mette in fondo con <code>push</code>, e <code>shift</code> serve chi è in testa:</p>"
           },
           {
             "t": "c",
@@ -20158,7 +20261,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Adesso davanti c'è Kaz, Bo è proprio in fondo. Con una coda ognuno ha il suo turno, anche in cerchio: chi ha già fatto il suo turno si rimette in fondo, <code>queue.push(queue.shift)</code>. Così funziona una conta in cerchio: i primi due si rimettono in fondo, il terzo è fuori, finché non ne resta solo uno:</p>"
+            "html": "<p>Chunky è servito; ora in testa c'è Kaz e in fondo Bo. In cerchio, chi ha avuto il suo turno si rimette in fondo: <code>queue.push(queue.shift)</code>. Così funziona una conta: due si rimettono in fondo, il terzo è fuori, finché ne resta uno solo. Chi vince, secondo te?</p>"
           },
           {
             "t": "c",
@@ -20166,7 +20269,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vince Bo. E ora torniamo alla pila, per un lavoro che fa ogni editor di codice: le parentesi tornano? Per un solo tipo di parentesi basta un contatore: <code>(</code> conta in su, <code>)</code> conta in giù. Non deve mai scendere sotto 0 (si chiuderebbe una parentesi mai aperta), e alla fine deve essere 0:</p>"
+            "html": "<p>Bo. Torniamo alla pila, per un lavoro che fa ogni editor di codice: le parentesi si chiudono bene? Per un solo tipo di parentesi basta un contatore: <code>(</code> conta in su, <code>)</code> conta in giù. Non deve mai scendere sotto 0 e alla fine deve valere 0. Che cosa ti aspetti per l'ultima riga, <code>([)]</code>: <code>true</code> o <code>false</code>?</p>"
           },
           {
             "t": "c",
@@ -20174,17 +20277,39 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'ultimo <code>true</code> è sbagliato: in <code>([)]</code> le parentesi tonde, prese da sole, tornano, ma la <code>]</code> si chiude mentre la <code>(</code> all'interno è ancora aperta. Con tre tipi di parentesi nessun contatore aiuta più, neanche tre contatori. Quello che conta è l'<em>ordine</em>, e una pila se lo ricorda: ogni parentesi aperta va in cima, e ogni parentesi chiusa deve corrispondere a quella in cima.</p><p>La regola pratica: se devi sempre occuparti prima della cosa più <em>recente</em> (annulla, parentesi, chiamate, il tornare indietro nel backtracking della lezione {{nr:backtracking}}), usa una pila: <code>push</code> e <code>pop</code>. Se viene prima la più <em>vecchia</em> (clienti, giocatori, lavori), usa una coda: <code>push</code> e <code>shift</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>balanced?(text)</code>: <code>true</code> quando tutte le parentesi tonde, quadre e graffe del testo tornano come si deve, altrimenti <code>false</code>. Tutto il resto del testo non conta. Metti ogni parentesi aperta su una pila; a ogni parentesi chiusa, in cima ci deve essere la sua compagna: toglila. Alla fine la pila deve essere vuota.</div>"
+            "html": "<p><code>true</code>, ed è sbagliato: la <code>)</code> si chiude mentre la <code>[</code> al suo interno è ancora aperta. Con tre tipi di parentesi i contatori non bastano più, perché conta l'<em>ordine</em>. Una pila se lo ricorda: ogni parentesi aperta va in cima, e ogni parentesi chiusa deve corrispondere a quella in cima.</p><p>La regola pratica: quando viene prima la cosa più <em>recente</em> (annulla, parentesi, chiamate), usa una pila, <code>push</code> e <code>pop</code>. Quando viene prima la più <em>vecchia</em> (clienti, stampe), usa una coda, <code>push</code> e <code>shift</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-pop' target='_blank'>Array#pop</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-caller_locations' target='_blank'>Kernel#caller_locations</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>balanced?(text)</code>: <code>true</code> quando tutte le parentesi tonde, quadre e graffe del testo si chiudono bene, altrimenti <code>false</code>. Lettere, spazi e tutto il resto non contano. Metti ogni parentesi aperta su una pila; a una chiusa, in cima deve esserci la sua compagna, e la togli. Alla fine la pila deve essere vuota.</div>"
           },
           {
             "t": "x",
             "code": "# def balanced?(text)\n#   partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n#   stack = []\n#   ...   # una parentesi aperta: sulla pila\n#   ...   # una chiusa: in cima ci deve essere la sua compagna – toglila\n#   ...   # alla fine: la pila è vuota?\n# end\n\n# balanced?(\"{bacon [and (egg)]}\")\n",
             "hints": [
-              "Percorri i caratteri con <code>text.each_char</code>. <code>\"([{\".include?(ch)</code> riconosce una parentesi aperta, e per una chiusa <code>partner[ch]</code> è la sua compagna (per tutto il resto nil)."
+              "Percorri i caratteri con <code>each_char</code>. Una parentesi aperta va sulla pila. Per una chiusa, <code>partner</code> ti dice quale parentesi aperta deve stare in cima."
             ],
-            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\") && code.include?(\"pop\")",
-            "hint": "Aperta: <code>stack.push(ch)</code>. Chiusa: <code>return false if stack.pop != partner[ch]</code>. Dopo il ciclo: <code>stack.empty?</code>.",
-            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")"
+            "check": "balanced?(\"{bacon [(bacon)]}\") && balanced?(\"\") && balanced?(\"Chunky\") && balanced?(\"{[()()]}()\") && !balanced?(\"([)]\") && !balanced?(\"((\") && !balanced?(\"))\") && !balanced?(\"}{\") && !balanced?(\"(]\") && !balanced?(\"[bacon\") && !balanced?(\"bacon)\") && !balanced?(\"{[(])}\")",
+            "hint": "Aperta (<code>\"([{\".include?(ch)</code>): <code>stack.push(ch)</code>. Chiusa (<code>partner[ch]</code> non è nil): <code>return false if stack.pop != partner[ch]</code>. Dopo il ciclo: <code>stack.empty?</code>.",
+            "solution": "def balanced?(text)\n  partner = { \")\" => \"(\", \"]\" => \"[\", \"}\" => \"{\" }\n  stack = []\n  text.each_char do |ch|\n    if \"([{\".include?(ch)\n      stack.push(ch)\n    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n    end\n  end\n  stack.empty?\nend\n\nbalanced?(\"{bacon [and (egg)]}\")",
+            "feedback": [
+              {
+                "if": "(balanced?(\"([)]\") rescue nil) == true",
+                "say": "<code>balanced?(\"([)]\")</code> dà <code>true</code>, ma la <code>)</code> si chiude mentre la <code>[</code> al suo interno è ancora aperta. Qui contare non basta: metti ogni parentesi aperta sulla pila e confronta ogni chiusa con quella in cima."
+              },
+              {
+                "if": "!!(balanced?(\"((\") rescue nil)",
+                "say": "<code>balanced?(\"((\")</code> dovrebbe dare <code>false</code>: due parentesi si aprono e non si chiudono mai. Dopo il ciclo chiedi se la pila è vuota: <code>stack.empty?</code>."
+              },
+              {
+                "if": "(balanced?(\"\") rescue nil) == true && (balanced?(\"()\") rescue nil) == false",
+                "say": "<code>balanced?(\"()\")</code> dà <code>false</code>. A una parentesi chiusa, togli quella in cima con <code>pop</code> e confrontala con la compagna della chiusa, <code>partner[ch]</code>, non con la chiusa stessa."
+              },
+              {
+                "if": "(balanced?(\"()\") rescue nil) == true && (balanced?(\"(a)\") rescue nil) == false",
+                "say": "<code>balanced?(\"(a)\")</code> dà <code>false</code>, ma lettere e spazi non contano. Tocca la pila solo per una parentesi; per ogni altro carattere <code>partner[ch]</code> è <code>nil</code>."
+              },
+              {
+                "if": "(balanced?(\"()\") rescue false).nil?",
+                "say": "<code>balanced?(\"()\")</code> dà <code>nil</code>. Il metodo finisce con <code>puts</code>? <code>puts</code> mostra la risposta e dà <code>nil</code>. Metti <code>stack.empty?</code> nell'ultima riga del metodo e stampa fuori dal metodo."
+              }
+            ]
           },
           {
             "t": "h",
@@ -20212,7 +20337,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Durchs Labyrinth: Breitensuche</h2><p>Chunky steht am Eingang eines Labyrinths, und irgendwo drinnen liegt ein Streifen Speck 🥓. Welcher Weg ist der kürzeste? Du könntest herumirren und hoffen – oder Ruby suchen lassen, und zwar so geschickt, dass der erste Weg, den es findet, garantiert der kürzeste ist. Dafür wird das Labyrinth zu Daten: ein Array von Strings, ein String pro Zeile. <code>#</code> ist eine Mauer, <code>.</code> ein Weg, <code>S</code> der Start und <code>Z</code> das Ziel, der Speck. <code>labyrinth[zeile][spalte]</code> liest ein Feld – zuerst die Zeile, dann die Spalte, beide ab 0 gezählt:</p>"
+            "html": "<h2>Durchs Labyrinth: Breitensuche</h2><p>Chunky steht am Eingang eines Labyrinths; irgendwo drinnen liegt ein Streifen Speck 🥓. Damit Ruby den kürzesten Weg dorthin findet, wird das Labyrinth zu Daten: ein Array von Strings, einer pro Zeile. <code>#</code> ist eine Mauer, <code>.</code> ein Weg, <code>S</code> der Start und <code>Z</code> das Ziel. <code>labyrinth[zeile][spalte]</code> liest ein Feld, beide ab 0 gezählt:</p>"
           },
           {
             "t": "c",
@@ -20220,7 +20345,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Wo genau ist das <code>S</code>? Jede Zeile ist ein String, und <code>index</code> sagt dir, an welcher Stelle ein Zeichen zum ersten Mal vorkommt – oder <code>nil</code>, wenn es gar nicht vorkommt. Also gehst du mit <code>each_with_index</code> durch die Zeilen; die erste Zeile mit einem <code>index</code> ist die richtige. Die Methode gibt den Ort als Paar <code>[zeile, spalte]</code> zurück, und so ein Paar heisst ab jetzt <strong>Zelle</strong>:</p>"
+            "html": "<p>Wo ist das <code>S</code>? <code>index</code> gibt die Stelle eines Zeichens in einem String, oder <code>nil</code>. <code>finde</code> probiert es Zeile für Zeile und gibt den ersten Fund als Paar <code>[zeile, spalte]</code> zurück. So ein Paar heisst ab jetzt <strong>Zelle</strong>:</p>"
           },
           {
             "t": "c",
@@ -20228,7 +20353,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Von einer Zelle aus kann Chunky nach oben, unten, links oder rechts gehen – nicht schräg und nicht über Mauern. Ein Nachbar zählt nur, wenn er im Labyrinth liegt und keine Mauer ist. Das „im Labyrinth“ braucht in Ruby Sorgfalt: <code>labyrinth[-1]</code> ist kein Fehler, sondern die <em>letzte</em> Zeile, und eine Spalte hinter dem Ende eines Strings ergibt <code>nil</code> – und das ist auch keine Mauer. Prüf also zuerst die Zahlen und schau erst dann aufs Feld. Eine Zelle mit drei Ausgängen:</p>"
+            "html": "<p>Von einer Zelle aus geht Chunky nach oben, unten, links oder rechts, nie durch eine Mauer und nie aus dem Labyrinth hinaus. Prüf also zuerst die Zahlen: <code>labyrinth[-1]</code> ist kein Fehler, sondern die <em>letzte</em> Zeile, und eine Spalte hinter dem Ende ergibt <code>nil</code>, keine Mauer. Hier eine Zelle mit zwei Ausgängen und eine mit drei:</p>"
           },
           {
             "t": "c",
@@ -20236,7 +20361,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jetzt die Suche. Stell dir vor, du wirfst bei <code>S</code> einen Stein in einen Teich: Die Wellen breiten sich Ring um Ring aus. Zuerst alle Zellen einen Schritt entfernt, dann alle zwei Schritte entfernt und so weiter – das ist die <strong>Breitensuche</strong>. Damit es Ring um Ring geht, hält Ruby die Zellen, die noch dran kommen, in einer <strong>Warteschlange</strong>, wie am Frühstücksbuffet: <code>push</code> stellt hinten an, <code>shift</code> nimmt vorne weg. Wer zuerst da war, kommt zuerst dran:</p>"
+            "html": "<p>Jetzt die Suche. Wirf bei <code>S</code> einen Stein in einen Teich: Die Wellen breiten sich Ring um Ring aus, einen Schritt weit, dann zwei und so weiter. Das ist die <strong>Breitensuche</strong>. Die Zellen, die noch drankommen, warten in einer Warteschlange wie in Lektion {{nr:stapel}}. Was geben die beiden <code>shift</code>?</p>"
           },
           {
             "t": "c",
@@ -20244,7 +20369,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Suche braucht nur diese Warteschlange und einen Hash <code>abstand</code>: für jede bisher gefundene Zelle, wie viele Schritte sie von <code>S</code> entfernt ist. Am Anfang ist das nur <code>S</code> selbst, mit 0. Dann immer wieder: die vorderste Zelle aus der Schlange nehmen; jeder Nachbar, der noch nicht in <code>abstand</code> steht, bekommt einen Schritt mehr als diese Zelle und stellt sich hinten an. Der Test <code>abstand.key?(n)</code> sorgt dafür, dass jede Zelle nur einmal besucht wird – sonst liefe Chunky im Kreis. Drück ⏯ und schau zu, wie die Schlange wächst und schrumpft:</p>"
+            "html": "<p><code>\"Chunky\"</code>, dann <code>\"Kaz\"</code>: Wer zuerst kommt, ist zuerst dran. Die Suche braucht diese Schlange und einen Hash <code>abstand</code>: jede bisher gefundene Zelle mit ihren Schritten von <code>S</code>, am Anfang nur <code>S</code> mit 0. Dann immer wieder: die vorderste Zelle nehmen; jeder Nachbar, der noch nicht in <code>abstand</code> steht, bekommt einen Schritt mehr und stellt sich hinten an. <code>abstand.key?(n)</code> sorgt dafür, dass keine Zelle zweimal drankommt. Drück ⏯ und schau der Schlange zu:</p>"
           },
           {
             "t": "c",
@@ -20252,7 +20377,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 Schritte. Warum ist das der kürzeste Weg? Die Schlange bedient die Zellen in der Reihenfolge, in der sie gefunden wurden: alle Zellen von Ring 1 vor jeder von Ring 2, alle von Ring 2 vor Ring 3. Wenn die Welle den Speck zum ersten Mal erreicht, kann es also keinen kürzeren Weg geben – er wäre in einem früheren Ring angekommen. Zeichne die Ringe ins Labyrinth, und du siehst die Wellen. Jede Ziffer ist die Zahl der Schritte, genauer ihre letzte Ziffer: Nach 9 kommt wieder 0:</p>"
+            "html": "<p>15 Schritte, und kein Weg ist kürzer: Die Schlange bedient ganz Ring 1 vor Ring 2, also kam die erste Welle, die den Speck erreicht, auf dem kürzesten Weg. Die Ringe, jeder als letzte Ziffer seiner Schrittzahl (nach 9 kommt 0):</p>"
           },
           {
             "t": "c",
@@ -20260,7 +20385,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zwei Wellen laufen um die Mauern herum und treffen sich oben rechts; den Speck erreicht zuerst die Welle von unten, nach 15 Schritten. Und <code>abstand.size</code> zählt jede Zelle, die die Wellen erreicht haben: 37, alle Felder, die keine Mauer sind – genau so füllt der Farbeimer eines Malprogramms eine Fläche. Und der Weg selbst? Die Ringe zeigen ihn, rückwärts: Der Speck liegt in Ring 15, einer seiner Nachbarn in Ring 14, einer von <em>dessen</em> Nachbarn in Ring 13 … bis hinunter zu 0, dem Start. Geh also vom Ziel aus immer zu einem Nachbarn, der einen Ring näher liegt – <code>find</code> nimmt den ersten –, und dreh die Liste am Ende um:</p>"
+            "html": "<p>Zwei Wellen treffen sich oben rechts; den Speck erreicht die Welle von unten. <code>abstand.size</code> zählt die 37 Felder, die die Wellen erreicht haben. Der Weg selbst steckt rückwärts in den Ringen: vom Ziel in Ring 15 zu einem Nachbarn in Ring 14, dann 13, bis hinunter zu 0. <code>find</code> nimmt diesen Nachbarn; am Ende wird die Liste umgedreht:</p>"
           },
           {
             "t": "c",
@@ -20268,7 +20393,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das ist Chunkys Weg: 16 Zellen von <code>S</code> bis <code>Z</code>, 15 Schritte. (Viele Programme führen dafür stattdessen einen zweiten Hash, <code>kam_von[n] = zelle</code> – eine Brotkrumenspur von jeder Zelle zurück zu der, von der aus sie gefunden wurde. Hier erledigen die Ringe dieselbe Arbeit.) Jetzt einzeichnen. Vorsicht mit der Kopie: <code>labyrinth.dup</code> würde nur das Array kopieren, und die Strings darin wären dieselben – das hast du in Lektion {{nr:arrays}} an den Pfeilen gesehen. Und <code>bild[z][s] = \"*\"</code> ändert einen String an Ort und Stelle: Es tauscht das Zeichen an Stelle <code>s</code> aus. <code>map(&amp;:dup)</code> kopiert jede einzelne Zeile:</p>"
+            "html": "<p>16 Zellen, 15 Schritte. Jetzt zeichnen wir den Weg ein, in eine Kopie: <code>labyrinth.dup</code> würde nur das Array kopieren, nicht die Strings darin (die Pfeile aus Lektion {{nr:arrays}}), und <code>bild[z][s] = \"*\"</code> ändert einen String an Ort und Stelle. <code>map(&amp;:dup)</code> kopiert jede Zeile:</p>"
           },
           {
             "t": "c",
@@ -20276,7 +20401,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das Labyrinth selbst ist noch sauber – probier <code>puts labyrinth</code>. Die Breitensuche lohnt sich zu merken: eine Warteschlange für das, was noch kommt, ein Hash für das, was schon gesehen ist. Sie findet den kürzesten Weg immer dann, wenn jeder Schritt gleich viel kostet – in Labyrinthen, auf Spielbrettern, durch die Strassen einer Stadt oder unter Freunden von Freunden: Wie viele Handschläge liegen zwischen dir und irgendwem sonst? Kosten Schritte verschieden viel – Schlamm, ein Hügel –, übernimmt ein Verwandter, der Dijkstra-Algorithmus, der immer die billigste Zelle zuerst bedient.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>schritte_zum_speck(labyrinth)</code>: die Zahl der Schritte auf dem kürzesten Weg von <code>S</code> nach <code>Z</code> – oder <code>nil</code>, wenn Mauern den Speck abschneiden. <code>finde</code> und <code>freie_nachbarn</code> von oben helfen. Die Prüfung probiert mehrere Labyrinthe, einige davon ohne Aussenmauer.</div>"
+            "html": "<p>Das Labyrinth selbst ist unverändert: Probier <code>puts labyrinth</code>. Die Breitensuche kurz gefasst: eine Warteschlange für das, was noch kommt, ein Hash für das, was schon gesehen ist. Sie findet den kürzesten Weg, wann immer jeder Schritt gleich viel kostet.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>schritte_zum_speck(labyrinth)</code>: die Zahl der Schritte auf dem kürzesten Weg von <code>S</code> nach <code>Z</code>, oder <code>nil</code>, wenn Mauern den Speck abschneiden. <code>finde</code> und <code>freie_nachbarn</code> von oben helfen. Die Prüfung probiert mehrere Labyrinthe, einige ohne Aussenmauer.</div>"
           },
           {
             "t": "x",
@@ -20286,7 +20411,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "schritte_zum_speck(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#Z# ###...##.# #...#....# ##########]) == 15 && schritte_zum_speck(%w[SZ]) == 1 && schritte_zum_speck(%w[S.Z]) == 2 && schritte_zum_speck(%w[S... .... ...Z]) == 5 && schritte_zum_speck(%w[S.... .###. .#Z#. .#.#. .....]) == 8 && schritte_zum_speck(%w[S#Z]).nil? && schritte_zum_speck(%w[S.#.Z]).nil? && schritte_zum_speck(%w[S.#. ..#. ###. ...Z]).nil?",
             "hint": "<code>def schritte_zum_speck(labyrinth)</code>, darin <code>start = finde(labyrinth, \"S\")</code>, <code>abstand = { start =&gt; 0 }</code>, <code>schlange = [start]</code> und die Schleife <code>until schlange.empty?</code> von oben; am Ende <code>abstand[finde(labyrinth, \"Z\")]</code> – das ist ganz von selbst <code>nil</code>, wenn <code>Z</code> nie erreicht wurde.",
-            "solution": "def schritte_zum_speck(labyrinth)\n  start = finde(labyrinth, \"S\")\n  abstand = { start => 0 }\n  schlange = [start]\n  until schlange.empty?\n    zelle = schlange.shift\n    freie_nachbarn(labyrinth, zelle).each do |n|\n      next if abstand.key?(n)\n      abstand[n] = abstand[zelle] + 1\n      schlange.push(n)\n    end\n  end\n  abstand[finde(labyrinth, \"Z\")]\nend\n\np schritte_zum_speck(labyrinth)\nschritte_zum_speck([\"S.#.Z\"])"
+            "solution": "def schritte_zum_speck(labyrinth)\n  start = finde(labyrinth, \"S\")\n  abstand = { start => 0 }\n  schlange = [start]\n  until schlange.empty?\n    zelle = schlange.shift\n    freie_nachbarn(labyrinth, zelle).each do |n|\n      next if abstand.key?(n)\n      abstand[n] = abstand[zelle] + 1\n      schlange.push(n)\n    end\n  end\n  abstand[finde(labyrinth, \"Z\")]\nend\n\np schritte_zum_speck(labyrinth)\nschritte_zum_speck([\"S.#.Z\"])",
+            "feedback": [
+              {
+                "if": "(schritte_zum_speck(%w[S.Z]) rescue :raised).nil?",
+                "say": "<code>schritte_zum_speck([\"S.Z\"])</code> gibt <code>nil</code>, obwohl <code>Z</code> zwei Schritte entfernt ist. Eine Methode gibt den Wert ihrer letzten Zeile zurück, und eine <code>until</code>-Schleife gibt <code>nil</code>, ebenso <code>puts</code>. Frag nach der Schleife in der letzten Zeile <code>abstand</code> nach der Zelle von <code>Z</code>, und gib erst ausserhalb der Methode etwas aus."
+              },
+              {
+                "if": "(schritte_zum_speck(%w[S.Z]) rescue nil) == 3",
+                "say": "<code>schritte_zum_speck([\"S.Z\"])</code> gibt 3, aber der Weg hat 2 Schritte: 3 ist die Zahl der Zellen darauf, <code>S</code> mitgezählt. Die Schritte stehen in <code>abstand</code> bei der Zelle von <code>Z</code>."
+              },
+              {
+                "if": "(schritte_zum_speck(%w[S.Z]) rescue nil) == 2 && ->(r) { r.is_a?(Integer) && r > 8 }.((schritte_zum_speck(%w[S.... .###. .#Z#. .#.#. .....]) rescue nil))",
+                "say": "In einem Labyrinth mit zwei Wegen um eine Mauer kommt die Zahl zu gross heraus. Nimmt die Schleife die nächste Zelle mit <code>pop</code>? Dann geht die Suche in die Tiefe wie ein Stapel, nicht Ring um Ring. <code>shift</code> nimmt die älteste Zelle, vorne."
+              },
+              {
+                "if": "(schritte_zum_speck(%w[S.Z]) rescue nil) == 2 && !(schritte_zum_speck(%w[S#Z]) rescue :raised).nil?",
+                "say": "In <code>[\"S#Z\"]</code> schneidet eine Mauer den Speck ab, also sollte <code>schritte_zum_speck</code> <code>nil</code> geben. <code>abstand</code> weiss nichts von einer Zelle, die die Wellen nie erreicht haben: <code>abstand[...]</code> ist dafür ganz von selbst <code>nil</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -20311,7 +20454,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Through the maze: breadth-first search</h2><p>Chunky is standing at the entrance of a maze, and somewhere inside lies a strip of bacon 🥓. Which way is the shortest? You could wander about and hope – or let Ruby search, so cleverly that the first way it finds is guaranteed to be the shortest. For that the maze becomes data: an array of strings, one string per row. <code>#</code> is a wall, <code>.</code> a path, <code>S</code> the start and <code>G</code> the goal, the bacon. <code>maze[row][col]</code> reads one square – the row first, then the column, both counted from 0:</p>"
+            "html": "<h2>Through the maze: breadth-first search</h2><p>Chunky stands at the entrance of a maze; somewhere inside lies a strip of bacon 🥓. To let Ruby find the shortest way there, the maze becomes data: an array of strings, one per row. <code>#</code> is a wall, <code>.</code> a path, <code>S</code> the start and <code>G</code> the goal. <code>maze[row][col]</code> reads one square, both counted from 0:</p>"
           },
           {
             "t": "c",
@@ -20319,7 +20462,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Where exactly is the <code>S</code>? Every row is a string, and <code>index</code> tells you at which position a character first turns up – or <code>nil</code> if it isn't there at all. So walk through the rows with <code>each_with_index</code>; the first row with an <code>index</code> is the one. The method returns the place as a pair <code>[row, col]</code>, and from now on such a pair is called a <strong>cell</strong>:</p>"
+            "html": "<p>Where is the <code>S</code>? <code>index</code> gives the position of a character in a string, or <code>nil</code>. <code>locate</code> tries it row by row and returns the first find as a pair <code>[row, col]</code>, from now on called a <strong>cell</strong>:</p>"
           },
           {
             "t": "c",
@@ -20327,7 +20470,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>From a cell Chunky can step up, down, left or right – no diagonals, no climbing over walls. A neighbour counts only if it lies inside the maze and is not a wall. The “inside” needs care in Ruby: <code>maze[-1]</code> is no error but the <em>last</em> row, and a column past the end of a string gives <code>nil</code> – which is no wall either. So test the numbers first, and only then look at the square. A cell with three ways out:</p>"
+            "html": "<p>From a cell Chunky steps up, down, left or right, never through a wall and never out of the maze. So test the numbers first: <code>maze[-1]</code> is no error but the <em>last</em> row, and a column past the end gives <code>nil</code>, which is no wall. Here is a cell with two ways out and one with three:</p>"
           },
           {
             "t": "c",
@@ -20335,7 +20478,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Now the search. Imagine dropping a stone into a pond at <code>S</code>: the ripples spread ring by ring. First every cell one step away, then every cell two steps away, and so on – that is <strong>breadth-first search</strong>. To go ring by ring, Ruby keeps the cells still to be visited in a <strong>queue</strong>, like the one at the breakfast buffet: <code>push</code> adds at the back, <code>shift</code> takes from the front. Whoever came first is served first:</p>"
+            "html": "<p>Now the search. Drop a stone into a pond at <code>S</code>: the ripples spread ring by ring, one step away, then two, and so on. That is <strong>breadth-first search</strong>. The cells still to visit wait in a queue, the stack's counterpart from lesson {{nr:stapel}}. What do the two <code>shift</code>s give?</p>"
           },
           {
             "t": "c",
@@ -20343,7 +20486,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The search needs just that queue and a hash <code>dist</code>: for every cell found so far, how many steps it lies from <code>S</code>. At the start that is only <code>S</code> itself, with 0. Then, over and over: take the front cell out of the queue; every neighbour that is not in <code>dist</code> yet gets one step more than this cell and joins the back of the queue. The <code>dist.key?(n)</code> test makes sure every cell is visited only once – otherwise Chunky would run in circles. Press ⏯ and watch the queue grow and shrink:</p>"
+            "html": "<p><code>\"Chunky\"</code>, then <code>\"Kaz\"</code>: first come, first served. The search needs that queue and a hash <code>dist</code>: every cell found so far, with its steps from <code>S</code>; at first only <code>S</code>, with 0. Then, over and over: take the front cell; each neighbour not yet in <code>dist</code> gets one step more and joins the back. <code>dist.key?(n)</code> keeps a cell from being visited twice. Press ⏯ and watch the queue:</p>"
           },
           {
             "t": "c",
@@ -20351,7 +20494,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 steps. Why is that the shortest way? The queue serves the cells in the order they were found: all cells of ring 1 before any of ring 2, all of ring 2 before ring 3. So when the wave first reaches the bacon, there can be no shorter way – it would have arrived in an earlier ring. Draw the rings into the maze and you can see the waves. Each digit is the number of steps, or rather its last digit: after 9 comes 0 again:</p>"
+            "html": "<p>15 steps, and no way is shorter: the queue serves all of ring 1 before ring 2, so the first wave to reach the bacon came the shortest way. The rings, each as the last digit of its step count (after 9 comes 0):</p>"
           },
           {
             "t": "c",
@@ -20359,7 +20502,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Two waves run round the walls and meet in the top right corner; the bacon is reached first from below, after 15 steps. And <code>dist.size</code> counts every cell the waves reached: 37, all squares that aren't walls – the paint bucket of a drawing program fills an area just like that. And the way itself? The rings show it, backwards: the bacon lies in ring 15, one of its neighbours in ring 14, one of <em>its</em> neighbours in ring 13 … down to 0, the start. So from the goal, always step to a neighbour one ring closer – <code>find</code> picks the first one – and turn the list round at the end:</p>"
+            "html": "<p>Two waves meet in the top right corner; the bacon is reached from below. <code>dist.size</code> counts the 37 squares the waves reached. The way itself lies in the rings, backwards: from the goal in ring 15 to a neighbour in ring 14, then 13, down to 0. <code>find</code> picks that neighbour; at the end the list is turned round:</p>"
           },
           {
             "t": "c",
@@ -20367,7 +20510,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That is Chunky's way: 16 cells from <code>S</code> to <code>G</code>, 15 steps. (Many programs keep a second hash for it instead, <code>came_from[n] = cell</code> – a trail of crumbs from every cell back to the one it was found from. Here the rings do the same job.) Now draw it in. Careful with the copy: <code>maze.dup</code> would copy only the array, and the strings in it would be the very same ones – you saw it with the arrows in lesson {{nr:arrays}}. And <code>picture[r][c] = \"*\"</code> changes a string in place: it swaps the character at position <code>c</code>. <code>map(&amp;:dup)</code> copies every single row:</p>"
+            "html": "<p>16 cells, 15 steps. Now draw the way in, on a copy: <code>maze.dup</code> would copy only the array, not the strings in it (the arrows of lesson {{nr:arrays}}), and <code>picture[r][c] = \"*\"</code> changes a string in place. <code>map(&amp;:dup)</code> copies every row:</p>"
           },
           {
             "t": "c",
@@ -20375,7 +20518,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The maze itself is still clean – try <code>puts maze</code>. Breadth-first search is worth remembering: a queue for what is still to come, a hash for what has been seen. It finds the shortest way whenever every step costs the same – in mazes, on game boards, through a city's streets, or among friends of friends: how many handshakes lie between you and anybody else? When steps cost different amounts – mud, a hill – a cousin takes over, Dijkstra's algorithm, which always serves the cheapest cell first.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Task:</strong> Write <code>steps_to_bacon(maze)</code>: the number of steps on the shortest way from <code>S</code> to <code>G</code> – or <code>nil</code> when walls cut the bacon off. <code>locate</code> and <code>open_neighbours</code> from above help. The check tries several mazes, some of them without an outer wall.</div>"
+            "html": "<p>The maze itself is unchanged: try <code>puts maze</code>. Breadth-first search in short: a queue for what is still to come, a hash for what has been seen. It finds the shortest way whenever every step costs the same.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Task:</strong> Write <code>steps_to_bacon(maze)</code>: the number of steps on the shortest way from <code>S</code> to <code>G</code>, or <code>nil</code> when walls cut the bacon off. <code>locate</code> and <code>open_neighbours</code> from above help. The check tries several mazes, some without an outer wall.</div>"
           },
           {
             "t": "x",
@@ -20385,7 +20528,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "steps_to_bacon(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########]) == 15 && steps_to_bacon(%w[SG]) == 1 && steps_to_bacon(%w[S.G]) == 2 && steps_to_bacon(%w[S... .... ...G]) == 5 && steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) == 8 && steps_to_bacon(%w[S#G]).nil? && steps_to_bacon(%w[S.#.G]).nil? && steps_to_bacon(%w[S.#. ..#. ###. ...G]).nil?",
             "hint": "<code>def steps_to_bacon(maze)</code>, inside <code>start = locate(maze, \"S\")</code>, <code>dist = { start =&gt; 0 }</code>, <code>queue = [start]</code> and the <code>until queue.empty?</code> loop from above; at the end <code>dist[locate(maze, \"G\")]</code> – that is <code>nil</code> all by itself when <code>G</code> was never reached.",
-            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])"
+            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])",
+            "feedback": [
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue :raised).nil?",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code> gives <code>nil</code>, though <code>G</code> is two steps away. A method returns the value of its last line, and an <code>until</code> loop gives <code>nil</code>, as does <code>puts</code>. After the loop, ask <code>dist</code> for the cell of <code>G</code> on the last line, and print outside the method."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 3",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code> gives 3, but that way has 2 steps: 3 is the number of cells on it, <code>S</code> included. The steps are what <code>dist</code> holds for the cell of <code>G</code>."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && ->(r) { r.is_a?(Integer) && r > 8 }.((steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) rescue nil))",
+                "say": "In a maze with two ways round a wall the count comes out too long. Does the loop take the next cell with <code>pop</code>? Then the search runs deep, like a stack, not ring by ring. <code>shift</code> takes the oldest cell, from the front."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && !(steps_to_bacon(%w[S#G]) rescue :raised).nil?",
+                "say": "In <code>[\"S#G\"]</code> a wall cuts the bacon off, so <code>steps_to_bacon</code> should give <code>nil</code>. <code>dist</code> knows nothing of a cell the waves never reached: <code>dist[...]</code> for it is <code>nil</code> by itself."
+              }
+            ]
           },
           {
             "t": "h",
@@ -20410,7 +20571,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>迷路を解く：幅優先探索</h2><p>Chunkyが迷路の入り口に立っています。中のどこかに、ベーコン🥓が1枚落ちています。いちばん短い道はどれでしょう？ あてずっぽうに歩き回る手もありますが、Rubyに探させることもできます。それも、最初に見つけた道が必ずいちばん短くなるような、うまいやり方で。そのために、迷路をデータにします。文字列の配列で、1行が1つの文字列です。<code>#</code>は壁、<code>.</code>は通路、<code>S</code>はスタート、<code>G</code>はゴール、つまりベーコンです。<code>maze[row][col]</code>で1マスを読みます。先に行、次に列で、どちらも0から数えます：</p>"
+            "html": "<h2>迷路を解く：幅優先探索</h2><p>Chunkyが迷路の入り口に立っています。中のどこかに、ベーコン🥓が1枚あります。いちばん短い道をRubyに探させるために、まず迷路をデータにします。文字列の配列で、1行が1つの文字列です。<code>#</code>は壁、<code>.</code>は通路、<code>S</code>はスタート、<code>G</code>はゴールです。<code>maze[row][col]</code>で1マスを読みます。行も列も0から数えます：</p>"
           },
           {
             "t": "c",
@@ -20418,7 +20579,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>S</code>はどこにあるのでしょう？ どの行も文字列なので、<code>index</code>を使うと、ある文字が最初に出てくる位置がわかります。どこにもなければ<code>nil</code>です。そこで<code>each_with_index</code>で行を順に見ていき、<code>index</code>が見つかった最初の行が答えです。メソッドは場所を<code>[row, col]</code>という組で返します。これからは、この組を<strong>セル</strong>と呼びます：</p>"
+            "html": "<p><code>S</code>はどこでしょう？<code>index</code>は、文字列の中の文字の位置を返します。なければ<code>nil</code>です。<code>locate</code>はこれを1行ずつ試し、最初に見つけた場所を<code>[row, col]</code>の組で返します。これからは、この組を<strong>セル</strong>と呼びます：</p>"
           },
           {
             "t": "c",
@@ -20426,7 +20587,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chunkyは、あるセルから上・下・左・右に1歩進めます。斜めには行けませんし、壁も越えられません。となりのセルが数に入るのは、迷路の内側にあって、壁でないときだけです。この「内側」には、Rubyでは注意が必要です。<code>maze[-1]</code>はエラーにならず、<em>最後の</em>行になります。文字列の終わりより先の列は<code>nil</code>になり、これも壁ではありません。だから、まず数を調べて、それからマスを見ます。出口が3つあるセルです：</p>"
+            "html": "<p>Chunkyはセルから上下左右に1歩進みます。壁は通りぬけられず、迷路の外にも出られません。だから、まず数を調べます。<code>maze[-1]</code>はエラーではなく<em>最後の</em>行です。文字列の終わりより先の列は<code>nil</code>になり、壁ではありません。出口が2つのセルと、3つのセルです：</p>"
           },
           {
             "t": "c",
@@ -20434,7 +20595,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>いよいよ探索です。<code>S</code>のところで池に石を落としたと想像してください。波紋が1つずつ輪になって広がります。まず1歩先のセルすべて、次に2歩先のセルすべて、という具合です。これが<strong>幅優先探索</strong>です。輪の順に進むために、Rubyはこれから訪ねるセルを<strong>キュー</strong>（待ち行列）に入れておきます。朝食ビュッフェの行列と同じで、<code>push</code>は後ろに並べ、<code>shift</code>は前から取り出します。先に来た人から順番です：</p>"
+            "html": "<p>いよいよ探索です。<code>S</code>の場所で池に石を落としたと思ってください。波紋は輪になって広がります。1歩先、2歩先、というようにです。これが<strong>幅優先探索</strong>です。これから訪ねるセルは、レッスン{{nr:stapel}}のようにキューで待ちます。2回の<code>shift</code>は何を返すでしょう？</p>"
           },
           {
             "t": "c",
@@ -20442,7 +20603,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>探索に必要なのは、このキューと、ハッシュ<code>dist</code>だけです。このハッシュは、これまでに見つけたセルごとに、<code>S</code>から何歩かを覚えます。はじめは<code>S</code>自身だけで、0歩です。あとはくり返しです。キューの先頭のセルを取り出し、まだ<code>dist</code>にないとなりのセルには、このセルより1歩多い数をつけて、キューの後ろに並べます。<code>dist.key?(n)</code>の確認で、どのセルも一度しか訪ねません。そうしないとChunkyはぐるぐる回ってしまいます。⏯を押して、キューがのびたりちぢんだりする様子を見てください：</p>"
+            "html": "<p><code>\"Chunky\"</code>、次に<code>\"Kaz\"</code>です。先に来たものが先です。探索に必要なのは、このキューと、見つかったセルごとに<code>S</code>からの歩数を入れるハッシュ<code>dist</code>です。はじめは<code>S</code>だけで、0歩です。あとはくり返しです。先頭のセルを取り出し、まだ<code>dist</code>にないとなりのセルには1歩多い数を入れて、後ろに並べます。<code>dist.key?(n)</code>のおかげで、同じセルを2回訪ねることはありません。⏯を押して、キューを見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -20450,7 +20611,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15歩です。なぜこれがいちばん短い道なのでしょう？ キューは、見つけた順にセルを取り出します。輪1のセルはすべて輪2より先に、輪2はすべて輪3より先に出てきます。だから、波がはじめてベーコンに届いたとき、それより短い道はありえません。もしあれば、もっと前の輪で届いていたはずだからです。輪を迷路に描きこむと、波が見えます。数字は歩数ですが、最後のけただけです。9の次はまた0になります：</p>"
+            "html": "<p>15歩です。これより短い道はありません。キューは輪1をすべて、輪2より先に呼びます。だから最初にベーコンに届いた波が、いちばん短い道を通ってきたのです。輪を描いてみましょう。どれも歩数の最後の桁です（9の次はまた0）：</p>"
           },
           {
             "t": "c",
@@ -20458,7 +20619,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2つの波が壁をまわりこんで、右上で出会います。ベーコンに先に届くのは下からの波で、15歩です。そして<code>dist.size</code>は、波が届いたセルを全部数えます。37、つまり壁でないマスすべてです。お絵かきソフトのバケツ（塗りつぶし）も、こうやって範囲を塗っています。では、道そのものは？ 輪が教えてくれます。ただし逆向きにです。ベーコンは輪15にあり、そのとなりのどれかが輪14に、<em>その</em>となりのどれかが輪13に……と、スタートの0まで続きます。だからゴールから、いつも1つ内側の輪のとなりへ進みます。<code>find</code>が最初の1つを選んでくれます。最後にリストを逆にします：</p>"
+            "html": "<p>2つの波が右上の角で出会います。ベーコンには下からの波が届きます。<code>dist.size</code>は、波が届いた37マスを数えています。道そのものは、輪の中に逆向きに入っています。輪15のゴールから輪14のとなりへ、次に13へ、0まで下ります。<code>find</code>がそのとなりを選び、最後にリストを逆にします：</p>"
           },
           {
             "t": "c",
@@ -20466,7 +20627,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>これがChunkyの道です。<code>S</code>から<code>G</code>まで16セル、15歩です（多くのプログラムでは、代わりに2つめのハッシュ<code>came_from[n] = cell</code>を使います。どのセルからも、そのセルを見つけたセルへもどるパンくずの道です。ここでは輪が同じ役目をはたします）。では、道を描きこみましょう。コピーには注意が必要です。レッスン{{nr:arrays}}の矢印の図で見たように、配列をコピーしても、中の文字列までは複製されません。<code>maze.dup</code>では配列しかコピーされず、中の文字列は同じもののままなのです。そして<code>picture[r][c] = \"*\"</code>は文字列そのものを書きかえます。位置<code>c</code>の文字を入れかえるのです。<code>map(&amp;:dup)</code>なら、1行ずつすべてコピーします：</p>"
+            "html": "<p>16セル、15歩です。では道を描きこみましょう。ただし、コピーにです。<code>maze.dup</code>では配列しかコピーされず、中の文字列はコピーされません（レッスン{{nr:arrays}}の矢印の図）。そして<code>picture[r][c] = \"*\"</code>は文字列そのものを書きかえます。<code>map(&amp;:dup)</code>なら1行ずつコピーします：</p>"
           },
           {
             "t": "c",
@@ -20474,7 +20635,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>迷路そのものはきれいなままです。<code>puts maze</code>で確かめてみてください。幅優先探索は覚えておく価値があります。これから行くところにはキュー、もう見たところにはハッシュ。どの1歩も同じ重さなら、いつでもいちばん短い道を見つけます。迷路でも、ゲーム盤でも、町の通りでも、友だちの友だちでも使えます（あなたとだれかの間には、何回の握手があるでしょう？）。1歩ごとの重さがちがうとき（ぬかるみや坂道）は、親せきのダイクストラ法が引きつぎます。いちばん安いセルから先に取り出すやり方です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/push.html' target='_blank'>Array#push</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/shift.html' target='_blank'>Array#shift</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Hash/i/key=3f.html' target='_blank'>Hash#key?</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/index.html' target='_blank'>String#index</a></div><div class='task'><strong>課題：</strong><code>steps_to_bacon(maze)</code>を書きましょう。<code>S</code>から<code>G</code>までのいちばん短い道の歩数を返します。壁でベーコンへの道がふさがれていたら<code>nil</code>です。上の<code>locate</code>と<code>open_neighbours</code>が役に立ちます。チェックでは、外側の壁がないものも含めて、いくつもの迷路を試します。</div>"
+            "html": "<p>迷路そのものは変わっていません。<code>puts maze</code>で確かめてみてください。幅優先探索をまとめると、これから行くところにはキュー、もう見たところにはハッシュです。どの1歩も同じ重さなら、いちばん短い道を見つけます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/push.html' target='_blank'>Array#push</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/shift.html' target='_blank'>Array#shift</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Hash/i/key=3f.html' target='_blank'>Hash#key?</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/index.html' target='_blank'>String#index</a></div><div class='task'><strong>課題：</strong><code>steps_to_bacon(maze)</code>を書きましょう。<code>S</code>から<code>G</code>までのいちばん短い道の歩数を返します。壁でベーコンにたどり着けないときは<code>nil</code>を返します。上の<code>locate</code>と<code>open_neighbours</code>が使えます。チェックではいくつかの迷路を試します。外壁のない迷路もあります。</div>"
           },
           {
             "t": "x",
@@ -20484,7 +20645,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "steps_to_bacon(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########]) == 15 && steps_to_bacon(%w[SG]) == 1 && steps_to_bacon(%w[S.G]) == 2 && steps_to_bacon(%w[S... .... ...G]) == 5 && steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) == 8 && steps_to_bacon(%w[S#G]).nil? && steps_to_bacon(%w[S.#.G]).nil? && steps_to_bacon(%w[S.#. ..#. ###. ...G]).nil?",
             "hint": "<code>def steps_to_bacon(maze)</code>、中に<code>start = locate(maze, \"S\")</code>、<code>dist = { start =&gt; 0 }</code>、<code>queue = [start]</code>、それから上の<code>until queue.empty?</code>のループ。最後に<code>dist[locate(maze, \"G\")]</code>。<code>G</code>に一度も届かなければ、これはひとりでに<code>nil</code>になるよ。",
-            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])"
+            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])",
+            "feedback": [
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue :raised).nil?",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code>が<code>nil</code>になってるよ。<code>G</code>は2歩先にあるのにね。メソッドは最後の行の値を返すんだ。<code>until</code>ループも<code>puts</code>も<code>nil</code>を返すよ。ループのあと、最後の行で<code>G</code>のセルを<code>dist</code>に聞こう。表示はメソッドの外でしよう。"
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 3",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code>が3になってるよ。でもこの道は2歩なんだ。3は、<code>S</code>もふくめた道の上のセルの数だよ。歩数は、<code>G</code>のセルについて<code>dist</code>が持っている数だね。"
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && ->(r) { r.is_a?(Integer) && r > 8 }.((steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) rescue nil))",
+                "say": "壁のまわりに道が2つある迷路で、歩数が多すぎるよ。ループで次のセルを<code>pop</code>で取っていないかな？それだと探索はスタックのように奥へ進んで、輪ごとには広がらないんだ。<code>shift</code>なら、いちばん古いセルを先頭から取るよ。"
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && !(steps_to_bacon(%w[S#G]) rescue :raised).nil?",
+                "say": "<code>[\"S#G\"]</code>では壁がベーコンをさえぎっているから、<code>steps_to_bacon</code>は<code>nil</code>を返すはずだよ。波が届かなかったセルを<code>dist</code>は知らないんだ。そのセルの<code>dist[...]</code>は、ひとりでに<code>nil</code>になるよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -20509,7 +20688,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>À travers le labyrinthe : le parcours en largeur</h2><p>Chunky se tient à l’entrée d’un labyrinthe, et quelque part à l’intérieur se trouve une tranche de bacon 🥓. Quel est le chemin le plus court ? Vous pourriez errer au hasard en espérant le trouver – ou laisser Ruby chercher, si astucieusement que le premier chemin trouvé est à coup sûr le plus court. Pour cela, le labyrinthe devient des données : un array de chaînes, une chaîne par ligne. <code>#</code> est un mur, <code>.</code> un passage, <code>S</code> le départ et <code>G</code> l’arrivée, le bacon. <code>maze[row][col]</code> lit une case – d’abord la ligne, puis la colonne, toutes deux comptées à partir de 0 :</p>"
+            "html": "<h2>À travers le labyrinthe : le parcours en largeur</h2><p>Chunky se tient à l’entrée d’un labyrinthe ; quelque part à l’intérieur se trouve une tranche de bacon 🥓. Pour que Ruby trouve le chemin le plus court, le labyrinthe devient des données : un array de chaînes, une par ligne. <code>#</code> est un mur, <code>.</code> un passage, <code>S</code> le départ et <code>G</code> l’arrivée. <code>maze[row][col]</code> lit une case, les deux comptées à partir de 0 :</p>"
           },
           {
             "t": "c",
@@ -20517,7 +20696,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Où se trouve exactement le <code>S</code> ? Chaque ligne est une chaîne, et <code>index</code> vous indique à quelle position un caractère apparaît pour la première fois – ou <code>nil</code> s’il n’y est pas du tout. Parcourez donc les lignes avec <code>each_with_index</code> ; la première ligne qui donne un <code>index</code> est la bonne. La méthode renvoie l’emplacement sous forme de paire <code>[row, col]</code>, et désormais une telle paire s’appelle une <strong>cellule</strong> :</p>"
+            "html": "<p>Où est le <code>S</code> ? <code>index</code> donne la position d’un caractère dans une chaîne, ou <code>nil</code>. <code>locate</code> l’essaie ligne par ligne et renvoie la première trouvaille sous forme de paire <code>[row, col]</code>, que l’on appellera désormais une <strong>cellule</strong> :</p>"
           },
           {
             "t": "c",
@@ -20525,7 +20704,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Depuis une cellule, Chunky peut faire un pas vers le haut, le bas, la gauche ou la droite – pas de diagonales, pas d’escalade par-dessus les murs. Un voisin ne compte que s’il se trouve dans le labyrinthe et n’est pas un mur. Le « dans » demande de l’attention en Ruby : <code>maze[-1]</code> n’est pas une erreur mais la <em>dernière</em> ligne, et une colonne au-delà de la fin d’une chaîne donne <code>nil</code> – qui n’est pas un mur non plus. Testez donc d’abord les nombres, et seulement ensuite regardez la case. Une cellule avec trois issues :</p>"
+            "html": "<p>Depuis une cellule, Chunky va en haut, en bas, à gauche ou à droite, jamais à travers un mur ni hors du labyrinthe. Testez donc d’abord les nombres : <code>maze[-1]</code> n’est pas une erreur mais la <em>dernière</em> ligne, et une colonne au-delà de la fin donne <code>nil</code>, qui n’est pas un mur. Voici une cellule à deux sorties et une à trois :</p>"
           },
           {
             "t": "c",
@@ -20533,7 +20712,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Passons maintenant à la recherche. Imaginez que vous lâchez une pierre dans un étang en <code>S</code> : les ondes s’étendent cercle après cercle. D’abord toutes les cellules à un pas, puis toutes celles à deux pas, et ainsi de suite – c’est le <strong>parcours en largeur</strong> (<em>breadth-first search</em>). Pour avancer cercle par cercle, Ruby garde les cellules encore à visiter dans une <strong>file d’attente</strong>, comme celle du buffet du petit-déjeuner : <code>push</code> ajoute à l’arrière, <code>shift</code> prend à l’avant. Premier arrivé, premier servi :</p>"
+            "html": "<p>Passons à la recherche. Lancez un caillou dans un étang en <code>S</code> : les ondes s’étendent cercle après cercle, à un pas, puis à deux, et ainsi de suite. C’est le <strong>parcours en largeur</strong>. Les cellules encore à visiter attendent dans une file, comme dans la leçon {{nr:stapel}}. Que donnent les deux <code>shift</code> ?</p>"
           },
           {
             "t": "c",
@@ -20541,7 +20720,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La recherche n’a besoin que de cette file et d’un hash <code>dist</code> : pour chaque cellule trouvée jusqu’ici, à combien de pas elle se trouve de <code>S</code>. Au départ, il n’y a que <code>S</code> lui-même, avec 0. Ensuite, encore et encore : sortez la cellule de tête de la file ; chaque voisin qui n’est pas encore dans <code>dist</code> reçoit un pas de plus que cette cellule et se place au bout de la file. Le test <code>dist.key?(n)</code> garantit que chaque cellule n’est visitée qu’une fois – sinon Chunky tournerait en rond. Appuyez sur ⏯ et regardez la file grandir et rétrécir :</p>"
+            "html": "<p><code>\"Chunky\"</code>, puis <code>\"Kaz\"</code> : premier arrivé, premier servi. La recherche a besoin de cette file et d’un hash <code>dist</code> : chaque cellule trouvée, avec son nombre de pas depuis <code>S</code> ; au début, seulement <code>S</code>, avec 0. Puis, encore et encore : prendre la cellule de tête ; chaque voisin pas encore dans <code>dist</code> reçoit un pas de plus et se place au bout. <code>dist.key?(n)</code> évite qu’une cellule soit visitée deux fois. Appuyez sur ⏯ et regardez la file :</p>"
           },
           {
             "t": "c",
@@ -20549,7 +20728,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 pas. Pourquoi est-ce le chemin le plus court ? La file sert les cellules dans l’ordre où elles ont été trouvées : toutes les cellules du cercle 1 avant celles du cercle 2, toutes celles du cercle 2 avant le cercle 3. Quand l’onde atteint le bacon pour la première fois, il ne peut donc pas exister de chemin plus court – il serait arrivé dans un cercle précédent. Dessinez les cercles dans le labyrinthe et vous verrez les ondes. Chaque chiffre est le nombre de pas, ou plutôt son dernier chiffre : après 9 revient 0 :</p>"
+            "html": "<p>15 pas, et aucun chemin n’est plus court : la file sert tout le cercle 1 avant le cercle 2, donc la première onde qui atteint le bacon est venue par le chemin le plus court. Les cercles, chacun avec le dernier chiffre de son nombre de pas (après 9 revient 0) :</p>"
           },
           {
             "t": "c",
@@ -20557,7 +20736,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux ondes contournent les murs et se rejoignent dans le coin en haut à droite ; le bacon est atteint d’abord par le bas, après 15 pas. Et <code>dist.size</code> compte toutes les cellules que les ondes ont atteintes : 37, toutes les cases qui ne sont pas des murs – le pot de peinture d’un logiciel de dessin remplit une zone exactement de cette façon. Et le chemin lui-même ? Les cercles le montrent, à rebours : le bacon est dans le cercle 15, l’un de ses voisins dans le cercle 14, l’un des voisins de <em>celui-ci</em> dans le cercle 13 … jusqu’à 0, le départ. Depuis l’arrivée, faites donc toujours un pas vers un voisin d’un cercle plus proche – <code>find</code> prend le premier – et retournez la liste à la fin :</p>"
+            "html": "<p>Deux ondes se rejoignent dans le coin en haut à droite ; le bacon est atteint par le bas. <code>dist.size</code> compte les 37 cases atteintes par les ondes. Le chemin lui-même se lit à rebours dans les cercles : de l’arrivée, dans le cercle 15, vers un voisin du cercle 14, puis 13, jusqu’à 0. <code>find</code> choisit ce voisin ; à la fin, la liste est retournée :</p>"
           },
           {
             "t": "c",
@@ -20565,7 +20744,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Voilà le chemin de Chunky : 16 cellules de <code>S</code> à <code>G</code>, 15 pas. (Beaucoup de programmes gardent plutôt un second hash pour cela, <code>came_from[n] = cell</code> – une traînée de miettes qui mène de chaque cellule à celle depuis laquelle elle a été trouvée. Ici, les cercles font le même travail.) Dessinons-le maintenant. Attention à la copie : <code>maze.dup</code> ne copierait que l’array, et les chaînes qu’il contient seraient exactement les mêmes – vous l’avez vu avec les flèches dans la leçon {{nr:arrays}}. Et <code>picture[r][c] = \"*\"</code> modifie une chaîne sur place : il remplace le caractère à la position <code>c</code>. <code>map(&amp;:dup)</code> copie chaque ligne une à une :</p>"
+            "html": "<p>16 cellules, 15 pas. Dessinons maintenant le chemin, sur une copie : <code>maze.dup</code> ne copierait que l’array, pas les chaînes qu’il contient (les flèches de la leçon {{nr:arrays}}), et <code>picture[r][c] = \"*\"</code> modifie une chaîne sur place. <code>map(&amp;:dup)</code> copie chaque ligne :</p>"
           },
           {
             "t": "c",
@@ -20573,7 +20752,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le labyrinthe lui-même est resté propre – essayez <code>puts maze</code>. Le parcours en largeur vaut la peine d’être retenu : une file pour ce qui reste à venir, un hash pour ce qui a déjà été vu. Il trouve le chemin le plus court chaque fois que tous les pas coûtent pareil – dans les labyrinthes, sur les plateaux de jeu, à travers les rues d’une ville, ou parmi les amis d’amis : combien de poignées de main vous séparent de n’importe qui d’autre ? Quand les pas coûtent des prix différents – de la boue, une colline –, un cousin prend le relais, l’algorithme de Dijkstra, qui sert toujours en premier la cellule la moins chère.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>steps_to_bacon(maze)</code> : le nombre de pas du chemin le plus court de <code>S</code> à <code>G</code> – ou <code>nil</code> quand des murs coupent l’accès au bacon. <code>locate</code> et <code>open_neighbours</code> vus plus haut vous aident. La vérification essaie plusieurs labyrinthes, dont certains sans mur extérieur.</div>"
+            "html": "<p>Le labyrinthe lui-même n’a pas changé : essayez <code>puts maze</code>. Le parcours en largeur en bref : une file pour ce qui reste à venir, un hash pour ce qui a déjà été vu. Il trouve le chemin le plus court chaque fois que tous les pas coûtent pareil.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>steps_to_bacon(maze)</code> : le nombre de pas du chemin le plus court de <code>S</code> à <code>G</code>, ou <code>nil</code> quand des murs coupent l’accès au bacon. <code>locate</code> et <code>open_neighbours</code> ci-dessus vous aident. La vérification essaie plusieurs labyrinthes, dont certains sans mur extérieur.</div>"
           },
           {
             "t": "x",
@@ -20583,7 +20762,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "steps_to_bacon(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########]) == 15 && steps_to_bacon(%w[SG]) == 1 && steps_to_bacon(%w[S.G]) == 2 && steps_to_bacon(%w[S... .... ...G]) == 5 && steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) == 8 && steps_to_bacon(%w[S#G]).nil? && steps_to_bacon(%w[S.#.G]).nil? && steps_to_bacon(%w[S.#. ..#. ###. ...G]).nil?",
             "hint": "<code>def steps_to_bacon(maze)</code>, à l’intérieur <code>start = locate(maze, \"S\")</code>, <code>dist = { start =&gt; 0 }</code>, <code>queue = [start]</code> et la boucle <code>until queue.empty?</code> vue plus haut ; à la fin <code>dist[locate(maze, \"G\")]</code> – qui vaut <code>nil</code> tout seul quand <code>G</code> n’a jamais été atteint.",
-            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])"
+            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])",
+            "feedback": [
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue :raised).nil?",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code> donne <code>nil</code>, alors que <code>G</code> est à deux pas. Une méthode renvoie la valeur de sa dernière ligne, et une boucle <code>until</code> donne <code>nil</code>, tout comme <code>puts</code>. Après la boucle, demandez à <code>dist</code> la cellule de <code>G</code> sur la dernière ligne, et affichez en dehors de la méthode."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 3",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code> donne 3, mais ce chemin compte 2 pas : 3 est le nombre de cellules du chemin, <code>S</code> compris. Les pas, c’est ce que <code>dist</code> garde pour la cellule de <code>G</code>."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && ->(r) { r.is_a?(Integer) && r > 8 }.((steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) rescue nil))",
+                "say": "Dans un labyrinthe avec deux chemins autour d’un mur, le compte sort trop long. La boucle prend-elle la cellule suivante avec <code>pop</code> ? Alors la recherche s’enfonce comme une pile, au lieu d’avancer cercle par cercle. <code>shift</code> prend la cellule la plus ancienne, en tête."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && !(steps_to_bacon(%w[S#G]) rescue :raised).nil?",
+                "say": "Dans <code>[\"S#G\"]</code>, un mur coupe l’accès au bacon : <code>steps_to_bacon</code> devrait donc donner <code>nil</code>. <code>dist</code> ne sait rien d’une cellule que les ondes n’ont jamais atteinte : <code>dist[...]</code> vaut alors <code>nil</code> de lui-même."
+              }
+            ]
           },
           {
             "t": "h",
@@ -20608,7 +20805,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Attraverso il labirinto: la ricerca in ampiezza</h2><p>Chunky è all'ingresso di un labirinto, e da qualche parte lì dentro c'è una striscia di bacon 🥓. Qual è la strada più corta? Potresti girovagare e sperare, oppure lasciare che Ruby cerchi, in modo così furbo che la prima strada trovata è garantita la più corta. Per farlo il labirinto diventa dati: un array di stringhe, una stringa per riga. <code>#</code> è un muro, <code>.</code> un passaggio, <code>S</code> la partenza e <code>G</code> l'arrivo, il bacon. <code>maze[row][col]</code> legge una casella: prima la riga, poi la colonna, entrambe contate da 0:</p>"
+            "html": "<h2>Attraverso il labirinto: la ricerca in ampiezza</h2><p>Chunky è all'ingresso di un labirinto; da qualche parte lì dentro c'è una striscia di bacon 🥓. Perché Ruby trovi la strada più corta, il labirinto diventa dati: un array di stringhe, una per riga. <code>#</code> è un muro, <code>.</code> un passaggio, <code>S</code> la partenza e <code>G</code> l'arrivo. <code>maze[row][col]</code> legge una casella, entrambe contate da 0:</p>"
           },
           {
             "t": "c",
@@ -20616,7 +20813,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dove si trova esattamente la <code>S</code>? Ogni riga è una stringa, e <code>index</code> ti dice in quale posizione compare per la prima volta un carattere, oppure <code>nil</code> se non c'è affatto. Percorri quindi le righe con <code>each_with_index</code>; la prima riga con un <code>index</code> è quella giusta. Il metodo restituisce il posto come coppia <code>[row, col]</code>, e d'ora in poi una coppia del genere si chiama <strong>cella</strong>:</p>"
+            "html": "<p>Dov'è la <code>S</code>? <code>index</code> dà la posizione di un carattere in una stringa, oppure <code>nil</code>. <code>locate</code> lo usa riga per riga e restituisce il primo posto trovato come coppia <code>[row, col]</code>, che d'ora in poi si chiama <strong>cella</strong>:</p>"
           },
           {
             "t": "c",
@@ -20624,7 +20821,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Da una cella Chunky può fare un passo in su, in giù, a sinistra o a destra: niente diagonali, niente arrampicate sui muri. Un vicino conta solo se sta dentro il labirinto e non è un muro. Il “dentro” richiede attenzione in Ruby: <code>maze[-1]</code> non è un errore ma l'<em>ultima</em> riga, e una colonna oltre la fine di una stringa dà <code>nil</code>, che non è nemmeno un muro. Quindi controlla prima i numeri, e solo dopo guarda la casella. Una cella con tre uscite:</p>"
+            "html": "<p>Da una cella Chunky va su, giù, a sinistra o a destra, mai attraverso un muro né fuori dal labirinto. Quindi controlla prima i numeri: <code>maze[-1]</code> non è un errore ma l'<em>ultima</em> riga, e una colonna oltre la fine dà <code>nil</code>, che non è un muro. Ecco una cella con due uscite e una con tre:</p>"
           },
           {
             "t": "c",
@@ -20632,7 +20829,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ora la ricerca. Immagina di lasciar cadere un sasso in uno stagno in <code>S</code>: le onde si allargano cerchio dopo cerchio. Prima tutte le celle a un passo, poi tutte quelle a due passi, e così via: questa è la <strong>ricerca in ampiezza</strong> (<em>breadth-first search</em>). Per procedere cerchio per cerchio, Ruby tiene le celle ancora da visitare in una <strong>coda</strong>, come quella al buffet della colazione: <code>push</code> aggiunge in fondo, <code>shift</code> prende dal davanti. Chi arriva prima viene servito per primo:</p>"
+            "html": "<p>Ora la ricerca. Getta un sasso in uno stagno in <code>S</code>: le onde si allargano cerchio dopo cerchio, a un passo, poi a due, e così via. Questa è la <strong>ricerca in ampiezza</strong>. Le celle ancora da visitare aspettano in una coda, come nella lezione {{nr:stapel}}. Che cosa danno i due <code>shift</code>?</p>"
           },
           {
             "t": "c",
@@ -20640,7 +20837,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Alla ricerca bastano quella coda e un hash <code>dist</code>: per ogni cella trovata finora, a quanti passi si trova da <code>S</code>. All'inizio c'è solo <code>S</code> stessa, con 0. Poi, di nuovo e di nuovo: togli la prima cella dalla coda; ogni vicino che non è ancora in <code>dist</code> riceve un passo in più di questa cella e si mette in fondo alla coda. Il test <code>dist.key?(n)</code> fa sì che ogni cella venga visitata una sola volta, altrimenti Chunky girerebbe in tondo. Premi ⏯ e guarda la coda crescere e restringersi:</p>"
+            "html": "<p><code>\"Chunky\"</code>, poi <code>\"Kaz\"</code>: chi arriva prima è servito per primo. La ricerca ha bisogno di questa coda e di un hash <code>dist</code>: ogni cella trovata, con i suoi passi da <code>S</code>; all'inizio solo <code>S</code>, con 0. Poi, ancora e ancora: prendi la cella in testa; ogni vicino non ancora in <code>dist</code> riceve un passo in più e si mette in fondo. <code>dist.key?(n)</code> fa sì che nessuna cella venga visitata due volte. Premi ⏯ e guarda la coda:</p>"
           },
           {
             "t": "c",
@@ -20648,7 +20845,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>15 passi. Perché è la strada più corta? La coda serve le celle nell'ordine in cui sono state trovate: tutte le celle del cerchio 1 prima di quelle del cerchio 2, tutte quelle del cerchio 2 prima del cerchio 3. Quindi quando l'onda raggiunge per la prima volta il bacon, non può esserci una strada più corta: sarebbe arrivata in un cerchio precedente. Disegna i cerchi nel labirinto e vedrai le onde. Ogni cifra è il numero di passi, o meglio la sua ultima cifra: dopo il 9 torna lo 0:</p>"
+            "html": "<p>15 passi, e nessuna strada è più corta: la coda serve tutto il cerchio 1 prima del cerchio 2, quindi la prima onda che raggiunge il bacon è arrivata per la strada più corta. I cerchi, ognuno con l'ultima cifra del suo numero di passi (dopo 9 torna 0):</p>"
           },
           {
             "t": "c",
@@ -20656,7 +20853,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due onde girano attorno ai muri e si incontrano nell'angolo in alto a destra; il bacon viene raggiunto prima dal basso, dopo 15 passi. E <code>dist.size</code> conta tutte le celle raggiunte dalle onde: 37, tutte le caselle che non sono muri. Il secchiello di un programma di disegno riempie un'area proprio così. E la strada stessa? La mostrano i cerchi, all'indietro: il bacon sta nel cerchio 15, uno dei suoi vicini nel cerchio 14, uno dei vicini di <em>quest'ultimo</em> nel cerchio 13 … fino a 0, la partenza. Quindi, partendo dall'arrivo, fai sempre un passo verso un vicino di un cerchio più vicino (<code>find</code> prende il primo) e alla fine capovolgi l'elenco:</p>"
+            "html": "<p>Due onde si incontrano nell'angolo in alto a destra; il bacon viene raggiunto da sotto. <code>dist.size</code> conta le 37 caselle raggiunte dalle onde. La strada stessa si legge a ritroso nei cerchi: dall'arrivo, nel cerchio 15, a un vicino del cerchio 14, poi 13, fino a 0. <code>find</code> sceglie quel vicino; alla fine la lista viene rovesciata:</p>"
           },
           {
             "t": "c",
@@ -20664,7 +20861,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ecco la strada di Chunky: 16 celle da <code>S</code> a <code>G</code>, 15 passi. (Molti programmi tengono invece un secondo hash per questo, <code>came_from[n] = cell</code>: una scia di briciole da ogni cella a quella da cui è stata trovata. Qui i cerchi fanno lo stesso lavoro.) Adesso disegniamola. Attenzione alla copia: <code>maze.dup</code> copierebbe solo l'array, e le stringhe al suo interno sarebbero esattamente le stesse; l'hai visto con le frecce nella lezione {{nr:arrays}}. E <code>picture[r][c] = \"*\"</code> modifica una stringa sul posto: sostituisce il carattere in posizione <code>c</code>. <code>map(&amp;:dup)</code> copia ogni singola riga:</p>"
+            "html": "<p>16 celle, 15 passi. Adesso disegniamo la strada, su una copia: <code>maze.dup</code> copierebbe solo l'array, non le stringhe che contiene (le frecce della lezione {{nr:arrays}}), e <code>picture[r][c] = \"*\"</code> modifica una stringa sul posto. <code>map(&amp;:dup)</code> copia ogni riga:</p>"
           },
           {
             "t": "c",
@@ -20672,7 +20869,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il labirinto stesso è ancora pulito: prova <code>puts maze</code>. Vale la pena ricordarsi della ricerca in ampiezza: una coda per ciò che deve ancora venire, un hash per ciò che è già stato visto. Trova la strada più corta ogni volta che tutti i passi costano uguale: nei labirinti, sulle plance dei giochi, per le strade di una città, o tra amici di amici: quante strette di mano ti separano da chiunque altro? Quando i passi costano in modo diverso (fango, una collina), subentra un cugino, l'algoritmo di Dijkstra, che serve sempre per prima la cella più economica.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>steps_to_bacon(maze)</code>: il numero di passi della strada più corta da <code>S</code> a <code>G</code>, oppure <code>nil</code> quando i muri tagliano fuori il bacon. Ti aiutano <code>locate</code> e <code>open_neighbours</code> di sopra. Il controllo prova diversi labirinti, alcuni senza muro esterno.</div>"
+            "html": "<p>Il labirinto stesso non è cambiato: prova <code>puts maze</code>. La ricerca in ampiezza in breve: una coda per ciò che deve ancora venire, un hash per ciò che è già stato visto. Trova la strada più corta ogni volta che tutti i passi costano uguale.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-push' target='_blank'>Array#push</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-shift' target='_blank'>Array#shift</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-i-key-3F' target='_blank'>Hash#key?</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-index' target='_blank'>String#index</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>steps_to_bacon(maze)</code>: il numero di passi della strada più corta da <code>S</code> a <code>G</code>, oppure <code>nil</code> quando i muri tagliano fuori il bacon. <code>locate</code> e <code>open_neighbours</code> qui sopra ti aiutano. La verifica prova diversi labirinti, alcuni senza muro esterno.</div>"
           },
           {
             "t": "x",
@@ -20682,7 +20879,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "steps_to_bacon(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########]) == 15 && steps_to_bacon(%w[SG]) == 1 && steps_to_bacon(%w[S.G]) == 2 && steps_to_bacon(%w[S... .... ...G]) == 5 && steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) == 8 && steps_to_bacon(%w[S#G]).nil? && steps_to_bacon(%w[S.#.G]).nil? && steps_to_bacon(%w[S.#. ..#. ###. ...G]).nil?",
             "hint": "<code>def steps_to_bacon(maze)</code>, dentro <code>start = locate(maze, \"S\")</code>, <code>dist = { start =&gt; 0 }</code>, <code>queue = [start]</code> e il ciclo <code>until queue.empty?</code> di sopra; alla fine <code>dist[locate(maze, \"G\")]</code>, che è <code>nil</code> da solo quando <code>G</code> non è mai stata raggiunta.",
-            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])"
+            "solution": "def steps_to_bacon(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  dist[locate(maze, \"G\")]\nend\n\np steps_to_bacon(maze)\nsteps_to_bacon([\"S.#.G\"])",
+            "feedback": [
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue :raised).nil?",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code> dà <code>nil</code>, anche se <code>G</code> è a due passi. Un metodo restituisce il valore della sua ultima riga, e un ciclo <code>until</code> dà <code>nil</code>, come anche <code>puts</code>. Dopo il ciclo, nell'ultima riga chiedi a <code>dist</code> la cella di <code>G</code>, e stampa fuori dal metodo."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 3",
+                "say": "<code>steps_to_bacon([\"S.G\"])</code> dà 3, ma quella strada ha 2 passi: 3 è il numero di celle sulla strada, <code>S</code> compresa. I passi sono quello che <code>dist</code> tiene per la cella di <code>G</code>."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && ->(r) { r.is_a?(Integer) && r > 8 }.((steps_to_bacon(%w[S.... .###. .#G#. .#.#. .....]) rescue nil))",
+                "say": "In un labirinto con due strade attorno a un muro il conto viene troppo lungo. Il ciclo prende la cella successiva con <code>pop</code>? Allora la ricerca va in profondità, come una pila, invece di procedere cerchio per cerchio. <code>shift</code> prende la cella più vecchia, in testa."
+              },
+              {
+                "if": "(steps_to_bacon(%w[S.G]) rescue nil) == 2 && !(steps_to_bacon(%w[S#G]) rescue :raised).nil?",
+                "say": "In <code>[\"S#G\"]</code> un muro taglia fuori il bacon, quindi <code>steps_to_bacon</code> dovrebbe dare <code>nil</code>. <code>dist</code> non sa nulla di una cella che le onde non hanno mai raggiunto: <code>dist[...]</code> per quella cella è <code>nil</code> da solo."
+              }
+            ]
           },
           {
             "t": "h",
@@ -20710,7 +20925,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Wie ähnlich sind zwei Wörter?</h2><p>Vertipp dich in einem Namen, und Ruby beschwert sich nicht nur: Unter der Fehlermeldung schlägt es vor, was du vermutlich gemeint hast – Lektion {{nr:fehler}} hat es gezeigt. Probier es noch einmal aus, die Zelle unten geht absichtlich schief:</p>"
+            "html": "<h2>Wie ähnlich sind zwei Wörter?</h2><p>Vertipp dich in einem Namen, und Ruby schlägt unter der Fehlermeldung vor, was du vermutlich gemeint hast (Lektion {{nr:fehler}}). Diese Zelle geht absichtlich schief:</p>"
           },
           {
             "t": "c",
@@ -20719,7 +20934,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ein <code>NameError</code>, und darunter: „Meintest du <code>fruehstueck</code>?“ Ruby hat <code>fruehstuck</code> mit jedem Namen verglichen, den es kennt, und den <em>ähnlichsten</em> genommen. Aber was heisst „ähnlich“ für einen Computer? Er braucht eine Zahl: Wie weit liegen zwei Wörter auseinander? Das einfachste Mass taugt für gleich lange Wörter – zähl die Stellen, an denen sie sich unterscheiden. Das ist der <strong>Hamming-Abstand</strong>. <code>zip</code> legt die Buchstaben beider Wörter paarweise nebeneinander, und <code>count</code> zählt die Paare, die nicht zusammenpassen:</p>"
+            "html": "<p>Ein <code>NameError</code>, darunter: „Meintest du <code>fruehstueck</code>?“ Ruby hat <code>fruehstuck</code> mit jedem Namen verglichen, den es kennt, und den ähnlichsten genommen. Ähnlichkeit muss also eine Zahl sein. Bei gleich langen Wörtern zählst du die Stellen, an denen sie sich unterscheiden: der <strong>Hamming-Abstand</strong>. <code>zip</code> bildet Buchstabenpaare, <code>count</code> zählt die ungleichen:</p>"
           },
           {
             "t": "c",
@@ -20727,7 +20942,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hamming hat allerdings eine Schwäche. Lass vorne einen einzigen Buchstaben weg, und jeder Buchstabe danach rutscht eine Stelle weiter – plötzlich passt <em>nichts</em> mehr. (Wo ein Wort zu Ende ist, paart <code>zip</code> den Buchstaben mit <code>nil</code>.)</p>"
+            "html": "<p><code>\"peck\"</code> ist <code>\"Speck\"</code> ohne sein <code>S</code>. Welchen Hamming-Abstand erwartest du: 1 oder mehr?</p>"
           },
           {
             "t": "c",
@@ -20735,7 +20950,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>5, für einen einzigen fehlenden Buchstaben. Was wir wollen, ist der <strong>Editierabstand</strong>, benannt nach Wladimir Lewenstein (englisch Levenshtein): die wenigsten Änderungen, die ein Wort in das andere verwandeln, wobei eine Änderung einen Buchstaben einfügt, löscht oder ersetzt. Aus <code>\"peck\"</code> wird <code>\"Speck\"</code> mit einem Einfügen, ihr Abstand ist also 1. Und so wird er berechnet – schau die ersten Buchstaben an. Sind sie gleich, kosten sie nichts, und der Abstand ist der vom Rest. Sonst probier alle drei Änderungen, jede kostet 1, und nimm die billigste. Ist ein Wort leer, ist der Abstand einfach die Länge des anderen. Das ist eine Rekursion wie in Lektion {{nr:rekursion}}; <code>a[1..]</code> ist <code>a</code> ohne seinen ersten Buchstaben:</p>"
+            "html": "<p>5. Nach der Lücke rutscht jeder Buchstabe eine Stelle weiter, und kein Paar passt mehr (das letzte <code>k</code> trifft auf <code>nil</code>). Der <strong>Editierabstand</strong> nach Wladimir Lewenstein (englisch Levenshtein) zählt die wenigsten Änderungen von einem Wort zum anderen: einen Buchstaben einfügen, löschen oder ersetzen. Hier ist das 1. Gleiche erste Buchstaben kosten nichts; sonst probier alle drei Änderungen zu je 1 und nimm die billigste. Eine Rekursion wie in Lektion {{nr:rekursion}}; <code>a[1..]</code> lässt den ersten Buchstaben weg:</p>"
           },
           {
             "t": "c",
@@ -20743,7 +20958,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Richtig – aber langsam. Immer wenn die ersten Buchstaben verschieden sind, ruft sich die Methode dreimal selbst auf, und jeder dieser Aufrufe tut womöglich wieder dasselbe. Die meisten Aufrufe stellen Fragen, die längst beantwortet sind: Für <code>\"Chunky\"</code> und <code>\"Funky\"</code> braucht sie 1387 Aufrufe, um auf 2 zu kommen, und für <code>\"Chunky Speck\"</code> und <code>\"Funky Specht\"</code> wären es über 70 Millionen – viele Sekunden, sogar ausserhalb des Browsers. Das Heilmittel ist das von <code>fast_fib</code> aus Lektion {{nr:rekursion}}: ein Hash als Gedächtnis. Was einmal ausgerechnet ist, wird nachgeschlagen und nie wieder ausgerechnet:</p>"
+            "html": "<p>Richtig, aber langsam. Wo die ersten Buchstaben verschieden sind, ruft sich die Methode dreimal selbst auf, und jeder dieser Aufrufe ebenso. <code>\"Chunky\"</code> und <code>\"Funky\"</code> brauchen 1387 Aufrufe, <code>\"Chunky Speck\"</code> und <code>\"Funky Specht\"</code> über 70 Millionen, fast alles Wiederholungen. Die Abhilfe kennst du von <code>fast_fib</code> aus Lektion {{nr:rekursion}}: ein Hash, der sich jede Antwort merkt:</p>"
           },
           {
             "t": "c",
@@ -20751,7 +20966,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>4 Änderungen – aus <code>C</code> wird <code>F</code>, das <code>h</code> fällt weg, aus <code>k</code> wird <code>h</code>, ein <code>t</code> kommt dazu –, und das Gedächtnis hält nur 144 Antworten statt 70 Millionen Aufrufe. Jetzt dreh die Idee um: Statt von oben zu fragen und unterwegs zu merken, füll zuerst alle kleinen Antworten aus, in einer Reihenfolge, in der alles, was ein Schritt braucht, schon da ist – in einer Tabelle. Zeile <code>i</code>, Spalte <code>j</code> enthält den Abstand zwischen den ersten <code>i</code> Buchstaben von <code>a</code> und den ersten <code>j</code> Buchstaben von <code>b</code>. Zeile 0 zählt 0, 1, 2 … (von nichts zu <code>j</code> Buchstaben braucht es <code>j</code>-mal Einfügen), und jede Zeile beginnt mit ihrer eigenen Nummer. Jede andere Zelle ist die billigste von dreien: die Zelle darüber plus 1, die Zelle links plus 1 oder die Zelle schräg links darüber plus 0 oder 1. Das nennt man <strong>dynamische Programmierung</strong>:</p>"
+            "html": "<p>4 Änderungen, und das Gedächtnis hält nur 144 Antworten. Jetzt dreh die Idee um: Füll zuerst alle kleinen Antworten in eine Tabelle, sodass jede schon vorfindet, was sie braucht. Das heisst <strong>dynamische Programmierung</strong>. Zeile <code>i</code>, Spalte <code>j</code> enthält den Abstand zwischen den ersten <code>i</code> Buchstaben von <code>a</code> und den ersten <code>j</code> Buchstaben von <code>b</code>:</p>"
           },
           {
             "t": "c",
@@ -20759,7 +20974,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Ecke unten rechts ist die Antwort, 2. Gib die Tabelle mit den Buchstaben an den Rändern aus, und du siehst, wie sie entstanden ist – Zeile für Zeile, jede Zelle aus ihren Nachbarn darüber und links:</p>"
+            "html": "<p>Die Ecke unten rechts ist die Antwort: 2. Hier die ganze Tabelle, mit den Buchstaben an den Rändern:</p>"
           },
           {
             "t": "c",
@@ -20767,7 +20982,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Folge der Diagonalen: Wo zwei Buchstaben übereinstimmen (<code>u</code> und <code>u</code>, <code>n</code> und <code>n</code> …), wird die Zahl gratis übernommen. Keine Rekursion, kein Gedächtnis – zwei Schleifen, und jede Zelle wird genau einmal ausgefüllt. Für zwei Wörter mit 100 Buchstaben sind das 10 000 kleine Summen, im Nu erledigt.</p><p>Mit einem Abstand ist „Meintest du?“ eine Zeile: Nimm von allen Wörtern, die du kennst, das, das dem Tippfehler am nächsten ist. <code>min_by</code> aus Lektion {{nr:iteratoren}} macht genau das:</p>"
+            "html": "<p>Zeile 0 zählt hoch: Von nichts zu <code>j</code> Buchstaben braucht es <code>j</code>-mal Einfügen. Jede andere Zahl ist die kleinste von dreien: die darüber plus 1, die links plus 1 oder die schräg links darüber plus 0, wenn die Buchstaben gleich sind, sonst plus 1. Jedes Feld wird einmal ausgefüllt, ohne Rekursion.</p><p>Jetzt ist „Meintest du?“ eine Zeile: <code>min_by</code> aus Lektion {{nr:sortieren}} nimmt das nächstgelegene Wort:</p>"
           },
           {
             "t": "c",
@@ -20775,7 +20990,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Rubys eigenes „Meintest du?“ funktioniert genauso, und du kannst es selbst benutzen: <code>DidYouMean::SpellChecker</code> bekommt das Wörterbuch, und <code>correct</code> gibt die besten Kandidaten als Array zurück. Ein Wort, das von allem weit weg ist, bekommt gar keinen Vorschlag – der Prüfer hat eine Grenze, damit aus <code>\"Xylofon\"</code> nicht <code>\"Toast\"</code> wird. (<code>require \"did_you_mean\"</code> sorgt dafür, dass er geladen ist; auf dieser Seite ist er es schon.)</p>"
+            "html": "<p>Probier oben einen eigenen Tippfehler aus. Rubys eigenes „Meintest du?“ kannst du auch benutzen: <code>DidYouMean::SpellChecker</code> bekommt ein Wörterbuch, und <code>correct</code> gibt die besten Kandidaten zurück. Ein Wort, das von allen weit weg ist, bekommt keinen, damit aus <code>\"Xylofon\"</code> nicht <code>\"Toast\"</code> wird:</p>"
           },
           {
             "t": "c",
@@ -20783,7 +20998,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Der Editierabstand macht aus „ähnlich“ eine Zahl. Rechtschreibprüfungen benutzen ihn, Suchfelder, die Tippfehler verzeihen, und Biologinnen, die Erbgut vergleichen, dessen Buchstaben nur A, C, G und T sind. Und eine Faustregel aus dieser Lektion reicht weit über Wörter hinaus: Mit der Rekursion <em>versteht</em> man ein Problem am leichtesten; ein Gedächtnis oder eine Tabelle macht es <em>schnell</em>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Aufgabe:</strong> Schreib dein eigenes „Meintest du?“: <code>vorschlag(wort, woerter)</code> gibt das Wort aus <code>woerter</code> zurück, das <code>wort</code> am nächsten ist – aber nur, wenn es höchstens 2 Änderungen entfernt ist; sonst <code>nil</code>. <code>vorschlag(\"Spek\", %w[Speck Ei Toast])</code> ist also <code>\"Speck\"</code>, und <code>\"Xylofon\"</code> bekommt <code>nil</code>. <code>levenshtein_memo</code> von oben misst den Abstand.</div>"
+            "html": "<p>Der Editierabstand macht aus „ähnlich“ eine Zahl, für Rechtschreibprüfungen und für Suchfelder, die Tippfehler verzeihen. Die Faustregel reicht über Wörter hinaus: Eine Rekursion beschreibt ein Problem am klarsten; ein Gedächtnis oder eine Tabelle macht es schnell.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Aufgabe:</strong> Schreib dein eigenes „Meintest du?“: <code>vorschlag(wort, woerter)</code> gibt das Wort aus <code>woerter</code> zurück, das <code>wort</code> am nächsten ist – aber nur, wenn es höchstens 2 Änderungen entfernt ist; sonst <code>nil</code>. <code>vorschlag(\"Spek\", %w[Speck Ei Toast])</code> ist also <code>\"Speck\"</code>, und <code>\"Xylofon\"</code> bekommt <code>nil</code>. <code>levenshtein_memo</code> von oben misst den Abstand.</div>"
           },
           {
             "t": "x",
@@ -20793,7 +21008,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "vorschlag(\"Spek\", %w[Speck Ei Toast Kaffee]) == \"Speck\" && vorschlag(\"Tost\", %w[Speck Ei Toast Kaffee]) == \"Toast\" && vorschlag(\"Kaffee\", %w[Speck Ei Toast Kaffee]) == \"Kaffee\" && vorschlag(\"Sepck\", %w[Speck Ei Toast Kaffee]) == \"Speck\" && vorschlag(\"Speckig\", %w[Speck Ei Toast Kaffee]) == \"Speck\" && vorschlag(\"Eis\", %w[Eierbecher Ei]) == \"Ei\" && vorschlag(\"Fichs\", %w[Fisch Fuchs]) == \"Fuchs\" && vorschlag(\"Toastbro\", %w[Speck Ei Toast Kaffee]).nil? && vorschlag(\"Pfannkuchen\", %w[Speck Ei Toast Kaffee]).nil?",
             "hint": "<code>bestes = woerter.min_by { |w| levenshtein_memo(wort, w) }</code>, dann <code>bestes if levenshtein_memo(wort, bestes) &lt;= 2</code> – ein <code>if</code> ohne <code>else</code> ergibt ganz von selbst <code>nil</code>.",
-            "solution": "def vorschlag(wort, woerter)\n  bestes = woerter.min_by { |w| levenshtein_memo(wort, w) }\n  bestes if levenshtein_memo(wort, bestes) <= 2\nend\n\np vorschlag(\"Spek\", %w[Speck Ei Toast])\nvorschlag(\"Xylofon\", %w[Speck Ei Toast])"
+            "solution": "def vorschlag(wort, woerter)\n  bestes = woerter.min_by { |w| levenshtein_memo(wort, w) }\n  bestes if levenshtein_memo(wort, bestes) <= 2\nend\n\np vorschlag(\"Spek\", %w[Speck Ei Toast])\nvorschlag(\"Xylofon\", %w[Speck Ei Toast])",
+            "feedback": [
+              {
+                "if": "(vorschlag(\"Spek\", %w[Speck Ei Toast Kaffee]) rescue nil).is_a?(Integer)",
+                "say": "<code>vorschlag(\"Spek\", …)</code> gibt eine Zahl: den Abstand. Die Aufgabe will das Wort selbst. <code>min_by</code> gibt das Element zurück, dessen Blockwert am kleinsten ist, nicht diesen Wert."
+              },
+              {
+                "if": "(vorschlag(\"Spek\", %w[Speck Ei Toast Kaffee]) rescue nil).is_a?(Array)",
+                "say": "<code>vorschlag(\"Spek\", …)</code> gibt ein Array. Die Aufgabe will ein einziges Wort, das nächstgelegene, oder <code>nil</code>: <code>min_by</code> wählt eines aus."
+              },
+              {
+                "if": "(vorschlag(\"Toastbro\", %w[Speck Ei Toast Kaffee]) rescue nil) == \"Toast\"",
+                "say": "<code>vorschlag(\"Toastbro\", %w[Speck Ei Toast Kaffee])</code> gibt <code>\"Toast\"</code>, aber das ist 3 Änderungen entfernt, und mehr als 2 soll <code>nil</code> geben. Miss den Abstand des gefundenen Worts noch einmal und entscheide."
+              },
+              {
+                "if": "(vorschlag(\"Spek\", %w[Speck Ei Toast Kaffee]) rescue nil) == \"Speck\" && (vorschlag(\"Sepck\", %w[Speck Ei Toast Kaffee]) rescue :raised).nil?",
+                "say": "<code>vorschlag(\"Sepck\", …)</code> gibt <code>nil</code>, obwohl <code>\"Speck\"</code> 2 Änderungen entfernt ist. „Höchstens 2“ schliesst die 2 ein: Vergleich mit <code>&lt;= 2</code>."
+              },
+              {
+                "if": "(vorschlag(\"Spek\", %w[Speck Ei Toast Kaffee]) rescue :raised).nil?",
+                "say": "<code>vorschlag(\"Spek\", …)</code> gibt <code>nil</code>, obwohl <code>\"Speck\"</code> nur 1 Änderung entfernt ist. Gibt die Methode das Wort mit <code>puts</code> aus? <code>puts</code> gibt <code>nil</code>: Das Wort selbst muss der letzte Wert der Methode sein."
+              }
+            ]
           },
           {
             "t": "h",
@@ -20818,7 +21055,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>How similar are two words?</h2><p>Make a typo in a name, and Ruby doesn't just complain: below the error message it suggests what you probably meant – lesson {{nr:fehler}} showed it. Try it once more, the cell below goes wrong on purpose:</p>"
+            "html": "<h2>How similar are two words?</h2><p>Make a typo in a name, and below the error Ruby suggests what you probably meant (lesson {{nr:fehler}}). This cell goes wrong on purpose:</p>"
           },
           {
             "t": "c",
@@ -20827,7 +21064,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A <code>NameError</code>, and below it: “Did you mean <code>breakfast</code>?” Ruby compared <code>breakfst</code> with every name it knows and picked the one that is <em>most similar</em>. But what does “similar” mean for a computer? It needs a number: how far apart are two words? The simplest measure works for words of the same length – count the places where they differ. That is the <strong>Hamming distance</strong>. <code>zip</code> lays the letters of both words side by side in pairs, and <code>count</code> counts the pairs that don't match:</p>"
+            "html": "<p>A <code>NameError</code>, and below it: “Did you mean <code>breakfast</code>?” Ruby compared <code>breakfst</code> with every name it knows and took the most similar one. So similarity has to be a number. For words of the same length, count the places where they differ: the <strong>Hamming distance</strong>. <code>zip</code> pairs up the letters, <code>count</code> counts the unequal pairs:</p>"
           },
           {
             "t": "c",
@@ -20835,7 +21072,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hamming has a weak spot, though. Leave out a single letter at the front, and every letter after it slides one place along – suddenly <em>nothing</em> matches any more. (Where one word has run out, <code>zip</code> pairs the letter with <code>nil</code>.)</p>"
+            "html": "<p><code>\"hunky\"</code> is <code>\"chunky\"</code> without its <code>c</code>. What Hamming distance do you expect: 1, or more?</p>"
           },
           {
             "t": "c",
@@ -20843,7 +21080,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6, for one missing letter. What we want is the <strong>edit distance</strong>, named after Vladimir Levenshtein: the fewest edits that turn one word into the other, where an edit is inserting a letter, deleting one or replacing one. <code>\"hunky\"</code> becomes <code>\"chunky\"</code> with one insert, so their distance is 1. And this is how it is computed – look at the first letters. If they are equal, they cost nothing, and the distance is that of the rest. If not, try all three edits, each costing 1, and take the cheapest. When one word is empty, the distance is simply the length of the other. That is a recursion, as in lesson {{nr:rekursion}}; <code>a[1..]</code> is <code>a</code> without its first letter:</p>"
+            "html": "<p>6. After the gap every letter slides one place along, and no pair matches (the last <code>y</code> meets <code>nil</code>). The <strong>edit distance</strong>, named after Vladimir Levenshtein, counts the fewest edits from one word to the other: inserting, deleting or replacing a letter. Here that is 1. Equal first letters cost nothing; otherwise try all three edits at 1 each and keep the cheapest. A recursion, as in lesson {{nr:rekursion}}; <code>a[1..]</code> drops the first letter:</p>"
           },
           {
             "t": "c",
@@ -20851,7 +21088,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Right – but slow. Whenever the first letters differ, the method calls itself three times, and each of those calls may do the same again. Most of the calls ask questions that were answered long ago: for <code>\"chunky\"</code> and <code>\"funky\"</code> it makes 1387 calls to arrive at 2, and for <code>\"chunky bacon\"</code> and <code>\"funky beacon\"</code> it would be over 40 million – many seconds even outside the browser. The cure is the one <code>fast_fib</code> used in lesson {{nr:rekursion}}: a hash as a memory. Whatever has been worked out once is looked up, never worked out again:</p>"
+            "html": "<p>Right, but slow. Where the first letters differ, the method calls itself three times, and so does each of those calls. <code>\"chunky\"</code> and <code>\"funky\"</code> take 1387 calls, <code>\"chunky bacon\"</code> and <code>\"funky beacon\"</code> over 40 million, nearly all repeats. The cure from <code>fast_fib</code> in lesson {{nr:rekursion}}: a hash that remembers every answer:</p>"
           },
           {
             "t": "c",
@@ -20859,7 +21096,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3 edits – delete the <code>c</code>, turn the <code>h</code> into an <code>f</code>, insert an <code>e</code> – and the memory holds just 142 answers instead of 40 million calls. Now turn the idea round: instead of asking from the top and remembering on the way, fill in all the small answers first, in an order where everything a step needs is already there – in a table. Row <code>i</code>, column <code>j</code> holds the distance between the first <code>i</code> letters of <code>a</code> and the first <code>j</code> letters of <code>b</code>. Row 0 counts 0, 1, 2 … (from nothing to <code>j</code> letters takes <code>j</code> inserts), and every row starts with its own number. Every other cell is the cheapest of three: the cell above plus 1, the cell to the left plus 1, or the cell diagonally above-left plus 0 or 1. That is called <strong>dynamic programming</strong>:</p>"
+            "html": "<p>3 edits, and the memory holds only 142 answers. Now turn the idea round: fill in all the small answers first, in a table, so that each one finds what it needs already there. That is <strong>dynamic programming</strong>. Row <code>i</code>, column <code>j</code> holds the distance between the first <code>i</code> letters of <code>a</code> and the first <code>j</code> letters of <code>b</code>:</p>"
           },
           {
             "t": "c",
@@ -20867,7 +21104,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The bottom-right corner is the answer, 2. Print the table with the letters along the edges, and you can see how it was built – row by row, each cell from its neighbours above and to the left:</p>"
+            "html": "<p>The bottom-right corner is the answer: 2. Here is the whole table, with the letters along its edges:</p>"
           },
           {
             "t": "c",
@@ -20875,7 +21112,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Follow the diagonal: where two letters match (<code>u</code> and <code>u</code>, <code>n</code> and <code>n</code> …) the number is carried over for free. No recursion, no memory – two loops, and every cell is filled exactly once. For two words of 100 letters that is 10 000 little sums, done in a blink.</p><p>With a distance, “Did you mean?” takes one line: of all the words you know, take the one that is closest to the typo. <code>min_by</code> from lesson {{nr:iteratoren}} does exactly that:</p>"
+            "html": "<p>Row 0 counts up: from nothing to <code>j</code> letters takes <code>j</code> inserts. Every other number is the smallest of three: the one above plus 1, the one to the left plus 1, or the one diagonally above-left plus 0 if the letters match, else plus 1. Each square is filled once, without recursion.</p><p>Now “Did you mean?” is one line: <code>min_by</code> from lesson {{nr:sortieren}} picks the closest word:</p>"
           },
           {
             "t": "c",
@@ -20883,7 +21120,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby's own “Did you mean?” works the same way, and you can use it yourself: <code>DidYouMean::SpellChecker</code> gets the dictionary, and <code>correct</code> returns the best candidates as an array. A word that is far from everything gets no suggestion at all – the checker has a limit, so that <code>\"xylophone\"</code> doesn't turn into <code>\"toast\"</code>. (<code>require \"did_you_mean\"</code> makes sure it is loaded; on this page it already is.)</p>"
+            "html": "<p>Try a typo of your own above. Ruby's own “Did you mean?” is yours to use too: <code>DidYouMean::SpellChecker</code> takes a dictionary, and <code>correct</code> returns the best candidates. A word far from all of them gets none, so <code>\"xylophone\"</code> does not become <code>\"toast\"</code>:</p>"
           },
           {
             "t": "c",
@@ -20891,7 +21128,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The edit distance turns “similar” into a number. Spell checkers use it, search boxes that forgive typos, and biologists who compare DNA, whose letters are just A, C, G and T. A rule of thumb from this lesson goes far beyond words: the recursion is the easiest way to <em>understand</em> a problem; a memory or a table makes it <em>fast</em>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Task:</strong> Write your own “Did you mean?”: <code>suggest(word, words)</code> returns the word from <code>words</code> that is closest to <code>word</code> – but only if it is at most 2 edits away; otherwise <code>nil</code>. So <code>suggest(\"bacn\", %w[bacon egg toast])</code> is <code>\"bacon\"</code>, and <code>\"xylophone\"</code> gets <code>nil</code>. <code>levenshtein_memo</code> from above measures the distance.</div>"
+            "html": "<p>The edit distance makes “similar” a number, for spell checkers and for search boxes that forgive typos. The rule of thumb goes beyond words: a recursion states a problem most clearly; a memory or a table makes it fast.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Task:</strong> Write your own “Did you mean?”: <code>suggest(word, words)</code> returns the word from <code>words</code> that is closest to <code>word</code> – but only if it is at most 2 edits away; otherwise <code>nil</code>. So <code>suggest(\"bacn\", %w[bacon egg toast])</code> is <code>\"bacon\"</code>, and <code>\"xylophone\"</code> gets <code>nil</code>. <code>levenshtein_memo</code> from above measures the distance.</div>"
           },
           {
             "t": "x",
@@ -20901,11 +21138,33 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "suggest(\"bacn\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"tost\", %w[bacon egg toast coffee]) == \"toast\" && suggest(\"coffee\", %w[bacon egg toast coffee]) == \"coffee\" && suggest(\"bcaon\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"beacons\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"eggs\", %w[eggplant egg]) == \"egg\" && suggest(\"fax\", %w[box fox]) == \"fox\" && suggest(\"toasters\", %w[bacon egg toast coffee]).nil? && suggest(\"pancakes\", %w[bacon egg toast coffee]).nil?",
             "hint": "<code>best = words.min_by { |w| levenshtein_memo(word, w) }</code>, then <code>best if levenshtein_memo(word, best) &lt;= 2</code> – an <code>if</code> without an <code>else</code> gives <code>nil</code> all by itself.",
-            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])"
+            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])",
+            "feedback": [
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Integer)",
+                "say": "<code>suggest(\"bacn\", …)</code> gives a number: the distance. The task wants the word itself. <code>min_by</code> returns the element whose block value is smallest, not that value."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Array)",
+                "say": "<code>suggest(\"bacn\", …)</code> gives an array. The task wants one word, the closest, or <code>nil</code>: <code>min_by</code> picks one."
+              },
+              {
+                "if": "(suggest(\"toasters\", %w[bacon egg toast coffee]) rescue nil) == \"toast\"",
+                "say": "<code>suggest(\"toasters\", %w[bacon egg toast coffee])</code> gives <code>\"toast\"</code>, but that is 3 edits away, and more than 2 should give <code>nil</code>. Measure the distance of the word you found once more, and decide."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil) == \"bacon\" && (suggest(\"bcaon\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bcaon\", …)</code> gives <code>nil</code>, though <code>\"bacon\"</code> is 2 edits away. “At most 2” includes 2: compare with <code>&lt;= 2</code>."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bacn\", …)</code> gives <code>nil</code>, though <code>\"bacon\"</code> is 1 edit away. Does the method print the word with <code>puts</code>? <code>puts</code> gives <code>nil</code>: the word itself must be the method's last value."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> When you type fast, your fingers swap letters: <code>\"bcaon\"</code>. For Levenshtein that costs 2 – two replacements. Write <code>typo_distance(a, b)</code>, the edit distance in which swapping two neighbouring letters counts as just <em>one</em> edit: <code>typo_distance(\"bcaon\", \"bacon\")</code> is 1. Build the table as above and give each cell a fourth candidate.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> When you type fast, your fingers swap letters: <code>\"bcaon\"</code>. For Levenshtein that costs 2 – two replacements. Write <code>typo_distance(a, b)</code>, the edit distance in which swapping two neighbouring letters counts as only <em>one</em> edit: <code>typo_distance(\"bcaon\", \"bacon\")</code> is 1. Build the table as above and give each cell a fourth candidate.</div>"
           },
           {
             "t": "x",
@@ -20926,7 +21185,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>単語はどれくらい似ている？</h2><p>名前を打ちまちがえると、Rubyは文句を言うだけではありません。エラーメッセージの下に、たぶんこう言いたかったのでは、と提案してくれます。レッスン{{nr:fehler}}で見たとおりです。もう一度試してみましょう。下のセルはわざと失敗します：</p>"
+            "html": "<h2>単語はどれくらい似ている？</h2><p>名前を打ちまちがえると、Rubyはエラーの下に、たぶん書きたかった名前を提案してくれます（レッスン{{nr:fehler}}）。このセルはわざと失敗します：</p>"
           },
           {
             "t": "c",
@@ -20935,7 +21194,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>NameError</code>が出て、その下に「もしかして <code>breakfast</code>？」とあります。Rubyは<code>breakfst</code>を知っている名前すべてと比べて、<em>いちばん似ている</em>ものを選んだのです。でも、コンピューターにとって「似ている」とは何でしょう？ 数が必要です。2つの単語はどれくらい離れているのか。いちばん簡単なはかり方は、同じ長さの単語に使えます。ちがう位置の数を数えるのです。これを<strong>ハミング距離</strong>といいます。<code>zip</code>は両方の単語の文字を2つずつ組にして並べ、<code>count</code>は合わない組を数えます：</p>"
+            "html": "<p><code>NameError</code>の下に「もしかして <code>breakfast</code>？」と出ました。Rubyは<code>breakfst</code>を知っている名前すべてと比べて、いちばん似ているものを選びました。そのためには、似ている度合いを数にする必要があります。同じ長さの2つの単語なら、文字がちがう位置を数えます。これが<strong>ハミング距離</strong>です。<code>zip</code>が文字を組にして、<code>count</code>が合わない組を数えます：</p>"
           },
           {
             "t": "c",
@@ -20943,7 +21202,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>でも、ハミング距離には弱点があります。先頭の文字を1つ抜かすと、そのあとの文字がみんな1つずれて、とたんに<em>何も</em>合わなくなります（片方の単語が終わったところでは、<code>zip</code>はその文字を<code>nil</code>と組にします）。</p>"
+            "html": "<p><code>\"hunky\"</code>は、<code>\"chunky\"</code>から<code>c</code>を取ったものです。ハミング距離はいくつになると思いますか。1でしょうか、それとももっと大きいでしょうか？</p>"
           },
           {
             "t": "c",
@@ -20951,7 +21210,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1文字抜けただけで6です。ほしいのは<strong>編集距離</strong>です。ウラジーミル・レーベンシュタインにちなんで、レーベンシュタイン距離ともいいます。ある単語を別の単語に変えるのに必要な、いちばん少ない編集の回数です。編集とは、1文字を挿入する、削除する、置きかえるのどれかです。<code>\"hunky\"</code>は1文字挿入すると<code>\"chunky\"</code>になるので、距離は1です。計算のしかたはこうです。先頭の文字を見ます。同じならただで、距離は残りの部分の距離です。ちがうなら、3つの編集をすべて試し（どれも1かかります）、いちばん安いものを選びます。片方の単語が空なら、距離はもう片方の長さです。これはレッスン{{nr:rekursion}}のような再帰です。<code>a[1..]</code>は、<code>a</code>から先頭の文字を取ったものです：</p>"
+            "html": "<p>6です。抜けたところから後ろの文字がみんな1つずれて、どの組も合わなくなります（最後の<code>y</code>の相手は<code>nil</code>です）。<strong>編集距離</strong>（ウラジーミル・レーベンシュタインにちなむ名前です）は、一方の単語をもう一方にする最小の編集回数を数えます。編集とは、1文字の挿入・削除・置きかえです。ここでは1です。先頭の文字が同じならただです。ちがうなら、3つの編集をどれも1として全部試し、いちばん安いものを選びます。レッスン{{nr:rekursion}}のような再帰です。<code>a[1..]</code>は先頭の文字を取りのぞきます：</p>"
           },
           {
             "t": "c",
@@ -20959,7 +21218,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>正しいのですが、遅いのです。先頭の文字がちがうたびに、メソッドは自分を3回呼び、その1回1回がまた同じことをするかもしれません。呼び出しのほとんどは、とっくに答えの出た質問をくり返しています。<code>\"chunky\"</code>と<code>\"funky\"</code>では、2という答えにたどり着くまでに1387回呼び出します。<code>\"chunky bacon\"</code>と<code>\"funky beacon\"</code>なら4000万回を超え、ブラウザーの外でも何秒もかかります。治し方は、レッスン{{nr:rekursion}}の<code>fast_fib</code>と同じです。ハッシュを記憶に使うのです。一度計算したことは調べるだけで、二度と計算しません：</p>"
+            "html": "<p>正しいのですが、遅いのです。先頭の文字がちがうたびに、メソッドは自分を3回呼び、その呼び出しもまた同じことをします。<code>\"chunky\"</code>と<code>\"funky\"</code>では1387回、<code>\"chunky bacon\"</code>と<code>\"funky beacon\"</code>では4000万回を超え、そのほとんどがくり返しです。治し方はレッスン{{nr:rekursion}}の<code>fast_fib</code>と同じで、すべての答えを覚えておくハッシュを使います：</p>"
           },
           {
             "t": "c",
@@ -20967,7 +21226,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>編集は3回です。<code>c</code>を削除し、<code>h</code>を<code>f</code>に変え、<code>e</code>を挿入します。記憶に入っている答えは、4000万回の呼び出しの代わりに、たった142個です。では、考え方を逆にしてみましょう。上から質問して、とちゅうで覚えていくのではなく、小さな答えを先に全部うめていきます。1つの計算に必要なものがいつもそろっている順番で、表にうめるのです。<code>i</code>行<code>j</code>列には、<code>a</code>の最初の<code>i</code>文字と、<code>b</code>の最初の<code>j</code>文字の距離が入ります。0行めは0、1、2……です（何もないところから<code>j</code>文字にするには、<code>j</code>回の挿入が必要です）。どの行も、その行の番号から始まります。ほかのセルは、3つのうちいちばん安いものです。上のセルに1をたしたもの、左のセルに1をたしたもの、左上のセルに0か1をたしたもの。これを<strong>動的計画法</strong>といいます：</p>"
+            "html": "<p>編集は3回で、記憶に入っている答えはたった142個です。今度は考え方を逆にしましょう。小さな答えを先に全部、表にうめていきます。どの答えも、必要なものがもうそろっているようにです。これを<strong>動的計画法</strong>といいます。<code>i</code>行<code>j</code>列には、<code>a</code>の最初の<code>i</code>文字と<code>b</code>の最初の<code>j</code>文字の距離が入ります：</p>"
           },
           {
             "t": "c",
@@ -20975,7 +21234,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>右下のすみが答えの2です。表を、まわりに文字をつけて表示すると、どうやってできたかがわかります。1行ずつ、どのセルも上と左のとなりから作られています：</p>"
+            "html": "<p>右下のすみが答えの2です。ふちに文字をつけて、表全体を表示してみましょう：</p>"
           },
           {
             "t": "c",
@@ -20983,7 +21242,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>対角線をたどってみてください。2つの文字が同じところ（<code>u</code>と<code>u</code>、<code>n</code>と<code>n</code>……）では、数がただで引きつがれます。再帰も記憶もいりません。ループが2つで、どのセルもちょうど1回だけうめられます。100文字の単語どうしでも、小さなたし算が10000回で、あっという間です。</p><p>距離があれば、「もしかして？」は1行です。知っている単語の中から、打ちまちがいにいちばん近いものを選べばいいのです。レッスン{{nr:iteratoren}}の<code>min_by</code>が、まさにそれをしてくれます：</p>"
+            "html": "<p>0行めは0、1、2……と増えます。0文字から<code>j</code>文字にするには、<code>j</code>回の挿入がいるからです。ほかの数は、3つのうちいちばん小さいものです。上の数＋1、左の数＋1、左上の数＋（文字が同じなら0、ちがえば1）。どのマスも1回だけうめるので、再帰はいりません。</p><p>これで「もしかして？」は1行です。レッスン{{nr:sortieren}}の<code>min_by</code>が、いちばん近い単語を選びます：</p>"
           },
           {
             "t": "c",
@@ -20991,7 +21250,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby自身の「もしかして？」も同じしくみで、自分で使うこともできます。<code>DidYouMean::SpellChecker</code>に辞書をわたすと、<code>correct</code>がいちばんよい候補を配列で返します。どの単語からも遠い単語には、何も提案しません。チェッカーには限度があって、<code>\"xylophone\"</code>が<code>\"toast\"</code>にならないようになっているのです（<code>require \"did_you_mean\"</code>で読みこまれていることを確かめます。このページではもう読みこまれています）。</p>"
+            "html": "<p>上のセルで、自分の打ちまちがいも試してみてください。Ruby自身の「もしかして？」も使えます。<code>DidYouMean::SpellChecker</code>に辞書をわたすと、<code>correct</code>がいちばんよい候補を返します。どれからも遠い単語には候補が出ないので、<code>\"xylophone\"</code>が<code>\"toast\"</code>になることはありません：</p>"
           },
           {
             "t": "c",
@@ -20999,7 +21258,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>編集距離は、「似ている」を数に変えます。スペルチェッカーも、打ちまちがいを大目に見てくれる検索窓も、DNA（文字はA、C、G、Tだけです）を比べる生物学者も使っています。このレッスンの目安は、単語の話にとどまりません。問題を<em>理解する</em>には再帰がいちばんわかりやすく、<em>速く</em>するには記憶か表を使います。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/zip.html' target='_blank'>Array#zip</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/=5b=5d.html' target='_blank'>String#[]</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/min_by.html' target='_blank'>Enumerable#min_by</a>・<a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a>（英語）</div><div class='task'><strong>課題：</strong>自分の「もしかして？」を書きましょう。<code>suggest(word, words)</code>は、<code>words</code>の中から<code>word</code>にいちばん近い単語を返します。ただし、編集が2回以内のときだけで、そうでなければ<code>nil</code>です。つまり<code>suggest(\"bacn\", %w[bacon egg toast])</code>は<code>\"bacon\"</code>で、<code>\"xylophone\"</code>は<code>nil</code>になります。距離は上の<code>levenshtein_memo</code>ではかれます。</div>"
+            "html": "<p>編集距離は「似ている」を数にします。スペルチェッカーや、打ちまちがいを大目に見てくれる検索窓で使われています。この目安は単語の外でも役立ちます。問題をいちばんはっきり書けるのは再帰で、速くするのは記憶や表です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/zip.html' target='_blank'>Array#zip</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/=5b=5d.html' target='_blank'>String#[]</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/min_by.html' target='_blank'>Enumerable#min_by</a>・<a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a>（英語）</div><div class='task'><strong>課題：</strong>自分の「もしかして？」を書きましょう。<code>suggest(word, words)</code>は、<code>words</code>の中から<code>word</code>にいちばん近い単語を返します。ただし、編集が2回以内のときだけで、そうでなければ<code>nil</code>です。つまり<code>suggest(\"bacn\", %w[bacon egg toast])</code>は<code>\"bacon\"</code>で、<code>\"xylophone\"</code>は<code>nil</code>になります。距離は上の<code>levenshtein_memo</code>ではかれます。</div>"
           },
           {
             "t": "x",
@@ -21009,7 +21268,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "suggest(\"bacn\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"tost\", %w[bacon egg toast coffee]) == \"toast\" && suggest(\"coffee\", %w[bacon egg toast coffee]) == \"coffee\" && suggest(\"bcaon\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"beacons\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"eggs\", %w[eggplant egg]) == \"egg\" && suggest(\"fax\", %w[box fox]) == \"fox\" && suggest(\"toasters\", %w[bacon egg toast coffee]).nil? && suggest(\"pancakes\", %w[bacon egg toast coffee]).nil?",
             "hint": "<code>best = words.min_by { |w| levenshtein_memo(word, w) }</code>、それから<code>best if levenshtein_memo(word, best) &lt;= 2</code>。<code>else</code>のない<code>if</code>は、ひとりでに<code>nil</code>になるよ。",
-            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])"
+            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])",
+            "feedback": [
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Integer)",
+                "say": "<code>suggest(\"bacn\", …)</code>が数を返してるよ。それは距離なんだ。課題がほしいのは単語そのものだよ。<code>min_by</code>は、ブロックの値がいちばん小さい要素を返すんだ。値そのものじゃないよ。"
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Array)",
+                "say": "<code>suggest(\"bacn\", …)</code>が配列を返してるよ。課題がほしいのは、いちばん近い単語1つか<code>nil</code>なんだ。1つ選ぶのは<code>min_by</code>だよ。"
+              },
+              {
+                "if": "(suggest(\"toasters\", %w[bacon egg toast coffee]) rescue nil) == \"toast\"",
+                "say": "<code>suggest(\"toasters\", %w[bacon egg toast coffee])</code>が<code>\"toast\"</code>を返してるよ。でも距離は3で、2より遠いときは<code>nil</code>のはずなんだ。見つけた単語の距離をもう一度はかって、決めよう。"
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil) == \"bacon\" && (suggest(\"bcaon\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bcaon\", …)</code>が<code>nil</code>を返してるよ。<code>\"bacon\"</code>までは編集2回なのにね。「2以下」には2も入るんだ。<code>&lt;= 2</code>で比べよう。"
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bacn\", …)</code>が<code>nil</code>を返してるよ。<code>\"bacon\"</code>までは編集1回なのにね。メソッドの中で、単語を<code>puts</code>で表示していないかな？<code>puts</code>は<code>nil</code>を返すんだ。メソッドの最後の値を、単語そのものにしよう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -21034,7 +21315,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>À quel point deux mots se ressemblent-ils ?</h2><p>Faites une faute de frappe dans un nom, et Ruby ne se contente pas de râler : sous le message d’erreur, il propose ce que vous vouliez probablement dire – la leçon {{nr:fehler}} l’a montré. Essayez encore une fois, la cellule ci-dessous échoue exprès :</p>"
+            "html": "<h2>À quel point deux mots se ressemblent-ils ?</h2><p>Faites une faute de frappe dans un nom : sous l’erreur, Ruby propose ce que vous vouliez sans doute écrire (leçon {{nr:fehler}}). Cette cellule échoue exprès :</p>"
           },
           {
             "t": "c",
@@ -21043,7 +21324,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une <code>NameError</code>, et en dessous : « Did you mean <code>breakfast</code>? » (« Vouliez-vous dire… ? »). Ruby a comparé <code>breakfst</code> avec tous les noms qu’il connaît et a choisi celui qui est <em>le plus ressemblant</em>. Mais que veut dire « ressemblant » pour un ordinateur ? Il lui faut un nombre : à quelle distance deux mots sont-ils l’un de l’autre ? La mesure la plus simple fonctionne pour des mots de même longueur – compter les positions où ils diffèrent. C’est la <strong>distance de Hamming</strong>. <code>zip</code> range les lettres des deux mots côte à côte, par paires, et <code>count</code> compte les paires qui ne correspondent pas :</p>"
+            "html": "<p>Une <code>NameError</code>, et en dessous : « Did you mean <code>breakfast</code>? » (« Vouliez-vous dire… ? ») Ruby a comparé <code>breakfst</code> à tous les noms qu’il connaît et a pris le plus proche. La ressemblance doit donc être un nombre. Pour des mots de même longueur, comptez les positions où ils diffèrent : c’est la <strong>distance de Hamming</strong>. <code>zip</code> forme des paires de lettres, <code>count</code> compte celles qui diffèrent :</p>"
           },
           {
             "t": "c",
@@ -21051,7 +21332,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hamming a pourtant un point faible. Oubliez une seule lettre au début, et toutes les lettres suivantes glissent d’une place – d’un coup, plus <em>rien</em> ne correspond. (Là où un mot est terminé, <code>zip</code> associe la lettre à <code>nil</code>.)</p>"
+            "html": "<p><code>\"hunky\"</code>, c’est <code>\"chunky\"</code> sans son <code>c</code>. Quelle distance de Hamming attendez-vous : 1, ou plus ?</p>"
           },
           {
             "t": "c",
@@ -21059,7 +21340,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6, pour une seule lettre manquante. Ce que nous voulons, c’est la <strong>distance d’édition</strong>, qui porte le nom de Vladimir Levenshtein : le plus petit nombre de modifications qui transforment un mot en l’autre, une modification consistant à insérer une lettre, à en supprimer une ou à en remplacer une. <code>\"hunky\"</code> devient <code>\"chunky\"</code> avec une insertion, leur distance vaut donc 1. Et voici comment on la calcule – regardez les premières lettres. Si elles sont égales, elles ne coûtent rien, et la distance est celle du reste. Sinon, essayez les trois modifications, qui coûtent chacune 1, et prenez la moins chère. Quand l’un des mots est vide, la distance est simplement la longueur de l’autre. C’est une récursion, comme dans la leçon {{nr:rekursion}} ; <code>a[1..]</code> est <code>a</code> sans sa première lettre :</p>"
+            "html": "<p>6. Après le trou, chaque lettre glisse d’un rang et plus aucune paire ne correspond (le dernier <code>y</code> tombe sur <code>nil</code>). La <strong>distance d’édition</strong>, du nom de Vladimir Levenshtein, compte le plus petit nombre de modifications d’un mot à l’autre : insérer, supprimer ou remplacer une lettre. Ici, 1. Des premières lettres égales ne coûtent rien ; sinon, essayez les trois modifications à 1 chacune et gardez la moins chère. C’est une récursion, comme dans la leçon {{nr:rekursion}} ; <code>a[1..]</code> enlève la première lettre :</p>"
           },
           {
             "t": "c",
@@ -21067,7 +21348,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Juste – mais lent. Chaque fois que les premières lettres diffèrent, la méthode s’appelle elle-même trois fois, et chacun de ces appels peut recommencer. La plupart des appels posent des questions auxquelles on a répondu depuis longtemps : pour <code>\"chunky\"</code> et <code>\"funky\"</code>, il faut 1387 appels pour arriver à 2, et pour <code>\"chunky bacon\"</code> et <code>\"funky beacon\"</code>, ce serait plus de 40 millions – de nombreuses secondes, même hors du navigateur. Le remède est celui qu’utilisait <code>fast_fib</code> dans la leçon {{nr:rekursion}} : un hash comme mémoire. Ce qui a été calculé une fois est retrouvé, jamais recalculé :</p>"
+            "html": "<p>Juste, mais lent. Quand les premières lettres diffèrent, la méthode s’appelle trois fois, et chacun de ces appels aussi. <code>\"chunky\"</code> et <code>\"funky\"</code> demandent 1387 appels, <code>\"chunky bacon\"</code> et <code>\"funky beacon\"</code> plus de 40 millions, presque tous répétés. Le remède vient de <code>fast_fib</code> dans la leçon {{nr:rekursion}} : un hash qui retient chaque réponse :</p>"
           },
           {
             "t": "c",
@@ -21075,7 +21356,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3 modifications – supprimer le <code>c</code>, changer le <code>h</code> en <code>f</code>, insérer un <code>e</code> – et la mémoire ne contient que 142 réponses au lieu de 40 millions d’appels. Maintenant, retournons l’idée : au lieu de partir du haut en mémorisant en chemin, remplissez d’abord toutes les petites réponses, dans un ordre où tout ce dont une étape a besoin est déjà là – dans un tableau. La ligne <code>i</code>, colonne <code>j</code> contient la distance entre les <code>i</code> premières lettres de <code>a</code> et les <code>j</code> premières lettres de <code>b</code>. La ligne 0 compte 0, 1, 2 … (passer de rien à <code>j</code> lettres demande <code>j</code> insertions), et chaque ligne commence par son propre numéro. Toute autre case est la moins chère de trois : la case du dessus plus 1, la case de gauche plus 1, ou la case en diagonale en haut à gauche plus 0 ou 1. C’est ce qu’on appelle la <strong>programmation dynamique</strong> :</p>"
+            "html": "<p>3 modifications, et la mémoire ne contient que 142 réponses. Retournez maintenant l’idée : remplissez d’abord toutes les petites réponses dans un tableau, de sorte que chacune trouve déjà ce dont elle a besoin. C’est la <strong>programmation dynamique</strong>. La ligne <code>i</code>, colonne <code>j</code>, contient la distance entre les <code>i</code> premières lettres de <code>a</code> et les <code>j</code> premières lettres de <code>b</code> :</p>"
           },
           {
             "t": "c",
@@ -21083,7 +21364,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le coin en bas à droite est la réponse, 2. Affichez le tableau avec les lettres le long des bords, et vous verrez comment il a été construit – ligne par ligne, chaque case à partir de ses voisines du dessus et de gauche :</p>"
+            "html": "<p>Le coin en bas à droite est la réponse : 2. Voici le tableau entier, avec les lettres sur les bords :</p>"
           },
           {
             "t": "c",
@@ -21091,7 +21372,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Suivez la diagonale : là où deux lettres correspondent (<code>u</code> et <code>u</code>, <code>n</code> et <code>n</code> …), le nombre est reporté gratuitement. Pas de récursion, pas de mémoire – deux boucles, et chaque case est remplie exactement une fois. Pour deux mots de 100 lettres, cela fait 10 000 petites additions, faites en un clin d’œil.</p><p>Avec une distance, « Vouliez-vous dire… ? » tient en une ligne : parmi tous les mots que vous connaissez, prenez celui qui est le plus proche de la faute de frappe. <code>min_by</code>, vu dans la leçon {{nr:iteratoren}}, fait exactement cela :</p>"
+            "html": "<p>La ligne 0 compte 0, 1, 2… : passer de rien à <code>j</code> lettres demande <code>j</code> insertions. Chaque autre nombre est le plus petit de trois : celui du dessus plus 1, celui de gauche plus 1, ou celui en haut à gauche en diagonale plus 0 si les lettres sont égales, sinon plus 1. Chaque case est remplie une seule fois, sans récursion.</p><p>« Did you mean? » tient maintenant en une ligne : <code>min_by</code> de la leçon {{nr:sortieren}} choisit le mot le plus proche :</p>"
           },
           {
             "t": "c",
@@ -21099,7 +21380,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le « Did you mean? » de Ruby fonctionne de la même façon, et vous pouvez l’utiliser vous-même : <code>DidYouMean::SpellChecker</code> reçoit le dictionnaire, et <code>correct</code> renvoie les meilleurs candidats sous forme d’array. Un mot éloigné de tout n’obtient aucune suggestion – le correcteur a une limite, pour que <code>\"xylophone\"</code> ne devienne pas <code>\"toast\"</code>. (<code>require \"did_you_mean\"</code> garantit qu’il est chargé ; sur cette page, il l’est déjà.)</p>"
+            "html": "<p>Essayez plus haut une faute de frappe à vous. Le « Did you mean? » de Ruby est aussi à votre service : <code>DidYouMean::SpellChecker</code> reçoit un dictionnaire, et <code>correct</code> renvoie les meilleurs candidats. Un mot loin de tous n’en obtient aucun, pour que <code>\"xylophone\"</code> ne devienne pas <code>\"toast\"</code> :</p>"
           },
           {
             "t": "c",
@@ -21107,7 +21388,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La distance d’édition transforme « ressemblant » en nombre. Les correcteurs orthographiques s’en servent, les champs de recherche qui pardonnent les fautes de frappe, et les biologistes qui comparent de l’ADN, dont les lettres ne sont que A, C, G et T. Une règle empirique de cette leçon va bien au-delà des mots : la récursion est la façon la plus simple de <em>comprendre</em> un problème ; une mémoire ou un tableau le rend <em>rapide</em>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Exercice :</strong> Écrivez votre propre « Vouliez-vous dire… ? » : <code>suggest(word, words)</code> renvoie le mot de <code>words</code> le plus proche de <code>word</code> – mais seulement s’il est à 2 modifications au plus ; sinon <code>nil</code>. Ainsi, <code>suggest(\"bacn\", %w[bacon egg toast])</code> vaut <code>\"bacon\"</code>, et <code>\"xylophone\"</code> obtient <code>nil</code>. <code>levenshtein_memo</code> vu plus haut mesure la distance.</div>"
+            "html": "<p>La distance d’édition fait de « ressemblant » un nombre, pour les correcteurs orthographiques et pour les champs de recherche qui pardonnent les fautes de frappe. La règle empirique dépasse les mots : une récursion décrit un problème le plus clairement ; une mémoire ou un tableau le rend rapide.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Exercice :</strong> Écrivez votre propre « Vouliez-vous dire… ? » : <code>suggest(word, words)</code> renvoie le mot de <code>words</code> le plus proche de <code>word</code> – mais seulement s’il est à 2 modifications au plus ; sinon <code>nil</code>. Ainsi, <code>suggest(\"bacn\", %w[bacon egg toast])</code> vaut <code>\"bacon\"</code>, et <code>\"xylophone\"</code> obtient <code>nil</code>. <code>levenshtein_memo</code> vu plus haut mesure la distance.</div>"
           },
           {
             "t": "x",
@@ -21117,7 +21398,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "suggest(\"bacn\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"tost\", %w[bacon egg toast coffee]) == \"toast\" && suggest(\"coffee\", %w[bacon egg toast coffee]) == \"coffee\" && suggest(\"bcaon\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"beacons\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"eggs\", %w[eggplant egg]) == \"egg\" && suggest(\"fax\", %w[box fox]) == \"fox\" && suggest(\"toasters\", %w[bacon egg toast coffee]).nil? && suggest(\"pancakes\", %w[bacon egg toast coffee]).nil?",
             "hint": "<code>best = words.min_by { |w| levenshtein_memo(word, w) }</code>, puis <code>best if levenshtein_memo(word, best) &lt;= 2</code> – un <code>if</code> sans <code>else</code> donne <code>nil</code> tout seul.",
-            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])"
+            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])",
+            "feedback": [
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Integer)",
+                "say": "<code>suggest(\"bacn\", …)</code> donne un nombre : la distance. L’exercice demande le mot lui-même. <code>min_by</code> renvoie l’élément dont la valeur du bloc est la plus petite, pas cette valeur."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Array)",
+                "say": "<code>suggest(\"bacn\", …)</code> donne un array. L’exercice demande un seul mot, le plus proche, ou <code>nil</code> : <code>min_by</code> en choisit un."
+              },
+              {
+                "if": "(suggest(\"toasters\", %w[bacon egg toast coffee]) rescue nil) == \"toast\"",
+                "say": "<code>suggest(\"toasters\", %w[bacon egg toast coffee])</code> donne <code>\"toast\"</code>, mais ce mot est à 3 modifications, et au-delà de 2 il faut <code>nil</code>. Mesurez encore une fois la distance du mot trouvé, puis décidez."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil) == \"bacon\" && (suggest(\"bcaon\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bcaon\", …)</code> donne <code>nil</code>, alors que <code>\"bacon\"</code> est à 2 modifications. « Au plus 2 » inclut 2 : comparez avec <code>&lt;= 2</code>."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bacn\", …)</code> donne <code>nil</code>, alors que <code>\"bacon\"</code> n’est qu’à 1 modification. La méthode affiche-t-elle le mot avec <code>puts</code> ? <code>puts</code> donne <code>nil</code> : c’est le mot lui-même qui doit être la dernière valeur de la méthode."
+              }
+            ]
           },
           {
             "t": "h",
@@ -21142,7 +21445,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Quanto si somigliano due parole?</h2><p>Fai un errore di battitura in un nome, e Ruby non si limita a lamentarsi: sotto il messaggio d'errore ti suggerisce che cosa probabilmente intendevi, come ha mostrato la lezione {{nr:fehler}}. Riprova ancora una volta, la cella qui sotto sbaglia apposta:</p>"
+            "html": "<h2>Quanto si somigliano due parole?</h2><p>Sbaglia a scrivere un nome e Ruby, sotto l'errore, ti suggerisce che cosa volevi probabilmente dire (lezione {{nr:fehler}}). Questa cella fallisce apposta:</p>"
           },
           {
             "t": "c",
@@ -21151,7 +21454,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un <code>NameError</code>, e sotto: “Did you mean <code>breakfast</code>?” (“Intendevi…?”). Ruby ha confrontato <code>breakfst</code> con tutti i nomi che conosce e ha scelto quello <em>più simile</em>. Ma che cosa vuol dire “simile” per un computer? Gli serve un numero: quanto sono distanti due parole? La misura più semplice funziona per parole della stessa lunghezza: contare le posizioni in cui sono diverse. È la <strong>distanza di Hamming</strong>. <code>zip</code> mette le lettere delle due parole una accanto all'altra, a coppie, e <code>count</code> conta le coppie che non coincidono:</p>"
+            "html": "<p>Un <code>NameError</code>, e sotto: “Did you mean <code>breakfast</code>?” (“Intendevi…?”). Ruby ha confrontato <code>breakfst</code> con tutti i nomi che conosce e ha preso il più simile. La somiglianza deve quindi essere un numero. Per parole della stessa lunghezza conta le posizioni in cui sono diverse: è la <strong>distanza di Hamming</strong>. <code>zip</code> mette le lettere in coppia, <code>count</code> conta le coppie diverse:</p>"
           },
           {
             "t": "c",
@@ -21159,7 +21462,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Hamming però ha un punto debole. Togli una sola lettera all'inizio, e tutte le lettere successive scivolano di un posto: di colpo non coincide più <em>niente</em>. (Dove una parola è finita, <code>zip</code> abbina la lettera a <code>nil</code>.)</p>"
+            "html": "<p><code>\"hunky\"</code> è <code>\"chunky\"</code> senza la <code>c</code>. Che distanza di Hamming ti aspetti: 1 o di più?</p>"
           },
           {
             "t": "c",
@@ -21167,7 +21470,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>6, per una sola lettera mancante. Quello che vogliamo è la <strong>distanza di edit</strong>, che porta il nome di Vladimir Levenshtein: il numero minimo di modifiche che trasformano una parola nell'altra, dove una modifica è inserire una lettera, cancellarne una o sostituirne una. <code>\"hunky\"</code> diventa <code>\"chunky\"</code> con un inserimento, quindi la loro distanza è 1. Ed ecco come si calcola: guarda le prime lettere. Se sono uguali non costano niente, e la distanza è quella del resto. Altrimenti prova tutte e tre le modifiche, ognuna costa 1, e prendi la più economica. Quando una parola è vuota, la distanza è semplicemente la lunghezza dell'altra. È una ricorsione, come nella lezione {{nr:rekursion}}; <code>a[1..]</code> è <code>a</code> senza la prima lettera:</p>"
+            "html": "<p>6. Dopo il buco ogni lettera scivola di un posto e nessuna coppia combacia più (l'ultima <code>y</code> trova <code>nil</code>). La <strong>distanza di edit</strong>, dal nome di Vladimir Levenshtein, conta il minimo di modifiche da una parola all'altra: inserire, cancellare o sostituire una lettera. Qui è 1. Prime lettere uguali non costano niente; altrimenti prova tutte e tre le modifiche, a 1 ciascuna, e tieni la più economica. È una ricorsione, come nella lezione {{nr:rekursion}}; <code>a[1..]</code> toglie la prima lettera:</p>"
           },
           {
             "t": "c",
@@ -21175,7 +21478,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Giusto, ma lento. Ogni volta che le prime lettere sono diverse, il metodo chiama se stesso tre volte, e ognuna di queste chiamate può fare di nuovo lo stesso. La maggior parte delle chiamate pone domande a cui si è già risposto da tempo: per <code>\"chunky\"</code> e <code>\"funky\"</code> servono 1387 chiamate per arrivare a 2, e per <code>\"chunky bacon\"</code> e <code>\"funky beacon\"</code> sarebbero più di 40 milioni, parecchi secondi anche fuori dal browser. Il rimedio è quello che usava <code>fast_fib</code> nella lezione {{nr:rekursion}}: un hash come memoria. Ciò che è stato calcolato una volta viene ripreso, mai ricalcolato:</p>"
+            "html": "<p>Giusto, ma lento. Quando le prime lettere sono diverse, il metodo chiama sé stesso tre volte, e così ognuna di quelle chiamate. <code>\"chunky\"</code> e <code>\"funky\"</code> richiedono 1387 chiamate, <code>\"chunky bacon\"</code> e <code>\"funky beacon\"</code> più di 40 milioni, quasi tutte ripetizioni. Il rimedio viene da <code>fast_fib</code> nella lezione {{nr:rekursion}}: un hash che ricorda ogni risposta:</p>"
           },
           {
             "t": "c",
@@ -21183,7 +21486,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3 modifiche (cancellare la <code>c</code>, trasformare la <code>h</code> in una <code>f</code>, inserire una <code>e</code>) e la memoria contiene appena 142 risposte invece di 40 milioni di chiamate. Ora capovolgi l'idea: invece di chiedere dall'alto e ricordare lungo la strada, riempi prima tutte le risposte piccole, in un ordine in cui tutto ciò che serve a un passo c'è già: in una tabella. La riga <code>i</code>, colonna <code>j</code> contiene la distanza tra le prime <code>i</code> lettere di <code>a</code> e le prime <code>j</code> lettere di <code>b</code>. La riga 0 conta 0, 1, 2 … (dal nulla a <code>j</code> lettere servono <code>j</code> inserimenti), e ogni riga comincia con il proprio numero. Ogni altra casella è la più economica fra tre: la casella sopra più 1, la casella a sinistra più 1, o la casella in diagonale in alto a sinistra più 0 o 1. Si chiama <strong>programmazione dinamica</strong>:</p>"
+            "html": "<p>3 modifiche, e la memoria contiene appena 142 risposte. Ora capovolgi l'idea: riempi prima tutte le risposte piccole in una tabella, così che ognuna trovi già pronto quello che le serve. È la <strong>programmazione dinamica</strong>. La riga <code>i</code>, colonna <code>j</code>, contiene la distanza tra le prime <code>i</code> lettere di <code>a</code> e le prime <code>j</code> lettere di <code>b</code>:</p>"
           },
           {
             "t": "c",
@@ -21191,7 +21494,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'angolo in basso a destra è la risposta, 2. Stampa la tabella con le lettere lungo i bordi, e vedrai come è stata costruita: riga per riga, ogni casella a partire dalle vicine sopra e a sinistra:</p>"
+            "html": "<p>L'angolo in basso a destra è la risposta: 2. Ecco la tabella intera, con le lettere lungo i bordi:</p>"
           },
           {
             "t": "c",
@@ -21199,7 +21502,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Segui la diagonale: dove due lettere coincidono (<code>u</code> e <code>u</code>, <code>n</code> e <code>n</code> …) il numero viene riportato gratis. Niente ricorsione, niente memoria: due cicli, e ogni casella viene riempita esattamente una volta. Per due parole di 100 lettere sono 10.000 piccole somme, fatte in un batter d'occhio.</p><p>Con una distanza, “Intendevi…?” sta in una riga: fra tutte le parole che conosci, prendi quella più vicina all'errore di battitura. <code>min_by</code> della lezione {{nr:iteratoren}} fa proprio questo:</p>"
+            "html": "<p>La riga 0 conta 0, 1, 2…: dal nulla a <code>j</code> lettere servono <code>j</code> inserimenti. Ogni altro numero è il più piccolo fra tre: quello sopra più 1, quello a sinistra più 1, o quello in diagonale in alto a sinistra più 0 se le lettere sono uguali, altrimenti più 1. Ogni casella si riempie una volta sola, senza ricorsione.</p><p>Ora “Did you mean?” sta in una riga: <code>min_by</code> della lezione {{nr:sortieren}} sceglie la parola più vicina:</p>"
           },
           {
             "t": "c",
@@ -21207,7 +21510,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il “Did you mean?” di Ruby funziona allo stesso modo, e puoi usarlo anche tu: <code>DidYouMean::SpellChecker</code> riceve il dizionario, e <code>correct</code> restituisce i candidati migliori come array. Una parola lontana da tutto non riceve alcun suggerimento: il correttore ha un limite, così <code>\"xylophone\"</code> non diventa <code>\"toast\"</code>. (<code>require \"did_you_mean\"</code> assicura che sia caricato; in questa pagina lo è già.)</p>"
+            "html": "<p>Prova sopra un tuo errore di battitura. Anche il “Did you mean?” di Ruby è a tua disposizione: <code>DidYouMean::SpellChecker</code> riceve un dizionario e <code>correct</code> restituisce i candidati migliori. Una parola lontana da tutte non ne riceve nessuno, così <code>\"xylophone\"</code> non diventa <code>\"toast\"</code>:</p>"
           },
           {
             "t": "c",
@@ -21215,7 +21518,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La distanza di edit trasforma “simile” in un numero. La usano i correttori ortografici, le caselle di ricerca che perdonano gli errori di battitura e i biologi che confrontano il DNA, le cui lettere sono solo A, C, G e T. Una regola pratica di questa lezione va ben oltre le parole: la ricorsione è il modo più semplice per <em>capire</em> un problema; una memoria o una tabella lo rendono <em>veloce</em>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Esercizio:</strong> Scrivi il tuo “Intendevi…?”: <code>suggest(word, words)</code> restituisce la parola di <code>words</code> più vicina a <code>word</code>, ma solo se dista al massimo 2 modifiche; altrimenti <code>nil</code>. Quindi <code>suggest(\"bacn\", %w[bacon egg toast])</code> è <code>\"bacon\"</code>, e <code>\"xylophone\"</code> riceve <code>nil</code>. <code>levenshtein_memo</code> di sopra misura la distanza.</div>"
+            "html": "<p>La distanza di edit trasforma “simile” in un numero, per i correttori ortografici e per le caselle di ricerca che perdonano gli errori di battitura. La regola pratica va oltre le parole: una ricorsione descrive un problema nel modo più chiaro; una memoria o una tabella lo rendono veloce.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-zip' target='_blank'>Array#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-5B-5D' target='_blank'>String#[]</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-min_by' target='_blank'>Enumerable#min_by</a> · <a href='https://docs.ruby-lang.org/en/4.0/DidYouMean/SpellChecker.html' target='_blank'>DidYouMean::SpellChecker</a></div><div class='task'><strong>Esercizio:</strong> Scrivi il tuo “Intendevi…?”: <code>suggest(word, words)</code> restituisce la parola di <code>words</code> più vicina a <code>word</code>, ma solo se dista al massimo 2 modifiche; altrimenti <code>nil</code>. Quindi <code>suggest(\"bacn\", %w[bacon egg toast])</code> è <code>\"bacon\"</code>, e <code>\"xylophone\"</code> riceve <code>nil</code>. <code>levenshtein_memo</code> di sopra misura la distanza.</div>"
           },
           {
             "t": "x",
@@ -21225,7 +21528,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "suggest(\"bacn\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"tost\", %w[bacon egg toast coffee]) == \"toast\" && suggest(\"coffee\", %w[bacon egg toast coffee]) == \"coffee\" && suggest(\"bcaon\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"beacons\", %w[bacon egg toast coffee]) == \"bacon\" && suggest(\"eggs\", %w[eggplant egg]) == \"egg\" && suggest(\"fax\", %w[box fox]) == \"fox\" && suggest(\"toasters\", %w[bacon egg toast coffee]).nil? && suggest(\"pancakes\", %w[bacon egg toast coffee]).nil?",
             "hint": "<code>best = words.min_by { |w| levenshtein_memo(word, w) }</code>, poi <code>best if levenshtein_memo(word, best) &lt;= 2</code>: un <code>if</code> senza <code>else</code> dà <code>nil</code> da solo.",
-            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])"
+            "solution": "def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) <= 2\nend\n\np suggest(\"bacn\", %w[bacon egg toast])\nsuggest(\"xylophone\", %w[bacon egg toast])",
+            "feedback": [
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Integer)",
+                "say": "<code>suggest(\"bacn\", …)</code> dà un numero: la distanza. L'esercizio vuole la parola stessa. <code>min_by</code> restituisce l'elemento con il valore del blocco più piccolo, non quel valore."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil).is_a?(Array)",
+                "say": "<code>suggest(\"bacn\", …)</code> dà un array. L'esercizio vuole una sola parola, la più vicina, oppure <code>nil</code>: <code>min_by</code> ne sceglie una."
+              },
+              {
+                "if": "(suggest(\"toasters\", %w[bacon egg toast coffee]) rescue nil) == \"toast\"",
+                "say": "<code>suggest(\"toasters\", %w[bacon egg toast coffee])</code> dà <code>\"toast\"</code>, ma quella parola è a 3 modifiche, e oltre 2 deve dare <code>nil</code>. Misura ancora una volta la distanza della parola trovata e decidi."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue nil) == \"bacon\" && (suggest(\"bcaon\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bcaon\", …)</code> dà <code>nil</code>, anche se <code>\"bacon\"</code> è a 2 modifiche. “Al massimo 2” comprende il 2: confronta con <code>&lt;= 2</code>."
+              },
+              {
+                "if": "(suggest(\"bacn\", %w[bacon egg toast coffee]) rescue :raised).nil?",
+                "say": "<code>suggest(\"bacn\", …)</code> dà <code>nil</code>, anche se <code>\"bacon\"</code> è a 1 sola modifica. Il metodo stampa la parola con <code>puts</code>? <code>puts</code> dà <code>nil</code>: l'ultimo valore del metodo deve essere la parola stessa."
+              }
+            ]
           },
           {
             "t": "h",
@@ -21253,7 +21578,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Das Spiel des Lebens</h2><p>1970 erfand der Mathematiker John Conway ein Spiel ganz ohne Spieler. Das Brett ist ein Gitter aus Zellen, und jede Zelle ist entweder lebendig oder tot. Von einer Generation zur nächsten schaut jede Zelle ihre acht Nachbarn an – oben, unten, links, rechts und die vier schrägen –, und nur zwei Regeln entscheiden über ihr Schicksal:</p><ul><li>Eine tote Zelle mit <strong>genau 3</strong> lebenden Nachbarn erwacht zum Leben – sie wird geboren.</li><li>Eine lebende Zelle mit <strong>2 oder 3</strong> lebenden Nachbarn überlebt. Mit weniger stirbt sie an Einsamkeit, mit mehr an Überbevölkerung.</li></ul><p>Das ist alles. Und doch entstehen aus diesen Regeln Formen, die blinken, stillstehen oder übers Brett wandern. Wie bei einem Labyrinth genügt ein Gitter aus Strings: <code>#</code> lebt, <code>.</code> ist tot. Hier sind drei berühmte Formen nebeneinander – <code>transpose</code> macht aus der Liste der drei Gitter eine Liste von Zeilen, jede mit einer Zeile aus jedem Gitter, und <code>tr</code> tauscht die Zeichen gegen schönere:</p>"
+            "html": "<h2>Das Spiel des Lebens</h2><p>1970 erfand der Mathematiker John Conway ein Spiel ohne Spieler. Das Brett ist ein Gitter aus Zellen, und jede Zelle lebt (<code>#</code>) oder ist tot (<code>.</code>). Hier sind drei berühmte Formen: <code>transpose</code> aus Lektion {{nr:gitter}} stellt ihre Zeilen nebeneinander, und <code>tr</code> tauscht die Zeichen gegen schönere:</p>"
           },
           {
             "t": "c",
@@ -21261,7 +21586,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Welche Zellen sind die Nachbarn? Jene, deren Zeile und Spalte sich um −1, 0 oder +1 unterscheiden. <code>product</code> bildet alle Paare aus zwei Listen – hier alle 9 Kombinationen aus Zeilen- und Spaltenschritt. Eine davon ist die Zelle selbst, <code>[0, 0]</code>, und die ist kein Nachbar:</p>"
+            "html": "<p>Von einer Generation zur nächsten schaut jede Zelle auf ihre acht Nachbarn: einen Schritt nach oben oder unten, nach links oder rechts oder beides. <code>product</code> aus Lektion {{nr:kombinatorik}} bildet alle 9 Schritte; <code>[0, 0]</code> ist die Zelle selbst und fällt weg:</p>"
           },
           {
             "t": "c",
@@ -21269,7 +21594,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Am Rand des Bretts gibt es weniger Nachbarn: Ausserhalb des Bretts gilt alles als tot. Vorsicht – Ruby meldet keinen Fehler, wenn du übers Brett hinaus greifst. Eine negative Zahl zählt vom anderen Ende her, also würde eine Zelle in der obersten Zeile Zellen der <em>untersten</em> Zeile als Nachbarn zählen, und hinter dem Ende liegt <code>nil</code>:</p>"
+            "html": "<p>Am Rand liegen manche Nachbarn neben dem Brett, und die zählen als tot. Wie im Labyrinth aus Lektion {{nr:labyrinth}} gibt Ruby dort keinen Fehler: Ein negativer Index zählt vom anderen Ende her, und hinter dem Ende steht <code>nil</code>:</p>"
           },
           {
             "t": "c",
@@ -21277,7 +21602,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Methode, die zählt, prüft also zuerst, ob der Nachbar auf dem Brett liegt, und schaut erst dann, ob er lebt. <code>count</code> mit einem Block zählt die Verschiebungen, für die der Block wahr ist:</p>"
+            "html": "<p>Darum prüft <code>lebende_nachbarn</code> zuerst, ob ein Nachbar auf dem Brett liegt, und erst dann, ob er lebt. <code>count</code> zählt die Schritte, für die der Block wahr ist:</p>"
           },
           {
             "t": "c",
@@ -21285,7 +21610,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Mitte des Blinkers hat 2 lebende Nachbarn, die Zelle links davon 3. Zählen wir alle Zellen des Blinkers auf einmal und geben die Zahlen in seiner Form aus:</p>"
+            "html": "<p>Die Mitte des Blinkers hat 2 lebende Nachbarn, die Zelle links davon 3. Zwei Regeln entscheiden über die nächste Generation. Eine tote Zelle mit <strong>genau 3</strong> lebenden Nachbarn wird geboren. Eine lebende Zelle mit <strong>2 oder 3</strong> bleibt am Leben; jede andere Zelle ist beim nächsten Mal tot. Hier die Zahlen für den ganzen Blinker. Welche Zellen leben als Nächstes?</p>"
           },
           {
             "t": "c",
@@ -21293,7 +21618,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jetzt lies die Regeln an den Zahlen ab. Die zwei Zellen links und rechts der Mitte haben eine 3 – sie werden geboren. Die Mitte hat 2 und lebt weiter. Das obere und das untere Ende haben nur 1 – sie sterben. Aus dem stehenden Strich wird also ein liegender. Eines ist dabei wichtig: Alle Zellen ändern sich <em>gleichzeitig</em>. Die nächste Generation ist ein <em>neues</em> Gitter, im alten gezählt – würdest du das alte Gitter beim Zählen ändern, zählte eine frisch geborene Zelle schon für ihre Nachbarn mit. In Ruby sind die zwei Regeln eine einzige Zeile: <code>n == 3 || (lebt &amp;&amp; n == 2)</code>. Hier der Gleiter, vier Generationen nebeneinander:</p>"
+            "html": "<p>Links und rechts der Mitte steht eine 3: Diese beiden werden geboren. Die Mitte hat 2 und bleibt. Die beiden Enden haben 1 und sterben. Der stehende Strich legt sich also hin. Alle Zellen ändern sich gleichzeitig: Die nächste Generation ist ein <em>neues</em> Gitter, im alten gezählt. Die Regeln passen in eine Zeile, <code>n == 3 || (lebt &amp;&amp; n == 2)</code>. Hier der Gleiter über vier Generationen:</p>"
           },
           {
             "t": "c",
@@ -21301,7 +21626,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nach vier Generationen hat der Gleiter seine Form zurück – ein Feld weiter unten und rechts. Er wandert! Ändere die erste Zeile zu <code>gitter = blinker</code>: Der Blinker kippt zwischen stehend und liegend hin und her, und <code>gitter = block</code> bleibt genau, wie er ist. Formen, die sich wiederholen, heissen Oszillatoren, Formen, die sich nie ändern, Stillleben, und Formen, die sich bewegen, Raumschiffe. Conways einfache Regeln sind sogar mächtig genug, um aus Gleitern einen ganzen Computer zu bauen. Die Faustregel für jede Simulation dieser Art: Bau den nächsten Zustand als neues Gitter aus dem alten, und ändere nie das Gitter, in dem du noch zählst.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>naechste_generation(gitter)</code>: Es gibt die nächste Generation eines beliebigen Gitters aus <code>#</code> und <code>.</code> als neues Array von Strings zurück und lässt das Gitter, das es bekommt, unverändert. <code>lebende_nachbarn</code> von oben übernimmt das Zählen. Die Prüfung probiert den Blinker, den Block, den Gleiter und ein paar Zellen am Rand.</div>"
+            "html": "<p>Nach vier Generationen hat der Gleiter seine Form zurück, ein Feld weiter unten und rechts: Er wandert. Ändere die erste Zeile zu <code>gitter = blinker</code>, dann zu <code>gitter = block</code>: Der Blinker kippt hin und her, der Block bleibt stehen. Die Regel für jede solche Simulation: Bau den nächsten Zustand als neues Gitter, und ändere nie das Gitter, in dem du noch zählst.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>naechste_generation(gitter)</code>. Die Methode gibt die nächste Generation eines beliebigen Gitters aus <code>#</code> und <code>.</code> als neues Array von Strings zurück und lässt das Gitter, das sie bekommt, unverändert. <code>lebende_nachbarn</code> von oben übernimmt das Zählen. Die Prüfung probiert den Blinker, den Block, den Gleiter und ein paar Zellen am Rand.</div>"
           },
           {
             "t": "x",
@@ -21311,7 +21636,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "naechste_generation(%w[..... ..#.. ..#.. ..#.. .....]) == %w[..... ..... .###. ..... .....] && naechste_generation(%w[..... ..... .###. ..... .....]) == %w[..... ..#.. ..#.. ..#.. .....] && naechste_generation(%w[.... .##. .##. ....]) == %w[.... .##. .##. ....] && naechste_generation(%w[...... .###.. ......]) == %w[..#... ..#... ..#...] && naechste_generation(%w[..# ..# ..#]) == %w[... .## ...] && naechste_generation(%w[#.. ... ...]) == %w[... ... ...] && ->(g) { 4.times { g = naechste_generation(g) }; g }.(%w[.#.... ..#... ###... ...... ...... ......]) == %w[...... ..#... ...#.. .###.. ...... ......] && ->(g) { naechste_generation(g); g == %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
             "hint": "<code>def naechste_generation(gitter)</code>, darin <code>gitter.length.times.map do |z|</code>, darin <code>gitter[z].length.times.map do |s|</code> mit <code>n</code>, <code>lebt</code> und der Regel <code>n == 3 || (lebt &amp;&amp; n == 2) ? \"#\" : \".\"</code>, dann <code>end.join</code> und <code>end</code>.",
-            "solution": "def naechste_generation(gitter)\n  gitter.length.times.map do |z|\n    gitter[z].length.times.map do |s|\n      n = lebende_nachbarn(gitter, z, s)\n      lebt = gitter[z][s] == \"#\"\n      n == 3 || (lebt && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs naechste_generation(blinker)"
+            "solution": "def naechste_generation(gitter)\n  gitter.length.times.map do |z|\n    gitter[z].length.times.map do |s|\n      n = lebende_nachbarn(gitter, z, s)\n      lebt = gitter[z][s] == \"#\"\n      n == 3 || (lebt && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs naechste_generation(blinker)",
+            "feedback": [
+              {
+                "if": "(naechste_generation(%w[.#. .#. .#.]) rescue :raised).nil?",
+                "say": "<code>naechste_generation</code> gibt <code>nil</code>. Endet die Methode mit <code>puts</code>? <code>puts</code> zeigt das Gitter und gibt <code>nil</code>. Stell das neue Gitter in die letzte Zeile der Methode und gib es ausserhalb der Methode aus."
+              },
+              {
+                "if": "->(g) { g.is_a?(Array) && g[0].is_a?(Array) }.((naechste_generation(%w[.#. .#. .#.]) rescue nil))",
+                "say": "<code>naechste_generation</code> gibt ein Array aus Arrays mit einzelnen Zeichen. Jede Zeile soll wieder ein String sein: <code>join</code> nach dem inneren <code>map</code> macht einen daraus."
+              },
+              {
+                "if": "->(g) { (naechste_generation(g) rescue nil); g != %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
+                "say": "Nach <code>naechste_generation(gitter)</code> hat sich das übergebene Gitter verändert, und so zählen schon neu berechnete Zellen für ihre Nachbarn. Bau mit <code>map</code> ein neues Gitter und lies aus dem alten nur."
+              },
+              {
+                "if": "(naechste_generation(%w[..... ..#.. ..#.. ..#.. .....]) rescue nil) == %w[..... ..... .###. ..... .....] && (naechste_generation(%w[.... .##. .##. ....]) rescue nil) == %w[.... .##. .##. ....] && (naechste_generation(%w[..# ..# ..#]) rescue nil) != %w[... .## ...]",
+                "say": "Der Blinker in der Mitte kommt richtig heraus, aber <code>[\"..#\", \"..#\", \"..#\"]</code> am Rand soll <code>[\"...\", \".##\", \"...\"]</code> werden. Ein negativer Index liest das andere Ende des Bretts: Zähl nur Nachbarn, die auf dem Brett liegen, wie <code>lebende_nachbarn</code> es tut."
+              }
+            ]
           },
           {
             "t": "h",
@@ -21336,7 +21679,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Conway's Game of Life</h2><p>In 1970 the mathematician John Conway invented a game with no players. The board is a grid of cells, and every cell is either alive or dead. From one generation to the next, every cell looks at its eight neighbours – up, down, left, right and the four diagonals – and only two rules decide its fate:</p><ul><li>A dead cell with <strong>exactly 3</strong> live neighbours comes to life – it is born.</li><li>A live cell with <strong>2 or 3</strong> live neighbours survives. With fewer it dies of loneliness, with more of overcrowding.</li></ul><p>That's all. And yet from these rules come shapes that blink, stand still or walk across the board. As in a maze, a grid of strings will do: <code>#</code> is alive, <code>.</code> dead. Here are three famous shapes, side by side – <code>transpose</code> turns the list of three grids into a list of rows, each with one row of every grid, and <code>tr</code> swaps the characters for nicer ones:</p>"
+            "html": "<h2>Conway's Game of Life</h2><p>In 1970 the mathematician John Conway invented a game with no players. The board is a grid of cells, and each cell is alive (<code>#</code>) or dead (<code>.</code>). Here are three famous patterns: <code>transpose</code> from lesson {{nr:gitter}} sets their rows side by side, and <code>tr</code> swaps the characters for nicer ones:</p>"
           },
           {
             "t": "c",
@@ -21344,7 +21687,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Which cells are the neighbours? Those whose row and column differ by −1, 0 or +1. <code>product</code> makes every pair of two lists – here all 9 combinations of row and column step. One of them is the cell itself, <code>[0, 0]</code>, and that is no neighbour:</p>"
+            "html": "<p>From one generation to the next, every cell looks at its eight neighbours: one step up or down, left or right, or both. <code>product</code> from lesson {{nr:kombinatorik}} makes all 9 steps; <code>[0, 0]</code> is the cell itself and goes:</p>"
           },
           {
             "t": "c",
@@ -21352,7 +21695,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>At the edge of the board there are fewer neighbours: outside the board everything counts as dead. Careful – Ruby gives no error for a step off the board. A negative number counts from the other end, so a cell in the top row would count cells of the <em>bottom</em> row as its neighbours, and past the end there is <code>nil</code>:</p>"
+            "html": "<p>At the edge some neighbours lie off the board, and they count as dead. As in the maze of lesson {{nr:labyrinth}}, Ruby gives no error there: a negative index counts from the other end, and past the end there is <code>nil</code>:</p>"
           },
           {
             "t": "c",
@@ -21360,7 +21703,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>So the method that counts first checks that the neighbour lies inside the board, and only then looks whether it lives. <code>count</code> with a block counts the offsets for which the block is true:</p>"
+            "html": "<p>So <code>live_neighbours</code> first checks that a neighbour lies inside the board, and only then whether it is alive. <code>count</code> counts the steps for which the block is true:</p>"
           },
           {
             "t": "c",
@@ -21368,7 +21711,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The middle of the blinker has 2 live neighbours, the cell to its left 3. Let's count every cell of the blinker at once and print the numbers in its shape:</p>"
+            "html": "<p>The middle of the blinker has 2 live neighbours, the cell to its left 3. Two rules decide the next generation. A dead cell with <strong>exactly 3</strong> live neighbours is born. A live cell with <strong>2 or 3</strong> stays alive; every other cell is dead next time. Here are the counts for the whole blinker. Which cells will be alive next?</p>"
           },
           {
             "t": "c",
@@ -21376,7 +21719,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Now read the rules off the numbers. The two cells left and right of the middle have a 3 – they are born. The middle has 2 and lives on. The top and bottom ends have only 1 – they die. So the upright line becomes a lying one. One thing matters here: all cells change <em>at the same time</em>. The next generation is a <em>new</em> grid, counted in the old one – if you changed the old grid while counting, a freshly born cell would already count for its neighbours. In Ruby the two rules are a single line: <code>n == 3 || (alive &amp;&amp; n == 2)</code>. Here is the glider, four generations, side by side:</p>"
+            "html": "<p>Left and right of the middle there is a 3: those two are born. The middle has 2 and stays. The two ends have 1 and die. So the upright line lies down. All cells change at once: the next generation is a <em>new</em> grid, counted in the old one. The rules fit in one line, <code>n == 3 || (alive &amp;&amp; n == 2)</code>. Here is the glider over four generations:</p>"
           },
           {
             "t": "c",
@@ -21384,7 +21727,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>After four generations the glider has its shape back – one square further down and to the right. It walks! Change the first line to <code>grid = blinker</code>: the blinker flips between upright and lying, and <code>grid = block</code> stays exactly as it is. Shapes that repeat are called oscillators, shapes that never change still lifes, shapes that move spaceships. Conway's simple rules turn out to be powerful enough to build a whole computer out of gliders. The rule of thumb for every simulation of this kind: build the next state as a new grid from the old one, and never change the grid you are still counting in.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Task:</strong> Write <code>next_generation(grid)</code>: it returns the next generation of any grid of <code>#</code> and <code>.</code> as a new array of strings, and leaves the grid it gets unchanged. <code>live_neighbours</code> from above does the counting. The check tries the blinker, the block, the glider and a few cells at the edge.</div>"
+            "html": "<p>After four generations the glider has its shape back, one square further down and to the right: it walks. Change the first line to <code>grid = blinker</code>, then to <code>grid = block</code>: the blinker flips to and fro, the block stays still. The rule for every simulation like this: build the next state as a new grid, and never change the grid you are still counting in.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Task:</strong> Write <code>next_generation(grid)</code>: it returns the next generation of any grid of <code>#</code> and <code>.</code> as a new array of strings, and leaves the grid it gets unchanged. <code>live_neighbours</code> from above does the counting. The check tries the blinker, the block, the glider and a few cells at the edge.</div>"
           },
           {
             "t": "x",
@@ -21394,7 +21737,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "next_generation(%w[..... ..#.. ..#.. ..#.. .....]) == %w[..... ..... .###. ..... .....] && next_generation(%w[..... ..... .###. ..... .....]) == %w[..... ..#.. ..#.. ..#.. .....] && next_generation(%w[.... .##. .##. ....]) == %w[.... .##. .##. ....] && next_generation(%w[...... .###.. ......]) == %w[..#... ..#... ..#...] && next_generation(%w[..# ..# ..#]) == %w[... .## ...] && next_generation(%w[#.. ... ...]) == %w[... ... ...] && ->(g) { 4.times { g = next_generation(g) }; g }.(%w[.#.... ..#... ###... ...... ...... ......]) == %w[...... ..#... ...#.. .###.. ...... ......] && ->(g) { next_generation(g); g == %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
             "hint": "<code>def next_generation(grid)</code>, inside <code>grid.length.times.map do |r|</code>, in it <code>grid[r].length.times.map do |c|</code> with <code>n</code>, <code>alive</code> and the rule <code>n == 3 || (alive &amp;&amp; n == 2) ? \"#\" : \".\"</code>, then <code>end.join</code> and <code>end</code>.",
-            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)"
+            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)",
+            "feedback": [
+              {
+                "if": "(next_generation(%w[.#. .#. .#.]) rescue :raised).nil?",
+                "say": "<code>next_generation</code> gives <code>nil</code>. Does the method end with <code>puts</code>? <code>puts</code> shows the grid and gives <code>nil</code>. Put the new grid on the method's last line, and print it outside the method."
+              },
+              {
+                "if": "->(g) { g.is_a?(Array) && g[0].is_a?(Array) }.((next_generation(%w[.#. .#. .#.]) rescue nil))",
+                "say": "<code>next_generation</code> gives an array of arrays of single characters. Each row should be a string again: <code>join</code> after the inner <code>map</code> makes one."
+              },
+              {
+                "if": "->(g) { (next_generation(g) rescue nil); g != %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
+                "say": "After <code>next_generation(grid)</code> the grid you passed in has changed, so cells that were already updated count for their neighbours. Build a new grid with <code>map</code>, and only read from the old one."
+              },
+              {
+                "if": "(next_generation(%w[..... ..#.. ..#.. ..#.. .....]) rescue nil) == %w[..... ..... .###. ..... .....] && (next_generation(%w[.... .##. .##. ....]) rescue nil) == %w[.... .##. .##. ....] && (next_generation(%w[..# ..# ..#]) rescue nil) != %w[... .## ...]",
+                "say": "The blinker in the middle comes out right, but <code>[\"..#\", \"..#\", \"..#\"]</code> at the edge should become <code>[\"...\", \".##\", \"...\"]</code>. A negative index reads the other end of the board: count only neighbours that lie inside, as <code>live_neighbours</code> does."
+              }
+            ]
           },
           {
             "t": "h",
@@ -21419,7 +21780,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>ライフゲーム</h2><p>1970年、数学者のジョン・コンウェイは、プレイヤーのいないゲームを考え出しました。盤はセルの格子で、どのセルも生きているか死んでいるかのどちらかです。ある世代から次の世代へ移るとき、どのセルも8つのとなり（上・下・左・右と、斜めの4つ）を見ます。そして、たった2つのルールで運命が決まります：</p><ul><li>死んだセルは、生きているとなりが<strong>ちょうど3つ</strong>あると生き返ります。誕生です。</li><li>生きているセルは、生きているとなりが<strong>2つか3つ</strong>なら生き残ります。それより少ないとさびしさで、多いと過密で死にます。</li></ul><p>これだけです。それなのに、このルールから、点滅したり、止まったままだったり、盤の上を歩いたりする形が生まれます。迷路と同じく、文字列の格子で十分です。<code>#</code>が生、<code>.</code>が死です。有名な形を3つ並べてみましょう。<code>transpose</code>は、3つの格子のリストを、どの格子からも1行ずつ取った行のリストに変えます。<code>tr</code>は文字をきれいなものに入れかえます：</p>"
+            "html": "<h2>ライフゲーム</h2><p>1970年、数学者のジョン・コンウェイは、プレイヤーのいないゲームを考え出しました。盤はセルの格子で、どのセルも生きている（<code>#</code>）か死んでいる（<code>.</code>）かのどちらかです。有名な形を3つ見てみましょう。レッスン{{nr:gitter}}の<code>transpose</code>が3つの形の行を横に並べ、<code>tr</code>が文字を見やすいものに入れかえます：</p>"
           },
           {
             "t": "c",
@@ -21427,7 +21788,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>となりのセルはどれでしょう？ 行と列が−1、0、+1だけちがうセルです。<code>product</code>は2つのリストのすべての組を作ります。ここでは、行の歩幅と列の歩幅の組み合わせ9つです。そのうち1つはセル自身の<code>[0, 0]</code>で、これはとなりではありません：</p>"
+            "html": "<p>ある世代から次の世代へ移るとき、どのセルも8つのとなりを見ます。上か下、左か右に1歩、またはその両方です。レッスン{{nr:kombinatorik}}の<code>product</code>で9通りの歩幅を全部作り、セル自身である<code>[0, 0]</code>を取りのぞきます：</p>"
           },
           {
             "t": "c",
@@ -21435,7 +21796,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>盤のふちでは、となりが少なくなります。盤の外は、すべて死んでいるものとします。注意：盤の外に手をのばしても、Rubyはエラーを出しません。負の数は反対側の端から数えるので、いちばん上の行のセルは、<em>いちばん下の</em>行のセルをとなりとして数えてしまいます。そして終わりの先には<code>nil</code>があります：</p>"
+            "html": "<p>ふちでは、盤の外にはみ出すとなりがあります。それは死んでいるものとして数えます。レッスン{{nr:labyrinth}}の迷路と同じで、Rubyはそこでエラーを出しません。負のインデックスは反対側の端から数え、終わりの先には<code>nil</code>があります：</p>"
           },
           {
             "t": "c",
@@ -21443,7 +21804,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>だから、数えるメソッドは、まずとなりが盤の内側にあるかを確かめ、それから生きているかを見ます。ブロックつきの<code>count</code>は、ブロックが真になる歩幅の数を数えます：</p>"
+            "html": "<p>だから<code>live_neighbours</code>は、まずとなりが盤の内側にあるかを確かめ、それから生きているかを見ます。<code>count</code>は、ブロックが真になる歩幅の数を数えます：</p>"
           },
           {
             "t": "c",
@@ -21451,7 +21812,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ブリンカーのまん中には生きているとなりが2つ、その左のセルには3つあります。ブリンカーのセルを全部いっぺんに数えて、数をその形のまま表示してみましょう：</p>"
+            "html": "<p>ブリンカーのまん中には生きているとなりが2つ、その左のセルには3つあります。次の世代は2つのルールで決まります。死んだセルは、生きているとなりが<strong>ちょうど3つ</strong>なら生まれます。生きているセルは、となりが<strong>2つか3つ</strong>なら生き残ります。それ以外のセルは、次の世代では死んでいます。ブリンカー全体の数を表示します。次に生きているのはどのセルでしょう？</p>"
           },
           {
             "t": "c",
@@ -21459,7 +21820,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>では、数からルールを読み取りましょう。まん中の左右の2つのセルは3なので、誕生します。まん中は2なので、生き続けます。上と下の端は1しかないので、死にます。だから、立っていた線が横になります。ここで大事なことがあります。すべてのセルは<em>同時に</em>変わるのです。次の世代は、古い格子で数えた<em>新しい</em>格子です。数えているとちゅうで古い格子を変えてしまうと、生まれたばかりのセルが、もうとなりの数に入ってしまいます。Rubyでは、2つのルールはたった1行です：<code>n == 3 || (alive &amp;&amp; n == 2)</code>。これがグライダーの4世代を並べたものです：</p>"
+            "html": "<p>まん中の左右には3があるので、その2つが生まれます。まん中は2なので生き残ります。両端は1なので死にます。だから、立っていた線が横になります。すべてのセルは同時に変わります。次の世代は、古い格子で数えた<em>新しい</em>格子です。ルールは1行におさまります：<code>n == 3 || (alive &amp;&amp; n == 2)</code>。グライダーの4世代を見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -21467,7 +21828,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>4世代たつと、グライダーは元の形にもどります。1マス右下に進んでいます。歩いたのです！最初の行を<code>grid = blinker</code>に変えてみてください。ブリンカーは立ったり寝たりをくり返し、<code>grid = block</code>はまったく変わりません。くり返す形は振動子、決して変わらない形は静物、動いていく形は宇宙船と呼ばれます。コンウェイの簡単なルールは、グライダーで1台のコンピューターを丸ごと組み立てられるほど強力です。この種のシミュレーションすべてに通じる目安：次の状態は、古い格子から新しい格子として作り、数えている最中の格子は決して変えないこと。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/product.html' target='_blank'>Array#product</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/transpose.html' target='_blank'>Array#transpose</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/tr.html' target='_blank'>String#tr</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=25.html' target='_blank'>Integer#%</a></div><div class='task'><strong>課題：</strong><code>next_generation(grid)</code>を書きましょう。<code>#</code>と<code>.</code>でできたどんな格子でも、その次の世代を新しい文字列の配列として返し、受け取った格子は変えません。数えるのは上の<code>live_neighbours</code>にまかせられます。チェックでは、ブリンカー、ブロック、グライダーと、ふちにあるいくつかのセルを試します。</div>"
+            "html": "<p>4世代たつと、グライダーは元の形にもどり、1マス右下に進んでいます。歩くのです。最初の行を<code>grid = blinker</code>に、次に<code>grid = block</code>に変えてみてください。ブリンカーは立ったり寝たりをくり返し、ブロックは動きません。この種のシミュレーションでは、いつもこうします。次の状態は新しい格子として作り、数えている最中の格子は決して変えません。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/product.html' target='_blank'>Array#product</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/transpose.html' target='_blank'>Array#transpose</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/tr.html' target='_blank'>String#tr</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Integer/i/=25.html' target='_blank'>Integer#%</a></div><div class='task'><strong>課題：</strong><code>next_generation(grid)</code>を書きましょう。<code>#</code>と<code>.</code>でできたどんな格子でも、その次の世代を新しい文字列の配列として返し、受け取った格子は変えません。数えるのは上の<code>live_neighbours</code>にまかせられます。チェックでは、ブリンカー、ブロック、グライダーと、ふちにあるいくつかのセルを試します。</div>"
           },
           {
             "t": "x",
@@ -21477,7 +21838,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "next_generation(%w[..... ..#.. ..#.. ..#.. .....]) == %w[..... ..... .###. ..... .....] && next_generation(%w[..... ..... .###. ..... .....]) == %w[..... ..#.. ..#.. ..#.. .....] && next_generation(%w[.... .##. .##. ....]) == %w[.... .##. .##. ....] && next_generation(%w[...... .###.. ......]) == %w[..#... ..#... ..#...] && next_generation(%w[..# ..# ..#]) == %w[... .## ...] && next_generation(%w[#.. ... ...]) == %w[... ... ...] && ->(g) { 4.times { g = next_generation(g) }; g }.(%w[.#.... ..#... ###... ...... ...... ......]) == %w[...... ..#... ...#.. .###.. ...... ......] && ->(g) { next_generation(g); g == %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
             "hint": "<code>def next_generation(grid)</code>、中に<code>grid.length.times.map do |r|</code>、その中に<code>grid[r].length.times.map do |c|</code>と<code>n</code>、<code>alive</code>、それにルール<code>n == 3 || (alive &amp;&amp; n == 2) ? \"#\" : \".\"</code>。それから<code>end.join</code>と<code>end</code>だよ。",
-            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)"
+            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)",
+            "feedback": [
+              {
+                "if": "(next_generation(%w[.#. .#. .#.]) rescue :raised).nil?",
+                "say": "<code>next_generation</code>が<code>nil</code>を返してるよ。メソッドの最後が<code>puts</code>になっていないかな？ <code>puts</code>は格子を表示して<code>nil</code>を返すんだ。新しい格子をメソッドの最後の行に置いて、表示はメソッドの外でしよう。"
+              },
+              {
+                "if": "->(g) { g.is_a?(Array) && g[0].is_a?(Array) }.((next_generation(%w[.#. .#. .#.]) rescue nil))",
+                "say": "<code>next_generation</code>が、1文字ずつの配列の配列を返してるよ。どの行も文字列にもどそう。内側の<code>map</code>のあとの<code>join</code>がそれをしてくれるよ。"
+              },
+              {
+                "if": "->(g) { (next_generation(g) rescue nil); g != %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
+                "say": "<code>next_generation(grid)</code>のあと、わたした格子が変わっているよ。だから、もう更新したセルがとなりの数に入ってしまうんだ。<code>map</code>で新しい格子を作って、古い格子は読むだけにしよう。"
+              },
+              {
+                "if": "(next_generation(%w[..... ..#.. ..#.. ..#.. .....]) rescue nil) == %w[..... ..... .###. ..... .....] && (next_generation(%w[.... .##. .##. ....]) rescue nil) == %w[.... .##. .##. ....] && (next_generation(%w[..# ..# ..#]) rescue nil) != %w[... .## ...]",
+                "say": "まん中のブリンカーは正しく出るけど、ふちにある<code>[\"..#\", \"..#\", \"..#\"]</code>は<code>[\"...\", \".##\", \"...\"]</code>になるはずだよ。負のインデックスは盤の反対側を読むんだ。<code>live_neighbours</code>のように、盤の内側にあるとなりだけを数えよう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -21502,7 +21881,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Le jeu de la vie de Conway</h2><p>En 1970, le mathématicien John Conway a inventé un jeu sans joueurs. Le plateau est une grille de cellules, et chaque cellule est soit vivante, soit morte. D’une génération à la suivante, chaque cellule regarde ses huit voisines – en haut, en bas, à gauche, à droite et les quatre diagonales – et deux règles seulement décident de son sort :</p><ul><li>Une cellule morte avec <strong>exactement 3</strong> voisines vivantes prend vie – elle naît.</li><li>Une cellule vivante avec <strong>2 ou 3</strong> voisines vivantes survit. Avec moins, elle meurt de solitude ; avec plus, d’étouffement.</li></ul><p>C’est tout. Et pourtant, de ces règles naissent des formes qui clignotent, restent immobiles ou traversent le plateau. Comme pour un labyrinthe, une grille de chaînes suffit : <code>#</code> est vivant, <code>.</code> mort. Voici trois formes célèbres, côte à côte – <code>transpose</code> transforme la liste des trois grilles en une liste de lignes, chacune avec une ligne de chaque grille, et <code>tr</code> remplace les caractères par de plus jolis :</p>"
+            "html": "<h2>Le jeu de la vie de Conway</h2><p>En 1970, le mathématicien John Conway a inventé un jeu sans joueurs. Le plateau est une grille de cellules, et chaque cellule est vivante (<code>#</code>) ou morte (<code>.</code>). Voici trois formes célèbres : <code>transpose</code> de la leçon {{nr:gitter}} place leurs lignes côte à côte, et <code>tr</code> remplace les caractères par de plus jolis :</p>"
           },
           {
             "t": "c",
@@ -21510,7 +21889,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quelles cellules sont les voisines ? Celles dont la ligne et la colonne diffèrent de −1, 0 ou +1. <code>product</code> forme toutes les paires de deux listes – ici les 9 combinaisons de pas en ligne et en colonne. L’une d’elles est la cellule elle-même, <code>[0, 0]</code>, et ce n’est pas une voisine :</p>"
+            "html": "<p>D’une génération à la suivante, chaque cellule regarde ses huit voisines : un pas vers le haut ou le bas, vers la gauche ou la droite, ou les deux. <code>product</code> de la leçon {{nr:kombinatorik}} produit les 9 pas ; <code>[0, 0]</code> est la cellule elle-même et s’en va :</p>"
           },
           {
             "t": "c",
@@ -21518,7 +21897,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Au bord du plateau, il y a moins de voisines : en dehors du plateau, tout compte comme mort. Attention – Ruby ne signale aucune erreur pour un pas hors du plateau. Un nombre négatif compte depuis l’autre extrémité, si bien qu’une cellule de la ligne du haut compterait des cellules de la ligne du <em>bas</em> parmi ses voisines, et au-delà de la fin il y a <code>nil</code> :</p>"
+            "html": "<p>Au bord, certaines voisines sont hors du plateau ; elles comptent comme mortes. Comme dans le labyrinthe de la leçon {{nr:labyrinth}}, Ruby ne signale aucune erreur : un indice négatif compte depuis l’autre bout, et après la fin il y a <code>nil</code> :</p>"
           },
           {
             "t": "c",
@@ -21526,7 +21905,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La méthode qui compte vérifie donc d’abord que la voisine se trouve dans le plateau, et seulement ensuite si elle est vivante. <code>count</code> avec un bloc compte les décalages pour lesquels le bloc est vrai :</p>"
+            "html": "<p>C’est pourquoi <code>live_neighbours</code> vérifie d’abord qu’une voisine est sur le plateau, et seulement ensuite si elle est vivante. <code>count</code> compte les pas pour lesquels le bloc est vrai :</p>"
           },
           {
             "t": "c",
@@ -21534,7 +21913,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le milieu du clignotant a 2 voisines vivantes, la cellule à sa gauche 3. Comptons toutes les cellules du clignotant d’un coup et affichons les nombres dans sa forme :</p>"
+            "html": "<p>Le milieu du clignotant a 2 voisines vivantes, la cellule à sa gauche 3. Deux règles décident de la génération suivante. Une cellule morte avec <strong>exactement 3</strong> voisines vivantes naît. Une cellule vivante avec <strong>2 ou 3</strong> voisines vivantes le reste ; toutes les autres seront mortes. Voici les nombres pour tout le clignotant. Quelles cellules vivront à la génération suivante ?</p>"
           },
           {
             "t": "c",
@@ -21542,7 +21921,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Lisons maintenant les règles dans les nombres. Les deux cellules à gauche et à droite du milieu ont un 3 – elles naissent. Le milieu a 2 et continue de vivre. Les extrémités du haut et du bas n’ont que 1 – elles meurent. La ligne verticale devient donc horizontale. Un point est important ici : toutes les cellules changent <em>en même temps</em>. La génération suivante est une <em>nouvelle</em> grille, comptée dans l’ancienne – si vous modifiiez l’ancienne grille pendant le comptage, une cellule fraîchement née compterait déjà pour ses voisines. En Ruby, les deux règles tiennent en une seule ligne : <code>n == 3 || (alive &amp;&amp; n == 2)</code>. Voici le planeur, sur quatre générations, côte à côte :</p>"
+            "html": "<p>À gauche et à droite du milieu, il y a un 3 : ces deux cellules naissent. Le milieu a 2 et reste. Les deux bouts ont 1 et meurent. La ligne verticale se couche donc. Toutes les cellules changent en même temps : la génération suivante est une <em>nouvelle</em> grille, comptée dans l’ancienne. Les règles tiennent en une ligne, <code>n == 3 || (alive &amp;&amp; n == 2)</code>. Voici le planeur sur quatre générations :</p>"
           },
           {
             "t": "c",
@@ -21550,7 +21929,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Après quatre générations, le planeur a retrouvé sa forme – une case plus bas et plus à droite. Il marche ! Changez la première ligne en <code>grid = blinker</code> : le clignotant bascule entre vertical et horizontal, et <code>grid = block</code> reste exactement tel quel. Les formes qui se répètent s’appellent des oscillateurs, celles qui ne changent jamais des natures mortes, celles qui se déplacent des vaisseaux. Les règles simples de Conway se révèlent assez puissantes pour construire un ordinateur entier à partir de planeurs. La règle d’or pour toute simulation de ce genre : construisez l’état suivant comme une nouvelle grille à partir de l’ancienne, et ne modifiez jamais la grille dans laquelle vous êtes encore en train de compter.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>next_generation(grid)</code> : elle renvoie la génération suivante de n’importe quelle grille de <code>#</code> et de <code>.</code> sous forme de nouvel array de chaînes, et laisse inchangée la grille qu’elle reçoit. <code>live_neighbours</code> vu plus haut se charge du comptage. La vérification essaie le clignotant, le bloc, le planeur et quelques cellules au bord.</div>"
+            "html": "<p>Après quatre générations, le planeur retrouve sa forme, une case plus bas et plus à droite : il se déplace. Remplacez la première ligne par <code>grid = blinker</code>, puis par <code>grid = block</code> : le clignotant bascule d’une position à l’autre, le bloc ne bouge pas. La règle de toute simulation de ce genre : construisez l’état suivant dans une nouvelle grille, et ne modifiez jamais la grille dans laquelle vous comptez encore.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>next_generation(grid)</code> : elle renvoie la génération suivante de n’importe quelle grille de <code>#</code> et de <code>.</code> sous forme de nouvel array de chaînes, et laisse inchangée la grille qu’elle reçoit. <code>live_neighbours</code> vu plus haut se charge du comptage. La vérification essaie le clignotant, le bloc, le planeur et quelques cellules au bord.</div>"
           },
           {
             "t": "x",
@@ -21560,7 +21939,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "next_generation(%w[..... ..#.. ..#.. ..#.. .....]) == %w[..... ..... .###. ..... .....] && next_generation(%w[..... ..... .###. ..... .....]) == %w[..... ..#.. ..#.. ..#.. .....] && next_generation(%w[.... .##. .##. ....]) == %w[.... .##. .##. ....] && next_generation(%w[...... .###.. ......]) == %w[..#... ..#... ..#...] && next_generation(%w[..# ..# ..#]) == %w[... .## ...] && next_generation(%w[#.. ... ...]) == %w[... ... ...] && ->(g) { 4.times { g = next_generation(g) }; g }.(%w[.#.... ..#... ###... ...... ...... ......]) == %w[...... ..#... ...#.. .###.. ...... ......] && ->(g) { next_generation(g); g == %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
             "hint": "<code>def next_generation(grid)</code>, à l’intérieur <code>grid.length.times.map do |r|</code>, dedans <code>grid[r].length.times.map do |c|</code> avec <code>n</code>, <code>alive</code> et la règle <code>n == 3 || (alive &amp;&amp; n == 2) ? \"#\" : \".\"</code>, puis <code>end.join</code> et <code>end</code>.",
-            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)"
+            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)",
+            "feedback": [
+              {
+                "if": "(next_generation(%w[.#. .#. .#.]) rescue :raised).nil?",
+                "say": "<code>next_generation</code> donne <code>nil</code>. La méthode se termine-t-elle par <code>puts</code> ? <code>puts</code> affiche la grille et donne <code>nil</code>. Mettez la nouvelle grille sur la dernière ligne de la méthode, et affichez-la en dehors."
+              },
+              {
+                "if": "->(g) { g.is_a?(Array) && g[0].is_a?(Array) }.((next_generation(%w[.#. .#. .#.]) rescue nil))",
+                "say": "<code>next_generation</code> donne un array d’arrays de caractères isolés. Chaque ligne doit redevenir une chaîne : <code>join</code> après le <code>map</code> intérieur s’en charge."
+              },
+              {
+                "if": "->(g) { (next_generation(g) rescue nil); g != %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
+                "say": "Après <code>next_generation(grid)</code>, la grille passée en argument a changé : des cellules déjà mises à jour comptent donc pour leurs voisines. Construisez une nouvelle grille avec <code>map</code>, et contentez-vous de lire l’ancienne."
+              },
+              {
+                "if": "(next_generation(%w[..... ..#.. ..#.. ..#.. .....]) rescue nil) == %w[..... ..... .###. ..... .....] && (next_generation(%w[.... .##. .##. ....]) rescue nil) == %w[.... .##. .##. ....] && (next_generation(%w[..# ..# ..#]) rescue nil) != %w[... .## ...]",
+                "say": "Le clignotant du milieu sort juste, mais <code>[\"..#\", \"..#\", \"..#\"]</code>, au bord, doit devenir <code>[\"...\", \".##\", \"...\"]</code>. Un indice négatif lit l’autre bout du plateau : ne comptez que les voisines qui sont sur le plateau, comme le fait <code>live_neighbours</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -21585,7 +21982,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Il gioco della vita di Conway</h2><p>Nel 1970 il matematico John Conway inventò un gioco senza giocatori. Il tabellone è una griglia di celle, e ogni cella è viva o morta. Da una generazione alla successiva, ogni cella guarda le sue otto vicine (sopra, sotto, a sinistra, a destra e le quattro diagonali) e solo due regole decidono il suo destino:</p><ul><li>Una cella morta con <strong>esattamente 3</strong> vicine vive prende vita: nasce.</li><li>Una cella viva con <strong>2 o 3</strong> vicine vive sopravvive. Con meno muore di solitudine, con di più di sovraffollamento.</li></ul><p>Tutto qui. Eppure da queste regole nascono forme che lampeggiano, stanno ferme o attraversano il tabellone. Come per un labirinto, basta una griglia di stringhe: <code>#</code> è viva, <code>.</code> morta. Ecco tre forme famose, una accanto all'altra: <code>transpose</code> trasforma l'elenco delle tre griglie in un elenco di righe, ognuna con una riga di ogni griglia, e <code>tr</code> sostituisce i caratteri con altri più belli:</p>"
+            "html": "<h2>Il gioco della vita di Conway</h2><p>Nel 1970 il matematico John Conway inventò un gioco senza giocatori. Il tabellone è una griglia di celle, e ogni cella è viva (<code>#</code>) o morta (<code>.</code>). Ecco tre forme famose: <code>transpose</code> della lezione {{nr:gitter}} mette le loro righe una accanto all'altra, e <code>tr</code> sostituisce i caratteri con altri più belli:</p>"
           },
           {
             "t": "c",
@@ -21593,7 +21990,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quali celle sono le vicine? Quelle la cui riga e colonna differiscono di −1, 0 o +1. <code>product</code> forma tutte le coppie di due liste, qui tutte le 9 combinazioni di passo di riga e di colonna. Una di queste è la cella stessa, <code>[0, 0]</code>, e quella non è una vicina:</p>"
+            "html": "<p>Da una generazione all'altra, ogni cella guarda le sue otto vicine: un passo in su o in giù, a sinistra o a destra, o entrambi. <code>product</code> della lezione {{nr:kombinatorik}} crea tutti i 9 passi; <code>[0, 0]</code> è la cella stessa e se ne va:</p>"
           },
           {
             "t": "c",
@@ -21601,7 +21998,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sul bordo del tabellone ci sono meno vicine: fuori dal tabellone tutto conta come morto. Attenzione: Ruby non dà nessun errore per un passo fuori dal tabellone. Un numero negativo conta dall'altra estremità, quindi una cella della riga in alto conterebbe tra le sue vicine celle della riga in <em>basso</em>, e oltre la fine c'è <code>nil</code>:</p>"
+            "html": "<p>Sul bordo alcune vicine stanno fuori dal tabellone e contano come morte. Come nel labirinto della lezione {{nr:labyrinth}}, lì Ruby non dà errore: un indice negativo conta dall'altro capo, e dopo la fine c'è <code>nil</code>:</p>"
           },
           {
             "t": "c",
@@ -21609,7 +22006,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quindi il metodo che conta controlla prima che la vicina stia dentro il tabellone, e solo dopo guarda se è viva. <code>count</code> con un blocco conta gli spostamenti per cui il blocco è vero:</p>"
+            "html": "<p>Per questo <code>live_neighbours</code> controlla prima che una vicina stia sul tabellone, e solo dopo se è viva. <code>count</code> conta i passi per cui il blocco è vero:</p>"
           },
           {
             "t": "c",
@@ -21617,7 +22014,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il centro del lampeggiatore ha 2 vicine vive, la cella alla sua sinistra 3. Contiamo tutte le celle del lampeggiatore in una volta e stampiamo i numeri nella sua forma:</p>"
+            "html": "<p>Il centro del lampeggiatore ha 2 vicine vive, la cella alla sua sinistra 3. Due regole decidono la generazione successiva. Una cella morta con <strong>esattamente 3</strong> vicine vive nasce. Una cella viva con <strong>2 o 3</strong> vicine vive resta viva; tutte le altre saranno morte. Ecco i conteggi per tutto il lampeggiatore. Quali celle saranno vive alla prossima generazione?</p>"
           },
           {
             "t": "c",
@@ -21625,7 +22022,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ora leggi le regole nei numeri. Le due celle a sinistra e a destra del centro hanno un 3: nascono. Il centro ha 2 e continua a vivere. Le estremità in alto e in basso hanno solo 1: muoiono. Così la linea verticale diventa orizzontale. Una cosa qui è importante: tutte le celle cambiano <em>nello stesso momento</em>. La generazione successiva è una griglia <em>nuova</em>, contata in quella vecchia: se cambiassi la vecchia griglia mentre conti, una cella appena nata conterebbe già per le sue vicine. In Ruby le due regole stanno in una sola riga: <code>n == 3 || (alive &amp;&amp; n == 2)</code>. Ecco l'aliante, quattro generazioni una accanto all'altra:</p>"
+            "html": "<p>A sinistra e a destra del centro c'è un 3: quelle due celle nascono. Il centro ha 2 e resta. Le due estremità hanno 1 e muoiono. Così la linea verticale si sdraia. Tutte le celle cambiano insieme: la generazione successiva è una griglia <em>nuova</em>, contata in quella vecchia. Le regole stanno in una riga, <code>n == 3 || (alive &amp;&amp; n == 2)</code>. Ecco l'aliante per quattro generazioni:</p>"
           },
           {
             "t": "c",
@@ -21633,7 +22030,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dopo quattro generazioni l'aliante ha ripreso la sua forma, una casella più in basso e più a destra. Cammina! Cambia la prima riga in <code>grid = blinker</code>: il lampeggiatore passa da verticale a orizzontale e viceversa, e <code>grid = block</code> resta esattamente com'è. Le forme che si ripetono si chiamano oscillatori, quelle che non cambiano mai nature morte, quelle che si spostano astronavi. Le semplici regole di Conway si rivelano abbastanza potenti da costruire un intero computer fatto di alianti. La regola pratica per ogni simulazione di questo tipo: costruisci lo stato successivo come una nuova griglia a partire da quella vecchia, e non cambiare mai la griglia in cui stai ancora contando.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>next_generation(grid)</code>: restituisce la generazione successiva di una qualsiasi griglia di <code>#</code> e <code>.</code> come nuovo array di stringhe, e lascia invariata la griglia che riceve. Il conteggio lo fa <code>live_neighbours</code> di sopra. Il controllo prova il lampeggiatore, il blocco, l'aliante e alcune celle sul bordo.</div>"
+            "html": "<p>Dopo quattro generazioni l'aliante ritrova la sua forma, una casella più in basso e più a destra: cammina. Cambia la prima riga in <code>grid = blinker</code>, poi in <code>grid = block</code>: il lampeggiatore va avanti e indietro, il blocco resta fermo. La regola per ogni simulazione di questo tipo: costruisci lo stato successivo come una griglia nuova, e non cambiare mai la griglia in cui stai ancora contando.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-product' target='_blank'>Array#product</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-transpose' target='_blank'>Array#transpose</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-tr' target='_blank'>String#tr</a> · <a href='https://docs.ruby-lang.org/en/4.0/Integer.html#method-i-25' target='_blank'>Integer#%</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>next_generation(grid)</code>: restituisce la generazione successiva di una qualsiasi griglia di <code>#</code> e <code>.</code> come nuovo array di stringhe, e lascia invariata la griglia che riceve. Il conteggio lo fa <code>live_neighbours</code> di sopra. Il controllo prova il lampeggiatore, il blocco, l'aliante e alcune celle sul bordo.</div>"
           },
           {
             "t": "x",
@@ -21643,11 +22040,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "next_generation(%w[..... ..#.. ..#.. ..#.. .....]) == %w[..... ..... .###. ..... .....] && next_generation(%w[..... ..... .###. ..... .....]) == %w[..... ..#.. ..#.. ..#.. .....] && next_generation(%w[.... .##. .##. ....]) == %w[.... .##. .##. ....] && next_generation(%w[...... .###.. ......]) == %w[..#... ..#... ..#...] && next_generation(%w[..# ..# ..#]) == %w[... .## ...] && next_generation(%w[#.. ... ...]) == %w[... ... ...] && ->(g) { 4.times { g = next_generation(g) }; g }.(%w[.#.... ..#... ###... ...... ...... ......]) == %w[...... ..#... ...#.. .###.. ...... ......] && ->(g) { next_generation(g); g == %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
             "hint": "<code>def next_generation(grid)</code>, dentro <code>grid.length.times.map do |r|</code>, al suo interno <code>grid[r].length.times.map do |c|</code> con <code>n</code>, <code>alive</code> e la regola <code>n == 3 || (alive &amp;&amp; n == 2) ? \"#\" : \".\"</code>, poi <code>end.join</code> ed <code>end</code>.",
-            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)"
+            "solution": "def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation(blinker)",
+            "feedback": [
+              {
+                "if": "(next_generation(%w[.#. .#. .#.]) rescue :raised).nil?",
+                "say": "<code>next_generation</code> dà <code>nil</code>. Il metodo finisce con <code>puts</code>? <code>puts</code> mostra la griglia e dà <code>nil</code>. Metti la griglia nuova nell'ultima riga del metodo e stampala fuori dal metodo."
+              },
+              {
+                "if": "->(g) { g.is_a?(Array) && g[0].is_a?(Array) }.((next_generation(%w[.#. .#. .#.]) rescue nil))",
+                "say": "<code>next_generation</code> dà un array di array di singoli caratteri. Ogni riga deve tornare a essere una stringa: ci pensa <code>join</code> dopo il <code>map</code> interno."
+              },
+              {
+                "if": "->(g) { (next_generation(g) rescue nil); g != %w[.#. .#. .#.] }.(%w[.#. .#. .#.])",
+                "say": "Dopo <code>next_generation(grid)</code> la griglia che hai passato è cambiata, così le celle già aggiornate contano per le loro vicine. Costruisci una griglia nuova con <code>map</code> e limitati a leggere quella vecchia."
+              },
+              {
+                "if": "(next_generation(%w[..... ..#.. ..#.. ..#.. .....]) rescue nil) == %w[..... ..... .###. ..... .....] && (next_generation(%w[.... .##. .##. ....]) rescue nil) == %w[.... .##. .##. ....] && (next_generation(%w[..# ..# ..#]) rescue nil) != %w[... .## ...]",
+                "say": "Il lampeggiatore al centro viene giusto, ma <code>[\"..#\", \"..#\", \"..#\"]</code>, sul bordo, deve diventare <code>[\"...\", \".##\", \"...\"]</code>. Un indice negativo legge l'altro capo del tabellone: conta solo le vicine che stanno sul tabellone, come fa <code>live_neighbours</code>."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> Su un tabellone con i bordi l'aliante finisce presto nell'angolo: sul nostro tabellone 5 × 5 si blocca in un blocco dopo 11 generazioni. Per questo molti programmi di Life fanno girare il tabellone su se stesso: ciò che esce dal bordo destro rientra da sinistra, ciò che esce dal basso rientra dall'alto, e il tabellone diventa una ciambella. Scrivi <code>next_generation_wrapped(grid)</code>. Il resto <code>%</code> della lezione {{nr:rechnen}} si occupa del giro: con 5 colonne, <code>(4 + 1) % 5</code> è 0, e in Ruby perfino <code>-1 % 5</code> è 4. Su una ciambella 5 × 5 l'aliante torna al punto di partenza dopo 20 generazioni.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> Su un tabellone con i bordi l'aliante finisce presto nell'angolo: sul nostro tabellone 5 × 5 dopo 11 generazioni diventa un blocco immobile. Per questo molti programmi di Life fanno girare il tabellone su se stesso: ciò che esce dal bordo destro rientra da sinistra, ciò che esce dal basso rientra dall'alto, e il tabellone diventa una ciambella. Scrivi <code>next_generation_wrapped(grid)</code>. Il resto <code>%</code> della lezione {{nr:rechnen}} si occupa del giro: con 5 colonne, <code>(4 + 1) % 5</code> è 0, e in Ruby perfino <code>-1 % 5</code> è 4. Su una ciambella 5 × 5 l'aliante torna al punto di partenza dopo 20 generazioni.</div>"
           },
           {
             "t": "x",
@@ -21671,7 +22086,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Zufallstexte: Markow-Ketten</h2><p>Kann ein Programm schreiben? Ein ganz einfaches kann es – es muss nur vorher etwas gelesen haben. Die Idee geht auf den russischen Mathematiker Andrei Markow zurück, der 1913 Puschkins Versroman <em>Eugen Onegin</em> Buchstabe für Buchstabe durchging und zählte, wie oft ein Vokal auf einen Konsonanten folgt und umgekehrt. Unsere Version arbeitet mit Wörtern: Merk dir für jedes Wort, welche Wörter in einem Text danach kamen, und denk dir dann einen neuen Text aus, indem du immer zufällig einen dieser Nachfolger nimmst. Hier ist die Geschichte, die Chunky gelesen hat, in Wörter zerlegt. <code>each_cons(2)</code> geht in überlappenden Paaren hindurch – das erste und das zweite, das zweite und das dritte und so weiter:</p>"
+            "html": "<h2>Zufallstexte: Markow-Ketten</h2><p>Kann ein Programm schreiben? Ein einfaches kann es, wenn es vorher etwas gelesen hat. Es merkt sich, welches Wort nach welchem kam, und reiht diese Paare zu einem neuen Text. Hier ist eine kurze Geschichte, in Wörter zerlegt. <code>each_cons(2)</code> geht in überlappenden Paaren durch die Wörter:</p>"
           },
           {
             "t": "c",
@@ -21679,7 +22094,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jedes Paar sagt: „Dieses Wort kam einmal nach jenem.“ Jetzt sammle die Paare in einer Tabelle, die für jedes Wort die Liste der Wörter enthält, die ihm folgten. Ein Hash mit einer Liste pro Wort – aber welche leere Liste bekommt ein neues Wort? <code>Hash.new(0)</code> aus Lektion {{nr:hashes}} gibt fehlenden Schlüsseln einen Standardwert, also scheint <code>Hash.new([])</code> die naheliegende Wahl. Es ist eine Falle:</p>"
+            "html": "<p>Jedes Paar sagt: „Dieses Wort kam einmal nach jenem.“ Sammle jetzt für jedes Wort die Liste der Wörter, die ihm folgten. In Lektion {{nr:hashes}} gab <code>Hash.new(0)</code> jedem fehlenden Schlüssel eine 0, also sollte <code>Hash.new([])</code> eine leere Liste geben. Bevor du die Zelle ausführst: Was gibt die letzte Zeile, <code>falle[\"eule\"]</code>?</p>"
           },
           {
             "t": "c",
@@ -21687,7 +22102,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>{}</code> – der Hash ist immer noch leer, und doch antwortet <code>falle[\"eule\"]</code> mit <code>[\"frisst\", \"schnarcht\"]</code>. Der Standardwert ist <em>ein einziges</em> Array, das sich alle fehlenden Schlüssel teilen, und <code>&lt;&lt;</code> schiebt die Wörter in dieses gemeinsame Array, ohne je einen Schlüssel zu speichern. (<code>Hash.new(0)</code> funktioniert nur, weil <code>+= 1</code> eine neue Zahl unter dem Schlüssel speichert.) Der Ausweg ist die Block-Form: <code>Hash.new { |hash, key| hash[key] = [] }</code> führt den Block für jeden fehlenden Schlüssel aus, und der Block speichert ein <em>neues</em> leeres Array unter diesem Schlüssel:</p>"
+            "html": "<p>Der Hash ist immer noch leer, und doch gibt <code>falle[\"eule\"]</code> <code>[\"frisst\", \"schnarcht\"]</code> zurück. Alle fehlenden Schlüssel teilen sich <em>ein</em> Standard-Array, und <code>&lt;&lt;</code> schiebt die Wörter hinein, ohne je einen Schlüssel zu speichern. (<code>Hash.new(0)</code> funktioniert, weil <code>+= 1</code> eine neue Zahl speichert.) Ein Block hilft: <code>Hash.new { |hash, key| hash[key] = [] }</code> läuft für jeden fehlenden Schlüssel und speichert dort ein <em>neues</em> leeres Array:</p>"
           },
           {
             "t": "c",
@@ -21695,7 +22110,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Diese Tabelle ist alles, was unser Programm „weiss“. Die Wiederholungen zählen: Nach <code>\"der\"</code> kam zweimal <code>\"fuchs\"</code>. <code>tally</code> zählt sie, und die Zahlen sind die Chancen – in 2 von 4 Fällen folgt auf <code>\"der\"</code> ein <code>\"fuchs\"</code>, also zu 50 %:</p>"
+            "html": "<p>Diese Tabelle ist alles, was das Programm „weiss“. Nach <code>\"der\"</code> kam zweimal <code>\"fuchs\"</code>. <code>tally</code> zählt die Nachfolger, und die Zahlen sind die Chancen: <code>\"fuchs\"</code> kommt in 2 von 4 Fällen, also zu 50 %:</p>"
           },
           {
             "t": "c",
@@ -21703,7 +22118,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jetzt lass es schreiben. Fang mit einem Wort an, nimm zufällig einen seiner Nachfolger, dann einen Nachfolger <em>dieses</em> Worts und so weiter. <code>sample</code> zieht aus der Liste, also wird ein Nachfolger, der zweimal darin steht, doppelt so oft gezogen – die Chancen erledigen sich von selbst. Damit bei jedem Lauf derselbe Text herauskommt, bekommt der Würfel einen Startwert: <code>Random.new(24)</code> ist ein eigener Würfel, und <code>sample(random: wuerfel)</code> würfelt mit ihm – wie <code>srand</code> in Lektion {{nr:zufall}}, aber nur für diesen einen Würfel. Noch eine Falle: Mit der Block-Form würde schon das <em>Lesen</em> eines fehlenden Worts eine leere Liste darunter speichern, darum werden die Nachfolger mit <code>fetch(wort, [])</code> nachgeschlagen. Ein Wort ohne Nachfolger beendet den Text:</p>"
+            "html": "<p>Jetzt lass es schreiben. Fang bei <code>\"der\"</code> an, zieh mit <code>sample</code> einen seiner Nachfolger, dann einen Nachfolger <em>dieses</em> Worts und so weiter. Führ die Zelle zweimal aus: derselbe Text oder ein neuer?</p>"
           },
           {
             "t": "c",
@@ -21711,7 +22126,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"der kater frisst toast und der fuchs singt vom knusprigen speck\"</code> – jedes Paar benachbarter Wörter stammt aus Chunkys Geschichte, der Satz als Ganzes aber nicht. Probier andere Startwerte: Mit <code>Random.new(16)</code> läuft die Kette in <code>\"mond\"</code>, auf den nie etwas folgte, und hört früher auf.</p><p>Derselbe Trick funktioniert mit Buchstaben, und dann erfindet er Namen. Setz einen <code>.</code> vor und hinter jeden Namen: Ein Buchstabe, der auf einen <code>.</code> folgt, ist ein Anfangsbuchstabe, und ein <code>.</code>, der auf einen Buchstaben folgt, heisst „hier endet der Name“:</p>"
+            "html": "<p>Beide Male derselbe Text. <code>Random.new(24)</code> ist ein eigener Würfel mit festem Startwert, wie <code>srand</code> in Lektion {{nr:zufall}}, und <code>sample(random: wuerfel)</code> würfelt mit ihm. Eine andere Zahl als 24 gibt meist einen anderen Text. Jedes Paar benachbarter Wörter stammt aus der Geschichte, der Satz als Ganzes nicht. Ein Wort ohne Nachfolger beendet den Text: <code>fetch(wort, [])</code> schlägt es nach, ohne eine leere Liste zu speichern.</p><p>Derselbe Trick klappt mit Buchstaben, und dann erfindet er Namen. Ein <code>.</code> vor und hinter jedem Namen markiert, wo er anfängt und aufhört:</p>"
           },
           {
             "t": "c",
@@ -21719,7 +22134,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das sind die Anfangsbuchstaben der sechs Namen. Jetzt dieselbe Kette wie vorhin, Buchstabe für Buchstabe, vom <code>.</code> bis zum nächsten <code>.</code>:</p>"
+            "html": "<p>Das sind die Anfangsbuchstaben der sechs Namen. Jetzt dieselbe Kette, Buchstabe für Buchstabe, von einem <code>.</code> bis zum nächsten:</p>"
           },
           {
             "t": "c",
@@ -21727,7 +22142,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fünf neue Fuchsnamen – „Fuchsin“ gibt es sogar wirklich, es ist ein roter Farbstoff. Ab und zu kommt auch ein alter Name zurück, wenn die Kette zufällig einem echten Namen entlangläuft. Die Tabelle erinnert sich nur <em>einen</em> Schritt zurück, darum klingen die Ergebnisse fast richtig und schweifen dann ab. Merk dir zwei Wörter zurück – eine Tabelle aus <code>each_cons(3)</code> –, und die Texte klingen viel mehr wie das Original (und schreiben es öfter ab). Die Tastatur auf deinem Handy, die das nächste Wort vorschlägt, beruht auf derselben Idee, und die grossen Sprachmodelle von heute sind entfernte, ungeheuer viel grössere Verwandte: Sie schauen Tausende Wörter zurück statt nur eines.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>zaehle_nachfolger(text)</code>: einen Hash, der jedes Wort aus <code>text</code> auf einen Hash seiner Nachfolger abbildet, mit der Zahl, wie oft jeder kam – die Tabelle von oben, mit <code>tally</code> auf jede Liste angewandt. <code>zaehle_nachfolger(\"der fuchs und der fuchs schnarcht\")</code> ist <code>{ \"der\" =&gt; { \"fuchs\" =&gt; 2 }, \"fuchs\" =&gt; { \"und\" =&gt; 1, \"schnarcht\" =&gt; 1 }, \"und\" =&gt; { \"der\" =&gt; 1 } }</code>.</div>"
+            "html": "<p>Die Namen sind aus Stücken der sechs zusammengesetzt, und ab und zu kommt ein Original zurück. Die Tabelle erinnert sich nur <em>einen</em> Schritt zurück, darum klingen die Ergebnisse fast richtig und schweifen dann ab. Eine Tabelle aus <code>each_cons(3)</code> merkt sich zwei Wörter: Sie klingt mehr wie das Original und schreibt es öfter ab. Eine solche Kette zufälliger Schritte heisst <strong>Markow-Kette</strong>, nach Andrei Markow, der 1913 in Puschkins <em>Eugen Onegin</em> zählte, wie oft ein Vokal auf einen Konsonanten folgt.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Aufgabe:</strong> Schreib <code>zaehle_nachfolger(text)</code>. Die Methode gibt einen Hash zurück, der jedes Wort aus <code>text</code> auf einen Hash seiner Nachfolger abbildet, mit der Zahl, wie oft jeder kam: die Tabelle von oben, mit <code>tally</code> auf jede Liste angewandt. <code>zaehle_nachfolger(\"der fuchs und der fuchs schnarcht\")</code> gibt <code>{ \"der\" =&gt; { \"fuchs\" =&gt; 2 }, \"fuchs\" =&gt; { \"und\" =&gt; 1, \"schnarcht\" =&gt; 1 }, \"und\" =&gt; { \"der\" =&gt; 1 } }</code>.</div>"
           },
           {
             "t": "x",
@@ -21737,7 +22152,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "zaehle_nachfolger(\"der fuchs und der fuchs schnarcht\") == { \"der\" => { \"fuchs\" => 2 }, \"fuchs\" => { \"und\" => 1, \"schnarcht\" => 1 }, \"und\" => { \"der\" => 1 } } && zaehle_nachfolger(\"speck\") == {} && zaehle_nachfolger(\"knuspriger speck knuspriger speck knuspriger\") == { \"knuspriger\" => { \"speck\" => 2 }, \"speck\" => { \"knuspriger\" => 2 } } && zaehle_nachfolger(\"toast und\\nkonfi und  toast\") == { \"toast\" => { \"und\" => 1 }, \"und\" => { \"konfi\" => 1, \"toast\" => 1 }, \"konfi\" => { \"und\" => 1 } }",
             "hint": "<code>tabelle = Hash.new { |hash, key| hash[key] = [] }</code>, dann <code>text.split.each_cons(2) { |a, b| tabelle[a] &lt;&lt; b }</code>, und am Ende <code>tabelle.transform_values(&amp;:tally)</code>.",
-            "solution": "def zaehle_nachfolger(text)\n  tabelle = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| tabelle[a] << b }\n  tabelle.transform_values(&:tally)\nend\n\nzaehle_nachfolger(\"der fuchs und der fuchs schnarcht\")"
+            "solution": "def zaehle_nachfolger(text)\n  tabelle = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| tabelle[a] << b }\n  tabelle.transform_values(&:tally)\nend\n\nzaehle_nachfolger(\"der fuchs und der fuchs schnarcht\")",
+            "feedback": [
+              {
+                "if": "(zaehle_nachfolger(\"a b a c\") rescue :raised).nil?",
+                "say": "<code>zaehle_nachfolger</code> gibt <code>nil</code> zurück. Endet die Methode mit <code>puts</code>? <code>puts</code> zeigt den Hash und gibt <code>nil</code> zurück. Setz den Hash in die letzte Zeile der Methode und gib ihn ausserhalb aus."
+              },
+              {
+                "if": "(zaehle_nachfolger(\"a b a c\") rescue nil) == {}",
+                "say": "Für <code>\"a b a c\"</code> gibt <code>zaehle_nachfolger</code> einen leeren Hash zurück. Hat die Tabelle einen Standardwert, etwa <code>Hash.new([])</code>? Dann teilen sich alle Wörter diesen einen Wert, und kein Schlüssel wird gespeichert. Ein Block speichert für jedes Wort eine neue Liste: <code>Hash.new { |hash, key| hash[key] = [] }</code>."
+              },
+              {
+                "if": "(zaehle_nachfolger(\"a b a c\") rescue nil) == { \"a\" => [\"b\", \"c\"], \"b\" => [\"a\"] }",
+                "say": "Für <code>\"a b a c\"</code> gibt <code>zaehle_nachfolger</code> die Listen der Nachfolger zurück, <code>{ \"a\" =&gt; [\"b\", \"c\"], … }</code>. Die Aufgabe will Zahlen: Wende <code>tally</code> auf jede Liste an, zum Beispiel mit <code>transform_values</code>."
+              },
+              {
+                "if": "(zaehle_nachfolger(\"a b a c\") rescue nil) == { \"a\" => { \"b\" => 1, \"c\" => 1 } }",
+                "say": "Für <code>\"a b a c\"</code> fehlt das Wort <code>\"b\"</code>. Die Paare überlappen sich: a–b, b–a und a–c. <code>each_cons(2)</code> bildet solche Paare; <code>each_slice(2)</code> schneidet die Wörter in getrennte Paare."
+              }
+            ]
           },
           {
             "t": "h",
@@ -21762,7 +22195,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Text from chance: Markov chains</h2><p>Can a program write? A very simple one can – it only has to read something first. The idea goes back to the Russian mathematician Andrey Markov, who in 1913 went through Pushkin's verse novel <em>Eugene Onegin</em> letter by letter and counted how often a vowel follows a consonant and the other way round. Our version works with words: note for every word which words came after it in a text, then make up a new text by always picking one of those followers at random. Here is the story Chunky has read, cut into words. <code>each_cons(2)</code> walks through them in overlapping pairs – the first and the second, the second and the third, and so on:</p>"
+            "html": "<h2>Text from chance: Markov chains</h2><p>Can a program write? A simple one can, once it has read something. It notes which word came after which, then strings those pairs together into a new text. Here is a short story, cut into words. <code>each_cons(2)</code> walks through the words in overlapping pairs:</p>"
           },
           {
             "t": "c",
@@ -21770,7 +22203,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every pair says: “this word once came after that one.” Now gather the pairs into a table that holds, for every word, the list of words that followed it. A hash with a list for each word – but which empty list does a new word get? <code>Hash.new(0)</code> from lesson {{nr:hashes}} gives missing keys a default value, so <code>Hash.new([])</code> looks like the obvious choice. It is a trap:</p>"
+            "html": "<p>Each pair says: “this word once came after that one.” Now collect, for every word, the list of words that followed it. In lesson {{nr:hashes}}, <code>Hash.new(0)</code> gave every missing key a 0, so <code>Hash.new([])</code> should give an empty list. Before you run the cell: what will the last line, <code>trap[\"owl\"]</code>, give?</p>"
           },
           {
             "t": "c",
@@ -21778,7 +22211,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>{}</code> – the hash is still empty, and yet <code>trap[\"owl\"]</code> answers <code>[\"eats\", \"naps\"]</code>. The default is <em>one single</em> array, shared by every missing key, and <code>&lt;&lt;</code> pushes the words into that shared array without ever storing a key. (<code>Hash.new(0)</code> only works because <code>+= 1</code> stores a new number under the key.) The way out is the block form: <code>Hash.new { |hash, key| hash[key] = [] }</code> runs the block for every missing key, and the block stores a <em>new</em> empty array under that key:</p>"
+            "html": "<p>The hash is still empty, and yet <code>trap[\"owl\"]</code> gives <code>[\"eats\", \"naps\"]</code>. All missing keys share <em>one</em> default array, and <code>&lt;&lt;</code> pushes the words into it without ever storing a key. (<code>Hash.new(0)</code> works because <code>+= 1</code> stores a new number.) A block gets around this: <code>Hash.new { |hash, key| hash[key] = [] }</code> runs for each missing key and stores a <em>new</em> empty array under it:</p>"
           },
           {
             "t": "c",
@@ -21786,7 +22219,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That table is everything our program “knows”. The repeats matter: after <code>\"the\"</code> came <code>\"fox\"</code> twice. <code>tally</code> counts them, and the counts are the chances – in 2 of 5 cases <code>\"the\"</code> is followed by <code>\"fox\"</code>, that is 40 %:</p>"
+            "html": "<p>This table is all the program “knows”. After <code>\"the\"</code> came <code>\"fox\"</code> twice. <code>tally</code> counts the followers, and the counts are the chances: <code>\"fox\"</code> is 2 of 5, that is 40 %:</p>"
           },
           {
             "t": "c",
@@ -21794,7 +22227,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Now let it write. Start with a word, pick one of its followers at random, then one of <em>that</em> word's followers, and so on. <code>sample</code> draws from the list, so a follower that is in it twice gets drawn twice as often – the chances take care of themselves. To get the same text on every run, the die gets a seed: <code>Random.new(24)</code> is a die of its own, and <code>sample(random: dice)</code> rolls with it – like <code>srand</code> in lesson {{nr:zufall}}, but only for this one die. One more trap: with the block form, even <em>reading</em> a missing word would store an empty list under it, so the followers are looked up with <code>fetch(word, [])</code>. A word without followers ends the text:</p>"
+            "html": "<p>Now let it write. Start with <code>\"the\"</code>, draw one of its followers with <code>sample</code>, then one of <em>that</em> word's followers, and so on. Run the cell twice: the same text, or a new one?</p>"
           },
           {
             "t": "c",
@@ -21802,7 +22235,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"the cat eats toast and the fox sings about chunky bacon\"</code> – every pair of neighbouring words comes from Chunky's story, but the sentence as a whole does not. Try other seeds: with <code>Random.new(16)</code> the chain runs into <code>\"moon\"</code>, which nothing ever followed, and stops early.</p><p>The same trick works with letters, and then it invents names. Put a <code>.</code> before and after every name: a letter that follows a <code>.</code> is a first letter, and a <code>.</code> that follows a letter means “the name ends here”:</p>"
+            "html": "<p>The same text both times. <code>Random.new(24)</code> is a die of its own with a fixed seed, like <code>srand</code> in lesson {{nr:zufall}}, and <code>sample(random: dice)</code> rolls it. A number other than 24 usually gives a different text. Each pair of neighbouring words comes from the story; the sentence as a whole does not. A word without followers ends the text: <code>fetch(word, [])</code> looks it up without storing an empty list.</p><p>The same trick works with letters, and then it invents names. A <code>.</code> before and after each name marks where it starts and ends:</p>"
           },
           {
             "t": "c",
@@ -21810,7 +22243,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Those are the first letters of the six names. Now the same chain as before, letter by letter, from the <code>.</code> to the next <code>.</code>:</p>"
+            "html": "<p>These are the first letters of the six names. Now the same chain, letter by letter, from one <code>.</code> to the next:</p>"
           },
           {
             "t": "c",
@@ -21818,7 +22251,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Four new fox names and an old one: Foxy comes back because the chain happened to walk along an original name. The table remembers only <em>one</em> step back, which is why the results sound nearly right and then wander off. Remember two words back – a table from <code>each_cons(3)</code> – and the texts sound much more like the original (and copy it more often). The keyboard on your phone that suggests the next word works on the same idea, and today's large language models are a distant, enormously bigger relative: they look back over thousands of words instead of one.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Task:</strong> Write <code>follower_counts(text)</code>: a hash that maps every word of <code>text</code> to a hash of its followers and how often each one came – the table from above with <code>tally</code> applied to every list. <code>follower_counts(\"the fox and the fox naps\")</code> is <code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>.</div>"
+            "html": "<p>The names are pieced together from the six, and now and then an original comes back. The table remembers only <em>one</em> step back, so the results sound nearly right and then wander off. A table built with <code>each_cons(3)</code> remembers two words: it sounds more like the original, and copies it more often. A chain of chance steps like this is a <strong>Markov chain</strong>, after Andrey Markov, who in 1913 counted how often a vowel follows a consonant in Pushkin's <em>Eugene Onegin</em>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Task:</strong> Write <code>follower_counts(text)</code>. It returns a hash that maps each word of <code>text</code> to a hash of its followers and how often each one came: the table from above, with <code>tally</code> applied to every list. <code>follower_counts(\"the fox and the fox naps\")</code> gives <code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>.</div>"
           },
           {
             "t": "x",
@@ -21828,7 +22261,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "follower_counts(\"the fox and the fox naps\") == { \"the\" => { \"fox\" => 2 }, \"fox\" => { \"and\" => 1, \"naps\" => 1 }, \"and\" => { \"the\" => 1 } } && follower_counts(\"bacon\") == {} && follower_counts(\"chunky bacon chunky bacon chunky\") == { \"chunky\" => { \"bacon\" => 2 }, \"bacon\" => { \"chunky\" => 2 } } && follower_counts(\"toast and\\njam and  toast\") == { \"toast\" => { \"and\" => 1 }, \"and\" => { \"jam\" => 1, \"toast\" => 1 }, \"jam\" => { \"and\" => 1 } }",
             "hint": "<code>table = Hash.new { |hash, key| hash[key] = [] }</code>, then <code>text.split.each_cons(2) { |a, b| table[a] &lt;&lt; b }</code>, and at the end <code>table.transform_values(&amp;:tally)</code>.",
-            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")"
+            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")",
+            "feedback": [
+              {
+                "if": "(follower_counts(\"a b a c\") rescue :raised).nil?",
+                "say": "<code>follower_counts</code> gives <code>nil</code>. Does the method end with <code>puts</code>? <code>puts</code> shows the hash and gives <code>nil</code>. Put the hash on the method's last line, and print it outside the method."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == {}",
+                "say": "For <code>\"a b a c\"</code>, <code>follower_counts</code> gives an empty hash. Does the table have a default value, like <code>Hash.new([])</code>? Then every word shares that one default, and no key is stored. A block stores a new list for each word: <code>Hash.new { |hash, key| hash[key] = [] }</code>."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => [\"b\", \"c\"], \"b\" => [\"a\"] }",
+                "say": "For <code>\"a b a c\"</code>, <code>follower_counts</code> gives the lists of followers, <code>{ \"a\" =&gt; [\"b\", \"c\"], … }</code>. The task asks for counts: apply <code>tally</code> to every list, for example with <code>transform_values</code>."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => { \"b\" => 1, \"c\" => 1 } }",
+                "say": "For <code>\"a b a c\"</code>, the word <code>\"b\"</code> is missing. The pairs overlap: a–b, b–a and a–c. <code>each_cons(2)</code> makes such pairs; <code>each_slice(2)</code> cuts the words into separate pairs."
+              }
+            ]
           },
           {
             "t": "h",
@@ -21853,7 +22304,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>マルコフ連鎖で文章を作る</h2><p>プログラムに文章が書けるでしょうか？ ごく簡単なプログラムでも書けます。先に何かを読んでおきさえすればいいのです。このアイデアは、ロシアの数学者アンドレイ・マルコフにさかのぼります。マルコフは1913年、プーシキンの韻文小説<em>『エウゲニー・オネーギン』</em>を1文字ずつたどり、子音のあとに母音が来る回数と、その逆の回数を数えました。わたしたちの版は単語を使います。文章の中で、それぞれの単語のあとにどの単語が来たかを書きとめ、そのあとに来た単語の中からいつもでたらめに1つを選んで、新しい文章をこしらえるのです。これがChunkyの読んだお話を単語に分けたものです。<code>each_cons(2)</code>は、重なり合う2つ組で順にたどります。1番めと2番め、2番めと3番め、という具合です：</p>"
+            "html": "<h2>マルコフ連鎖で文章を作る</h2><p>プログラムに文章が書けるでしょうか？ 先に何かを読んでおけば、単純なプログラムでも書けます。どの単語のあとにどの単語が来たかを書きとめ、その組をつないで新しい文章にするのです。下は短いお話を単語に分けたものです。<code>each_cons(2)</code>は、重なり合う2つ組で単語をたどります：</p>"
           },
           {
             "t": "c",
@@ -21861,7 +22312,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どの組も「この単語は、一度あの単語のあとに来た」と言っています。では、組を表にまとめましょう。単語ごとに、そのあとに来た単語のリストを持つ表です。単語ごとにリストを持つハッシュですが、新しい単語にはどんな空のリストをわたせばいいでしょう？ レッスン{{nr:hashes}}の<code>Hash.new(0)</code>は、ないキーに既定値をくれます。だから<code>Hash.new([])</code>が当然の選び方に見えます。でも、これはわなです：</p>"
+            "html": "<p>どの組も「この単語は、あの単語のあとに来たことがある」と言っています。次は単語ごとに、そのあとに来た単語のリストを集めます。レッスン{{nr:hashes}}の<code>Hash.new(0)</code>は、ないキーに0を返しました。それなら<code>Hash.new([])</code>は空のリストを返すはずです。実行する前に考えてみてください。最後の行の<code>trap[\"owl\"]</code>は何を返すでしょう？</p>"
           },
           {
             "t": "c",
@@ -21869,7 +22320,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>{}</code>、つまりハッシュはまだ空です。それなのに<code>trap[\"owl\"]</code>は<code>[\"eats\", \"naps\"]</code>と答えます。既定値は、ないキー全部で共有される<em>たった1つの</em>配列で、<code>&lt;&lt;</code>はキーを一度も保存しないまま、その共有の配列に単語を入れてしまうのです（<code>Hash.new(0)</code>がうまくいくのは、<code>+= 1</code>が新しい数をキーの下に保存するからにすぎません）。抜け道は、ブロックをわたす書き方です。<code>Hash.new { |hash, key| hash[key] = [] }</code>は、ないキーのたびにブロックを実行し、ブロックがそのキーの下に<em>新しい</em>空の配列を保存します：</p>"
+            "html": "<p>ハッシュは空のままなのに、<code>trap[\"owl\"]</code>は<code>[\"eats\", \"naps\"]</code>を返します。ないキーはすべて、<em>1つ</em>の既定値の配列を共有しています。<code>&lt;&lt;</code>はその配列に単語を入れるだけで、キーは一度も保存しません（<code>Hash.new(0)</code>がうまくいくのは、<code>+= 1</code>が新しい数を保存するからです）。ブロックを使えば解決します。<code>Hash.new { |hash, key| hash[key] = [] }</code>は、ないキーのたびにブロックを実行し、そのキーの下に<em>新しい</em>空の配列を保存します：</p>"
           },
           {
             "t": "c",
@@ -21877,7 +22328,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>この表が、プログラムの「知っている」ことのすべてです。くり返しが大事です。<code>\"the\"</code>のあとには<code>\"fox\"</code>が2回来ました。<code>tally</code>が数え、その数がそのまま確率になります。5回のうち2回、<code>\"the\"</code>のあとに<code>\"fox\"</code>が来ます。つまり40％です：</p>"
+            "html": "<p>この表が、プログラムの「知っている」ことのすべてです。<code>\"the\"</code>のあとには<code>\"fox\"</code>が2回来ました。<code>tally</code>であとに来た単語を数えると、その数がそのまま確率になります。<code>\"fox\"</code>は5回のうち2回、つまり40%です：</p>"
           },
           {
             "t": "c",
@@ -21885,7 +22336,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>では、書かせてみましょう。ある単語から始めて、そのあとに来る単語をでたらめに1つ選び、次に<em>その</em>単語のあとに来る単語を1つ選び、と続けます。<code>sample</code>はリストから引くので、2回入っている単語は2倍よく引かれます。確率はひとりでに守られるのです。毎回同じ文章にするために、サイコロに種をあたえます。<code>Random.new(24)</code>は専用のサイコロで、<code>sample(random: dice)</code>はそれをふります。レッスン{{nr:zufall}}の<code>srand</code>と同じですが、このサイコロだけに効きます。わながもう1つあります。ブロックをわたす書き方では、ない単語を<em>読む</em>だけでも、その下に空のリストが保存されてしまいます。だから、あとに来る単語は<code>fetch(word, [])</code>で調べます。あとに何も来ない単語で、文章は終わります：</p>"
+            "html": "<p>では、書かせてみましょう。<code>\"the\"</code>から始めて、そのあとに来る単語を<code>sample</code>で1つ選び、次は<em>その</em>単語のあとに来る単語を選び、と続けます。セルを2回実行してみてください。同じ文章になるでしょうか、それとも別の文章でしょうか？</p>"
           },
           {
             "t": "c",
@@ -21893,7 +22344,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"the cat eats toast and the fox sings about chunky bacon\"</code>。となり合う単語の組はどれもChunkyのお話から来ていますが、文全体はお話にはありません。ほかの種も試してみてください。<code>Random.new(16)</code>では、連鎖は<code>\"moon\"</code>にぶつかります。そのあとには何も来たことがないので、早めに止まります。</p><p>同じしかけは文字でも使えて、そうすると名前を考え出します。どの名前の前とうしろにも<code>.</code>をつけます。<code>.</code>のあとに来る文字は最初の文字で、文字のあとに来る<code>.</code>は「名前はここで終わり」という意味です：</p>"
+            "html": "<p>2回とも同じ文章です。<code>Random.new(24)</code>は種を決めた専用のサイコロで、<code>sample(random: dice)</code>はそのサイコロをふります。レッスン{{nr:zufall}}の<code>srand</code>に似ています。24以外の数なら、たいていは別の文章になります。となり合う2語はどれもお話から来ていますが、文全体はお話にはありません。あとに何も来ない単語で文章は終わります。<code>fetch(word, [])</code>なら、空のリストを保存せずにその単語を調べられます。</p><p>同じしかけは文字でも使え、名前を発明してくれます。名前の前後に<code>.</code>をつけて、名前の始まりと終わりの印にします：</p>"
           },
           {
             "t": "c",
@@ -21901,7 +22352,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>これが6つの名前の最初の文字です。では、さっきと同じ連鎖を、<code>.</code>から次の<code>.</code>まで、1文字ずつたどります：</p>"
+            "html": "<p>これが6つの名前の最初の文字です。次はさっきと同じ連鎖を、<code>.</code>から始めて、また点が出るまで1文字ずつたどります：</p>"
           },
           {
             "t": "c",
@@ -21909,7 +22360,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>キツネの新しい名前が4つと、元の名前が1つです。Foxyがもどってきたのは、連鎖がたまたま元の名前どおりに進んだからです。表は<em>1つ</em>前のことしか覚えていません。だから、結果はほとんど正しく聞こえては、それていきます。2語前まで覚えれば（<code>each_cons(3)</code>で作る表です）、文章はずっと元に近くなります（そして、元をそのまま写すことも増えます）。スマートフォンのキーボードが次の単語を提案するのも同じ考え方で、いまの大規模言語モデルは、そのとても遠い、とてつもなく大きな親せきです。1語ではなく、何千語も前まで見ています。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_cons.html' target='_blank'>Enumerable#each_cons</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Hash/s/new.html' target='_blank'>Hash.new</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/sample.html' target='_blank'>Array#sample</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Random.html' target='_blank'>Random</a></div><div class='task'><strong>課題：</strong><code>follower_counts(text)</code>を書きましょう。<code>text</code>のどの単語にも、そのあとに来た単語と、それぞれ何回来たかのハッシュを対応させるハッシュです。上の表のどのリストにも<code>tally</code>を使ったものです。<code>follower_counts(\"the fox and the fox naps\")</code>は<code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>です。</div>"
+            "html": "<p>名前は6つの名前のかけらでできていて、ときどき元の名前もそのまま出てきます。表は<em>1つ</em>前のことしか覚えていないので、結果はそれらしく始まっては、それていきます。<code>each_cons(3)</code>で作る表なら2語前まで覚えるので、元の文章にずっと近くなり、元をそのまま写すことも増えます。このように偶然の1歩をつないだものを<strong>マルコフ連鎖</strong>と呼びます。名前はアンドレイ・マルコフから来ています。マルコフは1913年、プーシキンの<em>『エウゲニー・オネーギン』</em>で、子音のあとに母音が来る回数を数えました。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_cons.html' target='_blank'>Enumerable#each_cons</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Hash/s/new.html' target='_blank'>Hash.new</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Array/i/sample.html' target='_blank'>Array#sample</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Random.html' target='_blank'>Random</a></div><div class='task'><strong>課題：</strong><code>follower_counts(text)</code>を書きましょう。<code>text</code>の単語ごとに、そのあとに来た単語とそれぞれの回数をまとめたハッシュを対応させた、ハッシュを返します。上の表のリストそれぞれに<code>tally</code>を使ったものです。<code>follower_counts(\"the fox and the fox naps\")</code>は<code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>を返します。</div>"
           },
           {
             "t": "x",
@@ -21919,7 +22370,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "follower_counts(\"the fox and the fox naps\") == { \"the\" => { \"fox\" => 2 }, \"fox\" => { \"and\" => 1, \"naps\" => 1 }, \"and\" => { \"the\" => 1 } } && follower_counts(\"bacon\") == {} && follower_counts(\"chunky bacon chunky bacon chunky\") == { \"chunky\" => { \"bacon\" => 2 }, \"bacon\" => { \"chunky\" => 2 } } && follower_counts(\"toast and\\njam and  toast\") == { \"toast\" => { \"and\" => 1 }, \"and\" => { \"jam\" => 1, \"toast\" => 1 }, \"jam\" => { \"and\" => 1 } }",
             "hint": "<code>table = Hash.new { |hash, key| hash[key] = [] }</code>、それから<code>text.split.each_cons(2) { |a, b| table[a] &lt;&lt; b }</code>、最後に<code>table.transform_values(&amp;:tally)</code>だよ。",
-            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")"
+            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")",
+            "feedback": [
+              {
+                "if": "(follower_counts(\"a b a c\") rescue :raised).nil?",
+                "say": "<code>follower_counts</code>が<code>nil</code>を返しているよ。メソッドの最後が<code>puts</code>になっていないかな？ <code>puts</code>はハッシュを表示して<code>nil</code>を返すんだ。ハッシュをメソッドの最後の行に置いて、表示はメソッドの外でしよう。"
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == {}",
+                "say": "<code>\"a b a c\"</code>で<code>follower_counts</code>が空のハッシュを返しているよ。表に<code>Hash.new([])</code>のような既定値をつけていないかな？ それだと、どの単語もその1つの既定値を共有して、キーは保存されないんだ。ブロックなら単語ごとに新しいリストを保存するよ：<code>Hash.new { |hash, key| hash[key] = [] }</code>。"
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => [\"b\", \"c\"], \"b\" => [\"a\"] }",
+                "say": "<code>\"a b a c\"</code>で<code>follower_counts</code>が、あとに来た単語のリスト<code>{ \"a\" =&gt; [\"b\", \"c\"], … }</code>を返しているよ。課題が求めているのは回数なんだ。たとえば<code>transform_values</code>で、どのリストにも<code>tally</code>を使おう。"
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => { \"b\" => 1, \"c\" => 1 } }",
+                "say": "<code>\"a b a c\"</code>で単語<code>\"b\"</code>が抜けているよ。組は重なり合うんだ：a–b、b–a、a–c。<code>each_cons(2)</code>はそういう組を作るけど、<code>each_slice(2)</code>は単語を別々の組に切り分けるよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -21944,7 +22413,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Du texte par hasard : les chaînes de Markov</h2><p>Un programme peut-il écrire ? Un programme très simple le peut – il lui suffit de lire quelque chose d’abord. L’idée remonte au mathématicien russe Andreï Markov, qui en 1913 a parcouru lettre par lettre le roman en vers de Pouchkine <em>Eugène Onéguine</em> et compté combien de fois une voyelle suit une consonne, et inversement. Notre version travaille avec des mots : pour chaque mot, notez quels mots l’ont suivi dans un texte, puis inventez un nouveau texte en choisissant toujours au hasard l’un de ces successeurs. Voici l’histoire que Chunky a lue, découpée en mots. <code>each_cons(2)</code> les parcourt par paires qui se chevauchent – le premier et le deuxième, le deuxième et le troisième, et ainsi de suite :</p>"
+            "html": "<h2>Du texte par hasard : les chaînes de Markov</h2><p>Un programme peut-il écrire ? Un programme simple le peut, à condition d’avoir lu quelque chose avant. Il note quel mot est venu après quel autre, puis enchaîne ces paires en un nouveau texte. Voici une courte histoire, découpée en mots. <code>each_cons(2)</code> parcourt les mots par paires qui se chevauchent :</p>"
           },
           {
             "t": "c",
@@ -21952,7 +22421,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque paire dit : « ce mot est venu une fois après celui-là. » Rassemblez maintenant les paires dans une table qui contient, pour chaque mot, la liste des mots qui l’ont suivi. Un hash avec une liste par mot – mais quelle liste vide un nouveau mot reçoit-il ? <code>Hash.new(0)</code> de la leçon {{nr:hashes}} donne une valeur par défaut aux clés manquantes, donc <code>Hash.new([])</code> semble le choix évident. C’est un piège :</p>"
+            "html": "<p>Chaque paire dit : « ce mot est venu une fois après celui-là ». Rassemblez maintenant, pour chaque mot, la liste des mots qui l’ont suivi. Dans la leçon {{nr:hashes}}, <code>Hash.new(0)</code> donnait 0 à toute clé absente ; <code>Hash.new([])</code> devrait donc donner une liste vide. Avant d’exécuter la cellule : que va donner la dernière ligne, <code>trap[\"owl\"]</code> ?</p>"
           },
           {
             "t": "c",
@@ -21960,7 +22429,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>{}</code> – le hash est toujours vide, et pourtant <code>trap[\"owl\"]</code> répond <code>[\"eats\", \"naps\"]</code>. La valeur par défaut est <em>un seul et unique</em> array, partagé par toutes les clés manquantes, et <code>&lt;&lt;</code> pousse les mots dans cet array partagé sans jamais enregistrer de clé. (<code>Hash.new(0)</code> ne fonctionne que parce que <code>+= 1</code> enregistre un nouveau nombre sous la clé.) La solution est la forme avec bloc : <code>Hash.new { |hash, key| hash[key] = [] }</code> exécute le bloc pour chaque clé manquante, et le bloc enregistre un <em>nouvel</em> array vide sous cette clé :</p>"
+            "html": "<p>Le hash est toujours vide, et pourtant <code>trap[\"owl\"]</code> donne <code>[\"eats\", \"naps\"]</code>. Toutes les clés absentes partagent <em>un seul</em> array par défaut, et <code>&lt;&lt;</code> y ajoute les mots sans jamais enregistrer de clé. (<code>Hash.new(0)</code> fonctionne parce que <code>+= 1</code> enregistre un nouveau nombre.) Un bloc règle le problème : <code>Hash.new { |hash, key| hash[key] = [] }</code> s’exécute pour chaque clé absente et y enregistre un <em>nouvel</em> array vide :</p>"
           },
           {
             "t": "c",
@@ -21968,7 +22437,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cette table est tout ce que notre programme « sait ». Les répétitions comptent : après <code>\"the\"</code> est venu deux fois <code>\"fox\"</code>. <code>tally</code> les compte, et ces comptes sont les probabilités – dans 2 cas sur 5, <code>\"the\"</code> est suivi de <code>\"fox\"</code>, soit 40 % :</p>"
+            "html": "<p>Cette table, c’est tout ce que le programme « sait ». Après <code>\"the\"</code>, <code>\"fox\"</code> est venu deux fois. <code>tally</code> compte les successeurs, et ces comptes donnent les chances : <code>\"fox\"</code> vient 2 fois sur 5, soit 40 % :</p>"
           },
           {
             "t": "c",
@@ -21976,7 +22445,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Maintenant, laissons-le écrire. Partez d’un mot, choisissez au hasard l’un de ses successeurs, puis l’un des successeurs de <em>ce</em> mot, et ainsi de suite. <code>sample</code> tire dans la liste, donc un successeur qui y figure deux fois est tiré deux fois plus souvent – les probabilités se règlent d’elles-mêmes. Pour obtenir le même texte à chaque exécution, le dé reçoit une graine : <code>Random.new(24)</code> est un dé à part, et <code>sample(random: dice)</code> le lance – comme <code>srand</code> dans la leçon {{nr:zufall}}, mais seulement pour ce dé-là. Encore un piège : avec la forme avec bloc, même <em>lire</em> un mot manquant y enregistrerait une liste vide, c’est pourquoi on cherche les successeurs avec <code>fetch(word, [])</code>. Un mot sans successeur termine le texte :</p>"
+            "html": "<p>Faites-le écrire, maintenant. Partez de <code>\"the\"</code>, tirez l’un de ses successeurs avec <code>sample</code>, puis l’un des successeurs de <em>ce</em> mot-là, et ainsi de suite. Exécutez la cellule deux fois : le même texte, ou un nouveau ?</p>"
           },
           {
             "t": "c",
@@ -21984,7 +22453,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"the cat eats toast and the fox sings about chunky bacon\"</code> – chaque paire de mots voisins vient de l’histoire de Chunky, mais pas la phrase dans son ensemble. Essayez d’autres graines : avec <code>Random.new(16)</code>, la chaîne tombe sur <code>\"moon\"</code>, que rien n’a jamais suivi, et s’arrête tôt.</p><p>La même astuce marche avec des lettres, et elle invente alors des noms. Mettez un <code>.</code> avant et après chaque nom : une lettre qui suit un <code>.</code> est une première lettre, et un <code>.</code> qui suit une lettre signifie « le nom s’arrête ici » :</p>"
+            "html": "<p>Deux fois le même texte. <code>Random.new(24)</code> est un dé à part, avec une graine fixe, comme <code>srand</code> dans la leçon {{nr:zufall}}, et <code>sample(random: dice)</code> lance ce dé. Un autre nombre que 24 donne le plus souvent un autre texte. Chaque paire de mots voisins vient de l’histoire, mais pas la phrase entière. Un mot sans successeur termine le texte : <code>fetch(word, [])</code> le cherche sans enregistrer de liste vide.</p><p>La même astuce marche avec des lettres, et elle invente alors des noms. Un <code>.</code> avant et après chaque nom marque où il commence et où il finit :</p>"
           },
           {
             "t": "c",
@@ -21992,7 +22461,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Voilà les premières lettres des six noms. Maintenant la même chaîne qu’avant, lettre par lettre, d’un <code>.</code> au <code>.</code> suivant :</p>"
+            "html": "<p>Voici les premières lettres des six noms. Maintenant la même chaîne, lettre par lettre, d’un <code>.</code> au suivant :</p>"
           },
           {
             "t": "c",
@@ -22000,7 +22469,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quatre nouveaux noms de renard et un ancien : Foxy revient parce que la chaîne a, par hasard, suivi un nom d’origine. La table ne se souvient que d’<em>un</em> pas en arrière, c’est pourquoi les résultats sonnent presque juste puis partent dans tous les sens. Souvenez-vous de deux mots en arrière – une table construite avec <code>each_cons(3)</code> – et les textes ressemblent beaucoup plus à l’original (et le recopient plus souvent). Le clavier de votre téléphone qui propose le mot suivant repose sur la même idée, et les grands modèles de langage d’aujourd’hui en sont des parents lointains et infiniment plus grands : ils regardent des milliers de mots en arrière au lieu d’un seul.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>follower_counts(text)</code> : un hash qui associe chaque mot de <code>text</code> à un hash de ses successeurs avec le nombre de fois où chacun est venu – la table vue plus haut, avec <code>tally</code> appliqué à chaque liste. <code>follower_counts(\"the fox and the fox naps\")</code> vaut <code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>.</div>"
+            "html": "<p>Les noms sont faits de morceaux des six, et parfois un original revient. La table ne se souvient que d’<em>un</em> pas en arrière : les résultats sonnent presque juste, puis s’égarent. Une table construite avec <code>each_cons(3)</code> se souvient de deux mots : elle ressemble davantage à l’original, et le recopie plus souvent. Une telle suite de pas tirés au hasard s’appelle une <strong>chaîne de Markov</strong>, d’après Andreï Markov, qui a compté en 1913 combien de fois une voyelle suit une consonne dans <em>Eugène Onéguine</em> de Pouchkine.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>follower_counts(text)</code>. La méthode renvoie un hash qui associe chaque mot de <code>text</code> à un hash de ses successeurs, avec le nombre de fois où chacun est venu : la table vue plus haut, avec <code>tally</code> appliqué à chaque liste. <code>follower_counts(\"the fox and the fox naps\")</code> donne <code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>.</div>"
           },
           {
             "t": "x",
@@ -22010,7 +22479,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "follower_counts(\"the fox and the fox naps\") == { \"the\" => { \"fox\" => 2 }, \"fox\" => { \"and\" => 1, \"naps\" => 1 }, \"and\" => { \"the\" => 1 } } && follower_counts(\"bacon\") == {} && follower_counts(\"chunky bacon chunky bacon chunky\") == { \"chunky\" => { \"bacon\" => 2 }, \"bacon\" => { \"chunky\" => 2 } } && follower_counts(\"toast and\\njam and  toast\") == { \"toast\" => { \"and\" => 1 }, \"and\" => { \"jam\" => 1, \"toast\" => 1 }, \"jam\" => { \"and\" => 1 } }",
             "hint": "<code>table = Hash.new { |hash, key| hash[key] = [] }</code>, puis <code>text.split.each_cons(2) { |a, b| table[a] &lt;&lt; b }</code>, et à la fin <code>table.transform_values(&amp;:tally)</code>.",
-            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")"
+            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")",
+            "feedback": [
+              {
+                "if": "(follower_counts(\"a b a c\") rescue :raised).nil?",
+                "say": "<code>follower_counts</code> renvoie <code>nil</code>. La méthode se termine-t-elle par <code>puts</code> ? <code>puts</code> affiche le hash et renvoie <code>nil</code>. Mettez le hash sur la dernière ligne de la méthode, et affichez-le en dehors."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == {}",
+                "say": "Pour <code>\"a b a c\"</code>, <code>follower_counts</code> renvoie un hash vide. La table a-t-elle une valeur par défaut, comme <code>Hash.new([])</code> ? Alors tous les mots partagent cette seule valeur, et aucune clé n’est enregistrée. Un bloc enregistre une nouvelle liste pour chaque mot : <code>Hash.new { |hash, key| hash[key] = [] }</code>."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => [\"b\", \"c\"], \"b\" => [\"a\"] }",
+                "say": "Pour <code>\"a b a c\"</code>, <code>follower_counts</code> renvoie les listes de successeurs, <code>{ \"a\" =&gt; [\"b\", \"c\"], … }</code>. L’exercice demande des comptes : appliquez <code>tally</code> à chaque liste, par exemple avec <code>transform_values</code>."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => { \"b\" => 1, \"c\" => 1 } }",
+                "say": "Pour <code>\"a b a c\"</code>, le mot <code>\"b\"</code> manque. Les paires se chevauchent : a–b, b–a et a–c. <code>each_cons(2)</code> forme de telles paires ; <code>each_slice(2)</code> découpe les mots en paires séparées."
+              }
+            ]
           },
           {
             "t": "h",
@@ -22035,7 +22522,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Testo dal caso: le catene di Markov</h2><p>Un programma sa scrivere? Uno molto semplice sì, basta che prima legga qualcosa. L'idea risale al matematico russo Andrej Markov, che nel 1913 percorse lettera per lettera il romanzo in versi di Puškin <em>Evgenij Onegin</em> e contò quante volte una vocale segue una consonante e viceversa. La nostra versione lavora con le parole: per ogni parola annota quali parole sono venute dopo di lei in un testo, poi inventa un nuovo testo scegliendo sempre a caso uno di questi successori. Ecco la storia che ha letto Chunky, tagliata in parole. <code>each_cons(2)</code> le percorre a coppie sovrapposte: la prima e la seconda, la seconda e la terza, e così via:</p>"
+            "html": "<h2>Testo dal caso: le catene di Markov</h2><p>Un programma sa scrivere? Uno semplice sì, se prima ha letto qualcosa. Annota quale parola è venuta dopo quale, poi mette in fila queste coppie in un testo nuovo. Ecco una breve storia, tagliata in parole. <code>each_cons(2)</code> percorre le parole a coppie sovrapposte:</p>"
           },
           {
             "t": "c",
@@ -22043,7 +22530,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni coppia dice: “questa parola una volta è venuta dopo quella.” Ora raccogli le coppie in una tabella che contiene, per ogni parola, l'elenco delle parole che l'hanno seguita. Un hash con un elenco per ogni parola, ma quale elenco vuoto riceve una parola nuova? <code>Hash.new(0)</code> della lezione {{nr:hashes}} dà un valore predefinito alle chiavi mancanti, quindi <code>Hash.new([])</code> sembra la scelta ovvia. È una trappola:</p>"
+            "html": "<p>Ogni coppia dice: “questa parola una volta è venuta dopo quella”. Ora raccogli, per ogni parola, l'elenco delle parole che l'hanno seguita. Nella lezione {{nr:hashes}} <code>Hash.new(0)</code> dava 0 a ogni chiave mancante, quindi <code>Hash.new([])</code> dovrebbe dare un elenco vuoto. Prima di eseguire la cella: che cosa darà l'ultima riga, <code>trap[\"owl\"]</code>?</p>"
           },
           {
             "t": "c",
@@ -22051,7 +22538,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>{}</code>: l'hash è ancora vuoto, eppure <code>trap[\"owl\"]</code> risponde <code>[\"eats\", \"naps\"]</code>. Il valore predefinito è <em>un unico</em> array, condiviso da tutte le chiavi mancanti, e <code>&lt;&lt;</code> spinge le parole in quell'array condiviso senza mai salvare una chiave. (<code>Hash.new(0)</code> funziona solo perché <code>+= 1</code> salva un nuovo numero sotto la chiave.) La via d'uscita è la forma con il blocco: <code>Hash.new { |hash, key| hash[key] = [] }</code> esegue il blocco per ogni chiave mancante, e il blocco salva un <em>nuovo</em> array vuoto sotto quella chiave:</p>"
+            "html": "<p>L'hash è ancora vuoto, eppure <code>trap[\"owl\"]</code> dà <code>[\"eats\", \"naps\"]</code>. Tutte le chiavi mancanti condividono <em>un solo</em> array predefinito, e <code>&lt;&lt;</code> ci aggiunge le parole senza mai salvare una chiave. (<code>Hash.new(0)</code> funziona perché <code>+= 1</code> salva un numero nuovo.) Un blocco risolve il problema: <code>Hash.new { |hash, key| hash[key] = [] }</code> viene eseguito per ogni chiave mancante e ci salva sotto un <em>nuovo</em> array vuoto:</p>"
           },
           {
             "t": "c",
@@ -22059,7 +22546,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quella tabella è tutto ciò che il nostro programma “sa”. Le ripetizioni contano: dopo <code>\"the\"</code> è venuto due volte <code>\"fox\"</code>. <code>tally</code> le conta, e i conteggi sono le probabilità: in 2 casi su 5 <code>\"the\"</code> è seguito da <code>\"fox\"</code>, cioè il 40%:</p>"
+            "html": "<p>Questa tabella è tutto ciò che il programma “sa”. Dopo <code>\"the\"</code> è venuto due volte <code>\"fox\"</code>. <code>tally</code> conta i successori, e i conteggi sono le probabilità: <code>\"fox\"</code> viene 2 volte su 5, cioè nel 40 % dei casi:</p>"
           },
           {
             "t": "c",
@@ -22067,7 +22554,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Adesso lasciamolo scrivere. Parti da una parola, scegli a caso uno dei suoi successori, poi uno dei successori di <em>quella</em> parola, e così via. <code>sample</code> pesca dall'elenco, quindi un successore che compare due volte viene pescato due volte più spesso: le probabilità si sistemano da sole. Per ottenere lo stesso testo a ogni esecuzione, il dado riceve un seme: <code>Random.new(24)</code> è un dado a sé, e <code>sample(random: dice)</code> lo lancia, come <code>srand</code> nella lezione {{nr:zufall}}, ma solo per questo dado. Un'altra trappola: con la forma con il blocco, anche solo <em>leggere</em> una parola mancante salverebbe sotto di essa un elenco vuoto, per questo i successori si cercano con <code>fetch(word, [])</code>. Una parola senza successori chiude il testo:</p>"
+            "html": "<p>Ora fallo scrivere. Parti da <code>\"the\"</code>, pesca uno dei suoi successori con <code>sample</code>, poi uno dei successori di <em>quella</em> parola, e così via. Esegui la cella due volte: lo stesso testo o uno nuovo?</p>"
           },
           {
             "t": "c",
@@ -22075,7 +22562,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"the cat eats toast and the fox sings about chunky bacon\"</code>: ogni coppia di parole vicine viene dalla storia di Chunky, ma la frase nel suo insieme no. Prova altri semi: con <code>Random.new(16)</code> la catena finisce su <code>\"moon\"</code>, a cui non è mai seguito niente, e si ferma presto.</p><p>Lo stesso trucco funziona con le lettere, e allora inventa nomi. Metti un <code>.</code> prima e dopo ogni nome: una lettera che segue un <code>.</code> è una lettera iniziale, e un <code>.</code> che segue una lettera significa “il nome finisce qui”:</p>"
+            "html": "<p>Lo stesso testo tutte e due le volte. <code>Random.new(24)</code> è un dado tutto suo con un seme fisso, come <code>srand</code> nella lezione {{nr:zufall}}, e <code>sample(random: dice)</code> tira quel dado. Un numero diverso da 24 di solito dà un altro testo. Ogni coppia di parole vicine viene dalla storia, la frase intera no. Una parola senza successori chiude il testo: <code>fetch(word, [])</code> la cerca senza salvare un elenco vuoto.</p><p>Lo stesso trucco funziona con le lettere, e allora inventa nomi. Un <code>.</code> prima e dopo ogni nome segna dove comincia e dove finisce:</p>"
           },
           {
             "t": "c",
@@ -22083,7 +22570,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Queste sono le lettere iniziali dei sei nomi. Ora la stessa catena di prima, lettera per lettera, da un <code>.</code> al <code>.</code> successivo:</p>"
+            "html": "<p>Queste sono le iniziali dei sei nomi. Ora la stessa catena, lettera per lettera, da un <code>.</code> al successivo:</p>"
           },
           {
             "t": "c",
@@ -22091,7 +22578,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quattro nuovi nomi di volpe e uno vecchio: Foxy ritorna perché la catena per caso ha percorso un nome originale. La tabella ricorda solo <em>un</em> passo indietro, per questo i risultati suonano quasi giusti e poi divagano. Ricorda due parole indietro (una tabella da <code>each_cons(3)</code>) e i testi somigliano molto di più all'originale (e lo copiano più spesso). La tastiera del telefono che ti suggerisce la parola successiva funziona sulla stessa idea, e i grandi modelli linguistici di oggi ne sono parenti lontani ed enormemente più grandi: guardano indietro di migliaia di parole invece che di una.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>follower_counts(text)</code>: un hash che associa ogni parola di <code>text</code> a un hash dei suoi successori con quante volte è venuto ciascuno, cioè la tabella di sopra con <code>tally</code> applicato a ogni elenco. <code>follower_counts(\"the fox and the fox naps\")</code> è <code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>.</div>"
+            "html": "<p>I nomi sono fatti di pezzi dei sei, e a volte torna un originale. La tabella ricorda solo <em>un</em> passo indietro, perciò i risultati suonano quasi giusti e poi divagano. Una tabella costruita con <code>each_cons(3)</code> ricorda due parole: somiglia di più all'originale, e lo copia più spesso. Una catena di passi a caso come questa si chiama <strong>catena di Markov</strong>, da Andrej Markov, che nel 1913 contò quante volte una vocale segue una consonante in <em>Evgenij Onegin</em> di Puškin.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Hash.html#method-c-new' target='_blank'>Hash.new</a> · <a href='https://docs.ruby-lang.org/en/4.0/Array.html#method-i-sample' target='_blank'>Array#sample</a> · <a href='https://docs.ruby-lang.org/en/4.0/Random.html' target='_blank'>Random</a></div><div class='task'><strong>Esercizio:</strong> scrivi <code>follower_counts(text)</code>. Il metodo restituisce un hash che associa ogni parola di <code>text</code> a un hash dei suoi successori, con quante volte è venuto ciascuno: la tabella di sopra, con <code>tally</code> applicato a ogni elenco. <code>follower_counts(\"the fox and the fox naps\")</code> dà <code>{ \"the\" =&gt; { \"fox\" =&gt; 2 }, \"fox\" =&gt; { \"and\" =&gt; 1, \"naps\" =&gt; 1 }, \"and\" =&gt; { \"the\" =&gt; 1 } }</code>.</div>"
           },
           {
             "t": "x",
@@ -22101,7 +22588,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "follower_counts(\"the fox and the fox naps\") == { \"the\" => { \"fox\" => 2 }, \"fox\" => { \"and\" => 1, \"naps\" => 1 }, \"and\" => { \"the\" => 1 } } && follower_counts(\"bacon\") == {} && follower_counts(\"chunky bacon chunky bacon chunky\") == { \"chunky\" => { \"bacon\" => 2 }, \"bacon\" => { \"chunky\" => 2 } } && follower_counts(\"toast and\\njam and  toast\") == { \"toast\" => { \"and\" => 1 }, \"and\" => { \"jam\" => 1, \"toast\" => 1 }, \"jam\" => { \"and\" => 1 } }",
             "hint": "<code>table = Hash.new { |hash, key| hash[key] = [] }</code>, poi <code>text.split.each_cons(2) { |a, b| table[a] &lt;&lt; b }</code>, e alla fine <code>table.transform_values(&amp;:tally)</code>.",
-            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")"
+            "solution": "def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")",
+            "feedback": [
+              {
+                "if": "(follower_counts(\"a b a c\") rescue :raised).nil?",
+                "say": "<code>follower_counts</code> dà <code>nil</code>. Il metodo finisce con <code>puts</code>? <code>puts</code> mostra l'hash e dà <code>nil</code>. Metti l'hash nell'ultima riga del metodo, e stampalo fuori dal metodo."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == {}",
+                "say": "Per <code>\"a b a c\"</code>, <code>follower_counts</code> dà un hash vuoto. La tabella ha un valore predefinito, come <code>Hash.new([])</code>? Allora tutte le parole condividono quell'unico valore, e nessuna chiave viene salvata. Un blocco salva un elenco nuovo per ogni parola: <code>Hash.new { |hash, key| hash[key] = [] }</code>."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => [\"b\", \"c\"], \"b\" => [\"a\"] }",
+                "say": "Per <code>\"a b a c\"</code>, <code>follower_counts</code> dà gli elenchi dei successori, <code>{ \"a\" =&gt; [\"b\", \"c\"], … }</code>. L'esercizio chiede i conteggi: applica <code>tally</code> a ogni elenco, per esempio con <code>transform_values</code>."
+              },
+              {
+                "if": "(follower_counts(\"a b a c\") rescue nil) == { \"a\" => { \"b\" => 1, \"c\" => 1 } }",
+                "say": "Per <code>\"a b a c\"</code> manca la parola <code>\"b\"</code>. Le coppie si sovrappongono: a–b, b–a e a–c. <code>each_cons(2)</code> forma coppie così; <code>each_slice(2)</code> taglia le parole in coppie separate."
+              }
+            ]
           },
           {
             "t": "h",
@@ -22129,7 +22634,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Struct und Data – schnelle kleine Klassen</h2><p>Oft willst du ein paar Werte zusammenhalten: einen Punkt mit x und y, ein Buch mit Titel und Autor, einen Imbiss mit Name und Preis. Ein Hash kann das, aber ein Tippfehler im Schlüssel gibt dir ein stilles <code>nil</code>. <code>Struct</code> baut genau dafür eine kleine Klasse, in einer Zeile – ihr Name beginnt mit einem Grossbuchstaben, wie jede Klasse:</p>"
+            "html": "<h2>Struct und Data – schnelle kleine Klassen</h2><p>Oft gehören ein paar Werte zusammen: ein Punkt mit x und y, ein Buch mit Titel und Autor, eine Speise mit Name und Preis. Ein Hash kann sie halten, aber ein Tippfehler im Schlüssel gibt dir ein stilles <code>nil</code>. <code>Struct</code> baut dafür in einer Zeile eine kleine Klasse. Ihr Name beginnt wie jeder Klassenname mit einem Grossbuchstaben:</p>"
           },
           {
             "t": "c",
@@ -22137,15 +22642,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das Objekt kennt seine Felder: <code>speck.preis</code> statt <code>speck[:preis]</code>, und ein vertipptes <code>speck.prais</code> ist sofort ein Fehler statt eines heimlichen nil. Ein Struct wird schön ausgegeben, zwei mit denselben Werten sind gleich, und seine Felder lassen sich ändern:</p>"
+            "html": "<p>Das Objekt kennt seine Felder: <code>speck.preis</code> statt <code>speck[:preis]</code>, und ein vertipptes <code>speck.prais</code> ist sofort ein Fehler, kein stilles <code>nil</code>. Ein Feld änderst du mit <code>=</code>. Bevor du die Zelle ausführst: Sind zwei Speisen mit gleichem Namen und Preis gleich?</p>"
           },
           {
             "t": "c",
-            "code": "toast = Speise.new(\"Toast\", 2.0)\np toast == Speise.new(\"Toast\", 2.0)\ntoast.preis = 2.5\np toast.to_a\ntoast.to_h"
+            "code": "toast = Speise.new(\"Toast\", 2.0)\np toast == Speise.new(\"Toast\", 2.0)\ntoast.preis = 2.5\ntoast"
           },
           {
             "t": "h",
-            "html": "<p>Ein Block nach <code>Struct.new</code> fügt Methoden hinzu, genau wie in einer Klasse. Darin sind die Felder einfach mit ihrem Namen da. Wie weit ist es von zuhause zur Metzgerei?</p>"
+            "html": "<p>Ja: Zwei Structs mit denselben Werten sind gleich. Ein Block nach <code>Struct.new</code> fügt Methoden hinzu, wie in einer Klasse, und darin ist jedes Feld unter seinem Namen da. Wie weit ist es von zuhause zur Metzgerei?</p>"
           },
           {
             "t": "c",
@@ -22153,7 +22658,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Manchmal ist Veränderbarkeit genau das, was du nicht willst: eine Münze, ein Datum, ein Preis auf einer Quittung sollen bleiben, wie sie sind. <code>Data</code> ist dieselbe Idee ohne Setter – einmal gemacht, nie geändert. Du baust es mit Schlüsselwörtern, und <code>with</code> macht eine geänderte Kopie, während das Original unberührt bleibt:</p>"
+            "html": "<p>Die Antwort ist <code>5.0</code>. Manchmal soll sich ein Wert nie ändern: eine Münze, ein Datum, ein Preis auf einer Quittung. <code>Data</code> ist ein Struct ohne Setter. Die Zelle baut eine Münze mit Schlüsselwörtern, und <code>with</code> macht eine geänderte Kopie; das Original bleibt, wie es war:</p>"
           },
           {
             "t": "c",
@@ -22161,7 +22666,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Probier <code>franken.wert = 2</code>: Diese Methode gibt es nicht. Structs und Data-Objekte funktionieren mit allem, was du schon kennst – in Arrays, mit <code>sum</code>, mit <code>sort_by</code>. <code>&amp;:preis</code> ist die Kurzform von <code>{ |i| i.preis }</code>:</p>"
+            "html": "<p>Probier <code>franken.wert = 2</code>: Diese Methode gibt es nicht. Structs und Data-Objekte funktionieren mit allem, was du kennst – in Arrays, mit <code>sum</code>, mit <code>sort_by</code>. <code>&amp;:preis</code> aus Lektion {{nr:iteratoren}} steht für <code>{ |s| s.preis }</code>:</p>"
           },
           {
             "t": "c",
@@ -22169,17 +22674,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Braucht ein Objekt ein paar Felder und vielleicht eine oder zwei Methoden, ist Struct oder Data schneller als eine ganze Klasse. Bekommt es eigenes Verhalten, gib ihm eine <code>class</code> – wie das geht, zeigt die nächste Lektion.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Aufgabe:</strong> Bau ein Struct <code>Buch</code> mit den Feldern <code>titel</code>, <code>autor</code> und <code>seiten</code>, und gib ihm eine Methode <code>kurz?</code>, die für Bücher mit weniger als 200 Seiten wahr ist.</div>"
+            "html": "<p>Braucht ein Objekt ein paar Felder und vielleicht eine oder zwei Methoden, ist Struct oder Data schneller als eine ganze Klasse. Bekommt es eigenes Verhalten, gib ihm eine <code>class</code> – wie das geht, zeigt die nächste Lektion.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Aufgabe:</strong> Bau ein Struct <code>Buch</code> mit den Feldern <code>titel</code>, <code>autor</code> und <code>seiten</code> in dieser Reihenfolge, und gib ihm eine Methode <code>kurz?</code>, die für Bücher mit weniger als 200 Seiten wahr ist.</div>"
           },
           {
             "t": "x",
             "code": "# Buch = Struct.new(...) do\n#   def kurz?\n#     ...   # true bei weniger als 200 Seiten\n#   end\n# end\n\n# Buch.new(\"Why's (Poignant) Guide\", \"why\", 176).kurz?\n",
             "hints": [
-              "Wie <code>Ort</code> oben: <code>Struct.new</code> mit den drei Feldnamen als Symbole, dann ein <code>do</code>-Block mit <code>def kurz?</code> darin. In der Methode ist <code>seiten</code> einfach da."
+              "Wie <code>Ort</code> oben: <code>Struct.new</code> mit den drei Feldnamen als Symbole, dann ein <code>do</code>-Block mit <code>def kurz?</code> darin. In der Methode ist <code>seiten</code> unter seinem Namen da."
             ],
-            "check": "Buch < Struct && Buch.members == [:titel, :autor, :seiten] && Buch.new(\"A\", \"B\", 150).kurz? && !Buch.new(\"A\", \"B\", 300).kurz? && Buch.new(\"A\", \"B\", 150).titel == \"A\"",
+            "check": "Buch < Struct && Buch.members == [:titel, :autor, :seiten] && Buch.new(\"A\", \"B\", 150).kurz? && !Buch.new(\"A\", \"B\", 300).kurz? && !Buch.new(\"A\", \"B\", 200).kurz? && Buch.new(\"A\", \"B\", 150).titel == \"A\"",
             "hint": "<code>Buch = Struct.new(:titel, :autor, :seiten) do</code>, darin <code>def kurz?</code> → <code>seiten &lt; 200</code> → <code>end</code>, und ein <code>end</code> für den Block.",
-            "solution": "Buch = Struct.new(:titel, :autor, :seiten) do\n  def kurz?\n    seiten < 200\n  end\nend\n\nBuch.new(\"Why's (Poignant) Guide\", \"why\", 176).kurz?"
+            "solution": "Buch = Struct.new(:titel, :autor, :seiten) do\n  def kurz?\n    seiten < 200\n  end\nend\n\nBuch.new(\"Why's (Poignant) Guide\", \"why\", 176).kurz?",
+            "feedback": [
+              {
+                "if": "(Buch < Struct && !Buch.method_defined?(:kurz?) rescue false)",
+                "say": "<code>Buch</code> hat keine Methode <code>kurz?</code>. Setz <code>def kurz?</code> … <code>end</code> in den <code>do</code> … <code>end</code>-Block nach <code>Struct.new</code>, wie bei <code>Ort</code> oben."
+              },
+              {
+                "if": "(Buch.members.sort == [:autor, :seiten, :titel] && Buch.members != [:titel, :autor, :seiten] rescue false)",
+                "say": "<code>Buch</code> hat die richtigen Felder in einer anderen Reihenfolge. <code>Buch.new(\"…\", \"…\", 176)</code> füllt sie in der Reihenfolge von <code>Struct.new</code>: <code>titel</code>, <code>autor</code>, <code>seiten</code>."
+              },
+              {
+                "if": "(Buch.new(\"A\", \"B\", 300).kurz? rescue nil) && !(Buch.new(\"A\", \"B\", 150).kurz? rescue true)",
+                "say": "<code>kurz?</code> ist wahr für 300 Seiten und falsch für 150: Der Vergleich zeigt in die andere Richtung. Ein kurzes Buch hat <em>weniger</em> als 200 Seiten."
+              },
+              {
+                "if": "(Buch.new(\"A\", \"B\", 200).kurz? rescue nil) && (Buch.new(\"A\", \"B\", 150).kurz? rescue nil) && !(Buch.new(\"A\", \"B\", 300).kurz? rescue true)",
+                "say": "Ein Buch mit genau 200 Seiten zählt hier als kurz. Die Aufgabe sagt <em>weniger</em> als 200: <code>&lt;</code> statt <code>&lt;=</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -22204,7 +22727,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Struct and Data – quick little classes</h2><p>Often you want to keep a few values together: a point with x and y, a book with title and author, a snack with name and price. A hash can do it, but a typo in a key gives you a silent <code>nil</code>. <code>Struct</code> builds a small class for exactly that, in one line – its name starts with a capital letter, like every class:</p>"
+            "html": "<h2>Struct and Data – quick little classes</h2><p>Often a few values belong together: a point with x and y, a book with title and author, a snack with name and price. A hash can hold them, but a typo in a key gives you a silent <code>nil</code>. <code>Struct</code> builds a small class for this in one line. Like every class name, its name starts with a capital letter:</p>"
           },
           {
             "t": "c",
@@ -22212,15 +22735,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The object knows its fields: <code>bacon.price</code> instead of <code>bacon[:price]</code>, and a misspelt <code>bacon.prize</code> is an error at once rather than a sneaky nil. A Struct prints nicely, two with the same values are equal, and its fields can be changed:</p>"
+            "html": "<p>The object knows its fields: <code>bacon.price</code> rather than <code>bacon[:price]</code>, and a misspelt <code>bacon.prize</code> is an error at once, not a quiet <code>nil</code>. You can change a field with <code>=</code>. Before you run the cell: are two snacks with the same name and price equal?</p>"
           },
           {
             "t": "c",
-            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\np toast.to_a\ntoast.to_h"
+            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\ntoast"
           },
           {
             "t": "h",
-            "html": "<p>A block after <code>Struct.new</code> adds methods, just as in a class. Inside them, the fields are simply there by name. How far is it from home to the bacon shop?</p>"
+            "html": "<p>Yes: two Structs with the same values are equal. A block after <code>Struct.new</code> adds methods, as in a class, and inside them each field is there by its name. How far is it from home to the bacon shop?</p>"
           },
           {
             "t": "c",
@@ -22228,7 +22751,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Sometimes being changeable is exactly what you don't want: a coin, a date or a price on a receipt should stay as it is. <code>Data</code> is the same idea without setters – once made, never changed. You build it with keywords, and <code>with</code> makes a changed copy while the original stays untouched:</p>"
+            "html": "<p>The answer is <code>5.0</code>. Sometimes a value should never change: a coin, a date, a price on a receipt. <code>Data</code> is a Struct without setters. The cell builds a coin with keywords, and <code>with</code> makes a changed copy; the original stays as it was:</p>"
           },
           {
             "t": "c",
@@ -22236,7 +22759,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Try <code>franc.value = 2</code>: there is no such method. Structs and Data objects work with everything you already know – in arrays, with <code>sum</code>, with <code>sort_by</code>. <code>&amp;:price</code> is short for <code>{ |s| s.price }</code>:</p>"
+            "html": "<p>Try <code>franc.value = 2</code>: there is no such method. Structs and Data objects work with everything you know – in arrays, with <code>sum</code>, with <code>sort_by</code>. <code>&amp;:price</code> from lesson {{nr:iteratoren}} stands for <code>{ |s| s.price }</code>:</p>"
           },
           {
             "t": "c",
@@ -22244,17 +22767,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>When an object needs a few fields and perhaps a method or two, Struct or Data is quicker than a full class. When it grows behaviour of its own, give it a <code>class</code> – the next lesson shows how.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Task:</strong> Build a Struct <code>Book</code> with the fields <code>title</code>, <code>author</code> and <code>pages</code>, and give it a method <code>short?</code> that is true for books with fewer than 200 pages.</div>"
+            "html": "<p>When an object needs a few fields and perhaps a method or two, Struct or Data is quicker than a full class. When it grows behaviour of its own, give it a <code>class</code> – the next lesson shows how.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Task:</strong> Build a Struct <code>Book</code> with the fields <code>title</code>, <code>author</code> and <code>pages</code>, in that order, and give it a method <code>short?</code> that is true for books with fewer than 200 pages.</div>"
           },
           {
             "t": "x",
             "code": "# Book = Struct.new(...) do\n#   def short?\n#     ...   # true for fewer than 200 pages\n#   end\n# end\n\n# Book.new(\"Why's (Poignant) Guide\", \"why\", 176).short?\n",
             "hints": [
-              "Like <code>Spot</code> above: <code>Struct.new</code> with the three field names as symbols, then a <code>do</code> block with <code>def short?</code> inside. In the method, <code>pages</code> is simply there."
+              "Like <code>Spot</code> above: <code>Struct.new</code> with the three field names as symbols, then a <code>do</code> block with <code>def short?</code> inside. In the method, <code>pages</code> is there by its name."
             ],
-            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
+            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && !Book.new(\"A\", \"B\", 200).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
             "hint": "<code>Book = Struct.new(:title, :author, :pages) do</code>, inside <code>def short?</code> → <code>pages &lt; 200</code> → <code>end</code>, and an <code>end</code> for the block.",
-            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?"
+            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?",
+            "feedback": [
+              {
+                "if": "(Book < Struct && !Book.method_defined?(:short?) rescue false)",
+                "say": "<code>Book</code> has no method <code>short?</code>. Put <code>def short?</code> … <code>end</code> inside the <code>do</code> … <code>end</code> block after <code>Struct.new</code>, as in <code>Spot</code> above."
+              },
+              {
+                "if": "(Book.members.sort == [:author, :pages, :title] && Book.members != [:title, :author, :pages] rescue false)",
+                "say": "<code>Book</code> has the right fields in another order. <code>Book.new(\"…\", \"…\", 176)</code> fills them in the order of <code>Struct.new</code>: <code>title</code>, <code>author</code>, <code>pages</code>."
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 300).short? rescue nil) && !(Book.new(\"A\", \"B\", 150).short? rescue true)",
+                "say": "<code>short?</code> is true for 300 pages and false for 150: the comparison points the other way. A short book has <em>fewer</em> than 200 pages."
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 200).short? rescue nil) && (Book.new(\"A\", \"B\", 150).short? rescue nil) && !(Book.new(\"A\", \"B\", 300).short? rescue true)",
+                "say": "A book with exactly 200 pages counts as short here. The task says <em>fewer</em> than 200: <code>&lt;</code> rather than <code>&lt;=</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -22279,7 +22820,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>StructとData – 手軽な小さいクラス</h2><p>いくつかの値をひとまとめにしたいことはよくあります。たとえば、xとyのある点、題名と著者のある本、名前と値段のあるおやつなどです。ハッシュでもできますが、キーを打ちまちがえると、だまって<code>nil</code>が返ってきます。<code>Struct</code>は、まさにそのための小さなクラスを1行で作ります。どのクラスとも同じく、名前は大文字で始めます：</p>"
+            "html": "<h2>StructとData – 手軽な小さいクラス</h2><p>いくつかの値をひとまとめにしたいことはよくあります。xとyのある点、題名と著者のある本、名前と値段のあるおやつなどです。ハッシュでもできますが、キーを打ちまちがえると、だまって<code>nil</code>が返ってきます。<code>Struct</code>は、そのための小さなクラスを1行で作ります。どのクラスとも同じく、名前は大文字で始めます：</p>"
           },
           {
             "t": "c",
@@ -22287,15 +22828,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>このオブジェクトは自分のフィールドを知っています。<code>bacon[:price]</code>ではなく<code>bacon.price</code>と書き、<code>bacon.prize</code>と打ちまちがえれば、こっそりnilになるのではなく、すぐにエラーになります。Structはきれいに表示され、同じ値の2つは等しく、フィールドは変更できます：</p>"
+            "html": "<p>このオブジェクトは自分のフィールドを知っています。<code>bacon[:price]</code>ではなく<code>bacon.price</code>と書きます。<code>bacon.prize</code>と打ちまちがえると、だまって<code>nil</code>になるのではなく、すぐにエラーになります。フィールドは<code>=</code>で変えられます。実行する前に考えてみてください。名前も値段も同じおやつが2つあったら、等しいでしょうか？</p>"
           },
           {
             "t": "c",
-            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\np toast.to_a\ntoast.to_h"
+            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\ntoast"
           },
           {
             "t": "h",
-            "html": "<p><code>Struct.new</code>のあとにブロックを書くと、クラスと同じようにメソッドを追加できます。メソッドの中では、フィールドは名前でそのまま使えます。家からベーコン屋さんまで、どれくらいでしょう？</p>"
+            "html": "<p>等しくなります。同じ値を持つStructどうしは等しいのです。<code>Struct.new</code>のあとにブロックを書くと、クラスと同じようにメソッドを追加できます。メソッドの中では、フィールドを名前で使えます。家からベーコン屋さんまで、どれくらいでしょう？</p>"
           },
           {
             "t": "c",
@@ -22303,7 +22844,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>変えられることが、かえって困る場合もあります。硬貨、日付、レシートの値段は、そのままであるべきです。<code>Data</code>は同じ考え方で、セッターがありません。一度作ったら、決して変わりません。キーワードで作り、<code>with</code>は変更したコピーを作ります。元のものはそのままです：</p>"
+            "html": "<p>答えは<code>5.0</code>です。値がけっして変わってはいけないこともあります。硬貨、日付、レシートの値段などです。<code>Data</code>は、セッターのないStructです。このセルではキーワードで硬貨を作ります。<code>with</code>は変更したコピーを作り、元のものはそのままです：</p>"
           },
           {
             "t": "c",
@@ -22311,7 +22852,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>franc.value = 2</code>を試してみてください。そんなメソッドはありません。StructやDataのオブジェクトは、もう知っているものと何でも組み合わせられます。配列に入れたり、<code>sum</code>や<code>sort_by</code>を使ったり。<code>&amp;:price</code>は<code>{ |s| s.price }</code>の短い書き方です：</p>"
+            "html": "<p><code>franc.value = 2</code>を試してみてください。そんなメソッドはありません。StructやDataのオブジェクトは、もう知っているものと何でも組み合わせられます。配列に入れたり、<code>sum</code>や<code>sort_by</code>を使ったり。<code>&amp;:price</code>は、レッスン{{nr:iteratoren}}で見た<code>{ |s| s.price }</code>の短い書き方です：</p>"
           },
           {
             "t": "c",
@@ -22319,7 +22860,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>フィールドがいくつかと、メソッドが1つか2つあればよいなら、StructやDataのほうが完全なクラスより手軽です。自分のふるまいがふえてきたら、<code>class</code>にしましょう。その方法は次のレッスンで見ます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Struct.html' target='_blank'>Struct</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Data.html' target='_blank'>Data</a></div><div class='task'><strong>課題：</strong>フィールド<code>title</code>、<code>author</code>、<code>pages</code>を持つStruct<code>Book</code>を作り、200ページ未満の本なら真になるメソッド<code>short?</code>をつけましょう。</div>"
+            "html": "<p>フィールドがいくつかと、メソッドが1つか2つあればよいなら、StructやDataのほうが完全なクラスより手軽です。自分のふるまいがふえてきたら、<code>class</code>にしましょう。その方法は次のレッスンで見ます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/Struct.html' target='_blank'>Struct</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Data.html' target='_blank'>Data</a></div><div class='task'><strong>課題：</strong>フィールド<code>title</code>、<code>author</code>、<code>pages</code>をこの順に持つStruct<code>Book</code>を作り、200ページ未満の本なら真になるメソッド<code>short?</code>をつけましょう。</div>"
           },
           {
             "t": "x",
@@ -22327,9 +22868,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上の<code>Spot</code>と同じだよ。3つのフィールド名をシンボルにして<code>Struct.new</code>に渡して、<code>do</code>ブロックの中に<code>def short?</code>を書くんだ。メソッドの中では<code>pages</code>がそのまま使えるよ。"
             ],
-            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
+            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && !Book.new(\"A\", \"B\", 200).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
             "hint": "<code>Book = Struct.new(:title, :author, :pages) do</code>、中に<code>def short?</code> → <code>pages &lt; 200</code> → <code>end</code>、そしてブロックの<code>end</code>だよ。",
-            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?"
+            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?",
+            "feedback": [
+              {
+                "if": "(Book < Struct && !Book.method_defined?(:short?) rescue false)",
+                "say": "<code>Book</code>にメソッド<code>short?</code>がないよ。<code>def short?</code> … <code>end</code>を、<code>Struct.new</code>のあとの<code>do</code> … <code>end</code>ブロックの中に書こう。上の<code>Spot</code>と同じだよ。"
+              },
+              {
+                "if": "(Book.members.sort == [:author, :pages, :title] && Book.members != [:title, :author, :pages] rescue false)",
+                "say": "<code>Book</code>のフィールドは合っているけど、順番がちがうよ。<code>Book.new(\"…\", \"…\", 176)</code>は<code>Struct.new</code>の順に値を入れるんだ：<code>title</code>、<code>author</code>、<code>pages</code>。"
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 300).short? rescue nil) && !(Book.new(\"A\", \"B\", 150).short? rescue true)",
+                "say": "<code>short?</code>が300ページで真、150ページで偽になっているよ。比べる向きが逆なんだ。短い本は200ページ<em>未満</em>だよ。"
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 200).short? rescue nil) && (Book.new(\"A\", \"B\", 150).short? rescue nil) && !(Book.new(\"A\", \"B\", 300).short? rescue true)",
+                "say": "ちょうど200ページの本が短いことになっているよ。課題は200ページ<em>未満</em>だから、<code>&lt;=</code>ではなく<code>&lt;</code>を使おう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -22354,7 +22913,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Struct et Data : de petites classes vite faites</h2><p>Souvent, on veut garder quelques valeurs ensemble : un point avec x et y, un livre avec titre et auteur, un en-cas avec nom et prix. Un hash peut s'en charger, mais une faute de frappe dans une clé vous donne un <code>nil</code> silencieux. <code>Struct</code> construit une petite classe exactement pour cela, en une ligne ; son nom commence par une majuscule, comme celui de toute classe :</p>"
+            "html": "<h2>Struct et Data : de petites classes vite faites</h2><p>Souvent, quelques valeurs vont ensemble : un point avec x et y, un livre avec titre et auteur, un en-cas avec nom et prix. Un hash peut les garder, mais une faute de frappe dans une clé vous donne un <code>nil</code> silencieux. <code>Struct</code> construit pour cela une petite classe en une ligne. Comme tout nom de classe, son nom commence par une majuscule :</p>"
           },
           {
             "t": "c",
@@ -22362,15 +22921,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'objet connaît ses champs : <code>bacon.price</code> au lieu de <code>bacon[:price]</code>, et un <code>bacon.prize</code> mal orthographié provoque immédiatement une erreur au lieu d'un nil sournois. Un Struct s'affiche joliment, deux Structs avec les mêmes valeurs sont égaux, et ses champs peuvent être modifiés :</p>"
+            "html": "<p>L'objet connaît ses champs : <code>bacon.price</code> plutôt que <code>bacon[:price]</code>, et un <code>bacon.prize</code> mal orthographié provoque aussitôt une erreur, pas un <code>nil</code> silencieux. Un champ se modifie avec <code>=</code>. Avant d'exécuter la cellule : deux en-cas avec le même nom et le même prix sont-ils égaux ?</p>"
           },
           {
             "t": "c",
-            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\np toast.to_a\ntoast.to_h"
+            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\ntoast"
           },
           {
             "t": "h",
-            "html": "<p>Un bloc après <code>Struct.new</code> ajoute des méthodes, exactement comme dans une classe. À l'intérieur, les champs sont tout simplement disponibles par leur nom. Quelle distance sépare la maison de la boutique de bacon ?</p>"
+            "html": "<p>Oui : deux Structs avec les mêmes valeurs sont égaux. Un bloc après <code>Struct.new</code> ajoute des méthodes, comme dans une classe, et à l'intérieur chaque champ est accessible par son nom. Quelle distance sépare la maison de la boutique de bacon ?</p>"
           },
           {
             "t": "c",
@@ -22378,7 +22937,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Parfois, pouvoir être modifié est justement ce que l'on ne veut pas : une pièce de monnaie, une date ou un prix sur un ticket de caisse doivent rester tels quels. <code>Data</code> reprend la même idée, sans setters : une fois créé, jamais modifié. On le construit avec des mots-clés, et <code>with</code> crée une copie modifiée tandis que l'original reste intact :</p>"
+            "html": "<p>La réponse est <code>5.0</code>. Parfois, une valeur ne doit jamais changer : une pièce de monnaie, une date, un prix sur un ticket de caisse. <code>Data</code> est un Struct sans setters. La cellule crée une pièce avec des mots-clés, et <code>with</code> en fait une copie modifiée ; l'original reste tel quel :</p>"
           },
           {
             "t": "c",
@@ -22386,7 +22945,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Essayez <code>franc.value = 2</code> : cette méthode n'existe pas. Les objets Struct et Data fonctionnent avec tout ce que vous connaissez déjà : dans des arrays, avec <code>sum</code>, avec <code>sort_by</code>. <code>&amp;:price</code> est l'abréviation de <code>{ |s| s.price }</code> :</p>"
+            "html": "<p>Essayez <code>franc.value = 2</code> : cette méthode n'existe pas. Les objets Struct et Data fonctionnent avec tout ce que vous connaissez : dans des arrays, avec <code>sum</code>, avec <code>sort_by</code>. <code>&amp;:price</code>, vu dans la leçon {{nr:iteratoren}}, remplace <code>{ |s| s.price }</code> :</p>"
           },
           {
             "t": "c",
@@ -22394,17 +22953,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quand un objet a besoin de quelques champs et peut-être d'une ou deux méthodes, Struct ou Data va plus vite qu'une classe complète. Quand il acquiert un comportement propre, donnez-lui une <code>class</code> : la leçon suivante vous montre comment.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Exercice :</strong> Construisez un Struct <code>Book</code> avec les champs <code>title</code>, <code>author</code> et <code>pages</code>, et donnez-lui une méthode <code>short?</code> qui est vraie pour les livres de moins de 200 pages.</div>"
+            "html": "<p>Quand un objet a besoin de quelques champs et peut-être d'une ou deux méthodes, Struct ou Data va plus vite qu'une classe complète. Quand il acquiert un comportement propre, donnez-lui une <code>class</code> : la leçon suivante vous montre comment.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Exercice :</strong> Construisez un Struct <code>Book</code> avec les champs <code>title</code>, <code>author</code> et <code>pages</code>, dans cet ordre, et donnez-lui une méthode <code>short?</code> qui est vraie pour les livres de moins de 200 pages.</div>"
           },
           {
             "t": "x",
             "code": "# Book = Struct.new(...) do\n#   def short?\n#     ...   # vrai pour moins de 200 pages\n#   end\n# end\n\n# Book.new(\"Why's (Poignant) Guide\", \"why\", 176).short?\n",
             "hints": [
-              "Comme <code>Spot</code> plus haut : <code>Struct.new</code> avec les trois noms de champs sous forme de symboles, puis un bloc <code>do</code> contenant <code>def short?</code>. Dans la méthode, <code>pages</code> est tout simplement disponible."
+              "Comme <code>Spot</code> plus haut : <code>Struct.new</code> avec les trois noms de champs sous forme de symboles, puis un bloc <code>do</code> contenant <code>def short?</code>. Dans la méthode, <code>pages</code> est accessible par son nom."
             ],
-            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
+            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && !Book.new(\"A\", \"B\", 200).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
             "hint": "<code>Book = Struct.new(:title, :author, :pages) do</code>, à l'intérieur <code>def short?</code> → <code>pages &lt; 200</code> → <code>end</code>, et un <code>end</code> pour le bloc.",
-            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?"
+            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?",
+            "feedback": [
+              {
+                "if": "(Book < Struct && !Book.method_defined?(:short?) rescue false)",
+                "say": "<code>Book</code> n'a pas de méthode <code>short?</code>. Placez <code>def short?</code> … <code>end</code> dans le bloc <code>do</code> … <code>end</code> qui suit <code>Struct.new</code>, comme pour <code>Spot</code> plus haut."
+              },
+              {
+                "if": "(Book.members.sort == [:author, :pages, :title] && Book.members != [:title, :author, :pages] rescue false)",
+                "say": "<code>Book</code> a les bons champs, dans un autre ordre. <code>Book.new(\"…\", \"…\", 176)</code> les remplit dans l'ordre de <code>Struct.new</code> : <code>title</code>, <code>author</code>, <code>pages</code>."
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 300).short? rescue nil) && !(Book.new(\"A\", \"B\", 150).short? rescue true)",
+                "say": "<code>short?</code> est vrai pour 300 pages et faux pour 150 : la comparaison va dans l'autre sens. Un livre court a <em>moins</em> de 200 pages."
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 200).short? rescue nil) && (Book.new(\"A\", \"B\", 150).short? rescue nil) && !(Book.new(\"A\", \"B\", 300).short? rescue true)",
+                "say": "Un livre d'exactement 200 pages compte ici comme court. L'exercice dit <em>moins</em> de 200 : <code>&lt;</code> plutôt que <code>&lt;=</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -22429,7 +23006,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Struct e Data – piccole classi al volo</h2><p>Spesso vuoi tenere insieme alcuni valori: un punto con x e y, un libro con titolo e autore, uno spuntino con nome e prezzo. Un hash può farlo, ma un errore di battitura in una chiave ti restituisce un <code>nil</code> silenzioso. <code>Struct</code> costruisce in una riga una piccola classe proprio per questo; il suo nome inizia con la maiuscola, come quello di ogni classe:</p>"
+            "html": "<h2>Struct e Data – piccole classi al volo</h2><p>Spesso alcuni valori vanno insieme: un punto con x e y, un libro con titolo e autore, uno spuntino con nome e prezzo. Un hash può tenerli, ma un errore di battitura in una chiave ti dà un <code>nil</code> silenzioso. <code>Struct</code> costruisce per questo una piccola classe in una riga. Come ogni nome di classe, il suo inizia con la maiuscola:</p>"
           },
           {
             "t": "c",
@@ -22437,15 +23014,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'oggetto conosce i suoi campi: <code>bacon.price</code> invece di <code>bacon[:price]</code>, e un <code>bacon.prize</code> scritto male è subito un errore invece di un nil subdolo. Una Struct si stampa in modo leggibile, due con gli stessi valori sono uguali, e i suoi campi si possono modificare:</p>"
+            "html": "<p>L'oggetto conosce i suoi campi: <code>bacon.price</code> invece di <code>bacon[:price]</code>, e un <code>bacon.prize</code> scritto male è subito un errore, non un <code>nil</code> silenzioso. Un campo si cambia con <code>=</code>. Prima di eseguire la cella: due spuntini con lo stesso nome e lo stesso prezzo sono uguali?</p>"
           },
           {
             "t": "c",
-            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\np toast.to_a\ntoast.to_h"
+            "code": "toast = Snack.new(\"toast\", 2.0)\np toast == Snack.new(\"toast\", 2.0)\ntoast.price = 2.5\ntoast"
           },
           {
             "t": "h",
-            "html": "<p>Un blocco dopo <code>Struct.new</code> aggiunge metodi, proprio come in una classe. Dentro di essi i campi sono semplicemente disponibili per nome. Quanto dista casa dal negozio di bacon?</p>"
+            "html": "<p>Sì: due Struct con gli stessi valori sono uguali. Un blocco dopo <code>Struct.new</code> aggiunge metodi, come in una classe, e dentro i metodi ogni campo si usa col suo nome. Quanto dista casa dal negozio di bacon?</p>"
           },
           {
             "t": "c",
@@ -22453,7 +23030,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A volte poter cambiare è proprio ciò che non vuoi: una moneta, una data o un prezzo su uno scontrino devono restare come sono. <code>Data</code> è la stessa idea senza setter: una volta creato, non cambia più. Lo costruisci con parole chiave, e <code>with</code> crea una copia modificata mentre l'originale resta intatto:</p>"
+            "html": "<p>La risposta è <code>5.0</code>. A volte un valore non deve cambiare mai: una moneta, una data, un prezzo su uno scontrino. <code>Data</code> è una Struct senza setter. La cella crea una moneta con parole chiave, e <code>with</code> ne fa una copia modificata; l'originale resta com'era:</p>"
           },
           {
             "t": "c",
@@ -22461,7 +23038,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Prova <code>franc.value = 2</code>: questo metodo non esiste. Gli oggetti Struct e Data funzionano con tutto ciò che conosci già: negli array, con <code>sum</code>, con <code>sort_by</code>. <code>&amp;:price</code> è l'abbreviazione di <code>{ |s| s.price }</code>:</p>"
+            "html": "<p>Prova <code>franc.value = 2</code>: questo metodo non esiste. Gli oggetti Struct e Data funzionano con tutto ciò che conosci: negli array, con <code>sum</code>, con <code>sort_by</code>. <code>&amp;:price</code>, visto nella lezione {{nr:iteratoren}}, sta per <code>{ |s| s.price }</code>:</p>"
           },
           {
             "t": "c",
@@ -22469,17 +23046,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quando un oggetto ha bisogno di qualche campo e magari di un metodo o due, Struct o Data fanno prima di una classe completa. Quando acquista un comportamento tutto suo, dagli una <code>class</code>: la prossima lezione mostra come.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Esercizio:</strong> costruisci una Struct <code>Book</code> con i campi <code>title</code>, <code>author</code> e <code>pages</code>, e dalle un metodo <code>short?</code> che è vero per i libri con meno di 200 pagine.</div>"
+            "html": "<p>Quando un oggetto ha bisogno di qualche campo e magari di un metodo o due, Struct o Data fanno prima di una classe completa. Quando acquista un comportamento tutto suo, dagli una <code>class</code>: la prossima lezione mostra come.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Struct.html' target='_blank'>Struct</a> · <a href='https://docs.ruby-lang.org/en/4.0/Data.html' target='_blank'>Data</a></div><div class='task'><strong>Esercizio:</strong> costruisci una Struct <code>Book</code> con i campi <code>title</code>, <code>author</code> e <code>pages</code>, in quest'ordine, e dalle un metodo <code>short?</code> che è vero per i libri con meno di 200 pagine.</div>"
           },
           {
             "t": "x",
             "code": "# Book = Struct.new(...) do\n#   def short?\n#     ...   # vero per meno di 200 pagine\n#   end\n# end\n\n# Book.new(\"Why's (Poignant) Guide\", \"why\", 176).short?\n",
             "hints": [
-              "Come <code>Spot</code> sopra: <code>Struct.new</code> con i tre nomi dei campi come simboli, poi un blocco <code>do</code> con dentro <code>def short?</code>. Nel metodo, <code>pages</code> è semplicemente disponibile."
+              "Come <code>Spot</code> sopra: <code>Struct.new</code> con i tre nomi dei campi come simboli, poi un blocco <code>do</code> con dentro <code>def short?</code>. Nel metodo, <code>pages</code> si usa col suo nome."
             ],
-            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
+            "check": "Book < Struct && Book.members == [:title, :author, :pages] && Book.new(\"A\", \"B\", 150).short? && !Book.new(\"A\", \"B\", 300).short? && !Book.new(\"A\", \"B\", 200).short? && Book.new(\"A\", \"B\", 150).title == \"A\"",
             "hint": "<code>Book = Struct.new(:title, :author, :pages) do</code>, dentro <code>def short?</code> → <code>pages &lt; 200</code> → <code>end</code>, e un <code>end</code> per il blocco.",
-            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?"
+            "solution": "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?",
+            "feedback": [
+              {
+                "if": "(Book < Struct && !Book.method_defined?(:short?) rescue false)",
+                "say": "<code>Book</code> non ha il metodo <code>short?</code>. Metti <code>def short?</code> … <code>end</code> dentro il blocco <code>do</code> … <code>end</code> dopo <code>Struct.new</code>, come per <code>Spot</code> sopra."
+              },
+              {
+                "if": "(Book.members.sort == [:author, :pages, :title] && Book.members != [:title, :author, :pages] rescue false)",
+                "say": "<code>Book</code> ha i campi giusti in un altro ordine. <code>Book.new(\"…\", \"…\", 176)</code> li riempie nell'ordine di <code>Struct.new</code>: <code>title</code>, <code>author</code>, <code>pages</code>."
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 300).short? rescue nil) && !(Book.new(\"A\", \"B\", 150).short? rescue true)",
+                "say": "<code>short?</code> è vero per 300 pagine e falso per 150: il confronto va nell'altro verso. Un libro corto ha <em>meno</em> di 200 pagine."
+              },
+              {
+                "if": "(Book.new(\"A\", \"B\", 200).short? rescue nil) && (Book.new(\"A\", \"B\", 150).short? rescue nil) && !(Book.new(\"A\", \"B\", 300).short? rescue true)",
+                "say": "Un libro di esattamente 200 pagine qui conta come corto. L'esercizio dice <em>meno</em> di 200: <code>&lt;</code> invece di <code>&lt;=</code>."
+              }
+            ]
           },
           {
             "t": "h",

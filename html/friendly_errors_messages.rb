@@ -478,11 +478,11 @@ module FriendlyErrors
       "it" => "`%{meth}` chiama se stesso all'infinito\nUn metodo che chiama se stesso (ricorsione) ha bisogno di un caso in cui si ferma – ad es. `return 1 if n <= 1` all'inizio."
     },
     loop_var: {
-      "de" => "Diese Schleife hört vielleicht nie auf\nDie `%{kw}`-Schleife in Zeile %{line} prüft `%{var}`, aber `%{var}` ändert sich darin nie. Mit ▶ würde sie laufen, bis die Seite hängt – zähl `%{var}` in der Schleife weiter, z. B. `%{var} += 1`.",
-      "en" => "This loop may never stop\nThe `%{kw}` loop on line %{line} checks `%{var}`, but `%{var}` never changes inside it. With ▶ it would run until the page freezes – update `%{var}` inside the loop, e.g. `%{var} += 1`.",
-      "ja" => "このループは終わらないかもしれません\n%{line}行目の `%{kw}` ループは `%{var}` を調べていますが、ループの中で `%{var}` が変わりません。▶ で実行するとページが固まるまで動き続けます。ループの中で `%{var} += 1` のように `%{var}` を更新してください。",
-      "fr" => "Cette boucle risque de ne jamais s'arrêter\nLa boucle `%{kw}` de la ligne %{line} teste `%{var}`, mais `%{var}` ne change jamais à l'intérieur. Avec ▶, elle tournerait jusqu'à ce que la page se fige – mettez `%{var}` à jour dans la boucle, par ex. `%{var} += 1`.",
-      "it" => "Questo ciclo potrebbe non fermarsi mai\nIl ciclo `%{kw}` alla riga %{line} controlla `%{var}`, ma `%{var}` non cambia mai al suo interno. Con ▶ girerebbe finché la pagina si blocca – aggiorna `%{var}` dentro il ciclo, ad es. `%{var} += 1`."
+      "de" => "Diese Schleife hört vielleicht nie auf\nDie `%{kw}`-Schleife in Zeile %{line} prüft `%{var}`, aber `%{var}` ändert sich darin nie. Sie würde immer weiterlaufen – zähl `%{var}` in der Schleife weiter, z. B. `%{var} += 1`.",
+      "en" => "This loop may never stop\nThe `%{kw}` loop on line %{line} checks `%{var}`, but `%{var}` never changes inside it. It would run on and on – update `%{var}` inside the loop, e.g. `%{var} += 1`.",
+      "ja" => "このループは終わらないかもしれません\n%{line}行目の `%{kw}` ループは `%{var}` を調べていますが、ループの中で `%{var}` が変わりません。このままでは、いつまでも回り続けます。ループの中で `%{var} += 1` のように `%{var}` を更新してください。",
+      "fr" => "Cette boucle risque de ne jamais s'arrêter\nLa boucle `%{kw}` de la ligne %{line} teste `%{var}`, mais `%{var}` ne change jamais à l'intérieur. Elle tournerait sans fin – mettez `%{var}` à jour dans la boucle, par ex. `%{var} += 1`.",
+      "it" => "Questo ciclo potrebbe non fermarsi mai\nIl ciclo `%{kw}` alla riga %{line} controlla `%{var}`, ma `%{var}` non cambia mai al suo interno. Girerebbe all'infinito – aggiorna `%{var}` dentro il ciclo, ad es. `%{var} += 1`."
     },
     loop_no_break: {
       "de" => "Diese Schleife hört nie auf\n`loop do` in Zeile %{line} läuft, bis ein `break` kommt – und darin steht keins.",

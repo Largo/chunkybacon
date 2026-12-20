@@ -789,22 +789,31 @@ module FriendlyErrors
     find(:stack, { meth: meth }, at: at, label: :lbl_here)
   end
 
-  # a live run's time limit (html/autorun.rb): only when a loop looks endless
-  rule :endless_loop, "AutoRun::Stopped" do |c|
+  # a run's time limit, or a loop ▶ did not start (html/autorun.rb): only
+  # when a loop looks endless
+  rule :endless_loop, "AutoRun::Stopped", "AutoRun::TooLong", "AutoRun::SilentLoop" do |c|
     found = nil
     c.lines.each_with_index do |l, i|
       code = c.strip_comment(l)
       indent = code[/^\s*/].length
       if (m = code.match(/^\s*(while|until)\s+(.+?)(\s+do)?\s*$/))
-        body = c.lines[(i + 1)...(c.end_of(i, indent) - 1)].to_a.map { |x| c.strip_comment(x) }.join("\n")
-        vars = m[2].scan(/(?<![.:@\w])([a-z_]\w*)(?![\w(?!])/).flatten - %w[true false nil and or not]
+        cond = m[2]
+        # a whole loop on one line ("while true do x = 1 end"): its condition
+        # and its body are both on it
+        if (one = cond.match(/\A(.+?)(?:\s+do\b|\s*;)(.*?)\bend\s*\z/))
+          cond = one[1]
+          body = one[2]
+        else
+          body = c.lines[(i + 1)...(c.end_of(i, indent) - 1)].to_a.map { |x| c.strip_comment(x) }.join("\n")
+        end
+        vars = cond.scan(/(?<![.:@\w])([a-z_]\w*)(?![\w(?!])/).flatten - %w[true false nil and or not]
         vars.select! { |v| c.assignments.key?(v) }
         stuck = vars.find do |v|
           !body.match?(/\b#{v}\s*([-+*\/|&]?=(?!=)|<<)|\b#{v}\.(\w+!|push|pop|shift|unshift|delete|clear|concat)/)
         end
         if stuck && vars.all? { |v| v == stuck || !body.match?(/\b#{v}\s*[-+*\/]?=(?!=)/) }
           found = find(:loop_var, { kw: m[1], line: i + 1, var: stuck }, at: c.word_at(i + 1, stuck), label: :lbl_loop)
-        elsif vars.empty? && m[2].strip.match?(/\A(true|1)\z/) && !body.match?(/\b(break|return|raise|exit)\b/)
+        elsif vars.empty? && cond.strip.match?(/\A(true|1)\z/) && !body.match?(/\b(break|return|raise|exit)\b/)
           found = find(:loop_no_break, { line: i + 1 }, at: c.word_at(i + 1, m[1]), label: :lbl_here)
         end
       elsif code.match?(/\bloop\s+(do|\{)/)

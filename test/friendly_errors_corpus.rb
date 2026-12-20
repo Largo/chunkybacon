@@ -88,6 +88,11 @@ module FriendlyErrors
     { id: "while-never-counts", lesson: "schleifen", live: true, code: %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\nend), expect: :endless_loop },
     { id: "plusplus", lesson: "schleifen", code: %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\n  i++\nend), expect: :syn_plusplus },
     { id: "loop-without-break", lesson: "schleifen", live: true, code: %(loop do\n  puts "Chunky Bacon!"\nend), expect: :endless_loop },
+    # ▶: the same mistakes, stopped by the ▶ time limit - or, a loop that
+    # makes no event, not started at all
+    { id: "run-while-never-counts", lesson: "schleifen", run: true, code: %(i = 0\nwhile i < 5\n  puts "Chunky Bacon!"\nend), expect: :endless_loop },
+    { id: "run-one-line-loop", lesson: "schleifen", run: true, code: %(i = 0\nwhile i < 5 do x = i end), expect: :endless_loop },
+    { id: "run-silent-loop", lesson: "schleifen", run: true, code: %(x = 0\nwhile true do x = 1 end), expect: :endless_loop },
     # ---- 7 arrays
     { id: "array-missing-bracket", lesson: "arrays", code: %(breakfast = ["egg", "toast"\nbreakfast << "bacon"), expect: :syn_bracket },
     { id: "push-missing-paren", lesson: "arrays", code: "breakfast = [\"egg\", \"toast\"]\nbreakfast.push(\"bacon\"\nbreakfast", expect: :syn_bracket },

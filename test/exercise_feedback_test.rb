@@ -38,6 +38,16 @@ class ExerciseFeedbackTest < Minitest::Test
                                        { "if" => "raise Exception", "say" => "x" }, { "if" => "exit", "say" => "x" }], bind)
   end
 
+  # past ▶'s time limit a condition does not just fail: the check says so
+  def test_a_condition_past_the_time_limit_is_not_swallowed
+    stub = Module.new
+    stub.const_set(:TooLong, Class.new(Exception))
+    Object.const_set(:AutoRun, stub) unless defined?(AutoRun)
+    assert_raises(AutoRun::TooLong) do
+      ExerciseFeedback.first([{ "if" => "raise AutoRun::TooLong", "say" => "x" }, { "if" => "true", "say" => "y" }], bind)
+    end
+  end
+
   def test_no_entries_no_answer
     assert_nil ExerciseFeedback.first(nil, bind)
     assert_nil ExerciseFeedback.first([], bind)
