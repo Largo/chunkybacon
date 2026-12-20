@@ -224,6 +224,20 @@ class AutoRunTest < Minitest::Test
     end
   end
 
+  # a call-driven loop compiled inside untraced and run after it is still
+  # stopped (in its own process: a failure would hang)
+  def test_a_loop_compiled_inside_untraced_is_stopped_later
+    code = "AutoRun.untraced { eval(%q(def later\n  n = 0\n  while true do n += 1 end\nend), binding, %q(chunky.rb)) }\nlater"
+    script = "require #{File.expand_path('../html/autorun', __dir__).dump}\n" \
+             "begin\n  AutoRun.with_run_limit([%q(chunky.rb)], 0.2) { eval(#{code.dump}, binding, %q(chunky.rb)) }\n" \
+             "  puts %q(ran through)\nrescue AutoRun::TooLong\n  puts %q(stopped)\nend\n"
+    out = IO.popen([RbConfig.ruby, "-e", script, err: %i[child out]]) do |io|
+      Thread.new { sleep 20; Process.kill(:KILL, io.pid) rescue nil }
+      io.read
+    end
+    assert_equal "stopped", out.strip
+  end
+
   # page code (untraced) is off the clock for the targeted line hooks too
   def test_untraced_learner_lines_are_off_the_clock
     assert_equal :done, run_limited("AutoRun.untraced do\n  sleep 0.2\n  300.times do\n    x = 1\n  end\nend\n:done", 0.05)

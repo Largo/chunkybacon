@@ -145,7 +145,12 @@ module AutoRun
 
         learn(iseq, kind == :calls, callable?(data))
         watch.(iseq, %i[line], &tick)
-        every_call.() if kind == :calls
+        next unless kind == :calls
+
+        every_call.()
+        # compiled inside untraced (every_call waits): it switches the watch
+        # on once it runs
+        watch.(iseq, %i[call b_call line], &every_call)
       end
       compiled.enable { yield }
     ensure
