@@ -5686,13 +5686,15 @@ MORE_SOLUTIONS = {
            %(items = []\nFile.write("shopping.txt", "bacon\\neggs\\nbread")\nFile.read("shopping.txt").each_line { |line| items << line.chomp }\np items),
            %(File.write("shopping.txt", %w[bacon eggs bread].join("\\n"))\nitems = File.read("shopping.txt").split("\\n")),
            %(list = ["bacon", "eggs", "bread"]\nFile.write("shopping.txt", list.join("\\n") + "\\n")\nitems = File.readlines("shopping.txt").map(&:chomp)\nputs items),
-           %(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = []\nFile.foreach("shopping.txt") { |line| items.push(line.strip) })],
+           %(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = []\nFile.foreach("shopping.txt") { |line| items.push(line.strip) }),
+           %(File.write("shopping.txt", "bacon\\neggs\\nbread\\n")\nitems = %w[]\nFile.foreach("shopping.txt") { |line| items << line.chomp })],
   "de" => [%(File.write("einkauf.txt", "Speck\\n")\nFile.write("einkauf.txt", "Eier\\n", mode: "a")\nFile.write("einkauf.txt", "Brot\\n", mode: "a")\nartikel = File.readlines("einkauf.txt", chomp: true)),
            %(File.open("einkauf.txt", "w") { |f| f.puts "Speck", "Eier", "Brot" }\nartikel = File.foreach("einkauf.txt").map(&:chomp)\nputs artikel),
            %(artikel = []\nFile.write("einkauf.txt", "Speck\\nEier\\nBrot")\nFile.read("einkauf.txt").each_line { |zeile| artikel << zeile.chomp }\np artikel),
            %(File.write("einkauf.txt", %w[Speck Eier Brot].join("\\n"))\nartikel = File.read("einkauf.txt").split("\\n")),
            %(liste = ["Speck", "Eier", "Brot"]\nFile.write("einkauf.txt", liste.join("\\n") + "\\n")\nartikel = File.readlines("einkauf.txt").map(&:chomp)\nputs artikel),
-           %(File.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nartikel = []\nFile.foreach("einkauf.txt") { |zeile| artikel.push(zeile.strip) })]
+           %(File.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nartikel = []\nFile.foreach("einkauf.txt") { |zeile| artikel.push(zeile.strip) }),
+           %(File.write("einkauf.txt", "Speck\\nEier\\nBrot\\n")\nartikel = %w[]\nFile.foreach("einkauf.txt") { |zeile| artikel << zeile.chomp })]
 },
 # dateien bonus: a hash and max_by, foreach with partition and a best = ""
 # to start from
@@ -5735,10 +5737,12 @@ MORE_SOLUTIONS = {
 "doku" => {
   "en" => [%(digit_sum = 2026.digits.reduce(:+)\npairs = (1..6).each_slice(2).to_a),
            %(digit_sum = 2026.digits.inject { |a, b| a + b }\npairs = []\n[1, 2, 3, 4, 5, 6].each_slice(2) { |pair| pairs << pair }\np digit_sum, pairs),
-           %(digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).map { |s| s }\nputs "digit sum #1: \#{digit_sum}")],
+           %(digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).map { |s| s }\nputs "digit sum #1: \#{digit_sum}"),
+           %(digit_sum = 2026.digits.sum\npairs = (1..6).each_slice(2).to_a\np pairs == [[1, 2], [3, 4], [5, 6]])],
   "de" => [%(quersumme = 2026.digits.reduce(:+)\npaare = (1..6).each_slice(2).to_a),
            %(quersumme = 2026.digits.inject { |a, b| a + b }\npaare = []\n[1, 2, 3, 4, 5, 6].each_slice(2) { |paar| paare << paar }\np quersumme, paare),
-           %(quersumme = 2026.digits.sum\npaare = [1, 2, 3, 4, 5, 6].each_slice(2).map { |s| s }\nputs "Quersumme #1: \#{quersumme}")]
+           %(quersumme = 2026.digits.sum\npaare = [1, 2, 3, 4, 5, 6].each_slice(2).map { |s| s }\nputs "Quersumme #1: \#{quersumme}"),
+           %(quersumme = 2026.digits.sum\npaare = (1..6).each_slice(2).to_a\np paare == [[1, 2], [3, 4], [5, 6]])]
 },
 # klassen: a reader written out, endless methods and a Struct make the
 # same fox; the piggy bank through attr_accessor and self, without an @

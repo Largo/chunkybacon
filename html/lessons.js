@@ -23631,7 +23631,7 @@ window.LESSONS_JSON = JSON.stringify({
               },
               {
                 "if": "(Rotfuchs < Waldtier && Rotfuchs.instance_methods(false).include?(:vorstellen) rescue false)",
-                "say": "<code>Rotfuchs</code> schreibt ein eigenes <code>vorstellen</code>. Lösch es: <code>Rotfuchs</code> erbt das von <code>Waldtier</code>, und das ruft <code>laut</code> schon auf."
+                "say": "<code>Rotfuchs</code> schreibt ein eigenes <code>vorstellen</code>. Lösch es: <code>Rotfuchs</code> erbt das von <code>Waldtier</code>, und das ruft <code>laut</code> schon auf. Lade danach die Seite neu: Eine Methode, die Ruby schon kennt, bleibt bis dahin bestehen, auch wenn ihr <code>def</code> nicht mehr in der Zelle steht."
               },
               {
                 "if": "(Rotfuchs < Waldtier && Rotfuchs.new(\"Kaz\").laut.nil? rescue false)",
@@ -23712,7 +23712,7 @@ window.LESSONS_JSON = JSON.stringify({
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
-                "say": "<code>RedFox</code> writes its own <code>introduce</code>. Delete it: <code>RedFox</code> inherits the one from <code>ForestAnimal</code>, and that one already calls <code>sound</code>."
+                "say": "<code>RedFox</code> writes its own <code>introduce</code>. Delete it: <code>RedFox</code> inherits the one from <code>ForestAnimal</code>, and that one already calls <code>sound</code>. Then reload the page: a method Ruby already knows stays until the reload, even when its <code>def</code> is gone from the cell."
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
@@ -23793,7 +23793,7 @@ window.LESSONS_JSON = JSON.stringify({
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
-                "say": "<code>RedFox</code>が自分の<code>introduce</code>を書いているよ。消してしまおう。<code>RedFox</code>は<code>ForestAnimal</code>のものを継承していて、それがもう<code>sound</code>を呼んでいるんだ。"
+                "say": "<code>RedFox</code>が自分の<code>introduce</code>を書いているよ。消してしまおう。<code>RedFox</code>は<code>ForestAnimal</code>のものを継承していて、それがもう<code>sound</code>を呼んでいるんだ。そのあとページを再読み込みしてね。セルから<code>def</code>を消しても、Rubyがもう知っているメソッドは再読み込みまで残っているんだ。"
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
@@ -23874,7 +23874,7 @@ window.LESSONS_JSON = JSON.stringify({
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
-                "say": "<code>RedFox</code> écrit son propre <code>introduce</code>. Supprimez-le : <code>RedFox</code> hérite de celui de <code>ForestAnimal</code>, qui appelle déjà <code>sound</code>."
+                "say": "<code>RedFox</code> écrit son propre <code>introduce</code>. Supprimez-le : <code>RedFox</code> hérite de celui de <code>ForestAnimal</code>, qui appelle déjà <code>sound</code>. Puis rechargez la page : une méthode que Ruby connaît déjà reste jusque-là, même si son <code>def</code> a disparu de la cellule."
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
@@ -23955,7 +23955,7 @@ window.LESSONS_JSON = JSON.stringify({
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
-                "say": "<code>RedFox</code> scrive un proprio <code>introduce</code>. Cancellalo: <code>RedFox</code> eredita quello di <code>ForestAnimal</code>, che chiama già <code>sound</code>."
+                "say": "<code>RedFox</code> scrive un proprio <code>introduce</code>. Cancellalo: <code>RedFox</code> eredita quello di <code>ForestAnimal</code>, che chiama già <code>sound</code>. Poi ricarica la pagina: un metodo che Ruby conosce già resta fino ad allora, anche se il suo <code>def</code> non è più nella cella."
               },
               {
                 "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
@@ -25357,7 +25357,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Such wie in der zweiten Zelle: Welche Methoden von <code>2026</code> haben <code>dig</code> im Namen, welche Methoden der Liste <code>slice</code>? Oder schau auf den Seiten von <code>Integer</code> und <code>Enumerable</code> nach."
             ],
-            "check": "->(src) { quersumme == 10 && paare == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bquersumme\\s*=\\s*10\\b/) && !src.match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "check": "->(src) { quersumme == 10 && paare == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bquersumme\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
             "hint": "Gesucht sind <code>digits</code> und <code>each_slice</code>. <code>digits</code> liefert ein Array, und <code>sum</code> zählt es zusammen. Die Doku sagt <code>each_slice(n) → enumerator</code>: Ohne Block bekommst du einen Enumerator, und <code>to_a</code> macht daraus ein Array.",
             "solution": "quersumme = 2026.digits.sum\npaare = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
             "feedback": [
@@ -25435,7 +25435,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Search as in the second cell: which methods of <code>2026</code> have <code>dig</code> in their name, which methods of the list have <code>slice</code>? Or look on the <code>Integer</code> and <code>Enumerable</code> pages."
             ],
-            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
             "hint": "You are looking for <code>digits</code> and <code>each_slice</code>. <code>digits</code> gives an array, and <code>sum</code> adds it up. The docs say <code>each_slice(n) → enumerator</code>: without a block you get an Enumerator, and <code>to_a</code> makes an array of it.",
             "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
             "feedback": [
@@ -25513,7 +25513,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "2つ目のセルと同じように探してみて。<code>2026</code>のメソッドで名前に<code>dig</code>が入るのはどれ？ リストのメソッドで<code>slice</code>が入るのは？ <code>Integer</code>と<code>Enumerable</code>のページを見てもいいよ。"
             ],
-            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
             "hint": "探しているのは<code>digits</code>と<code>each_slice</code>だよ。<code>digits</code>は配列を返すから、<code>sum</code>で足そう。るりまには<code>each_slice(n) -&gt; Enumerator</code>とあるよね。ブロックなしだとEnumeratorが返ってくるから、<code>to_a</code>で配列にしよう。",
             "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
             "feedback": [
@@ -25591,7 +25591,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Cherchez comme dans la deuxième cellule : quelles méthodes de <code>2026</code> ont <code>dig</code> dans leur nom, quelles méthodes de la liste ont <code>slice</code> ? Ou regardez les pages <code>Integer</code> et <code>Enumerable</code>."
             ],
-            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
             "hint": "Vous cherchez <code>digits</code> et <code>each_slice</code>. <code>digits</code> donne un array, et <code>sum</code> en fait la somme. La documentation indique <code>each_slice(n) → enumerator</code> : sans bloc, vous obtenez un Enumerator, et <code>to_a</code> en fait un array.",
             "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
             "feedback": [
@@ -25669,7 +25669,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Cerca come nella seconda cella: quali metodi di <code>2026</code> hanno <code>dig</code> nel nome, quali metodi della lista hanno <code>slice</code>? Oppure guarda le pagine di <code>Integer</code> ed <code>Enumerable</code>."
             ],
-            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
             "hint": "Cerchi <code>digits</code> ed <code>each_slice</code>. <code>digits</code> dà un array, e <code>sum</code> lo somma. La documentazione dice <code>each_slice(n) → enumerator</code>: senza blocco ottieni un Enumerator, e <code>to_a</code> lo trasforma in un array.",
             "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
             "feedback": [
@@ -25757,7 +25757,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Schritte. Zuerst <code>File.write</code>, mit einem Text, in dem nach jedem Artikel ein Zeilenumbruch steht, <code>\\n</code>. Dann <code>File.read</code>, und aus dem Ergebnis machst du mit <code>lines</code> ein Array, wie bei den Notizen."
             ],
-            "check": "->(src, set) { File.exist?(\"einkauf.txt\") && artikel.is_a?(Array) && artikel.length == 3 && artikel.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && artikel == File.read(\"einkauf.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten })",
+            "check": "->(src, set) { File.exist?(\"einkauf.txt\") && artikel.is_a?(Array) && artikel.length == 3 && artikel.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && artikel == File.read(\"einkauf.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "Der Text sieht etwa so aus: <code>\"Speck\\nEier\\nBrot\\n\"</code>. Zum Zurücklesen rufst du <code>File.read(\"einkauf.txt\")</code> auf und hängst <code>.lines(chomp: true)</code> an; das kommt in <code>artikel</code>.",
             "solution": "File.write(\"einkauf.txt\", \"Speck\\nEier\\nBrot\\n\")\nartikel = File.read(\"einkauf.txt\").lines(chomp: true)",
             "feedback": [
@@ -25774,7 +25774,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "In <code>artikel</code> gehören genau drei Zeilen, eine pro Artikel. Schau dir den Text an, den du schreibst: nach jedem Artikel ein <code>\\n</code> und keine leere Zeile."
               },
               {
-                "if": "(->(src, set) { artikel.is_a?(Array) && artikel.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "if": "(->(src, set) { artikel.is_a?(Array) && artikel.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
                 "say": "Die drei Artikel sind da, aber eingetippt. Die Aufgabe will sie aus der Datei zurückgelesen haben: Lass <code>File.read</code> sie holen."
               }
             ]
@@ -25872,7 +25872,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two steps. First <code>File.write</code>, with a text in which a line break, <code>\\n</code>, follows each item. Then <code>File.read</code>, and make an array of what it gives with <code>lines</code>, as you did with the notes."
             ],
-            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "The text to write looks like <code>\"bacon\\neggs\\nbread\\n\"</code>. To read it back, call <code>File.read(\"shopping.txt\")</code> and then <code>.lines(chomp: true)</code> on the result; that goes into <code>items</code>.",
             "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
             "feedback": [
@@ -25889,7 +25889,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>items</code> should hold exactly three lines, one per item. Look at the text you write: one <code>\\n</code> after each item, and no empty line."
               },
               {
-                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
                 "say": "The three items are there, but typed in. The task wants them read back from the file: let <code>File.read</code> fetch them."
               }
             ]
@@ -25987,7 +25987,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "2ステップだよ。まず<code>File.write</code>で、品物ごとに改行<code>\\n</code>を入れた文字列を書く。次に<code>File.read</code>で読んで、メモのときと同じように<code>lines</code>で配列にしよう。"
             ],
-            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "書く文字列は<code>\"bacon\\neggs\\nbread\\n\"</code>のような形。読み戻すには<code>File.read(\"shopping.txt\")</code>を呼んで、その結果に<code>.lines(chomp: true)</code>をつなげる。それを<code>items</code>に入れよう。",
             "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
             "feedback": [
@@ -26004,7 +26004,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>items</code>には、品物1つにつき1行、ちょうど3行が入るはずだよ。書きこむ文字列を見直してみて。品物ごとに<code>\\n</code>を1つ、空の行はなし。"
               },
               {
-                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
                 "say": "3つの品物はそろっているけど、手で打ちこんだものだね。課題ではファイルから読み戻すことになっているよ。<code>File.read</code>に取ってきてもらおう。"
               }
             ]
@@ -26102,7 +26102,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux étapes. D'abord <code>File.write</code>, avec un texte où chaque article est suivi d'un saut de ligne, <code>\\n</code>. Puis <code>File.read</code>, et faites un tableau de ce qu'il rend avec <code>lines</code>, comme pour les notes."
             ],
-            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "Le texte à écrire ressemble à <code>\"bacon\\neggs\\nbread\\n\"</code>. Pour le relire, appelez <code>File.read(\"shopping.txt\")</code>, puis <code>.lines(chomp: true)</code> sur le résultat ; c'est cela qui va dans <code>items</code>.",
             "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
             "feedback": [
@@ -26119,7 +26119,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>items</code> doit contenir exactement trois lignes, une par article. Regardez le texte que vous écrivez : un <code>\\n</code> après chaque article, et pas de ligne vide."
               },
               {
-                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
                 "say": "Les trois articles sont là, mais tapés à la main. L'exercice veut qu'ils soient relus depuis le fichier : laissez <code>File.read</code> aller les chercher."
               }
             ]
@@ -26217,7 +26217,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due passi. Prima <code>File.write</code>, con un testo in cui dopo ogni articolo c'è un a capo, <code>\\n</code>. Poi <code>File.read</code>, e con <code>lines</code> fai un array di quello che restituisce, come con gli appunti."
             ],
-            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "Il testo da scrivere è tipo <code>\"bacon\\neggs\\nbread\\n\"</code>. Per rileggerlo chiama <code>File.read(\"shopping.txt\")</code> e poi <code>.lines(chomp: true)</code> sul risultato; è questo che va in <code>items</code>.",
             "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
             "feedback": [
@@ -26234,7 +26234,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "In <code>items</code> vanno esattamente tre righe, una per articolo. Guarda il testo che scrivi: un <code>\\n</code> dopo ogni articolo, e nessuna riga vuota."
               },
               {
-                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
                 "say": "I tre articoli ci sono, ma scritti a mano. L'esercizio vuole che siano riletti dal file: lascia che sia <code>File.read</code> a prenderli."
               }
             ]

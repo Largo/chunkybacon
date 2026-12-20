@@ -8,7 +8,7 @@ Verdicts: ✅ belegt · ⚠️ ungenau / unfair · ❌ falsch · ❓ unbelegt
 
 | # | Claim (cell, en) | Verdict | Source / measurement | Fix |
 |---|------------------|---------|----------------------|-----|
-| 1 | A web app is any object that answers `call(env)` and returns status, headers, body; the body yields strings with `each` (0, 2) | ✅ | rack 3.2.7 `SPEC.rdoc` (the gem in html/gems/cache) | — |
+| 1 | A web app is any object that answers `call(env)` and returns status, headers, body; the body yields strings with `each` (0, 2) | ✅ | rack 3.2.7 `SPEC.rdoc` (the gem in html/gems/cache): true for enumerable bodies, the kind the lesson uses; SPEC also allows streaming bodies that respond to `call(stream)` instead | — (lesson shows only enumerable bodies) |
 | 2 | Rack 3 wants header names in lower case (2) | ✅ | rack 3.2.7 `SPEC.rdoc`: header keys must not contain uppercase ASCII | dropped "as HTTP/2 does" (not needed) |
 | 3 | The mini browser sends nothing over a network: it builds the request in the page and calls the app itself (2) | ✅ | html/rack_playground.rb (`env_for`, `request` calls `app.call`), HANDOVER §6 | new: says what differs from a real computer |
 | 4 | Under `map "/shop"` the inner app sees `PATH_INFO` `/bacon`, `SCRIPT_NAME` `/shop`; a middleware outside logs `/shop/bacon` (7, 8) | ✅ | ran cell 7 with rack 3.2.7 (CRuby 3.3.6, check_harness) and in the page (Chromium, 2026-12-20) | — |
