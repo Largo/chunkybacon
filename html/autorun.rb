@@ -67,8 +67,12 @@ module AutoRun
     end
 
     # Instructions that make a TracePoint event (:c_call, :b_call): a call
-    # of any kind - `i < 10` and `i += 1` are calls too (opt_lt, opt_plus)
-    CALLS = /\A(?:send|opt_|invoke|yield|sendforward|objtostring)/
+    # of any kind - `i < 10` and `i += 1` are calls too (opt_lt, opt_plus).
+    # Not these: a constant read (`String`), a frozen literal (`"a".freeze`,
+    # `-"a"`, `[1].freeze`, `{}.freeze`, `[1, 2].include?(x)`) and `"#{s}"`
+    # with a String in it make no event, so a loop of only those is silent.
+    NO_CALL = %w[getconstant_path str_freeze str_uminus ary_freeze hash_freeze duparray_send].freeze
+    CALLS = /\A(?:send|opt_(?!(?:#{NO_CALL.join('|')})\z)|invoke|yield|sendforward)/
     LOOP_JUMPS = %i[jump branchif branchunless branchnil].freeze
 
     # true when the code has a loop the time limit could never stop: one

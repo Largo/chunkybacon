@@ -49,7 +49,8 @@ class AutoRunTest < Minitest::Test
   def test_silent_loops_are_found
     ["while true do end", "while true do x = 1 end", "x = 1 while true", "until false; end",
      "begin; end while true", "while true\n  # wait\nend", "def f\n  while true do y = 2 end\nend",
-     "[1].each { while true; end }"].each do |code|
+     "[1].each { while true; end }", "while true do String end", "while true do Float::INFINITY end",
+     "while true do \"a\".freeze end", "while true do -\"a\" end", "s = \"a\"\nwhile true do \"\#{s}\" end"].each do |code|
       assert AutoRun.silent_loop?(code), code
     end
   end
@@ -57,7 +58,8 @@ class AutoRunTest < Minitest::Test
   def test_loops_that_make_events_are_not_silent
     ["loop {}", "i = 0\ni += 1 while i < 10", "while true\n  puts 1\nend", "while true\n  x = 1\nend",
      "i = 0\nwhile i < 5\n  i += 1\nend", "x = 0\nx = x + 1 until x > 3", "for i in 1..3 do end",
-     "3.times { }", "loop do\n  break\nend", "puts 'no loop'", "def f(x\n"].each do |code|
+     "3.times { }", "loop do\n  break\nend", "puts 'no loop'", "def f(x\n",
+     "x = [1]\nwhile true do x.size end", "h = {}\nwhile true do h[:a] end", "while true do String.new end"].each do |code|
       refute AutoRun.silent_loop?(code), code
     end
   end
@@ -205,6 +207,12 @@ class AutoRunTest < Minitest::Test
   end
   # a silent loop an eval compiles while the cell runs: stopped before it
   # starts, on ▶ and in a live run
+  # a one-line loop that only reads a constant makes no event at all: it
+  # is refused, and a run of it does not hang
+  def test_a_loop_of_constant_reads_is_not_started
+    assert_raises(AutoRun::SilentLoop) { run_limited("eval('while true do String end', binding, 'chunky.rb')") }
+  end
+
   def test_a_silent_loop_compiled_while_running_is_not_started
     code = %(x = 0\neval("while true do x = 1 end"))
     assert_raises(AutoRun::SilentLoop) { run_limited(code) }
