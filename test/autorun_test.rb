@@ -255,7 +255,11 @@ class AutoRunTest < Minitest::Test
     end
     page = "t = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n" \
            "1.then while Process.clock_gettime(Process::CLOCK_MONOTONIC) - t < 0.3\n:done"
-    assert_equal :done, AutoRun.with_run_limit(["chunky.rb"], 0.05) { eval(page, binding, "page.rb") }
+    # the learner line first: its call-driven loop switches the watch on
+    assert_equal :done, AutoRun.with_run_limit(["chunky.rb"], 0.05) {
+      eval("i = 0\ni += 1 while i < 9", binding, "chunky.rb")
+      eval(page, binding, "page.rb")
+    }
   end
 
   # page code (untraced) is off the clock for the targeted line hooks too
