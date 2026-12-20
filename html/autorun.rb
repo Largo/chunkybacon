@@ -128,6 +128,8 @@ module AutoRun
         watch.(iseq, %i[line], &tick)
         watch.(iseq, %i[call b_call line], &every_call) if calls
       end
+      # a method whose piece was let go (HARD_MAX) may still be called
+      every_call.() if @lost_methods
       compiled = TracePoint.new(:script_compiled) do |tp|
         iseq = tp.instruction_sequence
         next unless iseq && own?(iseq.path, paths)
@@ -157,8 +159,9 @@ module AutoRun
     # Only a plain `def` at the top or in a class body can be "defined again";
     # `def obj.x`, `class << obj` and a `def` inside a block get a name of
     # their own, so they are never taken as replaced. Past HARD_MAX pieces the
-    # oldest go whatever they define: a method from that far back can lose
-    # its watch (the price of keeping the list bounded).
+    # oldest go whatever they define; once one that defined a method has
+    # gone, every later run watches all calls (the slower way), so that
+    # method's loop is still stopped.
     MAX_LEARNED = 300
     HARD_MAX = 2000
 
@@ -168,7 +171,10 @@ module AutoRun
       learned << [iseq, calls, defines]
       return if learned.size <= MAX_LEARNED
 
-      learned.shift(learned.size - HARD_MAX) if learned.size > HARD_MAX
+      if learned.size > HARD_MAX
+        gone = learned.shift(learned.size - HARD_MAX)
+        @lost_methods ||= gone.any? { |_, _, names| names.any? }
+      end
 
       newer = Hash.new(0)
       learned.each { |_, _, names| names.each { |name| newer[name] += 1 } }

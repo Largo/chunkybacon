@@ -271,11 +271,16 @@ class AutoRunTest < Minitest::Test
   def test_the_learned_list_stays_bounded
     bind = binding
     hard = AutoRun.singleton_class::HARD_MAX
+    run_limited("def oldest_#{object_id}\n  n = 1\n  n += 1 while n > 0\nend", 0.2, bind)
     (hard + 20).times { |i| run_limited("def unique_#{i}_#{object_id} = #{i}", 0.2, bind) }
     assert_operator AutoRun.learned.size, :<=, hard
     assert_equal 7, run_limited("unique_7_#{object_id}", 0.2, bind)
+    # the first piece has gone, but its method is still stopped
+    refute AutoRun.learned.any? { |_, _, names| names.include?("oldest_#{object_id}") }
+    assert_raises(AutoRun::TooLong) { run_limited("oldest_#{object_id}", 0.2, bind) }
   ensure
     AutoRun.learned.clear # 2000 kept pieces would hold up the other tests
+    AutoRun.instance_variable_set(:@lost_methods, nil)
   end
   # a method a live run defines is watched when a check calls it after the
   # live run (main.rb's check_exercise under with_run_limit)
