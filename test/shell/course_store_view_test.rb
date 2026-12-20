@@ -40,7 +40,7 @@ class CourseStoreViewTest < Minitest::Test
   # (bridge.js; the stub does the same with html/lesson_refs.rb)
   def test_references_arrive_numbered
     html = @course.cells(@course.index("klassen"), "en").map { |c| c.html.to_s }.join
-    assert_includes html, "as learned in lesson #{lesson_number("methoden")}:"
+    assert_includes html, "as in lesson #{lesson_number("methoden")}."
     refute_includes html, "{{nr:"
   end
 

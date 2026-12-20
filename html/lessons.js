@@ -23101,7 +23101,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Klassen – eigene Dinge erschaffen</h2><p>In Ruby ist <em>alles</em> ein Objekt. Mit einer <strong>Klasse</strong> baust du deine eigenen Objekte. Eine Klasse ist wie ein Bauplan: Sie beschreibt, was ihre Objekte wissen und können. Mit <code>new</code> baust du nach diesem Plan ein Objekt – so viele du willst:</p>"
+            "html": "<h2>Klassen – eigene Dinge erschaffen</h2><p>In der letzten Lektion hat <code>Struct.new</code> eine kleine Klasse in einer Zeile gebaut. Jetzt schreibst du eine Klasse ganz aus, von <code>class</code> bis <code>end</code>. Führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -23109,7 +23109,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>initialize</code> läuft bei <code>Katze.new</code>. Variablen mit <code>@</code> heissen <strong>Instanzvariablen</strong> und gehören zum Objekt, und <code>attr_reader :name</code> macht <code>@name</code> von aussen lesbar – probiere <code>k.name</code>! Und noch ein Aha: <code>attr_reader :name</code> ist kein Spezialbefehl, sondern ein ganz normaler Methodenaufruf ohne Klammern – wie in Lektion {{nr:methoden}} gelernt: <code>attr_reader(:name)</code>.</p><p>Jedes Objekt hat seine eigenen Instanzvariablen. Zwei Katzen aus demselben Bauplan wissen nichts voneinander:</p>"
+            "html": "<p><code>class Katze</code> … <code>end</code> ist eine <strong>Klasse</strong>, ein Bauplan für Katzen. <code>Katze.new(\"Mimi\")</code> baut danach ein Objekt und ruft dabei <code>initialize</code> mit <code>\"Mimi\"</code> auf. Eine Variable mit <code>@</code> davor ist eine <strong>Instanzvariable</strong>: <code>@name</code> gehört zu genau diesem Objekt und bleibt bei ihm. Jetzt zwei Katzen aus derselben Klasse. Was ergibt die letzte Zeile?</p>"
           },
           {
             "t": "c",
@@ -23117,15 +23117,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>attr_reader</code> macht einen Wert nur lesbar. Soll er sich auch von aussen ändern lassen, nimm <code>attr_accessor</code> – lesen <em>und</em> schreiben. Die Methoden einer Klasse dürfen die Instanzvariablen lesen und ändern; so merkt sich jedes Objekt seinen Zustand. Und eine Methode namens <code>to_s</code> bestimmt, wie das Objekt als Text aussieht – <code>puts</code> und die Interpolation fragen danach:</p>"
+            "html": "<p><code>[\"Mimi\", \"Felix\", \"Miau!\"]</code>: Jede Katze behält ihr eigenes <code>@name</code>. Von aussen kommst du über eine Methode heran: <code>attr_reader :name</code> schreibt dir die Methode <code>name</code>. Das ist ein gewöhnlicher Methodenaufruf ohne Klammern, wie in Lektion {{nr:methoden}}. Die Methoden der Klasse dürfen ihre Instanzvariablen auch ändern, und das Objekt merkt sich den neuen Wert:</p>"
           },
           {
             "t": "c",
-            "code": "class Hamster\n  attr_accessor :name\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def fuettern(koerner)\n    @hunger = [@hunger - koerner, 0].max\n  end\n\n  def to_s\n    \"#{@name} (Hunger: #{@hunger})\"\n  end\nend\n\nkruemel = Hamster.new(\"Krümel\")\nkruemel.fuettern(2)\nputs kruemel\nkruemel.name = \"Krümel der Grosse\"\nputs \"Neuer Name: #{kruemel}\""
+            "code": "class Hamster\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def fuettern(koerner)\n    @hunger = [@hunger - koerner, 0].max\n  end\n\n  def to_s\n    \"#{@name} (Hunger: #{@hunger})\"\n  end\nend\n\nkruemel = Hamster.new(\"Krümel\")\nkruemel.fuettern(2)\np kruemel.hunger\nputs kruemel\n"
           },
           {
             "t": "h",
-            "html": "<p>Füttere Krümel ruhig weiter: <code>kruemel.fuettern(10)</code> – weiter als bis 0 sinkt der Hunger nicht, dafür sorgt <code>max</code>. Ohne <code>to_s</code> würde <code>puts</code> übrigens nur etwas wie <code>#&lt;Hamster:0x000…&gt;</code> ausgeben – woher soll Ruby auch wissen, wie man einen Hamster beschreibt?</p><p>Auch Zahlen und Strings sind Objekte aus Klassen. Und sogar jede Klasse ist selbst ein Objekt – eines der Klasse <code>Class</code>:</p>"
+            "html": "<p><code>fuettern(2)</code> hat den Hunger von 5 auf 3 gesenkt, und der Hamster behält diesen Wert. Füttere ihn weiter: Schreib <code>kruemel.fuettern(10)</code> in eine neue Zeile über <code>p kruemel.hunger</code> und führ die Zelle noch einmal aus. Der Hunger bleibt bei 0 stehen, denn <code>max</code> nimmt die grössere Zahl. Die Methode <code>to_s</code> bestimmt, wie ein Objekt als Text aussieht; <code>puts</code> und <code>\"#{…}\"</code> fragen danach. Ohne sie stünde da etwas wie <code>#&lt;Hamster:0x000…&gt;</code>.</p><p>Auch Zahlen und Strings sind Objekte von Klassen. Welche Klasse erwartest du für <code>Hamster</code> selbst, den letzten Wert?</p>"
           },
           {
             "t": "c",
@@ -23133,33 +23133,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zwei Katzen mit demselben Namen sind trotzdem zwei Objekte. Jede hat ihr eigenes <code>@name</code>:</p>"
+            "html": "<p><code>Class</code>: Auch eine Klasse ist ein Objekt. Unten stehen drei Namen, <code>mimi</code>, <code>noch_mimi</code> und <code>zwilling</code>, jeder für eine Katze namens Mimi. Wie viele Katzen zeigt das Bild? Rate, dann führ die Zelle aus:</p>"
           },
           {
             "t": "c",
-            "code": "mimi = Katze.new(\"Mimi\")\nnoch_mimi = mimi                # dieselbe Katze\nzwilling = Katze.new(\"Mimi\")    # eine andere Katze, gleicher Name\nshow_objects(mimi: mimi, noch_mimi: noch_mimi, zwilling: zwilling)"
+            "code": "mimi = Katze.new(\"Mimi\")\nnoch_mimi = mimi\nzwilling = Katze.new(\"Mimi\")\nshow_objects(mimi: mimi, noch_mimi: noch_mimi, zwilling: zwilling)"
           },
           {
             "t": "h",
-            "html": "<p><code>mimi.equal?(noch_mimi)</code> ist <code>true</code>, <code>mimi.equal?(zwilling)</code> ist <code>false</code>: ein Pfeilziel oder zwei. <code>equal?</code> fragt, ob es <em>dasselbe</em> Objekt ist.</p>"
+            "html": "<p>Zwei Katzen, und zwei Pfeile zeigen auf die erste. <code>noch_mimi = mimi</code> kopiert nichts, sondern gibt demselben Objekt einen zweiten Namen. <code>zwilling</code> ist ein eigenes Objekt, das gleich heisst. <code>equal?</code> fragt, ob zwei Namen <em>dasselbe</em> Objekt meinen: <code>mimi.equal?(noch_mimi)</code> ist <code>true</code>, <code>mimi.equal?(zwilling)</code> ist <code>false</code>.</p>"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe nach dem Vorbild der Katze die Klasse <code>Fuchs</code>: mit <code>initialize(name)</code>, <code>attr_reader :name</code> und einer Methode <code>sprich</code>, die <code>\"Chunky Bacon!\"</code> zurückgibt.</div>"
+            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Klasse <code>Fuchs</code>, gebaut wie <code>Katze</code>. <code>Fuchs.new(\"Kaz\")</code> macht einen Fuchs, dessen <code>name</code> <code>\"Kaz\"</code> ist, und seine Methode <code>sprich</code> gibt <code>\"Chunky Bacon!\"</code> zurück.</div>"
           },
           {
             "t": "x",
             "code": "# class Fuchs\n#   ...\n# end\n",
             "hints": [
-              "Scroll zum Katzen-Beispiel hoch und bau es nach: <code>class Fuchs</code>, darin <code>attr_reader :name</code>, ein <code>initialize(name)</code>, das <code>@name</code> setzt, und <code>def sprich</code>."
+              "Die Katze ganz oben ist dein Muster. Dein Fuchs braucht dieselben drei Teile: eine Methode, die den Namen liest, ein <code>initialize</code>, das den Namen in einer Instanzvariablen aufhebt, und die Methode <code>sprich</code>."
             ],
-            "check": "f = Fuchs.new(\"Kaz\"); f.name == \"Kaz\" && f.sprich == \"Chunky Bacon!\" && code.include?(\"class Fuchs\")",
-            "hint": "Übernimm das Katzen-Beispiel und pass es an: Klasse <code>Fuchs</code>, und <code>sprich</code> gibt genau <code>\"Chunky Bacon!\"</code> zurück.",
-            "solution": "class Fuchs\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sprich\n    \"Chunky Bacon!\"\n  end\nend\nf = Fuchs.new(\"Kaz\")\nf.sprich"
+            "check": "Fuchs.is_a?(Class) && ->(a, b) { a.name == \"Kaz\" && b.name == \"Isi\" && a.sprich == \"Chunky Bacon!\" && b.sprich == \"Chunky Bacon!\" }.call(Fuchs.new(\"Kaz\"), Fuchs.new(\"Isi\"))",
+            "hint": "<code>class Fuchs</code>, darin <code>attr_reader :name</code>, dann <code>def initialize(name)</code> mit <code>@name = name</code>, dann <code>def sprich</code> mit <code>\"Chunky Bacon!\"</code> als letzter Zeile. Jedes <code>def</code> und die Klasse schliesst du mit <code>end</code>.",
+            "solution": "class Fuchs\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sprich\n    \"Chunky Bacon!\"\n  end\nend\nf = Fuchs.new(\"Kaz\")\nf.sprich",
+            "feedback": [
+              {
+                "if": "(Fuchs.is_a?(Class) && !Fuchs.method_defined?(:name) rescue false)",
+                "say": "Dein Fuchs hat noch keine Methode <code>name</code>. <code>Katze</code> bekommt ihre von <code>attr_reader :name</code>; <code>Fuchs</code> braucht diese Zeile auch."
+              },
+              {
+                "if": "(Fuchs.new(\"Kaz\").name.nil? rescue false)",
+                "say": "<code>Fuchs.new(\"Kaz\").name</code> ergibt <code>nil</code>: Der Name ist nie in <code>@name</code> angekommen. Schreib <code>@name = name</code> in <code>initialize</code>. Ohne das <code>@</code> ist der Name eine lokale Variable und verschwindet, sobald die Methode endet."
+              },
+              {
+                "if": "(Fuchs.new(\"Kaz\").sprich.nil? rescue false)",
+                "say": "<code>sprich</code> gibt den Text aus und liefert dann <code>nil</code>. Die Aufgabe will ihn als Rückgabewert: Schreib <code>\"Chunky Bacon!\"</code> in die letzte Zeile der Methode, ohne <code>puts</code>."
+              },
+              {
+                "if": "(Fuchs.new(\"Kaz\").name == \"Kaz\" && Fuchs.new(\"Kaz\").sprich.is_a?(String) && Fuchs.new(\"Kaz\").sprich != \"Chunky Bacon!\" rescue false)",
+                "say": "<code>sprich</code> gibt einen anderen Text zurück. Die Aufgabe will genau <code>\"Chunky Bacon!\"</code>: zwei Grossbuchstaben und ein Ausrufezeichen."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> Ein Sparschwein, das sich etwas merkt: Die Klasse <code>Sparschwein</code> startet leer, <code>einwerfen(rappen)</code> legt Münzen hinein, und <code>stand</code> sagt, wie viel drin ist. Nach <code>einwerfen(50)</code> und <code>einwerfen(20)</code> soll <code>stand</code> 70 ergeben. Die Instanzvariable braucht in <code>initialize</code> ihren Startwert.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> Ein Sparschwein, das sich etwas merkt: Die Klasse <code>Sparschwein</code> startet leer, <code>einwerfen(rappen)</code> legt Münzen hinein, und <code>stand</code> gibt zurück, wie viel drin ist. Nach <code>einwerfen(50)</code> und <code>einwerfen(20)</code> soll <code>stand</code> 70 ergeben. Die Instanzvariable braucht in <code>initialize</code> ihren Startwert.</div>"
           },
           {
             "t": "x",
@@ -23168,7 +23186,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Wie der Hamster oben: <code>initialize</code> setzt eine Instanzvariable (<code>@rappen = 0</code>), <code>einwerfen</code> zählt mit <code>+=</code> dazu, und <code>stand</code> gibt die Variable zurück."
             ],
-            "check": "s = Sparschwein.new; s.einwerfen(50); s.einwerfen(20); s.stand == 70 && Sparschwein.new.stand == 0 && code.include?(\"class Sparschwein\") && code.include?(\"@\")",
+            "check": "Sparschwein.is_a?(Class) && Sparschwein.new.stand == 0 && ->(a, b) { a.einwerfen(50); a.einwerfen(20); b.einwerfen(5); a.stand == 70 && b.stand == 5 }.call(Sparschwein.new, Sparschwein.new)",
             "hint": "<code>def initialize; @rappen = 0; end</code>, <code>def einwerfen(rappen); @rappen += rappen; end</code> und <code>def stand; @rappen; end</code> – dann die vier Zeilen unten einkommentieren.",
             "solution": "class Sparschwein\n  def initialize\n    @rappen = 0\n  end\n\n  def einwerfen(rappen)\n    @rappen += rappen\n  end\n\n  def stand\n    @rappen\n  end\nend\n\nschwein = Sparschwein.new\nschwein.einwerfen(50)\nschwein.einwerfen(20)\nschwein.stand"
           }
@@ -23180,7 +23198,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Classes – creating your own things</h2><p>In Ruby, <em>everything</em> is an object. With a <strong>class</strong> you build objects of your own. A class is like a blueprint: it describes what its objects know and can do. With <code>new</code> you build an object from the blueprint – as many as you like:</p>"
+            "html": "<h2>Classes – creating your own things</h2><p>In the last lesson <code>Struct.new</code> built a small class in one line. Now you write a class out in full, from <code>class</code> to <code>end</code>. Run the cell:</p>"
           },
           {
             "t": "c",
@@ -23188,7 +23206,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>initialize</code> runs on <code>Cat.new</code>. Variables with <code>@</code> are called <strong>instance variables</strong> and belong to the object, and <code>attr_reader :name</code> makes <code>@name</code> readable from outside – try <code>k.name</code>! And another aha: <code>attr_reader :name</code> is no special keyword but a perfectly normal method call without parentheses – as learned in lesson {{nr:methoden}}: <code>attr_reader(:name)</code>.</p><p>Every object has instance variables of its own. Two cats from the same blueprint know nothing about each other:</p>"
+            "html": "<p><code>class Cat</code> … <code>end</code> is a <strong>class</strong>, a blueprint for cats. <code>Cat.new(\"Mimi\")</code> builds an object from it and calls <code>initialize</code> with <code>\"Mimi\"</code> on the way. A variable with <code>@</code> in front is an <strong>instance variable</strong>: <code>@name</code> belongs to this one object and stays with it. Now two cats from the same class. What does the last line give?</p>"
           },
           {
             "t": "c",
@@ -23196,15 +23214,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>attr_reader</code> makes a value readable only. If it should be changeable from outside too, use <code>attr_accessor</code> – reading <em>and</em> writing. A class's methods may read and change the instance variables; that's how every object remembers its state. And a method called <code>to_s</code> decides how the object looks as text – <code>puts</code> and interpolation ask for it:</p>"
+            "html": "<p><code>[\"Mimi\", \"Felix\", \"Meow!\"]</code>: each cat keeps its own <code>@name</code>. From outside, you reach it through a method: <code>attr_reader :name</code> writes the method <code>name</code> for you. It is an ordinary method call without parentheses, as in lesson {{nr:methoden}}. A class's own methods may also change its instance variables, and the object remembers the new value:</p>"
           },
           {
             "t": "c",
-            "code": "class Hamster\n  attr_accessor :name\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\nputs nibbles\nnibbles.name = \"Nibbles the Great\"\nputs \"New name: #{nibbles}\""
+            "code": "class Hamster\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\np nibbles.hunger\nputs nibbles\n"
           },
           {
             "t": "h",
-            "html": "<p>Go on feeding Nibbles: <code>nibbles.feed(10)</code> – the hunger never drops below 0, <code>max</code> takes care of that. Without <code>to_s</code>, by the way, <code>puts</code> would only print something like <code>#&lt;Hamster:0x000…&gt;</code> – how should Ruby know how to describe a hamster?</p><p>Numbers and strings are objects of classes, too. And even every class is an object itself – one of the class <code>Class</code>:</p>"
+            "html": "<p><code>feed(2)</code> took the hunger from 5 to 3, and the hamster keeps that value. Feed it more: add <code>nibbles.feed(10)</code> on a new line above <code>p nibbles.hunger</code> and run the cell again. The hunger stops at 0, because <code>max</code> picks the larger number. The method <code>to_s</code> decides how an object looks as text; <code>puts</code> and <code>\"#{…}\"</code> ask for it. Without it you'd see something like <code>#&lt;Hamster:0x000…&gt;</code>.</p><p>Numbers and strings are objects of classes too. Which class do you expect for <code>Hamster</code> itself, the last value?</p>"
           },
           {
             "t": "c",
@@ -23212,33 +23230,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Two cats with the same name are still two objects. Each has its own <code>@name</code>:</p>"
+            "html": "<p><code>Class</code>: a class is an object too. Below are three names, <code>mimi</code>, <code>also_mimi</code> and <code>twin</code>, each for a cat called Mimi. How many cats will the picture show? Guess, then run the cell:</p>"
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi           # the same cat\ntwin = Cat.new(\"Mimi\")     # another cat, same name\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
+            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi\ntwin = Cat.new(\"Mimi\")\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
           },
           {
             "t": "h",
-            "html": "<p><code>mimi.equal?(also_mimi)</code> is <code>true</code>, <code>mimi.equal?(twin)</code> is <code>false</code>: one arrow target or two. <code>equal?</code> asks whether it is the <em>same</em> object.</p>"
+            "html": "<p>Two cats, and two arrows point at the first one. <code>also_mimi = mimi</code> copies nothing: it gives the same object a second name. <code>twin</code> is an object of its own that has the same name. <code>equal?</code> asks whether two names mean the <em>same</em> object: <code>mimi.equal?(also_mimi)</code> is <code>true</code>, <code>mimi.equal?(twin)</code> is <code>false</code>.</p>"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Task:</strong> Following the cat example, write the class <code>Fox</code>: with <code>initialize(name)</code>, <code>attr_reader :name</code> and a method <code>speak</code> that returns <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Task:</strong> Write the class <code>Fox</code>, built like <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> makes a fox whose <code>name</code> is <code>\"Kaz\"</code>, and its method <code>speak</code> returns <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "Scroll up to the cat example and mirror it: <code>class Fox</code>, inside it <code>attr_reader :name</code>, an <code>initialize(name)</code> that sets <code>@name</code>, and a <code>def speak</code>."
+              "The cat at the top is your pattern. Your fox needs the same three parts: a method that reads the name, an <code>initialize</code> that keeps the name in an instance variable, and the method <code>speak</code>."
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "Copy the cat example and adapt it: class <code>Fox</code>, and <code>speak</code> returns exactly <code>\"Chunky Bacon!\"</code>.",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
+            "check": "Fox.is_a?(Class) && ->(a, b) { a.name == \"Kaz\" && b.name == \"Isi\" && a.speak == \"Chunky Bacon!\" && b.speak == \"Chunky Bacon!\" }.call(Fox.new(\"Kaz\"), Fox.new(\"Isi\"))",
+            "hint": "<code>class Fox</code>, inside it <code>attr_reader :name</code>, then <code>def initialize(name)</code> with <code>@name = name</code>, then <code>def speak</code> with <code>\"Chunky Bacon!\"</code> as its last line. Each <code>def</code> and the class close with <code>end</code>.",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak",
+            "feedback": [
+              {
+                "if": "(Fox.is_a?(Class) && !Fox.method_defined?(:name) rescue false)",
+                "say": "Your fox has no method <code>name</code> yet. <code>Cat</code> got hers from <code>attr_reader :name</code>; <code>Fox</code> needs that line too."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name.nil? rescue false)",
+                "say": "<code>Fox.new(\"Kaz\").name</code> gives <code>nil</code>: the name never reached <code>@name</code>. Write <code>@name = name</code> in <code>initialize</code>. Without the <code>@</code>, the name is a local variable and is gone when the method ends."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").speak.nil? rescue false)",
+                "say": "<code>speak</code> prints its text and then returns <code>nil</code>. The task wants the text returned: put <code>\"Chunky Bacon!\"</code> on the method's last line, without <code>puts</code>."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name == \"Kaz\" && Fox.new(\"Kaz\").speak.is_a?(String) && Fox.new(\"Kaz\").speak != \"Chunky Bacon!\" rescue false)",
+                "say": "<code>speak</code> returns a different text. The task wants exactly <code>\"Chunky Bacon!\"</code>: two capital letters and an exclamation mark."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> A piggy bank that remembers: the class <code>PiggyBank</code> starts empty, <code>add(cents)</code> puts coins in, and <code>total</code> says how much is inside. After <code>add(50)</code> and <code>add(20)</code>, <code>total</code> should give 70. The instance variable needs its starting value in <code>initialize</code>.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> A piggy bank that remembers: the class <code>PiggyBank</code> starts empty, <code>add(cents)</code> puts coins in, and <code>total</code> returns how much is inside. After <code>add(50)</code> and <code>add(20)</code>, <code>total</code> should give 70. The instance variable needs its starting value in <code>initialize</code>.</div>"
           },
           {
             "t": "x",
@@ -23247,7 +23283,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Like the hamster above: <code>initialize</code> sets an instance variable (<code>@cents = 0</code>), <code>add</code> counts up with <code>+=</code>, and <code>total</code> returns the variable."
             ],
-            "check": "b = PiggyBank.new; b.add(50); b.add(20); b.total == 70 && PiggyBank.new.total == 0 && code.include?(\"class PiggyBank\") && code.include?(\"@\")",
+            "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>, <code>def add(cents); @cents += cents; end</code> and <code>def total; @cents; end</code> – then uncomment the four lines below.",
             "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
           }
@@ -23259,7 +23295,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>クラス：自分だけのものを作る</h2><p>Rubyでは<em>すべて</em>がオブジェクトです。<strong>クラス</strong>を使うと、自分だけのオブジェクトを作れます。クラスは設計図のようなもので、そのオブジェクトが何を知っていて何ができるかを書いておきます。<code>new</code>を使えば、設計図からオブジェクトをいくつでも作れます：</p>"
+            "html": "<h2>クラス：自分だけのものを作る</h2><p>前のレッスンでは、<code>Struct.new</code>が1行で小さなクラスを作りました。今度は<code>class</code>から<code>end</code>まで、クラスを自分で書きます。セルを実行してください：</p>"
           },
           {
             "t": "c",
@@ -23267,7 +23303,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>initialize</code>は<code>Cat.new</code>のときに実行されます。<code>@</code>のついた変数は<strong>インスタンス変数</strong>といって、そのオブジェクトのものです。<code>attr_reader :name</code>を書くと、<code>@name</code>を外から読めるようになります。<code>k.name</code>を試してみましょう！ もう1つ「なるほど」があります。<code>attr_reader :name</code>は特別なキーワードではなく、かっこを省いたふつうのメソッド呼び出しなのです。レッスン{{nr:methoden}}で学んだように、<code>attr_reader(:name)</code>と同じです。</p><p>オブジェクトはそれぞれ自分のインスタンス変数を持っています。同じ設計図から作った2匹の猫も、おたがいのことは何も知りません：</p>"
+            "html": "<p><code>class Cat</code> … <code>end</code>が<strong>クラス</strong>で、ネコの設計図です。<code>Cat.new(\"Mimi\")</code>は設計図からオブジェクトを1つ作り、そのとき<code>\"Mimi\"</code>を渡して<code>initialize</code>を呼びます。<code>@</code>で始まる変数は<strong>インスタンス変数</strong>です。<code>@name</code>はこのオブジェクトだけのもので、オブジェクトについて回ります。次は同じクラスから2匹のネコを作ります。最後の行は何を返すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -23275,15 +23311,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>attr_reader</code>は値を読めるようにするだけです。外から変更もできるようにしたいなら、<code>attr_accessor</code>を使います。読み<em>書き</em>の両方ができます。クラスのメソッドはインスタンス変数を読んだり変えたりできるので、オブジェクトはそれぞれ自分の状態を覚えていられます。そして<code>to_s</code>という名前のメソッドは、オブジェクトをテキストにしたときの見え方を決めます。<code>puts</code>や式展開は、このメソッドに問い合わせるのです：</p>"
+            "html": "<p>答えは<code>[\"Mimi\", \"Felix\", \"Meow!\"]</code>です。どのネコも自分の<code>@name</code>を持っています。外から読むにはメソッドが要ります。<code>attr_reader :name</code>が、<code>name</code>というメソッドを代わりに書いてくれます。これも、かっこを省いたふつうのメソッド呼び出しです（レッスン{{nr:methoden}}）。クラスのメソッドはインスタンス変数を書きかえることもでき、オブジェクトは新しい値を覚えています：</p>"
           },
           {
             "t": "c",
-            "code": "class Hamster\n  attr_accessor :name\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\nputs nibbles\nnibbles.name = \"Nibbles the Great\"\nputs \"New name: #{nibbles}\""
+            "code": "class Hamster\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\np nibbles.hunger\nputs nibbles\n"
           },
           {
             "t": "h",
-            "html": "<p>Nibblesにもっとえさをあげてみましょう：<code>nibbles.feed(10)</code>。おなかのすき具合が0より下がることはありません。<code>max</code>がそうしてくれているのです。ちなみに<code>to_s</code>がなければ、<code>puts</code>は<code>#&lt;Hamster:0x000…&gt;</code>のようなものしか表示しません。ハムスターをどう説明すればいいのか、Rubyにはわからないですからね。</p><p>数や文字列も、クラスから作られたオブジェクトです。さらに、どのクラスもそれ自体がオブジェクトで、<code>Class</code>というクラスに属しています：</p>"
+            "html": "<p><code>feed(2)</code>で空腹度が5から3に下がり、ハムスターはその値を覚えています。もっとえさをあげてみましょう。<code>p nibbles.hunger</code>の上に1行、<code>nibbles.feed(10)</code>を足して、もう一度実行してください。<code>max</code>が大きいほうの数を選ぶので、空腹度は0で止まります。<code>to_s</code>というメソッドは、オブジェクトを文字列にしたときの見え方を決めます。<code>puts</code>や<code>\"#{…}\"</code>がこのメソッドを呼びます。このメソッドがないと、<code>#&lt;Hamster:0x000…&gt;</code>のような表示になります。</p><p>数や文字列も、クラスから作られたオブジェクトです。では<code>Hamster</code>そのもののクラスは何でしょう？ 最後の値を予想してください：</p>"
           },
           {
             "t": "c",
@@ -23291,33 +23327,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>同じ名前のネコが2匹いても、オブジェクトは2つです。それぞれが自分の<code>@name</code>を持っています：</p>"
+            "html": "<p>答えは<code>Class</code>。クラスもオブジェクトなのです。下のセルには<code>mimi</code>、<code>also_mimi</code>、<code>twin</code>という3つの名前があり、どれもMimiという名前のネコを指しています。図にはネコが何匹出てくるでしょう？ 予想してから実行してください：</p>"
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi           # 同じネコ\ntwin = Cat.new(\"Mimi\")     # 別のネコ（名前は同じ）\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
+            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi\ntwin = Cat.new(\"Mimi\")\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
           },
           {
             "t": "h",
-            "html": "<p><code>mimi.equal?(also_mimi)</code>は<code>true</code>、<code>mimi.equal?(twin)</code>は<code>false</code>です。矢印の行き先が1つか2つかの違いです。<code>equal?</code>は、<em>同じ</em>オブジェクトかどうかを調べます。</p>"
+            "html": "<p>ネコは2匹で、1匹目には矢印が2本向いています。<code>also_mimi = mimi</code>は何もコピーしません。同じオブジェクトに2つめの名前をつけます。<code>twin</code>は、名前が同じ別のオブジェクトです。<code>equal?</code>は、2つの名前が<em>同じ</em>オブジェクトを指しているかを調べます。<code>mimi.equal?(also_mimi)</code>は<code>true</code>、<code>mimi.equal?(twin)</code>は<code>false</code>です。</p>"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/attr_accessor.html' target='_blank'>attr_accessor</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Object.html' target='_blank'>Object</a></div><div class='task'><strong>課題：</strong>猫の例をお手本にして、クラス<code>Fox</code>を書きましょう。<code>initialize(name)</code>と<code>attr_reader :name</code>、そして<code>\"Chunky Bacon!\"</code>を返すメソッド<code>speak</code>を持たせてください。</div>"
+            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/attr_reader.html' target='_blank'>attr_reader</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Object.html' target='_blank'>Object</a></div><div class='task'><strong>課題：</strong><code>Cat</code>と同じ作りで、クラス<code>Fox</code>を書いてください。<code>Fox.new(\"Kaz\")</code>で作ったキツネの<code>name</code>は<code>\"Kaz\"</code>で、メソッド<code>speak</code>は<code>\"Chunky Bacon!\"</code>を返します。</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "上の猫の例まで戻って、まねして組んでみて。<code>class Fox</code>の中に<code>attr_reader :name</code>、<code>@name</code>をセットする<code>initialize(name)</code>、それと<code>def speak</code>だよ。"
+              "いちばん上のネコがお手本だよ。キツネにも同じ3つの部品が要るんだ。名前を読むメソッド、名前をインスタンス変数にしまう<code>initialize</code>、そしてメソッド<code>speak</code>。"
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "猫の例をコピーして書きかえてみて。クラス名は<code>Fox</code>、<code>speak</code>はぴったり<code>\"Chunky Bacon!\"</code>を返すようにね。",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
+            "check": "Fox.is_a?(Class) && ->(a, b) { a.name == \"Kaz\" && b.name == \"Isi\" && a.speak == \"Chunky Bacon!\" && b.speak == \"Chunky Bacon!\" }.call(Fox.new(\"Kaz\"), Fox.new(\"Isi\"))",
+            "hint": "<code>class Fox</code>の中に<code>attr_reader :name</code>、次に<code>def initialize(name)</code>と、その中に<code>@name = name</code>。それから<code>def speak</code>を書いて、最後の行を<code>\"Chunky Bacon!\"</code>にしよう。<code>def</code>もクラスも<code>end</code>で閉じてね。",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak",
+            "feedback": [
+              {
+                "if": "(Fox.is_a?(Class) && !Fox.method_defined?(:name) rescue false)",
+                "say": "キツネにはまだメソッド<code>name</code>がないよ。<code>Cat</code>は<code>attr_reader :name</code>でもらっているね。<code>Fox</code>にもこの行が要るよ。"
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name.nil? rescue false)",
+                "say": "<code>Fox.new(\"Kaz\").name</code>が<code>nil</code>になっているよ。名前が<code>@name</code>に届いていないんだ。<code>initialize</code>の中に<code>@name = name</code>と書こう。<code>@</code>がないとローカル変数になって、メソッドが終わると消えてしまうよ。"
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").speak.nil? rescue false)",
+                "say": "<code>speak</code>は文字列を表示して、<code>nil</code>を返しているよ。課題は文字列を返すことなんだ。メソッドの最後の行に<code>\"Chunky Bacon!\"</code>を書こう。<code>puts</code>はつけないでね。"
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name == \"Kaz\" && Fox.new(\"Kaz\").speak.is_a?(String) && Fox.new(\"Kaz\").speak != \"Chunky Bacon!\" rescue false)",
+                "say": "<code>speak</code>が別の文字列を返しているよ。課題が求めているのはぴったり<code>\"Chunky Bacon!\"</code>。大文字2つと感嘆符に気をつけて。"
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>ボーナス：</strong>中身を覚えている貯金箱です。クラス<code>PiggyBank</code>は空で始まり、<code>add(cents)</code>で硬貨を入れ、<code>total</code>でいくら入っているか答えます。<code>add(50)</code>と<code>add(20)</code>のあと、<code>total</code>は70になるはずです。インスタンス変数には<code>initialize</code>で最初の値が必要です。</div>"
+            "html": "<div class='task bonus'><strong>ボーナス：</strong>中身を覚えている貯金箱です。クラス<code>PiggyBank</code>は空で始まり、<code>add(cents)</code>で硬貨を入れ、<code>total</code>はいくら入っているかを返します。<code>add(50)</code>と<code>add(20)</code>のあと、<code>total</code>は70になるはずです。インスタンス変数には<code>initialize</code>で最初の値が必要です。</div>"
           },
           {
             "t": "x",
@@ -23326,7 +23380,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上のハムスターと同じだよ。<code>initialize</code>でインスタンス変数（<code>@cents = 0</code>）を用意して、<code>add</code>では<code>+=</code>でふやして、<code>total</code>はその変数を返すんだ。"
             ],
-            "check": "b = PiggyBank.new; b.add(50); b.add(20); b.total == 70 && PiggyBank.new.total == 0 && code.include?(\"class PiggyBank\") && code.include?(\"@\")",
+            "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>、<code>def add(cents); @cents += cents; end</code>、<code>def total; @cents; end</code>。それから下の4行のコメントを外してね。",
             "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
           }
@@ -23338,7 +23392,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Classes : créer ses propres objets</h2><p>En Ruby, <em>tout</em> est un objet. Avec une <strong>classe</strong>, vous construisez vos propres objets. Une classe est comme un plan de construction : elle décrit ce que ses objets savent et savent faire. Avec <code>new</code>, vous construisez un objet d'après ce plan, autant que vous le souhaitez :</p>"
+            "html": "<h2>Classes : créer ses propres objets</h2><p>Dans la leçon précédente, <code>Struct.new</code> construisait une petite classe en une ligne. Cette fois, vous écrivez une classe en entier, de <code>class</code> à <code>end</code>. Exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -23346,7 +23400,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>initialize</code> s'exécute lors de <code>Cat.new</code>. Les variables précédées de <code>@</code> s'appellent des <strong>variables d'instance</strong> et appartiennent à l'objet, et <code>attr_reader :name</code> rend <code>@name</code> lisible depuis l'extérieur : essayez <code>k.name</code> ! Et une autre révélation : <code>attr_reader :name</code> n'est pas un mot-clé spécial, mais un appel de méthode tout à fait normal sans parenthèses, comme vu dans la leçon {{nr:methoden}} : <code>attr_reader(:name)</code>.</p><p>Chaque objet possède ses propres variables d'instance. Deux chats issus du même plan ne savent rien l'un de l'autre :</p>"
+            "html": "<p><code>class Cat</code> … <code>end</code> est une <strong>classe</strong> : un plan pour fabriquer des chats. <code>Cat.new(\"Mimi\")</code> construit un objet d'après ce plan et appelle au passage <code>initialize</code> avec <code>\"Mimi\"</code>. Une variable précédée de <code>@</code> est une <strong>variable d'instance</strong> : <code>@name</code> appartient à cet objet-là et reste avec lui. Voici maintenant deux chats de la même classe. Que donne la dernière ligne ?</p>"
           },
           {
             "t": "c",
@@ -23354,15 +23408,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>attr_reader</code> rend une valeur seulement lisible. Si elle doit aussi pouvoir être modifiée depuis l'extérieur, utilisez <code>attr_accessor</code> : lecture <em>et</em> écriture. Les méthodes d'une classe peuvent lire et modifier les variables d'instance ; c'est ainsi que chaque objet se souvient de son état. Et une méthode nommée <code>to_s</code> décide de l'apparence de l'objet sous forme de texte : <code>puts</code> et l'interpolation la sollicitent :</p>"
+            "html": "<p><code>[\"Mimi\", \"Felix\", \"Meow!\"]</code> : chaque chat garde son propre <code>@name</code>. De l'extérieur, vous y accédez par une méthode : <code>attr_reader :name</code> écrit pour vous la méthode <code>name</code>. C'est un appel de méthode ordinaire, sans parenthèses, comme dans la leçon {{nr:methoden}}. Les méthodes de la classe peuvent aussi modifier ses variables d'instance, et l'objet retient la nouvelle valeur :</p>"
           },
           {
             "t": "c",
-            "code": "class Hamster\n  attr_accessor :name\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\nputs nibbles\nnibbles.name = \"Nibbles the Great\"\nputs \"New name: #{nibbles}\""
+            "code": "class Hamster\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\np nibbles.hunger\nputs nibbles\n"
           },
           {
             "t": "h",
-            "html": "<p>Continuez à nourrir Nibbles : <code>nibbles.feed(10)</code>. La faim ne descend jamais sous 0, <code>max</code> y veille. Sans <code>to_s</code>, d'ailleurs, <code>puts</code> n'afficherait que quelque chose comme <code>#&lt;Hamster:0x000…&gt;</code> : comment Ruby saurait-il décrire un hamster ?</p><p>Les nombres et les chaînes sont eux aussi des objets de classes. Et même chaque classe est elle-même un objet, de la classe <code>Class</code> :</p>"
+            "html": "<p><code>feed(2)</code> a fait passer la faim de 5 à 3, et le hamster garde cette valeur. Nourrissez-le encore : ajoutez <code>nibbles.feed(10)</code> sur une nouvelle ligne au-dessus de <code>p nibbles.hunger</code> et exécutez de nouveau la cellule. La faim s'arrête à 0, car <code>max</code> prend le plus grand des deux nombres. La méthode <code>to_s</code> décide de l'aspect d'un objet sous forme de texte ; <code>puts</code> et <code>\"#{…}\"</code> la consultent. Sans elle, vous verriez quelque chose comme <code>#&lt;Hamster:0x000…&gt;</code>.</p><p>Les nombres et les chaînes sont eux aussi des objets de classes. Quelle classe attendez-vous pour <code>Hamster</code> lui-même, la dernière valeur ?</p>"
           },
           {
             "t": "c",
@@ -23370,33 +23424,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux chats portant le même nom restent deux objets. Chacun possède son propre <code>@name</code> :</p>"
+            "html": "<p><code>Class</code> : une classe est elle aussi un objet. Ci-dessous, trois noms, <code>mimi</code>, <code>also_mimi</code> et <code>twin</code>, désignent chacun un chat nommé Mimi. Combien de chats l'image va-t-elle montrer ? Faites une supposition, puis exécutez la cellule :</p>"
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi           # le même chat\ntwin = Cat.new(\"Mimi\")     # un autre chat, même nom\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
+            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi\ntwin = Cat.new(\"Mimi\")\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
           },
           {
             "t": "h",
-            "html": "<p><code>mimi.equal?(also_mimi)</code> vaut <code>true</code>, <code>mimi.equal?(twin)</code> vaut <code>false</code> : une seule cible de flèche, ou deux. <code>equal?</code> demande s'il s'agit du <em>même</em> objet.</p>"
+            "html": "<p>Deux chats, et deux flèches pointent vers le premier. <code>also_mimi = mimi</code> ne copie rien : la ligne donne un second nom au même objet. <code>twin</code> est un objet à part, qui porte le même nom. <code>equal?</code> demande si deux noms désignent le <em>même</em> objet : <code>mimi.equal?(also_mimi)</code> vaut <code>true</code>, <code>mimi.equal?(twin)</code> vaut <code>false</code>.</p>"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Exercice :</strong> En vous inspirant de l'exemple du chat, écrivez la classe <code>Fox</code> : avec <code>initialize(name)</code>, <code>attr_reader :name</code> et une méthode <code>speak</code> qui renvoie <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Exercice :</strong> Écrivez la classe <code>Fox</code>, construite comme <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> crée un renard dont le <code>name</code> est <code>\"Kaz\"</code>, et sa méthode <code>speak</code> renvoie <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "Remontez jusqu'à l'exemple du chat et reproduisez-le : <code>class Fox</code>, à l'intérieur <code>attr_reader :name</code>, un <code>initialize(name)</code> qui définit <code>@name</code>, et un <code>def speak</code>."
+              "Le chat tout en haut vous sert de modèle. Votre renard a besoin des trois mêmes éléments : une méthode qui lit le nom, un <code>initialize</code> qui range le nom dans une variable d'instance, et la méthode <code>speak</code>."
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "Copiez l'exemple du chat et adaptez-le : la classe <code>Fox</code>, et <code>speak</code> renvoie exactement <code>\"Chunky Bacon!\"</code>.",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
+            "check": "Fox.is_a?(Class) && ->(a, b) { a.name == \"Kaz\" && b.name == \"Isi\" && a.speak == \"Chunky Bacon!\" && b.speak == \"Chunky Bacon!\" }.call(Fox.new(\"Kaz\"), Fox.new(\"Isi\"))",
+            "hint": "<code>class Fox</code>, à l'intérieur <code>attr_reader :name</code>, puis <code>def initialize(name)</code> avec <code>@name = name</code>, puis <code>def speak</code> avec <code>\"Chunky Bacon!\"</code> en dernière ligne. Chaque <code>def</code> et la classe se ferment par <code>end</code>.",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak",
+            "feedback": [
+              {
+                "if": "(Fox.is_a?(Class) && !Fox.method_defined?(:name) rescue false)",
+                "say": "Votre renard n'a pas encore de méthode <code>name</code>. <code>Cat</code> tient la sienne de <code>attr_reader :name</code> ; <code>Fox</code> a besoin de cette ligne aussi."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name.nil? rescue false)",
+                "say": "<code>Fox.new(\"Kaz\").name</code> donne <code>nil</code> : le nom n'est jamais arrivé dans <code>@name</code>. Écrivez <code>@name = name</code> dans <code>initialize</code>. Sans le <code>@</code>, le nom est une variable locale, qui disparaît à la fin de la méthode."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").speak.nil? rescue false)",
+                "say": "<code>speak</code> affiche son texte, puis renvoie <code>nil</code>. L'exercice demande de renvoyer le texte : mettez <code>\"Chunky Bacon!\"</code> sur la dernière ligne de la méthode, sans <code>puts</code>."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name == \"Kaz\" && Fox.new(\"Kaz\").speak.is_a?(String) && Fox.new(\"Kaz\").speak != \"Chunky Bacon!\" rescue false)",
+                "say": "<code>speak</code> renvoie un autre texte. L'exercice demande exactement <code>\"Chunky Bacon!\"</code> : deux majuscules et un point d'exclamation."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus :</strong> Une tirelire qui se souvient : la classe <code>PiggyBank</code> commence vide, <code>add(cents)</code> y met des pièces, et <code>total</code> indique combien elle contient. Après <code>add(50)</code> et <code>add(20)</code>, <code>total</code> doit donner 70. La variable d'instance reçoit sa valeur de départ dans <code>initialize</code>.</div>"
+            "html": "<div class='task bonus'><strong>Bonus :</strong> Une tirelire qui se souvient : la classe <code>PiggyBank</code> commence vide, <code>add(cents)</code> y met des pièces, et <code>total</code> renvoie combien elle contient. Après <code>add(50)</code> et <code>add(20)</code>, <code>total</code> doit donner 70. La variable d'instance reçoit sa valeur de départ dans <code>initialize</code>.</div>"
           },
           {
             "t": "x",
@@ -23405,7 +23477,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comme le hamster plus haut : <code>initialize</code> définit une variable d'instance (<code>@cents = 0</code>), <code>add</code> l'augmente avec <code>+=</code>, et <code>total</code> renvoie la variable."
             ],
-            "check": "b = PiggyBank.new; b.add(50); b.add(20); b.total == 70 && PiggyBank.new.total == 0 && code.include?(\"class PiggyBank\") && code.include?(\"@\")",
+            "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>, <code>def add(cents); @cents += cents; end</code> et <code>def total; @cents; end</code>, puis décommentez les quatre lignes du dessous.",
             "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
           }
@@ -23417,7 +23489,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Classi – creare cose tue</h2><p>In Ruby <em>tutto</em> è un oggetto. Con una <strong>classe</strong> costruisci oggetti tuoi. Una classe è come un progetto: descrive che cosa sanno e che cosa sanno fare i suoi oggetti. Con <code>new</code> costruisci un oggetto a partire dal progetto, quanti ne vuoi:</p>"
+            "html": "<h2>Classi – creare cose tue</h2><p>Nella lezione precedente <code>Struct.new</code> costruiva una piccola classe in una riga. Ora scrivi una classe per intero, da <code>class</code> a <code>end</code>. Esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -23425,7 +23497,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>initialize</code> viene eseguito con <code>Cat.new</code>. Le variabili con <code>@</code> si chiamano <strong>variabili d'istanza</strong> e appartengono all'oggetto, e <code>attr_reader :name</code> rende <code>@name</code> leggibile dall'esterno: prova <code>k.name</code>! E un'altra illuminazione: <code>attr_reader :name</code> non è una parola chiave speciale ma una normalissima chiamata di metodo senza parentesi, come hai imparato nella lezione {{nr:methoden}}: <code>attr_reader(:name)</code>.</p><p>Ogni oggetto ha le sue variabili d'istanza. Due gatti costruiti con lo stesso progetto non sanno nulla l'uno dell'altro:</p>"
+            "html": "<p><code>class Cat</code> … <code>end</code> è una <strong>classe</strong>: un progetto per costruire gatti. <code>Cat.new(\"Mimi\")</code> costruisce un oggetto secondo il progetto e intanto chiama <code>initialize</code> con <code>\"Mimi\"</code>. Una variabile con <code>@</code> davanti è una <strong>variabile d'istanza</strong>: <code>@name</code> appartiene a quel singolo oggetto e resta con lui. Ora due gatti della stessa classe. Che cosa dà l'ultima riga?</p>"
           },
           {
             "t": "c",
@@ -23433,15 +23505,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>attr_reader</code> rende un valore solo leggibile. Se deve poter essere modificato anche dall'esterno, usa <code>attr_accessor</code>: lettura <em>e</em> scrittura. I metodi di una classe possono leggere e modificare le variabili d'istanza; è così che ogni oggetto ricorda il proprio stato. E un metodo chiamato <code>to_s</code> decide come appare l'oggetto come testo: lo chiedono <code>puts</code> e l'interpolazione:</p>"
+            "html": "<p><code>[\"Mimi\", \"Felix\", \"Meow!\"]</code>: ogni gatto tiene il proprio <code>@name</code>. Da fuori ci arrivi con un metodo: <code>attr_reader :name</code> scrive per te il metodo <code>name</code>. È una normale chiamata di metodo senza parentesi, come nella lezione {{nr:methoden}}. I metodi della classe possono anche cambiare le sue variabili d'istanza, e l'oggetto ricorda il nuovo valore:</p>"
           },
           {
             "t": "c",
-            "code": "class Hamster\n  attr_accessor :name\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\nputs nibbles\nnibbles.name = \"Nibbles the Great\"\nputs \"New name: #{nibbles}\""
+            "code": "class Hamster\n  attr_reader :hunger\n\n  def initialize(name)\n    @name = name\n    @hunger = 5\n  end\n\n  def feed(seeds)\n    @hunger = [@hunger - seeds, 0].max\n  end\n\n  def to_s\n    \"#{@name} (hunger: #{@hunger})\"\n  end\nend\n\nnibbles = Hamster.new(\"Nibbles\")\nnibbles.feed(2)\np nibbles.hunger\nputs nibbles\n"
           },
           {
             "t": "h",
-            "html": "<p>Continua a dare da mangiare a Nibbles: <code>nibbles.feed(10)</code>; la fame non scende mai sotto 0, ci pensa <code>max</code>. Senza <code>to_s</code>, tra l'altro, <code>puts</code> stamperebbe solo qualcosa come <code>#&lt;Hamster:0x000…&gt;</code>: come potrebbe Ruby sapere come descrivere un criceto?</p><p>Anche numeri e stringhe sono oggetti di classi. E perfino ogni classe è a sua volta un oggetto, della classe <code>Class</code>:</p>"
+            "html": "<p><code>feed(2)</code> ha portato la fame da 5 a 3, e il criceto tiene quel valore. Dagli ancora da mangiare: aggiungi <code>nibbles.feed(10)</code> in una nuova riga sopra <code>p nibbles.hunger</code> ed esegui di nuovo la cella. La fame si ferma a 0, perché <code>max</code> prende il numero più grande. Il metodo <code>to_s</code> decide come appare un oggetto sotto forma di testo; <code>puts</code> e <code>\"#{…}\"</code> lo chiamano. Senza, vedresti qualcosa come <code>#&lt;Hamster:0x000…&gt;</code>.</p><p>Anche numeri e stringhe sono oggetti di classi. Quale classe ti aspetti per <code>Hamster</code> stesso, l'ultimo valore?</p>"
           },
           {
             "t": "c",
@@ -23449,33 +23521,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due gatti con lo stesso nome sono comunque due oggetti. Ognuno ha il suo <code>@name</code>:</p>"
+            "html": "<p><code>Class</code>: anche una classe è un oggetto. Qui sotto ci sono tre nomi, <code>mimi</code>, <code>also_mimi</code> e <code>twin</code>, ognuno per un gatto che si chiama Mimi. Quanti gatti mostrerà l'immagine? Prova a indovinare, poi esegui la cella:</p>"
           },
           {
             "t": "c",
-            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi           # lo stesso gatto\ntwin = Cat.new(\"Mimi\")     # un altro gatto, stesso nome\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
+            "code": "mimi = Cat.new(\"Mimi\")\nalso_mimi = mimi\ntwin = Cat.new(\"Mimi\")\nshow_objects(mimi: mimi, also_mimi: also_mimi, twin: twin)"
           },
           {
             "t": "h",
-            "html": "<p><code>mimi.equal?(also_mimi)</code> è <code>true</code>, <code>mimi.equal?(twin)</code> è <code>false</code>: un solo bersaglio per le frecce oppure due. <code>equal?</code> chiede se si tratta dello <em>stesso</em> oggetto.</p>"
+            "html": "<p>Due gatti, e due frecce puntano al primo. <code>also_mimi = mimi</code> non copia niente: dà un secondo nome allo stesso oggetto. <code>twin</code> è un oggetto a sé, con lo stesso nome. <code>equal?</code> chiede se due nomi indicano lo <em>stesso</em> oggetto: <code>mimi.equal?(also_mimi)</code> è <code>true</code>, <code>mimi.equal?(twin)</code> è <code>false</code>.</p>"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Esercizio:</strong> sul modello dell'esempio del gatto, scrivi la classe <code>Fox</code>: con <code>initialize(name)</code>, <code>attr_reader :name</code> e un metodo <code>speak</code> che restituisce <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Esercizio:</strong> scrivi la classe <code>Fox</code>, costruita come <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> crea una volpe il cui <code>name</code> è <code>\"Kaz\"</code>, e il suo metodo <code>speak</code> restituisce <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# class Fox\n#   ...\n# end\n",
             "hints": [
-              "Torna su all'esempio del gatto e ricalcalo: <code>class Fox</code>, dentro <code>attr_reader :name</code>, un <code>initialize(name)</code> che imposta <code>@name</code> e un <code>def speak</code>."
+              "Il gatto in cima è il tuo modello. La volpe ha bisogno delle stesse tre parti: un metodo che legge il nome, un <code>initialize</code> che conserva il nome in una variabile d'istanza, e il metodo <code>speak</code>."
             ],
-            "check": "f = Fox.new(\"Kaz\"); f.name == \"Kaz\" && f.speak == \"Chunky Bacon!\" && code.include?(\"class Fox\")",
-            "hint": "Copia l'esempio del gatto e adattalo: classe <code>Fox</code>, e <code>speak</code> restituisce esattamente <code>\"Chunky Bacon!\"</code>.",
-            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak"
+            "check": "Fox.is_a?(Class) && ->(a, b) { a.name == \"Kaz\" && b.name == \"Isi\" && a.speak == \"Chunky Bacon!\" && b.speak == \"Chunky Bacon!\" }.call(Fox.new(\"Kaz\"), Fox.new(\"Isi\"))",
+            "hint": "<code>class Fox</code>, dentro <code>attr_reader :name</code>, poi <code>def initialize(name)</code> con <code>@name = name</code>, poi <code>def speak</code> con <code>\"Chunky Bacon!\"</code> come ultima riga. Ogni <code>def</code> e la classe si chiudono con <code>end</code>.",
+            "solution": "class Fox\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def speak\n    \"Chunky Bacon!\"\n  end\nend\nf = Fox.new(\"Kaz\")\nf.speak",
+            "feedback": [
+              {
+                "if": "(Fox.is_a?(Class) && !Fox.method_defined?(:name) rescue false)",
+                "say": "La tua volpe non ha ancora un metodo <code>name</code>. <code>Cat</code> prende il suo da <code>attr_reader :name</code>; anche <code>Fox</code> ha bisogno di quella riga."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name.nil? rescue false)",
+                "say": "<code>Fox.new(\"Kaz\").name</code> dà <code>nil</code>: il nome non è mai arrivato in <code>@name</code>. Scrivi <code>@name = name</code> dentro <code>initialize</code>. Senza la <code>@</code> il nome è una variabile locale e sparisce quando il metodo finisce."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").speak.nil? rescue false)",
+                "say": "<code>speak</code> stampa il testo e poi restituisce <code>nil</code>. L'esercizio vuole il testo restituito: metti <code>\"Chunky Bacon!\"</code> sull'ultima riga del metodo, senza <code>puts</code>."
+              },
+              {
+                "if": "(Fox.new(\"Kaz\").name == \"Kaz\" && Fox.new(\"Kaz\").speak.is_a?(String) && Fox.new(\"Kaz\").speak != \"Chunky Bacon!\" rescue false)",
+                "say": "<code>speak</code> restituisce un altro testo. L'esercizio vuole esattamente <code>\"Chunky Bacon!\"</code>: due maiuscole e un punto esclamativo."
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<div class='task bonus'><strong>Bonus:</strong> un salvadanaio che si ricorda: la classe <code>PiggyBank</code> parte vuota, <code>add(cents)</code> ci mette dentro monete e <code>total</code> dice quanto contiene. Dopo <code>add(50)</code> e <code>add(20)</code>, <code>total</code> deve dare 70. La variabile d'istanza ha bisogno del suo valore iniziale in <code>initialize</code>.</div>"
+            "html": "<div class='task bonus'><strong>Bonus:</strong> un salvadanaio che si ricorda: la classe <code>PiggyBank</code> parte vuota, <code>add(cents)</code> ci mette dentro monete e <code>total</code> restituisce quanto contiene. Dopo <code>add(50)</code> e <code>add(20)</code>, <code>total</code> deve dare 70. La variabile d'istanza ha bisogno del suo valore iniziale in <code>initialize</code>.</div>"
           },
           {
             "t": "x",
@@ -23484,7 +23574,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Come il criceto sopra: <code>initialize</code> imposta una variabile d'istanza (<code>@cents = 0</code>), <code>add</code> la fa crescere con <code>+=</code> e <code>total</code> restituisce la variabile."
             ],
-            "check": "b = PiggyBank.new; b.add(50); b.add(20); b.total == 70 && PiggyBank.new.total == 0 && code.include?(\"class PiggyBank\") && code.include?(\"@\")",
+            "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>, <code>def add(cents); @cents += cents; end</code> e <code>def total; @cents; end</code>, poi togli il commento dalle quattro righe qui sotto.",
             "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
           }
@@ -23499,7 +23589,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Vererbung – Klassen bauen aufeinander auf</h2><p>Hunde, Kühe und Eulen haben vieles gemeinsam: einen Namen, einen Laut, sie stellen sich vor. Statt alles dreimal zu schreiben, baust du eine allgemeine Klasse <code>Tier</code> und lässt speziellere Klassen davon <strong>erben</strong>. Das kleine <code>&lt;</code> heisst „erbt von“:</p>"
+            "html": "<h2>Vererbung – Klassen bauen aufeinander auf</h2><p>Kühe, Eulen und Hunde haben vieles gemeinsam: einen Namen, einen Laut, einen Satz, mit dem sie sich vorstellen. Das schreibst du einmal, in einer allgemeinen Klasse <code>Tier</code>, und lässt speziellere Klassen davon <strong>erben</strong>. Das <code>&lt;</code> in <code>class Kuh &lt; Tier</code> liest du „erbt von“. Die Klasse <code>Eule</code> ist leer. Was wird die Eule sagen?</p>"
           },
           {
             "t": "c",
@@ -23507,7 +23597,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Kuh</code> und <code>Eule</code> bekommen alles von <code>Tier</code>: <code>initialize</code>, <code>name</code> und <code>vorstellen</code>. Die Kuh <strong>überschreibt</strong> nur <code>laut</code> – sie definiert die Methode neu, und ihre Version gewinnt. Die Eule überschreibt nichts und sagt darum <code>...</code>. Das Schöne: <code>vorstellen</code> steht nur einmal da, in <code>Tier</code>, und ruft trotzdem den richtigen <code>laut</code> auf.</p><p>Will eine Unterklasse die Methode der Elternklasse nicht ersetzen, sondern <em>erweitern</em>, ruft sie mit <code>super</code> die Version der Elternklasse auf:</p>"
+            "html": "<p>Die Eule sagt <code>...</code>: <code>Eule</code> hat keine eigenen Methoden und nimmt die von <code>Tier</code>. <code>Kuh</code> schreibt ein eigenes <code>laut</code>, und ihre Version gewinnt: Die Kuh <strong>überschreibt</strong> die Methode. <code>vorstellen</code> steht nur einmal da, in <code>Tier</code>, und ruft trotzdem für jedes Tier den richtigen <code>laut</code> auf.</p><p>Ein Hund soll den Satz der Elternklasse behalten und etwas anhängen. In einer Methode ruft <code>super</code> die gleichnamige Methode der Elternklasse auf:</p>"
           },
           {
             "t": "c",
@@ -23515,7 +23605,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In <code>initialize</code> reicht der Hund den Namen mit <code>super(name)</code> an <code>Tier</code> weiter und merkt sich zusätzlich seine Rasse. In <code>vorstellen</code> nimmt er den Satz, den <code>Tier</code> baut, und hängt etwas an.</p><p>Ruby verrät dir jederzeit, wie Klassen verwandt sind. <code>is_a?</code> fragt „ist das (auch) ein …?“, <code>superclass</code> nennt die Elternklasse, und <code>ancestors</code> zeigt die ganze Ahnenreihe:</p>"
+            "html": "<p><code>super(name)</code> reicht den Namen an das <code>initialize</code> von <code>Tier</code> weiter, das ihn speichert; die Rasse speichert der Hund selbst. In <code>vorstellen</code> liefert <code>super</code> den Satz von <code>Tier</code>, und der Hund hängt etwas an.</p><p>Ruby verrät dir, wie Klassen verwandt sind. Ist <code>bello</code> ein <code>Hund</code>? Ein <code>Tier</code>? Eine <code>Kuh</code>? Rate die drei Antworten, dann führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -23523,7 +23613,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jede Klasse hat eine Elternklasse – bis hinauf zu <code>Object</code> (und dahinter <code>BasicObject</code>). Darum kann jedes Objekt Dinge wie <code>to_s</code>, <code>inspect</code> oder <code>class</code>: Es erbt sie von <code>Object</code>.</p><p>Vererbung begegnet dir in diesem Kurs noch oft: <code>class MeineSeite &lt; Sinatra::Base</code> (Lektion {{nr:sinatra}}), <code>class TestEintrag &lt; Minitest::Test</code> (Lektion {{nr:tl-minitest}}) oder <code>class TimelogError &lt; StandardError</code> (Lektion {{nr:tl-errors}}) – jedes Mal erbst du von einer fertigen Klasse eine Menge Fähigkeiten und fügst nur deine eigenen hinzu.</p><p>Ein Rat zum Schluss: Vererbung passt, wenn du „ist ein“ sagen kannst – ein Hund <em>ist ein</em> Tier. Sollen dagegen ganz verschiedene Klassen nur eine Fähigkeit teilen (sich vergleichen lassen, gezählt werden), sind Module die bessere Wahl. Darum geht es in der nächsten Lektion.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Vererbung</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Aufgabe:</strong> Unten steht die Elternklasse <code>Waldtier</code>. Schreibe die Klasse <code>Rotfuchs</code>, die von <code>Waldtier</code> erbt und deren <code>laut</code> <code>\"Chunky Bacon!\"</code> ist. <code>vorstellen</code> soll sie nicht selbst schreiben, sondern erben. Teste mit <code>Rotfuchs.new(\"Chunky\").vorstellen</code>. (Meldet Ruby <code>superclass mismatch</code>, hast du <code>Rotfuchs</code> vorher schon ohne <code>&lt; Waldtier</code> angelegt: Eine Klasse kann ihre Elternklasse nicht wechseln. Lade dann die Seite neu.)</div>"
+            "html": "<p><code>is_a?</code> sagt <code>true</code> für die eigene Klasse des Hundes und für jede Klasse darüber, und <code>false</code> für <code>Kuh</code>, eine Geschwisterklasse. <code>superclass</code> nennt die Elternklasse, <code>ancestors</code> die ganze Ahnenreihe. Jede Klasse, die du schreibst, führt hinauf bis <code>Object</code>. Darum kann jedes Objekt <code>to_s</code>, <code>inspect</code> oder <code>class</code>: Es erbt diese Methoden.</p><p>Vererbung passt, wenn du „ist ein“ sagen kannst: Ein Hund <em>ist ein</em> Tier. Teilen verschiedene Klassen nur eine Fähigkeit, passt ein Modul besser. Darum geht es in der nächsten Lektion.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Vererbung</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Aufgabe:</strong> Unten steht die Elternklasse <code>Waldtier</code>. Schreib <code>Rotfuchs</code>, der von <code>Waldtier</code> erbt und dessen <code>laut</code> <code>\"Chunky Bacon!\"</code> ist. <code>vorstellen</code> schreibst du nicht noch einmal: <code>Rotfuchs</code> erbt es. Die letzte Zeile der Zelle testet deinen Fuchs. (Meldet Ruby <code>superclass mismatch</code>, hat ein früherer Lauf <code>Rotfuchs</code> ohne <code>&lt; Waldtier</code> angelegt, und eine Klasse kann ihre Elternklasse nicht wechseln. Lade dann die Seite neu.)</div>"
           },
           {
             "t": "x",
@@ -23531,9 +23621,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Hebe die Kommentarzeichen auf und schreib <code>class Rotfuchs &lt; Waldtier</code> – darin überschreibst du nur die Methode, die den Laut liefert; <code>initialize</code> und <code>vorstellen</code> erbt Rotfuchs."
             ],
-            "check": "Rotfuchs.superclass == Waldtier && Rotfuchs.new(\"Kaz\").vorstellen == \"Ich bin Kaz und sage Chunky Bacon!\" && !Rotfuchs.instance_methods(false).include?(:vorstellen)",
+            "check": "Rotfuchs.superclass == Waldtier && Rotfuchs.instance_methods(false).include?(:laut) && Rotfuchs.new(\"Kaz\").vorstellen == \"Ich bin Kaz und sage Chunky Bacon!\" && !Rotfuchs.instance_methods(false).include?(:vorstellen)",
             "hint": "<code>class Rotfuchs &lt; Waldtier</code>, darin nur <code>def laut</code> mit <code>\"Chunky Bacon!\"</code> – und <code>end</code>, <code>end</code>.",
-            "solution": "class Waldtier\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def laut\n    \"...\"\n  end\n  def vorstellen\n    \"Ich bin #{name} und sage #{laut}\"\n  end\nend\n\nclass Rotfuchs < Waldtier\n  def laut\n    \"Chunky Bacon!\"\n  end\nend\n\nRotfuchs.new(\"Chunky\").vorstellen"
+            "solution": "class Waldtier\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def laut\n    \"...\"\n  end\n  def vorstellen\n    \"Ich bin #{name} und sage #{laut}\"\n  end\nend\n\nclass Rotfuchs < Waldtier\n  def laut\n    \"Chunky Bacon!\"\n  end\nend\n\nRotfuchs.new(\"Chunky\").vorstellen",
+            "feedback": [
+              {
+                "if": "(Rotfuchs.superclass == Object rescue false)",
+                "say": "<code>Rotfuchs</code> hat noch keine Elternklasse. Schreib <code>class Rotfuchs &lt; Waldtier</code>. Meldet Ruby dann <code>superclass mismatch</code>, lade die Seite neu: Eine Klasse, die es schon gibt, kann ihre Elternklasse nicht wechseln."
+              },
+              {
+                "if": "(Rotfuchs < Waldtier && Rotfuchs.instance_methods(false).include?(:vorstellen) rescue false)",
+                "say": "<code>Rotfuchs</code> schreibt ein eigenes <code>vorstellen</code>. Lösch es: <code>Rotfuchs</code> erbt das von <code>Waldtier</code>, und das ruft <code>laut</code> schon auf. Lade danach die Seite neu: Eine Methode, die Ruby schon kennt, bleibt bis dahin bestehen, auch wenn ihr <code>def</code> nicht mehr in der Zelle steht."
+              },
+              {
+                "if": "(Rotfuchs < Waldtier && Rotfuchs.new(\"Kaz\").laut.nil? rescue false)",
+                "say": "<code>laut</code> gibt seinen Text aus und liefert <code>nil</code>, also hat <code>vorstellen</code> nichts zum Einsetzen. Lass <code>laut</code> <code>\"Chunky Bacon!\"</code> zurückgeben, ohne <code>puts</code>."
+              },
+              {
+                "if": "(Rotfuchs < Waldtier && Rotfuchs.new(\"Kaz\").laut == \"...\" rescue false)",
+                "say": "Dein Fuchs sagt noch <code>...</code>. <code>vorstellen</code> ruft die Methode <code>laut</code> auf, also muss <code>Rotfuchs</code> genau diese überschreiben. Eine Methode mit anderem Namen, etwa <code>sprich</code>, wird nicht aufgerufen."
+              },
+              {
+                "if": "(Rotfuchs < Waldtier && !Rotfuchs.instance_methods(false).include?(:laut) rescue false)",
+                "say": "Dein <code>Rotfuchs</code> hat kein eigenes <code>laut</code>: Er nimmt das von <code>Waldtier</code>, und das wurde geändert. Dann klänge jedes Waldtier gleich. Lass <code>Waldtier</code>, wie es war, und schreib <code>laut</code> in <code>Rotfuchs</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -23544,9 +23656,9 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "class Nutztier\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def laut\n    \"...\"\n  end\n\n  def vorstellen\n    \"Ich bin #{name} und sage #{laut}\"\n  end\nend\n\n# class Huhn < Nutztier\n#   ...   # laut ist \"Gack!\", vorstellen hängt \" – und ich lege Eier\" an den Satz der Eltern\n# end\n\n# Huhn.new(\"Berta\").vorstellen\n",
             "hints": [
-              "Zwei Methoden in <code>Huhn</code>: <code>laut</code> gibt einfach den neuen Ton zurück. <code>vorstellen</code> ruft mit <code>super</code> die Fassung von <code>Nutztier</code> auf und hängt mit <code>+</code> den Zusatz an."
+              "Zwei Methoden in <code>Huhn</code>: <code>laut</code> gibt den neuen Ton zurück. <code>vorstellen</code> ruft mit <code>super</code> die Fassung von <code>Nutztier</code> auf und hängt mit <code>+</code> den Zusatz an."
             ],
-            "check": "Huhn.superclass == Nutztier && Huhn.new(\"Berta\").vorstellen == \"Ich bin Berta und sage Gack! – und ich lege Eier\" && Huhn.instance_methods(false).include?(:vorstellen) && code.include?(\"super\")",
+            "check": "Huhn.superclass == Nutztier && %w[Berta Ida].all? { |n| Huhn.new(n).vorstellen == \"Ich bin #{n} und sage Gack! – und ich lege Eier\" } && Huhn.instance_methods(false).include?(:vorstellen) && code.include?(\"super\")",
             "hint": "<code>class Huhn &lt; Nutztier</code> mit <code>def laut; \"Gack!\"; end</code> und <code>def vorstellen; super + \" – und ich lege Eier\"; end</code>.",
             "solution": "class Nutztier\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def laut\n    \"...\"\n  end\n\n  def vorstellen\n    \"Ich bin #{name} und sage #{laut}\"\n  end\nend\n\nclass Huhn < Nutztier\n  def laut\n    \"Gack!\"\n  end\n\n  def vorstellen\n    super + \" – und ich lege Eier\"\n  end\nend\n\nHuhn.new(\"Berta\").vorstellen"
           }
@@ -23558,7 +23670,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Inheritance – classes build on each other</h2><p>Dogs, cows and owls have a lot in common: a name, a sound, they introduce themselves. Instead of writing everything three times, you build a general class <code>Animal</code> and let more specific classes <strong>inherit</strong> from it. The little <code>&lt;</code> means “inherits from”:</p>"
+            "html": "<h2>Inheritance – classes build on each other</h2><p>Cows, owls and dogs have a lot in common: a name, a sound, a sentence to introduce themselves. You write that once, in a general class <code>Animal</code>, and let more specific classes <strong>inherit</strong> from it. The <code>&lt;</code> in <code>class Cow &lt; Animal</code> reads “inherits from”. The class <code>Owl</code> is empty. What will the owl say?</p>"
           },
           {
             "t": "c",
@@ -23566,7 +23678,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Cow</code> and <code>Owl</code> get everything from <code>Animal</code>: <code>initialize</code>, <code>name</code> and <code>introduce</code>. The cow only <strong>overrides</strong> <code>sound</code> – it defines the method anew, and its version wins. The owl overrides nothing and therefore says <code>...</code>. The beauty of it: <code>introduce</code> is written only once, in <code>Animal</code>, and still calls the right <code>sound</code>.</p><p>If a subclass wants to <em>extend</em> the parent's method rather than replace it, it calls the parent's version with <code>super</code>:</p>"
+            "html": "<p>The owl says <code>...</code>: <code>Owl</code> has no methods of its own and uses those of <code>Animal</code>. <code>Cow</code> writes its own <code>sound</code>, and its version wins: the cow <strong>overrides</strong> the method. <code>introduce</code> stands only once, in <code>Animal</code>, and still calls the right <code>sound</code> for each animal.</p><p>A dog should keep the parent's sentence and add to it. Inside a method, <code>super</code> calls the parent class's method of the same name:</p>"
           },
           {
             "t": "c",
@@ -23574,7 +23686,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In <code>initialize</code> the dog passes the name on to <code>Animal</code> with <code>super(name)</code> and also remembers its breed. In <code>introduce</code> it takes the sentence <code>Animal</code> builds and appends something.</p><p>Ruby tells you at any time how classes are related. <code>is_a?</code> asks “is this (also) a …?”, <code>superclass</code> names the parent class, and <code>ancestors</code> shows the whole family line:</p>"
+            "html": "<p><code>super(name)</code> hands the name to <code>Animal</code>'s <code>initialize</code>, which stores it; the dog stores its breed itself. In <code>introduce</code>, <code>super</code> returns <code>Animal</code>'s sentence, and the dog adds to it.</p><p>Ruby can tell you how classes are related. Is <code>rex</code> a <code>Dog</code>? An <code>Animal</code>? A <code>Cow</code>? Guess the three answers, then run the cell:</p>"
           },
           {
             "t": "c",
@@ -23582,7 +23694,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every class has a parent class – all the way up to <code>Object</code> (and behind it <code>BasicObject</code>). That's why every object can do things like <code>to_s</code>, <code>inspect</code> or <code>class</code>: it inherits them from <code>Object</code>.</p><p>You'll meet inheritance often in this course: <code>class MySite &lt; Sinatra::Base</code> (lesson {{nr:sinatra}}), <code>class TestEntry &lt; Minitest::Test</code> (lesson {{nr:tl-minitest}}) or <code>class TimelogError &lt; StandardError</code> (lesson {{nr:tl-errors}}) – each time you inherit a pile of abilities from a finished class and only add your own.</p><p>One last piece of advice: inheritance fits when you can say “is a” – a dog <em>is an</em> animal. If quite different classes should merely share one ability (being comparable, being countable), modules are the better choice. That's what the next lesson is about.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Inheritance</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Task:</strong> Below is the parent class <code>ForestAnimal</code>. Write the class <code>RedFox</code>, which inherits from <code>ForestAnimal</code> and whose <code>sound</code> is <code>\"Chunky Bacon!\"</code>. It should not write <code>introduce</code> itself but inherit it. Test it with <code>RedFox.new(\"Chunky\").introduce</code>. (If Ruby reports <code>superclass mismatch</code>, you created <code>RedFox</code> before without <code>&lt; ForestAnimal</code>: a class cannot change its parent. Reload the page then.)</div>"
+            "html": "<p><code>is_a?</code> says <code>true</code> for the dog's own class and for every class above it, and <code>false</code> for <code>Cow</code>, a sibling. <code>superclass</code> names the parent, <code>ancestors</code> the whole family line. Every class you write leads up to <code>Object</code>, so every object can do <code>to_s</code>, <code>inspect</code> or <code>class</code>: it inherits them.</p><p>Inheritance fits when you can say “is a”: a dog <em>is an</em> animal. When different classes share only one ability, a module fits better. That's the next lesson.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Inheritance</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Task:</strong> Below is the parent class <code>ForestAnimal</code>. Write <code>RedFox</code>, which inherits from <code>ForestAnimal</code> and whose <code>sound</code> is <code>\"Chunky Bacon!\"</code>. Don't write <code>introduce</code> again: <code>RedFox</code> inherits it. The last line of the cell tests your fox. (If Ruby reports <code>superclass mismatch</code>, an earlier run made <code>RedFox</code> without <code>&lt; ForestAnimal</code>, and a class can't change its parent. Reload the page then.)</div>"
           },
           {
             "t": "x",
@@ -23590,9 +23702,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Uncomment the skeleton and write <code>class RedFox &lt; ForestAnimal</code> – inside it, override only the method that gives the sound; <code>initialize</code> and <code>introduce</code> come for free."
             ],
-            "check": "RedFox.superclass == ForestAnimal && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
+            "check": "RedFox.superclass == ForestAnimal && RedFox.instance_methods(false).include?(:sound) && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
             "hint": "<code>class RedFox &lt; ForestAnimal</code>, inside it only <code>def sound</code> with <code>\"Chunky Bacon!\"</code> – and <code>end</code>, <code>end</code>.",
-            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce"
+            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce",
+            "feedback": [
+              {
+                "if": "(RedFox.superclass == Object rescue false)",
+                "say": "<code>RedFox</code> has no parent class yet. Write <code>class RedFox &lt; ForestAnimal</code>. If Ruby then reports <code>superclass mismatch</code>, reload the page: a class that exists can't change its parent."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
+                "say": "<code>RedFox</code> writes its own <code>introduce</code>. Delete it: <code>RedFox</code> inherits the one from <code>ForestAnimal</code>, and that one already calls <code>sound</code>. Then reload the page: a method Ruby already knows stays until the reload, even when its <code>def</code> is gone from the cell."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
+                "say": "<code>sound</code> prints its text and returns <code>nil</code>, so <code>introduce</code> has nothing to put in. Let <code>sound</code> return <code>\"Chunky Bacon!\"</code>, without <code>puts</code>."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound == \"...\" rescue false)",
+                "say": "Your fox still says <code>...</code>. <code>introduce</code> calls the method <code>sound</code>, so that's the one <code>RedFox</code> must override. A method with another name, such as <code>speak</code>, isn't called."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && !RedFox.instance_methods(false).include?(:sound) rescue false)",
+                "say": "Your <code>RedFox</code> has no <code>sound</code> of its own: it uses the one in <code>ForestAnimal</code>, and that one was changed. Then every forest animal would sound the same. Leave <code>ForestAnimal</code> as it was and write <code>sound</code> inside <code>RedFox</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -23603,9 +23737,9 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\n# class Hen < FarmAnimal\n#   ...   # sound is \"Cluck!\", introduce adds \" - and I lay eggs\" to the parent's sentence\n# end\n\n# Hen.new(\"Berta\").introduce\n",
             "hints": [
-              "Two methods in <code>Hen</code>: <code>sound</code> simply returns the new noise. <code>introduce</code> calls <code>FarmAnimal</code>'s version with <code>super</code> and appends the extra with <code>+</code>."
+              "Two methods in <code>Hen</code>: <code>sound</code> returns the new noise. <code>introduce</code> calls <code>FarmAnimal</code>'s version with <code>super</code> and appends the extra with <code>+</code>."
             ],
-            "check": "Hen.superclass == FarmAnimal && Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
             "hint": "<code>class Hen &lt; FarmAnimal</code> with <code>def sound; \"Cluck!\"; end</code> and <code>def introduce; super + \" - and I lay eggs\"; end</code>.",
             "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
           }
@@ -23617,7 +23751,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>継承：クラスを積み重ねる</h2><p>犬、牛、フクロウには共通点がたくさんあります。名前があり、鳴き声があり、自己紹介ができます。同じことを3回書くかわりに、一般的なクラス<code>Animal</code>を作り、もっと具体的なクラスにそこから<strong>継承</strong>させましょう。小さな<code>&lt;</code>は「〜を継承する」という意味です：</p>"
+            "html": "<h2>継承：クラスを積み重ねる</h2><p>ウシ、フクロウ、イヌには共通点がたくさんあります。名前があり、鳴き声があり、自己紹介ができます。それを一般的なクラス<code>Animal</code>に一度だけ書き、もっと具体的なクラスにそれを<strong>継承</strong>させます。<code>class Cow &lt; Animal</code>の<code>&lt;</code>は「〜を継承する」という意味です。クラス<code>Owl</code>は空っぽです。フクロウは何と言うでしょう？</p>"
           },
           {
             "t": "c",
@@ -23625,7 +23759,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Cow</code>も<code>Owl</code>も、<code>initialize</code>、<code>name</code>、<code>introduce</code>のすべてを<code>Animal</code>から受け継ぎます。牛は<code>sound</code>だけを<strong>オーバーライド</strong>（上書き）します。メソッドを定義しなおすと、そちらが優先されるのです。フクロウは何も上書きしていないので、<code>...</code>と鳴きます。すばらしいのは、<code>introduce</code>は<code>Animal</code>に一度書いてあるだけなのに、ちゃんと正しい<code>sound</code>を呼び出してくれることです。</p><p>サブクラスが親クラスのメソッドを置き換えるのではなく<em>付け足し</em>たいときは、<code>super</code>で親クラスのほうのメソッドを呼び出します：</p>"
+            "html": "<p>フクロウは<code>...</code>と言います。<code>Owl</code>には自分のメソッドがないので、<code>Animal</code>のものを使います。<code>Cow</code>は自分の<code>sound</code>を書いていて、そちらが優先されます。これをメソッドの<strong>オーバーライド</strong>といいます。<code>introduce</code>は<code>Animal</code>に一度書いただけなのに、どの動物でも正しい<code>sound</code>を呼びます。</p><p>イヌは親クラスの文をそのまま使い、そこに付け足すことにします。メソッドの中で<code>super</code>を使うと、親クラスにある同じ名前のメソッドが呼ばれます：</p>"
           },
           {
             "t": "c",
@@ -23633,7 +23767,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>initialize</code>では、犬は<code>super(name)</code>で名前を<code>Animal</code>に渡し、さらに自分の犬種を覚えます。<code>introduce</code>では、<code>Animal</code>が作った文を受け取って、後ろに付け足しています。</p><p>クラスどうしがどんな関係にあるかは、いつでもRubyに聞けます。<code>is_a?</code>は「これは〜（でも）ある？」とたずね、<code>superclass</code>は親クラスを答え、<code>ancestors</code>は先祖の列をまるごと見せてくれます：</p>"
+            "html": "<p><code>super(name)</code>は名前を<code>Animal</code>の<code>initialize</code>に渡し、そちらが名前を保存します。犬種はイヌが自分で保存します。<code>introduce</code>の中の<code>super</code>は<code>Animal</code>の文を返し、イヌはそこに付け足します。</p><p>クラス同士の関係は、Rubyに聞けばわかります。<code>rex</code>は<code>Dog</code>でしょうか？ <code>Animal</code>でしょうか？ <code>Cow</code>でしょうか？ 3つの答えを予想してから実行してください：</p>"
           },
           {
             "t": "c",
@@ -23641,7 +23775,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どのクラスにも親クラスがあり、たどっていくと<code>Object</code>（その奥に<code>BasicObject</code>）に行き着きます。どんなオブジェクトでも<code>to_s</code>、<code>inspect</code>、<code>class</code>などが使えるのはそのためです。<code>Object</code>から受け継いでいるのです。</p><p>この講座では、これからも継承によく出会います。<code>class MySite &lt; Sinatra::Base</code>（レッスン{{nr:sinatra}}）、<code>class TestEntry &lt; Minitest::Test</code>（レッスン{{nr:tl-minitest}}）、<code>class TimelogError &lt; StandardError</code>（レッスン{{nr:tl-errors}}）。どれも、できあがったクラスからたくさんの能力を受け継ぎ、自分の分だけを付け足しています。</p><p>最後にひとつアドバイスです。継承がぴったりなのは、「〜は〜である」と言えるときです。犬は動物<em>である</em>。一方、まったく違うクラスどうしが1つの能力（比べられる、数えられる）を共有したいだけなら、モジュールのほうが向いています。それが次のレッスンのテーマです。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義と継承</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Class/i/superclass.html' target='_blank'>superclass</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/ancestors.html' target='_blank'>ancestors</a></div><div class='task'><strong>課題：</strong>下に親クラス<code>ForestAnimal</code>があります。<code>ForestAnimal</code>を継承し、<code>sound</code>が<code>\"Chunky Bacon!\"</code>になるクラス<code>RedFox</code>を書きましょう。<code>introduce</code>は自分で書かずに、継承してください。<code>RedFox.new(\"Chunky\").introduce</code>で試しましょう。（Rubyが<code>superclass mismatch</code>と言ってきたら、その前に<code>&lt; ForestAnimal</code>なしで<code>RedFox</code>を作ってしまっています。クラスはあとから親クラスを変えられないのです。その場合はページを再読み込みしてください。）</div>"
+            "html": "<p><code>is_a?</code>は、イヌ自身のクラスとその上にあるすべてのクラスに<code>true</code>を返し、兄弟にあたる<code>Cow</code>には<code>false</code>を返します。<code>superclass</code>は親クラスを、<code>ancestors</code>は祖先の列全体を示します。自分で書いたクラスは、どれも<code>Object</code>までさかのぼります。だからどのオブジェクトも、継承した<code>to_s</code>、<code>inspect</code>、<code>class</code>を使えます。</p><p>継承が向いているのは「〜は…の一種」と言えるときです。イヌは動物の<em>一種</em>です。別々のクラスが1つの能力だけを共有するなら、モジュールのほうが向いています。それが次のレッスンです。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義と継承</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Class/i/superclass.html' target='_blank'>superclass</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/ancestors.html' target='_blank'>ancestors</a></div><div class='task'><strong>課題：</strong>下に親クラス<code>ForestAnimal</code>があります。<code>ForestAnimal</code>を継承し、<code>sound</code>が<code>\"Chunky Bacon!\"</code>になるクラス<code>RedFox</code>を書いてください。<code>introduce</code>は書き直さないでください。<code>RedFox</code>はそれを継承します。セルの最後の行でキツネを試せます。（Rubyが<code>superclass mismatch</code>と報告したら、前の実行で<code>&lt; ForestAnimal</code>なしの<code>RedFox</code>ができています。クラスは親クラスを変えられないので、ページを再読み込みしてください。）</div>"
           },
           {
             "t": "x",
@@ -23649,9 +23783,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "コメントをはずして<code>class RedFox &lt; ForestAnimal</code>と書いてみて。中で書きかえるのは鳴き声を返すメソッドだけで、<code>initialize</code>と<code>introduce</code>は親からもらえるんだよ。"
             ],
-            "check": "RedFox.superclass == ForestAnimal && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
+            "check": "RedFox.superclass == ForestAnimal && RedFox.instance_methods(false).include?(:sound) && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
             "hint": "<code>class RedFox &lt; ForestAnimal</code>の中に<code>def sound</code>だけ書いて、<code>\"Chunky Bacon!\"</code>を返そう。最後は<code>end</code>、<code>end</code>だよ。",
-            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce"
+            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce",
+            "feedback": [
+              {
+                "if": "(RedFox.superclass == Object rescue false)",
+                "say": "<code>RedFox</code>にはまだ親クラスがないよ。<code>class RedFox &lt; ForestAnimal</code>と書こう。そのあとRubyが<code>superclass mismatch</code>と言ったら、ページを再読み込みしてね。すでにあるクラスは親クラスを変えられないんだ。"
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
+                "say": "<code>RedFox</code>が自分の<code>introduce</code>を書いているよ。消してしまおう。<code>RedFox</code>は<code>ForestAnimal</code>のものを継承していて、それがもう<code>sound</code>を呼んでいるんだ。そのあとページを再読み込みしてね。セルから<code>def</code>を消しても、Rubyがもう知っているメソッドは再読み込みまで残っているんだ。"
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
+                "say": "<code>sound</code>が文字列を表示して<code>nil</code>を返しているよ。だから<code>introduce</code>に入れるものがないんだ。<code>sound</code>が<code>\"Chunky Bacon!\"</code>を返すようにしよう。<code>puts</code>はなしでね。"
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound == \"...\" rescue false)",
+                "say": "キツネはまだ<code>...</code>と言っているよ。<code>introduce</code>が呼ぶのはメソッド<code>sound</code>だから、<code>RedFox</code>がオーバーライドするのもそれなんだ。<code>speak</code>のような別の名前のメソッドは呼ばれないよ。"
+              },
+              {
+                "if": "(RedFox < ForestAnimal && !RedFox.instance_methods(false).include?(:sound) rescue false)",
+                "say": "<code>RedFox</code>には自分の<code>sound</code>がないよ。使っているのは<code>ForestAnimal</code>のほうで、そっちが書きかえられているんだ。それだと森の動物がみんな同じ声になっちゃう。<code>ForestAnimal</code>は元のままにして、<code>RedFox</code>の中に<code>sound</code>を書こう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -23664,7 +23820,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>Hen</code>にメソッドを2つ。<code>sound</code>は新しい鳴き声を返すだけ。<code>introduce</code>は<code>super</code>で<code>FarmAnimal</code>のほうを呼んで、<code>+</code>で言葉を足すんだ。"
             ],
-            "check": "Hen.superclass == FarmAnimal && Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
             "hint": "<code>class Hen &lt; FarmAnimal</code>の中に<code>def sound; \"Cluck!\"; end</code>と<code>def introduce; super + \" - and I lay eggs\"; end</code>だよ。",
             "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
           }
@@ -23676,7 +23832,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Héritage : des classes qui s'appuient les unes sur les autres</h2><p>Les chiens, les vaches et les hiboux ont beaucoup en commun : un nom, un cri, ils se présentent. Au lieu de tout écrire trois fois, vous construisez une classe générale <code>Animal</code> et laissez des classes plus spécifiques en <strong>hériter</strong>. Le petit <code>&lt;</code> signifie « hérite de » :</p>"
+            "html": "<h2>Héritage : des classes qui s'appuient les unes sur les autres</h2><p>Les vaches, les chouettes et les chiens ont beaucoup en commun : un nom, un cri, une phrase pour se présenter. Vous écrivez cela une seule fois, dans une classe générale <code>Animal</code>, et des classes plus précises en <strong>héritent</strong>. Le <code>&lt;</code> de <code>class Cow &lt; Animal</code> se lit « hérite de ». La classe <code>Owl</code> est vide. Que va dire la chouette ?</p>"
           },
           {
             "t": "c",
@@ -23684,7 +23840,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Cow</code> et <code>Owl</code> reçoivent tout de <code>Animal</code> : <code>initialize</code>, <code>name</code> et <code>introduce</code>. La vache se contente de <strong>redéfinir</strong> <code>sound</code> : elle définit la méthode à nouveau, et sa version l'emporte. Le hibou ne redéfinit rien et dit donc <code>...</code>. Ce qui est élégant : <code>introduce</code> n'est écrite qu'une seule fois, dans <code>Animal</code>, et appelle pourtant le bon <code>sound</code>.</p><p>Si une sous-classe veut <em>étendre</em> la méthode du parent plutôt que la remplacer, elle appelle la version du parent avec <code>super</code> :</p>"
+            "html": "<p>La chouette dit <code>...</code> : <code>Owl</code> n'a aucune méthode à elle et utilise celles d'<code>Animal</code>. <code>Cow</code> écrit son propre <code>sound</code>, et c'est sa version qui l'emporte : la vache <strong>redéfinit</strong> la méthode. <code>introduce</code> n'est écrite qu'une fois, dans <code>Animal</code>, et appelle pourtant le bon <code>sound</code> pour chaque animal.</p><p>Le chien, lui, doit garder la phrase de la classe parente et la compléter. Dans une méthode, <code>super</code> appelle la méthode du même nom de la classe parente :</p>"
           },
           {
             "t": "c",
@@ -23692,7 +23848,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dans <code>initialize</code>, le chien transmet le nom à <code>Animal</code> avec <code>super(name)</code> et retient en plus sa race. Dans <code>introduce</code>, il reprend la phrase construite par <code>Animal</code> et y ajoute quelque chose.</p><p>Ruby vous dit à tout moment quels liens unissent les classes. <code>is_a?</code> demande « est-ce (aussi) un… ? », <code>superclass</code> nomme la classe parente, et <code>ancestors</code> montre toute la lignée :</p>"
+            "html": "<p><code>super(name)</code> passe le nom à l'<code>initialize</code> d'<code>Animal</code>, qui l'enregistre ; la race, le chien l'enregistre lui-même. Dans <code>introduce</code>, <code>super</code> renvoie la phrase d'<code>Animal</code>, et le chien la complète.</p><p>Ruby peut vous dire comment les classes sont apparentées. <code>rex</code> est-il un <code>Dog</code> ? Un <code>Animal</code> ? Une <code>Cow</code> ? Devinez les trois réponses, puis exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -23700,7 +23856,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque classe a une classe parente, et ce jusqu'à <code>Object</code> (et derrière elle, <code>BasicObject</code>). C'est pourquoi chaque objet sait faire des choses comme <code>to_s</code>, <code>inspect</code> ou <code>class</code> : il en hérite de <code>Object</code>.</p><p>Vous rencontrerez souvent l'héritage dans ce cours : <code>class MySite &lt; Sinatra::Base</code> (leçon {{nr:sinatra}}), <code>class TestEntry &lt; Minitest::Test</code> (leçon {{nr:tl-minitest}}) ou <code>class TimelogError &lt; StandardError</code> (leçon {{nr:tl-errors}}) : à chaque fois, vous héritez d'une foule de capacités d'une classe toute faite et n'ajoutez que les vôtres.</p><p>Un dernier conseil : l'héritage convient quand on peut dire « est un » : un chien <em>est un</em> animal. Si des classes très différentes doivent simplement partager une capacité (être comparables, être dénombrables), les modules sont le meilleur choix. C'est le sujet de la leçon suivante.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Héritage</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Exercice :</strong> Ci-dessous se trouve la classe parente <code>ForestAnimal</code>. Écrivez la classe <code>RedFox</code>, qui hérite de <code>ForestAnimal</code> et dont le <code>sound</code> est <code>\"Chunky Bacon!\"</code>. Elle ne doit pas écrire <code>introduce</code> elle-même, mais en hériter. Testez-la avec <code>RedFox.new(\"Chunky\").introduce</code>. (Si Ruby signale <code>superclass mismatch</code>, c'est que vous avez déjà créé <code>RedFox</code> auparavant sans <code>&lt; ForestAnimal</code> : une classe ne peut pas changer de parent. Rechargez alors la page.)</div>"
+            "html": "<p><code>is_a?</code> répond <code>true</code> pour la classe du chien et pour chaque classe au-dessus, et <code>false</code> pour <code>Cow</code>, une classe sœur. <code>superclass</code> donne la classe parente, <code>ancestors</code> toute la lignée. Toute classe que vous écrivez remonte jusqu'à <code>Object</code> : voilà pourquoi chaque objet sait faire <code>to_s</code>, <code>inspect</code> ou <code>class</code>, il en hérite.</p><p>L'héritage convient quand vous pouvez dire « est un » : un chien <em>est un</em> animal. Quand des classes différentes partagent une seule capacité, un module convient mieux. C'est le sujet de la leçon suivante.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Héritage</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Exercice :</strong> Ci-dessous se trouve la classe parente <code>ForestAnimal</code>. Écrivez <code>RedFox</code>, qui hérite de <code>ForestAnimal</code> et dont le <code>sound</code> est <code>\"Chunky Bacon!\"</code>. N'écrivez pas <code>introduce</code> une seconde fois : <code>RedFox</code> en hérite. La dernière ligne de la cellule teste votre renard. (Si Ruby signale <code>superclass mismatch</code>, une exécution précédente a créé <code>RedFox</code> sans <code>&lt; ForestAnimal</code>, et une classe ne peut pas changer de parent. Rechargez alors la page.)</div>"
           },
           {
             "t": "x",
@@ -23708,9 +23864,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Décommentez le squelette et écrivez <code>class RedFox &lt; ForestAnimal</code> ; à l'intérieur, redéfinissez uniquement la méthode qui donne le cri : <code>initialize</code> et <code>introduce</code> viennent gratuitement."
             ],
-            "check": "RedFox.superclass == ForestAnimal && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
+            "check": "RedFox.superclass == ForestAnimal && RedFox.instance_methods(false).include?(:sound) && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
             "hint": "<code>class RedFox &lt; ForestAnimal</code>, à l'intérieur seulement <code>def sound</code> avec <code>\"Chunky Bacon!\"</code>, puis <code>end</code>, <code>end</code>.",
-            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce"
+            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce",
+            "feedback": [
+              {
+                "if": "(RedFox.superclass == Object rescue false)",
+                "say": "<code>RedFox</code> n'a pas encore de classe parente. Écrivez <code>class RedFox &lt; ForestAnimal</code>. Si Ruby signale ensuite <code>superclass mismatch</code>, rechargez la page : une classe qui existe déjà ne peut pas changer de parent."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
+                "say": "<code>RedFox</code> écrit son propre <code>introduce</code>. Supprimez-le : <code>RedFox</code> hérite de celui de <code>ForestAnimal</code>, qui appelle déjà <code>sound</code>. Puis rechargez la page : une méthode que Ruby connaît déjà reste jusque-là, même si son <code>def</code> a disparu de la cellule."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
+                "say": "<code>sound</code> affiche son texte et renvoie <code>nil</code> : <code>introduce</code> n'a donc rien à insérer. Faites en sorte que <code>sound</code> renvoie <code>\"Chunky Bacon!\"</code>, sans <code>puts</code>."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound == \"...\" rescue false)",
+                "say": "Votre renard dit encore <code>...</code>. <code>introduce</code> appelle la méthode <code>sound</code> : c'est donc celle-là que <code>RedFox</code> doit redéfinir. Une méthode d'un autre nom, comme <code>speak</code>, n'est pas appelée."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && !RedFox.instance_methods(false).include?(:sound) rescue false)",
+                "say": "Votre <code>RedFox</code> n'a pas de <code>sound</code> à lui : il utilise celui de <code>ForestAnimal</code>, qui a été modifié. Tous les animaux de la forêt auraient alors le même cri. Laissez <code>ForestAnimal</code> tel qu'il était et écrivez <code>sound</code> dans <code>RedFox</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -23721,9 +23899,9 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\n# class Hen < FarmAnimal\n#   ...   # sound vaut \"Cluck!\", introduce ajoute \" - and I lay eggs\" à la phrase du parent\n# end\n\n# Hen.new(\"Berta\").introduce\n",
             "hints": [
-              "Deux méthodes dans <code>Hen</code> : <code>sound</code> renvoie simplement le nouveau cri. <code>introduce</code> appelle la version de <code>FarmAnimal</code> avec <code>super</code> et ajoute le supplément avec <code>+</code>."
+              "Deux méthodes dans <code>Hen</code> : <code>sound</code> renvoie le nouveau cri. <code>introduce</code> appelle la version de <code>FarmAnimal</code> avec <code>super</code> et ajoute le supplément avec <code>+</code>."
             ],
-            "check": "Hen.superclass == FarmAnimal && Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
             "hint": "<code>class Hen &lt; FarmAnimal</code> avec <code>def sound; \"Cluck!\"; end</code> et <code>def introduce; super + \" - and I lay eggs\"; end</code>.",
             "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
           }
@@ -23735,7 +23913,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Ereditarietà – classi che si basano l'una sull'altra</h2><p>Cani, mucche e gufi hanno molto in comune: un nome, un verso, si presentano. Invece di scrivere tutto tre volte, costruisci una classe generale <code>Animal</code> e lasci che classi più specifiche <strong>ereditino</strong> da essa. Il piccolo <code>&lt;</code> significa “eredita da”:</p>"
+            "html": "<h2>Ereditarietà – classi che si basano l'una sull'altra</h2><p>Mucche, gufi e cani hanno molto in comune: un nome, un verso, una frase per presentarsi. Lo scrivi una volta sola, in una classe generale <code>Animal</code>, e lasci che classi più specifiche lo <strong>ereditino</strong>. Il <code>&lt;</code> in <code>class Cow &lt; Animal</code> si legge «eredita da». La classe <code>Owl</code> è vuota. Che cosa dirà il gufo?</p>"
           },
           {
             "t": "c",
@@ -23743,7 +23921,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Cow</code> e <code>Owl</code> ricevono tutto da <code>Animal</code>: <code>initialize</code>, <code>name</code> e <code>introduce</code>. La mucca <strong>sovrascrive</strong> soltanto <code>sound</code>: definisce di nuovo il metodo, e vince la sua versione. Il gufo non sovrascrive niente e quindi dice <code>...</code>. Il bello è che <code>introduce</code> è scritto una volta sola, in <code>Animal</code>, e chiama comunque il <code>sound</code> giusto.</p><p>Se una sottoclasse vuole <em>estendere</em> il metodo della classe genitore invece di sostituirlo, chiama la versione del genitore con <code>super</code>:</p>"
+            "html": "<p>Il gufo dice <code>...</code>: <code>Owl</code> non ha metodi propri e usa quelli di <code>Animal</code>. <code>Cow</code> scrive il proprio <code>sound</code>, e vince la sua versione: la mucca <strong>sovrascrive</strong> il metodo. <code>introduce</code> è scritto una volta sola, in <code>Animal</code>, eppure chiama il <code>sound</code> giusto per ogni animale.</p><p>Il cane deve tenere la frase della classe genitore e aggiungere qualcosa. Dentro un metodo, <code>super</code> chiama il metodo con lo stesso nome della classe genitore:</p>"
           },
           {
             "t": "c",
@@ -23751,7 +23929,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>In <code>initialize</code> il cane passa il nome ad <code>Animal</code> con <code>super(name)</code> e in più si ricorda la sua razza. In <code>introduce</code> prende la frase costruita da <code>Animal</code> e aggiunge qualcosa in fondo.</p><p>Ruby ti dice in ogni momento come sono imparentate le classi. <code>is_a?</code> chiede “questo è (anche) un …?”, <code>superclass</code> nomina la classe genitore e <code>ancestors</code> mostra l'intero albero genealogico:</p>"
+            "html": "<p><code>super(name)</code> passa il nome all'<code>initialize</code> di <code>Animal</code>, che lo salva; la razza il cane la salva da sé. In <code>introduce</code>, <code>super</code> restituisce la frase di <code>Animal</code> e il cane ci aggiunge un pezzo.</p><p>Ruby ti dice come sono imparentate le classi. <code>rex</code> è un <code>Dog</code>? Un <code>Animal</code>? Una <code>Cow</code>? Indovina le tre risposte, poi esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -23759,7 +23937,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni classe ha una classe genitore, su su fino a <code>Object</code> (e dietro di essa <code>BasicObject</code>). Ecco perché ogni oggetto sa fare cose come <code>to_s</code>, <code>inspect</code> o <code>class</code>: le eredita da <code>Object</code>.</p><p>In questo corso incontrerai spesso l'ereditarietà: <code>class MySite &lt; Sinatra::Base</code> (lezione {{nr:sinatra}}), <code>class TestEntry &lt; Minitest::Test</code> (lezione {{nr:tl-minitest}}) o <code>class TimelogError &lt; StandardError</code> (lezione {{nr:tl-errors}}): ogni volta erediti un mucchio di capacità da una classe già pronta e aggiungi solo le tue.</p><p>Un ultimo consiglio: l'ereditarietà è adatta quando puoi dire “è un”: un cane <em>è un</em> animale. Se classi molto diverse devono semplicemente condividere una capacità (essere confrontabili, essere enumerabili), i moduli sono la scelta migliore. Ed è di questo che parla la prossima lezione.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Ereditarietà</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Esercizio:</strong> qui sotto c'è la classe genitore <code>ForestAnimal</code>. Scrivi la classe <code>RedFox</code>, che eredita da <code>ForestAnimal</code> e il cui <code>sound</code> è <code>\"Chunky Bacon!\"</code>. Non deve scrivere <code>introduce</code> da sé, ma ereditarlo. Provala con <code>RedFox.new(\"Chunky\").introduce</code>. (Se Ruby segnala <code>superclass mismatch</code>, hai già creato <code>RedFox</code> prima senza <code>&lt; ForestAnimal</code>: una classe non può cambiare genitore. In quel caso ricarica la pagina.)</div>"
+            "html": "<p><code>is_a?</code> risponde <code>true</code> per la classe del cane e per ogni classe sopra di essa, e <code>false</code> per <code>Cow</code>, una classe sorella. <code>superclass</code> nomina la classe genitore, <code>ancestors</code> tutta la linea degli antenati. Ogni classe che scrivi risale fino a <code>Object</code>: per questo ogni oggetto sa fare <code>to_s</code>, <code>inspect</code> o <code>class</code>, perché li eredita.</p><p>L'ereditarietà va bene quando puoi dire «è un»: un cane <em>è un</em> animale. Quando classi diverse condividono una sola capacità, è meglio un modulo. Ne parla la prossima lezione.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Inheritance' target='_blank'>Ereditarietà</a> · <a href='https://docs.ruby-lang.org/en/4.0/Class.html#method-i-superclass' target='_blank'>superclass</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-ancestors' target='_blank'>ancestors</a></div><div class='task'><strong>Esercizio:</strong> qui sotto c'è la classe genitore <code>ForestAnimal</code>. Scrivi <code>RedFox</code>, che eredita da <code>ForestAnimal</code> e il cui <code>sound</code> è <code>\"Chunky Bacon!\"</code>. Non riscrivere <code>introduce</code>: <code>RedFox</code> lo eredita. L'ultima riga della cella mette alla prova la tua volpe. (Se Ruby segnala <code>superclass mismatch</code>, un'esecuzione precedente ha creato <code>RedFox</code> senza <code>&lt; ForestAnimal</code>, e una classe non può cambiare genitore. Allora ricarica la pagina.)</div>"
           },
           {
             "t": "x",
@@ -23767,9 +23945,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il commento dallo scheletro e scrivi <code>class RedFox &lt; ForestAnimal</code>; dentro, sovrascrivi solo il metodo che dà il verso: <code>initialize</code> e <code>introduce</code> li hai gratis."
             ],
-            "check": "RedFox.superclass == ForestAnimal && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
+            "check": "RedFox.superclass == ForestAnimal && RedFox.instance_methods(false).include?(:sound) && RedFox.new(\"Kaz\").introduce == \"I am Kaz and I say Chunky Bacon!\" && !RedFox.instance_methods(false).include?(:introduce)",
             "hint": "<code>class RedFox &lt; ForestAnimal</code>, dentro solo <code>def sound</code> con <code>\"Chunky Bacon!\"</code>, poi <code>end</code>, <code>end</code>.",
-            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce"
+            "solution": "class ForestAnimal\n  attr_reader :name\n  def initialize(name)\n    @name = name\n  end\n  def sound\n    \"...\"\n  end\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass RedFox < ForestAnimal\n  def sound\n    \"Chunky Bacon!\"\n  end\nend\n\nRedFox.new(\"Chunky\").introduce",
+            "feedback": [
+              {
+                "if": "(RedFox.superclass == Object rescue false)",
+                "say": "<code>RedFox</code> non ha ancora una classe genitore. Scrivi <code>class RedFox &lt; ForestAnimal</code>. Se poi Ruby segnala <code>superclass mismatch</code>, ricarica la pagina: una classe che esiste già non può cambiare genitore."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.instance_methods(false).include?(:introduce) rescue false)",
+                "say": "<code>RedFox</code> scrive un proprio <code>introduce</code>. Cancellalo: <code>RedFox</code> eredita quello di <code>ForestAnimal</code>, che chiama già <code>sound</code>. Poi ricarica la pagina: un metodo che Ruby conosce già resta fino ad allora, anche se il suo <code>def</code> non è più nella cella."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound.nil? rescue false)",
+                "say": "<code>sound</code> stampa il testo e restituisce <code>nil</code>, così <code>introduce</code> non ha niente da inserire. Fai in modo che <code>sound</code> restituisca <code>\"Chunky Bacon!\"</code>, senza <code>puts</code>."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && RedFox.new(\"Kaz\").sound == \"...\" rescue false)",
+                "say": "La tua volpe dice ancora <code>...</code>. <code>introduce</code> chiama il metodo <code>sound</code>, quindi è quello che <code>RedFox</code> deve sovrascrivere. Un metodo con un altro nome, come <code>speak</code>, non viene chiamato."
+              },
+              {
+                "if": "(RedFox < ForestAnimal && !RedFox.instance_methods(false).include?(:sound) rescue false)",
+                "say": "Il tuo <code>RedFox</code> non ha un <code>sound</code> suo: usa quello di <code>ForestAnimal</code>, che è stato cambiato. Così tutti gli animali del bosco farebbero lo stesso verso. Lascia <code>ForestAnimal</code> com'era e scrivi <code>sound</code> dentro <code>RedFox</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -23780,9 +23980,9 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\n# class Hen < FarmAnimal\n#   ...   # sound è \"Cluck!\", introduce aggiunge \" - and I lay eggs\" alla frase del genitore\n# end\n\n# Hen.new(\"Berta\").introduce\n",
             "hints": [
-              "Due metodi in <code>Hen</code>: <code>sound</code> restituisce semplicemente il nuovo verso. <code>introduce</code> chiama la versione di <code>FarmAnimal</code> con <code>super</code> e aggiunge il resto con <code>+</code>."
+              "Due metodi in <code>Hen</code>: <code>sound</code> restituisce il nuovo verso. <code>introduce</code> chiama la versione di <code>FarmAnimal</code> con <code>super</code> e aggiunge il resto con <code>+</code>."
             ],
-            "check": "Hen.superclass == FarmAnimal && Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
             "hint": "<code>class Hen &lt; FarmAnimal</code> con <code>def sound; \"Cluck!\"; end</code> e <code>def introduce; super + \" - and I lay eggs\"; end</code>.",
             "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
           }
@@ -23796,7 +23996,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Module – Werkzeugkisten für Code</h2><p>Ein <strong>Modul</strong> ist eine benannte Kiste für Methoden und Konstanten (eine Konstante ist ein Wert, dessen Name mit einem Grossbuchstaben beginnt). Anders als eine Klasse kann man von einem Modul keine Objekte erzeugen (<code>new</code> gibt es nicht) – Module haben zwei andere Jobs: <strong>Ordnung schaffen</strong> und <strong>Fähigkeiten teilen</strong>.</p><p>Du kennst schon einige: <code>Math</code> aus Rubys Standardbibliothek sammelt Mathe-Werkzeuge. An Konstanten kommst du mit <code>::</code>, Methoden rufst du mit Punkt auf:</p>"
+            "html": "<h2>Module – Werkzeugkisten für Code</h2><p>Ruby bringt <code>Math</code> mit, eine Sammlung von Werkzeugen für Mathematik. Führ die beiden Zellen aus: Die erste holt mit <code>::</code> einen gespeicherten Wert, die zweite ruft mit einem Punkt eine Methode auf:</p>"
           },
           {
             "t": "c",
@@ -23808,7 +24008,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Job 1 – Namensraum:</strong> Ein Modul gruppiert zusammengehörige Klassen unter einem Dach, damit sich Namen nicht in die Quere kommen. Genau darum heissen die Klassen, die dir in späteren Lektionen begegnen, <code>ChunkyPNG::Image</code> und <code>Sinatra::Base</code> – Klasse <code>Image</code> im Modul <code>ChunkyPNG</code>, Klasse <code>Base</code> im Modul <code>Sinatra</code>:</p>"
+            "html": "<p><code>Math</code> ist ein <strong>Modul</strong>: eine Kiste mit Namen, für Methoden und Werte. Ein Wert, dessen Name mit einem Grossbuchstaben beginnt, wie <code>PI</code>, heisst <strong>Konstante</strong>. Anders als eine Klasse baut ein Modul keine Objekte: <code>Math.new</code> gibt es nicht. Dafür hat ein Modul zwei Aufgaben. Die erste ist Ordnung: Es fasst Klassen unter einem Namen zusammen, damit sich zwei Klassen namens <code>Fuchs</code> nicht in die Quere kommen:</p>"
           },
           {
             "t": "c",
@@ -23816,7 +24016,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Job 2 – Mixin:</strong> Mit <code>include</code> mischst du die Methoden eines Moduls in eine Klasse hinein – so teilen sich viele Klassen eine Fähigkeit, ohne voneinander zu erben: (Auch <code>include</code> ist übrigens nur ein Methodenaufruf ohne Klammern.)</p>"
+            "html": "<p><code>Wald::Fuchs</code> ist die Klasse <code>Fuchs</code> im Modul <code>Wald</code>; ein <code>Fuchs</code> ausserhalb davon ist eine andere Klasse. So benennen Gems ihre Klassen, etwa <code>ChunkyPNG::Image</code> in Lektion {{nr:gems}}.</p><p>Die zweite Aufgabe ist Teilen. <code>include</code> mischt die Methoden eines Moduls in eine Klasse; das Modul heisst dann <strong>Mixin</strong>. Der Igel unten bekommt <code>hallo</code> von <code>Begruessung</code>:</p>"
           },
           {
             "t": "c",
@@ -23824,7 +24024,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Wo steckt das Modul jetzt? <code>ancestors</code> aus Lektion {{nr:vererbung}} verrät es. Ruby sucht eine Methode genau in dieser Reihenfolge: zuerst in der Klasse selbst, dann in den eingemischten Modulen, dann in der Elternklasse:</p>"
+            "html": "<p><code>Igel</code> definiert <code>hallo</code> nirgends, und trotzdem sagt der Igel es. Ruby sucht eine Methode entlang einer Liste, und <code>ancestors</code> aus Lektion {{nr:vererbung}} zeigt dir diese Liste. Wo wird <code>Begruessung</code> stehen: vor <code>Igel</code>, zwischen <code>Igel</code> und <code>Object</code> oder hinter <code>Object</code>?</p>"
           },
           {
             "t": "c",
@@ -23832,7 +24032,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>So funktionieren auch Rubys berühmteste Mixins. <code>Enumerable</code> kennst du schon aus Lektion {{nr:iteratoren}}: Es schenkt einer Klasse <code>map</code>, <code>select</code> &amp; Co., sobald sie <code>each</code> kann – Arrays, Hashes und Bereiche haben es eingemischt. <code>Comparable</code> schenkt einer Klasse <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> und <code>clamp</code>, sobald sie <code>&lt;=&gt;</code> kann – den „Raumschiff-Operator“, der <code>-1</code>, <code>0</code> oder <code>1</code> liefert, je nachdem, ob ein Objekt kleiner, gleich oder grösser ist als ein anderes:</p>"
+            "html": "<p>Dazwischen: Ruby sucht zuerst in der Klasse, dann in den eingemischten Modulen, dann in der Elternklasse. Ein grosses Mixin kennst du schon: <code>Enumerable</code> gibt einer Klasse <code>map</code>, <code>select</code> und mehr, sobald sie <code>each</code> kann; Arrays, Hashes und Bereiche mischen es ein (Lektion {{nr:iteratoren}}). <code>Comparable</code> verlangt eine einzige Methode, <code>&lt;=&gt;</code>, den „Raumschiff-Operator“. Er liefert <code>-1</code>, <code>0</code> oder <code>1</code>: kleiner, gleich oder grösser. Das Paket unten hat nur diese Methode. Klappt <code>leicht &lt; schwer</code>?</p>"
           },
           {
             "t": "c",
@@ -23840,17 +24040,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine einzige Methode, <code>&lt;=&gt;</code> – und Ruby schenkt dir dafür sechs Vergleiche, dazu <code>sort</code>, <code>min</code> und <code>max</code> für Listen deiner Objekte. Das ist die Stärke von Mixins.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe ein Modul <code>Hoeflich</code> mit einer Methode <code>danke</code>, die <code>Vielen Dank!</code> zurückgibt. Mische es mit <code>include</code> in eine neue Klasse <code>Dachs</code> und probiere <code>Dachs.new.danke</code> als letzte Zeile.</div>"
+            "html": "<p>Es klappt. Aus dem einen <code>&lt;=&gt;</code> macht <code>Comparable</code> <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>between?</code> und <code>clamp</code>. Auch <code>min</code>, <code>max</code> und <code>sort</code> eines Arrays fragen <code>&lt;=&gt;</code>. Jetzt ändere die Zelle: Gib <code>leicht</code> das Gewicht 9 und führ sie noch einmal aus.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Aufgabe:</strong> Schreib ein Modul <code>Hoeflich</code> mit einer Methode <code>danke</code>, die <code>\"Vielen Dank!\"</code> zurückgibt. Misch es mit <code>include</code> in eine neue Klasse <code>Dachs</code>. Die letzte Zeile, <code>Dachs.new.danke</code>, ergibt dann <code>\"Vielen Dank!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# module Hoeflich\n#   ...\n# end\n\n# class Dachs\n#   ...\n# end\n",
             "hints": [
-              "Zuerst <code>module Hoeflich</code> mit einer Methode <code>danke</code> (<code>def</code> … <code>end</code>), dann darunter <code>class Dachs</code>, in der eine Zeile mit <code>include</code> genügt – und zum Schluss <code>Dachs.new.danke</code>."
+              "Zwei Teile, wie beim Igel: ein <code>module</code> mit der Methode darin und eine <code>class</code>, die das Modul einmischt. Mehr braucht die Klasse nicht."
             ],
-            "check": "Hoeflich.is_a?(Module) && !Hoeflich.is_a?(Class) && Dachs.include?(Hoeflich) && Dachs.new.danke == \"Vielen Dank!\" && code.include?(\"include\")",
-            "hint": "<code>module Hoeflich</code> mit <code>def danke</code> … <code>\"Vielen Dank!\"</code> … dann <code>class Dachs</code> mit <code>include Hoeflich</code> darin.",
-            "solution": "module Hoeflich\n  def danke\n    \"Vielen Dank!\"\n  end\nend\n\nclass Dachs\n  include Hoeflich\nend\n\nDachs.new.danke"
+            "check": "Hoeflich.instance_of?(Module) && Hoeflich.method_defined?(:danke) && Dachs.include?(Hoeflich) && Dachs.new.danke == \"Vielen Dank!\"",
+            "hint": "<code>module Hoeflich</code> enthält <code>def danke</code> mit <code>\"Vielen Dank!\"</code> als letzter Zeile. <code>class Dachs</code> enthält eine Zeile, <code>include Hoeflich</code>. Jedes <code>def</code>, das Modul und die Klasse enden mit <code>end</code>.",
+            "solution": "module Hoeflich\n  def danke\n    \"Vielen Dank!\"\n  end\nend\n\nclass Dachs\n  include Hoeflich\nend\n\nDachs.new.danke",
+            "feedback": [
+              {
+                "if": "(Hoeflich.is_a?(Class) rescue false)",
+                "say": "<code>Hoeflich</code> ist hier eine Klasse. Die Aufgabe will ein Modul: Schreib <code>module Hoeflich</code> statt <code>class Hoeflich</code>. Meldet Ruby dann <code>Hoeflich is not a module</code>, lade die Seite neu: Ein Name, der einmal eine Klasse ist, bleibt eine Klasse."
+              },
+              {
+                "if": "(Hoeflich.respond_to?(:danke) && !Hoeflich.method_defined?(:danke) rescue false)",
+                "say": "<code>def self.danke</code> gibt die Methode dem Modul selbst, so wie <code>sqrt</code> zu <code>Math</code> gehört. <code>include</code> mischt nur Methoden ein, die ohne <code>self.</code> geschrieben sind: Schreib <code>def danke</code>."
+              },
+              {
+                "if": "(Hoeflich.method_defined?(:danke) && !Dachs.include?(Hoeflich) rescue false)",
+                "say": "<code>Hoeflich</code> ist bereit, aber <code>Dachs</code> hat es noch nicht. Schreib <code>include Hoeflich</code> in <code>class Dachs</code>."
+              },
+              {
+                "if": "(Dachs.new.danke != \"Vielen Dank!\" rescue false)",
+                "say": "<code>Dachs.new.danke</code> gibt noch nicht <code>\"Vielen Dank!\"</code> zurück. Mit <code>puts</code> in der Methode gibt sie den Text aus und liefert <code>nil</code>. Schreib <code>\"Vielen Dank!\"</code> in die letzte Zeile der Methode, genau so."
+              }
+            ]
           },
           {
             "t": "h",
@@ -23875,7 +24093,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Modules – toolboxes for code</h2><p>A <strong>module</strong> is a named box for methods and constants (a constant is a value whose name starts with a capital letter). Unlike a class, a module cannot create objects (there is no <code>new</code>) – modules have two other jobs: <strong>keeping things organized</strong> and <strong>sharing abilities</strong>.</p><p>You already know some: <code>Math</code> from Ruby's standard library collects math tools. You reach constants with <code>::</code> and call methods with a dot:</p>"
+            "html": "<h2>Modules – toolboxes for code</h2><p>Ruby comes with <code>Math</code>, a collection of tools for maths. Run the two cells: the first fetches a stored value with <code>::</code>, the second calls a method with a dot:</p>"
           },
           {
             "t": "c",
@@ -23887,7 +24105,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Job 1 – namespace:</strong> A module groups related classes under one roof so names don't clash. That's exactly why the classes you'll meet in later lessons are called <code>ChunkyPNG::Image</code> and <code>Sinatra::Base</code> – class <code>Image</code> inside module <code>ChunkyPNG</code>, class <code>Base</code> inside module <code>Sinatra</code>:</p>"
+            "html": "<p><code>Math</code> is a <strong>module</strong>: a named box for methods and values. A value whose name starts with a capital letter, like <code>PI</code>, is a <strong>constant</strong>. Unlike a class, a module makes no objects: <code>Math.new</code> does not exist. Instead, a module has two jobs. The first is order: it keeps classes under one name, so that two classes called <code>Fox</code> stay apart:</p>"
           },
           {
             "t": "c",
@@ -23895,7 +24113,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Job 2 – mixin:</strong> With <code>include</code> you mix a module's methods into a class – that way many classes can share an ability without inheriting from each other: (By the way, <code>include</code> too is just a method call without parentheses.)</p>"
+            "html": "<p><code>Forest::Fox</code> is the class <code>Fox</code> inside the module <code>Forest</code>; a <code>Fox</code> written outside it is another class. Gems name their classes this way, like <code>ChunkyPNG::Image</code> in lesson {{nr:gems}}.</p><p>The second job is sharing. <code>include</code> mixes a module's methods into a class, and the module is then called a <strong>mixin</strong>. The hedgehog below gets <code>hello</code> from <code>Greeting</code>:</p>"
           },
           {
             "t": "c",
@@ -23903,7 +24121,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Where does the module sit now? <code>ancestors</code> from lesson {{nr:vererbung}} tells you. Ruby looks for a method in exactly this order: first in the class itself, then in the mixed-in modules, then in the parent class:</p>"
+            "html": "<p><code>Hedgehog</code> never defines <code>hello</code>, and still the hedgehog says it. Ruby looks for a method along a list, and <code>ancestors</code> from lesson {{nr:vererbung}} shows that list. Where will <code>Greeting</code> stand: before <code>Hedgehog</code>, between <code>Hedgehog</code> and <code>Object</code>, or after <code>Object</code>?</p>"
           },
           {
             "t": "c",
@@ -23911,7 +24129,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby's most famous mixins work the same way. You know <code>Enumerable</code> from lesson {{nr:iteratoren}} already: it gives a class <code>map</code>, <code>select</code> &amp; co. as soon as it can <code>each</code> – arrays, hashes and ranges have it mixed in. <code>Comparable</code> gives a class <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> and <code>clamp</code> as soon as it can <code>&lt;=&gt;</code> – the “spaceship operator”, which returns <code>-1</code>, <code>0</code> or <code>1</code> depending on whether an object is smaller than, equal to or greater than another:</p>"
+            "html": "<p>In between: Ruby searches the class first, then the modules mixed into it, then the parent class. You know a big mixin already: <code>Enumerable</code> gives a class <code>map</code>, <code>select</code> and more as soon as it can <code>each</code>; arrays, hashes and ranges mix it in (lesson {{nr:iteratoren}}). <code>Comparable</code> asks for one method, <code>&lt;=&gt;</code>, the “spaceship operator”. It returns <code>-1</code>, <code>0</code> or <code>1</code>: smaller, equal or greater. The parcel below has only that method. Will <code>light &lt; heavy</code> work?</p>"
           },
           {
             "t": "c",
@@ -23919,17 +24137,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>One single method, <code>&lt;=&gt;</code> – and in return Ruby gives you six comparisons, plus <code>sort</code>, <code>min</code> and <code>max</code> for lists of your objects. That's the power of mixins.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Task:</strong> Write a module <code>Polite</code> with a method <code>thanks</code> that returns <code>Thank you!</code>. Mix it into a new class <code>Badger</code> with <code>include</code> and try <code>Badger.new.thanks</code> as the last line.</div>"
+            "html": "<p>It works. From the one <code>&lt;=&gt;</code>, <code>Comparable</code> makes <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>between?</code> and <code>clamp</code>. <code>min</code>, <code>max</code> and <code>sort</code> on an array ask <code>&lt;=&gt;</code> too. Now change the cell: make <code>light</code> weigh 9 and run it again.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Task:</strong> Write a module <code>Polite</code> with a method <code>thanks</code> that returns <code>\"Thank you!\"</code>. Mix it into a new class <code>Badger</code> with <code>include</code>. The last line, <code>Badger.new.thanks</code>, then gives <code>\"Thank you!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "First <code>module Polite</code> with a method <code>thanks</code> (<code>def</code> … <code>end</code>), then <code>class Badger</code> below it where a single <code>include</code> line is enough – and finally <code>Badger.new.thanks</code>."
+              "Two parts, as with the hedgehog: a <code>module</code> that holds the method, and a <code>class</code> that mixes the module in. The class needs nothing else."
             ],
-            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
-            "hint": "<code>module Polite</code> with <code>def thanks</code> … <code>\"Thank you!\"</code> … then <code>class Badger</code> with <code>include Polite</code> inside.",
-            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
+            "check": "Polite.instance_of?(Module) && Polite.method_defined?(:thanks) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\"",
+            "hint": "<code>module Polite</code> holds <code>def thanks</code> with <code>\"Thank you!\"</code> as its last line. <code>class Badger</code> holds one line, <code>include Polite</code>. Each <code>def</code>, the module and the class close with <code>end</code>.",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks",
+            "feedback": [
+              {
+                "if": "(Polite.is_a?(Class) rescue false)",
+                "say": "<code>Polite</code> is a class here. The task wants a module: write <code>module Polite</code> in place of <code>class Polite</code>. If Ruby then says <code>Polite is not a module</code>, reload the page: a name made a class stays a class."
+              },
+              {
+                "if": "(Polite.respond_to?(:thanks) && !Polite.method_defined?(:thanks) rescue false)",
+                "say": "<code>def self.thanks</code> gives the method to the module itself, as <code>sqrt</code> belongs to <code>Math</code>. <code>include</code> only mixes in methods written without <code>self.</code>: write <code>def thanks</code>."
+              },
+              {
+                "if": "(Polite.method_defined?(:thanks) && !Badger.include?(Polite) rescue false)",
+                "say": "<code>Polite</code> is ready, but <code>Badger</code> doesn't have it yet. Write <code>include Polite</code> inside <code>class Badger</code>."
+              },
+              {
+                "if": "(Badger.new.thanks != \"Thank you!\" rescue false)",
+                "say": "<code>Badger.new.thanks</code> doesn't return <code>\"Thank you!\"</code> yet. With <code>puts</code> in the method, it prints the text and returns <code>nil</code>. Put <code>\"Thank you!\"</code> on the method's last line, exactly as written there."
+              }
+            ]
           },
           {
             "t": "h",
@@ -23954,7 +24190,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>モジュール：コードの道具箱</h2><p><strong>モジュール</strong>は、メソッドや定数（大文字で始まる名前をつけた値）を入れておく名前つきの箱です。クラスとちがって、モジュールからオブジェクトを作ることはできません（<code>new</code>がありません）。そのかわりモジュールには、別の2つの役割があります。<strong>整理整頓</strong>と<strong>能力の共有</strong>です。</p><p>じつは、もういくつか知っています。Rubyの標準ライブラリにある<code>Math</code>は、数学の道具を集めたモジュールです。定数には<code>::</code>でアクセスし、メソッドはドットで呼び出します：</p>"
+            "html": "<h2>モジュール：コードの道具箱</h2><p>Rubyには、数学の道具を集めた<code>Math</code>が最初から入っています。2つのセルを実行してみてください。1つ目は<code>::</code>で保存された値を取り出し、2つ目はドットでメソッドを呼び出します：</p>"
           },
           {
             "t": "c",
@@ -23966,7 +24202,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>役割1は名前空間です。</strong>モジュールは、関係のあるクラスをひとつ屋根の下にまとめて、名前がぶつからないようにします。ほかのレッスンに出てくるクラスが<code>ChunkyPNG::Image</code>や<code>Sinatra::Base</code>という名前なのは、まさにこのためです。モジュール<code>ChunkyPNG</code>の中にクラス<code>Image</code>が、モジュール<code>Sinatra</code>の中にクラス<code>Base</code>がある、というわけです：</p>"
+            "html": "<p><code>Math</code>は<strong>モジュール</strong>です。メソッドや値を入れておく、名前のついた箱です。<code>PI</code>のように大文字で始まる名前の値は<strong>定数</strong>と呼びます。クラスと違って、モジュールはオブジェクトを作りません。<code>Math.new</code>はありません。そのかわり、モジュールには2つの仕事があります。1つ目は整理です。クラスを1つの名前の下にまとめるので、<code>Fox</code>という名前のクラスが2つあってもぶつかりません：</p>"
           },
           {
             "t": "c",
@@ -23974,7 +24210,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>役割2はMix-inです。</strong><code>include</code>を使うと、モジュールのメソッドをクラスに混ぜ込めます。こうすれば、たがいに継承しあわなくても、たくさんのクラスで同じ能力を共有できます（ちなみに<code>include</code>も、かっこを省いたただのメソッド呼び出しです）：</p>"
+            "html": "<p><code>Forest::Fox</code>は、モジュール<code>Forest</code>の中にあるクラス<code>Fox</code>です。外に書いた<code>Fox</code>とは別のクラスです。gemもこうしてクラスに名前をつけます。レッスン{{nr:gems}}の<code>ChunkyPNG::Image</code>がその例です。</p><p>2つ目の仕事は共有です。<code>include</code>を使うと、モジュールのメソッドをクラスに混ぜ込めます。このときのモジュールを<strong>Mix-in</strong>と呼びます。下のハリネズミは<code>Greeting</code>から<code>hello</code>をもらいます：</p>"
           },
           {
             "t": "c",
@@ -23982,7 +24218,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>モジュールは今どこにいるのでしょう？ レッスン{{nr:vererbung}}で出てきた<code>ancestors</code>が教えてくれます。Rubyはメソッドを、まさにこの順番で探します。まずクラスそのもの、次に混ぜ込まれたモジュール、それから親クラスです：</p>"
+            "html": "<p><code>Hedgehog</code>は<code>hello</code>をどこにも定義していないのに、ハリネズミはあいさつできます。Rubyはメソッドをあるリストに沿って探します。そのリストを見せてくれるのが、レッスン{{nr:vererbung}}の<code>ancestors</code>です。<code>Greeting</code>はどこに来るでしょう？<code>Hedgehog</code>の前でしょうか。<code>Hedgehog</code>と<code>Object</code>の間でしょうか。それとも<code>Object</code>の後でしょうか。</p>"
           },
           {
             "t": "c",
@@ -23990,7 +24226,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Rubyでいちばん有名なMix-inも、同じしくみで動いています。<code>Enumerable</code>はレッスン{{nr:iteratoren}}ですでに出会いましたね。<code>each</code>が使えるクラスに、<code>map</code>や<code>select</code>などを与えます。配列もハッシュも範囲も、これを混ぜ込んでいます。<code>Comparable</code>は、<code>&lt;=&gt;</code>が使えるクラスに<code>&lt;</code>、<code>&gt;</code>、<code>between?</code>、<code>clamp</code>を与えます。<code>&lt;=&gt;</code>は「宇宙船演算子」と呼ばれ、あるオブジェクトがもう一方より小さいか、等しいか、大きいかに応じて<code>-1</code>、<code>0</code>、<code>1</code>を返します：</p>"
+            "html": "<p>答えは「間」です。Rubyはまずクラスそのものを探し、次に混ぜ込まれたモジュール、最後に親クラスを探します。大きなMix-inはもう知っていますね。<code>Enumerable</code>は、<code>each</code>ができるクラスに<code>map</code>や<code>select</code>などを与えます。配列、ハッシュ、範囲はこれを混ぜ込んでいます（レッスン{{nr:iteratoren}}）。<code>Comparable</code>が求めるメソッドは1つだけ、「宇宙船演算子」<code>&lt;=&gt;</code>です。小さい、等しい、大きいに応じて<code>-1</code>、<code>0</code>、<code>1</code>を返します。下の小包にはこのメソッドしかありません。<code>light &lt; heavy</code>は動くでしょうか？</p>"
           },
           {
             "t": "c",
@@ -23998,17 +24234,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>たった1つのメソッド<code>&lt;=&gt;</code>を書くだけで、Rubyは比較を6つも与えてくれます。さらに、自分のオブジェクトのリストに<code>sort</code>、<code>min</code>、<code>max</code>も使えるようになります。これがMix-inの力です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#module' target='_blank'>モジュール定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Math.html' target='_blank'>Math</a></div><div class='task'><strong>課題：</strong><code>Thank you!</code>を返すメソッド<code>thanks</code>を持つモジュール<code>Polite</code>を書きましょう。それを<code>include</code>で新しいクラス<code>Badger</code>に混ぜ込み、最後の行で<code>Badger.new.thanks</code>を試してください。</div>"
+            "html": "<p>動きました。<code>Comparable</code>は、1つの<code>&lt;=&gt;</code>から<code>&lt;</code>、<code>&lt;=</code>、<code>==</code>、<code>&gt;</code>、<code>&gt;=</code>、<code>between?</code>、<code>clamp</code>を作ります。配列の<code>min</code>、<code>max</code>、<code>sort</code>も<code>&lt;=&gt;</code>を使います。では、セルを書き換えてみましょう。<code>light</code>の重さを9にして、もう一度実行してください。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#module' target='_blank'>モジュール定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Math.html' target='_blank'>Math</a></div><div class='task'><strong>課題：</strong><code>\"Thank you!\"</code>を返すメソッド<code>thanks</code>を持つモジュール<code>Polite</code>を書きましょう。それを<code>include</code>で新しいクラス<code>Badger</code>に混ぜ込みます。最後の行の<code>Badger.new.thanks</code>が<code>\"Thank you!\"</code>を返せば完成です。</div>"
           },
           {
             "t": "x",
             "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "まず<code>module Polite</code>の中に<code>def</code>…<code>end</code>で<code>thanks</code>を書いて、その下の<code>class Badger</code>には<code>include</code>の1行だけでOK。最後に<code>Badger.new.thanks</code>を書いてみて。"
+              "ハリネズミと同じで、部品は2つだよ。メソッドを入れた<code>module</code>と、そのモジュールを混ぜ込む<code>class</code>。クラスにはほかに何もいらないよ。"
             ],
-            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
-            "hint": "<code>module Polite</code>の中に<code>def thanks</code>を書いて、<code>\"Thank you!\"</code>を返すようにしよう。それから<code>class Badger</code>を作って、その中に<code>include Polite</code>と書くんだよ。",
-            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
+            "check": "Polite.instance_of?(Module) && Polite.method_defined?(:thanks) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\"",
+            "hint": "<code>module Polite</code>の中に<code>def thanks</code>を書いて、最後の行を<code>\"Thank you!\"</code>にしよう。<code>class Badger</code>の中は<code>include Polite</code>の1行だけ。<code>def</code>もモジュールもクラスも<code>end</code>で閉じてね。",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks",
+            "feedback": [
+              {
+                "if": "(Polite.is_a?(Class) rescue false)",
+                "say": "ここでは<code>Polite</code>がクラスになっているよ。課題はモジュールだから、<code>class Polite</code>のかわりに<code>module Polite</code>と書いてね。そのあとRubyが<code>Polite is not a module</code>と言ったら、ページを再読み込みしよう。一度クラスになった名前は、クラスのままなんだ。"
+              },
+              {
+                "if": "(Polite.respond_to?(:thanks) && !Polite.method_defined?(:thanks) rescue false)",
+                "say": "<code>def self.thanks</code>だと、メソッドはモジュール自身のものになるよ。<code>sqrt</code>が<code>Math</code>のものなのと同じだね。<code>include</code>で混ざるのは<code>self.</code>なしで書いたメソッドだけ。<code>def thanks</code>と書いてね。"
+              },
+              {
+                "if": "(Polite.method_defined?(:thanks) && !Badger.include?(Polite) rescue false)",
+                "say": "<code>Polite</code>はできているけど、<code>Badger</code>にはまだ混ざっていないよ。<code>class Badger</code>の中に<code>include Polite</code>と書いてね。"
+              },
+              {
+                "if": "(Badger.new.thanks != \"Thank you!\" rescue false)",
+                "say": "<code>Badger.new.thanks</code>がまだ<code>\"Thank you!\"</code>を返していないよ。メソッドの中で<code>puts</code>を使うと、文字を表示して<code>nil</code>を返すんだ。メソッドの最後の行に<code>\"Thank you!\"</code>を、そのとおりに書いてね。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -24033,7 +24287,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Modules : des boîtes à outils pour le code</h2><p>Un <strong>module</strong> est une boîte nommée pour des méthodes et des constantes (une constante est une valeur dont le nom commence par une majuscule). Contrairement à une classe, un module ne peut pas créer d'objets (il n'y a pas de <code>new</code>) : les modules ont deux autres missions : <strong>mettre de l'ordre</strong> et <strong>partager des capacités</strong>.</p><p>Vous en connaissez déjà : <code>Math</code>, de la bibliothèque standard de Ruby, rassemble des outils mathématiques. On accède aux constantes avec <code>::</code> et on appelle les méthodes avec un point :</p>"
+            "html": "<h2>Modules : des boîtes à outils pour le code</h2><p>Ruby fournit <code>Math</code>, une collection d'outils mathématiques. Exécutez les deux cellules : la première va chercher une valeur rangée avec <code>::</code>, la seconde appelle une méthode avec un point :</p>"
           },
           {
             "t": "c",
@@ -24045,7 +24299,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Mission 1 : espace de noms.</strong> Un module regroupe des classes apparentées sous un même toit, pour que les noms n'entrent pas en conflit. C'est exactement pour cela que les classes que vous rencontrerez dans les leçons suivantes s'appellent <code>ChunkyPNG::Image</code> et <code>Sinatra::Base</code> : la classe <code>Image</code> dans le module <code>ChunkyPNG</code>, la classe <code>Base</code> dans le module <code>Sinatra</code> :</p>"
+            "html": "<p><code>Math</code> est un <strong>module</strong> : une boîte qui porte un nom et range des méthodes et des valeurs. Une valeur dont le nom commence par une majuscule, comme <code>PI</code>, s'appelle une <strong>constante</strong>. Contrairement à une classe, un module ne fabrique pas d'objets : <code>Math.new</code> n'existe pas. Il a deux autres rôles. Le premier, c'est l'ordre : il range des classes sous un même nom, pour que deux classes appelées <code>Fox</code> ne se gênent pas :</p>"
           },
           {
             "t": "c",
@@ -24053,7 +24307,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Mission 2 : mixin.</strong> Avec <code>include</code>, vous mélangez les méthodes d'un module dans une classe : ainsi, de nombreuses classes peuvent partager une capacité sans hériter les unes des autres. (Au passage, <code>include</code> n'est lui aussi qu'un appel de méthode sans parenthèses.)</p>"
+            "html": "<p><code>Forest::Fox</code> est la classe <code>Fox</code> à l'intérieur du module <code>Forest</code> ; une classe <code>Fox</code> écrite dehors en est une autre. Les gems nomment ainsi leurs classes, par exemple <code>ChunkyPNG::Image</code> dans la leçon {{nr:gems}}.</p><p>Le second rôle, c'est le partage. <code>include</code> mélange les méthodes d'un module dans une classe ; le module s'appelle alors un <strong>mixin</strong>. Le hérisson ci-dessous reçoit <code>hello</code> de <code>Greeting</code> :</p>"
           },
           {
             "t": "c",
@@ -24061,7 +24315,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Où se trouve le module maintenant ? <code>ancestors</code>, vu dans la leçon {{nr:vererbung}}, vous le dit. Ruby cherche une méthode exactement dans cet ordre : d'abord dans la classe elle-même, puis dans les modules incorporés, puis dans la classe parente :</p>"
+            "html": "<p><code>Hedgehog</code> ne définit <code>hello</code> nulle part, et pourtant le hérisson le dit. Ruby cherche une méthode le long d'une liste, et <code>ancestors</code>, vu dans la leçon {{nr:vererbung}}, vous montre cette liste. Où sera <code>Greeting</code> : avant <code>Hedgehog</code>, entre <code>Hedgehog</code> et <code>Object</code>, ou après <code>Object</code> ?</p>"
           },
           {
             "t": "c",
@@ -24069,7 +24323,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les mixins les plus célèbres de Ruby fonctionnent de la même manière. Vous connaissez déjà <code>Enumerable</code> depuis la leçon {{nr:iteratoren}} : il donne à une classe <code>map</code>, <code>select</code> et compagnie dès qu'elle sait faire <code>each</code> ; les arrays, les hashes et les ranges l'incorporent. <code>Comparable</code> donne à une classe <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> et <code>clamp</code> dès qu'elle sait faire <code>&lt;=&gt;</code>, l'« opérateur vaisseau spatial », qui renvoie <code>-1</code>, <code>0</code> ou <code>1</code> selon qu'un objet est plus petit, égal ou plus grand qu'un autre :</p>"
+            "html": "<p>Entre les deux : Ruby cherche d'abord dans la classe, puis dans les modules qu'elle a incorporés, puis dans la classe parente. Vous connaissez déjà un grand mixin : <code>Enumerable</code> donne à une classe <code>map</code>, <code>select</code> et bien d'autres dès qu'elle sait faire <code>each</code> ; les arrays, les hashes et les ranges l'incorporent (leçon {{nr:iteratoren}}). <code>Comparable</code> ne demande qu'une méthode, <code>&lt;=&gt;</code>, l'« opérateur vaisseau spatial ». Cette méthode renvoie <code>-1</code>, <code>0</code> ou <code>1</code> : plus petit, égal ou plus grand. Le colis ci-dessous n'a que cette méthode. <code>light &lt; heavy</code> va-t-il marcher ?</p>"
           },
           {
             "t": "c",
@@ -24077,17 +24331,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une seule méthode, <code>&lt;=&gt;</code>, et en échange Ruby vous offre six comparaisons, plus <code>sort</code>, <code>min</code> et <code>max</code> pour les listes de vos objets. Voilà la puissance des mixins.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Exercice :</strong> Écrivez un module <code>Polite</code> avec une méthode <code>thanks</code> qui renvoie <code>Thank you!</code>. Incorporez-le dans une nouvelle classe <code>Badger</code> avec <code>include</code> et essayez <code>Badger.new.thanks</code> en dernière ligne.</div>"
+            "html": "<p>Ça marche. À partir du seul <code>&lt;=&gt;</code>, <code>Comparable</code> fabrique <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>between?</code> et <code>clamp</code>. Les méthodes <code>min</code>, <code>max</code> et <code>sort</code> d'un array utilisent elles aussi <code>&lt;=&gt;</code>. À vous : donnez à <code>light</code> un poids de 9 et relancez la cellule.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Exercice :</strong> Écrivez un module <code>Polite</code> avec une méthode <code>thanks</code> qui renvoie <code>\"Thank you!\"</code>. Incorporez-le avec <code>include</code> dans une nouvelle classe <code>Badger</code>. La dernière ligne, <code>Badger.new.thanks</code>, donne alors <code>\"Thank you!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "D'abord <code>module Polite</code> avec une méthode <code>thanks</code> (<code>def</code> … <code>end</code>), puis en dessous <code>class Badger</code>, où une seule ligne <code>include</code> suffit, et enfin <code>Badger.new.thanks</code>."
+              "Deux morceaux, comme pour le hérisson : un <code>module</code> qui contient la méthode, et une <code>class</code> qui incorpore le module. La classe n'a besoin de rien d'autre."
             ],
-            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
-            "hint": "<code>module Polite</code> avec <code>def thanks</code> … <code>\"Thank you!\"</code> … puis <code>class Badger</code> avec <code>include Polite</code> à l'intérieur.",
-            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
+            "check": "Polite.instance_of?(Module) && Polite.method_defined?(:thanks) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\"",
+            "hint": "<code>module Polite</code> contient <code>def thanks</code>, avec <code>\"Thank you!\"</code> en dernière ligne. <code>class Badger</code> contient une seule ligne, <code>include Polite</code>. Chaque <code>def</code>, le module et la classe se ferment par <code>end</code>.",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks",
+            "feedback": [
+              {
+                "if": "(Polite.is_a?(Class) rescue false)",
+                "say": "Ici, <code>Polite</code> est une classe. L'exercice demande un module : écrivez <code>module Polite</code> à la place de <code>class Polite</code>. Si Ruby répond ensuite <code>Polite is not a module</code>, rechargez la page : un nom devenu classe le reste."
+              },
+              {
+                "if": "(Polite.respond_to?(:thanks) && !Polite.method_defined?(:thanks) rescue false)",
+                "say": "Avec <code>def self.thanks</code>, la méthode appartient au module lui-même, comme <code>sqrt</code> appartient à <code>Math</code>. <code>include</code> n'incorpore que les méthodes écrites sans <code>self.</code> : écrivez <code>def thanks</code>."
+              },
+              {
+                "if": "(Polite.method_defined?(:thanks) && !Badger.include?(Polite) rescue false)",
+                "say": "<code>Polite</code> est prêt, mais <code>Badger</code> ne l'a pas encore. Écrivez <code>include Polite</code> dans <code>class Badger</code>."
+              },
+              {
+                "if": "(Badger.new.thanks != \"Thank you!\" rescue false)",
+                "say": "<code>Badger.new.thanks</code> ne renvoie pas encore <code>\"Thank you!\"</code>. Avec <code>puts</code> dans la méthode, elle affiche le texte et renvoie <code>nil</code>. Mettez <code>\"Thank you!\"</code> sur la dernière ligne de la méthode, écrit exactement ainsi."
+              }
+            ]
           },
           {
             "t": "h",
@@ -24112,7 +24384,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Moduli – cassette degli attrezzi per il codice</h2><p>Un <strong>modulo</strong> è una scatola con un nome che contiene metodi e costanti (una costante è un valore il cui nome inizia con la maiuscola). A differenza di una classe, un modulo non può creare oggetti (non c'è <code>new</code>): i moduli hanno altri due compiti, <strong>tenere le cose in ordine</strong> e <strong>condividere capacità</strong>.</p><p>Ne conosci già qualcuno: <code>Math</code>, della libreria standard di Ruby, raccoglie strumenti matematici. Alle costanti arrivi con <code>::</code>, i metodi li chiami con un punto:</p>"
+            "html": "<h2>Moduli – cassette degli attrezzi per il codice</h2><p>Ruby porta con sé <code>Math</code>, una raccolta di strumenti per la matematica. Esegui le due celle: la prima prende con <code>::</code> un valore conservato, la seconda chiama un metodo con il punto:</p>"
           },
           {
             "t": "c",
@@ -24124,7 +24396,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Compito 1 – namespace (spazio dei nomi):</strong> un modulo raggruppa classi affini sotto lo stesso tetto, così i nomi non si scontrano. È proprio per questo che le classi che incontrerai nelle lezioni successive si chiamano <code>ChunkyPNG::Image</code> e <code>Sinatra::Base</code>: la classe <code>Image</code> dentro il modulo <code>ChunkyPNG</code>, la classe <code>Base</code> dentro il modulo <code>Sinatra</code>:</p>"
+            "html": "<p><code>Math</code> è un <strong>modulo</strong>: una scatola con un nome, per metodi e valori. Un valore il cui nome inizia con la maiuscola, come <code>PI</code>, si chiama <strong>costante</strong>. A differenza di una classe, un modulo non crea oggetti: <code>Math.new</code> non esiste. Ha invece due compiti. Il primo è l'ordine: raccoglie delle classi sotto un nome, così due classi chiamate <code>Fox</code> non si pestano i piedi:</p>"
           },
           {
             "t": "c",
@@ -24132,7 +24404,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><strong>Compito 2 – mixin:</strong> con <code>include</code> mescoli i metodi di un modulo dentro una classe; così molte classi possono condividere una capacità senza ereditare l'una dall'altra. (Tra l'altro, anche <code>include</code> è solo una chiamata di metodo senza parentesi.)</p>"
+            "html": "<p><code>Forest::Fox</code> è la classe <code>Fox</code> dentro il modulo <code>Forest</code>; una classe <code>Fox</code> scritta fuori è un'altra classe. Le gem chiamano così le loro classi, per esempio <code>ChunkyPNG::Image</code> nella lezione {{nr:gems}}.</p><p>Il secondo compito è condividere. <code>include</code> mescola i metodi di un modulo dentro una classe, e il modulo si chiama allora <strong>mixin</strong>. Il riccio qui sotto riceve <code>hello</code> da <code>Greeting</code>:</p>"
           },
           {
             "t": "c",
@@ -24140,7 +24412,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dove si trova adesso il modulo? Te lo dice <code>ancestors</code> della lezione {{nr:vererbung}}. Ruby cerca un metodo esattamente in quest'ordine: prima nella classe stessa, poi nei moduli inclusi, poi nella classe genitore:</p>"
+            "html": "<p><code>Hedgehog</code> non definisce <code>hello</code> da nessuna parte, eppure il riccio lo dice. Ruby cerca un metodo lungo una lista, e <code>ancestors</code> della lezione {{nr:vererbung}} ti mostra questa lista. Dove starà <code>Greeting</code>: prima di <code>Hedgehog</code>, tra <code>Hedgehog</code> e <code>Object</code>, o dopo <code>Object</code>?</p>"
           },
           {
             "t": "c",
@@ -24148,7 +24420,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>I mixin più famosi di Ruby funzionano allo stesso modo. <code>Enumerable</code> lo conosci già dalla lezione {{nr:iteratoren}}: dà a una classe <code>map</code>, <code>select</code> &amp; co. non appena sa fare <code>each</code>; array, hash e range lo hanno incluso. <code>Comparable</code> dà a una classe <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> e <code>clamp</code> non appena sa fare <code>&lt;=&gt;</code>, l'“operatore astronave”, che restituisce <code>-1</code>, <code>0</code> o <code>1</code> a seconda che un oggetto sia minore, uguale o maggiore di un altro:</p>"
+            "html": "<p>In mezzo: Ruby cerca prima nella classe, poi nei moduli che include, poi nella classe genitore. Un grande mixin lo conosci già: <code>Enumerable</code> dà a una classe <code>map</code>, <code>select</code> e altro appena sa fare <code>each</code>; array, hash e range lo includono (lezione {{nr:iteratoren}}). <code>Comparable</code> chiede un solo metodo, <code>&lt;=&gt;</code>, l'“operatore astronave”. Restituisce <code>-1</code>, <code>0</code> o <code>1</code>: più piccolo, uguale o più grande. Il pacco qui sotto ha solo questo metodo. <code>light &lt; heavy</code> funzionerà?</p>"
           },
           {
             "t": "c",
@@ -24156,17 +24428,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Un solo metodo, <code>&lt;=&gt;</code>, e in cambio Ruby ti regala sei confronti, più <code>sort</code>, <code>min</code> e <code>max</code> per le liste dei tuoi oggetti. Ecco la potenza dei mixin.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Esercizio:</strong> scrivi un modulo <code>Polite</code> con un metodo <code>thanks</code> che restituisce <code>Thank you!</code>. Includilo in una nuova classe <code>Badger</code> con <code>include</code> e prova <code>Badger.new.thanks</code> come ultima riga.</div>"
+            "html": "<p>Funziona. Dal solo <code>&lt;=&gt;</code>, <code>Comparable</code> ricava <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>between?</code> e <code>clamp</code>. Anche <code>min</code>, <code>max</code> e <code>sort</code> di un array usano <code>&lt;=&gt;</code>. Ora cambia la cella: dai a <code>light</code> un peso di 9 ed eseguila di nuovo.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a> · <a href='https://docs.ruby-lang.org/en/4.0/Math.html' target='_blank'>Math</a></div><div class='task'><strong>Esercizio:</strong> scrivi un modulo <code>Polite</code> con un metodo <code>thanks</code> che restituisce <code>\"Thank you!\"</code>. Includilo con <code>include</code> in una nuova classe <code>Badger</code>. L'ultima riga, <code>Badger.new.thanks</code>, darà allora <code>\"Thank you!\"</code>.</div>"
           },
           {
             "t": "x",
             "code": "# module Polite\n#   ...\n# end\n\n# class Badger\n#   ...\n# end\n",
             "hints": [
-              "Prima <code>module Polite</code> con un metodo <code>thanks</code> (<code>def</code> … <code>end</code>), poi sotto <code>class Badger</code>, dove basta una sola riga <code>include</code>, e infine <code>Badger.new.thanks</code>."
+              "Due pezzi, come per il riccio: un <code>module</code> che contiene il metodo e una <code>class</code> che include il modulo. Alla classe non serve altro."
             ],
-            "check": "Polite.is_a?(Module) && !Polite.is_a?(Class) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\" && code.include?(\"include\")",
-            "hint": "<code>module Polite</code> con <code>def thanks</code> … <code>\"Thank you!\"</code> … poi <code>class Badger</code> con dentro <code>include Polite</code>.",
-            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks"
+            "check": "Polite.instance_of?(Module) && Polite.method_defined?(:thanks) && Badger.include?(Polite) && Badger.new.thanks == \"Thank you!\"",
+            "hint": "<code>module Polite</code> contiene <code>def thanks</code>, con <code>\"Thank you!\"</code> come ultima riga. <code>class Badger</code> contiene una sola riga, <code>include Polite</code>. Ogni <code>def</code>, il modulo e la classe si chiudono con <code>end</code>.",
+            "solution": "module Polite\n  def thanks\n    \"Thank you!\"\n  end\nend\n\nclass Badger\n  include Polite\nend\n\nBadger.new.thanks",
+            "feedback": [
+              {
+                "if": "(Polite.is_a?(Class) rescue false)",
+                "say": "Qui <code>Polite</code> è una classe. L'esercizio chiede un modulo: scrivi <code>module Polite</code> al posto di <code>class Polite</code>. Se poi Ruby dice <code>Polite is not a module</code>, ricarica la pagina: un nome diventato classe resta una classe."
+              },
+              {
+                "if": "(Polite.respond_to?(:thanks) && !Polite.method_defined?(:thanks) rescue false)",
+                "say": "Con <code>def self.thanks</code> il metodo appartiene al modulo stesso, come <code>sqrt</code> appartiene a <code>Math</code>. <code>include</code> mescola solo i metodi scritti senza <code>self.</code>: scrivi <code>def thanks</code>."
+              },
+              {
+                "if": "(Polite.method_defined?(:thanks) && !Badger.include?(Polite) rescue false)",
+                "say": "<code>Polite</code> è pronto, ma <code>Badger</code> non lo ha ancora. Scrivi <code>include Polite</code> dentro <code>class Badger</code>."
+              },
+              {
+                "if": "(Badger.new.thanks != \"Thank you!\" rescue false)",
+                "say": "<code>Badger.new.thanks</code> non restituisce ancora <code>\"Thank you!\"</code>. Con <code>puts</code> nel metodo, stampa il testo e restituisce <code>nil</code>. Metti <code>\"Thank you!\"</code> sull'ultima riga del metodo, scritto proprio così."
+              }
+            ]
           },
           {
             "t": "h",
@@ -24195,7 +24485,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Eigene Operatoren</h2><p>Hier ist ein kleines Geheimnis von Ruby: <code>1 + 2</code> ist in Wahrheit ein Methodenaufruf. Die Zahl 1 bekommt die Nachricht <code>+</code> mit dem Argument 2 – Ruby lässt dich bloss die hübschere Schreibweise benutzen. Dasselbe gilt für <code>*</code>, <code>==</code>, <code>&lt;</code> und sogar für die eckigen Klammern:</p>"
+            "html": "<h2>Eigene Operatoren</h2><p>Für Ruby ist <code>1 + 2</code> ein Methodenaufruf: Die Zahl 1 bekommt die Nachricht <code>+</code> mit dem Argument 2. Die Zelle schreibt vier Operatoren als gewöhnliche Aufrufe mit Punkt, sogar die eckigen Klammern:</p>"
           },
           {
             "t": "c",
@@ -24203,7 +24493,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und eine Methode kannst du für deine eigenen Klassen schreiben. Chunky plant Sprünge auf einer Karte: 2 Felder nach rechts und 1 nach oben, dann 1 nach rechts und 3 nach oben. Zwei Sprünge hintereinander sind wie ein grosser – man zählt die x und die y zusammen. In der Mathematik heisst so etwas <strong>Vektor</strong>. Mit <code>def +(other)</code> bekommt <code>Sprung</code> ein Plus, mit <code>def *(zahl)</code> ein Mal:</p>"
+            "html": "<p>Jede Zeile ergibt dasselbe wie die kurze Form. Also kann auch deine eigene Klasse Operatoren haben: Du schreibst eine Methode namens <code>+</code>. Chunky plant Sprünge auf einer Karte. Zwei Sprünge hintereinander ergeben einen grossen: Du zählst die x und die y zusammen. <code>def +(other)</code> gibt <code>Sprung</code> ein Plus, <code>def *(zahl)</code> ein Mal:</p>"
           },
           {
             "t": "c",
@@ -24211,7 +24501,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Beide geben einen <em>neuen</em> Sprung zurück und lassen die alten, wie sie sind – genau wie <code>1 + 2</code> die 1 nicht verändert. Nur die <code>=&gt;</code>-Zeile ist hässlich: <code>#&lt;Sprung:0x… @x=6, @y=3&gt;</code>. Zwei Methoden bestimmen, wie ein Objekt als Text aussieht. <code>to_s</code> aus Lektion {{nr:klassen}} ist für Menschen: <code>puts</code> und <code>\"#{…}\"</code> fragen danach. <code>inspect</code> ist für Programmierer: <code>p</code> und die <code>=&gt;</code>-Zeile fragen danach. Und eine Klasse darfst du jederzeit wieder öffnen und Methoden dazuschreiben:</p>"
+            "html": "<p>Beide geben einen <em>neuen</em> Sprung zurück und lassen die alten, wie sie sind, so wie <code>1 + 2</code> die 1 nicht verändert. Die <code>=&gt;</code>-Zeile ist allerdings schwer lesbar. Zwei Methoden bestimmen, wie ein Objekt als Text aussieht: <code>to_s</code> aus Lektion {{nr:klassen}} für <code>puts</code> und <code>\"#{…}\"</code>, <code>inspect</code> für <code>p</code> und die <code>=&gt;</code>-Zeile. Eine Klasse kannst du jederzeit wieder öffnen und Methoden dazuschreiben:</p>"
           },
           {
             "t": "c",
@@ -24219,7 +24509,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jetzt dreh die Rechnung um: <code>3 * Sprung.new(2, 1)</code>. Für uns dasselbe – für Ruby aber <code>3.*(…)</code>, also die Methode <code>*</code> der Zahl 3. Und die kennt keine Sprünge:</p>"
+            "html": "<p><code>Sprung.new(2, 1) * 3</code> klappt. Jetzt dreh es um: <code>3 * Sprung.new(2, 1)</code>. Was erwartest du, denselben Sprung oder einen Fehler?</p>"
           },
           {
             "t": "c",
@@ -24228,7 +24518,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: Sprung can't be coerced into Integer</code> – die Zahl weiss nicht, was sie mit einem Sprung anfangen soll. Ein Operator gehört immer dem Objekt <em>links</em> von ihm. (Ruby bittet in so einem Fall noch das rechte Objekt um Hilfe, mit einer Methode namens <code>coerce</code>. Das ist etwas für später; <code>sprung * 3</code> geht ja.)</p><p>Nächste Frage: Sind zwei Sprünge mit denselben Zahlen gleich? Von Haus aus prüft <code>==</code> dasselbe wie <code>equal?</code> aus Lektion {{nr:klassen}}: ob es <em>dasselbe Objekt</em> ist. Bei einem Sprung zählen aber die Werte. Also schreibst du <code>==</code> selbst – und <code>!=</code> bekommst du dazu geschenkt:</p>"
+            "html": "<p>Einen Fehler, einen <code>TypeError</code>. Ruby liest die Zeile als <code>3.*(…)</code>, also das <code>*</code> der Zahl 3, und diese Methode kann einen Sprung nicht in eine Zahl umwandeln (englisch „coerce“). Ein Operator gehört dem Objekt <em>links</em> von ihm.</p><p>Sind zwei Sprünge mit denselben Zahlen gleich? Von Haus aus fragt <code>==</code> dasselbe wie <code>equal?</code> aus Lektion {{nr:klassen}}: Ist es <em>dasselbe Objekt</em>? Bei Sprüngen zählen die Werte, also schreibst du <code>==</code> selbst. <code>!=</code> kommt gleich mit:</p>"
           },
           {
             "t": "c",
@@ -24236,7 +24526,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das <code>other.is_a?(Sprung)</code> vorneweg sorgt dafür, dass ein Vergleich mit etwas ganz anderem – <code>kurz == 5</code> – einfach false ergibt statt eines Fehlers. Fast fertig! Nur fragen Hashes und <code>uniq</code> gar nicht nach <code>==</code>. Ein Hash verteilt seine Schlüssel nach einer Nummer, die <code>hash</code> ausrechnet, auf Schubladen und vergleicht in der Schublade mit <code>eql?</code>. Ohne diese beiden Methoden wäre jeder neue <code>Sprung.new(1, 2)</code> für einen Hash ein Fremder. Gleiche Objekte brauchen also dieselbe Nummer – am einfachsten nimmst du die von <code>[x, y]</code>. Und <code>alias eql? ==</code> gibt <code>==</code> den zweiten Namen <code>eql?</code>:</p>"
+            "html": "<p><code>other.is_a?(Sprung)</code> sorgt dafür, dass <code>kurz == 5</code> <code>false</code> ergibt statt eines Fehlers. Ein Hash und <code>uniq</code> fragen aber nicht <code>==</code>: Sie lassen sich von <code>hash</code> eine Nummer geben und vergleichen dann mit <code>eql?</code>. Gleiche Sprünge brauchen also dieselbe Nummer; nimm die von <code>[x, y]</code>. <code>alias eql? ==</code> gibt <code>==</code> den zweiten Namen <code>eql?</code>:</p>"
           },
           {
             "t": "c",
@@ -24244,7 +24534,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Bleibt das Vergleichen mit <code>&lt;</code> und <code>&gt;</code>. Das kennst du aus Lektion {{nr:module}}: <code>include Comparable</code> und ein Raumschiff-Operator <code>&lt;=&gt;</code> – und schon kommen <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> und <code>clamp</code> dazu, und <code>sort</code> und <code>max</code> können Sprünge ordnen. Welcher Sprung ist der weiteste? Chunky zählt die Felder auf der Karte: rechts plus oben, ohne Vorzeichen, wie es <code>abs</code> macht:</p>"
+            "html": "<p>Jetzt findet der Hash den Hühnerstall, und <code>uniq</code> behält einen der beiden gleichen Sprünge. Für <code>&lt;</code> und <code>&gt;</code> nimmst du <code>include Comparable</code> und <code>&lt;=&gt;</code> wie in Lektion {{nr:module}}. Die Weite eines Sprungs sind seine Felder nach rechts plus seine Felder nach oben. <code>abs</code> lässt ein Minuszeichen weg, ein Feld nach links zählt also wie eines nach rechts. Welchen der drei Sprünge wählt <code>max</code>?</p>"
           },
           {
             "t": "c",
@@ -24252,7 +24542,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dein eigenes <code>==</code> bleibt dabei im Amt, obwohl <code>Comparable</code> auch eines mitbringt: Die Methoden der Klasse selbst kommen in der Ahnenreihe vor denen des Moduls. Darum ist <code>Sprung.new(2, 0) == Sprung.new(0, 2)</code> weiterhin false, obwohl beide gleich weit sind.</p><p>Zum Schluss die eckigen Klammern: Mit <code>def [](i)</code> antwortet ein Sprung wie ein Array, 0 für x und 1 für y:</p>"
+            "html": "<p>Den Sprung <code>-4|2</code>: 4 + 2 ergibt 6 Felder. Über Gleichheit entscheidet weiter dein eigenes <code>==</code>, obwohl <code>Comparable</code> auch eines mitbringt: In der Ahnenreihe kommt die Klasse vor ihren Modulen. Darum bleibt <code>Sprung.new(2, 0) == Sprung.new(0, 2)</code> <code>false</code>.</p><p>Zum Schluss die eckigen Klammern: Mit <code>def [](i)</code> antwortet ein Sprung wie ein Array, 0 für x und 1 für y:</p>"
           },
           {
             "t": "c",
@@ -24260,17 +24550,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>sprung[2]</code> ist nil wie bei einem Array, weil <code>[]</code> die Frage einfach an <code>[x, y]</code> weitergibt. Eine Faustregel: Gib deiner Klasse einen Operator, wenn er für ihre Objekte so selbstverständlich ist wie für Zahlen – Sprünge zusammenzählen, Geldbeträge vergleichen. Lass ihn ein neues Objekt zurückgeben, statt das alte zu verändern. Wer <code>==</code> schreibt, schreibt <code>eql?</code> und <code>hash</code> gleich mit. Und ein gutes <code>inspect</code> macht jede Fehlersuche leichter.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Operatoren als Methodennamen</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatoren</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Klasse <code>Geld</code> für Beträge in Franken. Sie rechnet in Rappen, denn Kommazahlen sind im Computer nicht ganz exakt (das <code>0.30000000000000004</code> aus Lektion {{nr:rechnen}}): <code>Geld.new(450)</code> sind 4.50 Franken. Sie braucht <code>attr_reader :rappen</code>, ein <code>+</code>, das ein neues <code>Geld</code> zurückgibt, ein <code>to_s</code>, das <code>\"4.50 CHF\"</code> liefert, und ein <code>==</code>, das zwei Beträge mit denselben Rappen gleich nennt. Dann zählt sogar <code>sum</code> deinen Einkauf zusammen.</div>"
+            "html": "<p><code>sprung[2]</code> ist <code>nil</code> wie bei einem Array, weil <code>[]</code> die Frage an <code>[x, y]</code> weitergibt. Gib einer Klasse einen Operator, wenn er für ihre Objekte so selbstverständlich ist wie für Zahlen, und lass ihn ein neues Objekt zurückgeben.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Operatoren als Methodennamen</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatoren</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Klasse <code>Geld</code> für Beträge in Franken. Sie rechnet in Rappen, denn ein Computer speichert <code>0.1</code> nur ungefähr (in Lektion {{nr:brueche}} ergab <code>0.1</code>, zehnmal zusammengezählt, <code>0.9999999999999999</code>). <code>Geld.new(450)</code> sind 4,50 Franken. Die Klasse braucht <code>attr_reader :rappen</code>, ein <code>+</code>, das ein neues <code>Geld</code> zurückgibt, ein <code>to_s</code>, das <code>4.50 CHF</code> liefert, und ein <code>==</code>, das zwei Beträge mit denselben Rappen gleich nennt. Dann zählt <code>sum</code> deinen Einkauf zusammen.</div>"
           },
           {
             "t": "x",
             "code": "# class Geld\n#   attr_reader :rappen\n#   ...   # initialize(rappen), +(other), to_s (\"4.50 CHF\"), ==(other)\n# end\n\n# einkauf = [Geld.new(450), Geld.new(120), Geld.new(230)]\n# puts einkauf.sum(Geld.new(0))",
             "hints": [
-              "Bau sie wie <code>Sprung</code>: <code>+</code> macht ein <code>Geld.new</code> aus den Rappen beider Beträge, <code>==</code> vergleicht die Rappen (mit <code>other.is_a?(Geld)</code> vorneweg). Für <code>to_s</code> hilft <code>format</code>: <code>format(\"%.2f CHF\", rappen / 100.0)</code>."
+              "<code>Sprung</code> ist deine Vorlage: <code>+</code> baut aus den Rappen beider Beträge ein neues <code>Geld</code>, und <code>==</code> vergleicht die Rappen. Für zwei Stellen nach dem Punkt hilft <code>format</code> mit <code>%.2f</code>."
             ],
-            "check": "->(g1, g2) { (g1 + g2).is_a?(Geld) && (g1 + g2).to_s == \"5.70 CHF\" && g1.to_s == \"4.50 CHF\" && g1 + g2 == Geld.new(570) && g1 != g2 && g1 == Geld.new(450) }.(Geld.new(450), Geld.new(120)) && Geld.new(5).to_s == \"0.05 CHF\" && \"#{Geld.new(1000)}\" == \"10.00 CHF\" && [Geld.new(100), Geld.new(250), Geld.new(50)].sum(Geld.new(0)) == Geld.new(400) && code.match?(/^\\s*class Geld\\b/)",
+            "check": "Geld.is_a?(Class) && ->(m1, m2) { (m1 + m2).is_a?(Geld) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Geld.new(570) && m1 != m2 && m1 == Geld.new(450) }.(Geld.new(450), Geld.new(120)) && Geld.new(5).to_s == \"0.05 CHF\" && \"#{Geld.new(1000)}\" == \"10.00 CHF\" && [Geld.new(100), Geld.new(250), Geld.new(50)].sum(Geld.new(0)) == Geld.new(400)",
             "hint": "<code>def initialize(rappen)</code> → <code>@rappen = rappen</code>, <code>def +(other)</code> → <code>Geld.new(rappen + other.rappen)</code>, <code>def to_s</code> → <code>format(\"%.2f CHF\", rappen / 100.0)</code> und <code>def ==(other)</code> → <code>other.is_a?(Geld) &amp;&amp; rappen == other.rappen</code>.",
-            "solution": "class Geld\n  attr_reader :rappen\n\n  def initialize(rappen)\n    @rappen = rappen\n  end\n\n  def +(other)\n    Geld.new(rappen + other.rappen)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", rappen / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Geld) && rappen == other.rappen\n  end\nend\n\neinkauf = [Geld.new(450), Geld.new(120), Geld.new(230)]\nputs einkauf.sum(Geld.new(0))"
+            "solution": "class Geld\n  attr_reader :rappen\n\n  def initialize(rappen)\n    @rappen = rappen\n  end\n\n  def +(other)\n    Geld.new(rappen + other.rappen)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", rappen / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Geld) && rappen == other.rappen\n  end\nend\n\neinkauf = [Geld.new(450), Geld.new(120), Geld.new(230)]\nputs einkauf.sum(Geld.new(0))",
+            "feedback": [
+              {
+                "if": "(!(Geld.new(450) + Geld.new(120)).is_a?(Geld) rescue false)",
+                "say": "<code>Geld.new(450) + Geld.new(120)</code> gibt kein <code>Geld</code> zurück, nur die blosse Zahl. Lass <code>+</code> die Summe in ein neues <code>Geld</code> packen, so wie <code>Sprung</code> es mit <code>Sprung.new</code> macht."
+              },
+              {
+                "if": "(->(m) { m + Geld.new(120); m.rappen != 450 }.(Geld.new(450)) rescue false)",
+                "say": "Dein <code>+</code> verändert den Betrag links davon: Nach <code>a + b</code> hat <code>a</code> andere Rappen. <code>1 + 2</code> lässt die 1, wie sie ist; lass <code>+</code> ein neues <code>Geld</code> zurückgeben und beide Beträge unverändert."
+              },
+              {
+                "if": "(Geld.new(450) != Geld.new(450) rescue false)",
+                "say": "Zweimal <code>Geld.new(450)</code> ist noch nicht gleich: Ohne dein eigenes <code>==</code> fragt Ruby, ob es dasselbe Objekt ist. Schreib ein <code>==</code>, das die Rappen vergleicht."
+              },
+              {
+                "if": "([Geld.new(450).to_s, Geld.new(5).to_s] != [\"4.50 CHF\", \"0.05 CHF\"] rescue false)",
+                "say": "<code>to_s</code> ergibt für <code>Geld.new(450)</code> noch nicht <code>4.50 CHF</code> und für <code>Geld.new(5)</code> nicht <code>0.05 CHF</code>. Es braucht zwei Stellen nach dem Punkt und ein Leerzeichen vor <code>CHF</code>: <code>format(\"%.2f CHF\", rappen / 100.0)</code> macht beides."
+              }
+            ]
           },
           {
             "t": "h",
@@ -24281,7 +24589,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# class Versionsnummer\n#   include Comparable\n#   ...   # initialize(text), to_s, teile ([1, 10, 0]), <=>(other)\n# end\n\n# Versionsnummer.new(\"1.10.0\") > Versionsnummer.new(\"1.9.2\")",
             "hints": [
-              "<code>text.split(\".\").map(&amp;:to_i)</code> macht aus <code>\"1.10.0\"</code> das Array <code>[1, 10, 0]</code>. Und Arrays vergleichen sich mit <code>&lt;=&gt;</code> Element für Element: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> ist 1. Dein <code>&lt;=&gt;</code> vergleicht also einfach die Teile beider Versionen."
+              "<code>text.split(\".\").map(&amp;:to_i)</code> macht aus <code>\"1.10.0\"</code> das Array <code>[1, 10, 0]</code>. Und Arrays vergleichen sich mit <code>&lt;=&gt;</code> Element für Element: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> ist 1. Dein <code>&lt;=&gt;</code> vergleicht also die Teile beider Versionen."
             ],
             "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { Versionsnummer.new(t) }) && Versionsnummer.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class Versionsnummer\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def teile</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> und <code>def &lt;=&gt;(other)</code> → <code>teile &lt;=&gt; other.teile</code>.",
@@ -24295,7 +24603,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Operators for your own classes</h2><p>Here is a little secret of Ruby's: <code>1 + 2</code> is really a method call. The number 1 receives the message <code>+</code> with the argument 2 – Ruby just lets you use the prettier spelling. The same goes for <code>*</code>, <code>==</code>, <code>&lt;</code> and even the square brackets:</p>"
+            "html": "<h2>Operators for your own classes</h2><p>For Ruby, <code>1 + 2</code> is a method call: the number 1 receives the message <code>+</code> with the argument 2. The cell writes four operators as ordinary calls with a dot, square brackets included:</p>"
           },
           {
             "t": "c",
@@ -24303,7 +24611,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And a method is something you can write for your own classes. Chunky is planning hops on a map: 2 squares to the right and 1 up, then 1 to the right and 3 up. Two hops one after the other are like one big one – you add up the x's and the y's. In mathematics such a thing is called a <strong>vector</strong>. With <code>def +(other)</code>, <code>Hop</code> gets a plus, with <code>def *(number)</code> a times:</p>"
+            "html": "<p>Each line gives what the short form gives. So a class of yours can have operators too: you write a method named <code>+</code>. Chunky plans hops on a map. Two hops in a row make one big hop: add up the x's and the y's. <code>def +(other)</code> gives <code>Hop</code> a plus, <code>def *(number)</code> a times:</p>"
           },
           {
             "t": "c",
@@ -24311,7 +24619,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Both return a <em>new</em> hop and leave the old ones as they are – just as <code>1 + 2</code> doesn't change the 1. Only the <code>=&gt;</code> line is ugly: <code>#&lt;Hop:0x… @x=6, @y=3&gt;</code>. Two methods decide what an object looks like as text. <code>to_s</code> from lesson {{nr:klassen}} is for people: <code>puts</code> and <code>\"#{…}\"</code> ask for it. <code>inspect</code> is for programmers: <code>p</code> and the <code>=&gt;</code> line ask for it. And you may open a class again at any time and write more methods into it:</p>"
+            "html": "<p>Both return a <em>new</em> hop and leave the old ones alone, as <code>1 + 2</code> leaves the 1 alone. The <code>=&gt;</code> line is hard to read, though. Two methods shape an object as text: <code>to_s</code> from lesson {{nr:klassen}} for <code>puts</code> and <code>\"#{…}\"</code>, <code>inspect</code> for <code>p</code> and the <code>=&gt;</code> line. You can open a class again at any time and add methods:</p>"
           },
           {
             "t": "c",
@@ -24319,7 +24627,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Now turn the sum round: <code>3 * Hop.new(2, 1)</code>. The same thing to us – but to Ruby it's <code>3.*(…)</code>, the method <code>*</code> of the number 3. And that one knows nothing about hops:</p>"
+            "html": "<p><code>Hop.new(2, 1) * 3</code> works. Now turn it round: <code>3 * Hop.new(2, 1)</code>. What do you expect, the same hop or an error?</p>"
           },
           {
             "t": "c",
@@ -24328,7 +24636,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: Hop can't be coerced into Integer</code> – the number doesn't know what to do with a hop. An operator always belongs to the object to its <em>left</em>. (In such a case Ruby asks the object on the right for help as well, with a method called <code>coerce</code>. That's something for later; <code>hop * 3</code> works, after all.)</p><p>Next question: are two hops with the same numbers equal? Out of the box, <code>==</code> checks the same thing as <code>equal?</code> from lesson {{nr:klassen}}: whether it is <em>the same object</em>. For a hop, though, the values are what counts. So you write <code>==</code> yourself – and <code>!=</code> comes with it for free:</p>"
+            "html": "<p>An error, a <code>TypeError</code>. Ruby reads the line as <code>3.*(…)</code>, the <code>*</code> of the number 3, and that method can't turn (“coerce”) a hop into a number. An operator belongs to the object on its <em>left</em>.</p><p>Are two hops with the same numbers equal? Out of the box, <code>==</code> asks what <code>equal?</code> from lesson {{nr:klassen}} asks: is it the <em>same object</em>? For hops the values count, so you write <code>==</code> yourself. <code>!=</code> comes with it:</p>"
           },
           {
             "t": "c",
@@ -24336,7 +24644,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The <code>other.is_a?(Hop)</code> up front makes sure that a comparison with something else entirely – <code>short == 5</code> – is simply false instead of an error. Nearly done! Only, hashes and <code>uniq</code> don't ask <code>==</code> at all. A hash sorts its keys into drawers by a number that <code>hash</code> works out, and inside the drawer it compares with <code>eql?</code>. Without these two methods, every new <code>Hop.new(1, 2)</code> would be a stranger to a hash. So equal objects need the same number – the easiest is to take the one of <code>[x, y]</code>. And <code>alias eql? ==</code> gives <code>==</code> the second name <code>eql?</code>:</p>"
+            "html": "<p><code>other.is_a?(Hop)</code> makes <code>short == 5</code> give <code>false</code> instead of an error. A hash and <code>uniq</code> don't ask <code>==</code>, though: they ask <code>hash</code> for a number, then compare with <code>eql?</code>. So equal hops need the same number; take the one of <code>[x, y]</code>. <code>alias eql? ==</code> gives <code>==</code> the second name <code>eql?</code>:</p>"
           },
           {
             "t": "c",
@@ -24344,7 +24652,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That leaves comparing with <code>&lt;</code> and <code>&gt;</code>. You know this from lesson {{nr:module}}: <code>include Comparable</code> and a spaceship operator <code>&lt;=&gt;</code> – and at once you get <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> and <code>clamp</code>, and <code>sort</code> and <code>max</code> can put hops in order. Which hop is the farthest? Chunky counts the squares on the map: right plus up, without the sign, as <code>abs</code> does:</p>"
+            "html": "<p>Now the hash finds the chicken coop, and <code>uniq</code> keeps one of the two equal hops. For <code>&lt;</code> and <code>&gt;</code>, use <code>include Comparable</code> and <code>&lt;=&gt;</code> as in lesson {{nr:module}}. A hop's distance is its squares right plus its squares up. <code>abs</code> drops a minus sign, so a square to the left counts like one to the right. Which of the three hops will <code>max</code> pick?</p>"
           },
           {
             "t": "c",
@@ -24352,7 +24660,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Your own <code>==</code> stays in charge, by the way, although <code>Comparable</code> brings one along too: in the line of ancestors, the class's own methods come before the module's. That's why <code>Hop.new(2, 0) == Hop.new(0, 2)</code> is still false, although both are equally far.</p><p>Finally, the square brackets: with <code>def [](i)</code> a hop answers like an array, 0 for x and 1 for y:</p>"
+            "html": "<p>The hop <code>-4|2</code>: 4 + 2 makes 6 squares. Your own <code>==</code> still decides equality, although <code>Comparable</code> brings one too: among the ancestors, the class comes before its modules. So <code>Hop.new(2, 0) == Hop.new(0, 2)</code> stays <code>false</code>.</p><p>Last, the square brackets: with <code>def [](i)</code> a hop answers like an array, 0 for x and 1 for y:</p>"
           },
           {
             "t": "c",
@@ -24360,17 +24668,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>hop[2]</code> is nil, as with an array, because <code>[]</code> simply passes the question on to <code>[x, y]</code>. A rule of thumb: give your class an operator when it is as natural for its objects as it is for numbers – adding up hops, comparing amounts of money. Let it return a new object instead of changing the old one. Whoever writes <code>==</code> writes <code>eql?</code> and <code>hash</code> along with it. And a good <code>inspect</code> makes every bug hunt easier.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Operators as method names</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operators</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Task:</strong> Write the class <code>Money</code> for amounts in Swiss francs. It counts in cents (hundredths of a franc), because decimal numbers aren't quite exact in a computer (the <code>0.30000000000000004</code> from lesson {{nr:rechnen}}): <code>Money.new(450)</code> is 4.50 francs. It needs <code>attr_reader :cents</code>, a <code>+</code> that returns a new <code>Money</code>, a <code>to_s</code> that gives <code>\"4.50 CHF\"</code>, and an <code>==</code> that calls two amounts with the same cents equal. Then even <code>sum</code> can add up your shopping.</div>"
+            "html": "<p><code>hop[2]</code> is <code>nil</code>, as with an array, because <code>[]</code> passes the question on to <code>[x, y]</code>. Give a class an operator when it is as natural for its objects as for numbers, and let it return a new object.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Operators as method names</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operators</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Task:</strong> Write a class <code>Money</code> for amounts in Swiss francs. It counts in cents, because a computer stores <code>0.1</code> only approximately (in lesson {{nr:brueche}}, adding up <code>0.1</code> ten times gave <code>0.9999999999999999</code>). <code>Money.new(450)</code> is 4.50 francs. The class needs <code>attr_reader :cents</code>, a <code>+</code> that returns a new <code>Money</code>, a <code>to_s</code> that gives <code>4.50 CHF</code>, and an <code>==</code> that calls two amounts with the same cents equal. Then <code>sum</code> can add up your shopping.</div>"
           },
           {
             "t": "x",
             "code": "# class Money\n#   attr_reader :cents\n#   ...   # initialize(cents), +(other), to_s (\"4.50 CHF\"), ==(other)\n# end\n\n# shopping = [Money.new(450), Money.new(120), Money.new(230)]\n# puts shopping.sum(Money.new(0))",
             "hints": [
-              "Build it like <code>Hop</code>: <code>+</code> makes a <code>Money.new</code> from the cents of both amounts, <code>==</code> compares the cents (with <code>other.is_a?(Money)</code> up front). For <code>to_s</code>, <code>format</code> helps: <code>format(\"%.2f CHF\", cents / 100.0)</code>."
+              "<code>Hop</code> is your pattern: <code>+</code> builds a new <code>Money</code> from the cents of both amounts, and <code>==</code> compares the cents. For two digits after the point, <code>format</code> with <code>%.2f</code> helps."
             ],
-            "check": "->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400) && code.match?(/^\\s*class Money\\b/)",
+            "check": "Money.is_a?(Class) && ->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400)",
             "hint": "<code>def initialize(cents)</code> → <code>@cents = cents</code>, <code>def +(other)</code> → <code>Money.new(cents + other.cents)</code>, <code>def to_s</code> → <code>format(\"%.2f CHF\", cents / 100.0)</code> and <code>def ==(other)</code> → <code>other.is_a?(Money) &amp;&amp; cents == other.cents</code>.",
-            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))"
+            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))",
+            "feedback": [
+              {
+                "if": "(!(Money.new(450) + Money.new(120)).is_a?(Money) rescue false)",
+                "say": "<code>Money.new(450) + Money.new(120)</code> gives no <code>Money</code> back, only the bare number. Let <code>+</code> wrap the sum in a new <code>Money</code>, as <code>Hop</code> does with <code>Hop.new</code>."
+              },
+              {
+                "if": "(->(m) { m + Money.new(120); m.cents != 450 }.(Money.new(450)) rescue false)",
+                "say": "Your <code>+</code> changes the amount on its left: after <code>a + b</code>, <code>a</code> holds other cents. <code>1 + 2</code> leaves the 1 alone; let <code>+</code> return a new <code>Money</code> and leave both amounts as they are."
+              },
+              {
+                "if": "(Money.new(450) != Money.new(450) rescue false)",
+                "say": "Two times <code>Money.new(450)</code> are not equal yet: without your own <code>==</code>, Ruby asks whether they are the same object. Write an <code>==</code> that compares the cents."
+              },
+              {
+                "if": "([Money.new(450).to_s, Money.new(5).to_s] != [\"4.50 CHF\", \"0.05 CHF\"] rescue false)",
+                "say": "<code>to_s</code> doesn't give <code>4.50 CHF</code> for <code>Money.new(450)</code> and <code>0.05 CHF</code> for <code>Money.new(5)</code> yet. It needs two digits after the point and a space before <code>CHF</code>: <code>format(\"%.2f CHF\", cents / 100.0)</code> does both."
+              }
+            ]
           },
           {
             "t": "h",
@@ -24381,7 +24707,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# class VersionNumber\n#   include Comparable\n#   ...   # initialize(text), to_s, parts ([1, 10, 0]), <=>(other)\n# end\n\n# VersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")",
             "hints": [
-              "<code>text.split(\".\").map(&amp;:to_i)</code> turns <code>\"1.10.0\"</code> into the array <code>[1, 10, 0]</code>. And arrays compare with <code>&lt;=&gt;</code> element by element: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> is 1. So your <code>&lt;=&gt;</code> simply compares the parts of both versions."
+              "<code>text.split(\".\").map(&amp;:to_i)</code> turns <code>\"1.10.0\"</code> into the array <code>[1, 10, 0]</code>. And arrays compare with <code>&lt;=&gt;</code> element by element: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> is 1. So your <code>&lt;=&gt;</code> compares the parts of both versions."
             ],
             "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def parts</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> and <code>def &lt;=&gt;(other)</code> → <code>parts &lt;=&gt; other.parts</code>.",
@@ -24395,7 +24721,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>自分のクラスに演算子を</h2><p>Rubyの小さな秘密をひとつ紹介します。<code>1 + 2</code>は、じつはメソッド呼び出しです。数の1が、引数2といっしょに<code>+</code>というメッセージを受け取ります。Rubyは、見た目のきれいな書き方を使わせてくれているだけです。<code>*</code>、<code>==</code>、<code>&lt;</code>、それに角かっこまで同じです：</p>"
+            "html": "<h2>自分のクラスに演算子を</h2><p>Rubyにとって、<code>1 + 2</code>はメソッド呼び出しです。数1が、引数2といっしょにメッセージ<code>+</code>を受け取ります。このセルでは、4つの演算子をドットつきのふつうの呼び出しで書いています。角かっこも演算子の仲間です：</p>"
           },
           {
             "t": "c",
@@ -24403,7 +24729,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>そしてメソッドなら、自分のクラスにも書けます。Chunkyは地図の上でジャンプの計画を立てています。右に2マス、上に1マス。次に右に1マス、上に3マス。2回続けてジャンプするのは、大きく1回ジャンプするのと同じです。xどうし、yどうしをたせばいいのです。数学では、こういうものを<strong>ベクトル</strong>と呼びます。<code>def +(other)</code>で<code>Hop</code>にたし算を、<code>def *(number)</code>でかけ算を持たせましょう：</p>"
+            "html": "<p>どの行も、短い書き方と同じ結果になります。ということは、自分のクラスにも演算子を持たせられます。<code>+</code>という名前のメソッドを書けばいいのです。Chunkyが地図の上でジャンプの計画を立てています。2回続けてジャンプすると、1回の大きなジャンプになります。xどうし、yどうしを足します。<code>def +(other)</code>で<code>Hop</code>に足し算を、<code>def *(number)</code>で掛け算を持たせます：</p>"
           },
           {
             "t": "c",
@@ -24411,7 +24737,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>どちらも<em>新しい</em>ジャンプを返し、もとのジャンプはそのままです。<code>1 + 2</code>が1を変えないのと同じです。ただ、<code>=&gt;</code>の行は見にくいですね。<code>#&lt;Hop:0x… @x=6, @y=3&gt;</code>。オブジェクトが文字列としてどう見えるかは、2つのメソッドが決めます。レッスン{{nr:klassen}}の<code>to_s</code>は人間のためのものです。<code>puts</code>と<code>\"#{…}\"</code>がこれを使います。<code>inspect</code>はプログラマーのためのものです。<code>p</code>と<code>=&gt;</code>の行がこれを使います。それに、クラスはいつでもまた開いて、メソッドを書きたせます：</p>"
+            "html": "<p>どちらも<em>新しい</em>ジャンプを返し、元のジャンプはそのままです。<code>1 + 2</code>が1を変えないのと同じです。ただ、<code>=&gt;</code>の行は読みにくいですね。オブジェクトを文字にしたときの見た目は、2つのメソッドが決めます。<code>puts</code>と<code>\"#{…}\"</code>にはレッスン{{nr:klassen}}の<code>to_s</code>、<code>p</code>と<code>=&gt;</code>の行には<code>inspect</code>です。クラスはいつでももう一度開いて、メソッドを書き足せます：</p>"
           },
           {
             "t": "c",
@@ -24419,7 +24745,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>今度は計算を逆にしてみましょう。<code>3 * Hop.new(2, 1)</code>です。わたしたちには同じですが、Rubyにとっては<code>3.*(…)</code>、つまり数の3が持つメソッド<code>*</code>です。そしてそのメソッドは、ジャンプのことを知りません：</p>"
+            "html": "<p><code>Hop.new(2, 1) * 3</code>は動きます。では逆にして、<code>3 * Hop.new(2, 1)</code>ならどうでしょう？同じジャンプになるでしょうか、それともエラーでしょうか？</p>"
           },
           {
             "t": "c",
@@ -24428,7 +24754,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: Hop can't be coerced into Integer</code>は、数がジャンプをどう扱えばいいかわからない、という意味です。演算子はいつも、その<em>左</em>にあるオブジェクトのものです（こういうとき、Rubyはさらに<code>coerce</code>というメソッドで右のオブジェクトに助けを求めます。これはまたの機会に。<code>hop * 3</code>なら動きます）。</p><p>次の質問です。同じ数を持つ2つのジャンプは等しいでしょうか？もともとの<code>==</code>は、レッスン{{nr:klassen}}の<code>equal?</code>と同じことを調べます。<em>同じオブジェクト</em>かどうかです。でもジャンプでは、値が大事です。そこで<code>==</code>を自分で書きます。<code>!=</code>はおまけでついてきます：</p>"
+            "html": "<p>エラー（<code>TypeError</code>）です。Rubyはこの行を<code>3.*(…)</code>、つまり数3の<code>*</code>として読みます。このメソッドは、ジャンプを数に変換（英語でcoerce）できません。演算子はいつも、その<em>左</em>にあるオブジェクトのものです。</p><p>同じ数を持つ2つのジャンプは等しいでしょうか？もともとの<code>==</code>は、レッスン{{nr:klassen}}の<code>equal?</code>と同じく、<em>同じオブジェクト</em>かどうかを調べます。でもジャンプでは値が大事です。そこで<code>==</code>を自分で書きます。<code>!=</code>もいっしょについてきます：</p>"
           },
           {
             "t": "c",
@@ -24436,7 +24762,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>先頭の<code>other.is_a?(Hop)</code>のおかげで、まったく別のものとの比較（<code>short == 5</code>）は、エラーではなく、ただfalseになります。もう少しです！ただ、ハッシュと<code>uniq</code>は<code>==</code>を使いません。ハッシュは、<code>hash</code>が計算する番号でキーを引き出しに分け、引き出しの中で<code>eql?</code>を使って比べます。この2つのメソッドがないと、新しく作った<code>Hop.new(1, 2)</code>は、ハッシュにとって毎回知らない人です。だから、等しいオブジェクトには同じ番号が必要です。いちばん簡単なのは、<code>[x, y]</code>の番号を使うことです。そして<code>alias eql? ==</code>は、<code>==</code>に<code>eql?</code>という2つめの名前をつけます：</p>"
+            "html": "<p><code>other.is_a?(Hop)</code>があるので、<code>short == 5</code>はエラーにならず<code>false</code>になります。ところが、ハッシュと<code>uniq</code>は<code>==</code>を使いません。<code>hash</code>に番号を出してもらい、そのあと<code>eql?</code>で比べます。だから、等しいジャンプには同じ番号が必要です。<code>[x, y]</code>の番号を使いましょう。<code>alias eql? ==</code>は、<code>==</code>に<code>eql?</code>というもう1つの名前をつけます：</p>"
           },
           {
             "t": "c",
@@ -24444,7 +24770,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>残るは<code>&lt;</code>と<code>&gt;</code>での比較です。これはレッスン{{nr:module}}で見ました。<code>include Comparable</code>と宇宙船演算子<code>&lt;=&gt;</code>があれば、<code>&lt;</code>、<code>&gt;</code>、<code>between?</code>、<code>clamp</code>がもらえて、<code>sort</code>と<code>max</code>でジャンプを並べられます。いちばん遠いジャンプはどれでしょう？Chunkyは地図のマスを数えます。右と上を、<code>abs</code>のように符号なしでたします：</p>"
+            "html": "<p>これでハッシュはニワトリ小屋を見つけ、<code>uniq</code>は等しい2つのジャンプを1つにまとめます。<code>&lt;</code>と<code>&gt;</code>には、レッスン{{nr:module}}と同じく<code>include Comparable</code>と<code>&lt;=&gt;</code>を使います。ジャンプの距離は、右へのマス数と上へのマス数の合計です。<code>abs</code>がマイナスの符号を取るので、左へのマスも右へのマスと同じに数えます。3つのジャンプのうち、<code>max</code>はどれを選ぶでしょう？</p>"
           },
           {
             "t": "c",
@@ -24452,7 +24778,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>このとき、<code>Comparable</code>も同じメソッドを持ってきますが、自分で書いた<code>==</code>がそのまま使われます。祖先の列では、クラス自身のメソッドがモジュールのものより先に来るからです。だから<code>Hop.new(2, 0) == Hop.new(0, 2)</code>は、同じ遠さでも、やはりfalseです。</p><p>最後は角かっこです。<code>def [](i)</code>を書くと、ジャンプは配列のように答えます。0ならx、1ならyです：</p>"
+            "html": "<p>選ばれるのは<code>-4|2</code>のジャンプです。4 + 2で6マスです。<code>Comparable</code>も同じ名前のメソッドを持ってきますが、等しいかどうかを決めるのは自分で書いた<code>==</code>のままです。ancestorsの並びでは、クラスがモジュールより前に来るからです。だから<code>Hop.new(2, 0) == Hop.new(0, 2)</code>は<code>false</code>のままです。</p><p>最後は角かっこです。<code>def [](i)</code>を書くと、ジャンプが配列のように答えます。0ならx、1ならyです：</p>"
           },
           {
             "t": "c",
@@ -24460,17 +24786,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>配列と同じく<code>hop[2]</code>はnilです。<code>[]</code>が質問をそのまま<code>[x, y]</code>に回しているからです。目安はこうです。数と同じくらい自然なときに、クラスに演算子を持たせましょう。ジャンプをたす、金額を比べる、などです。演算子は、もとのオブジェクトを変えずに新しいオブジェクトを返すようにします。<code>==</code>を書くなら、<code>eql?</code>と<code>hash</code>もいっしょに書きます。そして、よい<code>inspect</code>があると、どんなバグ探しも楽になります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#operator' target='_blank'>演算子式の定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html' target='_blank'>演算子式</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Object/i/hash.html' target='_blank'>Object#hash</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>課題：</strong>スイスフランの金額を表すクラス<code>Money</code>を書きましょう。コンピューターの小数は完全には正確でないので（レッスン{{nr:rechnen}}の<code>0.30000000000000004</code>）、セント（1フランの100分の1）で数えます。<code>Money.new(450)</code>は4.50フランです。必要なのは<code>attr_reader :cents</code>、新しい<code>Money</code>を返す<code>+</code>、<code>\"4.50 CHF\"</code>を返す<code>to_s</code>、そしてセントが同じ2つの金額を等しいとする<code>==</code>です。そうすれば、<code>sum</code>で買い物の合計まで出せます。</div>"
+            "html": "<p><code>hop[2]</code>は配列と同じく<code>nil</code>です。<code>[]</code>が質問を<code>[x, y]</code>にそのまま渡しているからです。演算子をクラスに持たせるのは、数と同じくらい自然なときにしましょう。そして、新しいオブジェクトを返すようにしましょう。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#operator' target='_blank'>演算子式の定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2foperator.html' target='_blank'>演算子式</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Object/i/hash.html' target='_blank'>Object#hash</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>課題：</strong>スイスフランの金額を表すクラス<code>Money</code>を書きましょう。コンピューターは<code>0.1</code>をおおよそでしか保存できないので（レッスン{{nr:brueche}}では、<code>0.1</code>を10回足すと<code>0.9999999999999999</code>になりました）、金額はサンチーム（cents）で数えます。<code>Money.new(450)</code>は4.50フランです。必要なのは、<code>attr_reader :cents</code>、新しい<code>Money</code>を返す<code>+</code>、<code>4.50 CHF</code>を返す<code>to_s</code>、そしてサンチームが同じ2つの金額を等しいとみなす<code>==</code>です。これで<code>sum</code>が買い物の合計を出せます。</div>"
           },
           {
             "t": "x",
             "code": "# class Money\n#   attr_reader :cents\n#   ...   # initialize(cents)、+(other)、to_s (\"4.50 CHF\")、==(other)\n# end\n\n# shopping = [Money.new(450), Money.new(120), Money.new(230)]\n# puts shopping.sum(Money.new(0))",
             "hints": [
-              "<code>Hop</code>と同じように作ろう。<code>+</code>は2つの金額のセントから<code>Money.new</code>を作って、<code>==</code>はセントを比べるんだ（先頭に<code>other.is_a?(Money)</code>）。<code>to_s</code>には<code>format</code>が使えるよ。<code>format(\"%.2f CHF\", cents / 100.0)</code>だね。"
+              "<code>Hop</code>がお手本だよ。<code>+</code>は2つの金額のサンチームから新しい<code>Money</code>を作って、<code>==</code>はサンチームを比べるんだ。小数点以下を2けたにするには、<code>format</code>と<code>%.2f</code>が使えるよ。"
             ],
-            "check": "->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400) && code.match?(/^\\s*class Money\\b/)",
-            "hint": "<code>def initialize(cents)</code> → <code>@cents = cents</code>、<code>def +(other)</code> →<code>Money.new(cents + other.cents)</code>、<code>def to_s</code> → <code>format(\"%.2f CHF\", cents / 100.0)</code>、そして<code>def ==(other)</code> → <code>other.is_a?(Money) &amp;&amp; cents == other.cents</code>だよ。",
-            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))"
+            "check": "Money.is_a?(Class) && ->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400)",
+            "hint": "<code>def initialize(cents)</code> → <code>@cents = cents</code>、<code>def +(other)</code> → <code>Money.new(cents + other.cents)</code>、<code>def to_s</code> → <code>format(\"%.2f CHF\", cents / 100.0)</code>、<code>def ==(other)</code> → <code>other.is_a?(Money) &amp;&amp; cents == other.cents</code>だよ。",
+            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))",
+            "feedback": [
+              {
+                "if": "(!(Money.new(450) + Money.new(120)).is_a?(Money) rescue false)",
+                "say": "<code>Money.new(450) + Money.new(120)</code>が<code>Money</code>じゃなくて、ただの数を返しているよ。<code>Hop</code>が<code>Hop.new</code>でやっているように、<code>+</code>で合計を新しい<code>Money</code>に包んでね。"
+              },
+              {
+                "if": "(->(m) { m + Money.new(120); m.cents != 450 }.(Money.new(450)) rescue false)",
+                "say": "この<code>+</code>は左の金額を書き換えているよ。<code>a + b</code>のあと、<code>a</code>のサンチームが変わっちゃうんだ。<code>1 + 2</code>は1を変えないよね。<code>+</code>は新しい<code>Money</code>を返して、2つの金額はそのままにしよう。"
+              },
+              {
+                "if": "(Money.new(450) != Money.new(450) rescue false)",
+                "say": "<code>Money.new(450)</code>を2つ作っても、まだ等しくならないよ。自分の<code>==</code>がないと、Rubyは同じオブジェクトかどうかを調べるんだ。サンチームを比べる<code>==</code>を書いてね。"
+              },
+              {
+                "if": "([Money.new(450).to_s, Money.new(5).to_s] != [\"4.50 CHF\", \"0.05 CHF\"] rescue false)",
+                "say": "<code>to_s</code>が、<code>Money.new(450)</code>で<code>4.50 CHF</code>、<code>Money.new(5)</code>で<code>0.05 CHF</code>にまだなっていないよ。小数点以下2けたと、<code>CHF</code>の前のスペースが必要なんだ。<code>format(\"%.2f CHF\", cents / 100.0)</code>なら両方そろうよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -24495,7 +24839,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Des opérateurs pour vos propres classes</h2><p>Voici un petit secret de Ruby : <code>1 + 2</code> est en réalité un appel de méthode. Le nombre 1 reçoit le message <code>+</code> avec l’argument 2 – Ruby vous laisse simplement utiliser l’écriture la plus jolie. Il en va de même pour <code>*</code>, <code>==</code>, <code>&lt;</code> et même pour les crochets :</p>"
+            "html": "<h2>Des opérateurs pour vos propres classes</h2><p>Pour Ruby, <code>1 + 2</code> est un appel de méthode : le nombre 1 reçoit le message <code>+</code> avec l'argument 2. La cellule écrit quatre opérateurs comme des appels ordinaires avec un point, crochets compris :</p>"
           },
           {
             "t": "c",
@@ -24503,7 +24847,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et une méthode, vous pouvez en écrire pour vos propres classes. Chunky prépare des sauts sur une carte : 2 cases vers la droite et 1 vers le haut, puis 1 vers la droite et 3 vers le haut. Deux sauts l’un après l’autre valent un grand saut – on additionne les x et les y. En mathématiques, une telle chose s’appelle un <strong>vecteur</strong>. Avec <code>def +(other)</code>, <code>Hop</code> reçoit un plus, avec <code>def *(number)</code> un fois :</p>"
+            "html": "<p>Chaque ligne donne la même chose que la forme courte. Votre propre classe peut donc avoir des opérateurs : vous écrivez une méthode nommée <code>+</code>. Chunky prépare des sauts sur une carte. Deux sauts à la suite font un grand saut : on additionne les x et les y. <code>def +(other)</code> donne un plus à <code>Hop</code>, <code>def *(number)</code> un fois :</p>"
           },
           {
             "t": "c",
@@ -24511,7 +24855,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les deux renvoient un <em>nouveau</em> saut et laissent les anciens tels quels – exactement comme <code>1 + 2</code> ne modifie pas le 1. Seule la ligne <code>=&gt;</code> est moche : <code>#&lt;Hop:0x… @x=6, @y=3&gt;</code>. Deux méthodes décident de l’apparence d’un objet sous forme de texte. <code>to_s</code>, de la leçon {{nr:klassen}}, est destinée aux personnes : <code>puts</code> et <code>\"#{…}\"</code> la demandent. <code>inspect</code> est destinée aux programmeurs : <code>p</code> et la ligne <code>=&gt;</code> la demandent. Et vous pouvez rouvrir une classe à tout moment pour y écrire d’autres méthodes :</p>"
+            "html": "<p>Les deux renvoient un <em>nouveau</em> saut et laissent les anciens tels quels, comme <code>1 + 2</code> ne change pas le 1. La ligne <code>=&gt;</code> est toutefois difficile à lire. Deux méthodes décident de l'allure d'un objet sous forme de texte : <code>to_s</code> de la leçon {{nr:klassen}} pour <code>puts</code> et <code>\"#{…}\"</code>, <code>inspect</code> pour <code>p</code> et la ligne <code>=&gt;</code>. Vous pouvez rouvrir une classe à tout moment pour y ajouter des méthodes :</p>"
           },
           {
             "t": "c",
@@ -24519,7 +24863,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Maintenant, inversons le calcul : <code>3 * Hop.new(2, 1)</code>. C’est la même chose pour nous – mais pour Ruby, c’est <code>3.*(…)</code>, la méthode <code>*</code> du nombre 3. Et celle-là ne sait rien des sauts :</p>"
+            "html": "<p><code>Hop.new(2, 1) * 3</code> fonctionne. Inversez maintenant : <code>3 * Hop.new(2, 1)</code>. Qu'attendez-vous, le même saut ou une erreur ?</p>"
           },
           {
             "t": "c",
@@ -24528,7 +24872,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: Hop can't be coerced into Integer</code> – le nombre ne sait pas quoi faire d’un saut. Un opérateur appartient toujours à l’objet situé à sa <em>gauche</em>. (Dans un tel cas, Ruby demande aussi de l’aide à l’objet de droite, avec une méthode appelée <code>coerce</code>. Ce sera pour plus tard ; <code>hop * 3</code> fonctionne, après tout.)</p><p>Question suivante : deux sauts avec les mêmes nombres sont-ils égaux ? Par défaut, <code>==</code> vérifie la même chose que <code>equal?</code> de la leçon {{nr:klassen}} : s’il s’agit du <em>même objet</em>. Pour un saut, pourtant, ce sont les valeurs qui comptent. Vous écrivez donc <code>==</code> vous-même – et <code>!=</code> vient avec, gratuitement :</p>"
+            "html": "<p>Une erreur, un <code>TypeError</code>. Ruby lit la ligne comme <code>3.*(…)</code>, la méthode <code>*</code> du nombre 3, et cette méthode ne sait pas convertir (en anglais « coerce ») un saut en nombre. Un opérateur appartient à l'objet à sa <em>gauche</em>.</p><p>Deux sauts avec les mêmes nombres sont-ils égaux ? D'origine, <code>==</code> pose la même question que <code>equal?</code> de la leçon {{nr:klassen}} : est-ce <em>le même objet</em> ? Pour des sauts, ce sont les valeurs qui comptent : vous écrivez donc <code>==</code> vous-même. <code>!=</code> vient avec :</p>"
           },
           {
             "t": "c",
@@ -24536,7 +24880,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le <code>other.is_a?(Hop)</code> placé en tête garantit qu’une comparaison avec tout autre chose – <code>short == 5</code> – soit simplement fausse au lieu de provoquer une erreur. Presque fini ! Seulement, les hashes et <code>uniq</code> ne demandent pas du tout <code>==</code>. Un hash range ses clés dans des tiroirs selon un nombre que calcule <code>hash</code>, et à l’intérieur du tiroir il compare avec <code>eql?</code>. Sans ces deux méthodes, chaque nouveau <code>Hop.new(1, 2)</code> serait un inconnu pour un hash. Des objets égaux ont donc besoin du même nombre – le plus simple est de prendre celui de <code>[x, y]</code>. Et <code>alias eql? ==</code> donne à <code>==</code> un second nom, <code>eql?</code> :</p>"
+            "html": "<p>Grâce à <code>other.is_a?(Hop)</code>, <code>short == 5</code> donne <code>false</code> au lieu d'une erreur. Mais un hash et <code>uniq</code> ne demandent pas <code>==</code> : ils demandent un numéro à <code>hash</code>, puis comparent avec <code>eql?</code>. Des sauts égaux ont donc besoin du même numéro ; prenez celui de <code>[x, y]</code>. <code>alias eql? ==</code> donne à <code>==</code> le second nom <code>eql?</code> :</p>"
           },
           {
             "t": "c",
@@ -24544,7 +24888,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Reste la comparaison avec <code>&lt;</code> et <code>&gt;</code>. Vous la connaissez depuis la leçon {{nr:module}} : <code>include Comparable</code> et un opérateur vaisseau spatial <code>&lt;=&gt;</code> – et vous obtenez d’un coup <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> et <code>clamp</code>, et <code>sort</code> et <code>max</code> peuvent mettre les sauts en ordre. Quel saut va le plus loin ? Chunky compte les cases sur la carte : droite plus haut, sans le signe, comme le fait <code>abs</code> :</p>"
+            "html": "<p>Le hash trouve maintenant le poulailler, et <code>uniq</code> garde un seul des deux sauts égaux. Pour <code>&lt;</code> et <code>&gt;</code>, prenez <code>include Comparable</code> et <code>&lt;=&gt;</code> comme dans la leçon {{nr:module}}. La distance d'un saut, ce sont ses cases vers la droite plus ses cases vers le haut. <code>abs</code> enlève le signe moins : une case vers la gauche compte comme une case vers la droite. Lequel des trois sauts <code>max</code> va-t-il choisir ?</p>"
           },
           {
             "t": "c",
@@ -24552,7 +24896,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Au passage, c’est bien votre propre <code>==</code> qui reste aux commandes, même si <code>Comparable</code> en apporte un aussi : dans la lignée des ancêtres, les méthodes de la classe elle-même passent avant celles du module. C’est pourquoi <code>Hop.new(2, 0) == Hop.new(0, 2)</code> reste faux, bien que les deux aillent aussi loin.</p><p>Pour finir, les crochets : avec <code>def [](i)</code>, un saut répond comme un array, 0 pour x et 1 pour y :</p>"
+            "html": "<p>Le saut <code>-4|2</code> : 4 + 2 font 6 cases. Pour l'égalité, c'est toujours votre <code>==</code> qui décide, bien que <code>Comparable</code> en apporte un aussi : parmi les ancêtres, la classe passe avant ses modules. <code>Hop.new(2, 0) == Hop.new(0, 2)</code> reste donc <code>false</code>.</p><p>Pour finir, les crochets : avec <code>def [](i)</code>, un saut répond comme un array, 0 pour x et 1 pour y :</p>"
           },
           {
             "t": "c",
@@ -24560,17 +24904,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>hop[2]</code> vaut nil, comme avec un array, parce que <code>[]</code> transmet simplement la question à <code>[x, y]</code>. Une règle empirique : donnez un opérateur à votre classe quand il est aussi naturel pour ses objets que pour les nombres – additionner des sauts, comparer des sommes d’argent. Faites-lui renvoyer un nouvel objet au lieu de modifier l’ancien. Qui écrit <code>==</code> écrit aussi <code>eql?</code> et <code>hash</code>. Et un bon <code>inspect</code> facilite chaque chasse aux bugs.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Les opérateurs comme noms de méthode</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Opérateurs</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Exercice :</strong> Écrivez la classe <code>Money</code> pour des montants en francs suisses. Elle compte en centimes (centièmes de franc), car les nombres décimaux ne sont pas tout à fait exacts dans un ordinateur (le <code>0.30000000000000004</code> de la leçon {{nr:rechnen}}) : <code>Money.new(450)</code> vaut 4,50 francs. Il lui faut <code>attr_reader :cents</code>, un <code>+</code> qui renvoie un nouveau <code>Money</code>, un <code>to_s</code> qui donne <code>\"4.50 CHF\"</code>, et un <code>==</code> qui considère comme égaux deux montants ayant les mêmes centimes. Alors même <code>sum</code> pourra additionner vos courses.</div>"
+            "html": "<p><code>hop[2]</code> vaut <code>nil</code>, comme avec un array, parce que <code>[]</code> transmet la question à <code>[x, y]</code>. Donnez un opérateur à une classe quand il est aussi naturel pour ses objets que pour des nombres, et faites-lui renvoyer un nouvel objet.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Les opérateurs comme noms de méthode</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Opérateurs</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Exercice :</strong> Écrivez une classe <code>Money</code> pour des montants en francs suisses. Elle compte en centimes, car un ordinateur ne stocke <code>0.1</code> qu'approximativement (dans la leçon {{nr:brueche}}, additionner dix fois <code>0.1</code> donnait <code>0.9999999999999999</code>). <code>Money.new(450)</code> vaut 4,50 francs. La classe a besoin de <code>attr_reader :cents</code>, d'un <code>+</code> qui renvoie un nouveau <code>Money</code>, d'un <code>to_s</code> qui donne <code>4.50 CHF</code> et d'un <code>==</code> qui déclare égaux deux montants ayant les mêmes centimes. Alors <code>sum</code> pourra additionner vos achats.</div>"
           },
           {
             "t": "x",
             "code": "# class Money\n#   attr_reader :cents\n#   ...   # initialize(cents), +(other), to_s (\"4.50 CHF\"), ==(other)\n# end\n\n# shopping = [Money.new(450), Money.new(120), Money.new(230)]\n# puts shopping.sum(Money.new(0))",
             "hints": [
-              "Construisez-la comme <code>Hop</code> : <code>+</code> crée un <code>Money.new</code> à partir des centimes des deux montants, <code>==</code> compare les centimes (avec <code>other.is_a?(Money)</code> en tête). Pour <code>to_s</code>, <code>format</code> vous aide : <code>format(\"%.2f CHF\", cents / 100.0)</code>."
+              "<code>Hop</code> vous sert de modèle : <code>+</code> construit un nouveau <code>Money</code> à partir des centimes des deux montants, et <code>==</code> compare les centimes. Pour deux chiffres après le point, <code>format</code> avec <code>%.2f</code> aide."
             ],
-            "check": "->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400) && code.match?(/^\\s*class Money\\b/)",
+            "check": "Money.is_a?(Class) && ->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400)",
             "hint": "<code>def initialize(cents)</code> → <code>@cents = cents</code>, <code>def +(other)</code> → <code>Money.new(cents + other.cents)</code>, <code>def to_s</code> → <code>format(\"%.2f CHF\", cents / 100.0)</code> et <code>def ==(other)</code> → <code>other.is_a?(Money) &amp;&amp; cents == other.cents</code>.",
-            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))"
+            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))",
+            "feedback": [
+              {
+                "if": "(!(Money.new(450) + Money.new(120)).is_a?(Money) rescue false)",
+                "say": "<code>Money.new(450) + Money.new(120)</code> ne renvoie pas de <code>Money</code>, seulement le nombre. Faites emballer la somme par <code>+</code> dans un nouveau <code>Money</code>, comme <code>Hop</code> le fait avec <code>Hop.new</code>."
+              },
+              {
+                "if": "(->(m) { m + Money.new(120); m.cents != 450 }.(Money.new(450)) rescue false)",
+                "say": "Votre <code>+</code> modifie le montant de gauche : après <code>a + b</code>, <code>a</code> contient d'autres centimes. <code>1 + 2</code> ne change pas le 1 ; faites renvoyer un nouveau <code>Money</code> par <code>+</code> et laissez les deux montants intacts."
+              },
+              {
+                "if": "(Money.new(450) != Money.new(450) rescue false)",
+                "say": "Deux <code>Money.new(450)</code> ne sont pas encore égaux : sans votre propre <code>==</code>, Ruby vérifie s'il s'agit du même objet. Écrivez un <code>==</code> qui compare les centimes."
+              },
+              {
+                "if": "([Money.new(450).to_s, Money.new(5).to_s] != [\"4.50 CHF\", \"0.05 CHF\"] rescue false)",
+                "say": "<code>to_s</code> ne donne pas encore <code>4.50 CHF</code> pour <code>Money.new(450)</code> et <code>0.05 CHF</code> pour <code>Money.new(5)</code>. Il faut deux chiffres après le point et une espace avant <code>CHF</code> : <code>format(\"%.2f CHF\", cents / 100.0)</code> fait les deux."
+              }
+            ]
           },
           {
             "t": "h",
@@ -24581,7 +24943,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# class VersionNumber\n#   include Comparable\n#   ...   # initialize(text), to_s, parts ([1, 10, 0]), <=>(other)\n# end\n\n# VersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")",
             "hints": [
-              "<code>text.split(\".\").map(&amp;:to_i)</code> transforme <code>\"1.10.0\"</code> en l’array <code>[1, 10, 0]</code>. Et les arrays se comparent avec <code>&lt;=&gt;</code> élément par élément : <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> vaut 1. Votre <code>&lt;=&gt;</code> compare donc simplement les parties des deux versions."
+              "<code>text.split(\".\").map(&amp;:to_i)</code> transforme <code>\"1.10.0\"</code> en l’array <code>[1, 10, 0]</code>. Et les arrays se comparent avec <code>&lt;=&gt;</code> élément par élément : <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> vaut 1. Votre <code>&lt;=&gt;</code> compare donc les parties des deux versions."
             ],
             "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def parts</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> et <code>def &lt;=&gt;(other)</code> → <code>parts &lt;=&gt; other.parts</code>.",
@@ -24595,7 +24957,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Operatori per le tue classi</h2><p>Ecco un piccolo segreto di Ruby: <code>1 + 2</code> in realtà è una chiamata di metodo. Il numero 1 riceve il messaggio <code>+</code> con l'argomento 2; Ruby ti lascia semplicemente usare la scrittura più carina. Lo stesso vale per <code>*</code>, <code>==</code>, <code>&lt;</code> e perfino per le parentesi quadre:</p>"
+            "html": "<h2>Operatori per le tue classi</h2><p>Per Ruby, <code>1 + 2</code> è una chiamata di metodo: il numero 1 riceve il messaggio <code>+</code> con l'argomento 2. La cella scrive quattro operatori come normali chiamate con il punto, comprese le parentesi quadre:</p>"
           },
           {
             "t": "c",
@@ -24603,7 +24965,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E un metodo puoi scriverlo anche per le tue classi. Chunky sta pianificando dei salti su una mappa: 2 caselle a destra e 1 in su, poi 1 a destra e 3 in su. Due salti uno dopo l'altro sono come un salto grande: sommi le x e le y. In matematica una cosa del genere si chiama <strong>vettore</strong>. Con <code>def +(other)</code>, <code>Hop</code> riceve un più, con <code>def *(number)</code> un per:</p>"
+            "html": "<p>Ogni riga dà lo stesso risultato della forma breve. Quindi anche una tua classe può avere operatori: scrivi un metodo che si chiama <code>+</code>. Chunky pianifica dei salti su una mappa. Due salti di fila fanno un salto grande: sommi le x e le y. <code>def +(other)</code> dà a <code>Hop</code> un più, <code>def *(number)</code> un per:</p>"
           },
           {
             "t": "c",
@@ -24611,7 +24973,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Entrambi restituiscono un salto <em>nuovo</em> e lasciano quelli vecchi come sono, proprio come <code>1 + 2</code> non cambia l'1. Solo la riga <code>=&gt;</code> è brutta: <code>#&lt;Hop:0x… @x=6, @y=3&gt;</code>. Due metodi decidono che aspetto ha un oggetto come testo. <code>to_s</code> della lezione {{nr:klassen}} è per le persone: lo chiedono <code>puts</code> e <code>\"#{…}\"</code>. <code>inspect</code> è per i programmatori: lo chiedono <code>p</code> e la riga <code>=&gt;</code>. E puoi riaprire una classe in qualsiasi momento e scriverci altri metodi:</p>"
+            "html": "<p>Entrambi restituiscono un salto <em>nuovo</em> e lasciano i vecchi come sono, come <code>1 + 2</code> non cambia l'1. La riga <code>=&gt;</code> però si legge male. Due metodi decidono come appare un oggetto come testo: <code>to_s</code> della lezione {{nr:klassen}} per <code>puts</code> e <code>\"#{…}\"</code>, <code>inspect</code> per <code>p</code> e la riga <code>=&gt;</code>. Una classe puoi riaprirla quando vuoi e aggiungere metodi:</p>"
           },
           {
             "t": "c",
@@ -24619,7 +24981,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ora capovolgi il calcolo: <code>3 * Hop.new(2, 1)</code>. Per noi è la stessa cosa, ma per Ruby è <code>3.*(…)</code>, il metodo <code>*</code> del numero 3. E quello non sa niente di salti:</p>"
+            "html": "<p><code>Hop.new(2, 1) * 3</code> funziona. Ora gira il calcolo: <code>3 * Hop.new(2, 1)</code>. Cosa ti aspetti, lo stesso salto o un errore?</p>"
           },
           {
             "t": "c",
@@ -24628,7 +24990,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>TypeError: Hop can't be coerced into Integer</code>: il numero non sa che cosa fare con un salto. Un operatore appartiene sempre all'oggetto alla sua <em>sinistra</em>. (In un caso del genere Ruby chiede aiuto anche all'oggetto a destra, con un metodo chiamato <code>coerce</code>. È roba per più avanti; <code>hop * 3</code> funziona, in fondo.)</p><p>Prossima domanda: due salti con gli stessi numeri sono uguali? Di base, <code>==</code> controlla la stessa cosa di <code>equal?</code> della lezione {{nr:klassen}}: se si tratta dello <em>stesso oggetto</em>. Per un salto però contano i valori. Quindi <code>==</code> lo scrivi tu, e <code>!=</code> arriva gratis insieme:</p>"
+            "html": "<p>Un errore, un <code>TypeError</code>. Ruby legge la riga come <code>3.*(…)</code>, il <code>*</code> del numero 3, e quel metodo non sa convertire (in inglese “coerce”) un salto in un numero. Un operatore appartiene all'oggetto alla sua <em>sinistra</em>.</p><p>Due salti con gli stessi numeri sono uguali? Di base <code>==</code> chiede quello che chiede <code>equal?</code> della lezione {{nr:klassen}}: è <em>lo stesso oggetto</em>? Per i salti contano i valori, quindi <code>==</code> lo scrivi tu. <code>!=</code> arriva insieme:</p>"
           },
           {
             "t": "c",
@@ -24636,7 +24998,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'<code>other.is_a?(Hop)</code> all'inizio fa sì che un confronto con qualcosa di completamente diverso (<code>short == 5</code>) sia semplicemente falso invece di dare un errore. Quasi fatto! Solo che gli hash e <code>uniq</code> non chiedono affatto <code>==</code>. Un hash smista le sue chiavi in cassetti in base a un numero calcolato da <code>hash</code>, e dentro il cassetto confronta con <code>eql?</code>. Senza questi due metodi, ogni nuovo <code>Hop.new(1, 2)</code> sarebbe un estraneo per un hash. Quindi oggetti uguali hanno bisogno dello stesso numero: la cosa più semplice è prendere quello di <code>[x, y]</code>. E <code>alias eql? ==</code> dà a <code>==</code> il secondo nome <code>eql?</code>:</p>"
+            "html": "<p>Con <code>other.is_a?(Hop)</code>, <code>short == 5</code> dà <code>false</code> invece di un errore. Un hash e <code>uniq</code> però non chiedono <code>==</code>: chiedono un numero a <code>hash</code> e poi confrontano con <code>eql?</code>. Salti uguali hanno quindi bisogno dello stesso numero; usa quello di <code>[x, y]</code>. <code>alias eql? ==</code> dà a <code>==</code> il secondo nome <code>eql?</code>:</p>"
           },
           {
             "t": "c",
@@ -24644,7 +25006,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Resta il confronto con <code>&lt;</code> e <code>&gt;</code>. Lo conosci dalla lezione {{nr:module}}: <code>include Comparable</code> e un operatore astronave <code>&lt;=&gt;</code>, e di colpo ottieni <code>&lt;</code>, <code>&gt;</code>, <code>between?</code> e <code>clamp</code>, e <code>sort</code> e <code>max</code> possono mettere in ordine i salti. Quale salto va più lontano? Chunky conta le caselle sulla mappa: destra più su, senza segno, come fa <code>abs</code>:</p>"
+            "html": "<p>Ora l'hash trova il pollaio, e <code>uniq</code> tiene uno solo dei due salti uguali. Per <code>&lt;</code> e <code>&gt;</code> usa <code>include Comparable</code> e <code>&lt;=&gt;</code> come nella lezione {{nr:module}}. La distanza di un salto è la somma delle caselle a destra e delle caselle in su. <code>abs</code> toglie il segno meno: una casella a sinistra conta come una a destra. Quale dei tre salti sceglierà <code>max</code>?</p>"
           },
           {
             "t": "c",
@@ -24652,7 +25014,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Tra l'altro, a comandare resta il tuo <code>==</code>, anche se <code>Comparable</code> ne porta uno con sé: nella fila degli antenati, i metodi della classe stessa vengono prima di quelli del modulo. Per questo <code>Hop.new(2, 0) == Hop.new(0, 2)</code> resta falso, anche se i due vanno ugualmente lontano.</p><p>Infine le parentesi quadre: con <code>def [](i)</code> un salto risponde come un array, 0 per x e 1 per y:</p>"
+            "html": "<p>Il salto <code>-4|2</code>: 4 + 2 fa 6 caselle. Sull'uguaglianza decide ancora il tuo <code>==</code>, anche se <code>Comparable</code> ne porta uno: tra gli antenati la classe viene prima dei suoi moduli. Per questo <code>Hop.new(2, 0) == Hop.new(0, 2)</code> resta <code>false</code>.</p><p>Per finire, le parentesi quadre: con <code>def [](i)</code> un salto risponde come un array, 0 per x e 1 per y:</p>"
           },
           {
             "t": "c",
@@ -24660,17 +25022,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>hop[2]</code> è nil, come con un array, perché <code>[]</code> passa semplicemente la domanda a <code>[x, y]</code>. Una regola pratica: dai un operatore alla tua classe quando per i suoi oggetti è naturale come per i numeri, come sommare salti o confrontare importi di denaro. Fagli restituire un oggetto nuovo invece di cambiare quello vecchio. Chi scrive <code>==</code> scrive anche <code>eql?</code> e <code>hash</code>. E un buon <code>inspect</code> rende più facile ogni caccia ai bug.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Operatori come nomi di metodo</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatori</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Esercizio:</strong> Scrivi la classe <code>Money</code> per importi in franchi svizzeri. Conta in centesimi (centesimi di franco), perché i numeri decimali in un computer non sono del tutto esatti (lo <code>0.30000000000000004</code> della lezione {{nr:rechnen}}): <code>Money.new(450)</code> sono 4,50 franchi. Le servono <code>attr_reader :cents</code>, un <code>+</code> che restituisce un nuovo <code>Money</code>, un <code>to_s</code> che dà <code>\"4.50 CHF\"</code>, e un <code>==</code> che considera uguali due importi con gli stessi centesimi. Allora anche <code>sum</code> potrà sommare la tua spesa.</div>"
+            "html": "<p><code>hop[2]</code> è <code>nil</code>, come con un array, perché <code>[]</code> passa la domanda a <code>[x, y]</code>. Dai un operatore a una classe quando per i suoi oggetti è naturale come per i numeri, e fagli restituire un oggetto nuovo.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/methods_rdoc.html#label-Method+Names' target='_blank'>Operatori come nomi di metodo</a> · <a href='https://docs.ruby-lang.org/en/4.0/syntax/operators_rdoc.html' target='_blank'>Operatori</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-hash' target='_blank'>Object#hash</a> · <a href='https://docs.ruby-lang.org/en/4.0/Comparable.html' target='_blank'>Comparable</a></div><div class='task'><strong>Esercizio:</strong> scrivi una classe <code>Money</code> per importi in franchi svizzeri. Conta in centesimi, perché un computer conserva <code>0.1</code> solo in modo approssimato (nella lezione {{nr:brueche}}, sommare dieci volte <code>0.1</code> dava <code>0.9999999999999999</code>). <code>Money.new(450)</code> sono 4,50 franchi. La classe ha bisogno di <code>attr_reader :cents</code>, di un <code>+</code> che restituisce un nuovo <code>Money</code>, di un <code>to_s</code> che dà <code>4.50 CHF</code> e di un <code>==</code> che chiama uguali due importi con gli stessi centesimi. Allora <code>sum</code> potrà sommare la tua spesa.</div>"
           },
           {
             "t": "x",
             "code": "# class Money\n#   attr_reader :cents\n#   ...   # initialize(cents), +(other), to_s (\"4.50 CHF\"), ==(other)\n# end\n\n# shopping = [Money.new(450), Money.new(120), Money.new(230)]\n# puts shopping.sum(Money.new(0))",
             "hints": [
-              "Costruiscila come <code>Hop</code>: <code>+</code> crea un <code>Money.new</code> dai centesimi dei due importi, <code>==</code> confronta i centesimi (con <code>other.is_a?(Money)</code> all'inizio). Per <code>to_s</code> ti aiuta <code>format</code>: <code>format(\"%.2f CHF\", cents / 100.0)</code>."
+              "<code>Hop</code> è il tuo modello: <code>+</code> costruisce un nuovo <code>Money</code> dai centesimi dei due importi, e <code>==</code> confronta i centesimi. Per due cifre dopo il punto ti aiuta <code>format</code> con <code>%.2f</code>."
             ],
-            "check": "->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400) && code.match?(/^\\s*class Money\\b/)",
+            "check": "Money.is_a?(Class) && ->(m1, m2) { (m1 + m2).is_a?(Money) && (m1 + m2).to_s == \"5.70 CHF\" && m1.to_s == \"4.50 CHF\" && m1 + m2 == Money.new(570) && m1 != m2 && m1 == Money.new(450) }.(Money.new(450), Money.new(120)) && Money.new(5).to_s == \"0.05 CHF\" && \"#{Money.new(1000)}\" == \"10.00 CHF\" && [Money.new(100), Money.new(250), Money.new(50)].sum(Money.new(0)) == Money.new(400)",
             "hint": "<code>def initialize(cents)</code> → <code>@cents = cents</code>, <code>def +(other)</code> → <code>Money.new(cents + other.cents)</code>, <code>def to_s</code> → <code>format(\"%.2f CHF\", cents / 100.0)</code> e <code>def ==(other)</code> → <code>other.is_a?(Money) &amp;&amp; cents == other.cents</code>.",
-            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))"
+            "solution": "class Money\n  attr_reader :cents\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    Money.new(cents + other.cents)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", cents / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\nend\n\nshopping = [Money.new(450), Money.new(120), Money.new(230)]\nputs shopping.sum(Money.new(0))",
+            "feedback": [
+              {
+                "if": "(!(Money.new(450) + Money.new(120)).is_a?(Money) rescue false)",
+                "say": "<code>Money.new(450) + Money.new(120)</code> non restituisce un <code>Money</code>, solo il numero. Fai avvolgere la somma da <code>+</code> in un nuovo <code>Money</code>, come fa <code>Hop</code> con <code>Hop.new</code>."
+              },
+              {
+                "if": "(->(m) { m + Money.new(120); m.cents != 450 }.(Money.new(450)) rescue false)",
+                "say": "Il tuo <code>+</code> modifica l'importo a sinistra: dopo <code>a + b</code>, <code>a</code> ha altri centesimi. <code>1 + 2</code> non cambia l'1; fai restituire a <code>+</code> un nuovo <code>Money</code> e lascia i due importi come sono."
+              },
+              {
+                "if": "(Money.new(450) != Money.new(450) rescue false)",
+                "say": "Due <code>Money.new(450)</code> non sono ancora uguali: senza un tuo <code>==</code>, Ruby controlla se sono lo stesso oggetto. Scrivi un <code>==</code> che confronta i centesimi."
+              },
+              {
+                "if": "([Money.new(450).to_s, Money.new(5).to_s] != [\"4.50 CHF\", \"0.05 CHF\"] rescue false)",
+                "say": "<code>to_s</code> non dà ancora <code>4.50 CHF</code> per <code>Money.new(450)</code> e <code>0.05 CHF</code> per <code>Money.new(5)</code>. Servono due cifre dopo il punto e uno spazio prima di <code>CHF</code>: <code>format(\"%.2f CHF\", cents / 100.0)</code> fa tutte e due le cose."
+              }
+            ]
           },
           {
             "t": "h",
@@ -24681,7 +25061,7 @@ window.LESSONS_JSON = JSON.stringify({
             "bonus": true,
             "code": "# class VersionNumber\n#   include Comparable\n#   ...   # initialize(text), to_s, parts ([1, 10, 0]), <=>(other)\n# end\n\n# VersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")",
             "hints": [
-              "<code>text.split(\".\").map(&amp;:to_i)</code> trasforma <code>\"1.10.0\"</code> nell'array <code>[1, 10, 0]</code>. E gli array si confrontano con <code>&lt;=&gt;</code> elemento per elemento: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> è 1. Quindi il tuo <code>&lt;=&gt;</code> confronta semplicemente le parti delle due versioni."
+              "<code>text.split(\".\").map(&amp;:to_i)</code> trasforma <code>\"1.10.0\"</code> nell'array <code>[1, 10, 0]</code>. E gli array si confrontano con <code>&lt;=&gt;</code> elemento per elemento: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> è 1. Quindi il tuo <code>&lt;=&gt;</code> confronta le parti delle due versioni."
             ],
             "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def parts</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> e <code>def &lt;=&gt;(other)</code> → <code>parts &lt;=&gt; other.parts</code>.",
@@ -24697,7 +25077,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>IRB – Rubys Spielwiese</h2><p>Auf jedem Computer mit Ruby ist <strong>IRB</strong> schon dabei („Interactive RuBy“). Du startest es, indem du im Terminal <code>irb</code> tippst – dann fütterst du Ruby Zeile für Zeile, und wie in diesem Notizbuch zeigt IRB nach jeder Zeile den Wert mit <code>=&gt;</code>:</p><pre><code>$ irb\nirb(main):001:0&gt; 1 + 1\n=&gt; 2\nirb(main):002:0&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>Rubyisten haben IRB ständig offen: zum Ausprobieren, Rechnen und Nachschauen, was eine Methode wohl zurückgibt. Hier ist eine <strong>echte IRB-Sitzung</strong> für dich – tippe unten ins Terminal und drücke <kbd>Enter</kbd>:</p>"
+            "html": "<h2>IRB – Rubys Spielwiese</h2><p>Mit Ruby kommt <strong>IRB</strong>, kurz für „Interactive Ruby“. Du startest es, indem du im Terminal <code>irb</code> tippst. Dann gibst du Ruby eine Zeile nach der anderen, und wie dieses Notizbuch zeigt IRB den Wert jeder Zeile nach <code>=&gt;</code>:</p><pre><code>$ irb\nirb(main):001&gt; 1 + 1\n=&gt; 2\nirb(main):002&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>Unten läuft ein IRB direkt hier auf der Seite. Tippe <code>6 * 7</code> und drück <kbd>Enter</kbd>. Tippe dann <code>_ + 1</code>, mit einem Unterstrich. Was erwartest du: einen Fehler oder 43?</p>"
           },
           {
             "t": "c",
@@ -24705,17 +25085,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Drei Tricks, die jeder IRB-Profi kennt – probier sie oben aus:</p><ul><li><code>_</code> (Unterstrich) ist immer die <strong>letzte Antwort</strong>: erst <code>6 * 7</code>, dann <code>_ + 1</code>.</li><li>IRB versteht <strong>mehrzeilige Eingaben</strong>: Tippe <code>def verdoppeln(x)</code> – der Prompt bekommt ein <code>*</code> und wartet, bis du <code>x * 2</code> und <code>end</code> nachgeliefert hast.</li><li><code>exit</code> beendet IRB (auf deinem Rechner … hier bleibt der Fuchs stur).</li></ul><div class='offweb'><strong>Auf deinem Rechner</strong> kann IRB noch mehr. Ein paar Befehle zum Ausprobieren:<ul><li><code>help</code> zeigt alle Befehle.</li><li><code>ls \"Speck\"</code> listet, was ein Objekt kann: seine Methoden, nach Klassen geordnet.</li><li><code>show_doc String#center</code> zeigt die Dokumentation einer Methode – wie man Dokumentation liest, zeigt die nächste Lektion.</li><li><code>show_source</code> zeigt den Quellcode einer Methode, die in Ruby geschrieben ist.</li><li>Während du tippst, schlägt IRB passende Methoden vor; mit <kbd>Tab</kbd> übernimmst du einen Vorschlag.</li></ul></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://ruby.github.io/irb/' target='_blank'>Die Anleitung zu IRB</a></div><div class='task'><strong>Aufgabe:</strong> Benutze die Zelle unten wie eine IRB-Zeile: Verdreifache jede Zahl im Array <code>[4, 8, 15]</code> mit <code>map</code> – der Wert soll <code>[12, 24, 45]</code> sein. (Erst oben im Terminal ausprobieren!)</div>"
+            "html": "<p>43: In IRB steht im Unterstrich <code>_</code> immer die <strong>letzte Antwort</strong>. So rechnest du mit einem Ergebnis weiter, ohne es abzutippen. IRB nimmt auch <strong>Eingaben über mehrere Zeilen</strong>. Tippe <code>def verdoppeln(x)</code>: Der Prompt, der Text vor deiner Eingabe, endet jetzt auf <code>*</code> und wartet auf den Rest. Tippe <code>x * 2</code>, dann <code>end</code>, und probier <code>verdoppeln(21)</code>. Auf deinem Rechner beendet <code>exit</code> IRB; dieses hier bleibt offen.</p><div class='offweb'><strong>Auf deinem Rechner</strong> hat IRB eigene Befehle:<ul><li><code>help</code> listet sie alle auf.</li><li><code>ls \"Speck\"</code> listet die Methoden eines Objekts, nach Klassen geordnet.</li><li><code>show_doc String#center</code> zeigt die Dokumentation einer Methode – darum geht es in der nächsten Lektion.</li><li>Während du tippst, schlägt IRB Namen vor; mit <kbd>Tab</kbd> gehst du die Vorschläge durch.</li></ul></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://ruby.github.io/irb/' target='_blank'>Die Anleitung zu IRB</a></div><div class='task'><strong>Aufgabe:</strong> Schreib eine Methode <code>verdreifachen(zahl)</code>, die das Dreifache ihrer Zahl zurückgibt, über drei Zeilen wie <code>verdoppeln</code>. <code>verdreifachen(15)</code> soll dann <code>45</code> ergeben. Probier sie gern zuerst im IRB oben aus und schreib sie dann in die Zelle unten.</div>"
           },
           {
             "t": "x",
-            "code": "# [4, 8, 15].map { |x| ... }\n",
+            "code": "# def verdreifachen(zahl)\n#   ...\n# end\n\n# verdreifachen(15)",
             "hints": [
-              "Entferne das <code>#</code> und ersetz die drei Punkte im Block: <code>x</code> ist jeweils eine Zahl aus dem Array – was musst du damit rechnen, damit aus 4 eine 12 wird?"
+              "Fang an wie bei <code>verdoppeln</code>: <code>def</code>, der Name und der Parameter in Klammern. Die Zeile dazwischen rechnet den Wert aus, und <code>end</code> schliesst die Methode."
             ],
-            "check": "result == [12, 24, 45] && code.include?(\"map\")",
-            "hint": "Schreibe <code>[4, 8, 15].map { |x| x * 3 }</code> als letzte Zeile – <code>map</code> baut aus jedem Element ein neues Array.",
-            "solution": "[4, 8, 15].map { |x| x * 3 }"
+            "check": "->(t) { t.(15) == 45 && t.(4) == 12 && t.(-2) == -6 && t.(0) == 0 && t.(0.5) == 1.5 }.(method(:verdreifachen))",
+            "hint": "Die mittlere Zeile ist <code>zahl * 3</code>, ohne <code>puts</code>: Eine Methode gibt den Wert ihrer letzten Zeile zurück.",
+            "solution": "def verdreifachen(zahl)\n  zahl * 3\nend\n\nverdreifachen(15)",
+            "feedback": [
+              {
+                "if": "(method(:verdreifachen).arity == 0 rescue false)",
+                "say": "<code>verdreifachen</code> nimmt noch keine Zahl entgegen. Gib ihr einen Parameter in Klammern, wie <code>verdoppeln(x)</code> einen hat: <code>def verdreifachen(zahl)</code>."
+              },
+              {
+                "if": "(verdreifachen(4).nil? rescue false) && code.include?(\"puts\")",
+                "say": "<code>verdreifachen(4)</code> ergibt <code>nil</code>: <code>puts</code> zeigt die Zahl, aber danach gibt die Methode <code>nil</code> zurück. Lass <code>puts</code> weg: Eine Methode gibt den Wert ihrer letzten Zeile zurück."
+              },
+              {
+                "if": "(verdreifachen(4) == 8 rescue false)",
+                "say": "<code>verdreifachen(4)</code> ergibt 8, das Doppelte, wie bei <code>verdoppeln</code>. Nimm die Zahl mal 3."
+              },
+              {
+                "if": "(verdreifachen(4) == 45 rescue false)",
+                "say": "<code>verdreifachen(4)</code> ergibt auch 45: Die Methode gibt immer dieselbe Zahl zurück. Rechne mit <code>zahl</code>, der Zahl, die hereinkommt."
+              }
+            ]
           }
         ]
       },
@@ -24725,7 +25123,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>IRB – Ruby's playground</h2><p>Every computer with Ruby already ships with <strong>IRB</strong> (“Interactive RuBy”). You start it by typing <code>irb</code> into a terminal – then you feed Ruby one line at a time, and just like this notebook IRB shows each line's value with <code>=&gt;</code>:</p><pre><code>$ irb\nirb(main):001:0&gt; 1 + 1\n=&gt; 2\nirb(main):002:0&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>Rubyists keep IRB open all the time: for experiments, quick math, and checking what a method returns. Here is a <strong>real IRB session</strong> for you – type into the terminal below and press <kbd>Enter</kbd>:</p>"
+            "html": "<h2>IRB – Ruby's playground</h2><p>Ruby comes with <strong>IRB</strong>, short for “Interactive Ruby”. You start it by typing <code>irb</code> in a terminal. Then you type Ruby one line at a time, and like this notebook, IRB shows each line's value after <code>=&gt;</code>:</p><pre><code>$ irb\nirb(main):001&gt; 1 + 1\n=&gt; 2\nirb(main):002&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>Below, an IRB runs right here on the page. Type <code>6 * 7</code> and press <kbd>Enter</kbd>. Then type <code>_ + 1</code>, with an underscore. What do you expect: an error, or 43?</p>"
           },
           {
             "t": "c",
@@ -24733,17 +25131,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Three tricks every IRB pro knows – try them above:</p><ul><li><code>_</code> (underscore) is always the <strong>last answer</strong>: first <code>6 * 7</code>, then <code>_ + 1</code>.</li><li>IRB understands <strong>multi-line input</strong>: type <code>def double(x)</code> – the prompt gets a <code>*</code> and waits until you deliver <code>x * 2</code> and <code>end</code>.</li><li><code>exit</code> quits IRB (on your machine … here the fox refuses to leave).</li></ul><div class='offweb'><strong>On your machine</strong> IRB can do even more. A few commands to try:<ul><li><code>help</code> lists all commands.</li><li><code>ls \"bacon\"</code> lists what an object can do: its methods, sorted by class.</li><li><code>show_doc String#center</code> shows a method's documentation – how to read documentation is the topic of the next lesson.</li><li><code>show_source</code> shows the source code of a method written in Ruby.</li><li>While you type, IRB suggests matching methods; <kbd>Tab</kbd> accepts a suggestion.</li></ul></div><div class='docs'><strong>Look it up:</strong> <a href='https://ruby.github.io/irb/' target='_blank'>The IRB guide</a></div><div class='task'><strong>Task:</strong> Use the cell below like an IRB line: triple every number in the array <code>[4, 8, 15]</code> using <code>map</code> – the value should be <code>[12, 24, 45]</code>. (Experiment in the terminal above first!)</div>"
+            "html": "<p>43: in IRB the underscore <code>_</code> holds the <strong>last answer</strong>, so you can go on with a result without typing it again. IRB also takes <strong>input over several lines</strong>. Type <code>def double(x)</code>: the prompt, the text in front of your input, now ends in <code>*</code> and waits for the rest. Type <code>x * 2</code>, then <code>end</code>, and try <code>double(21)</code>. On your computer <code>exit</code> quits IRB; this one stays open.</p><div class='offweb'><strong>On your computer</strong> IRB has commands of its own:<ul><li><code>help</code> lists them all.</li><li><code>ls \"bacon\"</code> lists an object's methods, grouped by class.</li><li><code>show_doc String#center</code> shows a method's documentation, the topic of the next lesson.</li><li>While you type, IRB suggests names; <kbd>Tab</kbd> steps through the suggestions.</li></ul></div><div class='docs'><strong>Look it up:</strong> <a href='https://ruby.github.io/irb/' target='_blank'>The IRB guide</a></div><div class='task'><strong>Task:</strong> Write a method <code>triple(n)</code> that returns three times its number, over three lines like <code>double</code>. <code>triple(15)</code> should then give <code>45</code>. Try it in the IRB above first if you like, then write it in the cell below.</div>"
           },
           {
             "t": "x",
-            "code": "# [4, 8, 15].map { |x| ... }\n",
+            "code": "# def triple(n)\n#   ...\n# end\n\n# triple(15)",
             "hints": [
-              "Remove the <code>#</code> and replace the dots inside the block: <code>x</code> is one number from the array at a time – what do you do to it so 4 becomes 12?"
+              "Start as with <code>double</code>: <code>def</code>, the name and the parameter in parentheses. The line in between works out the value, and <code>end</code> closes the method."
             ],
-            "check": "result == [12, 24, 45] && code.include?(\"map\")",
-            "hint": "Write <code>[4, 8, 15].map { |x| x * 3 }</code> as the last line – <code>map</code> builds a new array from every element.",
-            "solution": "[4, 8, 15].map { |x| x * 3 }"
+            "check": "->(t) { t.(15) == 45 && t.(4) == 12 && t.(-2) == -6 && t.(0) == 0 && t.(0.5) == 1.5 }.(method(:triple))",
+            "hint": "The middle line is <code>n * 3</code>, without <code>puts</code>: a method returns the value of its last line.",
+            "solution": "def triple(n)\n  n * 3\nend\n\ntriple(15)",
+            "feedback": [
+              {
+                "if": "(method(:triple).arity == 0 rescue false)",
+                "say": "<code>triple</code> takes no number yet. Give it a parameter in parentheses, as <code>double(x)</code> has one: <code>def triple(n)</code>."
+              },
+              {
+                "if": "(triple(4).nil? rescue false) && code.include?(\"puts\")",
+                "say": "<code>triple(4)</code> gives <code>nil</code>: <code>puts</code> shows the number, but then the method hands back <code>nil</code>. Leave <code>puts</code> out: a method returns the value of its last line."
+              },
+              {
+                "if": "(triple(4) == 8 rescue false)",
+                "say": "<code>triple(4)</code> gives 8, twice the number, as <code>double</code> does. Multiply by 3."
+              },
+              {
+                "if": "(triple(4) == 45 rescue false)",
+                "say": "<code>triple(4)</code> gives 45 too: the method always returns the same number. Work with <code>n</code>, the number that comes in."
+              }
+            ]
           }
         ]
       },
@@ -24753,7 +25169,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>IRB：Rubyの遊び場</h2><p>Rubyが入っているコンピューターには、<strong>IRB</strong>（「Interactive RuBy」）が最初からついてきます。ターミナルで<code>irb</code>と入力すると起動し、あとはRubyに1行ずつ入力していくだけです。このノートブックと同じように、IRBも各行の値を<code>=&gt;</code>のあとに表示します：</p><pre><code>$ irb\nirb(main):001:0&gt; 1 + 1\n=&gt; 2\nirb(main):002:0&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>RubyistはいつもIRBを開きっぱなしにしていて、ちょっとした実験や計算、メソッドが何を返すかの確認に使います。ここに<strong>本物のIRBセッション</strong>を用意しました。下のターミナルに入力して、<kbd>Enter</kbd>を押してみましょう：</p>"
+            "html": "<h2>IRB：Rubyの遊び場</h2><p>Rubyには<strong>IRB</strong>（「Interactive Ruby」の略）がついてきます。ターミナルで<code>irb</code>と入力すると起動し、Rubyを1行ずつ入力できます。このノートブックと同じように、IRBも各行の値を<code>=&gt;</code>のあとに表示します：</p><pre><code>$ irb\nirb(main):001&gt; 1 + 1\n=&gt; 2\nirb(main):002&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>下では、このページの上でIRBが動いています。<code>6 * 7</code>と入力して<kbd>Enter</kbd>を押してください。次に、アンダースコアを使って<code>_ + 1</code>と入力します。エラーになるでしょうか、それとも43でしょうか？</p>"
           },
           {
             "t": "c",
@@ -24761,17 +25177,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>IRBの達人ならだれでも知っている3つの技です。上で試してみましょう：</p><ul><li><code>_</code>（アンダースコア）には、いつも<strong>直前の答え</strong>が入っています。まず<code>6 * 7</code>、次に<code>_ + 1</code>と入力してみてください。</li><li>IRBは<strong>複数行の入力</strong>も理解します。<code>def double(x)</code>と入力すると、プロンプトに<code>*</code>がついて、<code>x * 2</code>と<code>end</code>が入力されるまで待ってくれます。</li><li><code>exit</code>でIRBを終了します（自分のコンピューターでは、の話です……ここではキツネが帰ろうとしません）。</li></ul><div class='offweb'><strong>自分のコンピューターでは</strong>、IRBはもっといろいろなことができます。試してみたいコマンドをいくつか紹介します：<ul><li><code>help</code>は、すべてのコマンドを表示します。</li><li><code>ls \"bacon\"</code>は、そのオブジェクトにできること、つまりメソッドを、クラスごとに分けて一覧にします。</li><li><code>show_doc String#center</code>は、メソッドのドキュメントを表示します。ドキュメントの読み方は、次のレッスンのテーマです。</li><li><code>show_source</code>は、Rubyで書かれたメソッドのソースコードを表示します。</li><li>入力している最中にも、IRBは合いそうなメソッドを提案してくれます。<kbd>Tab</kbd>を押すと、その候補を使えます。</li></ul></div><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/library/irb.html' target='_blank'>irbライブラリ</a>・<a href='https://ruby.github.io/irb/' target='_blank'>IRBのガイド（英語）</a></div><div class='task'><strong>課題：</strong>下のセルをIRBの1行のように使ってみましょう。<code>map</code>を使って、配列<code>[4, 8, 15]</code>のすべての数を3倍にしてください。値が<code>[12, 24, 45]</code>になれば正解です。（まずは上のターミナルで試してみましょう！）</div>"
+            "html": "<p>答えは43です。IRBでは、アンダースコア<code>_</code>にいつも<strong>直前の答え</strong>が入っています。結果を打ち直さなくても、そのまま計算を続けられます。IRBは<strong>複数行の入力</strong>も受けつけます。<code>def double(x)</code>と入力すると、プロンプト（入力の前に出る文字）の最後が<code>*</code>に変わり、続きを待ちます。<code>x * 2</code>、<code>end</code>と入力してから、<code>double(21)</code>を試してみましょう。自分のコンピューターでは<code>exit</code>でIRBが終わりますが、ここのIRBは開いたままです。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、IRB専用のコマンドも使えます：<ul><li><code>help</code>は、コマンドの一覧を表示します。</li><li><code>ls \"bacon\"</code>は、オブジェクトのメソッドをクラスごとに分けて一覧にします。</li><li><code>show_doc String#center</code>は、メソッドのドキュメントを表示します。ドキュメントの読み方は次のレッスンで学びます。</li><li>入力の途中で、IRBが名前の候補を出してくれます。<kbd>Tab</kbd>で候補を順に選べます。</li></ul></div><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/library/irb.html' target='_blank'>irbライブラリ</a>・<a href='https://ruby.github.io/irb/' target='_blank'>IRBのガイド（英語）</a></div><div class='task'><strong>課題：</strong>数を3倍にして返すメソッド<code>triple(n)</code>を、<code>double</code>と同じように3行で書いてください。<code>triple(15)</code>が<code>45</code>になれば正解です。先に上のIRBで試してから、下のセルに書いてもかまいません。</div>"
           },
           {
             "t": "x",
-            "code": "# [4, 8, 15].map { |x| ... }\n",
+            "code": "# def triple(n)\n#   ...\n# end\n\n# triple(15)",
             "hints": [
-              "<code>#</code>を消して、ブロックの中の点々を書きかえてみて。<code>x</code>には配列の数が1つずつ入るから、4が12になる計算を考えてみよう。"
+              "<code>double</code>と同じように始めよう。<code>def</code>、名前、かっこに入れた引数。あいだの行で値を計算して、<code>end</code>でメソッドを閉じるよ。"
             ],
-            "check": "result == [12, 24, 45] && code.include?(\"map\")",
-            "hint": "最後の行に<code>[4, 8, 15].map { |x| x * 3 }</code>って書いてみて。<code>map</code>は、それぞれの要素から新しい配列を作ってくれるよ。",
-            "solution": "[4, 8, 15].map { |x| x * 3 }"
+            "check": "->(t) { t.(15) == 45 && t.(4) == 12 && t.(-2) == -6 && t.(0) == 0 && t.(0.5) == 1.5 }.(method(:triple))",
+            "hint": "まんなかの行は<code>n * 3</code>だよ。<code>puts</code>はいらない。メソッドは最後の行の値を返すからね。",
+            "solution": "def triple(n)\n  n * 3\nend\n\ntriple(15)",
+            "feedback": [
+              {
+                "if": "(method(:triple).arity == 0 rescue false)",
+                "say": "<code>triple</code>はまだ数を受け取れないよ。<code>double(x)</code>みたいに、かっこに引数を入れよう：<code>def triple(n)</code>。"
+              },
+              {
+                "if": "(triple(4).nil? rescue false) && code.include?(\"puts\")",
+                "say": "<code>triple(4)</code>が<code>nil</code>になってるよ。<code>puts</code>は数を表示するけど、そのあとメソッドが返すのは<code>nil</code>なんだ。<code>puts</code>を外そう。メソッドは最後の行の値を返すからね。"
+              },
+              {
+                "if": "(triple(4) == 8 rescue false)",
+                "say": "<code>triple(4)</code>が8、つまり2倍になってるよ。<code>double</code>と同じだね。3をかけよう。"
+              },
+              {
+                "if": "(triple(4) == 45 rescue false)",
+                "say": "<code>triple(4)</code>も45になるよ。メソッドがいつも同じ数を返してるんだ。渡された数<code>n</code>で計算しよう。"
+              }
+            ]
           }
         ]
       },
@@ -24781,7 +25215,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>IRB : le terrain de jeu de Ruby</h2><p>Tout ordinateur équipé de Ruby est déjà livré avec <strong>IRB</strong> (« Interactive RuBy »). Vous le lancez en tapant <code>irb</code> dans un terminal ; vous donnez ensuite à Ruby une ligne à la fois, et tout comme ce notebook, IRB affiche la valeur de chaque ligne avec <code>=&gt;</code> :</p><pre><code>$ irb\nirb(main):001:0&gt; 1 + 1\n=&gt; 2\nirb(main):002:0&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>Les Rubyistes gardent IRB ouvert en permanence : pour des expériences, des calculs rapides, et pour vérifier ce que renvoie une méthode. Voici pour vous une <strong>vraie session IRB</strong> : tapez dans le terminal ci-dessous et appuyez sur <kbd>Entrée</kbd> :</p>"
+            "html": "<h2>IRB : le terrain de jeu de Ruby</h2><p>Ruby est livré avec <strong>IRB</strong>, pour « Interactive Ruby ». Vous le lancez en tapant <code>irb</code> dans un terminal. Vous écrivez ensuite du Ruby ligne par ligne et, comme ce notebook, IRB affiche la valeur de chaque ligne après <code>=&gt;</code> :</p><pre><code>$ irb\nirb(main):001&gt; 1 + 1\n=&gt; 2\nirb(main):002&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>Ci-dessous, un IRB tourne ici même, dans la page. Tapez <code>6 * 7</code> et appuyez sur <kbd>Entrée</kbd>. Tapez ensuite <code>_ + 1</code>, avec un tiret bas. À quoi vous attendez-vous : une erreur, ou 43 ?</p>"
           },
           {
             "t": "c",
@@ -24789,17 +25223,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Trois astuces que tout pro d'IRB connaît ; essayez-les ci-dessus :</p><ul><li><code>_</code> (le tiret bas) est toujours la <strong>dernière réponse</strong> : d'abord <code>6 * 7</code>, puis <code>_ + 1</code>.</li><li>IRB comprend les <strong>saisies sur plusieurs lignes</strong> : tapez <code>def double(x)</code> ; l'invite affiche un <code>*</code> et attend que vous fournissiez <code>x * 2</code> et <code>end</code>.</li><li><code>exit</code> quitte IRB (sur votre ordinateur… ici, le renard refuse de partir).</li></ul><div class='offweb'><strong>Sur votre ordinateur</strong>, IRB en fait encore plus. Quelques commandes à essayer :<ul><li><code>help</code> liste toutes les commandes.</li><li><code>ls \"bacon\"</code> liste ce qu'un objet sait faire : ses méthodes, triées par classe.</li><li><code>show_doc String#center</code> affiche la documentation d'une méthode ; comment lire la documentation, c'est le sujet de la leçon suivante.</li><li><code>show_source</code> affiche le code source d'une méthode écrite en Ruby.</li><li>Pendant que vous tapez, IRB propose des méthodes correspondantes ; <kbd>Tab</kbd> accepte une suggestion.</li></ul></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://ruby.github.io/irb/' target='_blank'>Le guide d'IRB</a></div><div class='task'><strong>Exercice :</strong> Utilisez la cellule ci-dessous comme une ligne d'IRB : triplez chaque nombre de l'array <code>[4, 8, 15]</code> avec <code>map</code> ; la valeur doit être <code>[12, 24, 45]</code>. (Expérimentez d'abord dans le terminal ci-dessus !)</div>"
+            "html": "<p>43 : dans IRB, le tiret bas <code>_</code> contient toujours la <strong>dernière réponse</strong>. Vous pouvez ainsi continuer avec un résultat sans le recopier. IRB accepte aussi une <strong>saisie sur plusieurs lignes</strong>. Tapez <code>def double(x)</code> : l'invite, le texte devant votre saisie, se termine maintenant par <code>*</code> et attend la suite. Tapez <code>x * 2</code>, puis <code>end</code>, et essayez <code>double(21)</code>. Sur votre ordinateur, <code>exit</code> quitte IRB ; celui-ci reste ouvert.</p><div class='offweb'><strong>Sur votre ordinateur</strong>, IRB a ses propres commandes :<ul><li><code>help</code> les liste toutes.</li><li><code>ls \"bacon\"</code> liste les méthodes d'un objet, regroupées par classe.</li><li><code>show_doc String#center</code> affiche la documentation d'une méthode, le sujet de la leçon suivante.</li><li>Pendant que vous tapez, IRB propose des noms ; <kbd>Tab</kbd> passe d'une proposition à l'autre.</li></ul></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://ruby.github.io/irb/' target='_blank'>Le guide d'IRB</a></div><div class='task'><strong>Exercice :</strong> Écrivez une méthode <code>triple(n)</code> qui renvoie le triple de son nombre, sur trois lignes comme <code>double</code>. <code>triple(15)</code> doit alors donner <code>45</code>. Essayez-la d'abord dans l'IRB ci-dessus si vous voulez, puis écrivez-la dans la cellule ci-dessous.</div>"
           },
           {
             "t": "x",
-            "code": "# [4, 8, 15].map { |x| ... }\n",
+            "code": "# def triple(n)\n#   ...\n# end\n\n# triple(15)",
             "hints": [
-              "Supprimez le <code>#</code> et remplacez les points dans le bloc : <code>x</code> est à chaque fois un nombre de l'array ; que lui faites-vous pour que 4 devienne 12 ?"
+              "Commencez comme pour <code>double</code> : <code>def</code>, le nom et le paramètre entre parenthèses. La ligne du milieu calcule la valeur, et <code>end</code> ferme la méthode."
             ],
-            "check": "result == [12, 24, 45] && code.include?(\"map\")",
-            "hint": "Écrivez <code>[4, 8, 15].map { |x| x * 3 }</code> en dernière ligne : <code>map</code> construit un nouvel array à partir de chaque élément.",
-            "solution": "[4, 8, 15].map { |x| x * 3 }"
+            "check": "->(t) { t.(15) == 45 && t.(4) == 12 && t.(-2) == -6 && t.(0) == 0 && t.(0.5) == 1.5 }.(method(:triple))",
+            "hint": "La ligne du milieu est <code>n * 3</code>, sans <code>puts</code> : une méthode renvoie la valeur de sa dernière ligne.",
+            "solution": "def triple(n)\n  n * 3\nend\n\ntriple(15)",
+            "feedback": [
+              {
+                "if": "(method(:triple).arity == 0 rescue false)",
+                "say": "<code>triple</code> ne reçoit encore aucun nombre. Donnez-lui un paramètre entre parenthèses, comme <code>double(x)</code> en a un : <code>def triple(n)</code>."
+              },
+              {
+                "if": "(triple(4).nil? rescue false) && code.include?(\"puts\")",
+                "say": "<code>triple(4)</code> donne <code>nil</code> : <code>puts</code> affiche le nombre, mais la méthode renvoie ensuite <code>nil</code>. Enlevez <code>puts</code> : une méthode renvoie la valeur de sa dernière ligne."
+              },
+              {
+                "if": "(triple(4) == 8 rescue false)",
+                "say": "<code>triple(4)</code> donne 8, le double du nombre, comme <code>double</code>. Multipliez par 3."
+              },
+              {
+                "if": "(triple(4) == 45 rescue false)",
+                "say": "<code>triple(4)</code> donne aussi 45 : la méthode renvoie toujours le même nombre. Calculez avec <code>n</code>, le nombre reçu."
+              }
+            ]
           }
         ]
       },
@@ -24809,7 +25261,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>IRB – il parco giochi di Ruby</h2><p>Ogni computer con Ruby ha già incluso <strong>IRB</strong> (“Interactive RuBy”). Lo avvii scrivendo <code>irb</code> in un terminale: poi dai a Ruby una riga alla volta e, proprio come questo notebook, IRB mostra il valore di ogni riga con <code>=&gt;</code>:</p><pre><code>$ irb\nirb(main):001:0&gt; 1 + 1\n=&gt; 2\nirb(main):002:0&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>I rubyisti tengono IRB sempre aperto: per esperimenti, calcoli veloci e per controllare che cosa restituisce un metodo. Eccoti una <strong>vera sessione IRB</strong>: scrivi nel terminale qui sotto e premi <kbd>Enter</kbd>:</p>"
+            "html": "<h2>IRB – il parco giochi di Ruby</h2><p>Insieme a Ruby arriva <strong>IRB</strong>, abbreviazione di “Interactive Ruby”. Lo avvii scrivendo <code>irb</code> in un terminale. Poi scrivi Ruby una riga alla volta e, come questo notebook, IRB mostra il valore di ogni riga dopo <code>=&gt;</code>:</p><pre><code>$ irb\nirb(main):001&gt; 1 + 1\n=&gt; 2\nirb(main):002&gt; \"Chunky \" + \"Bacon!\"\n=&gt; \"Chunky Bacon!\"</code></pre><p>Qui sotto un IRB gira direttamente nella pagina. Scrivi <code>6 * 7</code> e premi <kbd>Invio</kbd>. Poi scrivi <code>_ + 1</code>, con il trattino basso. Che cosa ti aspetti: un errore o 43?</p>"
           },
           {
             "t": "c",
@@ -24817,17 +25269,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Tre trucchi che ogni esperto di IRB conosce; provali qui sopra:</p><ul><li><code>_</code> (trattino basso) è sempre l'<strong>ultima risposta</strong>: prima <code>6 * 7</code>, poi <code>_ + 1</code>.</li><li>IRB capisce l'<strong>input su più righe</strong>: scrivi <code>def double(x)</code>; il prompt riceve un <code>*</code> e aspetta finché non gli dai <code>x * 2</code> ed <code>end</code>.</li><li><code>exit</code> chiude IRB (sul tuo computer … qui la volpe si rifiuta di andarsene).</li></ul><div class='offweb'><strong>Sul tuo computer</strong> IRB sa fare ancora di più. Alcuni comandi da provare:<ul><li><code>help</code> elenca tutti i comandi.</li><li><code>ls \"bacon\"</code> elenca ciò che un oggetto sa fare: i suoi metodi, ordinati per classe.</li><li><code>show_doc String#center</code> mostra la documentazione di un metodo; come leggere la documentazione è l'argomento della prossima lezione.</li><li><code>show_source</code> mostra il codice sorgente di un metodo scritto in Ruby.</li><li>Mentre scrivi, IRB suggerisce i metodi adatti; <kbd>Tab</kbd> accetta un suggerimento.</li></ul></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://ruby.github.io/irb/' target='_blank'>La guida di IRB</a></div><div class='task'><strong>Esercizio:</strong> usa la cella qui sotto come una riga di IRB: triplica ogni numero dell'array <code>[4, 8, 15]</code> usando <code>map</code>; il valore deve essere <code>[12, 24, 45]</code>. (Sperimenta prima nel terminale qui sopra!)</div>"
+            "html": "<p>43: in IRB il trattino basso <code>_</code> contiene sempre l'<strong>ultima risposta</strong>, così puoi continuare con un risultato senza riscriverlo. IRB accetta anche un <strong>input su più righe</strong>. Scrivi <code>def double(x)</code>: il prompt, il testo davanti a ciò che scrivi, ora finisce con <code>*</code> e aspetta il resto. Scrivi <code>x * 2</code>, poi <code>end</code>, e prova <code>double(21)</code>. Sul tuo computer <code>exit</code> chiude IRB; questo resta aperto.</p><div class='offweb'><strong>Sul tuo computer</strong> IRB ha comandi tutti suoi:<ul><li><code>help</code> li elenca tutti.</li><li><code>ls \"bacon\"</code> elenca i metodi di un oggetto, raggruppati per classe.</li><li><code>show_doc String#center</code> mostra la documentazione di un metodo: è l'argomento della prossima lezione.</li><li>Mentre scrivi, IRB suggerisce dei nomi; con <kbd>Tab</kbd> passi da un suggerimento all'altro.</li></ul></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://ruby.github.io/irb/' target='_blank'>La guida di IRB</a></div><div class='task'><strong>Esercizio:</strong> scrivi un metodo <code>triple(n)</code> che restituisce il triplo del suo numero, su tre righe come <code>double</code>. <code>triple(15)</code> deve poi dare <code>45</code>. Se vuoi, provalo prima nell'IRB qui sopra, poi scrivilo nella cella qui sotto.</div>"
           },
           {
             "t": "x",
-            "code": "# [4, 8, 15].map { |x| ... }\n",
+            "code": "# def triple(n)\n#   ...\n# end\n\n# triple(15)",
             "hints": [
-              "Togli il <code>#</code> e sostituisci i puntini dentro il blocco: <code>x</code> è di volta in volta un numero dell'array; che cosa gli fai perché 4 diventi 12?"
+              "Comincia come per <code>double</code>: <code>def</code>, il nome e il parametro tra parentesi. La riga in mezzo calcola il valore, e <code>end</code> chiude il metodo."
             ],
-            "check": "result == [12, 24, 45] && code.include?(\"map\")",
-            "hint": "Scrivi <code>[4, 8, 15].map { |x| x * 3 }</code> come ultima riga: <code>map</code> costruisce un nuovo array a partire da ogni elemento.",
-            "solution": "[4, 8, 15].map { |x| x * 3 }"
+            "check": "->(t) { t.(15) == 45 && t.(4) == 12 && t.(-2) == -6 && t.(0) == 0 && t.(0.5) == 1.5 }.(method(:triple))",
+            "hint": "La riga in mezzo è <code>n * 3</code>, senza <code>puts</code>: un metodo restituisce il valore della sua ultima riga.",
+            "solution": "def triple(n)\n  n * 3\nend\n\ntriple(15)",
+            "feedback": [
+              {
+                "if": "(method(:triple).arity == 0 rescue false)",
+                "say": "<code>triple</code> non riceve ancora nessun numero. Dagli un parametro tra parentesi, come ne ha uno <code>double(x)</code>: <code>def triple(n)</code>."
+              },
+              {
+                "if": "(triple(4).nil? rescue false) && code.include?(\"puts\")",
+                "say": "<code>triple(4)</code> dà <code>nil</code>: <code>puts</code> mostra il numero, ma poi il metodo restituisce <code>nil</code>. Togli <code>puts</code>: un metodo restituisce il valore della sua ultima riga."
+              },
+              {
+                "if": "(triple(4) == 8 rescue false)",
+                "say": "<code>triple(4)</code> dà 8, il doppio del numero, come fa <code>double</code>. Moltiplica per 3."
+              },
+              {
+                "if": "(triple(4) == 45 rescue false)",
+                "say": "<code>triple(4)</code> dà anche 45: il metodo restituisce sempre lo stesso numero. Calcola con <code>n</code>, il numero che riceve."
+              }
+            ]
           }
         ]
       }
@@ -24839,7 +25309,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Die Ruby-Dokumentation lesen</h2><p>Niemand kennt alle Methoden auswendig – auch Matz nicht. Profis unterscheidet nicht, wie viel sie im Kopf haben, sondern wie schnell sie <strong>nachschlagen</strong>. Die offizielle Dokumentation zu Ruby steht auf <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a>: für jede Klasse eine Seite mit allen Methoden, mit Erklärungen und vielen Beispielen. Sie ist auf Englisch – aber die Beispiele verstehst du auch so. (Auf Japanisch gibt es zusätzlich das Referenzhandbuch <a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>„Rurima“</a>.)</p><p>Wie viele Methoden hat ein String eigentlich? Frag Ruby selbst:</p>"
+            "html": "<h2>Die Ruby-Dokumentation lesen</h2><p>Die offizielle <strong>Dokumentation</strong> zu Ruby steht auf <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a>: für jede Klasse eine Seite mit allen Methoden, Erklärungen und Beispielen. Sie ist auf Englisch, die Beispiele verstehst du aber auch so. Zuerst eine Schätzfrage: Wie viele Methoden hat ein String? Leg dich fest, bevor du die Zelle ausführst: 20, 200 oder 2000?</p>"
           },
           {
             "t": "c",
@@ -24847,7 +25317,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Rund 200 – viel zu viele zum Auswendiglernen. Aber du kannst gezielt suchen: <code>grep</code> filtert die Liste nach einem Muster (mehr zu solchen Mustern in Lektion {{nr:tl-parsing}}). Welche Methoden haben etwas mit Gross- und Kleinschreibung zu tun, auf Englisch <em>case</em>?</p>"
+            "html": "<p>Hier auf der Seite rund 200, viel zu viele zum Auswendiglernen. Das musst du auch nicht: <code>grep</code> behält die Namen, die zu einem Muster passen, und <code>/case/</code> passt auf jeden Namen, in dem „case“ vorkommt (ein Muster wie in Lektion {{nr:regex}}). Welche Methoden haben mit Gross- und Kleinschreibung zu tun, auf Englisch <em>case</em>?</p>"
           },
           {
             "t": "c",
@@ -24855,7 +25325,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jetzt weisst du, wonach du suchen musst. Auf der Doku-Seite von <code>String</code> sieht zum Beispiel der Eintrag zu <code>center</code> so aus (gekürzt):</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\nIf integer argument size is greater than the size (in characters)\nof self, returns a new string of length size that is a copy of self,\ncentered and padded on one or both ends with pad_string:\n\n  'hello'.center(6)          # =&gt; \"hello \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>Die erste Zeile ist die wichtigste. <code>center</code> ist der Name, in den Klammern stehen die Argumente: <code>size</code> musst du angeben. <code>pad_string = ' '</code> hat einen Standardwert, ein Leerzeichen, und darf darum fehlen. Der Pfeil <code>→</code> sagt, was zurückkommt: ein neuer String. Darunter stehen die Erklärung und Beispiele – mit <code># =&gt;</code> zeigt die Doku, was herauskommt, genau wie das Notizbuch. Probier es aus:</p>"
+            "html": "<p>Was eine Methode tut, verrät ihr Name nur halb; ihr Eintrag in der Doku sagt es genau. Auf der Seite von <code>String</code> beginnt der Eintrag zu <code>center</code> so (gekürzt):</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\n  'hello'.center(10)         # =&gt; \"  hello   \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>Lies zuerst die erste Zeile. Nach dem Namen stehen in Klammern die Argumente: <code>size</code> musst du angeben; <code>pad_string = ' '</code> hat einen Standardwert, ein Leerzeichen, und darf darum fehlen. Nach dem Pfeil <code>→</code> steht, was zurückkommt: ein neuer String. In den Beispielen zeigt <code># =&gt;</code> das Ergebnis, wie <code>=&gt;</code> hier im Notizbuch. Was ergibt <code>\"Speck\".center(3)</code>? Der letzte Satz des Eintrags verrät es:</p>"
           },
           {
             "t": "c",
@@ -24863,7 +25333,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Auch die Zeichen in den Namen verraten etwas. <code>String#center</code> mit Raute ist eine <strong>Instanzmethode</strong>: Du rufst sie auf einem String auf, <code>\"Speck\".center(15)</code>. <code>File.read</code> mit Punkt (manchmal <code>File::read</code> geschrieben) ist eine <strong>Klassenmethode</strong>: Du rufst sie auf der Klasse selbst auf. Und <code>Math::PI</code> ist eine Konstante.</p><p>Lies immer auch, was eine Methode <em>zurückgibt</em> – dort stecken die Überraschungen. Der Eintrag zu <code>upcase!</code> lautet <code>upcase!(mapping) → self or nil</code> und erklärt: „Returns self if any changes are made, nil otherwise.“ Also <code>nil</code>, wenn sich nichts ändert:</p>"
+            "html": "<p><code>\"Speck\"</code>, unverändert: 3 ist weniger als die Länge des Worts, also wird nichts aufgefüllt. Die Doku schreibt <code>String#center</code> mit Raute: eine <strong>Instanzmethode</strong>, die du auf einem String aufrufst. <code>File.read</code> mit Punkt ist eine <strong>Klassenmethode</strong>: Du rufst sie auf der Klasse selbst auf.</p><p>Die Überraschungen stecken hinter dem Pfeil. Der Eintrag zu <code>upcase!</code> lautet <code>upcase!(mapping) → self or nil</code>: „Returns self if any changes are made, nil otherwise.“ Was erwartest du von <code>\"SPECK\".upcase!</code>?</p>"
           },
           {
             "t": "c",
@@ -24871,25 +25341,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Wer sich darauf verlässt, dass <code>upcase!</code> immer einen String liefert, bekommt manchmal <code>nil</code> – ein Kandidat für den <code>NoMethodError</code> aus Lektion {{nr:fehler}}. Die Doku hätte es verraten.</p><p>Bleibt die Frage: Auf welcher Seite steht eine Methode? Nicht jede Methode, die ein Array kann, steht auf der Seite von <code>Array</code>! Viele stammen aus eingemischten Modulen oder einer Elternklasse (Lektionen {{nr:vererbung}} und {{nr:module}}). Ruby verrät es dir: <code>method(:name).owner</code> nennt die Klasse oder das Modul, das die Methode definiert – und damit die richtige Doku-Seite:</p>"
+            "html": "<p><code>nil</code>: Das Wort steht schon in Grossbuchstaben, also ändert sich nichts. Code, der von <code>upcase!</code> einen String erwartet, bekommt hier <code>nil</code>, und sein nächster Methodenaufruf endet in einem <code>NoMethodError</code> (Lektion {{nr:fehler}}).</p><p>Auf welcher Seite steht eine Methode? Nicht alles, was ein Array kann, steht auf der Seite von <code>Array</code>: Viele Methoden stammen aus einem Modul, das <code>Array</code> einmischt (Lektion {{nr:module}}). <code>method(:name).owner</code> nennt die Klasse oder das Modul, das eine Methode definiert, und damit die Seite, die du öffnen musst:</p>"
           },
           {
             "t": "c",
-            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:each_slice).owner\np \"Speck\".method(:between?).owner\n5.method(:puts).owner"
+            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:tally).owner\np \"Speck\".method(:between?).owner\n5.method(:puts).owner"
           },
           {
             "t": "h",
-            "html": "<p><code>map</code> steht also bei <code>Array</code>, <code>each_slice</code> bei <code>Enumerable</code>, <code>between?</code> bei <code>Comparable</code> und <code>puts</code> bei <code>Kernel</code>. Und <code>\"Speck\".respond_to?(:upcase)</code> fragt einfach, ob ein Objekt eine Methode kennt – <code>true</code> oder <code>false</code>.</p><p>Und die Gems? Ihre Seite auf <a href='https://rubygems.org' target='_blank'>rubygems.org</a> verlinkt Dokumentation und Quellcode. Viele Gems erklären sich in ihrer README auf GitHub, und die Methoden-Doku fast aller Gems steht auf <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a>.</p><div class='offweb'><strong>Auf deinem Rechner</strong> gibt es die Doku je nach Installation auch ohne Internet. Im Terminal zeigt sie <code>ri</code>, in IRB der Befehl <code>show_doc</code>:<pre><code>$ ri String#center\n$ ri Enumerable\n$ irb\nirb(main):001&gt; show_doc Integer#digits</code></pre>Findet <code>ri</code> nichts, ist die Doku dort nicht mitinstalliert – dann bleibt die Webseite.</div><p>Für den Alltag gibt es eine Abkürzung: Der <button type='button' class='cheat-link'>📋 Spickzettel</button> fasst jedes Thema dieses Kurses zusammen und verlinkt bei jedem auf die passende Seite der Doku.</p><div class='docs'><strong>Nachschlagen:</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> (englisch) · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (dieselbe Doku mit Suchfeld) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (Gems)</div><div class='task'><strong>Aufgabe – Detektivarbeit:</strong> Finde in der Doku zwei Methoden, die du noch nicht kennst. 1. Die Seite von <code>Integer</code> hat eine Methode, die eine Zahl in ihre Ziffern zerlegt – damit berechnest du die Quersumme von 2026 (2 + 0 + 2 + 6) als <code>quersumme</code>. 2. In <code>Enumerable</code> steht eine Methode, die eine Liste in gleich grosse Stücke schneidet – damit wird <code>[1, 2, 3, 4, 5, 6]</code> zu <code>paare</code>, also <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
+            "html": "<p><code>map</code> steht also bei <code>Array</code>, <code>tally</code> bei <code>Enumerable</code>, <code>between?</code> bei <code>Comparable</code> und <code>puts</code> bei <code>Kernel</code>. Bei einem Gem verlinkt seine Seite auf <a href='https://rubygems.org' target='_blank'>rubygems.org</a> die Dokumentation, und <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a> zeigt die Methoden-Doku von Gems.</p><div class='offweb'><strong>Auf deinem Rechner</strong> geht die Doku je nach Installation auch ohne Internet: Im Terminal zeigt sie <code>ri</code>, in IRB <code>show_doc</code>.<pre><code>$ ri String#center\n$ irb\nirb(main):001&gt; show_doc Array#map</code></pre>Findet <code>ri</code> nichts, ist die Doku dort nicht installiert; dann hilft die Webseite.</div><p>Der <button type='button' class='cheat-link'>📋 Spickzettel</button> verlinkt jedes Thema dieses Kurses mit seiner Seite in der Doku.</p><div class='docs'><strong>Nachschlagen:</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> (englisch) · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (dieselbe Doku mit Suchfeld) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (Gems)</div><div class='task'><strong>Aufgabe – Detektivarbeit:</strong> Finde zwei Methoden, die du noch nicht kennst, in der Doku oder mit <code>grep</code>. 1. <code>Integer</code> hat eine Methode, die eine Zahl in ihre Ziffern zerlegt: Berechne damit die Quersumme von 2026 (2 + 0 + 2 + 6) als <code>quersumme</code>. 2. <code>Enumerable</code> hat eine Methode, die eine Liste in gleich grosse Stücke schneidet: Mach damit aus <code>[1, 2, 3, 4, 5, 6]</code> die <code>paare</code>, also <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
           },
           {
             "t": "x",
             "code": "# 1. Die Quersumme von 2026\n# quersumme = ...\n\n# 2. Die Liste in Paaren\n# paare = ...\n",
             "hints": [
-              "Such auf der Integer-Seite die Methode, deren Name mit <code>dig</code> beginnt (das Ergebnis dann mit <code>sum</code> addieren), und bei Enumerable eine mit <code>each_</code> und „slice“ im Namen – kommt ein Enumerator zurück, hilft <code>to_a</code>."
+              "Such wie in der zweiten Zelle: Welche Methoden von <code>2026</code> haben <code>dig</code> im Namen, welche Methoden der Liste <code>slice</code>? Oder schau auf den Seiten von <code>Integer</code> und <code>Enumerable</code> nach."
             ],
-            "check": "quersumme == 10 && paare == [[1, 2], [3, 4], [5, 6]] && code.include?(\"digits\") && code.include?(\"each_slice\")",
-            "hint": "Gesucht sind <code>digits</code> und <code>each_slice</code>: <code>2026.digits.sum</code>. Und Achtung, die Doku sagt <code>each_slice(n) → enumerator</code> – ohne Block kommt ein Enumerator heraus, erst <code>.to_a</code> macht daraus ein Array: <code>[1, 2, 3, 4, 5, 6].each_slice(2).to_a</code>.",
-            "solution": "quersumme = 2026.digits.sum\npaare = [1, 2, 3, 4, 5, 6].each_slice(2).to_a"
+            "check": "->(src) { quersumme == 10 && paare == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bquersumme\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "hint": "Gesucht sind <code>digits</code> und <code>each_slice</code>. <code>digits</code> liefert ein Array, und <code>sum</code> zählt es zusammen. Die Doku sagt <code>each_slice(n) → enumerator</code>: Ohne Block bekommst du einen Enumerator, und <code>to_a</code> macht daraus ein Array.",
+            "solution": "quersumme = 2026.digits.sum\npaare = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
+            "feedback": [
+              {
+                "if": "(paare.to_a.first(2) == [[1, 2], [2, 3]] rescue false)",
+                "say": "Deine Paare überlappen sich: <code>[1, 2]</code>, <code>[2, 3]</code> … Das ist <code>each_cons</code>, das um eins weiterrückt. <code>each_slice</code> schneidet die Liste in getrennte Stücke."
+              },
+              {
+                "if": "(paare.is_a?(Enumerator) rescue false)",
+                "say": "<code>paare</code> ist ein Enumerator, noch kein Array: Ohne Block gibt <code>each_slice(2)</code> einen zurück, wie sein Eintrag sagt. Häng <code>.to_a</code> an."
+              },
+              {
+                "if": "(quersumme == [6, 2, 0, 2] rescue false)",
+                "say": "In <code>quersumme</code> stehen die Ziffern selbst, <code>[6, 2, 0, 2]</code>: <code>digits</code> beginnt mit der letzten. Zähl sie mit <code>sum</code> zusammen."
+              },
+              {
+                "if": "(quersumme == 10 && paare == [[1, 2], [3, 4], [5, 6]] rescue false)",
+                "say": "Die Werte stimmen, aber die Aufgabe ist Detektivarbeit: Lass <code>digits</code> und <code>each_slice</code> sie ausrechnen und tipp kein Ergebnis selbst ein."
+              }
+            ]
           }
         ]
       },
@@ -24899,7 +25387,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Reading the Ruby documentation</h2><p>Nobody knows every method by heart – not even Matz. What sets professionals apart is not how much they keep in their heads but how quickly they <strong>look things up</strong>. Ruby's official documentation lives at <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a>: a page for every class with all its methods, explanations and plenty of examples. (In Japanese there is also the reference manual <a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>“Rurima”</a>.)</p><p>How many methods does a string actually have? Ask Ruby itself:</p>"
+            "html": "<h2>Reading the Ruby documentation</h2><p>Ruby's official <strong>documentation</strong> is at <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a>: a page for every class, with all its methods, explanations and examples. First, a guess: how many methods does a string have? Decide before you run the cell: 20, 200 or 2,000?</p>"
           },
           {
             "t": "c",
@@ -24907,7 +25395,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Around 200 – far too many to learn by heart. But you can search on purpose: <code>grep</code> filters the list by a pattern (more about such patterns in lesson {{nr:tl-parsing}}). Which methods have to do with upper and lower <em>case</em>?</p>"
+            "html": "<p>About 200 here on the page, too many to learn by heart. You don't have to: <code>grep</code> keeps the names that match a pattern, and <code>/case/</code> matches every name with “case” in it (a pattern as in lesson {{nr:regex}}). Which methods deal with upper and lower <em>case</em>?</p>"
           },
           {
             "t": "c",
@@ -24915,7 +25403,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Now you know what to look for. On the documentation page of <code>String</code>, for example, the entry for <code>center</code> looks like this (shortened):</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\nIf integer argument size is greater than the size (in characters)\nof self, returns a new string of length size that is a copy of self,\ncentered and padded on one or both ends with pad_string:\n\n  'hello'.center(6)          # =&gt; \"hello \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>The first line matters most. <code>center</code> is the name, the parentheses hold the arguments: <code>size</code> is required. <code>pad_string = ' '</code> has a default value, a space, so you may leave it out. The arrow <code>→</code> tells you what comes back: a new string. Below come the explanation and examples – with <code># =&gt;</code> the docs show the result, just like the notebook does. Try it:</p>"
+            "html": "<p>A name alone doesn't tell you what a method does; its entry in the docs does. On the <code>String</code> page, the entry for <code>center</code> starts like this (shortened):</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\n  'hello'.center(10)         # =&gt; \"  hello   \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>Read the first line first. After the name, the parentheses hold the arguments: <code>size</code> is required; <code>pad_string = ' '</code> has a default, a space, so you may leave it out. After the arrow <code>→</code> comes what you get back: a new string. In the examples, <code># =&gt;</code> shows the result, as <code>=&gt;</code> does in this notebook. What will <code>\"bacon\".center(3)</code> give? The entry's last sentence tells you:</p>"
           },
           {
             "t": "c",
@@ -24923,7 +25411,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The signs in the names tell you something, too. <code>String#center</code> with a hash sign is an <strong>instance method</strong>: you call it on a string, <code>\"bacon\".center(15)</code>. <code>File.read</code> with a dot (sometimes written <code>File::read</code>) is a <strong>class method</strong>: you call it on the class itself. And <code>Math::PI</code> is a constant.</p><p>Always read what a method <em>returns</em>, too – that's where the surprises hide. The entry for <code>upcase!</code> says <code>upcase!(mapping) → self or nil</code> and explains: “Returns self if any changes are made, nil otherwise.” So <code>nil</code> when nothing changes:</p>"
+            "html": "<p><code>\"bacon\"</code>, unchanged: 3 is less than the length of the word, so nothing is padded. The docs write <code>String#center</code> with a hash sign: an <strong>instance method</strong>, called on a string. <code>File.read</code> with a dot is a <strong>class method</strong>, called on the class itself.</p><p>The surprises hide after the arrow. The entry for <code>upcase!</code> reads <code>upcase!(mapping) → self or nil</code>: “Returns self if any changes are made, nil otherwise.” What do you expect from <code>\"BACON\".upcase!</code>?</p>"
           },
           {
             "t": "c",
@@ -24931,25 +25419,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>If you rely on <code>upcase!</code> always handing back a string, you'll sometimes get <code>nil</code> – a candidate for the <code>NoMethodError</code> from lesson {{nr:fehler}}. The docs would have told you.</p><p>One question remains: on which page is a method? Not every method an array can do is on the <code>Array</code> page! Many come from mixed-in modules or a parent class (lessons {{nr:vererbung}} and {{nr:module}}). Ruby tells you: <code>method(:name).owner</code> names the class or module that defines the method – and with it the right page of the docs:</p>"
+            "html": "<p><code>nil</code>: the word is in capitals already, so nothing changes. Code that counts on a string from <code>upcase!</code> gets <code>nil</code> here, and its next method call ends in a <code>NoMethodError</code> (lesson {{nr:fehler}}).</p><p>Which page is a method on? Not everything an array can do is on the <code>Array</code> page: many methods come from a module that <code>Array</code> mixes in (lesson {{nr:module}}). <code>method(:name).owner</code> names the class or module that defines a method, and so the page to open:</p>"
           },
           {
             "t": "c",
-            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:each_slice).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
+            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:tally).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
           },
           {
             "t": "h",
-            "html": "<p>So <code>map</code> is on the <code>Array</code> page, <code>each_slice</code> on <code>Enumerable</code>, <code>between?</code> on <code>Comparable</code> and <code>puts</code> on <code>Kernel</code>. And <code>\"bacon\".respond_to?(:upcase)</code> simply asks whether an object knows a method – <code>true</code> or <code>false</code>.</p><p>And gems? Their page on <a href='https://rubygems.org' target='_blank'>rubygems.org</a> links to documentation and source code. Many gems explain themselves in their README on GitHub, and the method docs of nearly every gem are on <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a>.</p><div class='offweb'><strong>On your machine</strong> the docs may be available without internet, depending on how Ruby was installed. In the terminal <code>ri</code> shows them, in IRB the command <code>show_doc</code>:<pre><code>$ ri String#center\n$ ri Enumerable\n$ irb\nirb(main):001&gt; show_doc Integer#digits</code></pre>If <code>ri</code> finds nothing, the docs weren't installed there – then use the website.</div><p>For everyday use there's a shortcut: the <button type='button' class='cheat-link'>📋 Cheat sheet</button> sums up every topic of this course and links each one to the matching page of the docs.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (the same docs with a search box) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (gems)</div><div class='task'><strong>Task – detective work:</strong> Find two methods in the docs that you don't know yet. 1. The <code>Integer</code> page has a method that splits a number into its digits – use it to compute the digit sum of 2026 (2 + 0 + 2 + 6) as <code>digit_sum</code>. 2. <code>Enumerable</code> has a method that cuts a list into pieces of equal size – with it, <code>[1, 2, 3, 4, 5, 6]</code> becomes <code>pairs</code>, that is <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
+            "html": "<p>So <code>map</code> is on the <code>Array</code> page, <code>tally</code> on <code>Enumerable</code>, <code>between?</code> on <code>Comparable</code> and <code>puts</code> on <code>Kernel</code>. For a gem, its page on <a href='https://rubygems.org' target='_blank'>rubygems.org</a> links to its documentation, and <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a> shows the method docs of gems.</p><div class='offweb'><strong>On your computer</strong> the docs may also work offline, depending on how Ruby was installed: <code>ri</code> shows them in the terminal, <code>show_doc</code> in IRB.<pre><code>$ ri String#center\n$ irb\nirb(main):001&gt; show_doc Array#map</code></pre>If <code>ri</code> finds nothing, the docs weren't installed there; use the website.</div><p>The <button type='button' class='cheat-link'>📋 Cheat sheet</button> links every topic of this course to its page in the docs.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (the same docs with a search box) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (gems)</div><div class='task'><strong>Task – detective work:</strong> Find two methods you don't know yet, in the docs or with <code>grep</code>. 1. <code>Integer</code> has a method that splits a number into its digits: with it, put the digit sum of 2026 (2 + 0 + 2 + 6) into <code>digit_sum</code>. 2. <code>Enumerable</code> has a method that cuts a list into pieces of the same size: with it, turn <code>[1, 2, 3, 4, 5, 6]</code> into <code>pairs</code>, that is <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
           },
           {
             "t": "x",
             "code": "# 1. The digit sum of 2026\n# digit_sum = ...\n\n# 2. The list in pairs\n# pairs = ...\n",
             "hints": [
-              "On the Integer page look for a method starting with <code>dig</code> (then <code>sum</code> the result); in Enumerable look for one starting with <code>each_</code> with slice in its name – if you get an Enumerator back, <code>to_a</code> helps."
+              "Search as in the second cell: which methods of <code>2026</code> have <code>dig</code> in their name, which methods of the list have <code>slice</code>? Or look on the <code>Integer</code> and <code>Enumerable</code> pages."
             ],
-            "check": "digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && code.include?(\"digits\") && code.include?(\"each_slice\")",
-            "hint": "You are looking for <code>digits</code> and <code>each_slice</code>: <code>2026.digits.sum</code>. And careful, the docs say <code>each_slice(n) → enumerator</code> – without a block you get an Enumerator, and only <code>.to_a</code> turns it into an array: <code>[1, 2, 3, 4, 5, 6].each_slice(2).to_a</code>.",
-            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a"
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "hint": "You are looking for <code>digits</code> and <code>each_slice</code>. <code>digits</code> gives an array, and <code>sum</code> adds it up. The docs say <code>each_slice(n) → enumerator</code>: without a block you get an Enumerator, and <code>to_a</code> makes an array of it.",
+            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
+            "feedback": [
+              {
+                "if": "(pairs.to_a.first(2) == [[1, 2], [2, 3]] rescue false)",
+                "say": "Your pairs overlap: <code>[1, 2]</code>, <code>[2, 3]</code> … That is <code>each_cons</code>, which moves on by one. <code>each_slice</code> cuts the list into separate pieces."
+              },
+              {
+                "if": "(pairs.is_a?(Enumerator) rescue false)",
+                "say": "<code>pairs</code> is an Enumerator, not an array yet: without a block, <code>each_slice(2)</code> hands one back, as its entry says. Add <code>.to_a</code>."
+              },
+              {
+                "if": "(digit_sum == [6, 2, 0, 2] rescue false)",
+                "say": "<code>digit_sum</code> holds the digits themselves, <code>[6, 2, 0, 2]</code>: <code>digits</code> starts with the last one. Add them up with <code>sum</code>."
+              },
+              {
+                "if": "(digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] rescue false)",
+                "say": "The values are right, but this task is detective work: let <code>digits</code> and <code>each_slice</code> work them out, and type no result in yourself."
+              }
+            ]
           }
         ]
       },
@@ -24959,7 +25465,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rubyのドキュメントを読む</h2><p>すべてのメソッドを暗記している人はいません。Matzだって覚えていません。プロとそうでない人の違いは、頭の中にどれだけ入っているかではなく、どれだけすばやく<strong>調べられるか</strong>です。Rubyの公式ドキュメントは<a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>docs.ruby-lang.org</a>にあります。日本語版は「るりま」の愛称で呼ばれるリファレンスマニュアルで、クラスごとにページがあり、すべてのメソッドが説明と例つきで載っています。英語版の<a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>ドキュメント</a>もあり、例が豊富です。</p><p>文字列には、いったいいくつのメソッドがあるのでしょう？ Ruby自身に聞いてみましょう：</p>"
+            "html": "<h2>Rubyのドキュメントを読む</h2><p>Rubyの公式<strong>ドキュメント</strong>は<a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>docs.ruby-lang.org</a>にあります。日本語版は「るりま」と呼ばれるリファレンスマニュアルで、クラスごとのページに、すべてのメソッドが説明と例つきで載っています。<a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>英語版</a>もあります。まずは予想から。文字列にはメソッドがいくつあるでしょう？ セルを実行する前に決めてください。20個、200個、それとも2000個？</p>"
           },
           {
             "t": "c",
@@ -24967,7 +25473,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>200個ほど。とても暗記できる数ではありません。でも、ねらいをつけて探すことはできます。<code>grep</code>は、パターンでリストを絞りこみます（パターンについてはレッスン{{nr:tl-parsing}}でくわしく紹介します）。大文字・小文字（英語で<em>case</em>）に関係するメソッドはどれでしょう？</p>"
+            "html": "<p>このページでは200個ほど。とても暗記できる数ではありませんが、暗記する必要もありません。<code>grep</code>は、パターンに合う名前だけを残します。<code>/case/</code>は「case」を含む名前すべてに合います（レッスン{{nr:regex}}で使ったパターンです）。大文字・小文字（英語で<em>case</em>）に関係するメソッドはどれでしょう？</p>"
           },
           {
             "t": "c",
@@ -24975,7 +25481,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>これで、何を探せばいいかがわかりました。たとえば、るりまで<code>String#center</code>を開くと、こう書かれています（一部省略）：</p><pre><code>center(width, padding = ' ') -&gt; String\n\n長さ width の文字列に self を中央寄せした文字列を返します。\nself の長さが width より長い時には元の文字列の複製を返します。\nまた、第 2 引数 padding を指定したときは空白文字の代わりに\npadding を詰めます。\n\np \"foo\".center(10)       # =&gt; \"   foo    \"\np \"foo\".center(10, \"*\")  # =&gt; \"***foo****\"</code></pre><p>いちばん大事なのは1行目です。<code>center</code>がメソッドの名前で、かっこの中が引数です。<code>width</code>は必ず渡します。<code>padding = ' '</code>にはデフォルト値（空白1つ）があるので、省略できます。矢印<code>-&gt;</code>の右は、何が返ってくるかを示しています。<code>String</code>、つまり新しい文字列です。その下に説明と例が続きます。ドキュメントは<code># =&gt;</code>で結果を見せてくれます。このノートブックと同じですね。英語版でも同じ形で<code>center(size, pad_string = ' ') → new_string</code>と書かれています。試してみましょう：</p>"
+            "html": "<p>名前だけでは、メソッドが何をするかまではわかりません。それを教えてくれるのがドキュメントの項目です。るりまで<code>String#center</code>を開くと、こう書かれています（一部省略）：</p><pre><code>center(width, padding = ' ') -&gt; String\n\n長さ width の文字列に self を中央寄せした文字列を返します。\nself の長さが width より長い時には元の文字列の複製を返します。\nまた、第 2 引数 padding を指定したときは空白文字の代わりに\npadding を詰めます。\n\np \"foo\".center(10)       # =&gt; \"   foo    \"\np \"foo\".center(10, \"*\")  # =&gt; \"***foo****\"</code></pre><p>まず1行目を読みます。名前のあとのかっこの中が引数です。<code>width</code>は必ず渡します。<code>padding = ' '</code>にはデフォルト値（空白1つ）があるので、省略できます。矢印<code>-&gt;</code>の右は返ってくるもの、ここでは新しい<code>String</code>です。例の<code># =&gt;</code>は結果を示します。このノートブックの<code>=&gt;</code>と同じですね。英語版では1行目が<code>center(size, pad_string = ' ') → new_string</code>です。では、<code>\"bacon\".center(3)</code>はどうなるでしょう？ 説明の2文目に答えがあります：</p>"
           },
           {
             "t": "c",
@@ -24983,7 +25489,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>名前の書き方にも意味があります。シャープのついた<code>String#center</code>は<strong>インスタンスメソッド</strong>で、<code>\"bacon\".center(15)</code>のように文字列に対して呼び出します。ドットのついた<code>File.read</code>（<code>File::read</code>と書かれることもあります）は<strong>クラスメソッド</strong>で、クラスそのものに対して呼び出します。そして<code>Math::PI</code>は定数です。</p><p>メソッドが<em>何を返すか</em>も、必ず読みましょう。思わぬ落とし穴があるのはそこです。るりまの<code>upcase!</code>の項目は<code>upcase!(*options) -&gt; self | nil</code>となっています。返ってくるのは<code>self</code>か<code>nil</code>です。英語版のドキュメントには「変更があればselfを、なければnilを返す」とはっきり書かれています。何も変わらなければ<code>nil</code>なのです：</p>"
+            "html": "<p>結果は<code>\"bacon\"</code>のままです。3は単語の長さより小さいので、何も詰められません。ドキュメントで<code>String#center</code>のようにシャープで書かれているのは<strong>インスタンスメソッド</strong>で、文字列に対して呼び出します。<code>File.read</code>のようにドットで書かれているのは<strong>クラスメソッド</strong>で、クラスそのものに対して呼び出します。</p><p>落とし穴は、矢印の右側にひそんでいます。るりまの<code>upcase!</code>の項目は<code>upcase!(*options) -&gt; self | nil</code>です。英語版には「変更があればselfを、なければnilを返す」とあります。<code>\"BACON\".upcase!</code>は何を返すと思いますか？</p>"
           },
           {
             "t": "c",
@@ -24991,25 +25497,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>upcase!</code>がいつも文字列を返すと思いこんでいると、ときどき<code>nil</code>を受け取ることになります。レッスン{{nr:fehler}}の<code>NoMethodError</code>の候補ですね。ドキュメントを読んでいれば、気づけたはずです。</p><p>残る疑問は、「そのメソッドはどのページに載っているのか」です。配列にできることが、すべて<code>Array</code>のページに載っているわけではありません！ 多くは混ぜ込まれたモジュールや親クラスから来ています（レッスン{{nr:vererbung}}と{{nr:module}}）。Rubyに聞けばわかります。<code>method(:name).owner</code>は、そのメソッドを定義しているクラスやモジュール、つまり見るべきドキュメントのページを教えてくれます：</p>"
+            "html": "<p><code>nil</code>です。すでに大文字なので、何も変わりません。<code>upcase!</code>が文字列を返すと思いこんだコードは、ここで<code>nil</code>を受け取り、次のメソッド呼び出しで<code>NoMethodError</code>になります（レッスン{{nr:fehler}}）。</p><p>では、メソッドはどのページに載っているのでしょう？ 配列にできることが、すべて<code>Array</code>のページにあるわけではありません。多くのメソッドは、<code>Array</code>が取りこんでいるモジュールから来ています（レッスン{{nr:module}}）。<code>method(:name).owner</code>は、そのメソッドを定義しているクラスやモジュール、つまり開くべきページを教えてくれます：</p>"
           },
           {
             "t": "c",
-            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:each_slice).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
+            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:tally).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
           },
           {
             "t": "h",
-            "html": "<p>つまり<code>map</code>は<code>Array</code>のページに、<code>each_slice</code>は<code>Enumerable</code>に、<code>between?</code>は<code>Comparable</code>に、<code>puts</code>は<code>Kernel</code>に載っています。また<code>\"bacon\".respond_to?(:upcase)</code>は、オブジェクトがそのメソッドを知っているかどうかを<code>true</code>か<code>false</code>で答えてくれます。</p><p>gemはどうでしょう？ <a href='https://rubygems.org' target='_blank'>rubygems.org</a>のgemのページには、ドキュメントとソースコードへのリンクがあります。多くのgemはGitHubのREADMEで使い方を説明していて、ほとんどのgemのメソッドのドキュメントは<a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a>で読めます。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、インストールのしかたによっては、インターネットがなくてもドキュメントを読めます。ターミナルでは<code>ri</code>、IRBでは<code>show_doc</code>コマンドを使います：<pre><code>$ ri String#center\n$ ri Enumerable\n$ irb\nirb(main):001&gt; show_doc Integer#digits</code></pre><code>ri</code>が何も見つけられないときは、ドキュメントがいっしょにインストールされていません。その場合はWebサイトを使いましょう。</div><p>ふだん使いには近道もあります。<button type='button' class='cheat-link'>📋 チートシート</button>は、この講座のテーマをひとつずつまとめ、それぞれドキュメントの該当ページにリンクしています。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>るりま（日本語）</a>・<a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org（英語）</a>・<a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a>（検索しやすい英語版）・<a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a>（gem）</div><div class='task'><strong>課題：探偵になろう。</strong>まだ知らないメソッドを、ドキュメントから2つ見つけましょう。1. <code>Integer</code>のページには、数を桁ごとの数字に分けるメソッドがあります。それを使って、2026の各桁の和（2 + 0 + 2 + 6）を<code>digit_sum</code>に入れてください。2. <code>Enumerable</code>には、リストを同じ大きさのかたまりに切り分けるメソッドがあります。それを使って、<code>[1, 2, 3, 4, 5, 6]</code>を<code>pairs</code>、つまり<code>[[1, 2], [3, 4], [5, 6]]</code>にしてください。</div>"
+            "html": "<p>つまり<code>map</code>は<code>Array</code>のページ、<code>tally</code>は<code>Enumerable</code>、<code>between?</code>は<code>Comparable</code>、<code>puts</code>は<code>Kernel</code>に載っています。gemなら、<a href='https://rubygems.org' target='_blank'>rubygems.org</a>にあるそのgemのページからドキュメントに飛べます。<a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a>では、gemのメソッドのドキュメントを読めます。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、インストールのしかたによっては、ドキュメントをオフラインでも読めます。ターミナルでは<code>ri</code>、IRBでは<code>show_doc</code>を使います：<pre><code>$ ri String#center\n$ irb\nirb(main):001&gt; show_doc Array#map</code></pre><code>ri</code>が何も見つけられないときは、ドキュメントがインストールされていません。Webサイトを使いましょう。</div><p><button type='button' class='cheat-link'>📋 チートシート</button>からは、この講座の各テーマについて、ドキュメントの該当ページに飛べます。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>るりま（日本語）</a>・<a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org（英語）</a>・<a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a>（検索しやすい英語版）・<a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a>（gem）</div><div class='task'><strong>課題：探偵になろう。</strong>まだ知らないメソッドを2つ、ドキュメントか<code>grep</code>で見つけましょう。1. <code>Integer</code>には、数を各桁の数字に分けるメソッドがあります。それを使って、2026の各桁の和（2 + 0 + 2 + 6）を<code>digit_sum</code>に入れてください。2. <code>Enumerable</code>には、リストを同じ大きさのかたまりに切り分けるメソッドがあります。それを使って、<code>[1, 2, 3, 4, 5, 6]</code>から<code>pairs</code>、つまり<code>[[1, 2], [3, 4], [5, 6]]</code>を作ってください。</div>"
           },
           {
             "t": "x",
             "code": "# 1. 2026の各桁の和\n# digit_sum = ...\n\n# 2. ペアに分けたリスト\n# pairs = ...\n",
             "hints": [
-              "Integerのページで<code>dig</code>で始まるメソッドを探して、結果を<code>sum</code>してみて。Enumerableでは<code>each_</code>で始まって名前にsliceが入るメソッドを探して、Enumeratorが返ってきたら<code>to_a</code>をつけるんだ。"
+              "2つ目のセルと同じように探してみて。<code>2026</code>のメソッドで名前に<code>dig</code>が入るのはどれ？ リストのメソッドで<code>slice</code>が入るのは？ <code>Integer</code>と<code>Enumerable</code>のページを見てもいいよ。"
             ],
-            "check": "digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && code.include?(\"digits\") && code.include?(\"each_slice\")",
-            "hint": "探しているのは<code>digits</code>と<code>each_slice</code>だよ：<code>2026.digits.sum</code>。それと気をつけて。るりまには<code>each_slice(n) -&gt; Enumerator</code>とあるよね。ブロックなしだとEnumeratorが返ってくるから、<code>.to_a</code>で配列にしよう：<code>[1, 2, 3, 4, 5, 6].each_slice(2).to_a</code>。",
-            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a"
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "hint": "探しているのは<code>digits</code>と<code>each_slice</code>だよ。<code>digits</code>は配列を返すから、<code>sum</code>で足そう。るりまには<code>each_slice(n) -&gt; Enumerator</code>とあるよね。ブロックなしだとEnumeratorが返ってくるから、<code>to_a</code>で配列にしよう。",
+            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
+            "feedback": [
+              {
+                "if": "(pairs.to_a.first(2) == [[1, 2], [2, 3]] rescue false)",
+                "say": "ペアが重なってるよ：<code>[1, 2]</code>、<code>[2, 3]</code>……。これは1つずつずれていく<code>each_cons</code>だね。<code>each_slice</code>なら、リストを重ならないかたまりに切り分けるよ。"
+              },
+              {
+                "if": "(pairs.is_a?(Enumerator) rescue false)",
+                "say": "<code>pairs</code>はまだ配列じゃなくて、Enumeratorだよ。項目に書いてあるとおり、ブロックなしの<code>each_slice(2)</code>はEnumeratorを返すんだ。<code>.to_a</code>をつけよう。"
+              },
+              {
+                "if": "(digit_sum == [6, 2, 0, 2] rescue false)",
+                "say": "<code>digit_sum</code>には、各桁の数字そのもの<code>[6, 2, 0, 2]</code>が入ってるよ（<code>digits</code>は一の位から並べるんだ）。<code>sum</code>で足そう。"
+              },
+              {
+                "if": "(digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] rescue false)",
+                "say": "値は合ってるよ。でも、この課題は探偵の仕事なんだ。<code>digits</code>と<code>each_slice</code>に計算させて、結果は自分で打ちこまないでね。"
+              }
+            ]
           }
         ]
       },
@@ -25019,7 +25543,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Lire la documentation de Ruby</h2><p>Personne ne connaît toutes les méthodes par cœur, pas même Matz. Ce qui distingue les professionnels, ce n'est pas la quantité de choses qu'ils ont en tête, mais la rapidité avec laquelle ils <strong>les retrouvent</strong>. La documentation officielle de Ruby se trouve sur <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> : une page par classe avec toutes ses méthodes, des explications et de nombreux exemples. (En japonais, il existe aussi le manuel de référence <a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>« Rurima »</a>.)</p><p>Combien de méthodes possède réellement une chaîne ? Demandez-le à Ruby lui-même :</p>"
+            "html": "<h2>Lire la documentation de Ruby</h2><p>La <strong>documentation</strong> officielle de Ruby se trouve sur <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> : une page par classe, avec toutes ses méthodes, des explications et des exemples. Elle est en anglais, mais les exemples se comprennent sans traduction. D'abord, une estimation : combien de méthodes possède une chaîne ? Décidez-vous avant d'exécuter la cellule : 20, 200 ou 2 000 ?</p>"
           },
           {
             "t": "c",
@@ -25027,7 +25551,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Environ 200 : bien trop pour les apprendre par cœur. Mais vous pouvez chercher de façon ciblée : <code>grep</code> filtre la liste selon un motif (vous en saurez plus sur ces motifs dans la leçon {{nr:tl-parsing}}). Quelles méthodes ont un rapport avec les majuscules et les minuscules (<em>case</em> en anglais) ?</p>"
+            "html": "<p>Environ 200 ici, dans la page : bien trop pour les apprendre par cœur. Et c'est inutile : <code>grep</code> garde les noms qui correspondent à un motif, et <code>/case/</code> correspond à tout nom qui contient « case » (un motif comme dans la leçon {{nr:regex}}). Quelles méthodes concernent les majuscules et les minuscules, la <em>case</em> en anglais ?</p>"
           },
           {
             "t": "c",
@@ -25035,7 +25559,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vous savez maintenant quoi chercher. Sur la page de documentation de <code>String</code>, par exemple, l'entrée de <code>center</code> ressemble à ceci (en version abrégée) :</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\nIf integer argument size is greater than the size (in characters)\nof self, returns a new string of length size that is a copy of self,\ncentered and padded on one or both ends with pad_string:\n\n  'hello'.center(6)          # =&gt; \"hello \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>La première ligne est la plus importante. <code>center</code> est le nom, les parenthèses contiennent les arguments : <code>size</code> est obligatoire. <code>pad_string = ' '</code> a une valeur par défaut, une espace, vous pouvez donc l'omettre. La flèche <code>→</code> vous dit ce qui est renvoyé : une nouvelle chaîne. En dessous viennent l'explication et les exemples ; avec <code># =&gt;</code>, la documentation montre le résultat, exactement comme le notebook. Essayez :</p>"
+            "html": "<p>Le nom seul ne dit pas ce que fait une méthode ; son entrée dans la documentation, si. Sur la page de <code>String</code>, l'entrée de <code>center</code> commence ainsi (abrégée) :</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\n  'hello'.center(10)         # =&gt; \"  hello   \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>Lisez d'abord la première ligne. Après le nom, les parenthèses contiennent les arguments : <code>size</code> est obligatoire ; <code>pad_string = ' '</code> a une valeur par défaut, une espace, vous pouvez donc l'omettre. Après la flèche <code>→</code> vient ce que vous obtenez : une nouvelle chaîne. Dans les exemples, <code># =&gt;</code> montre le résultat, comme <code>=&gt;</code> dans ce notebook. Que donnera <code>\"bacon\".center(3)</code> ? La dernière phrase de l'entrée vous le dit :</p>"
           },
           {
             "t": "c",
@@ -25043,7 +25567,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les signes dans les noms vous apprennent aussi quelque chose. <code>String#center</code>, avec un dièse, est une <strong>méthode d'instance</strong> : on l'appelle sur une chaîne, <code>\"bacon\".center(15)</code>. <code>File.read</code>, avec un point (parfois écrit <code>File::read</code>), est une <strong>méthode de classe</strong> : on l'appelle sur la classe elle-même. Et <code>Math::PI</code> est une constante.</p><p>Lisez toujours aussi ce qu'une méthode <em>renvoie</em> : c'est là que se cachent les surprises. L'entrée de <code>upcase!</code> indique <code>upcase!(mapping) → self or nil</code> et explique : « Returns self if any changes are made, nil otherwise. » (elle renvoie self si quelque chose a été modifié, nil sinon). Donc <code>nil</code> quand rien ne change :</p>"
+            "html": "<p><code>\"bacon\"</code>, inchangé : 3 est inférieur à la longueur du mot, rien n'est donc ajouté. La documentation écrit <code>String#center</code> avec un dièse : c'est une <strong>méthode d'instance</strong>, appelée sur une chaîne. <code>File.read</code>, avec un point, est une <strong>méthode de classe</strong>, appelée sur la classe elle-même.</p><p>Les surprises se cachent après la flèche. L'entrée de <code>upcase!</code> indique <code>upcase!(mapping) → self or nil</code> : « Returns self if any changes are made, nil otherwise. » Qu'attendez-vous de <code>\"BACON\".upcase!</code> ?</p>"
           },
           {
             "t": "c",
@@ -25051,25 +25575,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Si vous comptez sur <code>upcase!</code> pour toujours vous rendre une chaîne, vous obtiendrez parfois <code>nil</code> : un candidat tout trouvé pour la <code>NoMethodError</code> de la leçon {{nr:fehler}}. La documentation vous l'aurait dit.</p><p>Reste une question : sur quelle page se trouve une méthode ? Toutes les méthodes qu'un array sait utiliser ne figurent pas sur la page <code>Array</code> ! Beaucoup proviennent de modules incorporés ou d'une classe parente (leçons {{nr:vererbung}} et {{nr:module}}). Ruby vous le dit : <code>method(:name).owner</code> nomme la classe ou le module qui définit la méthode, et donc la bonne page de la documentation :</p>"
+            "html": "<p><code>nil</code> : le mot est déjà en majuscules, rien ne change donc. Un code qui compte sur une chaîne venant de <code>upcase!</code> reçoit ici <code>nil</code>, et son appel de méthode suivant finit en <code>NoMethodError</code> (leçon {{nr:fehler}}).</p><p>Sur quelle page se trouve une méthode ? Tout ce que sait faire un array n'est pas sur la page <code>Array</code> : beaucoup de méthodes viennent d'un module qu'<code>Array</code> incorpore (leçon {{nr:module}}). <code>method(:name).owner</code> nomme la classe ou le module qui définit une méthode, et donc la page à ouvrir :</p>"
           },
           {
             "t": "c",
-            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:each_slice).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
+            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:tally).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
           },
           {
             "t": "h",
-            "html": "<p><code>map</code> se trouve donc sur la page <code>Array</code>, <code>each_slice</code> sur <code>Enumerable</code>, <code>between?</code> sur <code>Comparable</code> et <code>puts</code> sur <code>Kernel</code>. Et <code>\"bacon\".respond_to?(:upcase)</code> demande simplement si un objet connaît une méthode : <code>true</code> ou <code>false</code>.</p><p>Et les gems ? Leur page sur <a href='https://rubygems.org' target='_blank'>rubygems.org</a> renvoie vers la documentation et le code source. Beaucoup de gems s'expliquent dans leur README sur GitHub, et la documentation des méthodes de presque toutes les gems se trouve sur <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a>.</p><div class='offweb'><strong>Sur votre ordinateur</strong>, la documentation est peut-être disponible sans connexion internet, selon la façon dont Ruby a été installé. Dans le terminal, <code>ri</code> l'affiche ; dans IRB, c'est la commande <code>show_doc</code> :<pre><code>$ ri String#center\n$ ri Enumerable\n$ irb\nirb(main):001&gt; show_doc Integer#digits</code></pre>Si <code>ri</code> ne trouve rien, c'est que la documentation n'y a pas été installée : utilisez alors le site web.</div><p>Pour le quotidien, il existe un raccourci : l'<button type='button' class='cheat-link'>📋 Aide-mémoire</button> résume chaque thème de ce cours et renvoie pour chacun vers la page correspondante de la documentation.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (la même documentation avec un champ de recherche) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (gems)</div><div class='task'><strong>Exercice : enquête.</strong> Trouvez dans la documentation deux méthodes que vous ne connaissez pas encore. 1. La page <code>Integer</code> contient une méthode qui décompose un nombre en ses chiffres ; utilisez-la pour calculer la somme des chiffres de 2026 (2 + 0 + 2 + 6) dans <code>digit_sum</code>. 2. <code>Enumerable</code> possède une méthode qui découpe une liste en morceaux de même taille ; grâce à elle, <code>[1, 2, 3, 4, 5, 6]</code> devient <code>pairs</code>, c'est-à-dire <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
+            "html": "<p><code>map</code> est donc sur la page <code>Array</code>, <code>tally</code> sur <code>Enumerable</code>, <code>between?</code> sur <code>Comparable</code> et <code>puts</code> sur <code>Kernel</code>. Pour une gem, sa page sur <a href='https://rubygems.org' target='_blank'>rubygems.org</a> renvoie vers sa documentation, et <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a> présente la documentation des méthodes des gems.</p><div class='offweb'><strong>Sur votre ordinateur</strong>, selon la façon dont Ruby a été installé, la documentation fonctionne aussi hors ligne : <code>ri</code> l'affiche dans le terminal, <code>show_doc</code> dans IRB.<pre><code>$ ri String#center\n$ irb\nirb(main):001&gt; show_doc Array#map</code></pre>Si <code>ri</code> ne trouve rien, la documentation n'y a pas été installée : utilisez le site web.</div><p>L'<button type='button' class='cheat-link'>📋 Aide-mémoire</button> relie chaque thème de ce cours à sa page dans la documentation.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (la même documentation avec un champ de recherche) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (gems)</div><div class='task'><strong>Exercice : enquête.</strong> Trouvez deux méthodes que vous ne connaissez pas encore, dans la documentation ou avec <code>grep</code>. 1. <code>Integer</code> a une méthode qui décompose un nombre en chiffres : avec elle, mettez la somme des chiffres de 2026 (2 + 0 + 2 + 6) dans <code>digit_sum</code>. 2. <code>Enumerable</code> a une méthode qui découpe une liste en morceaux de même taille : avec elle, transformez <code>[1, 2, 3, 4, 5, 6]</code> en <code>pairs</code>, c'est-à-dire <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
           },
           {
             "t": "x",
             "code": "# 1. La somme des chiffres de 2026\n# digit_sum = ...\n\n# 2. La liste par paires\n# pairs = ...\n",
             "hints": [
-              "Sur la page Integer, cherchez une méthode qui commence par <code>dig</code> (puis faites la somme du résultat avec <code>sum</code>) ; dans Enumerable, cherchez-en une qui commence par <code>each_</code> et contient « slice » dans son nom ; si vous obtenez un Enumerator, <code>to_a</code> vous aidera."
+              "Cherchez comme dans la deuxième cellule : quelles méthodes de <code>2026</code> ont <code>dig</code> dans leur nom, quelles méthodes de la liste ont <code>slice</code> ? Ou regardez les pages <code>Integer</code> et <code>Enumerable</code>."
             ],
-            "check": "digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && code.include?(\"digits\") && code.include?(\"each_slice\")",
-            "hint": "Vous cherchez <code>digits</code> et <code>each_slice</code> : <code>2026.digits.sum</code>. Et attention, la documentation indique <code>each_slice(n) → enumerator</code> : sans bloc, vous obtenez un Enumerator, et seul <code>.to_a</code> le transforme en array : <code>[1, 2, 3, 4, 5, 6].each_slice(2).to_a</code>.",
-            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a"
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "hint": "Vous cherchez <code>digits</code> et <code>each_slice</code>. <code>digits</code> donne un array, et <code>sum</code> en fait la somme. La documentation indique <code>each_slice(n) → enumerator</code> : sans bloc, vous obtenez un Enumerator, et <code>to_a</code> en fait un array.",
+            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
+            "feedback": [
+              {
+                "if": "(pairs.to_a.first(2) == [[1, 2], [2, 3]] rescue false)",
+                "say": "Vos paires se chevauchent : <code>[1, 2]</code>, <code>[2, 3]</code>… C'est <code>each_cons</code>, qui avance d'un élément à la fois. <code>each_slice</code> découpe la liste en morceaux séparés."
+              },
+              {
+                "if": "(pairs.is_a?(Enumerator) rescue false)",
+                "say": "<code>pairs</code> est un Enumerator, pas encore un array : sans bloc, <code>each_slice(2)</code> en renvoie un, comme le dit son entrée. Ajoutez <code>.to_a</code>."
+              },
+              {
+                "if": "(digit_sum == [6, 2, 0, 2] rescue false)",
+                "say": "<code>digit_sum</code> contient les chiffres eux-mêmes, <code>[6, 2, 0, 2]</code> : <code>digits</code> commence par le dernier. Additionnez-les avec <code>sum</code>."
+              },
+              {
+                "if": "(digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] rescue false)",
+                "say": "Les valeurs sont justes, mais cet exercice est une enquête : laissez <code>digits</code> et <code>each_slice</code> les calculer, sans taper vous-même de résultat."
+              }
+            ]
           }
         ]
       },
@@ -25079,7 +25621,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Leggere la documentazione di Ruby</h2><p>Nessuno conosce a memoria tutti i metodi, nemmeno Matz. Ciò che distingue i professionisti non è quanto tengono a mente, ma quanto in fretta <strong>trovano le cose</strong>. La documentazione ufficiale di Ruby si trova su <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a>: una pagina per ogni classe con tutti i suoi metodi, spiegazioni e tanti esempi. (In giapponese esiste anche il manuale di riferimento <a href='https://docs.ruby-lang.org/ja/latest/doc/index.html' target='_blank'>“Rurima”</a>.)</p><p>Quanti metodi ha davvero una stringa? Chiedilo a Ruby stesso:</p>"
+            "html": "<h2>Leggere la documentazione di Ruby</h2><p>La <strong>documentazione</strong> ufficiale di Ruby si trova su <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a>: una pagina per ogni classe, con tutti i suoi metodi, spiegazioni ed esempi. È in inglese, ma gli esempi si capiscono anche così. Prima una stima: quanti metodi ha una stringa? Decidi prima di eseguire la cella: 20, 200 o 2000?</p>"
           },
           {
             "t": "c",
@@ -25087,7 +25629,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Circa 200: troppi per impararli a memoria. Ma puoi cercare in modo mirato: <code>grep</code> filtra l'elenco in base a un modello (di questi modelli si parla di più nella lezione {{nr:tl-parsing}}). Quali metodi hanno a che fare con maiuscole e minuscole (in inglese <em>case</em>)?</p>"
+            "html": "<p>Qui nella pagina circa 200: troppi per impararli a memoria. E non serve: <code>grep</code> tiene i nomi che corrispondono a uno schema, e <code>/case/</code> corrisponde a ogni nome che contiene “case” (uno schema come nella lezione {{nr:regex}}). Quali metodi riguardano maiuscole e minuscole, in inglese <em>case</em>?</p>"
           },
           {
             "t": "c",
@@ -25095,7 +25637,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ora sai che cosa cercare. Nella pagina della documentazione di <code>String</code>, per esempio, la voce per <code>center</code> si presenta così (abbreviata):</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\nIf integer argument size is greater than the size (in characters)\nof self, returns a new string of length size that is a copy of self,\ncentered and padded on one or both ends with pad_string:\n\n  'hello'.center(6)          # =&gt; \"hello \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>La prima riga è la più importante. <code>center</code> è il nome, le parentesi contengono gli argomenti: <code>size</code> è obbligatorio. <code>pad_string = ' '</code> ha un valore predefinito, uno spazio, quindi puoi ometterlo. La freccia <code>→</code> ti dice che cosa viene restituito: una nuova stringa. Sotto seguono la spiegazione e gli esempi; con <code># =&gt;</code> la documentazione mostra il risultato, proprio come fa il notebook. Provalo:</p>"
+            "html": "<p>Il nome da solo non dice che cosa fa un metodo; la sua voce nella documentazione sì. Nella pagina di <code>String</code> la voce di <code>center</code> comincia così (abbreviata):</p><pre><code>center(size, pad_string = ' ') → new_string\n\nReturns a centered copy of self.\n\n  'hello'.center(10)         # =&gt; \"  hello   \"\n  'hello'.center(20, '-|')   # =&gt; \"-|-|-|-hello-|-|-|-|\"\n\nIf size is less than or equal to the size of self, returns an\nunpadded copy of self.</code></pre><p>Leggi per prima la prima riga. Dopo il nome, tra parentesi ci sono gli argomenti: <code>size</code> è obbligatorio; <code>pad_string = ' '</code> ha un valore predefinito, uno spazio, quindi puoi ometterlo. Dopo la freccia <code>→</code> c'è ciò che ricevi: una nuova stringa. Negli esempi <code># =&gt;</code> mostra il risultato, come <code>=&gt;</code> in questo notebook. Che cosa darà <code>\"bacon\".center(3)</code>? Te lo dice l'ultima frase della voce:</p>"
           },
           {
             "t": "c",
@@ -25103,7 +25645,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Anche i simboli nei nomi dicono qualcosa. <code>String#center</code> con il cancelletto è un <strong>metodo d'istanza</strong>: lo chiami su una stringa, <code>\"bacon\".center(15)</code>. <code>File.read</code> con il punto (a volte scritto <code>File::read</code>) è un <strong>metodo di classe</strong>: lo chiami sulla classe stessa. E <code>Math::PI</code> è una costante.</p><p>Leggi sempre anche che cosa <em>restituisce</em> un metodo: è lì che si nascondono le sorprese. La voce per <code>upcase!</code> dice <code>upcase!(mapping) → self or nil</code> e spiega: “Returns self if any changes are made, nil otherwise.” Quindi <code>nil</code> quando non cambia niente:</p>"
+            "html": "<p><code>\"bacon\"</code>, invariato: 3 è meno della lunghezza della parola, quindi non si aggiunge niente. La documentazione scrive <code>String#center</code> con il cancelletto: è un <strong>metodo d'istanza</strong>, che chiami su una stringa. <code>File.read</code>, con il punto, è un <strong>metodo di classe</strong>: lo chiami sulla classe stessa.</p><p>Le sorprese si nascondono dopo la freccia. La voce di <code>upcase!</code> dice <code>upcase!(mapping) → self or nil</code>: “Returns self if any changes are made, nil otherwise.” Che cosa ti aspetti da <code>\"BACON\".upcase!</code>?</p>"
           },
           {
             "t": "c",
@@ -25111,25 +25653,43 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Se conti sul fatto che <code>upcase!</code> restituisca sempre una stringa, a volte otterrai <code>nil</code>: un candidato per il <code>NoMethodError</code> della lezione {{nr:fehler}}. La documentazione te l'avrebbe detto.</p><p>Resta una domanda: in quale pagina si trova un metodo? Non tutti i metodi che un array sa usare sono nella pagina di <code>Array</code>! Molti vengono da moduli inclusi o da una classe genitore (lezioni {{nr:vererbung}} e {{nr:module}}). Ruby te lo dice: <code>method(:name).owner</code> nomina la classe o il modulo che definisce il metodo, e con esso la pagina giusta della documentazione:</p>"
+            "html": "<p><code>nil</code>: la parola è già in maiuscolo, quindi non cambia niente. Il codice che si aspetta una stringa da <code>upcase!</code> qui riceve <code>nil</code>, e la sua chiamata di metodo successiva finisce in un <code>NoMethodError</code> (lezione {{nr:fehler}}).</p><p>In quale pagina si trova un metodo? Non tutto ciò che sa fare un array sta nella pagina di <code>Array</code>: molti metodi vengono da un modulo che <code>Array</code> include (lezione {{nr:module}}). <code>method(:name).owner</code> indica la classe o il modulo che definisce un metodo, e quindi la pagina da aprire:</p>"
           },
           {
             "t": "c",
-            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:each_slice).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
+            "code": "p [1, 2, 3].method(:map).owner\np [1, 2, 3].method(:tally).owner\np \"bacon\".method(:between?).owner\n5.method(:puts).owner"
           },
           {
             "t": "h",
-            "html": "<p>Quindi <code>map</code> si trova nella pagina di <code>Array</code>, <code>each_slice</code> in <code>Enumerable</code>, <code>between?</code> in <code>Comparable</code> e <code>puts</code> in <code>Kernel</code>. E <code>\"bacon\".respond_to?(:upcase)</code> chiede semplicemente se un oggetto conosce un metodo: <code>true</code> o <code>false</code>.</p><p>E le gem? La loro pagina su <a href='https://rubygems.org' target='_blank'>rubygems.org</a> rimanda alla documentazione e al codice sorgente. Molte gem si presentano nel loro README su GitHub, e la documentazione dei metodi di quasi tutte le gem si trova su <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a>.</p><div class='offweb'><strong>Sul tuo computer</strong> la documentazione può essere disponibile anche senza internet, a seconda di come è stato installato Ruby. Nel terminale la mostra <code>ri</code>, in IRB il comando <code>show_doc</code>:<pre><code>$ ri String#center\n$ ri Enumerable\n$ irb\nirb(main):001&gt; show_doc Integer#digits</code></pre>Se <code>ri</code> non trova niente, la documentazione lì non è stata installata: allora usa il sito web.</div><p>Per l'uso quotidiano c'è una scorciatoia: il <button type='button' class='cheat-link'>📋 Promemoria</button> riassume ogni argomento di questo corso e collega ciascuno alla pagina corrispondente della documentazione.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (la stessa documentazione con una casella di ricerca) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (gem)</div><div class='task'><strong>Esercizio – lavoro da detective:</strong> trova nella documentazione due metodi che ancora non conosci. 1. La pagina di <code>Integer</code> ha un metodo che scompone un numero nelle sue cifre: usalo per calcolare la somma delle cifre di 2026 (2 + 0 + 2 + 6) come <code>digit_sum</code>. 2. <code>Enumerable</code> ha un metodo che taglia una lista in pezzi di uguale grandezza: con esso <code>[1, 2, 3, 4, 5, 6]</code> diventa <code>pairs</code>, cioè <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
+            "html": "<p>Quindi <code>map</code> sta nella pagina di <code>Array</code>, <code>tally</code> in <code>Enumerable</code>, <code>between?</code> in <code>Comparable</code> e <code>puts</code> in <code>Kernel</code>. Per una gem, la sua pagina su <a href='https://rubygems.org' target='_blank'>rubygems.org</a> rimanda alla documentazione, e <a href='https://www.rubydoc.info/gems/nokogiri' target='_blank'>rubydoc.info</a> mostra la documentazione dei metodi delle gem.</p><div class='offweb'><strong>Sul tuo computer</strong>, a seconda di come è stato installato Ruby, la documentazione funziona anche senza internet: nel terminale la mostra <code>ri</code>, in IRB <code>show_doc</code>.<pre><code>$ ri String#center\n$ irb\nirb(main):001&gt; show_doc Array#map</code></pre>Se <code>ri</code> non trova niente, la documentazione lì non è stata installata: usa il sito web.</div><p>Il <button type='button' class='cheat-link'>📋 Promemoria</button> collega ogni argomento di questo corso alla sua pagina nella documentazione.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/' target='_blank'>docs.ruby-lang.org</a> · <a href='https://rubyapi.org/' target='_blank'>rubyapi.org</a> (la stessa documentazione con una casella di ricerca) · <a href='https://www.rubydoc.info/' target='_blank'>rubydoc.info</a> (gem)</div><div class='task'><strong>Esercizio:</strong> un lavoro da detective. Trova due metodi che ancora non conosci, nella documentazione o con <code>grep</code>. 1. <code>Integer</code> ha un metodo che scompone un numero nelle sue cifre: usalo per mettere la somma delle cifre di 2026 (2 + 0 + 2 + 6) in <code>digit_sum</code>. 2. <code>Enumerable</code> ha un metodo che taglia una lista in pezzi della stessa grandezza: usalo per trasformare <code>[1, 2, 3, 4, 5, 6]</code> in <code>pairs</code>, cioè <code>[[1, 2], [3, 4], [5, 6]]</code>.</div>"
           },
           {
             "t": "x",
             "code": "# 1. La somma delle cifre di 2026\n# digit_sum = ...\n\n# 2. La lista a coppie\n# pairs = ...\n",
             "hints": [
-              "Nella pagina di Integer cerca un metodo che inizia con <code>dig</code> (poi somma il risultato con <code>sum</code>); in Enumerable cercane uno che inizia con <code>each_</code> e ha slice nel nome. Se ottieni un Enumerator, ti aiuta <code>to_a</code>."
+              "Cerca come nella seconda cella: quali metodi di <code>2026</code> hanno <code>dig</code> nel nome, quali metodi della lista hanno <code>slice</code>? Oppure guarda le pagine di <code>Integer</code> ed <code>Enumerable</code>."
             ],
-            "check": "digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && code.include?(\"digits\") && code.include?(\"each_slice\")",
-            "hint": "Cerchi <code>digits</code> e <code>each_slice</code>: <code>2026.digits.sum</code>. E attenzione, la documentazione dice <code>each_slice(n) → enumerator</code>: senza blocco ottieni un Enumerator, e solo <code>.to_a</code> lo trasforma in un array: <code>[1, 2, 3, 4, 5, 6].each_slice(2).to_a</code>.",
-            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a"
+            "check": "->(src) { digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] && src.match?(/\\bdigits\\b/) && src.include?(\"each_slice\") && !src.match?(/\\bdigit_sum\\s*=\\s*10\\b/) && !src.gsub(/[=!]=\\s*\\[[\\s\\S]*?\\]\\s*\\]/, \"\").match?(/\\[\\s*\\[/) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" })",
+            "hint": "Cerchi <code>digits</code> ed <code>each_slice</code>. <code>digits</code> dà un array, e <code>sum</code> lo somma. La documentazione dice <code>each_slice(n) → enumerator</code>: senza blocco ottieni un Enumerator, e <code>to_a</code> lo trasforma in un array.",
+            "solution": "digit_sum = 2026.digits.sum\npairs = [1, 2, 3, 4, 5, 6].each_slice(2).to_a",
+            "feedback": [
+              {
+                "if": "(pairs.to_a.first(2) == [[1, 2], [2, 3]] rescue false)",
+                "say": "Le tue coppie si sovrappongono: <code>[1, 2]</code>, <code>[2, 3]</code>… Questo è <code>each_cons</code>, che avanza di uno alla volta. <code>each_slice</code> taglia la lista in pezzi separati."
+              },
+              {
+                "if": "(pairs.is_a?(Enumerator) rescue false)",
+                "say": "<code>pairs</code> è un Enumerator, non ancora un array: senza blocco <code>each_slice(2)</code> ne restituisce uno, come dice la sua voce. Aggiungi <code>.to_a</code>."
+              },
+              {
+                "if": "(digit_sum == [6, 2, 0, 2] rescue false)",
+                "say": "<code>digit_sum</code> contiene le cifre stesse, <code>[6, 2, 0, 2]</code>: <code>digits</code> comincia dall'ultima. Sommale con <code>sum</code>."
+              },
+              {
+                "if": "(digit_sum == 10 && pairs == [[1, 2], [3, 4], [5, 6]] rescue false)",
+                "say": "I valori sono giusti, ma questo esercizio è un lavoro da detective: lascia che siano <code>digits</code> ed <code>each_slice</code> a calcolarli, senza scrivere tu un risultato."
+              }
+            ]
           }
         ]
       }
@@ -25141,7 +25701,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Dateien lesen und schreiben</h2><p>Bis jetzt vergisst dein Programm alles, sobald die Zelle fertig ist. Wer sich etwas merken will – Notizen, Punktestände, Messwerte –, schreibt es in eine <strong>Datei</strong>. In Ruby ist das ein Zweizeiler: <code>File.write</code> legt die Datei an (oder überschreibt sie) und <code>File.read</code> holt den ganzen Inhalt als String zurück:</p>"
+            "html": "<h2>Dateien lesen und schreiben</h2><p>Eine Variable lebt, solange dein Programm läuft. Was beim nächsten Mal noch da sein soll – Notizen, Punktestände, eine Einkaufsliste –, kommt in eine <strong>Datei</strong>. <code>File.write</code> bekommt einen Dateinamen und den Text, der hinein soll; <code>File.read</code> gibt dir den ganzen Text als String zurück:</p>"
           },
           {
             "t": "c",
@@ -25149,7 +25709,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Datei erscheint als Download unter der Zelle – und <code>show_files</code> zeigt dir den Ordner, in dem du gerade arbeitest. Ob es eine Datei gibt, fragst du mit <code>File.exist?</code>, bevor du sie liest:</p>"
+            "html": "<p>Im Ergebnis steht jeder Zeilenumbruch als <code>\\n</code>: Die Datei hat zwei Zeilen. Unter der Zelle kannst du sie auch herunterladen. <code>show_files</code> öffnet den Ordner, in dem du arbeitest – dort liegen auch ein paar Beispieldateien der Seite –, und <code>File.exist?</code> sagt dir, ob es eine Datei gibt, bevor du sie liest:</p>"
           },
           {
             "t": "c",
@@ -25157,7 +25717,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Meistens willst du eine Datei <em>zeilenweise</em>: <code>lines</code> zerlegt den String an den Zeilenumbrüchen, <code>chomp: true</code> schneidet die Umbrüche gleich ab. Dann hast du ein Array und kannst alles damit tun, was du aus Lektion {{nr:arrays}} (Arrays) kennst:</p>"
+            "html": "<p>Meistens willst du eine Datei Zeile für Zeile. <code>lines</code> zerschneidet den String an jedem Zeilenumbruch, und <code>chomp: true</code> wirft die Umbrüche selbst weg. Heraus kommt ein Array, und damit geht alles aus Lektion {{nr:arrays}}:</p>"
           },
           {
             "t": "c",
@@ -25165,15 +25725,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vorsicht: <code>File.write</code> ersetzt den Inhalt. Willst du etwas <em>anhängen</em>, lies die Datei zuerst, häng den neuen Text an und schreib alles zurück:</p>"
+            "html": "<p>Jetzt stehen zwei Zeilen in der Datei. Die nächste Zelle schreibt noch einmal hinein, diesmal nur <code>Brot kaufen</code>. Was steht danach in der Datei: drei Zeilen oder eine? Entscheide dich, dann führ sie aus:</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notizen.txt\", File.read(\"notizen.txt\") + \"Brot kaufen\\n\")\nputs File.read(\"notizen.txt\")"
+            "code": "File.write(\"notizen.txt\", \"Brot kaufen\\n\")\nputs File.read(\"notizen.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>Eine Zeile pro Eintrag, die Felder durch Kommas getrennt – so sieht die einfachste Tabellendatei aus (CSV). Lesen heisst dann: Zeile für Zeile durchgehen, jede mit <code>split</code> zerlegen und die Teile verwenden:</p>"
+            "html": "<p>Eine: <code>File.write</code> ersetzt, was in der Datei stand – Speck und Eier sind weg. Soll der Text ans Ende, gib <code>mode: \"a\"</code> mit (a wie <em>append</em>, anhängen). Schreib in der Zelle oben <code>, mode: \"a\"</code> hinter <code>\"Brot kaufen\\n\"</code> und führ sie ein paar Mal aus: Jetzt kommt bei jedem Lauf eine Zeile dazu.</p><p>Ein Eintrag pro Zeile, die Felder durch Kommas getrennt: Das ist eine <strong>CSV</strong>-Datei, die einfachste Form einer Tabelle. Um sie zu lesen, gehst du die Zeilen durch und zerlegst jede mit <code>split</code>:</p>"
           },
           {
             "t": "c",
@@ -25181,7 +25741,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und zum Aufräumen: <code>File.delete</code> löscht eine Datei. Danach ist sie weg – <code>File.exist?</code> sagt <code>false</code>, und <code>File.read</code> würde einen Fehler melden.</p>"
+            "html": "<p><code>split(\",\")</code> zerschneidet eine Zeile an jedem Komma, und <code>artikel, preis = …</code> legt die zwei Stücke in zwei Variablen. Beide sind Strings, darum macht <code>to_f</code> aus dem Preis eine Zahl, bevor er dazugezählt wird. Zum Aufräumen löscht <code>File.delete</code> eine Datei. Führ die Zelle aus und schau, was <code>File.exist?</code> danach sagt:</p>"
           },
           {
             "t": "c",
@@ -25189,17 +25749,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='Auf deinem Computer'><p>Dort schreiben dieselben Methoden echte Dateien auf die Festplatte – <code>File.write(\"notizen.txt\", …)</code> landet im Ordner, in dem du <code>ruby</code> gestartet hast. Zum Anhängen gibt es dort auch <code>File.open(\"notizen.txt\", \"a\") { |f| f.puts \"Brot kaufen\" }</code>, und <code>Dir.glob(\"*.txt\")</code> listet alle Textdateien im Ordner. Hier im Browser leben die Dateien nur auf dieser Seite: Was eine Zelle schreibt, erscheint als Download unter ihr – so nimmst du es mit.</p></div><p>Im Aufbaukurs, Lektion {{nr:tl-formats}} (Daten speichern), speicherst du mit denselben Handgriffen ganze Datensätze als CSV, JSON und YAML.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Datei <code>einkauf.txt</code> mit drei Zeilen – in jeder ein Artikel. Lies sie danach wieder ein und speichere die drei Zeilen, ohne Zeilenumbruch, im Array <code>artikel</code>.</div>"
+            "html": "<div class='offweb' data-title='Auf deinem Computer'><p>Dort schreiben dieselben Methoden echte Dateien auf die Festplatte, in den Ordner, in dem du <code>ruby</code> gestartet hast, und die Dateien bleiben, wenn das Programm endet. Auf dieser Seite bleiben sie, bis du die Seite neu lädst: Willst du eine behalten, nimm den Download-Link unter der Zelle.</p></div><p>In Lektion {{nr:tl-formats}} speicherst du auf dieselbe Weise ganze Datensätze, als CSV, JSON und YAML.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Datei <code>einkauf.txt</code> mit drei Zeilen, in jeder ein Artikel. Lies die Datei danach wieder ein und leg ihre drei Zeilen, ohne Zeilenumbrüche, ins Array <code>artikel</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Schreib einkauf.txt mit drei Zeilen (je ein Artikel),\n# dann lies sie zurück: die Zeilen ohne Umbruch in artikel\n",
             "hints": [
-              "Zwei Schritte: Zuerst <code>File.write</code> mit einem String, in dem die drei Artikel durch Zeilenumbrüche getrennt sind. Dann <code>File.read</code>, und daraus mit <code>lines</code> ein Array machen."
+              "Zwei Schritte. Zuerst <code>File.write</code>, mit einem Text, in dem nach jedem Artikel ein Zeilenumbruch steht, <code>\\n</code>. Dann <code>File.read</code>, und aus dem Ergebnis machst du mit <code>lines</code> ein Array, wie bei den Notizen."
             ],
-            "check": "File.exist?(\"einkauf.txt\") && artikel.is_a?(Array) && artikel.length == 3 && artikel.all? { |a| a.is_a?(String) && !a.empty? && !a.include?(\"\\n\") } && artikel == File.read(\"einkauf.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"einkauf.txt\", \"Speck\\nEier\\nBrot\\n\")</code> und dann <code>artikel = File.read(\"einkauf.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"einkauf.txt\", \"Speck\\nEier\\nBrot\\n\")\nartikel = File.read(\"einkauf.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"einkauf.txt\") && artikel.is_a?(Array) && artikel.length == 3 && artikel.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && artikel == File.read(\"einkauf.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "Der Text sieht etwa so aus: <code>\"Speck\\nEier\\nBrot\\n\"</code>. Zum Zurücklesen rufst du <code>File.read(\"einkauf.txt\")</code> auf und hängst <code>.lines(chomp: true)</code> an; das kommt in <code>artikel</code>.",
+            "solution": "File.write(\"einkauf.txt\", \"Speck\\nEier\\nBrot\\n\")\nartikel = File.read(\"einkauf.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(artikel.is_a?(String) rescue false)",
+                "say": "<code>artikel</code> ist noch ein einziger String: <code>File.read</code> gibt dir den ganzen Text. <code>lines</code> macht daraus ein Array, ein Element pro Zeile."
+              },
+              {
+                "if": "(artikel.is_a?(Array) && artikel.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Deine Zeilen enden noch mit ihrem Zeilenumbruch, etwa <code>\"Speck\\n\"</code>. <code>lines(chomp: true)</code> schneidet die Umbrüche beim Zerlegen ab."
+              },
+              {
+                "if": "(artikel.is_a?(Array) && artikel.length != 3 rescue false)",
+                "say": "In <code>artikel</code> gehören genau drei Zeilen, eine pro Artikel. Schau dir den Text an, den du schreibst: nach jedem Artikel ein <code>\\n</code> und keine leere Zeile."
+              },
+              {
+                "if": "(->(src, set) { artikel.is_a?(Array) && artikel.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bartikel\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "Die drei Artikel sind da, aber eingetippt. Die Aufgabe will sie aus der Datei zurückgelesen haben: Lass <code>File.read</code> sie holen."
+              }
+            ]
           },
           {
             "t": "h",
@@ -25212,9 +25790,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lies die Datei mit <code>File.read</code>, zerlege sie mit <code>lines</code> und jede Zeile mit <code>split(\",\")</code> in Name und Zahl. Die Zahl ist ein String – <code>to_i</code> macht sie zum Rechnen bereit."
             ],
-            "check": "File.exist?(\"punkte.txt\") && total == 22 && bester == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"punkte.txt\") && total == 22 && bester == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbester\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>zeilen = File.read(\"punkte.txt\").lines(chomp: true).map { |zeile| zeile.split(\",\") }</code>, dann <code>total = zeilen.sum { |name, punkte| punkte.to_i }</code> und <code>bester = zeilen.max_by { |name, punkte| punkte.to_i }[0]</code>.",
-            "solution": "File.write(\"punkte.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nzeilen = File.read(\"punkte.txt\").lines(chomp: true).map { |zeile| zeile.split(\",\") }\ntotal = zeilen.sum { |name, punkte| punkte.to_i }\nbester = zeilen.max_by { |name, punkte| punkte.to_i }[0]"
+            "solution": "File.write(\"punkte.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nzeilen = File.read(\"punkte.txt\").lines(chomp: true).map { |zeile| zeile.split(\",\") }\ntotal = zeilen.sum { |name, punkte| punkte.to_i }\nbester = zeilen.max_by { |name, punkte| punkte.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(bester == \"Isi\" rescue false)",
+                "say": "Isi vor Kaz? Als Strings verglichen kommt <code>\"7\"</code> nach <code>\"12\"</code>, so wie Wörter im Wörterbuch sortiert sind. Vergleich die Punkte als Zahlen, mit <code>to_i</code>."
+              },
+              {
+                "if": "(bester == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>bester</code> enthält die ganze Zeile, <code>[\"Kaz\", \"12\"]</code>. Der Name ist ihr erstes Element: Häng <code>[0]</code> an."
+              },
+              {
+                "if": "(total == 22 && bester == \"Kaz\" rescue false)",
+                "say": "Beide Werte stimmen, sind aber eingetippt. Lass den Code sie aus der Datei ausrechnen, mit <code>File.read</code> und <code>split</code>."
+              }
+            ]
           }
         ]
       },
@@ -25224,7 +25816,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Reading and writing files</h2><p>Until now your program forgets everything as soon as the cell is done. To remember something – notes, high scores, measurements – you write it to a <strong>file</strong>. In Ruby that is two lines: <code>File.write</code> creates the file (or overwrites it) and <code>File.read</code> brings the whole content back as a string:</p>"
+            "html": "<h2>Reading and writing files</h2><p>A variable lasts as long as your program runs. What should still be there next time – notes, scores, a shopping list – goes into a <strong>file</strong>. <code>File.write</code> takes a file name and the text to store; <code>File.read</code> gives you the whole text back as a string:</p>"
           },
           {
             "t": "c",
@@ -25232,7 +25824,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The file appears as a download below the cell – and <code>show_files</code> shows you the folder you are working in. Whether a file exists you ask with <code>File.exist?</code> before reading it:</p>"
+            "html": "<p>In the result each line break shows as <code>\\n</code>: the file has two lines. Below the cell you can also download it. <code>show_files</code> opens the folder you work in, where the page keeps a few sample files too, and <code>File.exist?</code> tells you whether a file is there before you read it:</p>"
           },
           {
             "t": "c",
@@ -25240,7 +25832,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Most of the time you want a file <em>line by line</em>: <code>lines</code> splits the string at the line breaks, <code>chomp: true</code> cuts the breaks off right away. Then you have an array and can do everything you know from lesson {{nr:arrays}} (arrays) with it:</p>"
+            "html": "<p>Most of the time you want a file line by line. <code>lines</code> cuts the string at each line break, and <code>chomp: true</code> drops the breaks themselves. What you get is an array, so everything from lesson {{nr:arrays}} works on it:</p>"
           },
           {
             "t": "c",
@@ -25248,15 +25840,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Careful: <code>File.write</code> replaces the content. To <em>append</em> something, read the file first, add the new text and write it all back:</p>"
+            "html": "<p>The file holds two lines now. The next cell writes to it once more, this time only <code>buy bread</code>. What will the file hold afterwards: three lines, or one? Decide, then run it:</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>One line per entry, the fields separated by commas – that is what the simplest table file looks like (CSV). Reading it means: go through it line by line, cut each with <code>split</code> and use the parts:</p>"
+            "html": "<p>One: <code>File.write</code> replaces whatever the file held, and the bacon and eggs are gone. To add to the end instead, give it <code>mode: \"a\"</code> (a for <em>append</em>). Write <code>, mode: \"a\"</code> after <code>\"buy bread\\n\"</code> in the cell above and run it a few times: each run now adds a line.</p><p>One entry per line, its fields separated by commas: that is a <strong>CSV</strong> file, the simplest kind of table. To read one, go through the lines and cut each one with <code>split</code>:</p>"
           },
           {
             "t": "c",
@@ -25264,7 +25856,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And for tidying up: <code>File.delete</code> removes a file. After that it is gone – <code>File.exist?</code> says <code>false</code>, and <code>File.read</code> would report an error.</p>"
+            "html": "<p><code>split(\",\")</code> cuts a line at each comma, and <code>item, price = …</code> puts the two pieces into two variables. Both are strings, so <code>to_f</code> turns the price into a number before it is added. To tidy up, <code>File.delete</code> removes a file. Run the cell and see what <code>File.exist?</code> says afterwards:</p>"
           },
           {
             "t": "c",
@@ -25272,17 +25864,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='On your machine'><p>There, the same methods write real files to disk – <code>File.write(\"notes.txt\", …)</code> lands in the folder you started <code>ruby</code> in. For appending there is also <code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>, and <code>Dir.glob(\"*.txt\")</code> lists every text file in the folder. Here in the browser the files live on this page only: what a cell writes appears as a download below it – that is how you take it with you.</p></div><p>In the advanced course, lesson {{nr:tl-formats}} (saving data), you store whole records as CSV, JSON and YAML with the same moves.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Task:</strong> Write the file <code>shopping.txt</code> with three lines – one item in each. Then read it back and store the three lines, without their line breaks, in the array <code>items</code>.</div>"
+            "html": "<div class='offweb' data-title='On your machine'><p>The same methods write real files to the disk there, into the folder you started <code>ruby</code> from, and the files stay after the program ends. On this page they last until you reload it: to keep one, use its download link below the cell.</p></div><p>In lesson {{nr:tl-formats}} you store whole records the same way, as CSV, JSON and YAML.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Task:</strong> Write the file <code>shopping.txt</code> with three lines, one item on each. Then read the file back and put its three lines, without their line breaks, into the array <code>items</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Write shopping.txt with three lines (one item each),\n# then read it back: the lines, without their line breaks, in items\n",
             "hints": [
-              "Two steps: first <code>File.write</code> with a string in which the three items are separated by line breaks. Then <code>File.read</code>, and make an array of it with <code>lines</code>."
+              "Two steps. First <code>File.write</code>, with a text in which a line break, <code>\\n</code>, follows each item. Then <code>File.read</code>, and make an array of what it gives with <code>lines</code>, as you did with the notes."
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code> and then <code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "The text to write looks like <code>\"bacon\\neggs\\nbread\\n\"</code>. To read it back, call <code>File.read(\"shopping.txt\")</code> and then <code>.lines(chomp: true)</code> on the result; that goes into <code>items</code>.",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code> is still one string: <code>File.read</code> gives you the whole text. <code>lines</code> turns it into an array, one element per line."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Your lines still end in their line break, like <code>\"bacon\\n\"</code>. <code>lines(chomp: true)</code> cuts the breaks off as it splits."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "<code>items</code> should hold exactly three lines, one per item. Look at the text you write: one <code>\\n</code> after each item, and no empty line."
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "The three items are there, but typed in. The task wants them read back from the file: let <code>File.read</code> fetch them."
+              }
+            ]
           },
           {
             "t": "h",
@@ -25295,9 +25905,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Read the file with <code>File.read</code>, cut it with <code>lines</code> and every line with <code>split(\",\")</code> into name and number. The number is a string – <code>to_i</code> makes it ready for arithmetic."
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>, then <code>total = rows.sum { |name, points| points.to_i }</code> and <code>best = rows.max_by { |name, points| points.to_i }[0]</code>.",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "Isi ahead of Kaz? As strings, <code>\"7\"</code> comes after <code>\"12\"</code>, the way words are sorted in a dictionary. Compare the points as numbers, with <code>to_i</code>."
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code> holds the whole row, <code>[\"Kaz\", \"12\"]</code>. The name is its first element: add <code>[0]</code>."
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "Both values are right, but typed in. Let the code work them out from the file, with <code>File.read</code> and <code>split</code>."
+              }
+            ]
           }
         ]
       },
@@ -25307,7 +25931,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>ファイルの読み書き</h2><p>これまでのプログラムは、セルが終わるとすべて忘れてしまいます。メモ、ハイスコア、測定値など、何かを覚えておきたいときは<strong>ファイル</strong>に書きます。Rubyなら2行です。<code>File.write</code>がファイルを作り（あるいは上書きし）、<code>File.read</code>が中身全体を文字列として返します：</p>"
+            "html": "<h2>ファイルの読み書き</h2><p>変数が生きているのは、プログラムが動いているあいだだけです。メモや点数、買い物リストのように次回も残しておきたいものは、<strong>ファイル</strong>に書きます。<code>File.write</code>にはファイル名と保存するテキストを渡します。<code>File.read</code>は、そのテキスト全体を文字列として返します：</p>"
           },
           {
             "t": "c",
@@ -25315,7 +25939,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ファイルはセルの下にダウンロードとして現れます。<code>show_files</code>を使うと、今作業しているフォルダが見られます。ファイルがあるかどうかは、読む前に<code>File.exist?</code>で確かめます：</p>"
+            "html": "<p>結果の中では、改行が<code>\\n</code>と表示されます。つまり、このファイルは2行です。セルの下からダウンロードすることもできます。<code>show_files</code>は作業中のフォルダを開きます（ページが用意したサンプルファイルもいくつか入っています）。<code>File.exist?</code>を使えば、読む前にファイルがあるかどうかを確かめられます：</p>"
           },
           {
             "t": "c",
@@ -25323,7 +25947,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>たいていは、ファイルを<em>1行ずつ</em>扱いたいものです。<code>lines</code>は文字列を改行で分け、<code>chomp: true</code>は改行をその場で切り落とします。あとは配列なので、レッスン{{nr:arrays}}（配列）で学んだことが全部使えます：</p>"
+            "html": "<p>たいていは、ファイルを1行ずつ扱いたくなります。<code>lines</code>は文字列を改行ごとに切り分け、<code>chomp: true</code>は改行そのものを取りのぞきます。できあがるのは配列なので、レッスン{{nr:arrays}}で学んだことがすべて使えます：</p>"
           },
           {
             "t": "c",
@@ -25331,15 +25955,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>注意：<code>File.write</code>は中身を置きかえます。何かを<em>追加</em>したいときは、先にファイルを読んで、新しいテキストを足して、全部を書き戻します：</p>"
+            "html": "<p>いまファイルには2行あります。次のセルは、もう一度このファイルに書きこみます。今度は<code>buy bread</code>だけです。そのあと、ファイルの中身は3行でしょうか、それとも1行でしょうか？予想してから実行してみましょう：</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>1行に1件、項目はカンマ区切り。これがいちばん簡単な表のファイル（CSV）です。読むときは、1行ずつたどって、<code>split</code>で分けて、その部分を使います：</p>"
+            "html": "<p>答えは1行です。<code>File.write</code>はファイルの中身を丸ごと置きかえるので、ベーコンと卵は消えてしまいました。末尾に足したいときは<code>mode: \"a\"</code>を渡します（aはappend、「追加」のaです）。上のセルの<code>\"buy bread\\n\"</code>のうしろに<code>, mode: \"a\"</code>と書いて、何回か実行してみましょう。実行するたびに1行ずつ増えていきます。</p><p>1行に1件を書き、項目はカンマで区切ります。これが<strong>CSV</strong>ファイルで、表を書くいちばん基本的な形です。読むときは行を1つずつたどり、<code>split</code>で切り分けます：</p>"
           },
           {
             "t": "c",
@@ -25347,7 +25971,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>片づけには<code>File.delete</code>でファイルを消します。消したあとは<code>File.exist?</code>が<code>false</code>になり、<code>File.read</code>はエラーになります。</p>"
+            "html": "<p><code>split(\",\")</code>は行をカンマごとに切り分け、<code>item, price = …</code>は2つの部分を2つの変数に入れます。どちらも文字列なので、足す前に<code>to_f</code>で値段を数に変えています。片づけには<code>File.delete</code>でファイルを消します。セルを実行して、消したあとに<code>File.exist?</code>が何を返すか見てみましょう：</p>"
           },
           {
             "t": "c",
@@ -25355,17 +25979,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='自分のコンピューターでは'><p>そこでは、同じメソッドが本物のファイルをディスクに書きます。<code>File.write(\"notes.txt\", …)</code>は、<code>ruby</code>を起動したフォルダに保存されます。追記には<code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>もあり、<code>Dir.glob(\"*.txt\")</code>はフォルダ内のテキストファイルをすべて一覧にします。このブラウザの中では、ファイルはこのページの中だけに存在します。セルが書いたファイルはそのセルの下にダウンロードとして現れるので、そこから持ち帰れます。</p></div><p>応用コースのレッスン{{nr:tl-formats}}（データの保存）では、同じ手順でデータ全体をCSV、JSON、YAMLとして保存します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/File.html' target='_blank'>File</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/IO/s/write.html' target='_blank'>File.write</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/lines.html' target='_blank'>String#lines</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>課題：</strong>3行のファイル<code>shopping.txt</code>を書きましょう。1行に品物を1つ入れます。それから読み戻して、改行を取りのぞいた3行を配列<code>items</code>に入れてください。</div>"
+            "html": "<div class='offweb' data-title='自分のコンピューターでは'><p>同じメソッドが本物のファイルをディスクに書きます。保存先は<code>ruby</code>を起動したフォルダで、プログラムが終わってもファイルは残ります。このページでは、ページを再読み込みするまでしか残りません。とっておきたいファイルは、セルの下のダウンロードリンクから保存してください。</p></div><p>レッスン{{nr:tl-formats}}では、同じやり方でデータ全体をCSV、JSON、YAMLとして保存します。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/class/File.html' target='_blank'>File</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/IO/s/write.html' target='_blank'>File.write</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/lines.html' target='_blank'>String#lines</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/String/i/split.html' target='_blank'>String#split</a></div><div class='task'><strong>課題：</strong>ファイル<code>shopping.txt</code>を3行で書きましょう。1行に品物を1つずつ入れます。それからファイルを読み戻して、改行を取りのぞいた3行を配列<code>items</code>に入れてください。</div>"
           },
           {
             "t": "x",
             "code": "# shopping.txt に3行（1行に品物1つ）を書いて、\n# 読み戻す：改行を除いた行を items に\n",
             "hints": [
-              "2ステップだよ。まず<code>File.write</code>に、3つの品物を改行で区切った文字列を渡す。次に<code>File.read</code>で読んで、<code>lines</code>で配列にするんだ。"
+              "2ステップだよ。まず<code>File.write</code>で、品物ごとに改行<code>\\n</code>を入れた文字列を書く。次に<code>File.read</code>で読んで、メモのときと同じように<code>lines</code>で配列にしよう。"
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code>、それから<code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>だよ。",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "書く文字列は<code>\"bacon\\neggs\\nbread\\n\"</code>のような形。読み戻すには<code>File.read(\"shopping.txt\")</code>を呼んで、その結果に<code>.lines(chomp: true)</code>をつなげる。それを<code>items</code>に入れよう。",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code>はまだ1つの長い文字列だよ。<code>File.read</code>はテキスト全体を返すからね。<code>lines</code>を使うと、1行が1要素の配列になるよ。"
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "どの行の終わりにもまだ改行が残っているよ（たとえば<code>\"bacon\\n\"</code>）。<code>lines(chomp: true)</code>なら、分けるときに改行を切り落としてくれるよ。"
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "<code>items</code>には、品物1つにつき1行、ちょうど3行が入るはずだよ。書きこむ文字列を見直してみて。品物ごとに<code>\\n</code>を1つ、空の行はなし。"
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "3つの品物はそろっているけど、手で打ちこんだものだね。課題ではファイルから読み戻すことになっているよ。<code>File.read</code>に取ってきてもらおう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -25378,9 +26020,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>File.read</code>でファイルを読んで、<code>lines</code>で行に分けて、各行を<code>split(\",\")</code>で名前と数に分けてみて。数は文字列のままだから、<code>to_i</code>で計算できるようにしてね。"
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>、それから<code>total = rows.sum { |name, points| points.to_i }</code>と<code>best = rows.max_by { |name, points| points.to_i }[0]</code>だよ。",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "IsiがKazより上？文字列として比べると、辞書の並びと同じで<code>\"7\"</code>は<code>\"12\"</code>より後ろになるんだ。点数は<code>to_i</code>で数にしてから比べよう。"
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code>には行全体の<code>[\"Kaz\", \"12\"]</code>が入っているよ。名前は最初の要素だから、<code>[0]</code>をつけよう。"
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "どちらの値も合っているけど、手で打ちこんだものだね。<code>File.read</code>と<code>split</code>を使って、ファイルから計算させよう。"
+              }
+            ]
           }
         ]
       },
@@ -25390,7 +26046,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Lire et écrire des fichiers</h2><p>Jusqu'ici, votre programme oublie tout dès que la cellule est terminée. Pour retenir quelque chose (des notes, des meilleurs scores, des mesures), vous l'écrivez dans un <strong>fichier</strong>. En Ruby, cela tient en deux lignes : <code>File.write</code> crée le fichier (ou l'écrase) et <code>File.read</code> en récupère tout le contenu sous forme de chaîne :</p>"
+            "html": "<h2>Lire et écrire des fichiers</h2><p>Une variable ne vit que le temps que tourne votre programme. Ce qui doit encore être là la prochaine fois – des notes, des scores, une liste de courses – va dans un <strong>fichier</strong>. <code>File.write</code> reçoit un nom de fichier et le texte à y ranger ; <code>File.read</code> vous rend tout le texte sous forme de chaîne :</p>"
           },
           {
             "t": "c",
@@ -25398,7 +26054,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le fichier apparaît sous la cellule, prêt à être téléchargé, et <code>show_files</code> vous montre le dossier dans lequel vous travaillez. Pour savoir si un fichier existe avant de le lire, demandez-le avec <code>File.exist?</code> :</p>"
+            "html": "<p>Dans le résultat, chaque saut de ligne apparaît sous la forme <code>\\n</code> : le fichier compte deux lignes. Sous la cellule, vous pouvez aussi le télécharger. <code>show_files</code> ouvre le dossier où vous travaillez, où la page range aussi quelques fichiers d'exemple, et <code>File.exist?</code> vous dit si un fichier existe avant que vous le lisiez :</p>"
           },
           {
             "t": "c",
@@ -25406,7 +26062,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La plupart du temps, on veut lire un fichier <em>ligne par ligne</em> : <code>lines</code> découpe la chaîne aux sauts de ligne, et <code>chomp: true</code> supprime directement ces sauts. Vous obtenez alors un array, avec lequel vous pouvez faire tout ce que vous connaissez de la leçon {{nr:arrays}} (les arrays) :</p>"
+            "html": "<p>Le plus souvent, on veut un fichier ligne par ligne. <code>lines</code> coupe la chaîne à chaque saut de ligne, et <code>chomp: true</code> retire les sauts eux-mêmes. Vous obtenez un tableau, et tout ce que vous avez vu dans la leçon {{nr:arrays}} s'y applique :</p>"
           },
           {
             "t": "c",
@@ -25414,15 +26070,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Attention : <code>File.write</code> remplace le contenu. Pour <em>ajouter</em> quelque chose, lisez d'abord le fichier, ajoutez le nouveau texte et réécrivez le tout :</p>"
+            "html": "<p>Le fichier contient maintenant deux lignes. La cellule suivante y écrit encore une fois, cette fois seulement <code>buy bread</code>. Que contiendra le fichier ensuite : trois lignes, ou une seule ? Décidez, puis exécutez-la :</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>Une ligne par entrée, les champs séparés par des virgules : voilà à quoi ressemble le plus simple des fichiers de tableau (CSV). Le lire, c'est le parcourir ligne par ligne, découper chacune avec <code>split</code> et utiliser les morceaux :</p>"
+            "html": "<p>Une seule : <code>File.write</code> remplace tout ce que contenait le fichier, et le bacon et les œufs ont disparu. Pour ajouter à la fin, passez-lui <code>mode: \"a\"</code> (a comme <em>append</em>, ajouter). Écrivez <code>, mode: \"a\"</code> après <code>\"buy bread\\n\"</code> dans la cellule ci-dessus et exécutez-la plusieurs fois : chaque exécution ajoute maintenant une ligne.</p><p>Une entrée par ligne, ses champs séparés par des virgules : voilà un fichier <strong>CSV</strong>, la forme de tableau la plus simple. Pour le lire, parcourez les lignes et coupez chacune avec <code>split</code> :</p>"
           },
           {
             "t": "c",
@@ -25430,7 +26086,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et pour faire le ménage : <code>File.delete</code> supprime un fichier. Ensuite, il a disparu : <code>File.exist?</code> répond <code>false</code>, et <code>File.read</code> signalerait une erreur.</p>"
+            "html": "<p><code>split(\",\")</code> coupe une ligne à chaque virgule, et <code>item, price = …</code> range les deux morceaux dans deux variables. Ce sont des chaînes : <code>to_f</code> fait donc du prix un nombre avant de l'additionner. Pour faire le ménage, <code>File.delete</code> supprime un fichier. Exécutez la cellule et regardez ce que répond ensuite <code>File.exist?</code> :</p>"
           },
           {
             "t": "c",
@@ -25438,17 +26094,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='Sur votre machine'><p>Là, les mêmes méthodes écrivent de vrais fichiers sur le disque : <code>File.write(\"notes.txt\", …)</code> atterrit dans le dossier depuis lequel vous avez lancé <code>ruby</code>. Pour ajouter du contenu, il existe aussi <code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>, et <code>Dir.glob(\"*.txt\")</code> liste tous les fichiers texte du dossier. Ici, dans le navigateur, les fichiers n'existent que sur cette page : ce qu'une cellule écrit apparaît en téléchargement sous elle ; c'est ainsi que vous pouvez l'emporter.</p></div><p>Dans le cours avancé, la leçon {{nr:tl-formats}} (sauvegarder des données) vous fait enregistrer des enregistrements entiers en CSV, JSON et YAML avec les mêmes gestes.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Exercice :</strong> Écrivez le fichier <code>shopping.txt</code> avec trois lignes, un article par ligne. Puis relisez-le et stockez les trois lignes, sans leurs sauts de ligne, dans l'array <code>items</code>.</div>"
+            "html": "<div class='offweb' data-title='Sur votre machine'><p>Les mêmes méthodes y écrivent de vrais fichiers sur le disque, dans le dossier d'où vous avez lancé <code>ruby</code>, et les fichiers restent après la fin du programme. Sur cette page, ils durent jusqu'à ce que vous la rechargiez : pour en garder un, utilisez son lien de téléchargement sous la cellule.</p></div><p>Dans la leçon {{nr:tl-formats}}, vous enregistrerez de la même façon des données entières, en CSV, JSON et YAML.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Exercice :</strong> Écrivez le fichier <code>shopping.txt</code> avec trois lignes, un article par ligne. Puis relisez le fichier et mettez ses trois lignes, sans leurs sauts de ligne, dans le tableau <code>items</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Écrire shopping.txt avec trois lignes (un article par ligne),\n# puis le relire : les lignes, sans leurs sauts de ligne, dans items\n",
             "hints": [
-              "Deux étapes : d'abord <code>File.write</code> avec une chaîne dans laquelle les trois articles sont séparés par des sauts de ligne. Ensuite <code>File.read</code>, et transformez le résultat en array avec <code>lines</code>."
+              "Deux étapes. D'abord <code>File.write</code>, avec un texte où chaque article est suivi d'un saut de ligne, <code>\\n</code>. Puis <code>File.read</code>, et faites un tableau de ce qu'il rend avec <code>lines</code>, comme pour les notes."
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code>, puis <code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "Le texte à écrire ressemble à <code>\"bacon\\neggs\\nbread\\n\"</code>. Pour le relire, appelez <code>File.read(\"shopping.txt\")</code>, puis <code>.lines(chomp: true)</code> sur le résultat ; c'est cela qui va dans <code>items</code>.",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code> est encore une seule chaîne : <code>File.read</code> vous donne tout le texte. <code>lines</code> en fait un tableau, un élément par ligne."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Vos lignes se terminent encore par leur saut de ligne, comme <code>\"bacon\\n\"</code>. <code>lines(chomp: true)</code> retire les sauts au moment de couper."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "<code>items</code> doit contenir exactement trois lignes, une par article. Regardez le texte que vous écrivez : un <code>\\n</code> après chaque article, et pas de ligne vide."
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "Les trois articles sont là, mais tapés à la main. L'exercice veut qu'ils soient relus depuis le fichier : laissez <code>File.read</code> aller les chercher."
+              }
+            ]
           },
           {
             "t": "h",
@@ -25461,9 +26135,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lisez le fichier avec <code>File.read</code>, découpez-le avec <code>lines</code>, puis chaque ligne avec <code>split(\",\")</code> en nom et nombre. Le nombre est une chaîne : <code>to_i</code> le rend utilisable pour les calculs."
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>, puis <code>total = rows.sum { |name, points| points.to_i }</code> et <code>best = rows.max_by { |name, points| points.to_i }[0]</code>.",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "Isi devant Kaz ? Comparées comme chaînes, <code>\"7\"</code> vient après <code>\"12\"</code>, comme des mots dans un dictionnaire. Comparez les points comme des nombres, avec <code>to_i</code>."
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code> contient toute la ligne, <code>[\"Kaz\", \"12\"]</code>. Le nom en est le premier élément : ajoutez <code>[0]</code>."
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "Les deux valeurs sont justes, mais tapées à la main. Laissez le code les calculer à partir du fichier, avec <code>File.read</code> et <code>split</code>."
+              }
+            ]
           }
         ]
       },
@@ -25473,7 +26161,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Leggere e scrivere file</h2><p>Finora il tuo programma dimentica tutto non appena la cella ha finito. Per ricordare qualcosa (appunti, record, misurazioni) lo scrivi in un <strong>file</strong>. In Ruby bastano due righe: <code>File.write</code> crea il file (o lo sovrascrive) e <code>File.read</code> ne restituisce l'intero contenuto come stringa:</p>"
+            "html": "<h2>Leggere e scrivere file</h2><p>Una variabile vive finché il tuo programma è in esecuzione. Quello che deve esserci ancora la prossima volta – appunti, punteggi, una lista della spesa – va in un <strong>file</strong>. <code>File.write</code> riceve il nome del file e il testo da salvare; <code>File.read</code> ti restituisce tutto il testo come stringa:</p>"
           },
           {
             "t": "c",
@@ -25481,7 +26169,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il file compare come download sotto la cella, e <code>show_files</code> ti mostra la cartella in cui stai lavorando. Se un file esiste lo chiedi con <code>File.exist?</code> prima di leggerlo:</p>"
+            "html": "<p>Nel risultato ogni a capo appare come <code>\\n</code>: il file ha due righe. Sotto la cella puoi anche scaricarlo. <code>show_files</code> apre la cartella in cui lavori, dove la pagina tiene anche alcuni file di esempio, e <code>File.exist?</code> ti dice se un file c'è prima di leggerlo:</p>"
           },
           {
             "t": "c",
@@ -25489,7 +26177,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il più delle volte un file ti serve <em>riga per riga</em>: <code>lines</code> divide la stringa agli a capo, <code>chomp: true</code> elimina subito gli a capo. Così ottieni un array e puoi farci tutto ciò che conosci dalla lezione {{nr:arrays}} (array):</p>"
+            "html": "<p>Di solito un file lo vuoi riga per riga. <code>lines</code> taglia la stringa a ogni a capo e <code>chomp: true</code> toglie gli a capo stessi. Ottieni un array, e funziona tutto quello che hai visto nella lezione {{nr:arrays}}:</p>"
           },
           {
             "t": "c",
@@ -25497,15 +26185,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Attenzione: <code>File.write</code> sostituisce il contenuto. Per <em>aggiungere</em> qualcosa, prima leggi il file, poi aggiungi il nuovo testo e riscrivi tutto:</p>"
+            "html": "<p>Ora il file ha due righe. La cella seguente ci scrive ancora una volta, stavolta solo <code>buy bread</code>. Che cosa conterrà il file dopo: tre righe o una sola? Decidi, poi eseguila:</p>"
           },
           {
             "t": "c",
-            "code": "File.write(\"notes.txt\", File.read(\"notes.txt\") + \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
+            "code": "File.write(\"notes.txt\", \"buy bread\\n\")\nputs File.read(\"notes.txt\")"
           },
           {
             "t": "h",
-            "html": "<p>Una riga per voce, i campi separati da virgole: ecco com'è fatto il file di tabella più semplice (CSV). Leggerlo significa: percorrerlo riga per riga, tagliare ciascuna con <code>split</code> e usare le parti:</p>"
+            "html": "<p>Una sola: <code>File.write</code> sostituisce tutto quello che c'era nel file, e bacon e uova sono spariti. Per aggiungere in fondo, passagli <code>mode: \"a\"</code> (a come <em>append</em>, accodare). Nella cella qui sopra scrivi <code>, mode: \"a\"</code> dopo <code>\"buy bread\\n\"</code> ed eseguila qualche volta: ora ogni esecuzione aggiunge una riga.</p><p>Una voce per riga, i campi separati da virgole: è un file <strong>CSV</strong>, la tabella più semplice che ci sia. Per leggerlo, scorri le righe e tagliale una per una con <code>split</code>:</p>"
           },
           {
             "t": "c",
@@ -25513,7 +26201,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E per fare ordine: <code>File.delete</code> elimina un file. Dopo non c'è più: <code>File.exist?</code> dice <code>false</code>, e <code>File.read</code> segnalerebbe un errore.</p>"
+            "html": "<p><code>split(\",\")</code> taglia una riga a ogni virgola, e <code>item, price = …</code> mette i due pezzi in due variabili. Sono entrambi stringhe, quindi <code>to_f</code> trasforma il prezzo in un numero prima di sommarlo. Per fare ordine, <code>File.delete</code> cancella un file. Esegui la cella e guarda che cosa risponde poi <code>File.exist?</code>:</p>"
           },
           {
             "t": "c",
@@ -25521,17 +26209,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='Sul tuo computer'><p>Lì gli stessi metodi scrivono file veri sul disco: <code>File.write(\"notes.txt\", …)</code> finisce nella cartella da cui hai avviato <code>ruby</code>. Per aggiungere in fondo c'è anche <code>File.open(\"notes.txt\", \"a\") { |f| f.puts \"buy bread\" }</code>, e <code>Dir.glob(\"*.txt\")</code> elenca tutti i file di testo nella cartella. Qui nel browser i file vivono solo in questa pagina: ciò che una cella scrive compare come download sotto di essa, ed è così che te lo porti via.</p></div><p>Nel corso avanzato, nella lezione {{nr:tl-formats}} (salvare dati), memorizzi interi record come CSV, JSON e YAML con le stesse mosse.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/Dir.html' target='_blank'>Dir</a></div><div class='task'><strong>Esercizio:</strong> scrivi il file <code>shopping.txt</code> con tre righe, un articolo per riga. Poi rileggilo e memorizza le tre righe, senza gli a capo, nell'array <code>items</code>.</div>"
+            "html": "<div class='offweb' data-title='Sul tuo computer'><p>Lì gli stessi metodi scrivono file veri sul disco, nella cartella da cui hai avviato <code>ruby</code>, e i file restano anche quando il programma finisce. Su questa pagina durano finché non la ricarichi: per tenerne uno, usa il suo link di download sotto la cella.</p></div><p>Nella lezione {{nr:tl-formats}} salverai allo stesso modo interi insiemi di dati, in CSV, JSON e YAML.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/File.html' target='_blank'>File</a> · <a href='https://docs.ruby-lang.org/en/4.0/IO.html#method-c-write' target='_blank'>File.write</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-lines' target='_blank'>String#lines</a> · <a href='https://docs.ruby-lang.org/en/4.0/String.html#method-i-split' target='_blank'>String#split</a></div><div class='task'><strong>Esercizio:</strong> scrivi il file <code>shopping.txt</code> con tre righe, un articolo per riga. Poi rileggi il file e metti le sue tre righe, senza gli a capo, nell'array <code>items</code>.</div>"
           },
           {
             "t": "x",
             "code": "# Scrivi shopping.txt con tre righe (un articolo per riga),\n# poi rileggilo: le righe, senza gli a capo, in items\n",
             "hints": [
-              "Due passi: prima <code>File.write</code> con una stringa in cui i tre articoli sono separati da a capo. Poi <code>File.read</code>, e ricavane un array con <code>lines</code>."
+              "Due passi. Prima <code>File.write</code>, con un testo in cui dopo ogni articolo c'è un a capo, <code>\\n</code>. Poi <code>File.read</code>, e con <code>lines</code> fai un array di quello che restituisce, come con gli appunti."
             ],
-            "check": "File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true)",
-            "hint": "<code>File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")</code> e poi <code>items = File.read(\"shopping.txt\").lines(chomp: true)</code>.",
-            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)"
+            "check": "->(src, set) { File.exist?(\"shopping.txt\") && items.is_a?(Array) && items.length == 3 && items.all? { |i| i.is_a?(String) && !i.strip.empty? && !i.include?(\"\\n\") } && items == File.read(\"shopping.txt\").lines(chomp: true) && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten })",
+            "hint": "Il testo da scrivere è tipo <code>\"bacon\\neggs\\nbread\\n\"</code>. Per rileggerlo chiama <code>File.read(\"shopping.txt\")</code> e poi <code>.lines(chomp: true)</code> sul risultato; è questo che va in <code>items</code>.",
+            "solution": "File.write(\"shopping.txt\", \"bacon\\neggs\\nbread\\n\")\nitems = File.read(\"shopping.txt\").lines(chomp: true)",
+            "feedback": [
+              {
+                "if": "(items.is_a?(String) rescue false)",
+                "say": "<code>items</code> è ancora una stringa sola: <code>File.read</code> ti dà tutto il testo. <code>lines</code> lo trasforma in un array, un elemento per riga."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.any? { |i| i.to_s.end_with?(\"\\n\") } rescue false)",
+                "say": "Le tue righe finiscono ancora con il loro a capo, come <code>\"bacon\\n\"</code>. <code>lines(chomp: true)</code> toglie gli a capo mentre taglia."
+              },
+              {
+                "if": "(items.is_a?(Array) && items.length != 3 rescue false)",
+                "say": "In <code>items</code> vanno esattamente tre righe, una per articolo. Guarda il testo che scrivi: un <code>\\n</code> dopo ogni articolo, e nessuna riga vuota."
+              },
+              {
+                "if": "(->(src, set) { items.is_a?(Array) && items.length == 3 && (!src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b|\\.(?:read|readlines|each_line)\\b/) || (set.(src).any? && set.(src).all? { |v| v.strip.match?(/\\A(?:\\[\\s*''|%[wWiI]\\s*[\\[({<]\\s*[^\\s\\])}>]|'')/) })) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bitems\\s*=(?![=~>])(.*)/).flatten }) rescue false)",
+                "say": "I tre articoli ci sono, ma scritti a mano. L'esercizio vuole che siano riletti dal file: lascia che sia <code>File.read</code> a prenderli."
+              }
+            ]
           },
           {
             "t": "h",
@@ -25544,9 +26250,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Leggi il file con <code>File.read</code>, taglialo con <code>lines</code> e ogni riga con <code>split(\",\")</code> in nome e numero. Il numero è una stringa: <code>to_i</code> lo rende pronto per i calcoli."
             ],
-            "check": "File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && code.include?(\"split\") && code.include?(\"File.read\")",
+            "check": "->(src, set) { File.exist?(\"points.txt\") && total == 22 && best == \"Kaz\" && src.match?(/\\b(?:File|IO)\\s*\\.\\s*(?:read|readlines|foreach|open)\\b/) && src.match?(/\\b(?:split|partition|scan)\\b|CSV/) && !src.match?(/\\btotal\\s*=\\s*(?:22|12\\s*\\+\\s*7\\s*\\+\\s*3)\\b/) && !(set.(src).any? && set.(src).all? { |v| v.strip.start_with?(\"''\") }) }.(code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : \"''\" }, ->(s) { s.scan(/\\bbest\\s*=(?![=~>])(.*)/).flatten })",
             "hint": "<code>rows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }</code>, poi <code>total = rows.sum { |name, points| points.to_i }</code> e <code>best = rows.max_by { |name, points| points.to_i }[0]</code>.",
-            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]"
+            "solution": "File.write(\"points.txt\", \"Kaz,12\\nIsi,7\\nChunky,3\\n\")\nrows = File.read(\"points.txt\").lines(chomp: true).map { |line| line.split(\",\") }\ntotal = rows.sum { |name, points| points.to_i }\nbest = rows.max_by { |name, points| points.to_i }[0]",
+            "feedback": [
+              {
+                "if": "(best == \"Isi\" rescue false)",
+                "say": "Isi davanti a Kaz? Confrontate come stringhe, <code>\"7\"</code> viene dopo <code>\"12\"</code>, come le parole in un dizionario. Confronta i punti come numeri, con <code>to_i</code>."
+              },
+              {
+                "if": "(best == [\"Kaz\", \"12\"] rescue false)",
+                "say": "<code>best</code> contiene tutta la riga, <code>[\"Kaz\", \"12\"]</code>. Il nome è il suo primo elemento: aggiungi <code>[0]</code>."
+              },
+              {
+                "if": "(total == 22 && best == \"Kaz\" rescue false)",
+                "say": "I due valori sono giusti, ma scritti a mano. Lascia che sia il codice a calcolarli dal file, con <code>File.read</code> e <code>split</code>."
+              }
+            ]
           }
         ]
       }
@@ -25558,7 +26278,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gems – Rubys Bausteine</h2><p>Eine <strong>Gem</strong> ist ein fertiges Ruby-Paket, das du in dein Programm laden kannst. Die zentrale Sammelstelle ist <a href='https://rubygems.org' target='_blank'>rubygems.org</a> – fast 200&nbsp;000 Gems für alles Mögliche.</p><p>Auf deinem eigenen Computer installierst du eine Gem im Terminal mit <code>gem install</code> und lädst sie danach in IRB oder deinem Programm mit <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>In richtigen Projekten listet man alle Gems in einer Datei namens <code>Gemfile</code> (eine Zeile pro Gem: <code>gem \"chunky_png\"</code>) und holt sie mit <code>bundle install</code> auf einen Schlag – das erledigt <a href='https://bundler.io' target='_blank'>Bundler</a>.</p><p>Auf dieser Seite übernimmt <code>install_gem</code> diesen Job für <em>pure-Ruby</em>-Gems, direkt im Browser (oder du nutzt das 💎-Panel links). Häufig gebrauchte Gems sind lokal zwischengespeichert (⚡) und installieren blitzschnell:</p>"
+            "html": "<h2>Gems – Rubys Bausteine</h2><p>Eine <strong>Gem</strong> ist ein Paket Ruby-Code, das jemand für andere veröffentlicht hat. Auf dieser Seite holt <code>install_gem</code> eine Gem, und <code>require</code> lädt sie in dein Programm. Führ die Zelle aus und lern die Gem dieses Kurses kennen:</p>"
           },
           {
             "t": "c",
@@ -25566,7 +26286,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das war <code>chunky_bacon</code> – die Gem dieses Kurses, zu finden auf <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. Auf deinem eigenen Computer bringt <code>gem install chunky_bacon</code> deinen Programmen die Helfer dieser Seite mit – <code>show_image</code>, <code>show_browser</code> und Co. –, und <code>chunkybacon run main.rb</code> startet ein Programm aus der Werkstatt genau wie hier.</p><p>Jetzt eine Gem, die richtig arbeitet: <code>chunky_png</code> – der Name ist natürlich kein Zufall, liebe Füchse! 🥓 – erstellt PNG-Bilder in purem Ruby. Installieren, mit <code>require</code> laden – und mit <code>show_image</code> zeigst du ein Bild direkt unter der Zelle an:</p>"
+            "html": "<p>Der Fuchs kam aus <code>chunky_bacon</code>: <code>install_gem</code> hat die Dateien der Gem auf die Seite geholt, <code>require</code> hat sie geladen, und <code>ChunkyBacon.shout</code> ist eine Methode, die die Gem mitbringt. Veröffentlicht werden Gems auf <a href='https://rubygems.org' target='_blank'>rubygems.org</a>, über 200&nbsp;000 sind es (Dezember 2026), <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a> ist eine davon.</p><p>Jetzt eine Gem, die richtig arbeitet: <code>chunky_png</code> zeichnet PNG-Bilder, und <code>show_image</code> zeigt eines unter der Zelle. Ihr Name spielt auf Chunky Bacon an, das gibt ihr README zu. Die Zelle färbt 8 Pixel eines weissen Quadrats. Welche: eine Zeile, eine Spalte oder eine Diagonale?</p>"
           },
           {
             "t": "c",
@@ -25574,17 +26294,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Jeder Pixel ist ansprechbar: <code>bild[x, y] = farbe</code>. Farben baust du mit <code>ChunkyPNG::Color.rgb(rot, gruen, blau)</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://guides.rubygems.org/' target='_blank'>RubyGems-Leitfäden</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: erste Schritte</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Aufgabe:</strong> Male die Speck-Fahne! Erzeuge ein Bild <code>bild</code> (mindestens 8×8) und färbe die geraden Zeilen speckrot – <code>ChunkyPNG::Color.rgb(193, 74, 46)</code> –, die ungeraden lässt du weiss. Zeig dein Werk mit <code>show_image bild</code>.</div>"
+            "html": "<p>Eine Diagonale: In Runde <code>i</code> färbt die Zelle den Pixel <code>bild[i, i]</code>. In <code>bild[x, y]</code> zählt <code>x</code> von links und <code>y</code> von oben, beide ab 0, und <code>ChunkyPNG::Color.rgb(rot, gruen, blau)</code> mischt eine Farbe aus drei Zahlen von 0 bis 255. Ändere jetzt die Zelle so, dass die Linie von der oberen rechten Ecke nach links unten läuft: <code>bild[7 - i, i]</code>.</p><div class='offweb' data-title='Auf deinem Computer'><p>Dort installierst du eine Gem einmal, im Terminal, und danach kann jedes Programm sie mit <code>require</code> laden:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> bringt die Helfer dieser Seite, etwa <code>show_image</code>, in deine eigenen Programme. Welche Gems ein Projekt braucht, steht in einem <code>Gemfile</code>: Darum geht es in Lektion {{nr:bundler}}.</p><p>Hier vertritt <code>install_gem</code>, ein Helfer der Seite, <code>gem install</code>: Es installiert Gems ohne C-Code, und sie bleiben, bis du die Seite neu lädst. Eine Gem, die nicht im Zwischenspeicher der Seite liegt (⚡), kommt von rubygems.org; das braucht das Netz und kann dauern.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://guides.rubygems.org/' target='_blank'>RubyGems-Leitfäden</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: erste Schritte</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Aufgabe:</strong> Mal die Speckfahne! Erzeuge ein weisses Bild <code>flagge</code> mit mindestens 8×8 Pixeln und färbe seine geraden Zeilen (0, 2, 4, …) speckrot, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. Die ungeraden Zeilen bleiben weiss. Zeig es mit <code>show_image flagge</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# bild = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image bild\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flagge\n",
             "hints": [
-              "Entferne die <code>#</code>, damit <code>bild</code> erzeugt und am Ende gezeigt wird; dazwischen gehst du mit <code>times</code> die Zeilen durch und färbst mit <code>bild[x, y] =</code> nur die, bei denen <code>even?</code> zutrifft."
+              "Nimm das <code>#</code> vor der Zeile weg, die <code>flagge</code> erzeugt, und vor der, die sie zeigt. Dazwischen gehst du mit <code>times</code> die Zeilen durch; in jeder Zeile, deren Nummer <code>y</code> gerade ist (<code>even?</code>), färbst du alle Pixel."
             ],
-            "check": "defined?(ChunkyPNG) && bild.is_a?(ChunkyPNG::Image) && bild.width >= 8 && bild.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "Zum Beispiel: <code>8.times do |y|</code> … wenn <code>y.even?</code>, dann <code>8.times { |x| bild[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code> – und am Ende <code>show_image bild</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nbild = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| bild[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image bild"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flagge, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Zwei Schleifen, eine in der anderen: <code>8.times do |y|</code> geht die Zeilen durch. Darin färbt, <code>if y.even?</code>, eine zweite Schleife <code>8.times { |x| flagge[x, y] = … }</code> die Zeile speckrot. Das <code>if</code> und die äussere Schleife schliesst je ein <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflagge = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flagge[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flagge",
+            "feedback": [
+              {
+                "if": "(flagge.is_a?(ChunkyPNG::Image) && flagge.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "Die ganze Fahne ist rot. Färbe nur die Zeilen, für die <code>y.even?</code> gilt, und lass die anderen weiss."
+              },
+              {
+                "if": "(flagge[0, 0] == ChunkyPNG::Color::WHITE && flagge[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Deine roten Streifen liegen auf den ungeraden Zeilen. Die Zeilen zählen ab 0, also ist die oberste, Zeile 0, gerade: Sie wird als erste rot."
+              },
+              {
+                "if": "(flagge[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flagge[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Deine Streifen laufen von oben nach unten: Du hast gefragt, ob <code>x</code> gerade ist. Eine Zeile sind alle Pixel mit demselben <code>y</code>, also frag <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flagge.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "Die Fahne ist da, aber unter der Zelle ist noch nichts zu sehen. Schliess mit <code>show_image flagge</code>."
+              }
+            ]
           }
         ]
       },
@@ -25594,7 +26332,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gems – Ruby's building blocks</h2><p>A <strong>gem</strong> is a ready-made Ruby package you can load into your program. The central collection is <a href='https://rubygems.org' target='_blank'>rubygems.org</a> – almost 200,000 gems for everything imaginable.</p><p>On your own computer you install a gem in the terminal with <code>gem install</code>, then load it in IRB or your program with <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>In real projects you list all gems in a file called <code>Gemfile</code> (one line per gem: <code>gem \"chunky_png\"</code>) and fetch them in one go with <code>bundle install</code> – that's <a href='https://bundler.io' target='_blank'>Bundler</a>'s job.</p><p>On this site, <code>install_gem</code> does that job for <em>pure-Ruby</em> gems, right in your browser (or use the 💎 panel on the left). Frequently used gems are cached locally (⚡) and install instantly:</p>"
+            "html": "<h2>Gems – Ruby's building blocks</h2><p>A <strong>gem</strong> is a package of Ruby code that someone published for others to use. On this page, <code>install_gem</code> fetches one and <code>require</code> loads it into your program. Run the cell to meet this course's own gem:</p>"
           },
           {
             "t": "c",
@@ -25602,7 +26340,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>That was <code>chunky_bacon</code> – this course's own gem, on <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. On your own computer, <code>gem install chunky_bacon</code> gives your programs this page's helpers – <code>show_image</code>, <code>show_browser</code> and friends – and <code>chunkybacon run main.rb</code> runs a program from the workshop just like here.</p><p>Now a gem that does real work: <code>chunky_png</code> – the name is no coincidence, dear foxes! 🥓 – creates PNG images in pure Ruby. Install it, load it with <code>require</code> – and <code>show_image</code> displays a picture right below the cell:</p>"
+            "html": "<p>That fox came from <code>chunky_bacon</code>: <code>install_gem</code> put the gem's files on the page, <code>require</code> loaded them, and <code>ChunkyBacon.shout</code> is a method the gem defines. Gems are published on <a href='https://rubygems.org' target='_blank'>rubygems.org</a>, over 200,000 of them (December 2026), <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a> among them.</p><p>Now a gem that does real work: <code>chunky_png</code> draws PNG pictures, and <code>show_image</code> shows one below the cell. Its name is a nod to chunky bacon, its README admits. The cell colors 8 pixels of a white square. Which ones: a row, a column or a diagonal?</p>"
           },
           {
             "t": "c",
@@ -25610,17 +26348,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Every pixel is addressable: <code>image[x, y] = color</code>. You build colors with <code>ChunkyPNG::Color.rgb(red, green, blue)</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://guides.rubygems.org/' target='_blank'>RubyGems guides</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: getting started</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Task:</strong> Paint the bacon flag! Create an image <code>image</code> (at least 8×8) and color the even rows bacon-red – <code>ChunkyPNG::Color.rgb(193, 74, 46)</code> – leaving the odd rows white. Show your work with <code>show_image image</code>.</div>"
+            "html": "<p>A diagonal: in round <code>i</code> the cell colors the pixel <code>image[i, i]</code>. In <code>image[x, y]</code>, <code>x</code> counts from the left and <code>y</code> from the top, both starting at 0, and <code>ChunkyPNG::Color.rgb(red, green, blue)</code> mixes a color from three numbers between 0 and 255. Now change the cell so the line runs from the top right corner down to the left: <code>image[7 - i, i]</code>.</p><div class='offweb' data-title='On your machine'><p>There you install a gem once, in the terminal, and from then on every program can load it with <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> brings this page's helpers, such as <code>show_image</code>, to your own programs. A project lists the gems it needs in a <code>Gemfile</code>: that is lesson {{nr:bundler}}.</p><p>Here <code>install_gem</code>, the page's own helper, stands in for <code>gem install</code>: it installs gems without C code, and they last until you reload the page. A gem outside the page's cache (⚡) comes from rubygems.org, which needs the network and can take a while.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://guides.rubygems.org/' target='_blank'>RubyGems guides</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: getting started</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Task:</strong> Paint the bacon flag! Make a white image <code>flag</code> of at least 8×8 pixels and color its even rows (0, 2, 4, …) bacon-red, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. The odd rows stay white. Show it with <code>show_image flag</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "Remove the <code>#</code> so <code>image</code> is created and shown at the end; in between, walk through the rows with <code>times</code> and color pixels via <code>image[x, y] =</code> only when the row is <code>even?</code>."
+              "Remove the <code>#</code> in front of the line that makes <code>flag</code> and the one that shows it. In between, go through the rows with <code>times</code>; in each row whose number <code>y</code> is <code>even?</code>, color every pixel."
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "For example: <code>8.times do |y|</code> … if <code>y.even?</code>, then <code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code> – and finally <code>show_image image</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Two loops, one inside the other: <code>8.times do |y|</code> goes through the rows. Inside it, <code>if y.even?</code>, a second loop <code>8.times { |x| flag[x, y] = … }</code> colors the row bacon-red. The <code>if</code> and the outer loop each close with <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "The whole flag is red. Color only the rows where <code>y.even?</code> holds, and leave the others white."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Your red stripes are on the odd rows. Rows count from 0, so the top row, row 0, is even: it is the first to turn red."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Your stripes run from top to bottom: you asked whether <code>x</code> is even. A row is all the pixels with the same <code>y</code>, so ask <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "The flag is there, but nothing is shown below the cell yet. End with <code>show_image flag</code>."
+              }
+            ]
           }
         ]
       },
@@ -25630,7 +26386,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>gem：Rubyの部品</h2><p><strong>gem</strong>は、プログラムに読み込んで使える、できあいのRubyパッケージです。gemが集まる中心地が<a href='https://rubygems.org' target='_blank'>rubygems.org</a>で、思いつくかぎりのあらゆる用途に、20万近いgemがそろっています。</p><p>自分のコンピューターでは、ターミナルで<code>gem install</code>を実行してgemをインストールし、IRBやプログラムの中で<code>require</code>して読み込みます：</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>本格的なプロジェクトでは、使うgemをすべて<code>Gemfile</code>というファイルに書き（1つのgemにつき1行：<code>gem \"chunky_png\"</code>）、<code>bundle install</code>でまとめて取ってきます。これは<a href='https://bundler.io' target='_blank'>Bundler</a>の仕事です。</p><p>このサイトでは、<em>ピュアRuby</em>のgemに限り、<code>install_gem</code>がその仕事をブラウザの中で直接引き受けます（左の💎パネルを使ってもかまいません）。よく使われるgemはローカルにキャッシュされていて（⚡）、一瞬でインストールできます：</p>"
+            "html": "<h2>gem：Rubyの部品</h2><p><strong>gem</strong>は、だれかがほかの人のために公開したRubyコードのパッケージです。このページでは、<code>install_gem</code>でgemを取ってきて、<code>require</code>でプログラムに読み込みます。セルを実行して、このコース自身のgemに会ってみましょう：</p>"
           },
           {
             "t": "c",
@@ -25638,7 +26394,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>いまのが<code>chunky_bacon</code>、このコース自身のgemです（<a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>で公開しています）。自分のコンピューターで<code>gem install chunky_bacon</code>すると、このページのヘルパー（<code>show_image</code>や<code>show_browser</code>など）が自分のプログラムでも使えるようになり、<code>chunkybacon run main.rb</code>で工房のプログラムをここと同じように実行できます。</p><p>次は、本格的に働くgemです。<code>chunky_png</code>は、ピュアRubyでPNG画像を作るgemです（キツネのみなさん、この名前はもちろん偶然ではありませんよ！🥓）。インストールして<code>require</code>で読み込み、<code>show_image</code>を使うと、セルのすぐ下に画像を表示できます：</p>"
+            "html": "<p>いまのキツネは<code>chunky_bacon</code>から来ました。<code>install_gem</code>がgemのファイルをページに置き、<code>require</code>がそれを読み込みました。<code>ChunkyBacon.shout</code>は、このgemが定義しているメソッドです。gemは<a href='https://rubygems.org' target='_blank'>rubygems.org</a>で公開されていて、その数は20万を超えます（2026年12月）。<a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a>もその1つです。</p><p>次は本格的に働くgemです。<code>chunky_png</code>はPNG画像を描き、<code>show_image</code>がそれをセルの下に表示します。名前がchunky baconに似ているのはわざとだと、READMEにも書いてあります。このセルは白い正方形の8つのピクセルに色をつけます。どのピクセルでしょう？横の1行、縦の1列、それとも斜めの線？</p>"
           },
           {
             "t": "c",
@@ -25646,17 +26402,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ピクセルは1つずつ指定できます：<code>image[x, y] = color</code>。色は<code>ChunkyPNG::Color.rgb(red, green, blue)</code>で作ります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://guides.rubygems.org/' target='_blank'>RubyGemsガイド（英語）</a>・<a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler入門（英語）</a>・<a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG（英語）</a></div><div class='task'><strong>課題：</strong>ベーコンの旗を描きましょう！画像<code>image</code>（8×8以上）を作り、偶数行をベーコンの赤（<code>ChunkyPNG::Color.rgb(193, 74, 46)</code>）で塗って、奇数行は白のままにします。できあがったら<code>show_image image</code>で見せてください。</div>"
+            "html": "<p>答えは斜めの線です。<code>i</code>回目のくり返しで、セルはピクセル<code>image[i, i]</code>に色をつけます。<code>image[x, y]</code>の<code>x</code>は左から、<code>y</code>は上から数え、どちらも0から始まります。<code>ChunkyPNG::Color.rgb(red, green, blue)</code>は、0から255までの3つの数から色を混ぜます。では、線が右上の角から左下へ向かうようにセルを変えてみましょう：<code>image[7 - i, i]</code>。</p><div class='offweb' data-title='自分のコンピューターでは'><p>ターミナルでgemを一度インストールすれば、あとはどのプログラムからでも<code>require</code>で読み込めます：</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code>をすると、<code>show_image</code>などこのページのヘルパーが自分のプログラムでも使えるようになります。プロジェクトで使うgemは<code>Gemfile</code>に書きます。これはレッスン{{nr:bundler}}で扱います。</p><p>このページでは、ページ独自のヘルパー<code>install_gem</code>が<code>gem install</code>の代わりをします。入れられるのはCのコードを含まないgemで、ページを再読み込みすると消えます。ページのキャッシュ（⚡）にないgemはrubygems.orgから取ってくるので、ネットワークが必要で、時間がかかることもあります。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://guides.rubygems.org/' target='_blank'>RubyGemsガイド（英語）</a>・<a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler入門（英語）</a>・<a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG（英語）</a></div><div class='task'><strong>課題：</strong>ベーコンの旗を描きましょう！8×8ピクセル以上の白い画像<code>flag</code>を作り、偶数行（0、2、4、…）をベーコンの赤<code>ChunkyPNG::Color.rgb(193, 74, 46)</code>で塗ります。奇数行は白のままです。<code>show_image flag</code>で表示してください。</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "<code>#</code>を消して、<code>image</code>を作って最後に表示するようにしよう。あいだでは<code>times</code>で行を回って、<code>even?</code>な行だけ<code>image[x, y] =</code>で色をつけてみて。"
+              "<code>#</code>を消して、<code>flag</code>を作る行と表示する行を生かそう。そのあいだで<code>times</code>を使って行を順にたどり、行番号<code>y</code>が偶数（<code>even?</code>）の行では、全部のピクセルを塗ってみて。"
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "たとえば<code>8.times do |y|</code>で1行ずつくり返して、<code>y.even?</code>のときだけ<code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code>で塗り、<code>end</code>で閉じる。最後に<code>show_image image</code>で表示しよう。",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "ループを2つ重ねるよ。<code>8.times do |y|</code>で行をたどり、その中で<code>if y.even?</code>のとき、2つめのループ<code>8.times { |x| flag[x, y] = … }</code>でその行をベーコンの赤に塗る。<code>if</code>と外側のループは、それぞれ<code>end</code>で閉じよう。",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "旗が全部赤になっているよ。<code>y.even?</code>が成り立つ行だけを塗って、ほかの行は白のままにしよう。"
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "赤いしまが奇数行にあるよ。行は0から数えるから、いちばん上の行0は偶数で、最初に赤くなる行なんだ。"
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "しまが縦になっているよ。<code>x</code>が偶数かどうかを聞いているからだね。1つの行は<code>y</code>が同じピクセルの集まりだから、<code>y.even?</code>を聞こう。"
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "旗はできているけど、セルの下にはまだ何も表示されていないよ。最後に<code>show_image flag</code>を書こう。"
+              }
+            ]
           }
         ]
       },
@@ -25666,7 +26440,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Les gems : les briques de Ruby</h2><p>Une <strong>gem</strong> est un paquet Ruby prêt à l'emploi que vous pouvez charger dans votre programme. La collection centrale est <a href='https://rubygems.org' target='_blank'>rubygems.org</a> : près de 200 000 gems pour tout ce que l'on peut imaginer.</p><p>Sur votre propre ordinateur, vous installez une gem dans le terminal avec <code>gem install</code>, puis vous la chargez dans IRB ou dans votre programme avec <code>require</code> :</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>Dans les vrais projets, on liste toutes les gems dans un fichier appelé <code>Gemfile</code> (une ligne par gem : <code>gem \"chunky_png\"</code>) et on les récupère d'un coup avec <code>bundle install</code> : c'est le travail de <a href='https://bundler.io' target='_blank'>Bundler</a>.</p><p>Sur ce site, <code>install_gem</code> se charge de ce travail pour les gems <em>en pur Ruby</em>, directement dans votre navigateur (vous pouvez aussi utiliser le panneau 💎 à gauche). Les gems fréquemment utilisées sont mises en cache localement (⚡) et s'installent instantanément :</p>"
+            "html": "<h2>Les gems : les briques de Ruby</h2><p>Une <strong>gem</strong> est un paquet de code Ruby que quelqu'un a publié pour que d'autres s'en servent. Sur cette page, <code>install_gem</code> va chercher une gem et <code>require</code> la charge dans votre programme. Exécutez la cellule pour découvrir la gem de ce cours :</p>"
           },
           {
             "t": "c",
@@ -25674,7 +26448,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>C'était <code>chunky_bacon</code>, la gem propre à ce cours, sur <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. Sur votre propre ordinateur, <code>gem install chunky_bacon</code> donne à vos programmes les assistants de cette page (<code>show_image</code>, <code>show_browser</code> et compagnie), et <code>chunkybacon run main.rb</code> exécute un programme de l'atelier exactement comme ici.</p><p>Passons à une gem qui fait un vrai travail : <code>chunky_png</code> (le nom n'est pas un hasard, chers renards ! 🥓) crée des images PNG en pur Ruby. Installez-la, chargez-la avec <code>require</code>, et <code>show_image</code> affiche une image juste sous la cellule :</p>"
+            "html": "<p>Ce renard vient de <code>chunky_bacon</code> : <code>install_gem</code> a déposé les fichiers de la gem sur la page, <code>require</code> les a chargés, et <code>ChunkyBacon.shout</code> est une méthode que définit la gem. Les gems sont publiées sur <a href='https://rubygems.org' target='_blank'>rubygems.org</a> : plus de 200&nbsp;000 (décembre 2026), dont <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a>.</p><p>Passons à une gem qui travaille vraiment : <code>chunky_png</code> dessine des images PNG, et <code>show_image</code> en affiche une sous la cellule. Son nom fait un clin d'œil à chunky bacon, son README l'avoue. La cellule colore 8 pixels d'un carré blanc. Lesquels : une ligne, une colonne ou une diagonale ?</p>"
           },
           {
             "t": "c",
@@ -25682,17 +26456,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Chaque pixel est adressable : <code>image[x, y] = color</code>. Vous construisez les couleurs avec <code>ChunkyPNG::Color.rgb(red, green, blue)</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guides RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler : premiers pas</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Exercice :</strong> Peignez le drapeau du bacon ! Créez une image <code>image</code> (d'au moins 8×8) et coloriez les lignes paires en rouge bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>, en laissant les lignes impaires blanches. Montrez votre œuvre avec <code>show_image image</code>.</div>"
+            "html": "<p>Une diagonale : au tour <code>i</code>, la cellule colore le pixel <code>image[i, i]</code>. Dans <code>image[x, y]</code>, <code>x</code> compte depuis la gauche et <code>y</code> depuis le haut, tous deux à partir de 0, et <code>ChunkyPNG::Color.rgb(red, green, blue)</code> mélange une couleur à partir de trois nombres entre 0 et 255. Modifiez maintenant la cellule pour que la ligne parte du coin en haut à droite et descende vers la gauche : <code>image[7 - i, i]</code>.</p><div class='offweb' data-title='Sur votre machine'><p>Vous y installez une gem une seule fois, dans le terminal, et ensuite tous vos programmes peuvent la charger avec <code>require</code> :</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> apporte les assistants de cette page, comme <code>show_image</code>, à vos propres programmes. Un projet note les gems dont il a besoin dans un <code>Gemfile</code> : c'est le sujet de la leçon {{nr:bundler}}.</p><p>Ici, <code>install_gem</code>, un assistant propre à la page, remplace <code>gem install</code> : il installe les gems sans code C, et elles restent jusqu'à ce que vous rechargiez la page. Une gem absente du cache de la page (⚡) vient de rubygems.org, ce qui demande le réseau et peut prendre un moment.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guides RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler : premiers pas</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Exercice :</strong> Peignez le drapeau du bacon ! Créez une image blanche <code>flag</code> d'au moins 8×8 pixels et coloriez ses lignes paires (0, 2, 4, …) en rouge bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. Les lignes impaires restent blanches. Affichez-la avec <code>show_image flag</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "Supprimez les <code>#</code> pour que <code>image</code> soit créée puis affichée à la fin ; entre les deux, parcourez les lignes avec <code>times</code> et coloriez des pixels via <code>image[x, y] =</code> uniquement quand la ligne est paire (<code>even?</code>)."
+              "Enlevez le <code>#</code> devant la ligne qui crée <code>flag</code> et devant celle qui l'affiche. Entre les deux, parcourez les lignes avec <code>times</code> ; dans chaque ligne dont le numéro <code>y</code> est pair (<code>even?</code>), coloriez tous les pixels."
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "Par exemple : <code>8.times do |y|</code> … si <code>y.even?</code>, alors <code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code>, et enfin <code>show_image image</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Deux boucles, l'une dans l'autre : <code>8.times do |y|</code> parcourt les lignes. À l'intérieur, <code>if y.even?</code>, une seconde boucle <code>8.times { |x| flag[x, y] = … }</code> colore la ligne en rouge bacon. Le <code>if</code> et la boucle extérieure se ferment chacun par <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "Tout le drapeau est rouge. Ne coloriez que les lignes pour lesquelles <code>y.even?</code> est vrai, et laissez les autres blanches."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Vos bandes rouges sont sur les lignes impaires. Les lignes se comptent à partir de 0 : celle du haut, la ligne 0, est paire, c'est la première à devenir rouge."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Vos bandes vont de haut en bas : vous avez demandé si <code>x</code> est pair. Une ligne, ce sont tous les pixels de même <code>y</code> : demandez donc <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "Le drapeau existe, mais rien n'est encore affiché sous la cellule. Terminez par <code>show_image flag</code>."
+              }
+            ]
           }
         ]
       },
@@ -25702,7 +26494,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gem – i mattoncini di Ruby</h2><p>Una <strong>gem</strong> è un pacchetto Ruby già pronto che puoi caricare nel tuo programma. La raccolta centrale è <a href='https://rubygems.org' target='_blank'>rubygems.org</a>: quasi 200.000 gem per tutto ciò che si può immaginare.</p><p>Sul tuo computer installi una gem nel terminale con <code>gem install</code>, poi la carichi in IRB o nel tuo programma con <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0\n$ irb\nirb(main):001:0&gt; require \"chunky_png\"\n=&gt; true</code></pre><p>Nei progetti veri elenchi tutte le gem in un file chiamato <code>Gemfile</code> (una riga per gem: <code>gem \"chunky_png\"</code>) e le scarichi tutte in una volta con <code>bundle install</code>: è il lavoro di <a href='https://bundler.io' target='_blank'>Bundler</a>.</p><p>Su questo sito quel lavoro lo fa <code>install_gem</code> per le gem in <em>puro Ruby</em>, direttamente nel tuo browser (oppure usa il pannello 💎 a sinistra). Le gem usate spesso sono in cache in locale (⚡) e si installano all'istante:</p>"
+            "html": "<h2>Gem – i mattoncini di Ruby</h2><p>Una <strong>gem</strong> è un pacchetto di codice Ruby che qualcuno ha pubblicato perché altri lo usino. Su questa pagina <code>install_gem</code> va a prendere una gem e <code>require</code> la carica nel tuo programma. Esegui la cella e conosci la gem di questo corso:</p>"
           },
           {
             "t": "c",
@@ -25710,7 +26502,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Quella era <code>chunky_bacon</code>, la gem di questo corso, su <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>rubygems.org</a>. Sul tuo computer, <code>gem install chunky_bacon</code> dà ai tuoi programmi gli aiutanti di questa pagina (<code>show_image</code>, <code>show_browser</code> e compagnia), e <code>chunkybacon run main.rb</code> esegue un programma del Laboratorio proprio come qui.</p><p>Ora una gem che fa un lavoro vero: <code>chunky_png</code> (il nome non è un caso, care volpi! 🥓) crea immagini PNG in puro Ruby. Installala, caricala con <code>require</code>, e <code>show_image</code> mostra un'immagine proprio sotto la cella:</p>"
+            "html": "<p>Quella volpe veniva da <code>chunky_bacon</code>: <code>install_gem</code> ha messo i file della gem sulla pagina, <code>require</code> li ha caricati e <code>ChunkyBacon.shout</code> è un metodo definito dalla gem. Le gem si pubblicano su <a href='https://rubygems.org' target='_blank'>rubygems.org</a>: sono più di 200.000 (dicembre 2026), e <a href='https://rubygems.org/gems/chunky_bacon' target='_blank'>chunky_bacon</a> è una di queste.</p><p>Ora una gem che fa un lavoro vero: <code>chunky_png</code> disegna immagini PNG e <code>show_image</code> ne mostra una sotto la cella. Il nome strizza l'occhio a chunky bacon, lo ammette il suo README. La cella colora 8 pixel di un quadrato bianco. Quali: una riga, una colonna o una diagonale?</p>"
           },
           {
             "t": "c",
@@ -25718,17 +26510,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ogni pixel è indirizzabile: <code>image[x, y] = color</code>. I colori li costruisci con <code>ChunkyPNG::Color.rgb(red, green, blue)</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guide di RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: primi passi</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Esercizio:</strong> dipingi la bandiera del bacon! Crea un'immagine <code>image</code> (almeno 8×8) e colora le righe pari di rosso bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>, lasciando bianche le righe dispari. Mostra il tuo lavoro con <code>show_image image</code>.</div>"
+            "html": "<p>Una diagonale: al giro <code>i</code> la cella colora il pixel <code>image[i, i]</code>. In <code>image[x, y]</code>, <code>x</code> conta da sinistra e <code>y</code> dall'alto, tutti e due a partire da 0, e <code>ChunkyPNG::Color.rgb(red, green, blue)</code> mescola un colore da tre numeri tra 0 e 255. Ora cambia la cella in modo che la linea parta dall'angolo in alto a destra e scenda verso sinistra: <code>image[7 - i, i]</code>.</p><div class='offweb' data-title='Sul tuo computer'><p>Lì installi una gem una volta sola, nel terminale, e da allora ogni programma la può caricare con <code>require</code>:</p><pre><code>$ gem install chunky_png\nSuccessfully installed chunky_png-1.4.0</code></pre><p><code>gem install chunky_bacon</code> porta gli aiutanti di questa pagina, come <code>show_image</code>, nei tuoi programmi. Le gem che servono a un progetto si elencano in un <code>Gemfile</code>: ne parla la lezione {{nr:bundler}}.</p><p>Qui <code>install_gem</code>, un aiutante della pagina, fa le veci di <code>gem install</code>: installa le gem senza codice C, e restano finché non ricarichi la pagina. Una gem che non è nella cache della pagina (⚡) arriva da rubygems.org, il che richiede la rete e può durare un po'.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://guides.rubygems.org/' target='_blank'>Guide di RubyGems</a> · <a href='https://bundler.io/guides/getting_started.html' target='_blank'>Bundler: primi passi</a> · <a href='https://www.rubydoc.info/gems/chunky_png' target='_blank'>ChunkyPNG</a></div><div class='task'><strong>Esercizio:</strong> dipingi la bandiera del bacon! Crea un'immagine bianca <code>flag</code> di almeno 8×8 pixel e colora le sue righe pari (0, 2, 4, …) di rosso bacon, <code>ChunkyPNG::Color.rgb(193, 74, 46)</code>. Le righe dispari restano bianche. Mostrala con <code>show_image flag</code>.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# image = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image image\n",
+            "code": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\n\n# flag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n# ...\n# show_image flag\n",
             "hints": [
-              "Togli i <code>#</code> in modo che <code>image</code> venga creata e alla fine mostrata; in mezzo, percorri le righe con <code>times</code> e colora i pixel con <code>image[x, y] =</code> solo quando la riga è <code>even?</code>."
+              "Togli il <code>#</code> davanti alla riga che crea <code>flag</code> e a quella che la mostra. In mezzo, scorri le righe con <code>times</code>; in ogni riga il cui numero <code>y</code> è pari (<code>even?</code>), colora tutti i pixel."
             ],
-            "check": "defined?(ChunkyPNG) && image.is_a?(ChunkyPNG::Image) && image.width >= 8 && image.pixels.include?(ChunkyPNG::Color.rgb(193, 74, 46)) && images.length >= 1",
-            "hint": "Per esempio: <code>8.times do |y|</code> … se <code>y.even?</code>, allora <code>8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }</code> … <code>end</code>, e infine <code>show_image image</code>.",
-            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nimage = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  next unless y.even?\n  8.times { |x| image[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\nend\nshow_image image"
+            "check": "->(img, red, white) { img.is_a?(ChunkyPNG::Image) && img.width >= 8 && img.height >= 8 && (0...img.height).all? { |y| (0...img.width).all? { |x| img[x, y] == (y.even? ? red : white) } } && images.include?(img.to_data_url) }.(flag, ChunkyPNG::Color.rgb(193, 74, 46), ChunkyPNG::Color::WHITE)",
+            "hint": "Due cicli, uno dentro l'altro: <code>8.times do |y|</code> scorre le righe. Dentro, <code>if y.even?</code>, un secondo ciclo <code>8.times { |x| flag[x, y] = … }</code> colora la riga di rosso bacon. L'<code>if</code> e il ciclo esterno si chiudono ciascuno con <code>end</code>.",
+            "solution": "install_gem \"chunky_png\"\nrequire \"chunky_png\"\nflag = ChunkyPNG::Image.new(8, 8, ChunkyPNG::Color::WHITE)\n8.times do |y|\n  if y.even?\n    8.times { |x| flag[x, y] = ChunkyPNG::Color.rgb(193, 74, 46) }\n  end\nend\nshow_image flag",
+            "feedback": [
+              {
+                "if": "(flag.is_a?(ChunkyPNG::Image) && flag.pixels.uniq == [ChunkyPNG::Color.rgb(193, 74, 46)] rescue false)",
+                "say": "Tutta la bandiera è rossa. Colora solo le righe per cui vale <code>y.even?</code> e lascia bianche le altre."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color::WHITE && flag[0, 1] == ChunkyPNG::Color.rgb(193, 74, 46) rescue false)",
+                "say": "Le tue strisce rosse sono sulle righe dispari. Le righe si contano da 0, quindi quella in alto, la riga 0, è pari: è la prima a diventare rossa."
+              },
+              {
+                "if": "(flag[0, 0] == ChunkyPNG::Color.rgb(193, 74, 46) && flag[1, 0] == ChunkyPNG::Color::WHITE rescue false)",
+                "say": "Le tue strisce vanno dall'alto in basso: hai chiesto se <code>x</code> è pari. Una riga sono tutti i pixel con la stessa <code>y</code>, quindi chiedi <code>y.even?</code>."
+              },
+              {
+                "if": "(images.empty? && flag.is_a?(ChunkyPNG::Image) rescue false)",
+                "say": "La bandiera c'è, ma sotto la cella non si vede ancora niente. Finisci con <code>show_image flag</code>."
+              }
+            ]
           }
         ]
       }
@@ -25740,23 +26550,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile und Bundler</h2><p>In Lektion {{nr:gems}} hast du Gems einzeln installiert. Ein richtiges Projekt braucht bald ein Dutzend – und Gems brauchen selber wieder Gems: Sinatra bringt Rack, Mustermann, Tilt und ein paar weitere mit. Welche Versionen passen zusammen? Und wie kommen der Laptop deiner Kollegin und der Server zu genau denselben? Das ist die Aufgabe von <a href='https://bundler.io' target='_blank'>Bundler</a>, der seit Ruby 2.6 mit Ruby kommt. Du schreibst in eine Datei namens <code>Gemfile</code>, was du willst; Bundler sucht Versionen, die zusammenpassen, installiert sie und notiert in <code>Gemfile.lock</code>, was er gewählt hat.</p><p>Bundler selbst läuft auf dieser Seite nicht: Er braucht ganz RubyGems, und das Ruby in deinem Browser hat nur einen abgespeckten Teil davon dabei. Darum nimmt diese Lektion Bundlers Ideen auseinander und baut jede in ein paar Zeilen Ruby nach, die hier laufen – mit den echten <code>Gem::Version</code> und <code>Gem::Requirement</code>, genau den Klassen, mit denen Bundler Versionen vergleicht. Zuerst: Ein Gemfile ist keine Einstellungsdatei. Es ist Ruby.</p>"
+            "html": "<h2>Gemfile und Bundler</h2><p>In Lektion {{nr:gems}} hast du Gems einzeln installiert. Ein Projekt schreibt die Gems, die es braucht, in eine Datei namens <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, seit Ruby 2.6 mit dabei, sucht Versionen davon, die zusammenpassen, installiert sie und hält seine Wahl in <code>Gemfile.lock</code> fest.</p><p>Bundler läuft auf dieser Seite nicht: Er braucht ganz RubyGems, und das Ruby in deinem Browser hat nur einen Teil davon. Darum baust du seine Ideen hier nach, jede in ein paar Zeilen. Die erste: Ein Gemfile ist Ruby-Code.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# Ein winziger Gemfile-Leser: Jede Zeile im Gemfile wird ein Methodenaufruf\nclass GemfileLeser\n  attr_reader :quellen, :gems\n\n  def initialize\n    @quellen = []\n    @gems = []\n    @gruppen = [:default]\n  end\n\n  def source(url)\n    @quellen << url\n  end\n\n  def gem(name, *anforderungen)\n    @gems << { name: name, anforderungen: anforderungen, gruppen: @gruppen }\n  end\n\n  def group(*namen)\n    aussen = @gruppen\n    @gruppen = namen\n    yield\n  ensure\n    @gruppen = aussen\n  end\nend\n\nleser = GemfileLeser.new\nleser.instance_eval(gemfile)\nleser.gems.each { |g| p g }\nleser.quellen"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Jede Zeile des Gemfiles ruft eine dieser Methoden auf\nclass GemfileLeser\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # die Adresse braucht dieser Leser nicht\n  end\n\n  def gem(name, *anforderungen)\n    @gems[name] = anforderungen\n  end\nend\n\nleser = GemfileLeser.new\nleser.instance_eval(gemfile)\nleser.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> und <code>group</code> sehen aus wie Schlüsselwörter, sind aber gewöhnliche Methodenaufrufe ohne Klammern. <code>instance_eval</code> führt den Text des Gemfiles mit <code>self</code> = <code>leser</code> aus, also landet jedes <code>gem \"…\"</code> in <code>leser.gem</code>, und <code>group :test do … end</code> ist eine Methode, die einen Block nimmt. Bundler liest dein Gemfile genauso: Seine Klasse <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> hat die Methoden <code>source</code>, <code>gem</code>, <code>group</code> und ein paar weitere (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>) und wertet die Datei mit <code>instance_eval</code> aus. Eine kleine Sprache aus Methodenaufrufen wie diese heisst <strong>DSL</strong> (domain-specific language, eine Sprache für ein bestimmtes Gebiet). Die Gruppe markiert Gems, die du nur für die Tests brauchst – ein Server kann sie weglassen.</p><h3>Versionen sind keine Strings</h3><p>Nach dem Namen einer Gem kommen ihre <strong>Anforderungen</strong>: <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. Eine zu prüfen heisst Versionen vergleichen – und darin sind Strings schlecht:</p>"
+            "html": "<p><code>source</code> und <code>gem</code> sind Methodenaufrufe ohne Klammern. <code>instance_eval</code> führt den Text des Gemfiles aus, während <code>self</code> gleich <code>leser</code> ist. So ruft jedes <code>gem \"…\"</code> die Methode <code>leser.gem</code> auf. Genauso liest Bundlers Klasse <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> dein Gemfile. Eine kleine Sprache aus Methodenaufrufen wie diese heisst <strong>DSL</strong> (domain-specific language, Sprache für ein Fachgebiet).</p><p>Nach dem Namen einer Gem kommen ihre <strong>Anforderungen</strong>, etwa <code>\"~&gt; 4.1\"</code>. Um sie zu prüfen, muss Ruby Versionen vergleichen. Bevor du die nächste Zelle ausführst: Ist <code>\"1.10\" &gt; \"1.9\"</code> wahr oder falsch?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Als Strings verglichen: Zeichen für Zeichen\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversionen = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versionen.max\np versionen.max_by { |v| Gem::Version.new(v) }\nversionen.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Zwei Arten, Versionen zu vergleichen\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversionen = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versionen.max\np versionen.max_by { |v| Gem::Version.new(v) }\nversionen.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Strings werden Zeichen für Zeichen verglichen, und <code>\"1\"</code> kommt vor <code>\"9\"</code> – also verliert <code>\"1.10\"</code> gegen <code>\"1.9\"</code>, und <code>max</code> kürt 3.2.7 statt 3.10.0. <code>Gem::Version</code> trennt an den Punkten und vergleicht Zahl für Zahl: 10 ist mehr als 9. Vorabversionen kennt es auch: <code>\"4.0.0.beta1\"</code> kommt vor <code>\"4.0.0\"</code>.</p><p>Die meisten Gems nummerieren ihre Versionen nach <strong>Semantic Versioning</strong>, MAJOR.MINOR.PATCH: Ein neuer Patch behebt Fehler, ein neues Minor bringt Neues dazu, und nur ein neues Major darf Code kaputt machen, der die Gem benutzt. Darauf bauen die Operatoren der Anforderungen:</p>"
+            "html": "<p><code>false</code>: Strings werden Zeichen für Zeichen verglichen, und <code>\"1\"</code> kommt vor <code>\"9\"</code>. Darum wählt <code>max</code> die 3.2.7 statt der 3.10.0. <code>Gem::Version</code> vergleicht Zahl für Zahl.</p><p>Viele Gems nummerieren ihre Versionen als MAJOR.MINOR.PATCH, das nennt sich <strong>semantische Versionierung</strong>: Ein neuer Patch behebt Fehler, ein neues Minor bringt neue Funktionen, und nur ein neues Major darf Code kaputt machen, der die Gem benutzt. Darauf bauen die Anforderungen auf:</p>"
           },
           {
             "t": "c",
@@ -25764,33 +26574,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> will genau diese Version; <code>&gt;=</code> und <code>&lt;</code> meinen, was sie sagen. Der nützlichste ist <code>~&gt;</code>, der <strong>pessimistische Operator</strong>: <code>~&gt; 3.1</code> heisst «3.1 oder neuer, aber unter 4.0» – die letzte Zahl, die du hinschreibst, darf wachsen, die davor bleiben. <code>~&gt; 3.1.0</code> erlaubt darum nur 3.1.x: Fehlerbehebungen ja, Neues nein. So oder so bekommst du Updates und bist vor dem nächsten Major sicher. Mehrere Anforderungen an eine Gem müssen alle gelten, wie in <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock: überall dieselben Versionen</h3><p>Das Gemfile sagt, was passen würde, nicht, was du bekommen hast. <code>~&gt; 4.1</code> heisst heute Sinatra 4.2.2 und nächsten Monat vielleicht 4.3.0. Darum schreibt <code>bundle install</code> jede Gem mit ihrer genauen Version in <code>Gemfile.lock</code> – auch die Gems, die deine Gems mitbringen. Das nächste <code>bundle install</code>, auf deinem Computer, dem deiner Kollegin oder dem Server, installiert wieder genau diese Versionen, bis du ein Update verlangst. Darum gehört die Lock-Datei neben dem Gemfile ins Git. Hier die echte Lock-Datei, die Bundler 4.0.18 für das Gemfile oben geschrieben hat (ohne ihren Abschnitt CHECKSUMS, eine SHA-256-Prüfsumme pro Gem):</p>"
+            "html": "<p><code>~&gt;</code>, der <strong>pessimistische Operator</strong>, lässt nur die letzte Zahl wachsen, die du hinschreibst: <code>~&gt; 3.1</code> erlaubt 3.1 bis unter 4.0, <code>~&gt; 3.1.0</code> nur 3.1.x. Füg <code>\"~&gt; 2.2\"</code> zur Liste hinzu und führ die Zelle noch einmal aus.</p><p>Ein Gemfile sagt, was passen würde, nicht, was du bekommen hast. Darum schreibt <code>bundle install</code> jede Gem mit ihrer genauen Version in <code>Gemfile.lock</code>, auch die Gems, die deine Gems brauchen, und jede spätere Installation nimmt genau diese, auf jedem Rechner. Hier die Lock-Datei, die Bundler 4.0.18 im Dezember 2026 für das Gemfile oben geschrieben hat, ohne ihre Prüfsummen:</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Vier Leerzeichen eingerückt: eine Gem und die genaue Version, die Bundler gewählt hat.\n# Sechs Leerzeichen: was diese Gem selber braucht.\ngesperrt = {}\nlockfile.each_line do |zeile|\n  gesperrt[$1] = $2 if zeile =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\ngesperrt"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Vier Leerzeichen eingerückt: eine Gem und die genaue Version, die Bundler gewählt hat.\n# Sechs Leerzeichen: was diese Gem selber braucht.\ngesperrt = {}\nlockfile.each_line do |zeile|\n  gesperrt[$1] = $2 if zeile =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\ngesperrt"
           },
           {
             "t": "h",
-            "html": "<p>Aus vier Gems im Gemfile wurden zehn in der Lock-Datei: Sinatra hat die anderen sechs mitgebracht. Unter <code>DEPENDENCIES</code> wiederholt die Lock-Datei deine Anforderungen; unter <code>specs</code> steht, was Bundler entschieden hat. Diese Versionen müssen zu den Anforderungen passen – geprüft mit dem Leser aus der ersten Zelle:</p>"
+            "html": "<p>Aus drei Gems im Gemfile wurden neun in der Lock-Datei: Sechs hat Sinatra mitgebracht. <code>DEPENDENCIES</code> wiederholt deine Anforderungen, unter <code>specs</code> steht, was Bundler gewählt hat. Prüf mit dem Leser aus der ersten Zelle, ob die gewählten Versionen passen:</p>"
           },
           {
             "t": "c",
-            "code": "leser.gems.all? do |g|\n  anforderung = Gem::Requirement.new(*g[:anforderungen])\n  version = gesperrt[g[:name]]\n  passt = anforderung.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, gewünscht #{anforderung}: #{passt ? \"ok\" : \"PASST NICHT\"}\"\n  passt\nend"
+            "code": "leser.gems.all? do |name, anforderungen|\n  anforderung = Gem::Requirement.new(*anforderungen)\n  version = gesperrt[name]\n  passt = anforderung.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, gewünscht #{anforderung}: #{passt ? \"passt\" : \"passt nicht\"}\"\n  passt\nend"
           },
           {
             "t": "h",
-            "html": "<p>Diese Prüfung macht Bundler bei jedem Start als Erstes: Passt die Lock-Datei noch zum Gemfile? Hast du das Gemfile geändert, <strong>löst</strong> er neu <strong>auf</strong> – und das ist der schwierige Teil. Für jede Gem muss er eine Version finden, die alle Anforderungen an sie erfüllt, aus deinem Gemfile und aus den Abhängigkeiten aller anderen Gems, und wenn sich zwei widersprechen, geht er zurück und versucht irgendwo eine ältere Version. Bundler nimmt dafür den Algorithmus PubGrub. In der Aufgabe schreibst du seinen Kern, eine Gem nach der anderen.</p><div class='offweb' data-title='Auf deinem Computer'><p>Bundler kommt mit Ruby. In einem Projektordner:</p><ul><li><code>bundle init</code> – legt ein leeres Gemfile an</li><li><code>bundle add sinatra</code> – fügt <code>gem \"sinatra\", \"~&gt; 4.2\"</code> hinzu und installiert</li><li><code>bundle install</code> – installiert, was in <code>Gemfile.lock</code> steht (löst nötigenfalls zuerst auf)</li><li><code>bundle exec ruby app.rb</code> – läuft mit genau den gesperrten Versionen</li><li><code>bundle update rack</code> – hebt rack auf die neueste Version, die passt</li><li><code>bundle outdated</code> – zeigt Gems, von denen es neuere Versionen gibt</li><li><code>bundle config set --local without test</code> – dieser Computer lässt die Gruppe <code>:test</code> weg</li></ul><p>Wozu <code>bundle exec</code>? Ohne lädt <code>require \"rack\"</code> das neueste rack, das auf deinem Computer installiert ist – vielleicht 3.2, nicht das gesperrte 3.1.24. <code>bundle exec</code>, oder <code>require \"bundler/setup\"</code> zuoberst in einem Programm, legt nur die gesperrten Versionen auf den Ladepfad. Und für ein einzelnes Skript ohne Gemfile gibt dir <code>require \"bundler/inline\"</code> ein <code>gemfile do … end</code> direkt in der Datei.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Aufgabe:</strong> Schreib das Herz eines Resolvers, eine Gem nach der anderen. <code>index</code> ist, was ein Gem-Server weiss: zu jedem Gem-Namen die Versionen, die er hat, in beliebiger Reihenfolge. <code>neueste_passende(index, name, *anforderungen)</code> gibt die neueste Version von <code>name</code> als String zurück, die alle Anforderungen erfüllt (gar keine Anforderungen: jede Version) – oder <code>nil</code>, wenn keine passt oder die Gem unbekannt ist. Dann nimmt <code>alle_aufloesen(index, wuensche)</code> einen Hash wie ein winziges Gemfile, pro Gem eine Anforderung oder eine Liste davon: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Es gibt einen Hash aus jedem Namen und seiner gewählten Version zurück – und passt für eine Gem keine Version, löst es einen Fehler aus, dessen Meldung diese Gem nennt.</div>"
+            "html": "<p>Diese Prüfung macht Bundler bei jedem Start. Hast du das Gemfile geändert, <strong>löst</strong> er neu <strong>auf</strong>: Für jede Gem sucht er eine Version, die alle Anforderungen an sie erfüllt, deine und die der anderen Gems, und wenn sich zwei widersprechen, geht er zurück und probiert andere Versionen (Bundler nimmt dafür den Algorithmus PubGrub). Die Aufgabe baut seinen Kern nach, eine Gem nach der anderen.</p><div class='offweb' data-title='Auf deinem Computer'><p>In einem Projektordner installiert <code>bundle install</code>, was in der Lock-Datei steht, und <code>bundle exec ruby app.rb</code> startet dein Programm mit genau den festgehaltenen Versionen. Ohne <code>bundle exec</code> lädt <code>require \"rack\"</code> das neueste rack, das auf dem Rechner installiert ist, und das ist vielleicht nicht das festgehaltene.</p></div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Aufgabe:</strong> Schreib den Kern eines Resolvers, eine Gem nach der anderen. <code>index</code> ist, was ein Gem-Server weiss: zu jedem Gem-Namen seine Versionen, in beliebiger Reihenfolge. Zuerst gibt <code>neueste_passende(index, name, *anforderungen)</code> die neueste Version von <code>name</code> als String zurück, die alle Anforderungen erfüllt (ohne Anforderungen passt jede Version) – oder <code>nil</code>, wenn keine passt oder die Gem unbekannt ist. Dann nimmt <code>alle_aufloesen(index, wuensche)</code> einen Hash wie ein winziges Gemfile, mit einer Anforderung oder einer Liste davon pro Gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Sie gibt einen Hash aus jedem Namen und seiner gewählten Version zurück. Passt für eine Gem keine Version, löst sie einen Fehler aus, dessen Meldung die Gem nennt. Die Prüfung probiert beide Methoden auch mit einem anderen Index aus.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef neueste_passende(index, name, *anforderungen)\n  # die neueste Version von name in index, die alle Anforderungen erfüllt,\n  # als String - nil, wenn keine passt\nend\n\ndef alle_aufloesen(index, wuensche)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # passt für eine Gem keine Version: einen Fehler auslösen, der sie nennt\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np neueste_passende(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np neueste_passende(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np neueste_passende(index, \"rack\", \"~> 4.0\")   # nil\nalle_aufloesen(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Fang mit <code>index.fetch(name, [])</code> an, behalte die Versionen, für die <code>Gem::Requirement.new(*anforderungen)</code> <code>satisfied_by?</code> sagt, und nimm mit <code>max_by</code> die grösste – verglichen als <code>Gem::Version</code>, nicht als String."
+              "Fang in <code>neueste_passende</code> mit <code>index.fetch(name, [])</code> an: Für eine unbekannte Gem gibt das eine leere Liste. Behalte die Versionen, die die Anforderungen erlauben, wie in der Zelle mit <code>select</code> oben, und nimm die neueste – verglichen als <code>Gem::Version</code>, nicht als String."
             ],
             "check": "->(idx) { neueste_passende(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && neueste_passende(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && neueste_passende(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && neueste_passende(idx, \"rack\") == \"3.2.4\" && neueste_passende(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && neueste_passende(idx, \"rack\", \"~> 4.0\").nil? && neueste_passende(idx, \"nokogiri\", \">= 1\").nil? && alle_aufloesen(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (alle_aufloesen(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>anforderung = Gem::Requirement.new(*anforderungen)</code>, dann <code>index.fetch(name, []).select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> auf einem leeren Array gibt <code>nil</code>. In <code>alle_aufloesen</code>: <code>wuensche.to_h { |name, anforderungen| … }</code> mit <code>neueste_passende(index, name, *Array(anforderungen))</code>, und <code>raise \"keine Version von #{name} passt\"</code>, wenn das <code>nil</code> ist.",
-            "solution": "require \"rubygems/requirement\"\n\ndef neueste_passende(index, name, *anforderungen)\n  anforderung = Gem::Requirement.new(*anforderungen)\n  index.fetch(name, [])\n       .select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef alle_aufloesen(index, wuensche)\n  wuensche.to_h do |name, anforderungen|\n    version = neueste_passende(index, name, *Array(anforderungen))\n    raise \"keine Version von #{name} passt zu #{anforderungen}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np neueste_passende(index, \"rack\", \"~> 3.1\")\np neueste_passende(index, \"tilt\", \"~> 2.0\")\np neueste_passende(index, \"rack\", \"~> 4.0\")\nalle_aufloesen(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*anforderungen)</code> macht aus allen eine Anforderung; <code>select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }</code> behält die passenden Versionen, und <code>max_by { |v| Gem::Version.new(v) }</code> nimmt die neueste – oder gibt bei einer leeren Liste <code>nil</code>. In <code>alle_aufloesen</code> gehst du mit <code>to_h { |name, anforderungen| … }</code> durch <code>wuensche</code>, rufst <code>neueste_passende(index, name, *Array(anforderungen))</code> auf und machst <code>raise \"keine Version von #{name} passt\"</code>, wenn das <code>nil</code> ist.",
+            "solution": "require \"rubygems/requirement\"\n\ndef neueste_passende(index, name, *anforderungen)\n  anforderung = Gem::Requirement.new(*anforderungen)\n  index.fetch(name, [])\n       .select { |v| anforderung.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef alle_aufloesen(index, wuensche)\n  wuensche.to_h do |name, anforderungen|\n    version = neueste_passende(index, name, *Array(anforderungen))\n    raise \"keine Version von #{name} passt zu #{anforderungen}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np neueste_passende(index, \"rack\", \"~> 3.1\")\np neueste_passende(index, \"tilt\", \"~> 2.0\")\np neueste_passende(index, \"rack\", \"~> 4.0\")\nalle_aufloesen(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "neueste_passende({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Dein <code>neueste_passende</code> wählt 2.9.0 statt 2.10.0: Es vergleicht die Versionen als Strings. Vergleich sie als <code>Gem::Version</code>, etwa mit <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "neueste_passende({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Dein <code>neueste_passende</code> schaut nur auf die erste Anforderung: Mit <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code> wählt es 2.0. Alle Anforderungen müssen gelten; <code>Gem::Requirement.new(*anforderungen)</code> nimmt sie alle."
+              },
+              {
+                "if": "(neueste_passende({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Für eine Gem, die nicht in <code>index</code> steht, bricht <code>neueste_passende</code> mit einem Fehler ab, weil <code>index[name]</code> dann <code>nil</code> ist. <code>index.fetch(name, [])</code> gibt stattdessen eine leere Liste, und die Methode gibt <code>nil</code> zurück."
+              },
+              {
+                "if": "alle_aufloesen({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "Passt für eine Gem keine Version, gibt <code>alle_aufloesen</code> trotzdem einen Hash zurück. Die Aufgabe will einen Fehler, der die Gem nennt: <code>raise \"keine Version von #{name} passt\"</code>."
+              }
+            ]
           }
         ]
       },
@@ -25800,23 +26628,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile and Bundler</h2><p>In lesson {{nr:gems}} you installed gems one at a time. A real project soon needs a dozen – and gems need gems of their own: Sinatra brings Rack, Mustermann, Tilt and a few more. Which versions go together? And how do your colleague's laptop and the server get exactly the same ones? That is the job of <a href='https://bundler.io' target='_blank'>Bundler</a>, which has come with Ruby since 2.6. You write what you want into a file called <code>Gemfile</code>; Bundler finds versions that fit together, installs them and notes down what it picked in <code>Gemfile.lock</code>.</p><p>Bundler itself cannot run on this page: it needs all of RubyGems, and the Ruby in your browser carries only a slimmed-down part of it. So this lesson takes Bundler's ideas apart and builds each one in a few lines of Ruby that do run here – with the real <code>Gem::Version</code> and <code>Gem::Requirement</code>, the very classes Bundler compares versions with. First: a Gemfile is not a settings file. It is Ruby.</p>"
+            "html": "<h2>Gemfile and Bundler</h2><p>In lesson {{nr:gems}} you installed gems one at a time. A project lists the gems it needs in a file called <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, part of Ruby since 2.6, finds versions of them that fit together, installs them and writes its choice into <code>Gemfile.lock</code>.</p><p>Bundler cannot run on this page: it needs all of RubyGems, and the Ruby in your browser has only part of it. So you rebuild its ideas here, a few lines each. The first: a Gemfile is Ruby code.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# A tiny Gemfile reader: every line of the Gemfile becomes a method call\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Each line of the Gemfile calls one of these methods\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # this reader does not need the address\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> and <code>group</code> look like keywords, but they are ordinary method calls without parentheses. <code>instance_eval</code> runs the Gemfile's text with <code>self</code> set to <code>reader</code>, so every <code>gem \"…\"</code> lands in <code>reader.gem</code>, and <code>group :test do … end</code> is a method that takes a block. Bundler reads your Gemfile the same way: its class <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> has the methods <code>source</code>, <code>gem</code>, <code>group</code> and a few more (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>) and evaluates the file with <code>instance_eval</code>. A little language made of method calls like this is called a <strong>DSL</strong> (domain-specific language). The group marks gems you only need for the tests – a server can leave them out.</p><h3>Versions are not strings</h3><p>After a gem's name come its <strong>requirements</strong>: <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. Checking one means comparing versions – and strings are bad at that:</p>"
+            "html": "<p><code>source</code> and <code>gem</code> are method calls without parentheses. <code>instance_eval</code> runs the Gemfile's text with <code>self</code> set to <code>reader</code>, so each <code>gem \"…\"</code> calls <code>reader.gem</code>. Bundler's class <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> reads your Gemfile the same way. A small language made of method calls like this is called a <strong>DSL</strong> (domain-specific language).</p><p>After a gem's name come its <strong>requirements</strong>, such as <code>\"~&gt; 4.1\"</code>. Checking them means comparing versions. Before you run the next cell: is <code>\"1.10\" &gt; \"1.9\"</code> true or false?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Compared as strings: character by character\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Two ways to compare versions\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Strings are compared character by character, and <code>\"1\"</code> comes before <code>\"9\"</code> – so <code>\"1.10\"</code> loses to <code>\"1.9\"</code>, and <code>max</code> crowns 3.2.7 instead of 3.10.0. <code>Gem::Version</code> splits at the dots and compares number by number: 10 is more than 9. It also knows pre-releases: <code>\"4.0.0.beta1\"</code> comes before <code>\"4.0.0\"</code>.</p><p>Most gems number their versions the <strong>semantic versioning</strong> way, MAJOR.MINOR.PATCH: a new patch fixes bugs, a new minor adds features, and only a new major may break code that uses the gem. The requirement operators build on that:</p>"
+            "html": "<p><code>false</code>: strings are compared character by character, and <code>\"1\"</code> comes before <code>\"9\"</code>. So <code>max</code> picks 3.2.7 over 3.10.0. <code>Gem::Version</code> compares number by number.</p><p>Many gems number their versions MAJOR.MINOR.PATCH, called <strong>semantic versioning</strong>: a new patch fixes bugs, a new minor adds features, and only a new major may break code that uses the gem. The requirements build on that:</p>"
           },
           {
             "t": "c",
@@ -25824,33 +26652,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> wants exactly that version; <code>&gt;=</code> and <code>&lt;</code> mean what they say. The most useful one is <code>~&gt;</code>, the <strong>pessimistic operator</strong>: <code>~&gt; 3.1</code> means \"3.1 or newer, but below 4.0\" – the last number you write may grow, the ones before it stay put. So <code>~&gt; 3.1.0</code> allows only 3.1.x: bug fixes yes, new features no. Either way you get updates and are safe from the next major. Several requirements on one gem must all hold, as in <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock: the same versions everywhere</h3><p>The Gemfile says what would fit, not what you got. <code>~&gt; 4.1</code> means Sinatra 4.2.2 today and perhaps 4.3.0 next month. So <code>bundle install</code> writes every gem with its exact version into <code>Gemfile.lock</code> – the gems your gems pull in too. The next <code>bundle install</code>, on your computer, your colleague's or the server, installs exactly those versions again until you ask for an update. That is why the lock file goes into git next to the Gemfile. Here is the real lock file Bundler 4.0.18 wrote for the Gemfile above (without its CHECKSUMS section, a SHA-256 checksum per gem):</p>"
+            "html": "<p><code>~&gt;</code>, the <strong>pessimistic operator</strong>, lets only the last number you write grow: <code>~&gt; 3.1</code> allows 3.1 up to below 4.0, <code>~&gt; 3.1.0</code> only 3.1.x. Add <code>\"~&gt; 2.2\"</code> to the list and run the cell again.</p><p>A Gemfile says what would fit, not what you got. So <code>bundle install</code> writes every gem with its exact version into <code>Gemfile.lock</code>, including the gems your gems need, and every later install, on any computer, takes exactly those. This is the lock file Bundler 4.0.18 wrote for the Gemfile above in December 2026, without its checksums:</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Four spaces in: a gem and the exact version Bundler picked.\n# Six spaces: what that gem needs itself.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Four spaces in: a gem and the exact version Bundler picked.\n# Six spaces: what that gem needs itself.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Four gems in the Gemfile became ten in the lock: Sinatra pulled in the other six. Under <code>DEPENDENCIES</code> the lock file repeats your requirements; under <code>specs</code> stands what Bundler decided. Those versions must fit the requirements – checked with the reader from the first cell:</p>"
+            "html": "<p>Three gems in the Gemfile became nine in the lock: Sinatra brought six. <code>DEPENDENCIES</code> repeats your requirements, <code>specs</code> holds what Bundler chose. Check that the chosen versions fit, with the reader from the first cell:</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>That check is the first thing Bundler does on every start: does the lock still fit the Gemfile? If you have changed the Gemfile, it <strong>resolves</strong> again – and that is the hard part. For every gem it has to find a version that satisfies all requirements on it, from your Gemfile and from the dependencies of every other gem, and when two of them disagree it backs off and tries an older version somewhere. Bundler uses the PubGrub algorithm for that. In the task you write its core, one gem at a time.</p><div class='offweb' data-title='On your machine'><p>Bundler comes with Ruby. In a project folder:</p><ul><li><code>bundle init</code> – creates an empty Gemfile</li><li><code>bundle add sinatra</code> – adds <code>gem \"sinatra\", \"~&gt; 4.2\"</code> and installs it</li><li><code>bundle install</code> – installs what <code>Gemfile.lock</code> says (resolves first if needed)</li><li><code>bundle exec ruby app.rb</code> – runs with exactly the locked versions</li><li><code>bundle update rack</code> – moves rack to the newest version that fits</li><li><code>bundle outdated</code> – lists gems that have newer versions</li><li><code>bundle config set --local without test</code> – this computer leaves out group <code>:test</code></li></ul><p>Why <code>bundle exec</code>? Without it, <code>require \"rack\"</code> loads the newest rack installed on your computer – maybe 3.2, not the locked 3.1.24. <code>bundle exec</code>, or <code>require \"bundler/setup\"</code> at the top of a program, puts only the locked versions on the load path. And for a single script without a Gemfile, <code>require \"bundler/inline\"</code> gives you <code>gemfile do … end</code> right inside the file.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Task:</strong> Write the heart of a resolver, one gem at a time. <code>index</code> is what a gem server knows: for every gem name the versions it has, in any order. <code>newest_match(index, name, *requirements)</code> returns the newest version of <code>name</code>, as a string, that satisfies every requirement (no requirements at all: any version) – or <code>nil</code> if none does or the gem is unknown. Then <code>resolve_all(index, wishes)</code> takes a hash like a tiny Gemfile, one requirement or a list of them per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. It returns a hash of each name and its chosen version – and if a gem has no fitting version, it raises an error whose message names that gem.</div>"
+            "html": "<p>Bundler makes this check every time it starts. If you have changed the Gemfile, it <strong>resolves</strong> again: for every gem it looks for a version that meets all requirements on it, yours and those of the other gems, and when two clash, it goes back and tries other versions (Bundler uses the PubGrub algorithm). The task builds its core, one gem at a time.</p><div class='offweb' data-title='On your machine'><p>In a project folder, <code>bundle install</code> installs what the lock says, and <code>bundle exec ruby app.rb</code> runs your program with exactly the locked versions. Without <code>bundle exec</code>, <code>require \"rack\"</code> loads the newest rack installed on the computer, which may not be the locked one.</p></div><div class='docs'><strong>Look it up:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Task:</strong> Write the core of a resolver, one gem at a time. <code>index</code> is what a gem server knows: for each gem name, its versions in any order. First, <code>newest_match(index, name, *requirements)</code> returns, as a string, the newest version of <code>name</code> that meets every requirement (with no requirements, any version will do) – or <code>nil</code> if none does or the gem is unknown. Then <code>resolve_all(index, wishes)</code> takes a hash like a tiny Gemfile, with one requirement or a list of them per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. It returns a hash of each name and its chosen version. If no version of a gem fits, it raises an error whose message names that gem. The check tries both methods on another index too.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # the newest version of name in index that satisfies every requirement,\n  # as a String - nil if there is none\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # raise an error naming the gem when no version of it fits\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Start with <code>index.fetch(name, [])</code>, keep the versions that <code>Gem::Requirement.new(*requirements)</code> is <code>satisfied_by?</code> and take the biggest with <code>max_by</code> – compared as <code>Gem::Version</code>, not as strings."
+              "In <code>newest_match</code>, start from <code>index.fetch(name, [])</code>: for an unknown gem it gives an empty list. Keep the versions the requirements accept, as the cell with <code>select</code> above does, and take the newest – compared as <code>Gem::Version</code>, not as strings."
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>, then <code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> on an empty array gives <code>nil</code>. In <code>resolve_all</code>: <code>wishes.to_h { |name, requirements| … }</code> with <code>newest_match(index, name, *Array(requirements))</code>, and <code>raise \"no version of #{name} fits\"</code> when that is <code>nil</code>.",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code> makes one requirement of all of them; <code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code> keeps the versions that fit, and <code>max_by { |v| Gem::Version.new(v) }</code> takes the newest – or gives <code>nil</code> for an empty list. In <code>resolve_all</code>, go through <code>wishes</code> with <code>to_h { |name, requirements| … }</code>, call <code>newest_match(index, name, *Array(requirements))</code> and <code>raise \"no version of #{name} fits\"</code> when it returns <code>nil</code>.",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Your <code>newest_match</code> picks 2.9.0 over 2.10.0: it compares the versions as strings. Compare them as <code>Gem::Version</code>, as in <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Your <code>newest_match</code> looks only at the first requirement: given <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code> it picks 2.0. Every requirement must hold; <code>Gem::Requirement.new(*requirements)</code> takes them all."
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "For a gem that is not in <code>index</code>, <code>newest_match</code> stops with an error, because <code>index[name]</code> is <code>nil</code>. <code>index.fetch(name, [])</code> gives an empty list instead, and the method returns <code>nil</code>."
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "When no version of a gem fits, <code>resolve_all</code> still returns a hash. The task asks for an error that names the gem: <code>raise \"no version of #{name} fits\"</code>."
+              }
+            ]
           }
         ]
       },
@@ -25860,23 +26706,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>GemfileとBundler</h2><p>レッスン{{nr:gems}}では、gemを1つずつインストールしました。本格的なプロジェクトでは、すぐに十数個のgemが必要になります。しかもgem自身がまた別のgemを必要とします。SinatraはRack、Mustermann、Tiltなどを連れてきます。どのバージョン同士なら一緒に動くのでしょう？　同僚のノートパソコンやサーバーに、まったく同じバージョンをそろえるにはどうすればよいでしょう？　それが<a href='https://bundler.io' target='_blank'>Bundler</a>の仕事です。BundlerはRuby 2.6からRubyに付属しています。ほしいものを<code>Gemfile</code>というファイルに書くと、Bundlerは互いに合うバージョンを探してインストールし、選んだものを<code>Gemfile.lock</code>に書き留めます。</p><p>Bundler自体はこのページでは動きません。BundlerはRubyGems全体を必要としますが、ブラウザーの中のRubyにはその一部しか入っていないからです。そこでこのレッスンでは、Bundlerの考え方を分解し、それぞれをここで動く数行のRubyで作り直します。使うのは本物の<code>Gem::Version</code>と<code>Gem::Requirement</code>、Bundlerがバージョンを比べるのに使っているクラスそのものです。まず、Gemfileは設定ファイルではありません。Rubyです。</p>"
+            "html": "<h2>GemfileとBundler</h2><p>レッスン{{nr:gems}}では、gemを1つずつインストールしました。プロジェクトでは、必要なgemを<code>Gemfile</code>というファイルに書いておきます。Ruby 2.6から標準で付いてくる<a href='https://bundler.io' target='_blank'>Bundler</a>が、互いに合うバージョンを探してインストールし、選んだ結果を<code>Gemfile.lock</code>に書き残します。</p><p>Bundlerは、このページでは動きません。RubyGemsがまるごと必要なのに、ブラウザーのRubyにはその一部しか入っていないからです。そこで、Bundlerの考え方を数行ずつ組み立ててみます。まずは、GemfileがRubyのコードだというところからです。</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# 小さなGemfileリーダー：Gemfileの各行がメソッド呼び出しになります\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Gemfileの各行は、これらのメソッドのどれかを呼び出します\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # このリーダーにアドレスは要りません\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>、<code>gem</code>、<code>group</code>はキーワードのように見えますが、括弧を省いたふつうのメソッド呼び出しです。<code>instance_eval</code>は、<code>self</code>を<code>reader</code>にしてGemfileのテキストを実行します。だから<code>gem \"…\"</code>はすべて<code>reader.gem</code>に届き、<code>group :test do … end</code>はブロックを受け取るメソッドです。BundlerもGemfileを同じように読みます。<a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a>クラスには<code>source</code>、<code>gem</code>、<code>group</code>のほか、いくつかのメソッド（<code>ruby</code>、<code>gemspec</code>、<code>git</code>、<code>path</code>）があり、ファイルを<code>instance_eval</code>で評価します。このようにメソッド呼び出しでできた小さな言語を<strong>DSL</strong>（ドメイン固有言語）と呼びます。groupは、テストのときだけ必要なgemの印です。サーバーではそれを省けます。</p><h3>バージョンは文字列ではない</h3><p>gemの名前のあとには<strong>バージョン条件</strong>が続きます：<code>\"~&gt; 4.1\"</code>、<code>\"&gt;= 3.0\"</code>。条件を確かめるにはバージョンを比べる必要がありますが、文字列はそれが苦手です：</p>"
+            "html": "<p><code>source</code>や<code>gem</code>は、かっこを省いたメソッド呼び出しです。<code>instance_eval</code>は、<code>self</code>を<code>reader</code>にしたうえでGemfileのテキストを実行します。そのため、<code>gem \"…\"</code>のたびに<code>reader.gem</code>が呼ばれます。Bundlerのクラス<a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a>も、同じようにGemfileを読んでいます。このように、メソッド呼び出しでできた小さな言語を<strong>DSL</strong>（ドメイン固有言語）と呼びます。</p><p>gemの名前のあとには、<code>\"~&gt; 4.1\"</code>のような<strong>バージョン条件</strong>が続きます。条件を確かめるには、バージョンどうしを比べる必要があります。次のセルを実行する前に考えてみてください。<code>\"1.10\" &gt; \"1.9\"</code>はtrueでしょうか、falseでしょうか？</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# 文字列として比べると、1文字ずつの比較になります\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# バージョンを比べる2つの方法\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>文字列は1文字ずつ比べられ、<code>\"1\"</code>は<code>\"9\"</code>より前です。そのため<code>\"1.10\"</code>は<code>\"1.9\"</code>に負け、<code>max</code>は3.10.0ではなく3.2.7を選んでしまいます。<code>Gem::Version</code>はドットで区切り、数ごとに比べます。10は9より大きいのです。プレリリース版も知っていて、<code>\"4.0.0.beta1\"</code>は<code>\"4.0.0\"</code>より前になります。</p><p>ほとんどのgemは<strong>セマンティックバージョニング</strong>（MAJOR.MINOR.PATCH）でバージョンを付けます。新しいPATCHはバグを直し、新しいMINORは機能を足し、gemを使うコードを壊してよいのは新しいMAJORだけです。条件の演算子はこれを前提にしています：</p>"
+            "html": "<p>答えは<code>false</code>です。文字列は1文字ずつ比べられ、<code>\"1\"</code>は<code>\"9\"</code>より前に来ます。だから<code>max</code>は3.10.0ではなく3.2.7を選びます。<code>Gem::Version</code>は数ごとに比べます。</p><p>多くのgemは、バージョンをMAJOR.MINOR.PATCHの形で付けています。これを<strong>セマンティックバージョニング</strong>と言います。PATCHが上がればバグ修正、MINORが上がれば機能の追加で、gemを使うコードを壊してよいのはMAJORが上がるときだけです。バージョン条件は、この約束の上に成り立っています。</p>"
           },
           {
             "t": "c",
@@ -25884,33 +26730,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code>はそのバージョンちょうどを求めます。<code>&gt;=</code>と<code>&lt;</code>は見たとおりの意味です。いちばん役に立つのは<code>~&gt;</code>、<strong>悲観的演算子</strong>（pessimistic operator）です。<code>~&gt; 3.1</code>は「3.1以上、ただし4.0未満」という意味で、最後に書いた数だけが増えてよく、その前の数は変わりません。だから<code>~&gt; 3.1.0</code>は3.1.xしか許しません。バグ修正は受け取り、新機能は受け取らない、ということです。どちらにしても更新は受け取れて、次のMAJORからは守られます。1つのgemに複数の条件があるときは、<code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>のように、すべてを満たす必要があります。</p><h3>Gemfile.lock：どこでも同じバージョン</h3><p>Gemfileに書いてあるのは「何なら合うか」で、「何を手に入れたか」ではありません。<code>~&gt; 4.1</code>は、今日ならSinatra 4.2.2、来月には4.3.0かもしれません。そこで<code>bundle install</code>は、すべてのgemを正確なバージョンとともに<code>Gemfile.lock</code>に書きます。gemが連れてきたgemも含めてです。次の<code>bundle install</code>は、自分のコンピューターでも、同僚のでも、サーバーでも、更新を頼むまではまったく同じバージョンをインストールします。だからロックファイルはGemfileと一緒にgitに入れます。これは、上のGemfileに対してBundler 4.0.18が書いた本物のロックファイルです（gemごとのSHA-256チェックサムが並ぶCHECKSUMSの部分は省いています）：</p>"
+            "html": "<p><code>~&gt;</code>は<strong>悲観的バージョン演算子</strong>と呼ばれ、最後に書いた数だけが大きくなってよい、という意味です。<code>~&gt; 3.1</code>なら3.1以上4.0未満、<code>~&gt; 3.1.0</code>なら3.1.xだけです。リストに<code>\"~&gt; 2.2\"</code>を足して、もう一度実行してみてください。</p><p>Gemfileに書くのは「合いそうなもの」で、実際に入ったものではありません。そこで<code>bundle install</code>は、gemが必要とするgemも含めて、すべてのgemを正確なバージョンとともに<code>Gemfile.lock</code>に書き込みます。あとでどのコンピューターでインストールしても、まったく同じバージョンが入ります。これは、上のGemfileに対してBundler 4.0.18が2026年12月に書いたロックファイルです（チェックサムは省いています）。</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# 4文字のインデント：gemと、Bundlerが選んだ正確なバージョン\n# 6文字のインデント：そのgem自身が必要とするもの\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# 4文字のインデント：gemと、Bundlerが選んだ正確なバージョン\n# 6文字のインデント：そのgem自身が必要とするもの\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Gemfileの4つのgemが、ロックファイルでは10個になりました。残りの6つはSinatraが連れてきたものです。<code>DEPENDENCIES</code>の下にはGemfileの条件がくり返され、<code>specs</code>の下にはBundlerが決めたものが並びます。そのバージョンは条件に合っていなければなりません。最初のセルのリーダーで確かめてみましょう：</p>"
+            "html": "<p>Gemfileの3つのgemが、ロックファイルでは9つになりました。そのうち6つはSinatraが連れてきたものです。<code>DEPENDENCIES</code>にはGemfileの条件が、<code>specs</code>にはBundlerが選んだものが並びます。選ばれたバージョンが条件に合っているか、最初のセルのリーダーで確かめてみましょう。</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>この確認は、Bundlerが起動するたびに最初にすることです。ロックファイルはまだGemfileに合っているか？　Gemfileを変えていれば、Bundlerはもう一度<strong>依存関係を解決</strong>します。ここが難しいところです。それぞれのgemについて、Gemfileからの条件と、ほかのすべてのgemの依存関係からの条件を全部満たすバージョンを見つけなければならず、2つの条件がぶつかったら引き返して、どこかで古いバージョンを試します。Bundlerはこれに PubGrub というアルゴリズムを使っています。課題では、その核となる部分を、1つのgemずつ書きます。</p><div class='offweb' data-title='自分のコンピューターでは'><p>BundlerはRubyに付属しています。プロジェクトのフォルダーで：</p><ul><li><code>bundle init</code> – 空のGemfileを作る</li><li><code>bundle add sinatra</code> – <code>gem \"sinatra\", \"~&gt; 4.2\"</code> を追加してインストール</li><li><code>bundle install</code> – <code>Gemfile.lock</code>のとおりにインストール（必要なら先に解決）</li><li><code>bundle exec ruby app.rb</code> – ロックされたバージョンだけで実行</li><li><code>bundle update rack</code> – rackを、条件に合う最新バージョンに上げる</li><li><code>bundle outdated</code> – 新しいバージョンがあるgemを一覧にする</li><li><code>bundle config set --local without test</code> – このコンピューターでは group <code>:test</code> を省く</li></ul><p>なぜ<code>bundle exec</code>なのでしょう？　これがないと、<code>require \"rack\"</code>はコンピューターに入っているいちばん新しいrackを読み込みます。ロックされた3.1.24ではなく、3.2かもしれません。<code>bundle exec</code>、またはプログラムの先頭の<code>require \"bundler/setup\"</code>は、ロックされたバージョンだけをロードパスに置きます。Gemfileのない1つのスクリプトなら、<code>require \"bundler/inline\"</code>でファイルの中に直接<code>gemfile do … end</code>を書けます。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a>・<a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a>・<a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a>・<a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aVersion.html' target='_blank'>Gem::Version</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aRequirement.html' target='_blank'>Gem::Requirement</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/BasicObject/i/instance_eval.html' target='_blank'>instance_eval</a></div><div class='task'><strong>課題：</strong>リゾルバーの心臓部を、1つのgemずつ書きましょう。<code>index</code>はgemサーバーが知っていることです。gemの名前ごとに、あるバージョンが順不同で並んでいます。<code>newest_match(index, name, *requirements)</code>は、すべての条件を満たす<code>name</code>の最新バージョンを文字列で返します（条件がまったくなければ、どのバージョンでも構いません）。合うものがないときやgemが知られていないときは<code>nil</code>を返します。次に<code>resolve_all(index, wishes)</code>は、小さなGemfileのようなハッシュを受け取ります。gemごとに条件が1つ、またはそのリストです：<code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>。名前と選んだバージョンのハッシュを返し、合うバージョンがないgemがあれば、そのgemの名前をメッセージに含むエラーを発生させます。</div>"
+            "html": "<p>この確認は、Bundlerが起動するたびに行います。Gemfileを変えていれば、もう一度<strong>依存関係を解決</strong>します。それぞれのgemについて、自分の条件とほかのgemからの条件をすべて満たすバージョンを探し、2つの条件がぶつかったら引き返して別のバージョンを試します（Bundlerはこれに PubGrub というアルゴリズムを使っています）。課題では、その核となる部分を1つのgemずつ作ります。</p><div class='offweb' data-title='自分のコンピューターでは'><p>プロジェクトのフォルダーで<code>bundle install</code>を実行すると、ロックファイルにあるとおりにインストールされます。<code>bundle exec ruby app.rb</code>は、ロックされたバージョンでプログラムを動かします。<code>bundle exec</code>を使わないと、<code>require \"rack\"</code>はそのコンピューターにある一番新しいrackを読み込みます。それがロックされたバージョンとは限りません。</p></div><div class='docs'><strong>調べてみよう：</strong><a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a>・<a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a>・<a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a>・<a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aVersion.html' target='_blank'>Gem::Version</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Gem=3a=3aRequirement.html' target='_blank'>Gem::Requirement</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/BasicObject/i/instance_eval.html' target='_blank'>instance_eval</a></div><div class='task'><strong>課題：</strong>リゾルバーの核となる部分を、1つのgemずつ書きましょう。<code>index</code>はgemサーバーが知っていることで、gemの名前ごとにバージョンが順不同で並んでいます。まず<code>newest_match(index, name, *requirements)</code>は、すべての条件を満たす<code>name</code>の最新バージョンを文字列で返します（条件がなければ、どのバージョンでも構いません）。合うものがないときや、知らないgemのときは<code>nil</code>を返します。次に<code>resolve_all(index, wishes)</code>は、小さなGemfileのようなハッシュを受け取ります。gemごとに条件が1つ、またはそのリストです：<code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>。名前と選んだバージョンのハッシュを返し、合うバージョンがないgemがあれば、そのgemの名前をメッセージに含むエラーを発生させます。チェックでは、別のindexでも両方のメソッドを試します。</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # index の中で name のバージョンのうち、すべての条件を満たす最新のものを\n  # Stringで返す。ひとつもなければ nil\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # 合うバージョンがないgemがあれば、そのgemの名前を含むエラーを発生させる\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "まずは<code>index.fetch(name, [])</code>から。<code>Gem::Requirement.new(*requirements)</code>が<code>satisfied_by?</code>で認めるバージョンだけ残して、<code>max_by</code>でいちばん大きいのを取るんだ。文字列じゃなくて<code>Gem::Version</code>で比べてね。"
+              "<code>newest_match</code>は<code>index.fetch(name, [])</code>から始めてみて。知らないgemなら空のリストになるよ。上の<code>select</code>のセルと同じように条件に合うバージョンだけを残して、一番新しいものを選ぼう。比べるときは文字列じゃなくて<code>Gem::Version</code>でね。"
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>、それから<code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code>だよ。空の配列の<code>max_by</code>は<code>nil</code>になるんだ。<code>resolve_all</code>では<code>wishes.to_h { |name, requirements| … }</code>の中で<code>newest_match(index, name, *Array(requirements))</code>を呼んで、<code>nil</code>なら<code>raise \"no version of #{name} fits\"</code>だよ。",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code>で全部の条件を1つにまとめられるよ。<code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code>で合うバージョンを残して、<code>max_by { |v| Gem::Version.new(v) }</code>で一番新しいものを取ろう。リストが空なら<code>nil</code>になるよ。<code>resolve_all</code>では<code>to_h { |name, requirements| … }</code>で<code>wishes</code>を回して、<code>newest_match(index, name, *Array(requirements))</code>を呼び、それが<code>nil</code>なら<code>raise \"no version of #{name} fits\"</code>しよう。",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "<code>newest_match</code>が2.10.0じゃなくて2.9.0を選んでいるよ。バージョンを文字列として比べているからだね。<code>max_by { |v| Gem::Version.new(v) }</code>みたいに、<code>Gem::Version</code>として比べよう。"
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "<code>newest_match</code>が最初の条件しか見ていないよ。<code>\"&gt;= 1.0\", \"&lt; 2.0\"</code>を渡すと2.0を選んじゃう。条件は全部満たさないとだめなんだ。<code>Gem::Requirement.new(*requirements)</code>なら全部まとめて扱えるよ。"
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "<code>index</code>にないgemだと、<code>newest_match</code>がエラーで止まっちゃうよ。<code>index[name]</code>が<code>nil</code>になるからだね。<code>index.fetch(name, [])</code>なら空のリストが返って、メソッドは<code>nil</code>を返せるよ。"
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "合うバージョンがないgemがあるのに、<code>resolve_all</code>がハッシュを返しているよ。課題が求めているのは、そのgemの名前が入ったエラーなんだ：<code>raise \"no version of #{name} fits\"</code>。"
+              }
+            ]
           }
         ]
       },
@@ -25920,23 +26784,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile et Bundler</h2><p>Dans la leçon {{nr:gems}}, vous avez installé des gems une par une. Un vrai projet en demande vite une douzaine – et les gems ont elles-mêmes besoin d'autres gems : Sinatra amène Rack, Mustermann, Tilt et quelques autres. Quelles versions vont ensemble ? Et comment le portable de votre collègue et le serveur obtiennent-ils exactement les mêmes ? C'est le travail de <a href='https://bundler.io' target='_blank'>Bundler</a>, livré avec Ruby depuis la version 2.6. Vous écrivez ce que vous voulez dans un fichier nommé <code>Gemfile</code> ; Bundler cherche des versions compatibles, les installe et note ce qu'il a choisi dans <code>Gemfile.lock</code>.</p><p>Bundler lui-même ne peut pas tourner sur cette page : il a besoin de tout RubyGems, et le Ruby de votre navigateur n'en contient qu'une partie allégée. Cette leçon démonte donc les idées de Bundler et reconstruit chacune en quelques lignes de Ruby qui tournent ici – avec les vrais <code>Gem::Version</code> et <code>Gem::Requirement</code>, les classes mêmes avec lesquelles Bundler compare les versions. D'abord : un Gemfile n'est pas un fichier de configuration. C'est du Ruby.</p>"
+            "html": "<h2>Gemfile et Bundler</h2><p>Dans la leçon {{nr:gems}}, vous avez installé des gems une par une. Un projet note les gems dont il a besoin dans un fichier nommé <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, fourni avec Ruby depuis la version 2.6, en cherche des versions compatibles entre elles, les installe et consigne son choix dans <code>Gemfile.lock</code>.</p><p>Bundler ne tourne pas sur cette page : il lui faut RubyGems en entier, et le Ruby de votre navigateur n'en contient qu'une partie. Vous allez donc reconstruire ses idées, chacune en quelques lignes. Première idée : un Gemfile, c'est du code Ruby.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# Un minuscule lecteur de Gemfile : chaque ligne du Gemfile devient un appel de méthode\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Chaque ligne du Gemfile appelle l'une de ces méthodes\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # ce lecteur n'a pas besoin de l'adresse\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> et <code>group</code> ressemblent à des mots-clés, mais ce sont de simples appels de méthode sans parenthèses. <code>instance_eval</code> exécute le texte du Gemfile avec <code>self</code> égal à <code>reader</code> : chaque <code>gem \"…\"</code> arrive donc dans <code>reader.gem</code>, et <code>group :test do … end</code> est une méthode qui prend un bloc. Bundler lit votre Gemfile de la même façon : sa classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> a les méthodes <code>source</code>, <code>gem</code>, <code>group</code> et quelques autres (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>), et évalue le fichier avec <code>instance_eval</code>. Un petit langage fait d'appels de méthode comme celui-ci s'appelle un <strong>DSL</strong> (langage dédié). Le groupe marque les gems dont vous n'avez besoin que pour les tests – un serveur peut s'en passer.</p><h3>Les versions ne sont pas des chaînes</h3><p>Après le nom d'une gem viennent ses <strong>exigences</strong> : <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. En vérifier une, c'est comparer des versions – et les chaînes s'y prennent mal :</p>"
+            "html": "<p><code>source</code> et <code>gem</code> sont des appels de méthode sans parenthèses. <code>instance_eval</code> exécute le texte du Gemfile avec <code>self</code> égal à <code>reader</code> : chaque <code>gem \"…\"</code> appelle donc <code>reader.gem</code>. La classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> de Bundler lit votre Gemfile de la même façon. Un petit langage fait d'appels de méthode comme celui-ci s'appelle un <strong>DSL</strong> (de l'anglais <em>domain-specific language</em>, langage dédié).</p><p>Après le nom d'une gem viennent ses <strong>exigences</strong> de version, comme <code>\"~&gt; 4.1\"</code>. Pour les vérifier, Ruby doit comparer des versions. Avant d'exécuter la cellule suivante : <code>\"1.10\" &gt; \"1.9\"</code>, vrai ou faux ?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Comparées comme chaînes : caractère par caractère\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Deux façons de comparer des versions\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Les chaînes se comparent caractère par caractère, et <code>\"1\"</code> vient avant <code>\"9\"</code> : <code>\"1.10\"</code> perd donc contre <code>\"1.9\"</code>, et <code>max</code> couronne 3.2.7 au lieu de 3.10.0. <code>Gem::Version</code> coupe aux points et compare nombre par nombre : 10 est plus grand que 9. Il connaît aussi les préversions : <code>\"4.0.0.beta1\"</code> vient avant <code>\"4.0.0\"</code>.</p><p>La plupart des gems numérotent leurs versions selon le <strong>versionnage sémantique</strong>, MAJEUR.MINEUR.CORRECTIF : un nouveau correctif répare des bugs, une nouvelle mineure ajoute des fonctionnalités, et seule une nouvelle majeure a le droit de casser le code qui utilise la gem. Les opérateurs des exigences reposent là-dessus :</p>"
+            "html": "<p><code>false</code> : les chaînes se comparent caractère par caractère, et <code>\"1\"</code> vient avant <code>\"9\"</code>. C'est pourquoi <code>max</code> choisit 3.2.7 plutôt que 3.10.0. <code>Gem::Version</code>, lui, compare nombre par nombre.</p><p>Beaucoup de gems numérotent leurs versions MAJEUR.MINEUR.CORRECTIF, selon le <strong>versionnage sémantique</strong> (<em>semantic versioning</em>) : un nouveau correctif répare des bugs, une nouvelle version mineure ajoute des fonctionnalités, et seule une nouvelle version majeure a le droit de casser le code qui utilise la gem. Les exigences reposent là-dessus :</p>"
           },
           {
             "t": "c",
@@ -25944,33 +26808,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> veut exactement cette version ; <code>&gt;=</code> et <code>&lt;</code> veulent dire ce qu'ils disent. Le plus utile est <code>~&gt;</code>, l'<strong>opérateur pessimiste</strong> : <code>~&gt; 3.1</code> signifie « 3.1 ou plus récent, mais en dessous de 4.0 » – le dernier nombre écrit peut grandir, ceux d'avant restent fixes. <code>~&gt; 3.1.0</code> n'autorise donc que 3.1.x : les corrections oui, les nouveautés non. Dans les deux cas, vous recevez des mises à jour tout en restant à l'abri de la prochaine majeure. Plusieurs exigences sur une même gem doivent toutes être remplies, comme dans <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock : les mêmes versions partout</h3><p>Le Gemfile dit ce qui conviendrait, pas ce que vous avez obtenu. <code>~&gt; 4.1</code>, c'est Sinatra 4.2.2 aujourd'hui et peut-être 4.3.0 le mois prochain. C'est pourquoi <code>bundle install</code> écrit chaque gem avec sa version exacte dans <code>Gemfile.lock</code> – y compris les gems qu'amènent vos gems. Le <code>bundle install</code> suivant, sur votre ordinateur, celui de votre collègue ou le serveur, réinstalle exactement ces versions, jusqu'à ce que vous demandiez une mise à jour. Voilà pourquoi le fichier lock va dans git à côté du Gemfile. Voici le vrai fichier lock que Bundler 4.0.18 a écrit pour le Gemfile ci-dessus (sans sa section CHECKSUMS, une somme de contrôle SHA-256 par gem) :</p>"
+            "html": "<p><code>~&gt;</code>, l'<strong>opérateur pessimiste</strong>, ne laisse grandir que le dernier nombre écrit : <code>~&gt; 3.1</code> accepte de 3.1 jusqu'à 4.0 exclu, <code>~&gt; 3.1.0</code> seulement les 3.1.x. Ajoutez <code>\"~&gt; 2.2\"</code> à la liste et relancez la cellule.</p><p>Le Gemfile dit ce qui conviendrait, pas ce que vous avez obtenu. C'est pourquoi <code>bundle install</code> écrit chaque gem avec sa version exacte dans <code>Gemfile.lock</code>, y compris les gems dont vos gems ont besoin, et chaque installation suivante, sur n'importe quel ordinateur, reprend exactement ces versions. Voici le fichier lock que Bundler 4.0.18 a écrit en décembre 2026 pour le Gemfile ci-dessus, sans ses sommes de contrôle :</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quatre espaces de retrait : une gem et la version exacte choisie par Bundler.\n# Six espaces : ce dont cette gem a besoin elle-même.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quatre espaces de retrait : une gem et la version exacte choisie par Bundler.\n# Six espaces : ce dont cette gem a besoin elle-même.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Quatre gems dans le Gemfile sont devenues dix dans le fichier lock : Sinatra a amené les six autres. Sous <code>DEPENDENCIES</code>, le fichier lock répète vos exigences ; sous <code>specs</code> figure ce que Bundler a décidé. Ces versions doivent respecter les exigences – vérifions avec le lecteur de la première cellule :</p>"
+            "html": "<p>Les trois gems du Gemfile sont devenues neuf dans le fichier lock : Sinatra en a amené six. <code>DEPENDENCIES</code> reprend vos exigences, <code>specs</code> contient ce que Bundler a choisi. Vérifiez avec le lecteur de la première cellule que les versions choisies conviennent :</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>Cette vérification est la première chose que fait Bundler à chaque démarrage : le fichier lock correspond-il encore au Gemfile ? Si vous avez modifié le Gemfile, il <strong>résout</strong> à nouveau les dépendances – et c'est là la partie difficile. Pour chaque gem, il doit trouver une version qui remplit toutes les exigences qui pèsent sur elle, celles de votre Gemfile et celles des dépendances de toutes les autres gems ; et quand deux d'entre elles se contredisent, il revient en arrière et essaie une version plus ancienne quelque part. Bundler utilise pour cela l'algorithme PubGrub. Dans l'exercice, vous en écrivez le cœur, une gem à la fois.</p><div class='offweb' data-title='Sur votre machine'><p>Bundler est livré avec Ruby. Dans le dossier d'un projet :</p><ul><li><code>bundle init</code> – crée un Gemfile vide</li><li><code>bundle add sinatra</code> – ajoute <code>gem \"sinatra\", \"~&gt; 4.2\"</code> et l'installe</li><li><code>bundle install</code> – installe ce que dit <code>Gemfile.lock</code> (résout d'abord si besoin)</li><li><code>bundle exec ruby app.rb</code> – tourne avec exactement les versions verrouillées</li><li><code>bundle update rack</code> – fait passer rack à la version la plus récente qui convient</li><li><code>bundle outdated</code> – liste les gems qui ont des versions plus récentes</li><li><code>bundle config set --local without test</code> – cet ordinateur laisse de côté le groupe <code>:test</code></li></ul><p>Pourquoi <code>bundle exec</code> ? Sans lui, <code>require \"rack\"</code> charge le rack le plus récent installé sur votre ordinateur – peut-être 3.2, pas le 3.1.24 verrouillé. <code>bundle exec</code>, ou <code>require \"bundler/setup\"</code> en tête d'un programme, ne met que les versions verrouillées sur le chemin de chargement. Et pour un script isolé sans Gemfile, <code>require \"bundler/inline\"</code> vous donne <code>gemfile do … end</code> directement dans le fichier.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Exercice :</strong> Écrivez le cœur d'un résolveur, une gem à la fois. <code>index</code> est ce que sait un serveur de gems : pour chaque nom de gem, les versions disponibles, dans n'importe quel ordre. <code>newest_match(index, name, *requirements)</code> renvoie, sous forme de chaîne, la version la plus récente de <code>name</code> qui remplit toutes les exigences (aucune exigence : n'importe quelle version) – ou <code>nil</code> si aucune ne convient ou si la gem est inconnue. Ensuite, <code>resolve_all(index, wishes)</code> prend un hash qui ressemble à un minuscule Gemfile, avec une exigence ou une liste d'exigences par gem : <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Elle renvoie un hash de chaque nom et de sa version choisie – et si une gem n'a aucune version qui convient, elle lève une erreur dont le message nomme cette gem.</div>"
+            "html": "<p>Bundler fait cette vérification à chaque démarrage. Si vous avez modifié le Gemfile, il <strong>résout</strong> à nouveau les dépendances : pour chaque gem, il cherche une version qui remplit toutes les exigences qui pèsent sur elle, les vôtres et celles des autres gems, et quand deux se contredisent, il revient en arrière et essaie d'autres versions (Bundler utilise pour cela l'algorithme PubGrub). L'exercice en reconstruit le cœur, une gem à la fois.</p><div class='offweb' data-title='Sur votre machine'><p>Dans le dossier d'un projet, <code>bundle install</code> installe ce que dit le fichier lock, et <code>bundle exec ruby app.rb</code> lance votre programme avec exactement les versions verrouillées. Sans <code>bundle exec</code>, <code>require \"rack\"</code> charge le rack le plus récent installé sur l'ordinateur, qui n'est pas forcément celui du fichier lock.</p></div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Exercice :</strong> Écrivez le cœur d'un résolveur, une gem à la fois. <code>index</code> est ce que sait un serveur de gems : pour chaque nom de gem, ses versions, dans n'importe quel ordre. D'abord, <code>newest_match(index, name, *requirements)</code> renvoie, sous forme de chaîne, la version la plus récente de <code>name</code> qui remplit toutes les exigences (sans exigence, n'importe quelle version convient) – ou <code>nil</code> si aucune ne convient ou si la gem est inconnue. Ensuite, <code>resolve_all(index, wishes)</code> prend un hash qui ressemble à un tout petit Gemfile, avec une exigence ou une liste d'exigences par gem : <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Elle renvoie un hash de chaque nom et de la version choisie. Si aucune version d'une gem ne convient, elle lève une erreur dont le message nomme cette gem. La vérification essaie aussi les deux méthodes sur un autre index.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # la version la plus récente de name dans index qui remplit toutes les exigences,\n  # sous forme de String - nil s'il n'y en a aucune\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # lever une erreur qui nomme la gem quand aucune de ses versions ne convient\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Commencez par <code>index.fetch(name, [])</code>, gardez les versions pour lesquelles <code>Gem::Requirement.new(*requirements)</code> répond oui à <code>satisfied_by?</code> et prenez la plus grande avec <code>max_by</code> – comparées comme <code>Gem::Version</code>, pas comme chaînes."
+              "Dans <code>newest_match</code>, partez de <code>index.fetch(name, [])</code> : pour une gem inconnue, cela donne une liste vide. Gardez les versions que les exigences acceptent, comme la cellule avec <code>select</code> plus haut, et prenez la plus récente – comparée en tant que <code>Gem::Version</code>, pas en tant que chaîne."
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>, puis <code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> sur un array vide donne <code>nil</code>. Dans <code>resolve_all</code> : <code>wishes.to_h { |name, requirements| … }</code> avec <code>newest_match(index, name, *Array(requirements))</code>, et <code>raise \"no version of #{name} fits\"</code> quand le résultat est <code>nil</code>.",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code> réunit toutes les exigences en une seule ; <code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code> garde les versions qui conviennent, et <code>max_by { |v| Gem::Version.new(v) }</code> prend la plus récente – ou donne <code>nil</code> pour une liste vide. Dans <code>resolve_all</code>, parcourez <code>wishes</code> avec <code>to_h { |name, requirements| … }</code>, appelez <code>newest_match(index, name, *Array(requirements))</code> et faites <code>raise \"no version of #{name} fits\"</code> quand le résultat est <code>nil</code>.",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Votre <code>newest_match</code> préfère 2.9.0 à 2.10.0 : il compare les versions comme des chaînes. Comparez-les en tant que <code>Gem::Version</code>, par exemple avec <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Votre <code>newest_match</code> ne regarde que la première exigence : avec <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code>, il choisit 2.0. Toutes les exigences doivent être remplies ; <code>Gem::Requirement.new(*requirements)</code> les prend toutes."
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Pour une gem absente de <code>index</code>, <code>newest_match</code> s'arrête sur une erreur, car <code>index[name]</code> vaut alors <code>nil</code>. <code>index.fetch(name, [])</code> donne plutôt une liste vide, et la méthode renvoie <code>nil</code>."
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "Quand aucune version d'une gem ne convient, <code>resolve_all</code> renvoie quand même un hash. L'exercice demande une erreur qui nomme la gem : <code>raise \"no version of #{name} fits\"</code>."
+              }
+            ]
           }
         ]
       },
@@ -25980,23 +26862,23 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Gemfile e Bundler</h2><p>Nella lezione {{nr:gems}} hai installato le gem una alla volta. Un progetto vero ne richiede presto una dozzina – e le gem hanno bisogno a loro volta di altre gem: Sinatra si porta dietro Rack, Mustermann, Tilt e qualcun'altra. Quali versioni vanno d'accordo? E come fanno il portatile della tua collega e il server ad avere esattamente le stesse? È il lavoro di <a href='https://bundler.io' target='_blank'>Bundler</a>, che arriva insieme a Ruby dalla 2.6. Scrivi quello che vuoi in un file chiamato <code>Gemfile</code>; Bundler trova versioni compatibili, le installa e annota in <code>Gemfile.lock</code> quello che ha scelto.</p><p>Bundler in sé non può girare in questa pagina: gli serve RubyGems per intero, e il Ruby del tuo browser ne contiene solo una parte alleggerita. Così questa lezione smonta le idee di Bundler e ricostruisce ciascuna in poche righe di Ruby che qui girano – con i veri <code>Gem::Version</code> e <code>Gem::Requirement</code>, proprio le classi con cui Bundler confronta le versioni. Per prima cosa: un Gemfile non è un file di impostazioni. È Ruby.</p>"
+            "html": "<h2>Gemfile e Bundler</h2><p>Nella lezione {{nr:gems}} hai installato le gem una alla volta. Un progetto elenca le gem che gli servono in un file chiamato <code>Gemfile</code>. <a href='https://bundler.io' target='_blank'>Bundler</a>, incluso in Ruby dalla versione 2.6, ne cerca versioni che vadano d'accordo tra loro, le installa e annota la sua scelta in <code>Gemfile.lock</code>.</p><p>Bundler non gira in questa pagina: gli serve RubyGems per intero, e il Ruby del tuo browser ne ha solo una parte. Perciò qui ne ricostruisci le idee, ognuna in poche righe. La prima: un Gemfile è codice Ruby.</p>"
           },
           {
             "t": "c",
-            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\n\n  group :test do\n    gem \"minitest\", \"~> 5.25\"\n  end\nGEMFILE\n\n# Un minuscolo lettore di Gemfile: ogni riga del Gemfile diventa una chiamata di metodo\nclass GemfileReader\n  attr_reader :sources, :gems\n\n  def initialize\n    @sources = []\n    @gems = []\n    @groups = [:default]\n  end\n\n  def source(url)\n    @sources << url\n  end\n\n  def gem(name, *requirements)\n    @gems << { name: name, requirements: requirements, groups: @groups }\n  end\n\n  def group(*names)\n    outer = @groups\n    @groups = names\n    yield\n  ensure\n    @groups = outer\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems.each { |g| p g }\nreader.sources"
+            "code": "gemfile = <<~GEMFILE\n  source \"https://rubygems.org\"\n  gem \"sinatra\", \"~> 4.1\"\n  gem \"rack\", \">= 3.0\", \"< 3.2\"\n  gem \"chunky_png\"\nGEMFILE\n\n# Ogni riga del Gemfile chiama uno di questi metodi\nclass GemfileReader\n  attr_reader :gems\n\n  def initialize\n    @gems = {}\n  end\n\n  def source(url)\n    # a questo lettore l'indirizzo non serve\n  end\n\n  def gem(name, *requirements)\n    @gems[name] = requirements\n  end\nend\n\nreader = GemfileReader.new\nreader.instance_eval(gemfile)\nreader.gems"
           },
           {
             "t": "h",
-            "html": "<p><code>source</code>, <code>gem</code> e <code>group</code> sembrano parole chiave, ma sono normali chiamate di metodo senza parentesi. <code>instance_eval</code> esegue il testo del Gemfile con <code>self</code> uguale a <code>reader</code>, quindi ogni <code>gem \"…\"</code> finisce in <code>reader.gem</code>, e <code>group :test do … end</code> è un metodo che prende un blocco. Bundler legge il tuo Gemfile allo stesso modo: la sua classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> ha i metodi <code>source</code>, <code>gem</code>, <code>group</code> e qualcun altro (<code>ruby</code>, <code>gemspec</code>, <code>git</code>, <code>path</code>) e valuta il file con <code>instance_eval</code>. Un piccolo linguaggio fatto di chiamate di metodo come questo si chiama <strong>DSL</strong> (linguaggio specifico di dominio). Il gruppo segna le gem che ti servono solo per i test – un server può farne a meno.</p><h3>Le versioni non sono stringhe</h3><p>Dopo il nome di una gem vengono i suoi <strong>requisiti</strong>: <code>\"~&gt; 4.1\"</code>, <code>\"&gt;= 3.0\"</code>. Verificarne uno vuol dire confrontare versioni – e le stringhe in questo sono pessime:</p>"
+            "html": "<p><code>source</code> e <code>gem</code> sono chiamate di metodo senza parentesi. <code>instance_eval</code> esegue il testo del Gemfile con <code>self</code> uguale a <code>reader</code>, quindi ogni <code>gem \"…\"</code> chiama <code>reader.gem</code>. La classe <a href='https://github.com/ruby/rubygems/blob/master/bundler/lib/bundler/dsl.rb' target='_blank'><code>Bundler::Dsl</code></a> di Bundler legge il tuo Gemfile allo stesso modo. Un piccolo linguaggio fatto di chiamate di metodo come questo si chiama <strong>DSL</strong> (dall'inglese <em>domain-specific language</em>, linguaggio specifico di dominio).</p><p>Dopo il nome di una gem vengono i suoi <strong>requisiti</strong> di versione, come <code>\"~&gt; 4.1\"</code>. Per verificarli, Ruby deve confrontare delle versioni. Prima di eseguire la cella successiva: <code>\"1.10\" &gt; \"1.9\"</code> è vero o falso?</p>"
           },
           {
             "t": "c",
-            "code": "require \"rubygems/requirement\"\n\n# Confrontate come stringhe: carattere per carattere\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
+            "code": "require \"rubygems/requirement\"\n\n# Due modi di confrontare le versioni\np \"1.10\" > \"1.9\"\np Gem::Version.new(\"1.10\") > Gem::Version.new(\"1.9\")\n\nversions = [\"3.1.8\", \"2.2.9\", \"3.10.0\", \"3.2.7\", \"3.0.0\"]\np versions.max\np versions.max_by { |v| Gem::Version.new(v) }\nversions.sort_by { |v| Gem::Version.new(v) }"
           },
           {
             "t": "h",
-            "html": "<p>Le stringhe si confrontano carattere per carattere, e <code>\"1\"</code> viene prima di <code>\"9\"</code>: così <code>\"1.10\"</code> perde contro <code>\"1.9\"</code>, e <code>max</code> incorona 3.2.7 invece di 3.10.0. <code>Gem::Version</code> divide ai punti e confronta numero per numero: 10 è più di 9. Conosce anche le versioni preliminari: <code>\"4.0.0.beta1\"</code> viene prima di <code>\"4.0.0\"</code>.</p><p>La maggior parte delle gem numera le versioni secondo il <strong>versionamento semantico</strong>, MAJOR.MINOR.PATCH: una nuova patch corregge bug, una nuova minor aggiunge funzionalità, e solo una nuova major può rompere il codice che usa la gem. Gli operatori dei requisiti si basano su questo:</p>"
+            "html": "<p><code>false</code>: le stringhe si confrontano carattere per carattere, e <code>\"1\"</code> viene prima di <code>\"9\"</code>. Per questo <code>max</code> sceglie 3.2.7 invece di 3.10.0. <code>Gem::Version</code> invece confronta numero per numero.</p><p>Molte gem numerano le versioni come MAJOR.MINOR.PATCH, secondo il <strong>versionamento semantico</strong>: una nuova patch corregge bug, una nuova minor aggiunge funzionalità, e solo una nuova major può rompere il codice che usa la gem. I requisiti si basano su questo:</p>"
           },
           {
             "t": "c",
@@ -26004,33 +26886,51 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>=</code> vuole esattamente quella versione; <code>&gt;=</code> e <code>&lt;</code> significano ciò che dicono. Il più utile è <code>~&gt;</code>, l'<strong>operatore pessimista</strong>: <code>~&gt; 3.1</code> significa «3.1 o più recente, ma sotto la 4.0» – l'ultimo numero che scrivi può crescere, quelli prima restano fermi. Perciò <code>~&gt; 3.1.0</code> permette solo 3.1.x: correzioni sì, novità no. In entrambi i casi ricevi aggiornamenti e sei al riparo dalla prossima major. Più requisiti su una gem devono valere tutti, come in <code>gem \"rack\", \"&gt;= 3.0\", \"&lt; 3.2\"</code>.</p><h3>Gemfile.lock: le stesse versioni ovunque</h3><p>Il Gemfile dice cosa andrebbe bene, non cosa hai ottenuto. <code>~&gt; 4.1</code> oggi vuol dire Sinatra 4.2.2, il mese prossimo forse 4.3.0. Per questo <code>bundle install</code> scrive ogni gem con la sua versione esatta in <code>Gemfile.lock</code> – anche le gem che si portano dietro le tue gem. Il <code>bundle install</code> successivo, sul tuo computer, su quello della tua collega o sul server, installa di nuovo esattamente quelle versioni, finché non chiedi un aggiornamento. Ecco perché il file lock va in git accanto al Gemfile. Questo è il vero file lock che Bundler 4.0.18 ha scritto per il Gemfile qui sopra (senza la sezione CHECKSUMS, un checksum SHA-256 per gem):</p>"
+            "html": "<p><code>~&gt;</code>, l'<strong>operatore pessimista</strong>, lascia crescere solo l'ultimo numero che scrivi: <code>~&gt; 3.1</code> ammette da 3.1 fino a sotto 4.0, <code>~&gt; 3.1.0</code> solo le 3.1.x. Aggiungi <code>\"~&gt; 2.2\"</code> alla lista ed esegui di nuovo la cella.</p><p>Il Gemfile dice che cosa andrebbe bene, non che cosa hai ottenuto. Per questo <code>bundle install</code> scrive ogni gem con la sua versione esatta in <code>Gemfile.lock</code>, comprese le gem che servono alle tue gem, e ogni installazione successiva, su qualsiasi computer, prende esattamente quelle. Ecco il file lock che Bundler 4.0.18 ha scritto a dicembre 2026 per il Gemfile qui sopra, senza i checksum:</p>"
           },
           {
             "t": "c",
-            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      minitest (5.27.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.9.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    minitest (~> 5.25)\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quattro spazi di rientro: una gem e la versione esatta scelta da Bundler.\n# Sei spazi: ciò di cui quella gem ha bisogno a sua volta.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
+            "code": "lockfile = <<~LOCK\n  GEM\n    remote: https://rubygems.org/\n    specs:\n      base64 (0.3.0)\n      chunky_png (1.4.0)\n      logger (1.7.0)\n      mustermann (3.1.1)\n      rack (3.1.24)\n      rack-protection (4.2.2)\n        base64 (>= 0.1.0)\n        logger (>= 1.6.0)\n        rack (>= 3.0.0, < 4)\n      rack-session (2.1.2)\n        base64 (>= 0.1.0)\n        rack (>= 3.0.0)\n      sinatra (4.2.2)\n        logger (>= 1.6.0)\n        mustermann (~> 3.0)\n        rack (>= 3.0.0, < 4)\n        rack-protection (= 4.2.2)\n        rack-session (>= 2.0.0, < 3)\n        tilt (~> 2.0)\n      tilt (2.10.0)\n\n  PLATFORMS\n    ruby\n    x86_64-linux\n\n  DEPENDENCIES\n    chunky_png\n    rack (>= 3.0, < 3.2)\n    sinatra (~> 4.1)\n\n  BUNDLED WITH\n    4.0.18\nLOCK\n\n# Quattro spazi di rientro: una gem e la versione esatta scelta da Bundler.\n# Sei spazi: ciò di cui quella gem ha bisogno a sua volta.\nlocked = {}\nlockfile.each_line do |line|\n  locked[$1] = $2 if line =~ /\\A {4}(\\S+) \\((.+)\\)$/\nend\nlocked"
           },
           {
             "t": "h",
-            "html": "<p>Quattro gem nel Gemfile sono diventate dieci nel file lock: le altre sei le ha portate Sinatra. Sotto <code>DEPENDENCIES</code> il file lock ripete i tuoi requisiti; sotto <code>specs</code> c'è ciò che ha deciso Bundler. Quelle versioni devono rispettare i requisiti – verifichiamolo con il lettore della prima cella:</p>"
+            "html": "<p>Le tre gem del Gemfile sono diventate nove nel file lock: sei le ha portate Sinatra. <code>DEPENDENCIES</code> ripete i tuoi requisiti, <code>specs</code> contiene ciò che Bundler ha scelto. Verifica con il lettore della prima cella che le versioni scelte vadano bene:</p>"
           },
           {
             "t": "c",
-            "code": "reader.gems.all? do |g|\n  requirement = Gem::Requirement.new(*g[:requirements])\n  version = locked[g[:name]]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{g[:name]} #{version}, wanted #{requirement}: #{fits ? \"ok\" : \"DOES NOT FIT\"}\"\n  fits\nend"
+            "code": "reader.gems.all? do |name, requirements|\n  requirement = Gem::Requirement.new(*requirements)\n  version = locked[name]\n  fits = requirement.satisfied_by?(Gem::Version.new(version))\n  puts \"#{name} #{version}, wanted #{requirement}: #{fits ? \"fits\" : \"does not fit\"}\"\n  fits\nend"
           },
           {
             "t": "h",
-            "html": "<p>Questa verifica è la prima cosa che Bundler fa a ogni avvio: il file lock va ancora d'accordo con il Gemfile? Se hai cambiato il Gemfile, <strong>risolve</strong> di nuovo le dipendenze – ed è questa la parte difficile. Per ogni gem deve trovare una versione che soddisfi tutti i requisiti che la riguardano, quelli del tuo Gemfile e quelli delle dipendenze di tutte le altre gem, e quando due si contraddicono torna indietro e prova da qualche parte una versione più vecchia. Bundler usa per questo l'algoritmo PubGrub. Nell'esercizio ne scrivi il cuore, una gem alla volta.</p><div class='offweb' data-title='Sul tuo computer'><p>Bundler arriva insieme a Ruby. In una cartella di progetto:</p><ul><li><code>bundle init</code> – crea un Gemfile vuoto</li><li><code>bundle add sinatra</code> – aggiunge <code>gem \"sinatra\", \"~&gt; 4.2\"</code> e lo installa</li><li><code>bundle install</code> – installa ciò che dice <code>Gemfile.lock</code> (se serve, prima risolve)</li><li><code>bundle exec ruby app.rb</code> – gira con esattamente le versioni bloccate</li><li><code>bundle update rack</code> – porta rack alla versione più recente che va bene</li><li><code>bundle outdated</code> – elenca le gem che hanno versioni più recenti</li><li><code>bundle config set --local without test</code> – questo computer lascia fuori il gruppo <code>:test</code></li></ul><p>Perché <code>bundle exec</code>? Senza, <code>require \"rack\"</code> carica il rack più recente installato sul tuo computer – magari 3.2, non il 3.1.24 bloccato. <code>bundle exec</code>, oppure <code>require \"bundler/setup\"</code> all'inizio di un programma, mette sul percorso di caricamento solo le versioni bloccate. E per un singolo script senza Gemfile, <code>require \"bundler/inline\"</code> ti dà <code>gemfile do … end</code> direttamente nel file.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Esercizio:</strong> scrivi il cuore di un resolver, una gem alla volta. <code>index</code> è ciò che sa un server di gem: per ogni nome di gem le versioni che ha, in qualsiasi ordine. <code>newest_match(index, name, *requirements)</code> restituisce come stringa la versione più recente di <code>name</code> che soddisfa tutti i requisiti (nessun requisito: qualsiasi versione) – oppure <code>nil</code> se nessuna va bene o la gem è sconosciuta. Poi <code>resolve_all(index, wishes)</code> prende un hash simile a un minuscolo Gemfile, con un requisito o una lista di requisiti per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Restituisce un hash con ogni nome e la versione scelta – e se per una gem nessuna versione va bene, solleva un errore il cui messaggio nomina quella gem.</div>"
+            "html": "<p>Bundler fa questa verifica a ogni avvio. Se hai cambiato il Gemfile, <strong>risolve</strong> di nuovo le dipendenze: per ogni gem cerca una versione che soddisfi tutti i requisiti che la riguardano, i tuoi e quelli delle altre gem, e quando due si contraddicono torna indietro e prova altre versioni (Bundler usa per questo l'algoritmo PubGrub). L'esercizio ne ricostruisce il cuore, una gem alla volta.</p><div class='offweb' data-title='Sul tuo computer'><p>Nella cartella di un progetto, <code>bundle install</code> installa quello che dice il file lock, e <code>bundle exec ruby app.rb</code> avvia il tuo programma esattamente con le versioni bloccate. Senza <code>bundle exec</code>, <code>require \"rack\"</code> carica il rack più recente installato sul computer, che potrebbe non essere quello del file lock.</p></div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://bundler.io/guides/gemfile.html' target='_blank'>Gemfile</a> · <a href='https://bundler.io/man/gemfile.5.html' target='_blank'>gemfile(5)</a> · <a href='https://bundler.io/man/bundle-exec.1.html' target='_blank'>bundle exec</a> · <a href='https://bundler.io/man/bundle-update.1.html' target='_blank'>bundle update</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Version.html' target='_blank'>Gem::Version</a> · <a href='https://docs.ruby-lang.org/en/4.0/Gem/Requirement.html' target='_blank'>Gem::Requirement</a> · <a href='https://docs.ruby-lang.org/en/4.0/BasicObject.html#method-i-instance_eval' target='_blank'>instance_eval</a></div><div class='task'><strong>Esercizio:</strong> scrivi il cuore di un resolver, una gem alla volta. <code>index</code> è ciò che sa un server di gem: per ogni nome di gem le sue versioni, in qualsiasi ordine. Prima, <code>newest_match(index, name, *requirements)</code> restituisce come stringa la versione più recente di <code>name</code> che soddisfa tutti i requisiti (senza requisiti va bene qualsiasi versione), oppure <code>nil</code> se nessuna va bene o la gem è sconosciuta. Poi <code>resolve_all(index, wishes)</code> riceve un hash simile a un piccolo Gemfile, con un requisito o una lista di requisiti per gem: <code>{ \"sinatra\" =&gt; \"~&gt; 4.1\", \"rack\" =&gt; [\"&gt;= 3.0\", \"&lt; 3.2\"] }</code>. Restituisce un hash con ogni nome e la versione scelta. Se per una gem non va bene nessuna versione, solleva un errore il cui messaggio nomina quella gem. La verifica prova i due metodi anche su un altro index.</div>"
           },
           {
             "t": "x",
             "code": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  # la versione più recente di name in index che soddisfa tutti i requisiti,\n  # come String - nil se non ce n'è nessuna\nend\n\ndef resolve_all(index, wishes)\n  # { \"rack\" => \"~> 3.1\", ... }  =>  { \"rack\" => \"3.2.7\", ... }\n  # solleva un errore che nomina la gem quando nessuna sua versione va bene\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")   # \"3.2.7\"\np newest_match(index, \"tilt\", \"~> 2.0\")   # \"2.0.11\"\np newest_match(index, \"rack\", \"~> 4.0\")   # nil\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })\n",
             "hints": [
-              "Parti da <code>index.fetch(name, [])</code>, tieni le versioni per cui <code>Gem::Requirement.new(*requirements)</code> risponde sì a <code>satisfied_by?</code> e prendi la più grande con <code>max_by</code> – confrontate come <code>Gem::Version</code>, non come stringhe."
+              "In <code>newest_match</code> parti da <code>index.fetch(name, [])</code>: per una gem sconosciuta dà una lista vuota. Tieni le versioni che i requisiti accettano, come nella cella con <code>select</code> qui sopra, e prendi la più recente, confrontata come <code>Gem::Version</code> e non come stringa."
             ],
             "check": "->(idx) { newest_match(idx, \"rack\", \"~> 3.1\") == \"3.2.4\" && newest_match(idx, \"rack\", \">= 3.0\", \"< 3.2\") == \"3.1.12\" && newest_match(idx, \"rack\", \"~> 3.0.0\") == \"3.0.9\" && newest_match(idx, \"rack\") == \"3.2.4\" && newest_match(idx, \"tilt\", \"~> 2.0\") == \"2.0.11\" && newest_match(idx, \"rack\", \"~> 4.0\").nil? && newest_match(idx, \"nokogiri\", \">= 1\").nil? && resolve_all(idx, { \"rack\" => \"< 3\", \"tilt\" => [\">= 2.0.9\", \"< 2.0.11\"] }) == { \"rack\" => \"2.2.13\", \"tilt\" => \"2.0.10\" } && (resolve_all(idx, { \"tilt\" => \"~> 2.0\", \"rack\" => \"~> 9.0\" }) rescue $!).then { |r| r.is_a?(StandardError) && r.message.include?(\"rack\") } }.({ \"rack\" => [\"3.0.9\", \"2.2.13\", \"3.2.4\", \"3.1.12\", \"1.6.13\"], \"tilt\" => [\"2.0.9\", \"2.0.11\", \"1.4.1\", \"2.0.10\"] })",
-            "hint": "<code>requirement = Gem::Requirement.new(*requirements)</code>, poi <code>index.fetch(name, []).select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }.max_by { |v| Gem::Version.new(v) }</code> – <code>max_by</code> su un array vuoto dà <code>nil</code>. In <code>resolve_all</code>: <code>wishes.to_h { |name, requirements| … }</code> con <code>newest_match(index, name, *Array(requirements))</code>, e <code>raise \"no version of #{name} fits\"</code> quando il risultato è <code>nil</code>.",
-            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })"
+            "hint": "<code>Gem::Requirement.new(*requirements)</code> riunisce tutti i requisiti in uno; <code>select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }</code> tiene le versioni che vanno bene, e <code>max_by { |v| Gem::Version.new(v) }</code> prende la più recente, oppure dà <code>nil</code> se la lista è vuota. In <code>resolve_all</code> scorri <code>wishes</code> con <code>to_h { |name, requirements| … }</code>, chiama <code>newest_match(index, name, *Array(requirements))</code> e fai <code>raise \"no version of #{name} fits\"</code> quando restituisce <code>nil</code>.",
+            "solution": "require \"rubygems/requirement\"\n\ndef newest_match(index, name, *requirements)\n  requirement = Gem::Requirement.new(*requirements)\n  index.fetch(name, [])\n       .select { |v| requirement.satisfied_by?(Gem::Version.new(v)) }\n       .max_by { |v| Gem::Version.new(v) }\nend\n\ndef resolve_all(index, wishes)\n  wishes.to_h do |name, requirements|\n    version = newest_match(index, name, *Array(requirements))\n    raise \"no version of #{name} fits #{requirements}\" unless version\n    [name, version]\n  end\nend\n\nindex = {\n  \"rack\" => [\"2.2.9\", \"3.0.0\", \"3.1.8\", \"3.2.7\"],\n  \"sinatra\" => [\"3.2.0\", \"4.0.0\", \"4.1.1\", \"4.2.2\"],\n  \"tilt\" => [\"1.4.1\", \"2.0.9\", \"2.0.10\", \"2.0.11\"],\n}\np newest_match(index, \"rack\", \"~> 3.1\")\np newest_match(index, \"tilt\", \"~> 2.0\")\np newest_match(index, \"rack\", \"~> 4.0\")\nresolve_all(index, { \"sinatra\" => \"~> 4.1\", \"rack\" => [\">= 3.0\", \"< 3.2\"] })",
+            "feedback": [
+              {
+                "if": "newest_match({ \"tilt\" => [\"2.9.0\", \"2.10.0\"] }, \"tilt\") == \"2.9.0\"",
+                "say": "Il tuo <code>newest_match</code> sceglie 2.9.0 invece di 2.10.0: confronta le versioni come stringhe. Confrontale come <code>Gem::Version</code>, per esempio con <code>max_by { |v| Gem::Version.new(v) }</code>."
+              },
+              {
+                "if": "newest_match({ \"tilt\" => [\"1.0\", \"2.0\"] }, \"tilt\", \">= 1.0\", \"< 2.0\") == \"2.0\"",
+                "say": "Il tuo <code>newest_match</code> guarda solo il primo requisito: con <code>\"&gt;= 1.0\", \"&lt; 2.0\"</code> sceglie 2.0. Devono valere tutti i requisiti; <code>Gem::Requirement.new(*requirements)</code> li prende tutti."
+              },
+              {
+                "if": "(newest_match({}, \"tilt\") rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Per una gem che non è in <code>index</code>, <code>newest_match</code> si ferma con un errore, perché <code>index[name]</code> è <code>nil</code>. <code>index.fetch(name, [])</code> dà invece una lista vuota, e il metodo restituisce <code>nil</code>."
+              },
+              {
+                "if": "resolve_all({ \"tilt\" => [\"2.0.9\"] }, { \"tilt\" => \"~> 9.0\" }).is_a?(Hash)",
+                "say": "Quando per una gem non va bene nessuna versione, <code>resolve_all</code> restituisce comunque un hash. L'esercizio chiede un errore che nomini la gem: <code>raise \"no version of #{name} fits\"</code>."
+              }
+            ]
           }
         ]
       }
@@ -26042,7 +26942,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>HTML parsen – wie die Profis</h2><p>Ruby wird oft benutzt, um Webseiten auszulesen (<em>Scraping</em>). Das berühmteste Werkzeug dafür heisst <strong>Nokogiri</strong> – fast jedes Ruby-Programm, das HTML oder XML liest, benutzt es:</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>Auf deinem Rechner ist Nokogiri zu grossen Teilen <strong>C</strong>: Es bringt die C-Bibliotheken <em>libxml2</em> und <em>gumbo</em> mit. Hier im Browser läuft Ruby als WebAssembly, und dort lassen sich zur Laufzeit nur Gems in purem Ruby installieren. Darum bekommst du hier <strong>nokogiri-pure</strong>: dasselbe Nokogiri, nur sind seine C-Teile nach Ruby übersetzt. Es ist langsamer, liefert aber dieselben Ergebnisse – und Gems, die Nokogiri brauchen (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …), laufen damit auch hier.</p>"
+            "html": "<h2>HTML parsen – wie die Profis</h2><p>Eine Webseite ist Text voller Tags. Um etwas daraus herauszuholen, etwa jeden Link oder jeden Preis auf einer Speisekarte, nehmen Ruby-Programme oft <strong>Nokogiri</strong>, eine Gem für HTML und XML, die über 1,3 Milliarden Mal von rubygems.org heruntergeladen wurde (Dezember 2026). Installier sie:</p>"
           },
           {
             "t": "c",
@@ -26050,7 +26950,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die Idee: erst <em>parsen</em> (aus Text wird ein Baum), dann mit <strong>CSS-Selektoren</strong> suchen. <code>Nokogiri::HTML5</code> liest HTML so, wie es ein moderner Browser tut:</p>"
+            "html": "<p>Die erste Installation kann ein paar Sekunden dauern. Auf deinem eigenen Rechner besteht Nokogiri zu einem grossen Teil aus C: Es bringt die C-Bibliotheken libxml2 und gumbo mit. Das Ruby auf dieser Seite läuft als WebAssembly und kann nur Gems installieren, die in Ruby geschrieben sind. Darum bekommst du hier <strong>nokogiri-pure</strong>: Nokogiri, dessen C-Teile in Ruby neu geschrieben sind. Es ist langsamer; seine Tests vergleichen seine Ergebnisse mit denen des echten Nokogiri.</p><p>HTML lesen geht in zwei Schritten: zuerst <em>parsen</em>, also aus dem Text einen Baum machen, dann den Baum mit <strong>CSS-Selektoren</strong> durchsuchen, denselben wie in einem Stylesheet. Wie viele Elemente findet <code>doc.css(\"li\")</code>?</p>"
           },
           {
             "t": "c",
@@ -26058,7 +26958,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> findet alle <code>&lt;li&gt;</code>-Elemente – wie in einem Stylesheet. Jeder Treffer ist ein Knoten: <code>text</code> liefert seinen Text, und ein Attribut liest du wie bei einem Hash, mit <code>link[\"href\"]</code>:</p>"
+            "html": "<p>Drei, eines pro Eintrag auf der Karte. <code>css</code> gibt alle passenden Elemente zurück, und jedes ist ein <strong>Knoten</strong> (node) des Baums. <code>text</code> liefert den Text eines Knotens, und ein Attribut liest du wie einen Wert in einem Hash: <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26066,7 +26966,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> findet alle Treffer, <code>at_css</code> nur den ersten – praktisch, wenn es ein Element sowieso nur einmal gibt. Neben CSS versteht Nokogiri auch <strong>XPath</strong>, eine eigene Abfragesprache für solche Bäume: <code>//a[@href='/ei']</code> heisst „irgendwo ein <code>a</code>, dessen <code>href</code> gleich <code>/ei</code> ist“:</p>"
+            "html": "<p><code>css</code> findet alle Treffer, <code>at_css</code> nur den ersten – praktisch für ein Element, das es nur einmal gibt. Nokogiri versteht auch <strong>XPath</strong>, eine Abfragesprache für solche Bäume: <code>//a[@href='/ei']</code> heisst „ein <code>a</code> irgendwo, dessen <code>href</code> gleich <code>/ei</code> ist“. Ändere die Zeile so, dass sie den Kaffee findet.</p>"
           },
           {
             "t": "c",
@@ -26074,7 +26974,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri kann den Baum auch verändern und wieder als HTML ausgeben – hier sollen alle Links in einem neuen Tab aufgehen:</p>"
+            "html": "<p>Nokogiri kann den Baum auch ändern. Die nächste Zelle gibt jedem Link das Attribut <code>target=\"_blank\"</code>, damit er sich in einem neuen Tab öffnet, und gibt danach die Liste aus. Was erwartest du: die Links so, wie sie im String <code>html</code> stehen, oder mit dem neuen Attribut?</p>"
           },
           {
             "t": "c",
@@ -26082,7 +26982,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und umgekehrt baut ein <strong>Builder</strong> neues HTML aus Ruby-Code: Jeder Methodenaufruf im Block wird zu einem Element, ein Block darunter zu seinem Inhalt:</p>"
+            "html": "<p>Mit dem neuen Attribut: <code>to_html</code> schreibt den Baum aus, und der Baum hat sich geändert. Der String <code>html</code> bleibt, wie er war. Umgekehrt macht ein <strong>Builder</strong> aus Ruby-Code neues HTML: Jeder Methodenaufruf im Block wird zu einem Element, ein Block darunter zu dessen Inhalt:</p>"
           },
           {
             "t": "c",
@@ -26090,17 +26990,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsen</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: suchen mit CSS und XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Aufgabe:</strong> Sammle alle <strong>Link-Adressen</strong> aus dem Dokument: Baue mit <code>map</code> ein Array <code>links</code> aller <code>href</code>-Werte. An ein Attribut kommst du mit <code>link[\"href\"]</code>. Ergebnis: <code>[\"/speck\", \"/ei\", \"/kaffee\"]</code>. (Führe zuerst die Zellen oben aus, damit <code>doc</code> existiert.)</div>"
+            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsen</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: suchen mit CSS und XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Aufgabe:</strong> Schreib eine Methode <code>adressen(baum)</code>, die ein geparstes Dokument nimmt und das <code>href</code> jedes Links darin als Array zurückgibt. <code>adressen(doc)</code> ergibt <code>[\"/speck\", \"/ei\", \"/kaffee\"]</code>; die Prüfung gibt deiner Methode auch eine andere Seite.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def adressen(baum)\n  # das href jedes Links in baum, als Array\nend\n\nadressen(doc)",
             "hints": [
-              "Führ zuerst die Zellen oben aus, damit <code>doc</code> da ist; dann entfernst du das <code>#</code> und ersetzst die Punkte im Block – aus jedem <code>link</code> willst du das Attribut <code>href</code> holen, mit eckigen Klammern."
+              "Durchsuch in der Methode <code>baum</code> so, wie die Zellen oben <code>doc</code> durchsucht haben: <code>css</code> findet die Links, und <code>map</code> macht aus jedem Link, was du von ihm willst."
             ],
-            "check": "links == [\"/speck\", \"/ei\", \"/kaffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – und vorher die Demo-Zellen ausführen, damit <code>doc</code> existiert.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(andere) { adressen(andere) == [\"/karte\", \"/speck?beilage=ei\", \"https://example.org/\"] && adressen(doc) == [\"/speck\", \"/ei\", \"/kaffee\"] }.(Nokogiri::HTML5(\"<p><a href='/karte'>Karte</a></p><div><a href='/speck?beilage=ei'>Speck mit Ei</a> <a href='https://example.org/'>Büro</a></div>\"))",
+            "hint": "<code>baum.css(\"a\")</code> gibt alle Links. Im Block von <code>map</code> liest <code>link[\"href\"]</code> die Adresse eines Links. Die Methode gibt ihren letzten Wert zurück, du brauchst also kein <code>return</code>.",
+            "solution": "def adressen(baum)\n  baum.css(\"a\").map { |link| link[\"href\"] }\nend\n\nadressen(doc)",
+            "feedback": [
+              {
+                "if": "adressen(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "Die Zelle zeigt %{shown}: die Texte der Links. Die Adresse ist ein Attribut jedes Links: <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "adressen(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Deine Methode gibt Knoten des Baums zurück, nicht ihre Adressen. Lass <code>map</code> aus jedem Link sein <code>href</code> machen, einen String."
+              },
+              {
+                "if": "adressen(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Deine Methode gibt nur eine Adresse zurück: <code>at_css</code> hört beim ersten Treffer auf. <code>css</code> findet alle Links."
+              },
+              {
+                "if": "adressen(doc) == [\"/speck\", \"/ei\", \"/kaffee\"]",
+                "say": "Für <code>doc</code> stimmt es. Die Prüfung gibt deiner Methode aber auch eine andere Seite, mit Links auch ausserhalb einer Liste, und erwartet jedes <code>href</code> darauf. Lies sie aus <code>baum</code>, mit <code>baum.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       },
@@ -26110,7 +27028,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Parsing HTML – like the pros</h2><p>Ruby is often used to read websites (<em>scraping</em>). The most famous tool for that is <strong>Nokogiri</strong> – almost every Ruby program that reads HTML or XML uses it:</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>On your machine Nokogiri is largely <strong>C</strong>: it ships the C libraries <em>libxml2</em> and <em>gumbo</em>. In this browser Ruby runs as WebAssembly, where only pure-Ruby gems can be installed at runtime. So here you get <strong>nokogiri-pure</strong>: the same Nokogiri with its C parts translated to Ruby. It is slower, but gives the same results – and gems that need Nokogiri (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …) run here too.</p>"
+            "html": "<h2>Parsing HTML – like the pros</h2><p>A web page is text full of tags. To pull something out of it, such as every link or every price on a menu, Ruby programs often use <strong>Nokogiri</strong>, a gem for HTML and XML that has been downloaded more than 1.3 billion times from rubygems.org (December 2026). Install it:</p>"
           },
           {
             "t": "c",
@@ -26118,7 +27036,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The idea: first <em>parse</em> (text becomes a tree), then search with <strong>CSS selectors</strong>. <code>Nokogiri::HTML5</code> reads HTML the way a modern browser does:</p>"
+            "html": "<p>The first install can take a few seconds. On your own computer Nokogiri is largely C: it brings the C libraries libxml2 and gumbo. The Ruby on this page runs as WebAssembly and can install only gems written in Ruby, so here you get <strong>nokogiri-pure</strong>, Nokogiri with its C parts rewritten in Ruby. It is slower; its tests compare its results with the real Nokogiri's.</p><p>Reading HTML takes two steps: first <em>parse</em> it, which turns the text into a tree, then search the tree with <strong>CSS selectors</strong>, the same ones a stylesheet uses. How many elements will <code>doc.css(\"li\")</code> find?</p>"
           },
           {
             "t": "c",
@@ -26126,7 +27044,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> finds all <code>&lt;li&gt;</code> elements – just like in a stylesheet. Every match is a node: <code>text</code> gives its text, and you read an attribute like a hash, with <code>link[\"href\"]</code>:</p>"
+            "html": "<p>Three, one per item on the menu. <code>css</code> returns every element that matches, and each one is a <strong>node</strong> of the tree. <code>text</code> gives a node's text, and you read an attribute like a value in a hash: <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26134,7 +27052,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> finds every match, <code>at_css</code> only the first one – handy when an element exists only once anyway. Besides CSS, Nokogiri also understands <strong>XPath</strong>, a query language of its own for such trees: <code>//a[@href='/egg']</code> means “an <code>a</code> anywhere whose <code>href</code> equals <code>/egg</code>”:</p>"
+            "html": "<p><code>css</code> finds every match, <code>at_css</code> only the first – handy for an element that appears once. Nokogiri also understands <strong>XPath</strong>, a query language for such trees: <code>//a[@href='/egg']</code> means “an <code>a</code> anywhere whose <code>href</code> is <code>/egg</code>”. Change it to find the coffee.</p>"
           },
           {
             "t": "c",
@@ -26142,7 +27060,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri can also change the tree and write it out as HTML again – here every link should open in a new tab:</p>"
+            "html": "<p>Nokogiri can also change the tree. The next cell gives every link the attribute <code>target=\"_blank\"</code>, so that it opens in a new tab, and then prints the list. What do you expect: the links as they stand in the string <code>html</code>, or with the new attribute?</p>"
           },
           {
             "t": "c",
@@ -26150,7 +27068,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>And the other way round, a <strong>builder</strong> makes new HTML from Ruby code: every method call in the block becomes an element, a block below it becomes its content:</p>"
+            "html": "<p>With the new attribute: <code>to_html</code> writes out the tree, and the tree has changed. The string <code>html</code> stays as it was. The other way round, a <strong>builder</strong> makes new HTML from Ruby code: each method call in the block becomes an element, and a block below it becomes its content:</p>"
           },
           {
             "t": "c",
@@ -26158,17 +27076,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: searching with CSS and XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Task:</strong> Collect all <strong>link addresses</strong> from the document: use <code>map</code> to build an array <code>links</code> of all <code>href</code> values. You reach an attribute via <code>link[\"href\"]</code>. Expected result: <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>. (Run the cells above first so <code>doc</code> exists.)</div>"
+            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: searching with CSS and XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Task:</strong> Write a method <code>addresses(tree)</code> that takes a parsed document and returns the <code>href</code> of every link in it, as an array. <code>addresses(doc)</code> gives <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>; the check also hands your method another page.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # the href of every link in tree, as an array\nend\n\naddresses(doc)",
             "hints": [
-              "Run the cells above first so <code>doc</code> exists; then remove the <code>#</code> and replace the dots in the block – from each <code>link</code> you want the <code>href</code> attribute, using square brackets."
+              "Inside the method, search <code>tree</code> the way the cells above searched <code>doc</code>: <code>css</code> finds the links, and <code>map</code> turns each link into what you want from it."
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – and run the demo cells first so <code>doc</code> exists.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code> gives every link. In the block of <code>map</code>, <code>link[\"href\"]</code> reads a link's address. The method returns its last value, so you need no <code>return</code>.",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "The cell shows %{shown}: the texts of the links. The address is an attribute of each link: <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Your method returns nodes of the tree, not their addresses. Let <code>map</code> turn each link into its <code>href</code>, a string."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Your method returns only one address: <code>at_css</code> stops at the first match. <code>css</code> finds every link."
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "Right for <code>doc</code>. The check also hands your method another page, with links outside a list too, and expects every <code>href</code> on it. Read them from <code>tree</code>, with <code>tree.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       },
@@ -26178,7 +27114,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>プロと同じ道具でHTMLをパースする</h2><p>Rubyは、Webサイトから情報を読み取る用途（<em>スクレイピング</em>）によく使われます。そのための道具として最も有名なのが<strong>Nokogiri</strong>です。HTMLやXMLを読むRubyプログラムのほとんどが、これを使っています。</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>自分のコンピューターにインストールするNokogiriは、大部分が<strong>C</strong>で書かれています。Cのライブラリである<em>libxml2</em>と<em>gumbo</em>を同梱しているのです。一方、このブラウザの中のRubyはWebAssemblyとして動いていて、実行中にインストールできるのはピュアRubyのgemだけです。そこでここでは<strong>nokogiri-pure</strong>を使います。Nokogiriそのままで、Cの部分だけをRubyに書き直したものです。速度は落ちますが結果は同じで、Nokogiriを必要とするgem（<code>loofah</code>、<code>sanitize</code>、<code>premailer</code>、<code>rubyXL</code>など）もここで動きます。</p>"
+            "html": "<h2>プロと同じ道具でHTMLをパースする</h2><p>Webページは、タグがたくさん入ったテキストです。そこからリンクやメニューの値段などを取り出すとき、Rubyのプログラムでよく使われるのが<strong>Nokogiri</strong>です。HTMLとXMLを扱うgemで、rubygems.orgからのダウンロードは13億回を超えています（2026年12月）。インストールしてみましょう。</p>"
           },
           {
             "t": "c",
@@ -26186,7 +27122,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>考え方はシンプルです。まずテキストを<em>パース</em>して木構造にし、それから<strong>CSSセレクター</strong>で検索します。<code>Nokogiri::HTML5</code>は、最新のブラウザと同じやり方でHTMLを読み込みます。</p>"
+            "html": "<p>最初のインストールには数秒かかることがあります。自分のコンピューターでは、Nokogiriの多くの部分はCで書かれていて、Cのライブラリーlibxml2とgumboを同梱しています。このページのRubyはWebAssemblyとして動いていて、Rubyで書かれたgemしかインストールできません。そこでここでは、Cの部分をRubyで書き直したNokogiri、<strong>nokogiri-pure</strong>を使います。速度は落ちますが、テストで本物のNokogiriと結果を比べています。</p><p>HTMLを読む作業は2段階です。まずテキストを<em>パース</em>して木の形にし、次にその木を<strong>CSSセレクター</strong>で探します。スタイルシートで使うのと同じセレクターです。<code>doc.css(\"li\")</code>はいくつの要素を見つけるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -26194,7 +27130,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code>は、すべての<code>&lt;li&gt;</code>要素を見つけます。スタイルシートとまったく同じ書き方です。見つかった要素はそれぞれノードで、<code>text</code>でそのテキストを取り出せます。属性はハッシュと同じように、<code>link[\"href\"]</code>で読み取ります。</p>"
+            "html": "<p>答えは3つ、メニューの項目ごとに1つです。<code>css</code>は合う要素をすべて返し、そのひとつひとつが木の<strong>ノード</strong>です。<code>text</code>でノードのテキストが取れ、属性はハッシュの値のように<code>link[\"href\"]</code>で読めます。</p>"
           },
           {
             "t": "c",
@@ -26202,7 +27138,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code>は一致するものをすべて、<code>at_css</code>は最初の1つだけを見つけます。もともと1つしかない要素を探すときに便利です。NokogiriはCSSのほかに、木構造のための問い合わせ言語<strong>XPath</strong>も理解します。<code>//a[@href='/egg']</code>は「どこかにある<code>a</code>で、<code>href</code>が<code>/egg</code>のもの」という意味です：</p>"
+            "html": "<p><code>css</code>は合うものをすべて、<code>at_css</code>は最初の1つだけを見つけます。1つしかない要素を探すときに便利です。Nokogiriは<strong>XPath</strong>も理解します。こうした木に問い合わせるための言語で、<code>//a[@href='/egg']</code>は「どこかにある、<code>href</code>が<code>/egg</code>の<code>a</code>」という意味です。コーヒーを見つけるように書き換えてみてください。</p>"
           },
           {
             "t": "c",
@@ -26210,7 +27146,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiriは木を書きかえて、もう一度HTMLとして書き出すこともできます。ここでは、すべてのリンクが新しいタブで開くようにしてみます：</p>"
+            "html": "<p>Nokogiriは木を書き換えることもできます。次のセルは、すべてのリンクに属性<code>target=\"_blank\"</code>を付けて新しいタブで開くようにし、そのあとリストを表示します。表示されるのは、文字列<code>html</code>にあるとおりのリンクでしょうか、それとも新しい属性の付いたリンクでしょうか？</p>"
           },
           {
             "t": "c",
@@ -26218,7 +27154,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>逆に<strong>ビルダー</strong>を使うと、Rubyのコードから新しいHTMLを組み立てられます。ブロックの中のメソッド呼び出しが1つずつ要素になり、その下のブロックが要素の中身になります：</p>"
+            "html": "<p>新しい属性が付いています。<code>to_html</code>が書き出すのは木で、その木が変わったからです。文字列<code>html</code>はもとのままです。逆向きに、<strong>ビルダー</strong>を使うとRubyのコードから新しいHTMLを作れます。ブロックの中のメソッド呼び出しがそれぞれ要素になり、その下のブロックが要素の中身になります。</p>"
           },
           {
             "t": "c",
@@ -26226,17 +27162,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri：パース（英語）</a>・<a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri：CSSとXPathで探す（英語）</a>・<a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder（英語）</a></div><div class='task'><strong>課題：</strong>ドキュメントから<strong>リンク先のアドレス</strong>をすべて集めましょう。<code>map</code>を使って、<code>href</code>の値をすべて集めた配列<code>links</code>を作ってください。属性は<code>link[\"href\"]</code>で取り出せます。結果は<code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>になるはずです。（先に上のセルを実行して、<code>doc</code>を作っておいてください。）</div>"
+            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri：パース（英語）</a>・<a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri：CSSとXPathで探す（英語）</a>・<a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder（英語）</a></div><div class='task'><strong>課題：</strong>パースしたドキュメントを受け取り、その中のすべてのリンクの<code>href</code>を配列で返すメソッド<code>addresses(tree)</code>を書きましょう。<code>addresses(doc)</code>は<code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>になります。チェックでは、別のページもメソッドに渡します。</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # treeにあるすべてのリンクのhrefを、配列で返す\nend\n\naddresses(doc)",
             "hints": [
-              "先に上のセルを実行して<code>doc</code>を作っておいてね。それから<code>#</code>を消して、ブロックの中の点々を、<code>link</code>から角かっこで<code>href</code>属性を取り出す式に書きかえてみて。"
+              "メソッドの中で、上のセルが<code>doc</code>を探したのと同じように<code>tree</code>を探してみて。<code>css</code>でリンクが見つかって、<code>map</code>でそれぞれのリンクから欲しいものに変えられるよ。"
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "こう書いてみて：<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code>。それと、<code>doc</code>ができるように、先に上のデモのセルを実行しておいてね。",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code>で全部のリンクが取れるよ。<code>map</code>のブロックの中では、<code>link[\"href\"]</code>でリンクのアドレスが読めるね。メソッドは最後の値を返すから、<code>return</code>は要らないよ。",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "セルには%{shown}と出ているね。これはリンクのテキストだよ。アドレスはリンクの属性だから、<code>link[\"href\"]</code>で読もう。"
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "メソッドが木のノードをそのまま返していて、アドレスになっていないよ。<code>map</code>で、それぞれのリンクを<code>href</code>の文字列に変えよう。"
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "メソッドがアドレスを1つしか返していないよ。<code>at_css</code>は最初に見つけたところで止まるんだ。リンクを全部見つけるのは<code>css</code>だよ。"
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "<code>doc</code>なら合っているね。でもチェックでは別のページもメソッドに渡すよ。そこにはリストの外にもリンクがあって、その<code>href</code>が全部必要なんだ。<code>tree.css(\"a\")</code>みたいに、<code>tree</code>から読み取ろう。"
+              }
+            ]
           }
         ]
       },
@@ -26246,7 +27200,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Analyser du HTML – comme les pros</h2><p>Ruby sert souvent à lire des sites web (<em>scraping</em>). L'outil le plus connu pour cela est <strong>Nokogiri</strong> – presque tous les programmes Ruby qui lisent du HTML ou du XML l'utilisent :</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>Sur votre machine, Nokogiri est en grande partie écrit en <strong>C</strong> : il embarque les bibliothèques C <em>libxml2</em> et <em>gumbo</em>. Dans ce navigateur, Ruby tourne en WebAssembly, où seules des gems en pur Ruby peuvent être installées à l'exécution. Vous disposez donc ici de <strong>nokogiri-pure</strong> : le même Nokogiri, dont les parties en C ont été traduites en Ruby. Il est plus lent, mais donne les mêmes résultats – et les gems qui ont besoin de Nokogiri (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …) fonctionnent ici aussi.</p>"
+            "html": "<h2>Analyser du HTML – comme les pros</h2><p>Une page web, c'est du texte plein de balises. Pour en extraire quelque chose, par exemple chaque lien ou chaque prix d'un menu, les programmes Ruby utilisent souvent <strong>Nokogiri</strong>, une gem pour le HTML et le XML téléchargée plus de 1,3 milliard de fois depuis rubygems.org (décembre 2026). Installez-la :</p>"
           },
           {
             "t": "c",
@@ -26254,7 +27208,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le principe : d'abord <em>analyser</em> (le texte devient un arbre), puis chercher avec des <strong>sélecteurs CSS</strong>. <code>Nokogiri::HTML5</code> lit le HTML comme le fait un navigateur moderne :</p>"
+            "html": "<p>La première installation peut prendre quelques secondes. Sur votre ordinateur, Nokogiri est en grande partie écrit en C : il embarque les bibliothèques C libxml2 et gumbo. Le Ruby de cette page tourne en WebAssembly et ne peut installer que des gems écrites en Ruby. Ici, vous avez donc <strong>nokogiri-pure</strong> : Nokogiri avec ses parties C réécrites en Ruby. Il est plus lent ; ses tests comparent ses résultats à ceux du vrai Nokogiri.</p><p>Lire du HTML se fait en deux temps : d'abord <em>analyser</em> (<em>parse</em>) le texte, ce qui en fait un arbre, puis chercher dans l'arbre avec des <strong>sélecteurs CSS</strong>, les mêmes que dans une feuille de style. Combien d'éléments <code>doc.css(\"li\")</code> va-t-il trouver ?</p>"
           },
           {
             "t": "c",
@@ -26262,7 +27216,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> trouve tous les éléments <code>&lt;li&gt;</code> – exactement comme dans une feuille de style. Chaque résultat est un nœud : <code>text</code> donne son texte, et vous lisez un attribut comme dans un hash, avec <code>link[\"href\"]</code> :</p>"
+            "html": "<p>Trois, un par article du menu. <code>css</code> renvoie tous les éléments qui correspondent, et chacun est un <strong>nœud</strong> (<em>node</em>) de l'arbre. <code>text</code> donne le texte d'un nœud, et on lit un attribut comme une valeur de hash : <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26270,7 +27224,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> trouve toutes les correspondances, <code>at_css</code> seulement la première – pratique quand un élément n'existe de toute façon qu'une fois. En plus de CSS, Nokogiri comprend aussi <strong>XPath</strong>, un langage de requête dédié à ce genre d'arbres : <code>//a[@href='/egg']</code> signifie « un <code>a</code> n'importe où, dont le <code>href</code> vaut <code>/egg</code> » :</p>"
+            "html": "<p><code>css</code> trouve toutes les correspondances, <code>at_css</code> seulement la première – pratique pour un élément qui n'apparaît qu'une fois. Nokogiri comprend aussi <strong>XPath</strong>, un langage de requête pour ces arbres : <code>//a[@href='/egg']</code> signifie « un <code>a</code> n'importe où dont le <code>href</code> vaut <code>/egg</code> ». Modifiez-le pour trouver le café.</p>"
           },
           {
             "t": "c",
@@ -26278,7 +27232,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri peut aussi modifier l'arbre et le réécrire en HTML – ici, chaque lien doit s'ouvrir dans un nouvel onglet :</p>"
+            "html": "<p>Nokogiri peut aussi modifier l'arbre. La cellule suivante donne à chaque lien l'attribut <code>target=\"_blank\"</code>, pour qu'il s'ouvre dans un nouvel onglet, puis affiche la liste. Qu'attendez-vous : les liens tels qu'ils sont dans la chaîne <code>html</code>, ou avec le nouvel attribut ?</p>"
           },
           {
             "t": "c",
@@ -26286,7 +27240,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et dans l'autre sens, un <strong>builder</strong> produit du nouveau HTML à partir de code Ruby : chaque appel de méthode dans le bloc devient un élément, et un bloc en dessous devient son contenu :</p>"
+            "html": "<p>Avec le nouvel attribut : <code>to_html</code> écrit l'arbre, et l'arbre a changé. La chaîne <code>html</code>, elle, reste telle quelle. Dans l'autre sens, un <strong>builder</strong> fabrique du HTML neuf à partir de code Ruby : chaque appel de méthode dans le bloc devient un élément, et un bloc en dessous devient son contenu :</p>"
           },
           {
             "t": "c",
@@ -26294,17 +27248,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri : analyse</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri : recherche avec CSS et XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Exercice :</strong> Récupérez toutes les <strong>adresses de liens</strong> du document : utilisez <code>map</code> pour construire un array <code>links</code> contenant toutes les valeurs <code>href</code>. Vous accédez à un attribut via <code>link[\"href\"]</code>. Résultat attendu : <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>. (Exécutez d'abord les cellules ci-dessus pour que <code>doc</code> existe.)</div>"
+            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri : analyse</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri : recherche avec CSS et XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Exercice :</strong> Écrivez une méthode <code>addresses(tree)</code> qui prend un document analysé et renvoie, dans un array, le <code>href</code> de chaque lien qu'il contient. <code>addresses(doc)</code> donne <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code> ; la vérification passe aussi une autre page à votre méthode.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # le href de chaque lien de tree, dans un array\nend\n\naddresses(doc)",
             "hints": [
-              "Exécutez d'abord les cellules ci-dessus pour que <code>doc</code> existe ; puis retirez le <code>#</code> et remplacez les points dans le bloc – de chaque <code>link</code>, vous voulez l'attribut <code>href</code>, avec des crochets."
+              "Dans la méthode, cherchez dans <code>tree</code> comme les cellules ci-dessus ont cherché dans <code>doc</code> : <code>css</code> trouve les liens, et <code>map</code> transforme chaque lien en ce que vous voulez en tirer."
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – et exécutez d'abord les cellules de démonstration pour que <code>doc</code> existe.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code> donne tous les liens. Dans le bloc de <code>map</code>, <code>link[\"href\"]</code> lit l'adresse d'un lien. La méthode renvoie sa dernière valeur : pas besoin de <code>return</code>.",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "La cellule affiche %{shown} : ce sont les textes des liens. L'adresse est un attribut de chaque lien : <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Votre méthode renvoie des nœuds de l'arbre, pas leurs adresses. Laissez <code>map</code> transformer chaque lien en son <code>href</code>, une chaîne."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Votre méthode ne renvoie qu'une seule adresse : <code>at_css</code> s'arrête à la première correspondance. <code>css</code> trouve tous les liens."
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "C'est juste pour <code>doc</code>. Mais la vérification passe aussi une autre page à votre méthode, avec des liens hors d'une liste, et attend chaque <code>href</code> de cette page. Lisez-les dans <code>tree</code>, avec <code>tree.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       },
@@ -26314,7 +27286,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Analizzare l'HTML – come i professionisti</h2><p>Ruby si usa spesso per leggere siti web (<em>scraping</em>). Lo strumento più famoso per farlo è <strong>Nokogiri</strong>: quasi ogni programma Ruby che legge HTML o XML lo usa:</p><pre><code>require \"nokogiri\"\ndoc = Nokogiri::HTML5(html)\ndoc.css(\"a\").each { |link| puts link.text }</code></pre><p>Sul tuo computer Nokogiri è in gran parte scritto in <strong>C</strong>: include le librerie C <em>libxml2</em> e <em>gumbo</em>. In questo browser Ruby gira come WebAssembly, dove a runtime si possono installare solo gem in puro Ruby. Per questo qui trovi <strong>nokogiri-pure</strong>: lo stesso Nokogiri con le parti in C tradotte in Ruby. È più lento, ma dà gli stessi risultati, e anche le gem che hanno bisogno di Nokogiri (<code>loofah</code>, <code>sanitize</code>, <code>premailer</code>, <code>rubyXL</code> …) funzionano qui.</p>"
+            "html": "<h2>Analizzare l'HTML – come i professionisti</h2><p>Una pagina web è testo pieno di tag. Per tirarne fuori qualcosa, per esempio ogni link o ogni prezzo di un menu, i programmi Ruby usano spesso <strong>Nokogiri</strong>, una gem per HTML e XML scaricata più di 1,3 miliardi di volte da rubygems.org (dicembre 2026). Installala:</p>"
           },
           {
             "t": "c",
@@ -26322,7 +27294,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>L'idea: prima si fa il <em>parsing</em> (il testo diventa un albero), poi si cerca con i <strong>selettori CSS</strong>. <code>Nokogiri::HTML5</code> legge l'HTML come fa un browser moderno:</p>"
+            "html": "<p>La prima installazione può richiedere qualche secondo. Sul tuo computer Nokogiri è in gran parte scritto in C: porta con sé le librerie C libxml2 e gumbo. Il Ruby di questa pagina gira come WebAssembly e può installare solo gem scritte in Ruby, quindi qui hai <strong>nokogiri-pure</strong>: Nokogiri con le parti in C riscritte in Ruby. È più lento; i suoi test confrontano i risultati con quelli del vero Nokogiri.</p><p>Leggere l'HTML richiede due passi: prima il <em>parsing</em>, che trasforma il testo in un albero, poi la ricerca nell'albero con i <strong>selettori CSS</strong>, gli stessi di un foglio di stile. Quanti elementi troverà <code>doc.css(\"li\")</code>?</p>"
           },
           {
             "t": "c",
@@ -26330,7 +27302,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>doc.css(\"li\")</code> trova tutti gli elementi <code>&lt;li&gt;</code>, proprio come in un foglio di stile. Ogni risultato è un nodo: <code>text</code> ne restituisce il testo, e un attributo si legge come in un hash, con <code>link[\"href\"]</code>:</p>"
+            "html": "<p>Tre, uno per voce del menu. <code>css</code> restituisce tutti gli elementi che corrispondono, e ognuno è un <strong>nodo</strong> dell'albero. <code>text</code> dà il testo di un nodo, e un attributo si legge come un valore in un hash: <code>link[\"href\"]</code>.</p>"
           },
           {
             "t": "c",
@@ -26338,7 +27310,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>css</code> trova tutte le corrispondenze, <code>at_css</code> solo la prima: comodo quando un elemento esiste comunque una sola volta. Oltre ai CSS, Nokogiri capisce anche <strong>XPath</strong>, un linguaggio di interrogazione apposito per questi alberi: <code>//a[@href='/egg']</code> significa «un <code>a</code> in qualsiasi punto il cui <code>href</code> è uguale a <code>/egg</code>»:</p>"
+            "html": "<p><code>css</code> trova tutte le corrispondenze, <code>at_css</code> solo la prima: comodo per un elemento che c'è una volta sola. Nokogiri capisce anche <strong>XPath</strong>, un linguaggio di interrogazione per questi alberi: <code>//a[@href='/egg']</code> vuol dire «un <code>a</code> ovunque, il cui <code>href</code> è <code>/egg</code>». Modificalo per trovare il caffè.</p>"
           },
           {
             "t": "c",
@@ -26346,7 +27318,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Nokogiri può anche modificare l'albero e riscriverlo come HTML; qui ogni link deve aprirsi in una nuova scheda:</p>"
+            "html": "<p>Nokogiri può anche modificare l'albero. La cella seguente dà a ogni link l'attributo <code>target=\"_blank\"</code>, così si apre in una nuova scheda, e poi stampa la lista. Che cosa ti aspetti: i link come stanno nella stringa <code>html</code>, o con il nuovo attributo?</p>"
           },
           {
             "t": "c",
@@ -26354,7 +27326,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E nella direzione opposta, un <strong>builder</strong> crea nuovo HTML a partire da codice Ruby: ogni chiamata di metodo nel blocco diventa un elemento, e un blocco al suo interno ne diventa il contenuto:</p>"
+            "html": "<p>Con il nuovo attributo: <code>to_html</code> scrive l'albero, e l'albero è cambiato. La stringa <code>html</code> resta com'era. Al contrario, un <strong>builder</strong> crea HTML nuovo dal codice Ruby: ogni chiamata di metodo nel blocco diventa un elemento, e un blocco sotto di essa ne diventa il contenuto:</p>"
           },
           {
             "t": "c",
@@ -26362,17 +27334,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: ricerca con CSS e XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Esercizio:</strong> raccogli tutti gli <strong>indirizzi dei link</strong> del documento: usa <code>map</code> per costruire un array <code>links</code> con tutti i valori di <code>href</code>. Arrivi a un attributo con <code>link[\"href\"]</code>. Risultato atteso: <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>. (Esegui prima le celle qui sopra, così <code>doc</code> esiste.)</div>"
+            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://nokogiri.org/tutorials/parsing_an_html_xml_document.html' target='_blank'>Nokogiri: parsing</a> · <a href='https://nokogiri.org/tutorials/searching_a_xml_html_document.html' target='_blank'>Nokogiri: ricerca con CSS e XPath</a> · <a href='https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html' target='_blank'>Builder</a></div><div class='task'><strong>Esercizio:</strong> scrivi un metodo <code>addresses(tree)</code> che riceve un documento analizzato e restituisce in un array l'<code>href</code> di ogni link che contiene. <code>addresses(doc)</code> dà <code>[\"/bacon\", \"/egg\", \"/coffee\"]</code>; la verifica passa al tuo metodo anche un'altra pagina.</div>"
           },
           {
             "t": "x",
-            "code": "# links = doc.css(\"a\").map { |link| ... }\n",
+            "code": "def addresses(tree)\n  # l'href di ogni link di tree, in un array\nend\n\naddresses(doc)",
             "hints": [
-              "Esegui prima le celle qui sopra, così <code>doc</code> esiste; poi togli il <code>#</code> e sostituisci i puntini nel blocco: di ogni <code>link</code> ti serve l'attributo <code>href</code>, con le parentesi quadre."
+              "Nel metodo, cerca in <code>tree</code> come le celle qui sopra hanno cercato in <code>doc</code>: <code>css</code> trova i link, e <code>map</code> trasforma ogni link in ciò che ti serve."
             ],
-            "check": "links == [\"/bacon\", \"/egg\", \"/coffee\"]",
-            "hint": "<code>links = doc.css(\"a\").map { |link| link[\"href\"] }</code> – ed esegui prima le celle dimostrative, così <code>doc</code> esiste.",
-            "solution": "links = doc.css(\"a\").map { |link| link[\"href\"] }\nlinks"
+            "check": "->(other) { addresses(other) == [\"/menu\", \"/bacon?side=egg\", \"https://example.org/\"] && addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"] }.(Nokogiri::HTML5(\"<p><a href='/menu'>Menu</a></p><div><a href='/bacon?side=egg'>Bacon and egg</a> <a href='https://example.org/'>Office</a></div>\"))",
+            "hint": "<code>tree.css(\"a\")</code> dà tutti i link. Nel blocco di <code>map</code>, <code>link[\"href\"]</code> legge l'indirizzo di un link. Il metodo restituisce il suo ultimo valore, quindi non serve <code>return</code>.",
+            "solution": "def addresses(tree)\n  tree.css(\"a\").map { |link| link[\"href\"] }\nend\n\naddresses(doc)",
+            "feedback": [
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")) == [\"Y\"]",
+                "say": "La cella mostra %{shown}: sono i testi dei link. L'indirizzo è un attributo di ogni link: <code>link[\"href\"]</code>."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a>\")).to_a.first.is_a?(Nokogiri::XML::Node)",
+                "say": "Il tuo metodo restituisce nodi dell'albero, non i loro indirizzi. Fai trasformare a <code>map</code> ogni link nel suo <code>href</code>, una stringa."
+              },
+              {
+                "if": "addresses(Nokogiri::HTML5(\"<a href='/x'>Y</a><a href='/z'>W</a>\")) == \"/x\"",
+                "say": "Il tuo metodo restituisce un solo indirizzo: <code>at_css</code> si ferma alla prima corrispondenza. <code>css</code> trova tutti i link."
+              },
+              {
+                "if": "addresses(doc) == [\"/bacon\", \"/egg\", \"/coffee\"]",
+                "say": "Per <code>doc</code> è giusto. Ma la verifica passa al tuo metodo anche un'altra pagina, con link anche fuori da una lista, e si aspetta ogni <code>href</code> di quella pagina. Leggili da <code>tree</code>, con <code>tree.css(\"a\")</code>."
+              }
+            ]
           }
         ]
       }
@@ -26384,7 +27374,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – der Vertrag unter jeder Ruby-Web-App</h2><p>Auf der einen Seite Puma, Falcon oder WEBrick, auf der anderen Sinatra, Roda, Hanami oder Rails – und jedes passt zu jedem. Das klappt, weil alle einen kleinen Vertrag einhalten: <strong>Rack</strong> (Christian Neukirchen, 2007, nach dem Vorbild von Pythons WSGI). Eine Web-App ist <em>jedes Objekt, das auf <code>call(env)</code> antwortet</em>. <code>env</code> ist ein Hash, der die Anfrage beschreibt; zurück kommt ein Array aus drei Dingen: der <strong>Status</strong> (200, 404, …), die <strong>Header</strong> (ein Hash) und der <strong>Body</strong> – etwas mit <code>each</code>, das Strings liefert, meistens ein Array.</p><p>Das kleinste Objekt mit einer <code>call</code>-Methode ist ein Lambda. Das hier ist also eine vollständige Web-App:</p>"
+            "html": "<h2>Rack – der Vertrag unter jeder Ruby-Web-App</h2><p>Ein Webserver wie Puma und ein Framework wie Sinatra oder Rails lassen sich beliebig kombinieren, weil beide einen kleinen Vertrag einhalten: <strong>Rack</strong>. Eine Web-App ist jedes Objekt, das auf <code>call(env)</code> antwortet und ein Array aus drei Teilen zurückgibt. Das kleinste Objekt mit einer Methode <code>call</code> ist ein Lambda. Führ die Zelle aus:</p>"
           },
           {
             "t": "c",
@@ -26392,41 +27382,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das ausgegebene Dreier-Array ist die ganze Antwort; der Mini-Browser macht daraus eine Seite. Rack 3 will Header-Namen kleingeschrieben (<code>content-type</code>), wie HTTP/2.</p><h3>Das env, Rack::Request und Rack::Response</h3><p>Ein Server liest die HTTP-Anfrage vom Netz und macht daraus den Hash <code>env</code>: <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (der Pfad), <code>QUERY_STRING</code> (was nach dem <code>?</code> steht), ein <code>HTTP_…</code>-Schlüssel pro Header der Anfrage und <code>rack.input</code> für den Inhalt eines Formulars. <code>Rack::MockRequest.env_for</code> baut so einen Hash ganz ohne Server – praktisch zum Ausprobieren und für Tests.</p><p>Strings aus einem Hash zu klauben wird schnell mühsam. <code>Rack::Request</code> verpackt das env (<code>path_info</code>, <code>get?</code>, <code>params</code> mit dem schon entschlüsselten Query-String), und <code>Rack::Response</code> sammelt Status, Header und Body und gibt mit <code>finish</code> das Dreier-Array zurück. Mit einem <code>case</code> auf den Pfad hast du schon einen Router:</p>"
+            "html": "<p>Das ausgegebene Array ist die ganze Antwort: der <strong>Status</strong> (200 heisst OK), die <strong>Header</strong>, ein Hash, dessen Namen Rack 3 kleingeschrieben haben will, und der <strong>Body</strong>, etwas mit <code>each</code>, das Strings liefert. Der Mini-Browser macht aus der Antwort eine Seite. Übers Netz geht dabei nichts: Er baut die Anfrage hier in der Seite und ruft <code>hallo.call</code> selbst auf.</p><p>Die Anfrage kommt als <code>env</code> an, ein Hash. <code>Rack::MockRequest.env_for</code> baut einen ohne Server, und <code>Rack::Request</code> liest ihn für dich:</p>"
           },
           {
             "t": "c",
-            "code": "# Was ein Server der App für http://localhost/hallo?name=Ada übergibt\nenv = Rack::MockRequest.env_for(\"/hallo?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |schluessel, wert|\n  puts \"#{schluessel} = #{wert.inspect}\"\nend\n\n# Rack::Request liest das env, Rack::Response baut das Dreier-Array\nbegruesser = ->(env) do\n  anfrage = Rack::Request.new(env)\n  antwort = Rack::Response.new\n  antwort[\"content-type\"] = \"text/html\"\n  case anfrage.path_info\n  when \"/\"\n    antwort.write \"<h1>Begrüsser</h1><a href='/hallo?name=Ada'>Ada begrüssen</a>\"\n  when \"/hallo\"\n    wer = Rack::Utils.escape_html(anfrage.params.fetch(\"name\", \"Fremde\"))\n    antwort.write \"<p>Hallo, #{wer}!</p><a href='/'>Zurück</a>\"\n  else\n    antwort.status = 404\n    antwort.write \"<p>Hier gibt es nichts.</p><a href='/'>Zurück</a>\"\n  end\n  antwort.finish\nend\n\np begruesser.call(env)\nshow_browser begruesser, \"/hallo?name=Ada\""
+            "code": "# Was ein Server der App für http://localhost/hallo?name=Ada übergibt\nenv = Rack::MockRequest.env_for(\"/hallo?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request liest das env für dich\nbegruesser = ->(env) do\n  anfrage = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(anfrage.params.fetch(\"name\", \"Fremde\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hallo, #{name}!</p>\"]]\nend\n\nshow_browser begruesser, \"/hallo?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Probier <code>/hallo?name=Chunky</code> und <code>/pizza</code> in der Adresszeile. <code>Rack::Utils.escape_html</code> sorgt dafür, dass ein Name wie <code>&lt;script&gt;</code> als Text ankommt und nicht als Code.</p><h3>Middleware: eine App um eine App</h3><p>Weil jede App dieselbe Form hat, kann man eine <em>um</em> eine andere legen. Eine <strong>Middleware</strong> bekommt die innere App in <code>initialize</code>, und ihr eigenes <code>call</code> reicht das env weiter, wartet auf das Dreier-Array und darf es auf dem Rückweg ändern – oder selbst antworten, ohne die innere App überhaupt zu fragen. So kommen Logging, Sessions, Kompression oder Schutz vor Angriffen zu jeder Rack-App, egal mit welchem Framework sie geschrieben ist. Zwei kleine:</p>"
+            "html": "<p><code>params</code> enthält, was nach dem <code>?</code> steht, schon entschlüsselt. <code>escape_html</code> macht aus einem Namen wie <code>&lt;b&gt;</code> harmlosen Text. Tipp <code>/hallo?name=Chunky</code> in die Adresszeile, dann <code>/hallo</code> ohne Namen.</p><h3>Middleware</h3><p>Jede App hat dieselbe Form, also kann eine um eine andere herum sitzen. Eine <strong>Middleware</strong> bekommt die innere App in <code>initialize</code>. Ihr eigenes <code>call</code> reicht die Anfrage weiter und darf die Antwort auf dem Rückweg ändern – diese hier schreibt eine Zeile ins Logbuch und fügt einen Header hinzu:</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware: misst, wie lange die innere App braucht\nclass Zeitmesser\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    start = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    dauer = Process.clock_gettime(Process::CLOCK_MONOTONIC) - start\n    headers[\"x-runtime\"] = format(\"%.6f\", dauer)\n    [status, headers, body]\n  end\nend\n\n# Middleware: schreibt jede Anfrage ins Logbuch\nclass Logbuch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# Eine Zwiebel: Logbuch aussen, Zeitmesser drin, begruesser im Kern\napp = Logbuch.new(Zeitmesser.new(begruesser))\nergebnis = Rack::MockRequest.new(app).get(\"/hallo?name=Ada\")\nputs ergebnis.status, ergebnis.headers[\"x-runtime\"], ergebnis.body\nergebnis = Rack::MockRequest.new(app).get(\"/pizza\")\nputs ergebnis.status"
+            "code": "# Middleware: umhüllt eine innere App\nclass Logbuch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # auf dem Rückweg: eine Zeile ins Logbuch, ein Header mehr\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-geloggt\" => \"ja\"), body]\n  end\nend\n\napp = Logbuch.new(begruesser)\nantwort = Rack::MockRequest.new(app).get(\"/hallo?name=Ada\")\np antwort.status, antwort.headers[\"x-geloggt\"], antwort.body"
           },
           {
             "t": "h",
-            "html": "<p>Die Anfrage geht durch die Schichten hinein wie durch eine Zwiebel, und die Antwort kommt denselben Weg wieder heraus: <code>Logbuch</code> sieht den Status erst, wenn <code>Zeitmesser</code> und <code>begruesser</code> fertig sind. <code>Rack::MockRequest</code> ruft die App auf wie ein Server und verpackt die Antwort in ein Objekt mit <code>status</code>, <code>headers</code> und <code>body</code>.</p><h3>Rack::Builder: use, run, map</h3><p>Verschachtelte <code>new</code>-Aufrufe werden schnell unleserlich. <code>Rack::Builder</code> sagt dasselbe mit drei Wörtern: <code>use</code> fügt eine Middleware hinzu (die erste ist die äusserste), <code>run</code> nennt die App im Kern, und <code>map</code> hängt eine weitere App unter einem Pfad-Präfix ein:</p>"
+            "html": "<p><code>Rack::MockRequest</code> ruft die App auf, wie ein Server es täte, und gibt die Antwort mit <code>status</code>, <code>headers</code> und <code>body</code> zurück. Ändere den Wert des Headers und führ die Zelle noch einmal aus.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> setzt eine Website zusammen: <code>use</code> fügt eine Middleware hinzu, <code>map</code> hängt eine App unter einen Pfad, <code>run</code> nennt die App für alles andere. Was erwartest du: Welchen <code>PATH_INFO</code> sieht die Laden-App bei <code>/laden/speck</code> – <code>/laden/speck</code> oder <code>/speck</code>?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder: dieselbe Zwiebel, als Liste geschrieben\nseite = Rack::Builder.app do\n  use Logbuch\n  use Zeitmesser\n\n  map \"/laden\" do\n    run ->(env) {\n      wo = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{wo}</p><a href='/'>Zurück</a>\"]]\n    }\n  end\n\n  run begruesser\nend\n\nputs Rack::MockRequest.new(seite).get(\"/laden/speck\").body\nshow_browser seite, \"/laden/speck\""
+            "code": "# Rack::Builder: eine Middleware, eine eingehängte App, die App für den Rest\nseite = Rack::Builder.app do\n  use Logbuch\n\n  map \"/laden\" do\n    run ->(env) {\n      wo = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [wo]]\n    }\n  end\n\n  run begruesser\nend\n\nputs Rack::MockRequest.new(seite).get(\"/laden/speck\").body\nshow_browser seite, \"/laden/speck\""
           },
           {
             "t": "h",
-            "html": "<p>Unter <code>map \"/laden\"</code> sieht die innere App nur den Rest des Pfads: Das Präfix wandert von <code>PATH_INFO</code> nach <code>SCRIPT_NAME</code>, so muss eine eingehängte App nicht wissen, wo sie hängt. Die Zeilen, die <code>Logbuch</code> ausgibt, zeigt der Mini-Browser unter der Seite.</p><h3>Sinatra, Roda und Rails sind Rack-Apps</h3><p>Die Frameworks der nächsten Lektionen sind genau das, mit viel Komfort obendrauf. Eine Sinatra-App (Lektion {{nr:sinatra}}) und eine Roda-App (Lektion {{nr:roda}}) sind Klassen mit einer Klassenmethode <code>call(env)</code>; bei Rails (Lektion {{nr:rails}}) ist es <code>Rails.application.call(env)</code>, hinter einem Stapel von rund 25 Middlewares (<code>bin/rails middleware</code> listet sie auf). Jede davon kann hinter <code>run</code> stehen, unter <code>map</code> hängen oder hinter deinem eigenen <code>use</code> sitzen. Und der Mini-Browser? Er ist ein winziger Rack-Server: Er baut aus der Adresszeile ein env, ruft <code>call</code> auf und zeichnet den Body.</p><div class='offweb'><strong>Auf deinem Rechner</strong> steht eine Rack-App in einer Datei namens <code>config.ru</code> – sie ist das Innere eines <code>Rack::Builder</code>-Blocks:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Mit <code>gem install rackup puma</code> und dann <code>rackup</code> in diesem Ordner läuft sie unter <code>localhost:9292</code>. Auch <code>puma</code> allein liest <code>config.ru</code> – wie jeder Rack-Server: eine Datei für alle.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack-Spezifikation</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Aufgabe:</strong> Mach die Middleware <code>Versalien</code> fertig: Sie soll jedes Stück des Bodys der inneren App in Grossbuchstaben verwandeln (<code>upcase</code>) und den Header <code>x-versalien</code> mit dem Wert <code>an</code> hinzufügen; Status und die übrigen Header bleiben, wie sie sind. Der Mini-Browser unten zeigt die schlichte App durch die Middleware.</div>"
+            "html": "<p><code>/speck</code>. <code>map</code> schiebt das Präfix von <code>PATH_INFO</code> nach <code>SCRIPT_NAME</code>; so muss eine eingehängte App nicht wissen, wo sie hängt. <code>Logbuch</code> sitzt ausserhalb von <code>map</code> und schreibt den ganzen Pfad auf, <code>/laden/speck</code>; im Mini-Browser stehen seine Zeilen unter der Seite.</p><p>Sinatra, Roda und Rails, die Frameworks der nächsten Lektionen, sind ebenfalls Rack-Apps: Jedes antwortet auf <code>call(env)</code>, also kann jedes nach <code>run</code> stehen oder hinter deinem eigenen <code>use</code>.</p><div class='offweb'><strong>Auf deinem Computer</strong> steht eine Rack-App meist in einer Datei namens <code>config.ru</code>, geschrieben wie das Innere eines <code>Rack::Builder</code>-Blocks:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hallo aus config.ru!\"]] }</code></pre><code>Rack::Runtime</code> ist eine Middleware, die Rack mitbringt; sie setzt den Header <code>x-runtime</code>. Nach <code>gem install rackup puma</code> liefert der Befehl <code>rackup</code> in diesem Ordner sie unter <code>localhost:9292</code> aus.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack-Spezifikation</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Aufgabe:</strong> Mach die Middleware <code>Versalien</code> fertig: Sie verwandelt jedes Stück des Bodys der inneren App in Grossbuchstaben (<code>upcase</code>) und fügt den Header <code>x-versalien</code> mit dem Wert <code>an</code> hinzu. Status und die übrigen Header bleiben, wie sie sind. Der Check steckt zwei andere Apps in <code>Versalien</code>, sie muss also für jede innere App funktionieren; der Mini-Browser unten zeigt eine dritte.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # Jedes Stück des Bodys in Grossbuchstaben, dazu der Header x-versalien: an\n    [status, headers, body]\n  end\nend\n\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\"",
             "hints": [
-              "Der Body ist etwas mit <code>each</code>: Fang mit einem leeren Array <code>gross = []</code> an und leg jedes <code>stueck.upcase</code> hinein – <code>gross</code> ist dann das dritte Element der Antwort."
+              "Bau einen neuen Body: ein Array mit jedem Stück von <code>body</code> in Grossbuchstaben – <code>each</code> oder <code>map</code> gehen die Stücke durch. Den Header fügst du so hinzu, wie <code>Logbuch</code> seinen eigenen hinzugefügt hat."
             ],
             "check": "->(innen, fehlt, gross = nil, weg = nil) { gross = RackPlayground.request(Versalien.new(innen), \"/\"); weg = RackPlayground.request(Versalien.new(fehlt), \"/nichts\"); gross[0] == 200 && gross[1][\"content-type\"] == \"text/plain\" && gross[1][\"x-versalien\"] == \"an\" && gross[2] == \"HALLO, RACK!\" && weg[0] == 404 && weg[2] == \"GIBT ES NICHT\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hallo, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"gibt es nicht\"]] })",
             "hint": "<code>gross = []</code>, dann <code>body.each { |stueck| gross &lt;&lt; stueck.upcase }</code> und als Antwort <code>[status, headers.merge(\"x-versalien\" =&gt; \"an\"), gross]</code>. Rack will noch, dass ein ersetzter Body <code>close</code> bekommt, falls er es kann: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    gross = []\n    body.each { |stueck| gross << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-versalien\" => \"an\"), gross]\n  end\nend\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Versalien\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    gross = []\n    body.each { |stueck| gross << stueck.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-versalien\" => \"an\"), gross]\n  end\nend\nschlicht = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hallo, Rack!</h1>\"]] }\nshow_browser Versalien.new(schlicht), \"/\"",
+            "feedback": [
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Deine Middleware gibt den Body als einen einzigen String zurück. Rack will etwas mit <code>each</code>, das Strings liefert, etwa ein Array: Setz den String in eckige Klammern, <code>[…]</code>."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "Der Body kommt unverändert zurück. Bau ein neues Array mit <code>stueck.upcase</code> für jedes Stück und gib es als drittes Element zurück."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-versalien\"] != \"an\"",
+                "say": "Der Header <code>x-versalien</code> mit dem Wert <code>an</code> fehlt in der Antwort. Füg ihn hinzu, wie <code>Logbuch</code> seinen Header hinzugefügt hat; Rack 3 will Header-Namen als Strings in Kleinbuchstaben."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HALLO\")",
+                "say": "Im Body steht ein Text, den du selbst geschrieben hast. Die Middleware muss für jede innere App funktionieren: Verwandle in Grossbuchstaben, was <code>body</code> mitbringt."
+              },
+              {
+                "if": "Versalien.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "Die übrigen Header der inneren App gehen verloren, etwa <code>content-type</code>. Behalte sie und füg <code>x-versalien</code> hinzu, so wie <code>Logbuch</code> es mit <code>merge</code> gemacht hat."
+              }
+            ]
           }
         ]
       },
@@ -26436,7 +27448,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – the contract under every Ruby web app</h2><p>Puma, Falcon or WEBrick on one side, Sinatra, Roda, Hanami or Rails on the other – and any of them fits any other. That works because they all keep one small contract: <strong>Rack</strong> (Christian Neukirchen, 2007, after Python's WSGI). A web app is <em>any object that answers <code>call(env)</code></em>. <code>env</code> is a Hash describing the request; the answer is an Array of three things: the <strong>status</strong> (200, 404, …), the <strong>headers</strong> (a Hash) and the <strong>body</strong> – something with <code>each</code> that yields strings, usually an Array.</p><p>The smallest object with a <code>call</code> method is a lambda. So this is a complete web app:</p>"
+            "html": "<h2>Rack – the contract under every Ruby web app</h2><p>A web server such as Puma and a framework such as Sinatra or Rails can be combined freely because both keep one small contract: <strong>Rack</strong>. A web app is any object that answers <code>call(env)</code> and returns an Array of three things. The smallest object with a <code>call</code> method is a lambda. Run the cell:</p>"
           },
           {
             "t": "c",
@@ -26444,41 +27456,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The printed triple is the whole answer; the mini browser turns it into a page. Rack 3 wants header names in lower case (<code>content-type</code>), as HTTP/2 does.</p><h3>The env, Rack::Request and Rack::Response</h3><p>A server reads the HTTP request off the network and turns it into the <code>env</code> Hash: <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (the path), <code>QUERY_STRING</code> (what follows the <code>?</code>), one <code>HTTP_…</code> key per request header, and <code>rack.input</code> for the contents of a form. <code>Rack::MockRequest.env_for</code> builds such a Hash without any server – handy for trying things out and for tests.</p><p>Picking strings out of a Hash soon gets tedious. <code>Rack::Request</code> wraps the env (<code>path_info</code>, <code>get?</code>, <code>params</code> with the query string already decoded), and <code>Rack::Response</code> collects status, headers and body and hands back the triple with <code>finish</code>. With a <code>case</code> on the path you already have a router:</p>"
+            "html": "<p>The printed Array is the whole answer: the <strong>status</strong> (200 means OK), the <strong>headers</strong>, a Hash whose names Rack 3 wants in lower case, and the <strong>body</strong>, something with <code>each</code> that yields strings. The mini browser turns the answer into a page. Nothing goes over a network: it builds the request inside this page and calls <code>hello.call</code> itself.</p><p>The request arrives as <code>env</code>, a Hash. <code>Rack::MockRequest.env_for</code> builds one without a server, and <code>Rack::Request</code> reads it for you:</p>"
           },
           {
             "t": "c",
-            "code": "# What a server hands the app for http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Request reads the env, Rack::Response builds the triple\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# What a server hands the app for http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request reads the env for you\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Try <code>/hello?name=Chunky</code> and <code>/pizza</code> in the address bar. <code>Rack::Utils.escape_html</code> makes sure a name like <code>&lt;script&gt;</code> arrives as text, not as code.</p><h3>Middleware: an app around an app</h3><p>Because every app has the same shape, you can put one <em>around</em> another. A <strong>middleware</strong> gets the inner app in <code>initialize</code>, and its own <code>call</code> passes the env on, waits for the triple and may change it on the way back – or answer by itself without asking the inner app at all. That's how logging, sessions, compression or protection against attacks get into any Rack app, whatever framework it is written in. Two small ones:</p>"
+            "html": "<p><code>params</code> holds what follows the <code>?</code>, already decoded. <code>escape_html</code> turns a name like <code>&lt;b&gt;</code> into harmless text. Type <code>/hello?name=Chunky</code> into the address bar, then <code>/hello</code> without a name.</p><h3>Middleware</h3><p>Every app has the same shape, so one can sit around another. A <strong>middleware</strong> gets the inner app in <code>initialize</code>. Its own <code>call</code> passes the request on and may change the answer on the way back – this one writes a log line and adds a header:</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware: measures how long the inner app takes\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# Middleware: writes every request to the log\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# An onion: RequestLog outside, Stopwatch inside, greeter at the core\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# Middleware: wraps an inner app\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # on the way back: a log line and one more header\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>The request goes in through the layers like through an onion, and the answer comes back out the same way: <code>RequestLog</code> sees the status only once <code>Stopwatch</code> and <code>greeter</code> are done. <code>Rack::MockRequest</code> calls the app the way a server would and wraps the answer in an object with <code>status</code>, <code>headers</code> and <code>body</code>.</p><h3>Rack::Builder: use, run, map</h3><p>Nested <code>new</code> calls soon get hard to read. <code>Rack::Builder</code> says the same with three words: <code>use</code> adds a middleware (the first one is the outermost), <code>run</code> names the app at the core, and <code>map</code> mounts another app under a path prefix:</p>"
+            "html": "<p><code>Rack::MockRequest</code> calls the app the way a server would and hands back the answer with <code>status</code>, <code>headers</code> and <code>body</code>. Change the header's value and run the cell again.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> puts a site together: <code>use</code> adds a middleware, <code>map</code> mounts an app under a path, <code>run</code> names the app for everything else. What do you expect the shop app to see in <code>PATH_INFO</code> for <code>/shop/bacon</code>: <code>/shop/bacon</code>, or <code>/bacon</code>?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder: the same onion, written as a list\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder: a middleware, a mounted app, the app for the rest\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p>Under <code>map \"/shop\"</code> the inner app sees only the rest of the path: the prefix moves from <code>PATH_INFO</code> to <code>SCRIPT_NAME</code>, so a mounted app need not know where it is mounted. The lines <code>RequestLog</code> prints appear under the page in the mini browser.</p><h3>Sinatra, Roda and Rails are Rack apps</h3><p>The frameworks of the next lessons are exactly this, with a lot of comfort on top. In Rails (lesson {{nr:rails}}) the app is <code>Rails.application</code>, and its <code>call(env)</code> sits behind a stack of some 25 middlewares (<code>bin/rails middleware</code> lists them). A Sinatra app (lesson {{nr:sinatra}}) is a class with a class method <code>call(env)</code>, and so is a Roda app (lesson {{nr:roda}}). Each of them can stand after <code>run</code>, hang under <code>map</code> or sit behind your own <code>use</code>. And the mini browser? It is a tiny Rack server: it builds an env from the address bar, calls <code>call</code> and draws the body.</p><div class='offweb'><strong>On your machine</strong> a Rack app lives in a file named <code>config.ru</code> – the inside of a <code>Rack::Builder</code> block:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>After <code>gem install rackup puma</code>, <code>rackup</code> in that folder serves it at <code>localhost:9292</code>. <code>puma</code> alone reads <code>config.ru</code> too – as does every Rack server: one file for all of them.</div><div class='docs'><strong>Look it up:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack specification</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Task:</strong> Finish the middleware <code>Capitals</code>: it should turn every piece of the inner app's body into capital letters (<code>upcase</code>) and add the header <code>x-capitals</code> with the value <code>on</code>; the status and the other headers stay as they are. The mini browser below shows the plain app through the middleware.</div>"
+            "html": "<p><code>/bacon</code>. <code>map</code> moves the prefix from <code>PATH_INFO</code> to <code>SCRIPT_NAME</code>, so a mounted app need not know where it hangs. <code>RequestLog</code> sits outside the <code>map</code> and logs the whole path, <code>/shop/bacon</code>; in the mini browser its lines appear under the page.</p><p>Sinatra, Roda and Rails, the frameworks of the next lessons, are Rack apps too: each answers <code>call(env)</code>, so each can stand after <code>run</code> or behind your own <code>use</code>.</p><div class='offweb'><strong>On your computer</strong> a Rack app usually lives in a file named <code>config.ru</code>, written like the inside of a <code>Rack::Builder</code> block:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code> is a middleware that comes with Rack; it adds the header <code>x-runtime</code>. After <code>gem install rackup puma</code>, the command <code>rackup</code> in that folder serves it at <code>localhost:9292</code>.</div><div class='docs'><strong>Look it up:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rack specification</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Task:</strong> Finish the middleware <code>Capitals</code>: it turns every piece of the inner app's body into capital letters (<code>upcase</code>) and adds the header <code>x-capitals</code> with the value <code>on</code>. Status and the other headers stay as they are. The check wraps two other apps in <code>Capitals</code>, so it has to work for any inner app; the mini browser below shows a third.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # upper-case every piece of the body, and add the header x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "The body is something with <code>each</code>: start with an empty Array <code>upper = []</code> and put each <code>part.upcase</code> into it – <code>upper</code> is then the third element of the answer."
+              "Build a new body: an Array with every piece of <code>body</code> in capitals – <code>each</code> or <code>map</code> can walk through the pieces. The header goes in the way <code>RequestLog</code> added its own."
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>, then <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, and as the answer <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack also wants a body you replace to get <code>close</code> if it has one: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Your middleware returns the body as one string. Rack wants something with <code>each</code> that yields strings, such as an Array: put the string in brackets, <code>[…]</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "The body comes back unchanged. Make a new Array with <code>part.upcase</code> for every piece and return it as the third element."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "The header <code>x-capitals</code> with the value <code>on</code> is missing from the answer. Add it the way <code>RequestLog</code> added its header; Rack 3 wants header names as strings in lower case."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "The body holds a text you wrote yourself. The middleware has to work for any inner app: turn into capitals what <code>body</code> brings."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "The inner app's other headers are lost, such as <code>content-type</code>. Keep them and add <code>x-capitals</code> to them, as <code>RequestLog</code> did with <code>merge</code>."
+              }
+            ]
           }
         ]
       },
@@ -26488,7 +27522,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack：RubyのあらゆるWebアプリの下にある約束</h2><p>片側にPuma、Falcon、WEBrick、もう片側にSinatra、Roda、Hanami、Rails。どれとどれを組み合わせても動きます。それは、みんなが小さな約束をひとつ守っているからです。それが<strong>Rack</strong>です（Christian Neukirchenが2007年に、PythonのWSGIを手本に作りました）。Webアプリとは<em><code>call(env)</code>に答えるオブジェクトなら何でもよい</em>のです。<code>env</code>はリクエストを表すハッシュで、答えは3つの要素の配列です。<strong>ステータス</strong>（200、404 …）、<strong>ヘッダー</strong>（ハッシュ）、そして<strong>ボディ</strong>（文字列を返す<code>each</code>を持つもの。たいていは配列）です。</p><p><code>call</code>メソッドを持ついちばん小さなオブジェクトはラムダです。ですから、これだけで立派なWebアプリです：</p>"
+            "html": "<h2>Rack：RubyのあらゆるWebアプリの下にある約束</h2><p>PumaのようなWebサーバーと、SinatraやRailsのようなフレームワークは、自由に組み合わせられます。どちらも<strong>Rack</strong>という小さな約束を守っているからです。Webアプリとは、<code>call(env)</code>に答えて、3つの要素からなる配列を返すオブジェクトのことです。<code>call</code>メソッドを持ついちばん小さなオブジェクトはラムダです。セルを実行してみましょう。</p>"
           },
           {
             "t": "c",
@@ -26496,41 +27530,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>表示された3つ組が答えのすべてで、ミニブラウザがそれをページにします。Rack 3では、HTTP/2と同じくヘッダー名を小文字で書きます（<code>content-type</code>）。</p><h3>env、Rack::Request、Rack::Response</h3><p>サーバーはネットワークからHTTPリクエストを読み、<code>env</code>ハッシュにします。<code>REQUEST_METHOD</code>（GET、POST …）、<code>PATH_INFO</code>（パス）、<code>QUERY_STRING</code>（<code>?</code>のあとの部分）、リクエストヘッダーごとの<code>HTTP_…</code>キー、フォームの中身を読む<code>rack.input</code>などです。<code>Rack::MockRequest.env_for</code>を使うと、サーバーなしでこのハッシュを作れます。試すときにもテストにも便利です。</p><p>ハッシュから文字列を拾い出すのはすぐに面倒になります。<code>Rack::Request</code>はenvを包んでくれます（<code>path_info</code>、<code>get?</code>、クエリ文字列をデコード済みの<code>params</code>）。<code>Rack::Response</code>はステータス、ヘッダー、ボディを集めて、<code>finish</code>で3つ組を返します。パスで<code>case</code>を書けば、もうルーターのできあがりです：</p>"
+            "html": "<p>表示された配列が答えのすべてです。<strong>ステータス</strong>（200は「OK」）、<strong>ヘッダー</strong>（ハッシュで、Rack 3では名前を小文字で書きます）、そして<strong>ボディ</strong>（<code>each</code>で文字列を渡してくれるもの）です。ミニブラウザはこの答えをページにして見せます。ネットワークは通りません。このページの中でリクエストを組み立て、<code>hello.call</code>を自分で呼んでいるのです。</p><p>リクエストは<code>env</code>というハッシュで届きます。<code>Rack::MockRequest.env_for</code>を使えばサーバーなしで作れて、<code>Rack::Request</code>が中身を読んでくれます。</p>"
           },
           {
             "t": "c",
-            "code": "# http://localhost/hello?name=Ada のときにサーバーがアプリに渡すもの\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Requestがenvを読み、Rack::Responseが3つ組を組み立てる\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# http://localhost/hello?name=Ada のとき、サーバーがアプリに渡すもの\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request が env を読んでくれる\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>アドレスバーで<code>/hello?name=Chunky</code>や<code>/pizza</code>も試してみましょう。<code>Rack::Utils.escape_html</code>のおかげで、<code>&lt;script&gt;</code>のような名前もコードではなく文字として届きます。</p><h3>ミドルウェア：アプリを包むアプリ</h3><p>どのアプリも同じ形をしているので、あるアプリを別のアプリで<em>包む</em>ことができます。<strong>ミドルウェア</strong>は<code>initialize</code>で内側のアプリを受け取り、自分の<code>call</code>でenvを渡して3つ組を待ち、帰り道でそれを変えることができます。内側のアプリに聞かずに自分で答えてもかまいません。ログ、セッション、圧縮、攻撃からの防御は、こうしてどのフレームワークで書かれたRackアプリにも加えられます。小さな例を2つ見てみましょう：</p>"
+            "html": "<p><code>params</code>には<code>?</code>のあとの部分が、デコードされた形で入っています。<code>escape_html</code>は、<code>&lt;b&gt;</code>のような名前を無害な文字に変えます。アドレスバーに<code>/hello?name=Chunky</code>と入力し、次に名前なしの<code>/hello</code>も試してみましょう。</p><h3>ミドルウェア</h3><p>どのアプリも同じ形なので、あるアプリを別のアプリで包めます。<strong>ミドルウェア</strong>は<code>initialize</code>で内側のアプリを受け取ります。自分の<code>call</code>でリクエストを内側へ渡し、戻ってきた答えを変えることもできます。次の例は、ログに1行書き、ヘッダーをひとつ加えます。</p>"
           },
           {
             "t": "c",
-            "code": "# ミドルウェア：内側のアプリにかかった時間を測る\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# ミドルウェア：リクエストを1件ずつログに書く\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# タマネギ：外側にRequestLog、その内側にStopwatch、芯にgreeter\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# ミドルウェア：内側のアプリを包む\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # 帰り道で：ログを1行、ヘッダーを1つ追加\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>リクエストはタマネギのように層を通って中へ入り、答えは同じ道を通って外へ出てきます。<code>RequestLog</code>がステータスを見るのは、<code>Stopwatch</code>と<code>greeter</code>が終わってからです。<code>Rack::MockRequest</code>はサーバーと同じようにアプリを呼び、答えを<code>status</code>、<code>headers</code>、<code>body</code>を持つオブジェクトに包みます。</p><h3>Rack::Builder：use、run、map</h3><p><code>new</code>を入れ子にするとすぐに読みにくくなります。<code>Rack::Builder</code>なら同じことを3つの言葉で書けます。<code>use</code>はミドルウェアを加え（最初のものがいちばん外側）、<code>run</code>は芯になるアプリを指定し、<code>map</code>は別のアプリをパスの前置きの下に取り付けます：</p>"
+            "html": "<p><code>Rack::MockRequest</code>はサーバーと同じようにアプリを呼び、<code>status</code>、<code>headers</code>、<code>body</code>を持つ答えを返します。ヘッダーの値を変えて、もう一度セルを実行してみましょう。</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code>はサイトを組み立てます。<code>use</code>でミドルウェアを加え、<code>map</code>でアプリをパスの下に取り付け、<code>run</code>でそれ以外のすべてに答えるアプリを決めます。<code>/shop/bacon</code>を開いたとき、shopのアプリに見える<code>PATH_INFO</code>は何だと思いますか？<code>/shop/bacon</code>でしょうか、それとも<code>/bacon</code>でしょうか？</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder：同じタマネギをリストとして書く\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder：ミドルウェア、取り付けたアプリ、残りを受け持つアプリ\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p><code>map \"/shop\"</code>の下では、内側のアプリにはパスの残りしか見えません。前置きは<code>PATH_INFO</code>から<code>SCRIPT_NAME</code>へ移るので、取り付けられたアプリは自分がどこにいるかを知らなくてよいのです。<code>RequestLog</code>が出力した行は、ミニブラウザのページの下に表示されます。</p><h3>Sinatra、Roda、RailsもRackアプリ</h3><p>次のレッスンのフレームワークは、まさにこれに便利な機能をたくさん重ねたものです。Rails（レッスン{{nr:rails}}）ではアプリは<code>Rails.application</code>で、その<code>call(env)</code>の前に25個ほどのミドルウェアが積み重なっています（<code>bin/rails middleware</code>で一覧できます）。Sinatraのアプリ（レッスン{{nr:sinatra}}）は、クラスメソッド<code>call(env)</code>を持つ、ごくふつうのクラスです。Rodaのアプリ（レッスン{{nr:roda}}）も同じです。どれも<code>run</code>のあとに置いたり、<code>map</code>の下に取り付けたり、自分の<code>use</code>の内側に入れたりできます。では、ミニブラウザは？これは小さなRackサーバーです。アドレスバーからenvを作り、<code>call</code>を呼び、ボディを描いているのです。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Rackアプリは<code>config.ru</code>というファイルに書きます。中身は<code>Rack::Builder</code>のブロックの内側と同じです：<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>gem install rackup puma</code>のあと、そのフォルダーで<code>rackup</code>を実行すると、<code>localhost:9292</code>で動きます。<code>puma</code>だけでも<code>config.ru</code>を読みます。どのRackサーバーも同じファイルを使えるのです。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rackの仕様（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder（英語）</a></div><div class='task'><strong>課題：</strong>ミドルウェア<code>Capitals</code>を完成させましょう。内側のアプリのボディの各部分を大文字にし（<code>upcase</code>）、値が<code>on</code>のヘッダー<code>x-capitals</code>を加えます。ステータスとほかのヘッダーはそのままです。下のミニブラウザには、このミドルウェアを通した元のアプリが表示されます。</div>"
+            "html": "<p>答えは<code>/bacon</code>です。<code>map</code>はパスの前の部分を<code>PATH_INFO</code>から<code>SCRIPT_NAME</code>へ移します。だから、取り付けられたアプリは自分がどこにあるかを知らなくてかまいません。<code>RequestLog</code>は<code>map</code>の外側にいるので、パス全体の<code>/shop/bacon</code>を記録します。ミニブラウザでは、その行がページの下に出ます。</p><p>次のレッスンで学ぶSinatra、Roda、RailsもRackアプリです。どれも<code>call(env)</code>に答えるので、<code>run</code>のあとに置くことも、自分で書いた<code>use</code>の内側に入れることもできます。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Rackアプリはふつう<code>config.ru</code>というファイルに書きます。書き方は<code>Rack::Builder</code>のブロックの中身と同じです：<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code>はRackに付いてくるミドルウェアで、ヘッダー<code>x-runtime</code>を加えます。<code>gem install rackup puma</code>のあと、そのフォルダーで<code>rackup</code>コマンドを実行すると、<code>localhost:9292</code>でアプリが動きます。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Rackの仕様（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request（英語）</a>・<a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder（英語）</a></div><div class='task'><strong>課題：</strong>ミドルウェア<code>Capitals</code>を完成させましょう。内側のアプリのボディの各部分を大文字にし（<code>upcase</code>）、値が<code>on</code>のヘッダー<code>x-capitals</code>を加えます。ステータスとほかのヘッダーはそのままです。チェックでは別のアプリを2つ<code>Capitals</code>で包むので、どんな内側のアプリでも動くようにしてください。下のミニブラウザには3つ目のアプリが表示されます。</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # ボディの各部分を大文字にして、ヘッダー x-capitals: on を加える\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "ボディは<code>each</code>を持つものだよ。まず空の配列<code>upper = []</code>を用意して、<code>part.upcase</code>をひとつずつ入れていこう。その<code>upper</code>が答えの3番目になるんだ。"
+              "新しいボディを作ろう。<code>body</code>の各部分を大文字にした配列だよ。部分をひとつずつたどるには<code>each</code>か<code>map</code>が使えるね。ヘッダーは、<code>RequestLog</code>が自分のヘッダーを加えたのと同じやり方で足そう。"
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>のあと<code>body.each { |part| upper &lt;&lt; part.upcase }</code>、答えは<code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>だよ。取り替えたボディが<code>close</code>を持っていたら呼ぶのもRackのお約束：<code>body.close if body.respond_to?(:close)</code>。",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "ミドルウェアがボディを1つの文字列として返しているよ。Rackが欲しいのは、<code>each</code>で文字列を渡せるもの、たとえば配列なんだ。文字列を角かっこで囲もう：<code>[…]</code>。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "ボディが変わらないまま戻っているよ。各部分を<code>part.upcase</code>にした新しい配列を作って、答えの3番目にしよう。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "答えにヘッダー<code>x-capitals</code>（値は<code>on</code>）が入っていないよ。<code>RequestLog</code>がヘッダーを加えたのと同じように足そう。Rack 3では、ヘッダー名は小文字の文字列で書くんだ。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "ボディに自分で書いた文が入っているよ。ミドルウェアはどんな内側のアプリでも動かなきゃいけないから、<code>body</code>が持ってきたものを大文字にしよう。"
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "内側のアプリのほかのヘッダー（たとえば<code>content-type</code>）が消えているよ。それは残したまま、<code>RequestLog</code>が<code>merge</code>でやったように<code>x-capitals</code>を足そう。"
+              }
+            ]
           }
         ]
       },
@@ -26540,7 +27596,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – le contrat sous chaque application web Ruby</h2><p>D'un côté Puma, Falcon ou WEBrick, de l'autre Sinatra, Roda, Hanami ou Rails – et chacun va avec chacun. Cela marche parce que tous respectent un petit contrat : <strong>Rack</strong> (Christian Neukirchen, 2007, sur le modèle de WSGI en Python). Une application web, c'est <em>n'importe quel objet qui répond à <code>call(env)</code></em>. <code>env</code> est un Hash qui décrit la requête ; la réponse est un tableau de trois éléments : le <strong>statut</strong> (200, 404, …), les <strong>en-têtes</strong> (un Hash) et le <strong>body</strong> – quelque chose avec <code>each</code> qui fournit des chaînes, le plus souvent un tableau.</p><p>Le plus petit objet doté d'une méthode <code>call</code> est un lambda. Voici donc une application web complète :</p>"
+            "html": "<h2>Rack – le contrat sous chaque application web Ruby</h2><p>Un serveur web comme Puma et un framework comme Sinatra ou Rails se combinent librement, parce que tous deux respectent un petit contrat : <strong>Rack</strong>. Une application web, c'est n'importe quel objet qui répond à <code>call(env)</code> et renvoie un tableau de trois éléments. Le plus petit objet doté d'une méthode <code>call</code> est un lambda. Exécutez la cellule :</p>"
           },
           {
             "t": "c",
@@ -26548,41 +27604,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le triplet affiché est toute la réponse ; le mini-navigateur en fait une page. Rack 3 veut des noms d'en-têtes en minuscules (<code>content-type</code>), comme HTTP/2.</p><h3>L'env, Rack::Request et Rack::Response</h3><p>Un serveur lit la requête HTTP sur le réseau et en fait le Hash <code>env</code> : <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (le chemin), <code>QUERY_STRING</code> (ce qui suit le <code>?</code>), une clé <code>HTTP_…</code> par en-tête de la requête et <code>rack.input</code> pour le contenu d'un formulaire. <code>Rack::MockRequest.env_for</code> construit un tel Hash sans aucun serveur – pratique pour essayer et pour les tests.</p><p>Extraire des chaînes d'un Hash devient vite fastidieux. <code>Rack::Request</code> enveloppe l'env (<code>path_info</code>, <code>get?</code>, <code>params</code> avec la query string déjà décodée), et <code>Rack::Response</code> rassemble statut, en-têtes et body et rend le triplet avec <code>finish</code>. Avec un <code>case</code> sur le chemin, vous avez déjà un routeur :</p>"
+            "html": "<p>Le tableau affiché est toute la réponse : le <strong>statut</strong> (200 veut dire OK), les <strong>en-têtes</strong>, un Hash dont Rack 3 veut les noms en minuscules, et le <strong>body</strong>, quelque chose avec <code>each</code> qui fournit des chaînes. Le mini-navigateur fait de cette réponse une page. Rien ne passe par le réseau : il construit la requête dans cette page et appelle lui-même <code>hello.call</code>.</p><p>La requête arrive sous la forme d'<code>env</code>, un Hash. <code>Rack::MockRequest.env_for</code> en construit un sans serveur, et <code>Rack::Request</code> le lit pour vous :</p>"
           },
           {
             "t": "c",
-            "code": "# Ce qu'un serveur passe à l'app pour http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Request lit l'env, Rack::Response construit le triplet\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# Ce qu'un serveur passe à l'app pour http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request lit l'env pour vous\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Essayez <code>/hello?name=Chunky</code> et <code>/pizza</code> dans la barre d'adresse. <code>Rack::Utils.escape_html</code> fait qu'un nom comme <code>&lt;script&gt;</code> arrive comme du texte et non comme du code.</p><h3>Middleware : une app autour d'une app</h3><p>Comme toutes les apps ont la même forme, on peut en placer une <em>autour</em> d'une autre. Un <strong>middleware</strong> reçoit l'app intérieure dans <code>initialize</code>, et son propre <code>call</code> transmet l'env, attend le triplet et peut le modifier au retour – ou répondre lui-même sans même interroger l'app intérieure. C'est ainsi que la journalisation, les sessions, la compression ou la protection contre les attaques s'ajoutent à n'importe quelle app Rack, quel que soit son framework. En voici deux petits :</p>"
+            "html": "<p><code>params</code> contient ce qui suit le <code>?</code>, déjà décodé. <code>escape_html</code> transforme un nom comme <code>&lt;b&gt;</code> en texte inoffensif. Tapez <code>/hello?name=Chunky</code> dans la barre d'adresse, puis <code>/hello</code> sans nom.</p><h3>Middleware</h3><p>Toutes les apps ont la même forme, on peut donc en placer une autour d'une autre. Un <strong>middleware</strong> reçoit l'app intérieure dans <code>initialize</code>. Son propre <code>call</code> transmet la requête et peut modifier la réponse au retour – celui-ci écrit une ligne dans le journal et ajoute un en-tête :</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware : mesure le temps que prend l'app intérieure\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# Middleware : note chaque requête dans le journal\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# Un oignon : RequestLog à l'extérieur, Stopwatch dedans, greeter au cœur\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# Middleware : enveloppe une app intérieure\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # au retour : une ligne de journal et un en-tête de plus\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>La requête entre à travers les couches comme dans un oignon, et la réponse ressort par le même chemin : <code>RequestLog</code> ne voit le statut qu'une fois <code>Stopwatch</code> et <code>greeter</code> terminés. <code>Rack::MockRequest</code> appelle l'app comme le ferait un serveur et emballe la réponse dans un objet avec <code>status</code>, <code>headers</code> et <code>body</code>.</p><h3>Rack::Builder : use, run, map</h3><p>Des appels <code>new</code> imbriqués deviennent vite illisibles. <code>Rack::Builder</code> dit la même chose en trois mots : <code>use</code> ajoute un middleware (le premier est le plus extérieur), <code>run</code> désigne l'app au cœur, et <code>map</code> monte une autre app sous un préfixe de chemin :</p>"
+            "html": "<p><code>Rack::MockRequest</code> appelle l'app comme le ferait un serveur et rend la réponse avec <code>status</code>, <code>headers</code> et <code>body</code>. Changez la valeur de l'en-tête et exécutez à nouveau la cellule.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> assemble un site : <code>use</code> ajoute un middleware, <code>map</code> monte une app sous un chemin, <code>run</code> désigne l'app pour tout le reste. À votre avis, que verra l'app de la boutique dans <code>PATH_INFO</code> pour <code>/shop/bacon</code> : <code>/shop/bacon</code>, ou <code>/bacon</code> ?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder : le même oignon, écrit comme une liste\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder : un middleware, une app montée, l'app pour le reste\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p>Sous <code>map \"/shop\"</code>, l'app intérieure ne voit que le reste du chemin : le préfixe passe de <code>PATH_INFO</code> à <code>SCRIPT_NAME</code>, si bien qu'une app montée n'a pas besoin de savoir où elle l'est. Les lignes qu'affiche <code>RequestLog</code> apparaissent sous la page du mini-navigateur.</p><h3>Sinatra, Roda et Rails sont des apps Rack</h3><p>Les frameworks des leçons suivantes sont exactement cela, avec beaucoup de confort en plus. Avec Rails (leçon {{nr:rails}}), l'app est <code>Rails.application</code>, et son <code>call(env)</code> se trouve derrière une pile d'environ 25 middlewares (<code>bin/rails middleware</code> les énumère). Une app Sinatra (leçon {{nr:sinatra}}) est une classe dotée d'une méthode de classe <code>call(env)</code>, tout comme une app Roda (leçon {{nr:roda}}). Chacune peut se placer après <code>run</code>, sous <code>map</code> ou derrière votre propre <code>use</code>. Et le mini-navigateur ? C'est un minuscule serveur Rack : il construit un env à partir de la barre d'adresse, appelle <code>call</code> et dessine le body.</p><div class='offweb'><strong>Sur votre machine</strong>, une app Rack vit dans un fichier nommé <code>config.ru</code> – l'intérieur d'un bloc <code>Rack::Builder</code> :<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Après <code>gem install rackup puma</code>, <code>rackup</code> dans ce dossier la sert sur <code>localhost:9292</code>. <code>puma</code> seul lit aussi <code>config.ru</code> – comme tout serveur Rack : un seul fichier pour tous.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Spécification Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Exercice :</strong> Terminez le middleware <code>Capitals</code> : il doit mettre en majuscules (<code>upcase</code>) chaque morceau du body de l'app intérieure et ajouter l'en-tête <code>x-capitals</code> avec la valeur <code>on</code> ; le statut et les autres en-têtes restent tels quels. Le mini-navigateur ci-dessous montre l'app d'origine à travers le middleware.</div>"
+            "html": "<p><code>/bacon</code>. <code>map</code> déplace le préfixe de <code>PATH_INFO</code> vers <code>SCRIPT_NAME</code> : une app montée n'a donc pas besoin de savoir où elle se trouve. <code>RequestLog</code> se tient hors du <code>map</code> et note le chemin entier, <code>/shop/bacon</code> ; dans le mini-navigateur, ses lignes apparaissent sous la page.</p><p>Sinatra, Roda et Rails, les frameworks des leçons suivantes, sont eux aussi des apps Rack : chacun répond à <code>call(env)</code>, chacun peut donc se placer après <code>run</code> ou derrière votre propre <code>use</code>.</p><div class='offweb'><strong>Sur votre ordinateur</strong>, une app Rack vit en général dans un fichier nommé <code>config.ru</code>, écrit comme l'intérieur d'un bloc <code>Rack::Builder</code> :<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code> est un middleware fourni avec Rack ; il ajoute l'en-tête <code>x-runtime</code>. Après <code>gem install rackup puma</code>, la commande <code>rackup</code> lancée dans ce dossier la sert sur <code>localhost:9292</code>.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Spécification Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Exercice :</strong> Terminez le middleware <code>Capitals</code> : il met en majuscules (<code>upcase</code>) chaque morceau du body de l'app intérieure et ajoute l'en-tête <code>x-capitals</code> avec la valeur <code>on</code>. Le statut et les autres en-têtes restent tels quels. La vérification enveloppe deux autres apps dans <code>Capitals</code> : il doit donc marcher pour n'importe quelle app intérieure ; le mini-navigateur ci-dessous en montre une troisième.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # mettez chaque morceau du body en majuscules et ajoutez l'en-tête x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "Le body est quelque chose qui a <code>each</code> : commencez par un tableau vide <code>upper = []</code> et mettez-y chaque <code>part.upcase</code> – <code>upper</code> devient alors le troisième élément de la réponse."
+              "Construisez un nouveau body : un tableau avec chaque morceau de <code>body</code> en majuscules – <code>each</code> ou <code>map</code> parcourent les morceaux. L'en-tête s'ajoute comme <code>RequestLog</code> a ajouté le sien."
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>, puis <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, et comme réponse <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack demande aussi qu'un body remplacé reçoive <code>close</code> s'il le connaît : <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Votre middleware renvoie le body comme une seule chaîne. Rack veut quelque chose avec <code>each</code> qui fournit des chaînes, par exemple un tableau : mettez la chaîne entre crochets, <code>[…]</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "Le body revient inchangé. Construisez un nouveau tableau avec <code>part.upcase</code> pour chaque morceau et renvoyez-le comme troisième élément."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "L'en-tête <code>x-capitals</code> avec la valeur <code>on</code> manque dans la réponse. Ajoutez-le comme <code>RequestLog</code> a ajouté le sien ; Rack 3 veut des noms d'en-têtes en chaînes et en minuscules."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "Le body contient un texte que vous avez écrit vous-même. Le middleware doit marcher pour n'importe quelle app intérieure : mettez en majuscules ce qu'apporte <code>body</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "Les autres en-têtes de l'app intérieure se perdent, par exemple <code>content-type</code>. Gardez-les et ajoutez-y <code>x-capitals</code>, comme <code>RequestLog</code> l'a fait avec <code>merge</code>."
+              }
+            ]
           }
         ]
       },
@@ -26592,7 +27670,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rack – il contratto sotto ogni app web Ruby</h2><p>Da una parte Puma, Falcon o WEBrick, dall'altra Sinatra, Roda, Hanami o Rails: e ognuno si abbina a ognuno. Funziona perché tutti rispettano un piccolo contratto: <strong>Rack</strong> (Christian Neukirchen, 2007, sul modello di WSGI di Python). Un'app web è <em>qualsiasi oggetto che risponda a <code>call(env)</code></em>. <code>env</code> è un Hash che descrive la richiesta; la risposta è un array di tre cose: lo <strong>status</strong> (200, 404, …), gli <strong>header</strong> (un Hash) e il <strong>body</strong>, qualcosa con <code>each</code> che fornisce stringhe, di solito un array.</p><p>L'oggetto più piccolo con un metodo <code>call</code> è una lambda. Quindi questa è un'app web completa:</p>"
+            "html": "<h2>Rack – il contratto sotto ogni app web Ruby</h2><p>Un server web come Puma e un framework come Sinatra o Rails si combinano liberamente, perché entrambi rispettano un piccolo contratto: <strong>Rack</strong>. Un'app web è qualsiasi oggetto che risponde a <code>call(env)</code> e restituisce un array di tre elementi. L'oggetto più piccolo con un metodo <code>call</code> è una lambda. Esegui la cella:</p>"
           },
           {
             "t": "c",
@@ -26600,41 +27678,63 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La terna stampata è tutta la risposta; il mini browser la trasforma in una pagina. Rack 3 vuole i nomi degli header in minuscolo (<code>content-type</code>), come HTTP/2.</p><h3>L'env, Rack::Request e Rack::Response</h3><p>Un server legge la richiesta HTTP dalla rete e la trasforma nell'Hash <code>env</code>: <code>REQUEST_METHOD</code> (GET, POST …), <code>PATH_INFO</code> (il percorso), <code>QUERY_STRING</code> (ciò che segue il <code>?</code>), una chiave <code>HTTP_…</code> per ogni header della richiesta e <code>rack.input</code> per il contenuto di un modulo. <code>Rack::MockRequest.env_for</code> costruisce un Hash così senza alcun server: comodo per provare e per i test.</p><p>Pescare stringhe da un Hash diventa presto noioso. <code>Rack::Request</code> avvolge l'env (<code>path_info</code>, <code>get?</code>, <code>params</code> con la query string già decodificata), e <code>Rack::Response</code> raccoglie status, header e body e restituisce la terna con <code>finish</code>. Con un <code>case</code> sul percorso hai già un router:</p>"
+            "html": "<p>L'array stampato è tutta la risposta: lo <strong>status</strong> (200 vuol dire OK), gli <strong>header</strong>, un Hash di cui Rack 3 vuole i nomi in minuscolo, e il <strong>body</strong>, qualcosa con <code>each</code> che fornisce stringhe. Il mini browser trasforma la risposta in una pagina. Non passa nulla dalla rete: costruisce la richiesta dentro questa pagina e chiama <code>hello.call</code> da sé.</p><p>La richiesta arriva come <code>env</code>, un Hash. <code>Rack::MockRequest.env_for</code> ne costruisce uno senza server, e <code>Rack::Request</code> lo legge per te:</p>"
           },
           {
             "t": "c",
-            "code": "# Ciò che un server passa all'app per http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\nenv.slice(\"REQUEST_METHOD\", \"PATH_INFO\", \"QUERY_STRING\").each do |key, value|\n  puts \"#{key} = #{value.inspect}\"\nend\n\n# Rack::Request legge l'env, Rack::Response costruisce la terna\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  res = Rack::Response.new\n  res[\"content-type\"] = \"text/html\"\n  case req.path_info\n  when \"/\"\n    res.write \"<h1>Greeter</h1><a href='/hello?name=Ada'>Greet Ada</a>\"\n  when \"/hello\"\n    who = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n    res.write \"<p>Hello, #{who}!</p><a href='/'>Back</a>\"\n  else\n    res.status = 404\n    res.write \"<p>Nothing here.</p><a href='/'>Back</a>\"\n  end\n  res.finish\nend\n\np greeter.call(env)\nshow_browser greeter, \"/hello?name=Ada\""
+            "code": "# Cosa passa un server all'app per http://localhost/hello?name=Ada\nenv = Rack::MockRequest.env_for(\"/hello?name=Ada\")\np env[\"PATH_INFO\"], env[\"QUERY_STRING\"]\n\n# Rack::Request legge l'env per te\ngreeter = ->(env) do\n  req = Rack::Request.new(env)\n  name = Rack::Utils.escape_html(req.params.fetch(\"name\", \"stranger\"))\n  [200, { \"content-type\" => \"text/html\" }, [\"<p>Hello, #{name}!</p>\"]]\nend\n\nshow_browser greeter, \"/hello?name=Ada\""
           },
           {
             "t": "h",
-            "html": "<p>Prova <code>/hello?name=Chunky</code> e <code>/pizza</code> nella barra degli indirizzi. <code>Rack::Utils.escape_html</code> fa sì che un nome come <code>&lt;script&gt;</code> arrivi come testo e non come codice.</p><h3>Middleware: un'app attorno a un'app</h3><p>Siccome ogni app ha la stessa forma, puoi metterne una <em>attorno</em> a un'altra. Un <strong>middleware</strong> riceve l'app interna in <code>initialize</code>, e il suo <code>call</code> passa avanti l'env, aspetta la terna e può modificarla al ritorno, oppure rispondere da solo senza nemmeno chiedere all'app interna. È così che logging, sessioni, compressione o protezione dagli attacchi si aggiungono a qualsiasi app Rack, con qualunque framework sia scritta. Eccone due piccoli:</p>"
+            "html": "<p><code>params</code> contiene ciò che segue il <code>?</code>, già decodificato. <code>escape_html</code> trasforma un nome come <code>&lt;b&gt;</code> in testo innocuo. Scrivi <code>/hello?name=Chunky</code> nella barra degli indirizzi, poi <code>/hello</code> senza nome.</p><h3>Middleware</h3><p>Ogni app ha la stessa forma, quindi una può stare attorno a un'altra. Un <strong>middleware</strong> riceve l'app interna in <code>initialize</code>. Il suo <code>call</code> passa avanti la richiesta e può cambiare la risposta al ritorno: questo scrive una riga nel log e aggiunge un header:</p>"
           },
           {
             "t": "c",
-            "code": "# Middleware: misura quanto impiega l'app interna\nclass Stopwatch\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n    status, headers, body = @app.call(env)\n    took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started\n    headers[\"x-runtime\"] = format(\"%.6f\", took)\n    [status, headers, body]\n  end\nend\n\n# Middleware: scrive ogni richiesta nel log\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers, body]\n  end\nend\n\n# Una cipolla: RequestLog fuori, Stopwatch dentro, greeter al centro\napp = RequestLog.new(Stopwatch.new(greeter))\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\nputs response.status, response.headers[\"x-runtime\"], response.body\nresponse = Rack::MockRequest.new(app).get(\"/pizza\")\nputs response.status"
+            "code": "# Middleware: avvolge un'app interna\nclass RequestLog\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # al ritorno: una riga di log e un header in più\n    puts \"#{env[\"REQUEST_METHOD\"]} #{env[\"PATH_INFO\"]} -> #{status}\"\n    [status, headers.merge(\"x-logged\" => \"yes\"), body]\n  end\nend\n\napp = RequestLog.new(greeter)\nresponse = Rack::MockRequest.new(app).get(\"/hello?name=Ada\")\np response.status, response.headers[\"x-logged\"], response.body"
           },
           {
             "t": "h",
-            "html": "<p>La richiesta entra attraverso gli strati come in una cipolla e la risposta esce per la stessa strada: <code>RequestLog</code> vede lo status solo quando <code>Stopwatch</code> e <code>greeter</code> hanno finito. <code>Rack::MockRequest</code> chiama l'app come farebbe un server e impacchetta la risposta in un oggetto con <code>status</code>, <code>headers</code> e <code>body</code>.</p><h3>Rack::Builder: use, run, map</h3><p>Chiamate <code>new</code> annidate diventano presto illeggibili. <code>Rack::Builder</code> dice lo stesso con tre parole: <code>use</code> aggiunge un middleware (il primo è il più esterno), <code>run</code> indica l'app al centro e <code>map</code> monta un'altra app sotto un prefisso di percorso:</p>"
+            "html": "<p><code>Rack::MockRequest</code> chiama l'app come farebbe un server e restituisce la risposta con <code>status</code>, <code>headers</code> e <code>body</code>. Cambia il valore dell'header ed esegui di nuovo la cella.</p><h3>Rack::Builder</h3><p><code>Rack::Builder</code> mette insieme un sito: <code>use</code> aggiunge un middleware, <code>map</code> monta un'app sotto un percorso, <code>run</code> indica l'app per tutto il resto. Secondo te, che cosa vedrà l'app del negozio in <code>PATH_INFO</code> per <code>/shop/bacon</code>: <code>/shop/bacon</code> o <code>/bacon</code>?</p>"
           },
           {
             "t": "c",
-            "code": "# Rack::Builder: la stessa cipolla, scritta come elenco\nsite = Rack::Builder.app do\n  use RequestLog\n  use Stopwatch\n\n  map \"/shop\" do\n    run ->(env) {\n      where = \"SCRIPT_NAME = #{env[\"SCRIPT_NAME\"]}, PATH_INFO = #{env[\"PATH_INFO\"]}\"\n      [200, { \"content-type\" => \"text/html\" }, [\"<p>#{where}</p><a href='/'>Back</a>\"]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
+            "code": "# Rack::Builder: un middleware, un'app montata, l'app per il resto\nsite = Rack::Builder.app do\n  use RequestLog\n\n  map \"/shop\" do\n    run ->(env) {\n      where = env.slice(\"PATH_INFO\", \"SCRIPT_NAME\").inspect\n      [200, { \"content-type\" => \"text/plain\" }, [where]]\n    }\n  end\n\n  run greeter\nend\n\nputs Rack::MockRequest.new(site).get(\"/shop/bacon\").body\nshow_browser site, \"/shop/bacon\""
           },
           {
             "t": "h",
-            "html": "<p>Sotto <code>map \"/shop\"</code> l'app interna vede solo il resto del percorso: il prefisso passa da <code>PATH_INFO</code> a <code>SCRIPT_NAME</code>, così un'app montata non deve sapere dove si trova. Le righe che stampa <code>RequestLog</code> compaiono sotto la pagina nel mini browser.</p><h3>Sinatra, Roda e Rails sono app Rack</h3><p>I framework delle prossime lezioni sono proprio questo, con molte comodità in più. In Rails (lezione {{nr:rails}}) l'app è <code>Rails.application</code>, e il suo <code>call(env)</code> sta dietro una pila di circa 25 middleware (<code>bin/rails middleware</code> li elenca). Un'app Sinatra (lezione {{nr:sinatra}}) è una classe con un metodo di classe <code>call(env)</code>, e così pure un'app Roda (lezione {{nr:roda}}). Ognuna può stare dopo <code>run</code>, sotto <code>map</code> o dietro il tuo <code>use</code>. E il mini browser? È un minuscolo server Rack: costruisce un env dalla barra degli indirizzi, chiama <code>call</code> e disegna il body.</p><div class='offweb'><strong>Sul tuo computer</strong> un'app Rack vive in un file chiamato <code>config.ru</code>, l'interno di un blocco <code>Rack::Builder</code>:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre>Dopo <code>gem install rackup puma</code>, <code>rackup</code> in quella cartella la serve su <code>localhost:9292</code>. Anche <code>puma</code> da solo legge <code>config.ru</code>, come ogni server Rack: un solo file per tutti.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Specifica di Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Response' target='_blank'>Rack::Response</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Esercizio:</strong> completa il middleware <code>Capitals</code>: deve trasformare in maiuscolo (<code>upcase</code>) ogni pezzo del body dell'app interna e aggiungere l'header <code>x-capitals</code> con il valore <code>on</code>; lo status e gli altri header restano come sono. Il mini browser qui sotto mostra l'app originale attraverso il middleware.</div>"
+            "html": "<p><code>/bacon</code>. <code>map</code> sposta il prefisso da <code>PATH_INFO</code> a <code>SCRIPT_NAME</code>, così un'app montata non deve sapere dove si trova. <code>RequestLog</code> sta fuori dal <code>map</code> e registra il percorso intero, <code>/shop/bacon</code>; nel mini browser le sue righe compaiono sotto la pagina.</p><p>Sinatra, Roda e Rails, i framework delle prossime lezioni, sono anch'essi app Rack: ognuno risponde a <code>call(env)</code>, quindi ognuno può stare dopo <code>run</code> o dietro il tuo <code>use</code>.</p><div class='offweb'><strong>Sul tuo computer</strong> un'app Rack di solito vive in un file chiamato <code>config.ru</code>, scritto come l'interno di un blocco <code>Rack::Builder</code>:<pre><code># config.ru\nrequire \"rack\"\n\nuse Rack::Runtime\nrun -&gt;(env) { [200, { \"content-type\" =&gt; \"text/plain\" }, [\"Hello from config.ru!\"]] }</code></pre><code>Rack::Runtime</code> è un middleware che arriva con Rack; aggiunge l'header <code>x-runtime</code>. Dopo <code>gem install rackup puma</code>, il comando <code>rackup</code> in quella cartella la serve su <code>localhost:9292</code>.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://github.com/rack/rack/blob/main/SPEC.rdoc' target='_blank'>Specifica di Rack</a> · <a href='https://rubydoc.info/gems/rack/Rack/Request' target='_blank'>Rack::Request</a> · <a href='https://rubydoc.info/gems/rack/Rack/Builder' target='_blank'>Rack::Builder</a></div><div class='task'><strong>Esercizio:</strong> completa il middleware <code>Capitals</code>: trasforma in maiuscolo (<code>upcase</code>) ogni pezzo del body dell'app interna e aggiunge l'header <code>x-capitals</code> con il valore <code>on</code>. Lo status e gli altri header restano come sono. Il controllo avvolge altre due app in <code>Capitals</code>, quindi deve funzionare con qualsiasi app interna; il mini browser qui sotto ne mostra una terza.</div>"
           },
           {
             "t": "x",
             "code": "install_gem \"rack\"\nrequire \"rack\"\n\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n\n  def call(env)\n    status, headers, body = @app.call(env)\n    # metti ogni pezzo del body in maiuscolo e aggiungi l'header x-capitals: on\n    [status, headers, body]\n  end\nend\n\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
             "hints": [
-              "Il body è qualcosa con <code>each</code>: parti da un array vuoto <code>upper = []</code> e mettici dentro ogni <code>part.upcase</code>; <code>upper</code> diventa poi il terzo elemento della risposta."
+              "Costruisci un nuovo body: un array con ogni pezzo di <code>body</code> in maiuscolo; <code>each</code> o <code>map</code> scorrono i pezzi. L'header si aggiunge come <code>RequestLog</code> ha aggiunto il suo."
             ],
             "check": "->(inner, missing, upper = nil, lost = nil) { upper = RackPlayground.request(Capitals.new(inner), \"/\"); lost = RackPlayground.request(Capitals.new(missing), \"/nope\"); upper[0] == 200 && upper[1][\"content-type\"] == \"text/plain\" && upper[1][\"x-capitals\"] == \"on\" && upper[2] == \"HELLO, RACK!\" && lost[0] == 404 && lost[2] == \"NOT HERE\" }.(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"Hello, \", \"Rack!\"]] }, ->(env) { [404, {}, [\"not here\"]] })",
             "hint": "<code>upper = []</code>, poi <code>body.each { |part| upper &lt;&lt; part.upcase }</code>, e come risposta <code>[status, headers.merge(\"x-capitals\" =&gt; \"on\"), upper]</code>. Rack vuole anche che un body sostituito riceva <code>close</code>, se lo conosce: <code>body.close if body.respond_to?(:close)</code>.",
-            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\""
+            "solution": "install_gem \"rack\"\nrequire \"rack\"\nclass Capitals\n  def initialize(app)\n    @app = app\n  end\n  def call(env)\n    status, headers, body = @app.call(env)\n    upper = []\n    body.each { |part| upper << part.upcase }\n    body.close if body.respond_to?(:close)\n    [status, headers.merge(\"x-capitals\" => \"on\"), upper]\n  end\nend\nplain = ->(env) { [200, { \"content-type\" => \"text/html\" }, [\"<h1>Hello, Rack!</h1>\"]] }\nshow_browser Capitals.new(plain), \"/\"",
+            "feedback": [
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].is_a?(String)",
+                "say": "Il tuo middleware restituisce il body come un'unica stringa. Rack vuole qualcosa con <code>each</code> che fornisca stringhe, per esempio un array: metti la stringa tra parentesi quadre, <code>[…]</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a == [\"x\"]",
+                "say": "Il body torna indietro invariato. Costruisci un nuovo array con <code>part.upcase</code> per ogni pezzo e restituiscilo come terzo elemento."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[1][\"x-capitals\"] != \"on\"",
+                "say": "Nella risposta manca l'header <code>x-capitals</code> con il valore <code>on</code>. Aggiungilo come <code>RequestLog</code> ha aggiunto il suo; Rack 3 vuole i nomi degli header come stringhe in minuscolo."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, {}, [\"x\"]] }).call({})[2].to_a.join.include?(\"HELLO\")",
+                "say": "Nel body c'è un testo che hai scritto tu. Il middleware deve funzionare con qualsiasi app interna: trasforma in maiuscolo ciò che porta <code>body</code>."
+              },
+              {
+                "if": "Capitals.new(->(env) { [200, { \"content-type\" => \"text/plain\" }, [\"x\"]] }).call({})[1][\"content-type\"].nil?",
+                "say": "Gli altri header dell'app interna vanno persi, per esempio <code>content-type</code>. Tienili e aggiungi <code>x-capitals</code>, come ha fatto <code>RequestLog</code> con <code>merge</code>."
+              }
+            ]
           }
         ]
       }
@@ -26646,7 +27746,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Webseiten bauen – Request und Response</h2><p>Bisher lief dein Code einfach von oben nach unten. Ein <strong>Webserver</strong> arbeitet anders: Er wartet auf <em>Anfragen</em> (Requests) wie <code>GET /speisekarte</code> und schickt <em>Antworten</em> (Responses) zurück – meistens HTML. Welcher Code auf welchen Pfad reagiert, bestimmen <strong>Routen</strong>.</p><p><strong>Sinatra</strong> ist seit 2007 der Klassiker unter Rubys Web-Frameworks: Eine Route ist einfach ein Methodenaufruf mit Block. Führ die Zelle aus – darunter erscheint ein kleiner Browser:</p>"
+            "html": "<h2>Sinatra – eine Route pro Seite</h2><p>In der Rack-Lektion hat deine App die Anfrage selbst aus <code>env</code> gelesen. <strong>Sinatra</strong> nimmt dir das ab: Du schreibst für jeden Pfad eine <strong>Route</strong>, einen Methodenaufruf mit Block, und was der Block zurückgibt, wird die Seite. Die Klasse unten hat Routen für <code>/</code>, <code>/speisekarte</code> und <code>/hallo/:name</code>. Bevor du sie ausführst: Was zeigt der Mini-Browser wohl für <code>/pizza</code>, einen Pfad, den keine Route nennt?</p>"
           },
           {
             "t": "c",
@@ -26654,17 +27754,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Der Mini-Browser spricht direkt mit deiner App: Klick auf die Links, oder tipp einen Pfad in die Adressleiste – probier <code>/hallo/Kaz</code> oder auch <code>/pizza</code> (ergibt 404!).</p><p>So funktioniert es: <code>get \"/pfad\" do … end</code> registriert eine Route, der <strong>Rückgabewert des Blocks</strong> wird die Antwort. Teile mit Doppelpunkt wie <code>:name</code> sind Platzhalter und landen in <code>params</code>. Auf einem richtigen Server startest du so eine App mit <code>ruby app.rb</code> und besuchst <code>localhost:4567</code> – hier ruft der Mini-Browser die App direkt auf (beide sprechen <em>Rack</em>, Rubys Web-Standard).</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra-Einführung</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Aufgabe:</strong> Ergänze die Route <code>get \"/speck\"</code>, die <code>CHUNKY BACON!</code> zurückgibt. Der Mini-Browser unten zeigt <code>/speck</code> – im Moment noch ein 404.</div>"
+            "html": "<p>Zu <code>/pizza</code> passt keine Route, also antwortet Sinatra mit Status 404 und einer eigenen „nicht gefunden“-Seite. Klick die Links an, dann tipp <code>/pizza</code> und <code>/hallo/Kaz</code> in die Adresszeile.</p><p><code>get \"/speisekarte\" do … end</code> legt eine Route für GET-Anfragen an, die Art, die ein Browser schickt, wenn er eine Seite öffnet. Ein Teil mit Doppelpunkt wie <code>:name</code> ist ein <strong>Platzhalter</strong>: Bei <code>/hallo/Kaz</code> legt Sinatra <code>\"Kaz\"</code> in <code>params[:name]</code>. Ändere den Gruss und führ die Zelle noch einmal aus.</p><div class='offweb'><strong>Auf deinem Computer</strong> braucht Sinatra einen Server: <code>gem install sinatra rackup puma</code>. Mit <code>Imbiss.run!</code> als letzter Zeile der Datei liefert <code>ruby imbiss.rb</code> die App unter <code>localhost:4567</code> aus. Hier ruft der Mini-Browser die App direkt auf, wie in der Rack-Lektion.</div><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra-Einführung</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Aufgabe:</strong> Füg <code>MeineSeite</code> die Route <code>get \"/angebot/:gericht\"</code> hinzu. Für <code>/angebot/Tee</code> steht auf der Seite <code>Heute gibt es Tee</code>, für <code>/angebot/Suppe</code> <code>Heute gibt es Suppe</code> – das Gericht kommt immer aus dem Pfad. Der Mini-Browser unten zeigt <code>/angebot/Tee</code>, vorerst ein 404.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n\n  # get \"/speck\" do\n  #   ...\n  # end\nend\n\nshow_browser MeineSeite, \"/speck\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n\n  # get \"/angebot/:gericht\" do\n  #   ...\n  # end\nend\n\nshow_browser MeineSeite, \"/angebot/Tee\"",
             "hints": [
-              "Entferne die <code>#</code> vor dem zweiten <code>get</code>-Block und schreib zwischen <code>do</code> und <code>end</code> nur den Text, den die Route zurückgeben soll – dann die Zelle neu ausführen."
+              "Die Route <code>/hallo/:name</code> des Imbisses ist dein Vorbild. Entferne die <code>#</code> und lass den Block einen String zurückgeben, in dem der Wert des Platzhalters steht."
             ],
-            "check": "s1, _ = mock_get(MeineSeite, \"/\"); s2, b2 = mock_get(MeineSeite, \"/speck\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Genau wie die anderen Routen: <code>get \"/speck\" do</code>, darunter <code>\"CHUNKY BACON!\"</code>, dann <code>end</code>. Danach die Zelle neu ausführen.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n  get \"/speck\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MeineSeite, \"/speck\""
+            "check": "->(tee, anderes) { tee[0] == 200 && tee[1].downcase.include?(\"heute gibt es tee\") && anderes[0] == 200 && anderes[1].downcase.include?(\"heute gibt es pfannkuchen\") }.(mock_get(MeineSeite, \"/angebot/Tee\"), mock_get(MeineSeite, \"/angebot/Pfannkuchen\"))",
+            "hint": "<code>params[:gericht]</code> enthält das Wort nach <code>/angebot/</code>. Setz es mit <code>#{}</code> in den Text: Die einzige Zeile im Block ist <code>\"Heute gibt es #{params[:gericht]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MeineSeite < Sinatra::Base\n  get \"/\" do\n    \"<h1>Meine Seite</h1>\"\n  end\n\n  get \"/angebot/:gericht\" do\n    \"Heute gibt es #{params[:gericht]}\"\n  end\nend\n\nshow_browser MeineSeite, \"/angebot/Tee\"",
+            "feedback": [
+              {
+                "if": "mock_get(MeineSeite, \"/angebot/Tee\")[0] == 404",
+                "say": "<code>/angebot/Tee</code> ist noch ein 404: Keine Route passt dazu. Entferne die <code>#</code> und behalte den Doppelpunkt in <code>/angebot/:gericht</code> – er macht <code>:gericht</code> zum Platzhalter."
+              },
+              {
+                "if": "mock_get(MeineSeite, \"/angebot/Tee\") == [200, \"\"]",
+                "say": "Die Seite für <code>/angebot/Tee</code> ist leer. <code>puts</code> schreibt ins Logbuch unter dem Mini-Browser; die Seite ist, was der Block zurückgibt. Mach den String zur letzten Zeile des Blocks, ohne <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":gericht\") || page.include?('#{') }.(mock_get(MeineSeite, \"/angebot/Tee\")[1])",
+                "say": "Die Seite zeigt den Namen des Platzhalters statt seines Werts. Ruby setzt einen Wert nur innerhalb von <code>#{}</code> in einen String ein, und nur zwischen doppelten Anführungszeichen."
+              },
+              {
+                "if": "->(tee, anderes) { tee[0] == 200 && tee[1].downcase.include?(\"heute gibt es\") && !anderes[1].downcase.include?(\"heute gibt es pfannkuchen\") }.(mock_get(MeineSeite, \"/angebot/Tee\"), mock_get(MeineSeite, \"/angebot/Pfannkuchen\"))",
+                "say": "Deine Seite ändert sich nicht mit dem Pfad: Für <code>/angebot/Pfannkuchen</code> steht dort nicht <code>Heute gibt es Pfannkuchen</code>. Nimm das Gericht aus dem Pfad: Mit dem Platzhalter in <code>get \"/angebot/:gericht\"</code> enthält <code>params[:gericht]</code> das Wort nach <code>/angebot/</code>."
+              }
+            ]
           }
         ]
       },
@@ -26674,7 +27792,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Building websites – request and response</h2><p>So far your code simply ran top to bottom. A <strong>web server</strong> works differently: it waits for <em>requests</em> like <code>GET /menu</code> and sends back <em>responses</em> – usually HTML. Which code answers which path is decided by <strong>routes</strong>.</p><p><strong>Sinatra</strong> has been the classic among Ruby's web frameworks since 2007: a route is just a method call with a block. Run the cell – a little browser appears below it:</p>"
+            "html": "<h2>Sinatra – a route for every page</h2><p>In the Rack lesson your app read the request out of <code>env</code> itself. <strong>Sinatra</strong> does that part for you: you write a <strong>route</strong> for each path, a method call with a block, and what the block returns becomes the page. The class below has routes for <code>/</code>, <code>/menu</code> and <code>/hello/:name</code>. Before you run it: what will the mini browser show for <code>/pizza</code>, a path no route names?</p>"
           },
           {
             "t": "c",
@@ -26682,17 +27800,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The mini browser talks directly to your app: click the links, or type a path into the address bar – try <code>/hello/Kaz</code> or even <code>/pizza</code> (a 404!).</p><p>How it works: <code>get \"/path\" do … end</code> registers a route, and the <strong>block's return value</strong> becomes the response. Parts with a colon like <code>:name</code> are placeholders and end up in <code>params</code>. On a real server you'd start such an app with <code>ruby app.rb</code> and visit <code>localhost:4567</code> – here the mini browser calls the app directly (both speak <em>Rack</em>, Ruby's web standard).</p><div class='docs'><strong>Look it up:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra intro</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Task:</strong> Add the route <code>get \"/bacon\"</code> returning <code>CHUNKY BACON!</code>. The mini browser below shows <code>/bacon</code> – a 404 for now.</div>"
+            "html": "<p>For <code>/pizza</code> no route matches, so Sinatra answers with status 404 and a \"not found\" page of its own. Click the links, then type <code>/pizza</code> and <code>/hello/Kaz</code> into the address bar.</p><p><code>get \"/menu\" do … end</code> registers a route for GET requests, the kind a browser sends when it opens a page. A part with a colon, like <code>:name</code>, is a <strong>placeholder</strong>: for <code>/hello/Kaz</code> Sinatra puts <code>\"Kaz\"</code> into <code>params[:name]</code>. Change the greeting and run the cell again.</p><div class='offweb'><strong>On your computer</strong> Sinatra needs a server: <code>gem install sinatra rackup puma</code>. With <code>Diner.run!</code> as the last line of the file, <code>ruby diner.rb</code> serves the app at <code>localhost:4567</code>. Here the mini browser calls the app directly, as in the Rack lesson.</div><div class='docs'><strong>Look it up:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra intro</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Task:</strong> Add the route <code>get \"/special/:dish\"</code> to <code>MySite</code>. For <code>/special/tea</code> the page says <code>Today we serve tea</code>, for <code>/special/soup</code> it says <code>Today we serve soup</code> – the dish always comes from the path. The mini browser below shows <code>/special/tea</code>, a 404 for now.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "Remove the <code>#</code> from the second <code>get</code> block and put just the text the route should return between <code>do</code> and <code>end</code> – then run the cell again."
+              "The diner's route <code>/hello/:name</code> is your model. Remove the <code>#</code> signs and let the block return a string with the placeholder's value in it."
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Just like the other routes: <code>get \"/bacon\" do</code>, below it <code>\"CHUNKY BACON!\"</code>, then <code>end</code>. Then run the cell again.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code> holds the word after <code>/special/</code>. Put it into the text with <code>#{}</code>: the block's only line is <code>\"Today we serve #{params[:dish]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code> is still a 404: no route matches it yet. Remove the <code>#</code> signs, and keep the colon in <code>/special/:dish</code> – it makes <code>:dish</code> a placeholder."
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "The page for <code>/special/tea</code> is empty. <code>puts</code> writes into the log under the mini browser; the page is what the block returns. Make the string the block's last line, without <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "The page shows the placeholder's name instead of its value. Ruby fills a value into a string only inside <code>#{}</code>, and only between double quotes."
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "Your page does not change with the path: for <code>/special/pancakes</code> it does not say <code>Today we serve pancakes</code>. Take the dish from the path: with the placeholder in <code>get \"/special/:dish\"</code>, <code>params[:dish]</code> holds the word after <code>/special/</code>."
+              }
+            ]
           }
         ]
       },
@@ -26702,7 +27838,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Webサイトを作る：リクエストとレスポンス</h2><p>これまでのコードは、上から下へ順番に実行されるだけでした。<strong>Webサーバー</strong>の動き方は違います。<code>GET /menu</code>のような<em>リクエスト</em>が来るのを待ち、<em>レスポンス</em>を返します。レスポンスの中身は、たいていHTMLです。どのパスにどのコードが応えるかは、<strong>ルート</strong>で決めます。</p><p><strong>Sinatra</strong>は2007年から使われ続けている、RubyのWebフレームワークの定番です。ルートといっても、ブロック付きのメソッド呼び出しにすぎません。セルを実行してみてください。下に小さなブラウザが現れます。</p>"
+            "html": "<h2>Sinatra：ページごとにルートを1つ</h2><p>Rackのレッスンでは、アプリが<code>env</code>からリクエストを自分で読み取りました。<strong>Sinatra</strong>はそこを引き受けてくれます。パスごとに<strong>ルート</strong>を1つ書きます。ルートはブロック付きのメソッド呼び出しで、ブロックが返したものがページになります。下のクラスには<code>/</code>、<code>/menu</code>、<code>/hello/:name</code>のルートがあります。実行する前に考えてみましょう。どのルートにもないパス<code>/pizza</code>を開くと、ミニブラウザには何が出るでしょうか？</p>"
           },
           {
             "t": "c",
@@ -26710,17 +27846,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>このミニブラウザは、あなたのアプリと直接やりとりします。リンクをクリックしたり、アドレスバーにパスを入力したりしてみましょう。<code>/hello/Kaz</code>や、あえて<code>/pizza</code>（404になります！）も試してみてください。</p><p>しくみはこうです。<code>get \"/path\" do … end</code>でルートを登録すると、<strong>ブロックの戻り値</strong>がレスポンスになります。<code>:name</code>のようにコロンで始まる部分はプレースホルダーで、実際の値は<code>params</code>に入ります。本物のサーバーなら、このアプリは<code>ruby app.rb</code>で起動して、ブラウザで<code>localhost:4567</code>を開きます。ここでは、ミニブラウザがアプリを直接呼び出しています（ミニブラウザもアプリも、RubyのWeb標準である<em>Rack</em>に従っているからです）。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra入門（英語）</a>・<a href='https://github.com/rack/rack' target='_blank'>Rack（英語）</a></div><div class='task'><strong>課題：</strong><code>CHUNKY BACON!</code>を返すルート<code>get \"/bacon\"</code>を追加しましょう。下のミニブラウザは<code>/bacon</code>を表示していますが、今はまだ404です。</div>"
+            "html": "<p><code>/pizza</code>に合うルートはないので、Sinatraはステータス404と、自前の「見つかりません」ページを返します。リンクをクリックしてから、アドレスバーに<code>/pizza</code>と<code>/hello/Kaz</code>を入力してみましょう。</p><p><code>get \"/menu\" do … end</code>は、GETリクエスト（ブラウザがページを開くときに送る種類のリクエスト）のためのルートを登録します。<code>:name</code>のようにコロンの付いた部分は<strong>プレースホルダー</strong>です。<code>/hello/Kaz</code>なら、Sinatraは<code>\"Kaz\"</code>を<code>params[:name]</code>に入れます。あいさつの文を変えて、もう一度セルを実行してみましょう。</p><div class='offweb'><strong>自分のコンピューターでは</strong>、Sinatraを動かすのにサーバーが要ります：<code>gem install sinatra rackup puma</code>。ファイルの最後の行に<code>Diner.run!</code>と書けば、<code>ruby diner.rb</code>で<code>localhost:4567</code>にアプリが立ち上がります。ここでは、Rackのレッスンと同じように、ミニブラウザがアプリを直接呼び出しています。</div><div class='docs'><strong>調べてみよう：</strong><a href='https://sinatrarb.com/intro.html' target='_blank'>Sinatra入門（英語）</a>・<a href='https://github.com/rack/rack' target='_blank'>Rack（英語）</a></div><div class='task'><strong>課題：</strong><code>MySite</code>にルート<code>get \"/special/:dish\"</code>を加えましょう。<code>/special/tea</code>ならページに<code>Today we serve tea</code>、<code>/special/soup</code>なら<code>Today we serve soup</code>と出ます。料理の名前はいつもパスから取ります。下のミニブラウザは<code>/special/tea</code>を表示していて、今はまだ404です。</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "2つ目の<code>get</code>ブロックの<code>#</code>を消して、<code>do</code>と<code>end</code>のあいだにルートが返す文だけを書いてみて。書けたらセルをもう一度実行だよ。"
+              "お店のルート<code>/hello/:name</code>がお手本だよ。<code>#</code>を消して、プレースホルダーの値が入った文字列をブロックから返そう。"
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "ほかのルートと同じだよ。<code>get \"/bacon\" do</code>と書いて、その下に<code>\"CHUNKY BACON!\"</code>、最後に<code>end</code>。書けたら、もう一度セルを実行してね。",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code>には<code>/special/</code>のあとの言葉が入っているよ。<code>#{}</code>で文の中に入れよう。ブロックの中身は<code>\"Today we serve #{params[:dish]}\"</code>の1行だけ。",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code>はまだ404だよ。合うルートがまだないんだ。<code>#</code>を消して、<code>/special/:dish</code>のコロンは残そう。コロンがあるから<code>:dish</code>がプレースホルダーになるんだよ。"
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "<code>/special/tea</code>のページが空っぽだよ。<code>puts</code>はミニブラウザの下のログに書くだけで、ページになるのはブロックが返すものなんだ。<code>puts</code>を付けずに、文字列をブロックの最後の行にしよう。"
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "ページにプレースホルダーの値ではなく、名前が出ているよ。Rubyが文字列に値を埋め込むのは<code>#{}</code>の中だけ、それもダブルクォートで囲んだときだけなんだ。"
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "ページがパスによって変わっていないよ。<code>/special/pancakes</code>でも<code>Today we serve pancakes</code>と出ないんだ。料理の名前はパスから取ろう。<code>get \"/special/:dish\"</code>のようにプレースホルダーを書けば、<code>params[:dish]</code>に<code>/special/</code>のあとの言葉が入るよ。"
+              }
+            ]
           }
         ]
       },
@@ -26730,7 +27884,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Créer des sites web – requête et réponse</h2><p>Jusqu'ici, votre code s'exécutait simplement de haut en bas. Un <strong>serveur web</strong> fonctionne autrement : il attend des <em>requêtes</em> comme <code>GET /menu</code> et renvoie des <em>réponses</em> – généralement du HTML. Ce sont les <strong>routes</strong> qui décident quel code répond à quel chemin.</p><p><strong>Sinatra</strong> est le classique parmi les frameworks web Ruby depuis 2007 : une route n'est qu'un appel de méthode avec un bloc. Exécutez la cellule – un petit navigateur apparaît en dessous :</p>"
+            "html": "<h2>Sinatra – une route par page</h2><p>Dans la leçon sur Rack, votre app lisait elle-même la requête dans <code>env</code>. <strong>Sinatra</strong> s'en charge pour vous : vous écrivez une <strong>route</strong> par chemin, un appel de méthode avec un bloc, et ce que le bloc renvoie devient la page. La classe ci-dessous a des routes pour <code>/</code>, <code>/menu</code> et <code>/hello/:name</code>. Avant de l'exécuter : qu'affichera le mini-navigateur pour <code>/pizza</code>, un chemin qu'aucune route ne nomme ?</p>"
           },
           {
             "t": "c",
@@ -26738,17 +27892,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le mini-navigateur parle directement à votre application : cliquez sur les liens, ou tapez un chemin dans la barre d'adresse – essayez <code>/hello/Kaz</code> ou même <code>/pizza</code> (une erreur 404 !).</p><p>Comment ça marche : <code>get \"/path\" do … end</code> enregistre une route, et la <strong>valeur de retour du bloc</strong> devient la réponse. Les parties précédées de deux-points comme <code>:name</code> sont des paramètres et se retrouvent dans <code>params</code>. Sur un vrai serveur, vous lanceriez une telle application avec <code>ruby app.rb</code> et ouvririez <code>localhost:4567</code> – ici, le mini-navigateur appelle directement l'application (les deux parlent <em>Rack</em>, le standard web de Ruby).</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduction à Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Exercice :</strong> Ajoutez la route <code>get \"/bacon\"</code> qui renvoie <code>CHUNKY BACON!</code>. Le mini-navigateur ci-dessous affiche <code>/bacon</code> – pour l'instant une erreur 404.</div>"
+            "html": "<p>Pour <code>/pizza</code>, aucune route ne correspond : Sinatra répond avec le statut 404 et sa propre page « introuvable ». Cliquez sur les liens, puis tapez <code>/pizza</code> et <code>/hello/Kaz</code> dans la barre d'adresse.</p><p><code>get \"/menu\" do … end</code> enregistre une route pour les requêtes GET, celles qu'envoie un navigateur quand il ouvre une page. Une partie précédée de deux-points, comme <code>:name</code>, est un <strong>paramètre de chemin</strong> : pour <code>/hello/Kaz</code>, Sinatra met <code>\"Kaz\"</code> dans <code>params[:name]</code>. Modifiez la salutation et exécutez à nouveau la cellule.</p><div class='offweb'><strong>Sur votre ordinateur</strong>, Sinatra a besoin d'un serveur : <code>gem install sinatra rackup puma</code>. Avec <code>Diner.run!</code> en dernière ligne du fichier, <code>ruby diner.rb</code> sert l'app sur <code>localhost:4567</code>. Ici, le mini-navigateur appelle l'app directement, comme dans la leçon sur Rack.</div><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduction à Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Exercice :</strong> Ajoutez à <code>MySite</code> la route <code>get \"/special/:dish\"</code>. Pour <code>/special/tea</code>, la page affiche <code>Today we serve tea</code>, pour <code>/special/soup</code> <code>Today we serve soup</code> – le plat vient toujours du chemin. Le mini-navigateur ci-dessous montre <code>/special/tea</code>, pour l'instant une erreur 404.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "Retirez le <code>#</code> du second bloc <code>get</code> et placez entre <code>do</code> et <code>end</code> uniquement le texte que la route doit renvoyer – puis exécutez à nouveau la cellule."
+              "La route <code>/hello/:name</code> du diner vous sert de modèle. Retirez les <code>#</code> et faites renvoyer au bloc une chaîne qui contient la valeur du paramètre."
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Exactement comme les autres routes : <code>get \"/bacon\" do</code>, en dessous <code>\"CHUNKY BACON!\"</code>, puis <code>end</code>. Exécutez ensuite la cellule à nouveau.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code> contient le mot qui suit <code>/special/</code>. Insérez-le dans le texte avec <code>#{}</code> : la seule ligne du bloc est <code>\"Today we serve #{params[:dish]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code> donne encore une 404 : aucune route ne correspond. Retirez les <code>#</code> et gardez les deux-points dans <code>/special/:dish</code> – ce sont eux qui font de <code>:dish</code> un paramètre."
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "La page de <code>/special/tea</code> est vide. <code>puts</code> écrit dans le journal sous le mini-navigateur ; la page, c'est ce que le bloc renvoie. Faites de la chaîne la dernière ligne du bloc, sans <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "La page affiche le nom du paramètre au lieu de sa valeur. Ruby n'insère une valeur dans une chaîne qu'à l'intérieur de <code>#{}</code>, et seulement entre guillemets doubles."
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "Votre page ne change pas avec le chemin : pour <code>/special/pancakes</code>, elle n'affiche pas <code>Today we serve pancakes</code>. Prenez le plat dans le chemin : avec le paramètre de chemin de <code>get \"/special/:dish\"</code>, <code>params[:dish]</code> contient le mot qui suit <code>/special/</code>."
+              }
+            ]
           }
         ]
       },
@@ -26758,7 +27930,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Costruire siti web – richiesta e risposta</h2><p>Finora il tuo codice veniva semplicemente eseguito dall'alto verso il basso. Un <strong>server web</strong> funziona in modo diverso: aspetta <em>richieste</em> come <code>GET /menu</code> e restituisce <em>risposte</em>, di solito HTML. Quale codice risponde a quale percorso lo decidono le <strong>route</strong>.</p><p><strong>Sinatra</strong> è dal 2007 il classico tra i framework web per Ruby: una route è semplicemente una chiamata di metodo con un blocco. Esegui la cella: sotto comparirà un piccolo browser.</p>"
+            "html": "<h2>Sinatra – una route per ogni pagina</h2><p>Nella lezione su Rack la tua app leggeva da sé la richiesta in <code>env</code>. <strong>Sinatra</strong> lo fa per te: scrivi una <strong>route</strong> per ogni percorso, una chiamata di metodo con un blocco, e ciò che il blocco restituisce diventa la pagina. La classe qui sotto ha route per <code>/</code>, <code>/menu</code> e <code>/hello/:name</code>. Prima di eseguirla: che cosa mostrerà il mini browser per <code>/pizza</code>, un percorso che nessuna route nomina?</p>"
           },
           {
             "t": "c",
@@ -26766,17 +27938,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il mini browser parla direttamente con la tua app: clicca sui link oppure scrivi un percorso nella barra degli indirizzi; prova <code>/hello/Kaz</code> o perfino <code>/pizza</code> (un 404!).</p><p>Come funziona: <code>get \"/path\" do … end</code> registra una route, e il <strong>valore di ritorno del blocco</strong> diventa la risposta. Le parti con i due punti come <code>:name</code> sono segnaposto e finiscono in <code>params</code>. Su un server vero avvieresti un'app del genere con <code>ruby app.rb</code> e apriresti <code>localhost:4567</code>; qui il mini browser chiama l'app direttamente (entrambi parlano <em>Rack</em>, lo standard web di Ruby).</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduzione a Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Esercizio:</strong> aggiungi la route <code>get \"/bacon\"</code> che restituisce <code>CHUNKY BACON!</code>. Il mini browser qui sotto mostra <code>/bacon</code>: per ora un 404.</div>"
+            "html": "<p>Per <code>/pizza</code> nessuna route corrisponde, quindi Sinatra risponde con lo status 404 e una sua pagina «non trovato». Clicca sui link, poi scrivi <code>/pizza</code> e <code>/hello/Kaz</code> nella barra degli indirizzi.</p><p><code>get \"/menu\" do … end</code> registra una route per le richieste GET, quelle che un browser manda quando apre una pagina. Una parte con i due punti, come <code>:name</code>, è un <strong>segnaposto</strong>: per <code>/hello/Kaz</code> Sinatra mette <code>\"Kaz\"</code> in <code>params[:name]</code>. Cambia il saluto ed esegui di nuovo la cella.</p><div class='offweb'><strong>Sul tuo computer</strong> Sinatra ha bisogno di un server: <code>gem install sinatra rackup puma</code>. Con <code>Diner.run!</code> come ultima riga del file, <code>ruby diner.rb</code> serve l'app su <code>localhost:4567</code>. Qui il mini browser chiama l'app direttamente, come nella lezione su Rack.</div><div class='docs'><strong>Approfondimenti:</strong> <a href='https://sinatrarb.com/intro.html' target='_blank'>Introduzione a Sinatra</a> · <a href='https://github.com/rack/rack' target='_blank'>Rack</a></div><div class='task'><strong>Esercizio:</strong> aggiungi a <code>MySite</code> la route <code>get \"/special/:dish\"</code>. Per <code>/special/tea</code> la pagina dice <code>Today we serve tea</code>, per <code>/special/soup</code> <code>Today we serve soup</code>: il piatto viene sempre dal percorso. Il mini browser qui sotto mostra <code>/special/tea</code>, per ora un 404.</div>"
           },
           {
             "t": "x",
-            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/bacon\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/bacon\"",
+            "code": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  # get \"/special/:dish\" do\n  #   ...\n  # end\nend\n\nshow_browser MySite, \"/special/tea\"",
             "hints": [
-              "Togli il <code>#</code> dal secondo blocco <code>get</code> e metti tra <code>do</code> ed <code>end</code> solo il testo che la route deve restituire, poi esegui di nuovo la cella."
+              "La route <code>/hello/:name</code> del diner è il tuo modello. Togli i <code>#</code> e fai restituire al blocco una stringa con dentro il valore del segnaposto."
             ],
-            "check": "s1, _ = mock_get(MySite, \"/\"); s2, b2 = mock_get(MySite, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\")",
-            "hint": "Proprio come le altre route: <code>get \"/bacon\" do</code>, sotto <code>\"CHUNKY BACON!\"</code>, poi <code>end</code>. Quindi esegui di nuovo la cella.",
-            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n  get \"/bacon\" do\n    \"CHUNKY BACON!\"\n  end\nend\nshow_browser MySite, \"/bacon\""
+            "check": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve tea\") && other[0] == 200 && other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+            "hint": "<code>params[:dish]</code> contiene la parola dopo <code>/special/</code>. Inseriscila nel testo con <code>#{}</code>: l'unica riga del blocco è <code>\"Today we serve #{params[:dish]}\"</code>.",
+            "solution": "install_gem \"sinatra\"\nrequire \"sinatra/base\"\n\nclass MySite < Sinatra::Base\n  get \"/\" do\n    \"<h1>My Site</h1>\"\n  end\n\n  get \"/special/:dish\" do\n    \"Today we serve #{params[:dish]}\"\n  end\nend\n\nshow_browser MySite, \"/special/tea\"",
+            "feedback": [
+              {
+                "if": "mock_get(MySite, \"/special/tea\")[0] == 404",
+                "say": "<code>/special/tea</code> è ancora un 404: nessuna route corrisponde. Togli i <code>#</code> e tieni i due punti in <code>/special/:dish</code>: sono loro a fare di <code>:dish</code> un segnaposto."
+              },
+              {
+                "if": "mock_get(MySite, \"/special/tea\") == [200, \"\"]",
+                "say": "La pagina di <code>/special/tea</code> è vuota. <code>puts</code> scrive nel log sotto il mini browser; la pagina è ciò che il blocco restituisce. Fai della stringa l'ultima riga del blocco, senza <code>puts</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"params\") || page.include?(\":dish\") || page.include?('#{') }.(mock_get(MySite, \"/special/tea\")[1])",
+                "say": "La pagina mostra il nome del segnaposto invece del suo valore. Ruby inserisce un valore in una stringa solo dentro <code>#{}</code>, e solo tra virgolette doppie."
+              },
+              {
+                "if": "->(tea, other) { tea[0] == 200 && tea[1].downcase.include?(\"today we serve\") && !other[1].downcase.include?(\"today we serve pancakes\") }.(mock_get(MySite, \"/special/tea\"), mock_get(MySite, \"/special/pancakes\"))",
+                "say": "La tua pagina non cambia con il percorso: per <code>/special/pancakes</code> non dice <code>Today we serve pancakes</code>. Prendi il piatto dal percorso: con il segnaposto in <code>get \"/special/:dish\"</code>, <code>params[:dish]</code> contiene la parola dopo <code>/special/</code>."
+              }
+            ]
           }
         ]
       }
@@ -58261,13 +59451,13 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "il file esiste?"
         },
         {
-          "c": "File.open(\"log.txt\", \"a\") { |f| f.puts \"new\" }",
+          "c": "File.write(\"notes.txt\", \"more\\n\", mode: \"a\")",
           "l": "dateien",
-          "de": "anhängen; der Block schliesst die Datei wieder",
-          "en": "append; the block closes the file again",
-          "ja": "追記。ブロックが終わるとファイルを閉じる",
-          "fr": "ajouter à la fin ; le bloc referme le fichier",
-          "it": "aggiungere in fondo; il blocco richiude il file"
+          "de": "ans Ende anhängen",
+          "en": "append to the end",
+          "ja": "末尾に追記する",
+          "fr": "ajouter à la fin",
+          "it": "aggiungere in fondo"
         },
         {
           "c": "Dir.glob(\"**/*.rb\")",
