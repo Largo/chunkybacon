@@ -98,6 +98,8 @@ module AutoRun
       @limited = true
       events = 0
       tick = lambda do |_tp|
+        next if @untraced   # page code (untraced): off the clock
+
         events += 1
         @late = clock > @deadline if (events & 127).zero?
         raise TooLong if @late
@@ -106,9 +108,10 @@ module AutoRun
       # a loop that makes no line event: from now on every call is watched
       # (the slower way of with_time_limit)
       every_call = lambda do |*|
-        next if @trace
+        next if @trace || @untraced
 
-        @trace = TracePoint.new(:line, :b_call, :c_call) do |tp|
+        # :call too: an empty Ruby method makes no other event
+        @trace = TracePoint.new(:line, :call, :b_call, :c_call) do |tp|
           events += 1
           @late = clock > @deadline if (events & 127).zero?
           raise TooLong if @late && own?(tp.path, paths)
@@ -217,7 +220,8 @@ module AutoRun
       # of any code, the stop waits for the next one in the learner's own:
       # `loop { }` makes two events a round, one in <internal:kernel>, and
       # sampling both at once (every 128th, in chunky.rb) could miss forever
-      @trace = TracePoint.new(:line, :b_call, :c_call) do |tp|
+      # :call too: a loop that calls an empty Ruby method makes only those
+      @trace = TracePoint.new(:line, :call, :b_call, :c_call) do |tp|
         events += 1
         @late = clock > @deadline if (events & 127).zero?
         raise error if @late && own?(tp.path, paths)
@@ -286,14 +290,22 @@ module AutoRun
 
       # a block with no line of its own (`loop { }`): only :b_call sees it run
       kind = data[9] == :block && !body.include?(:RUBY_EVENT_LINE) ? :calls : nil
+      # a `rescue`/`ensure` body lives in the catch table, not in an operand
+      children = Array(data[12]).filter_map { |entry| entry[1] if entry.is_a?(Array) && nested?(entry[1]) }
+      children.each do |child|
+        inner = loop_kind(child)
+        return :silent if inner == :silent
+
+        kind ||= inner
+      end
       labels = {}
-      steps = []
+      steps = []   # [instruction name or :line, labels it may jump to]
       body.each do |item|
         case item
-        when :RUBY_EVENT_LINE then steps << :line
+        when :RUBY_EVENT_LINE then steps << [:line, []]
         when Symbol then labels[item] = steps.size
         when Array
-          steps << item.first
+          steps << [item.first, item.flatten.grep(Symbol).select { |sym| sym.start_with?("label_") }]
           item.each do |arg|
             next unless nested?(arg)
 
@@ -304,14 +316,45 @@ module AutoRun
           end
           next unless LOOP_JUMPS.include?(item.first) && labels.key?(item[1])
 
-          round = steps[labels[item[1]]..]
-          next if round.include?(:line)
-          return :silent unless round.any? { |step| step.to_s.match?(CALLS) }
+          round = round_kind(steps, labels, labels[item[1]], steps.size - 1)
+          return :silent if round == :silent
 
-          kind = :calls
+          kind ||= round
         end
       end
       kind
+    end
+
+    # One round of a loop: steps from +from+ to the jump back at +back+.
+    # Every way through it (a branch may skip a call: `flag && puts(1)`)
+    # must make an event: :silent when one way makes none, :calls when one
+    # way makes no line event but a call, else nil
+    def round_kind(steps, labels, from, back)
+      worst = nil
+      seen = {}
+      todo = [[from, false]]
+      until todo.empty?
+        at, called = todo.pop
+        next if seen[[at, called]]
+
+        seen[[at, called]] = true
+        next if at < from || at > back   # left the loop
+
+        name, targets = steps[at]
+        next if name == :line   # this way makes a line event
+        return :silent if at == back && !called
+
+        if at == back
+          worst = :calls
+          next
+        end
+        called ||= name.to_s.match?(CALLS)
+        next if %i[leave throw].include?(name)
+
+        targets.each { |label| todo << [labels.fetch(label, back + 1), called] }
+        todo << [at + 1, called] unless name == :jump
+      end
+      worst
     end
 
     # the methods and classes a piece of code defines, by where they live:

@@ -50,7 +50,12 @@ class AutoRunTest < Minitest::Test
     ["while true do end", "while true do x = 1 end", "x = 1 while true", "until false; end",
      "begin; end while true", "while true\n  # wait\nend", "def f\n  while true do y = 2 end\nend",
      "[1].each { while true; end }", "while true do String end", "while true do Float::INFINITY end",
-     "while true do \"a\".freeze end", "while true do -\"a\" end", "s = \"a\"\nwhile true do \"\#{s}\" end"].each do |code|
+     "while true do \"a\".freeze end", "while true do -\"a\" end", "s = \"a\"\nwhile true do \"\#{s}\" end",
+     # in a rescue or ensure body (the catch table)
+     "begin\n  raise 'x'\nrescue\n  while true do x = 1 end\nend", "begin\n  1\nensure\n  x = 1 while true\nend",
+     "def f\n  1\nrescue\n  while true do y = 2 end\nend",
+     # a call that a branch skips on every round
+     "flag = false\nwhile true do flag && puts(1) end", "flag = false\nwhile true do puts(1) if flag end"].each do |code|
       assert AutoRun.silent_loop?(code), code
     end
   end
@@ -59,7 +64,8 @@ class AutoRunTest < Minitest::Test
     ["loop {}", "i = 0\ni += 1 while i < 10", "while true\n  puts 1\nend", "while true\n  x = 1\nend",
      "i = 0\nwhile i < 5\n  i += 1\nend", "x = 0\nx = x + 1 until x > 3", "for i in 1..3 do end",
      "3.times { }", "loop do\n  break\nend", "puts 'no loop'", "def f(x\n",
-     "x = [1]\nwhile true do x.size end", "h = {}\nwhile true do h[:a] end", "while true do String.new end"].each do |code|
+     "x = [1]\nwhile true do x.size end", "h = {}\nwhile true do h[:a] end", "while true do String.new end",
+     "x = 0\nwhile true do x > 1 ? puts(1) : puts(2) end"].each do |code|
       refute AutoRun.silent_loop?(code), code
     end
   end
@@ -209,6 +215,20 @@ class AutoRunTest < Minitest::Test
   # starts, on ▶ and in a live run
   # a one-line loop that only reads a constant makes no event at all: it
   # is refused, and a run of it does not hang
+  # a loop that only calls an empty Ruby method makes :call events and
+  # nothing else: the run limit stops it
+  def test_a_loop_calling_an_empty_method_is_stopped
+    assert_raises(AutoRun::TooLong) { run_limited("def nothing; end\nwhile true do nothing end") }
+    assert_raises(AutoRun::Stopped) do
+      AutoRun.with_time_limit(["chunky.rb"], 0.2) { eval("def nothing2; end\nwhile true do nothing2 end", binding, "chunky.rb") }
+    end
+  end
+
+  # page code (untraced) is off the clock for the targeted line hooks too
+  def test_untraced_learner_lines_are_off_the_clock
+    assert_equal :done, run_limited("AutoRun.untraced do\n  sleep 0.2\n  300.times do\n    x = 1\n  end\nend\n:done", 0.05)
+  end
+
   def test_a_loop_of_constant_reads_is_not_started
     assert_raises(AutoRun::SilentLoop) { run_limited("eval('while true do String end', binding, 'chunky.rb')") }
   end
