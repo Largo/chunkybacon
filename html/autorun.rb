@@ -114,7 +114,7 @@ module AutoRun
         @trace = TracePoint.new(:line, :call, :b_call, :c_call) do |tp|
           events += 1
           @late = clock > @deadline if (events & 127).zero?
-          raise TooLong if @late && own?(tp.path, paths)
+          raise TooLong if @late && stoppable?(tp.path, paths)
         end
         @trace.enable
       end
@@ -222,12 +222,25 @@ module AutoRun
       @trace = TracePoint.new(:line, :call, :b_call, :c_call) do |tp|
         events += 1
         @late = clock > @deadline if (events & 127).zero?
-        raise error if @late && own?(tp.path, paths)
+        raise error if @late && stoppable?(tp.path, paths)
       end
       @trace.enable { yield }
     ensure
       @trace = nil
       @limited = false
+    end
+
+    # where a late run may be stopped: in the learner's own code, or in a
+    # method of Ruby's own (<internal:kernel>, like `then` or `frozen?`)
+    # that the learner's code called - `while true do 1.then end` makes no
+    # other event. Page code calling such a method (the oracle) is not
+    # stopped. Only asked once the time is up, so caller_locations is cheap.
+    def stoppable?(path, paths)
+      return true if own?(path, paths)
+      return false unless path.to_s.start_with?("<internal:")
+
+      caller_locations(2, 8).to_a.find { |loc| !loc.path.to_s.start_with?("<internal:") }
+                            &.then { |loc| own?(loc.path, paths) } || false
     end
 
     # a line of the learner's own: in one of +paths+, or in code an `eval`

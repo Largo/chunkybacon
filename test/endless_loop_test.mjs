@@ -61,6 +61,9 @@ const codeCells = page => page.$$eval('.run-cell', list => list.map(b => b.getAt
   r = await run(page, second, 'i = 0\ni += 1 while i >= 0');
   check('▶: a one-line loop (no line events) stops too', /Stopped after/.test(r.out), `${r.seconds}s ${r.out}`);
 
+  r = await run(page, second, 'while true do 1.then end');
+  check("▶: a loop calling only Ruby's own methods stops too", /Stopped after/.test(r.out), `${r.seconds}s ${r.out}`);
+
   r = await run(page, second, 'x = 0\nwhile true do x = 1 end');
   check('▶: a loop nothing could stop is not started', /Not run/.test(r.out) && r.seconds < 10, `${r.seconds}s ${r.out}`);
 
