@@ -235,7 +235,39 @@ class AutoRunTest < Minitest::Test
 
   def test_definitions_name_where_a_method_lives
     data = RubyVM::InstructionSequence.compile("class Fox\n  def to_s = 'fox'\n  def self.x = 1\nend\ndef top = 2").to_a
-    assert_equal ["<class:Fox>/to_s", "<class:Fox>/self.x", "top"], AutoRun.send(:definitions, data)
+    names = AutoRun.send(:definitions, data)
+    assert_equal ["<class:Fox>/to_s", "top"], names.values_at(0, 2)
+    assert_match(/\Ax~\d+\z/, names[1]) # a singleton method has a name of its own
+  end
+
+  # def a.spin and def b.spin are two methods: the second must not let the
+  # first one's piece go (nor one in `class << obj` or a block)
+  def test_same_named_methods_of_different_objects_stay_watched
+    bind = binding
+    run_limited("a = Object.new\nb = Object.new", 0.2, bind)
+    run_limited("def a.spin\n  n = 1\n  n += 1 while n > 0\nend", 0.2, bind)
+    run_limited("def b.spin = 1", 0.2, bind)
+    run_limited("c = Object.new\nclass << c\n  def turn\n    n = 1\n    n += 1 while n > 0\n  end\nend", 0.2, bind)
+    run_limited("d = Object.new\nclass << d\n  def turn = 2\nend", 0.2, bind)
+    run_limited("k = Class.new do\n  def roll\n    n = 1\n    n += 1 while n > 0\n  end\nend", 0.2, bind)
+    run_limited("def roll = 3", 0.2, bind)
+    (AutoRun.singleton_class::MAX_LEARNED + 5).times { |i| run_limited("w = #{i}", 0.2, bind) }
+    assert_raises(AutoRun::TooLong) { run_limited("a.spin", 0.2, bind) }
+    assert_raises(AutoRun::TooLong) { run_limited("c.turn", 0.2, bind) }
+    assert_raises(AutoRun::TooLong) { run_limited("k.new.roll", 0.2, bind) }
+    assert_equal 1, run_limited("b.spin", 0.2, bind)
+  end
+
+  # pieces that each define a new method stay, but the list does not grow
+  # without bound
+  def test_the_learned_list_stays_bounded
+    bind = binding
+    hard = AutoRun.singleton_class::HARD_MAX
+    (hard + 20).times { |i| run_limited("def unique_#{i}_#{object_id} = #{i}", 0.2, bind) }
+    assert_operator AutoRun.learned.size, :<=, hard
+    assert_equal 7, run_limited("unique_7_#{object_id}", 0.2, bind)
+  ensure
+    AutoRun.learned.clear # 2000 kept pieces would hold up the other tests
   end
   # a method a live run defines is watched when a check calls it after the
   # live run (main.rb's check_exercise under with_run_limit)

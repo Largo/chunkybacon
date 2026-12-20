@@ -149,14 +149,22 @@ module AutoRun
     # the learner's code compiled so far (its methods stay after the lesson's
     # binding is replaced). Past MAX_LEARNED pieces the oldest go - but not
     # one that defines a method or class a newer piece has not defined again:
-    # that method can still be called, and its loop must still be stopped
+    # that method can still be called, and its loop must still be stopped.
+    # Only a plain `def` at the top or in a class body can be "defined again";
+    # `def obj.x`, `class << obj` and a `def` inside a block get a name of
+    # their own, so they are never taken as replaced. Past HARD_MAX pieces the
+    # oldest go whatever they define: a method from that far back can lose
+    # its watch (the price of keeping the list bounded).
     MAX_LEARNED = 300
+    HARD_MAX = 2000
 
     def learned = (@learned ||= [])
 
     def learn(iseq, calls, defines = [])
       learned << [iseq, calls, defines]
       return if learned.size <= MAX_LEARNED
+
+      learned.shift(learned.size - HARD_MAX) if learned.size > HARD_MAX
 
       newer = Hash.new(0)
       learned.each { |_, _, names| names.each { |name| newer[name] += 1 } }
@@ -310,14 +318,22 @@ module AutoRun
 
           label = arg[5].to_s
           case arg[9]
-          when :method then out << "#{prefix}#{'self.' if item.first == :definesmethod}#{label}"
-          when :class then definitions(arg, "#{prefix}#{label}/", out)
+          when :method
+            # a singleton method may belong to any object: never "the same"
+            own = item.first == :definesmethod || prefix.include?("~")
+            out << (own ? unique_name(label) : "#{prefix}#{label}")
+          when :class
+            inner = label.start_with?("singleton class") ? "~" : label
+            definitions(arg, "#{prefix}#{inner}/", out)
+          when :block then definitions(arg, "#{prefix}~/", out)
           else definitions(arg, prefix, out)
           end
         end
       end
       out
     end
+
+    def unique_name(label) = "#{label}~#{@unique = (@unique || 0) + 1}"
 
     def nested?(arg) = arg.is_a?(Array) && arg.first == "YARVInstructionSequence/SimpleDataFormat"
 
