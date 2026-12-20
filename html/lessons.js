@@ -16706,7 +16706,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Knobeleien</h2><p>Manche kleinen Probleme kennen Programmiererinnen und Programmierer auf der ganzen Welt. Das erste ist das <strong>Palindrom</strong>: ein Wort, das rückwärts gleich lautet. <code>reverse</code> aus Lektion {{nr:strings}} dreht einen String um. Dieser Test übergeht zudem Grossbuchstaben, Leerzeichen und Satzzeichen: <code>delete(\"^a-z\")</code> löscht alles, was <em>kein</em> kleiner Buchstabe ist. Welche der drei Zeilen ergibt wohl <code>true</code>?</p>"
+            "html": "<h2>Knobeleien</h2><p>Manche kleinen Probleme kennen Programmiererinnen und Programmierer auf der ganzen Welt. Das erste ist das <strong>Palindrom</strong>: ein Wort, das rückwärts gleich lautet. Der Test unten übergeht Grossbuchstaben, Leerzeichen und Satzzeichen. Welche der drei Zeilen ergibt wohl <code>true</code>?</p>"
           },
           {
             "t": "c",
@@ -16714,7 +16714,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die erste und die letzte. Ohne Leerzeichen, Grossbuchstaben und Punkt lautet der Satz „einesellesenie“, in beide Richtungen gleich. Zwei Wörter sind <strong>Anagramme</strong>, wenn sie aus denselben Buchstaben bestehen: „Lampe“ und „Palme“. Sortier die Buchstaben beider Wörter wie in Lektion {{nr:sortieren}} und vergleiche:</p>"
+            "html": "<p>Die erste und die letzte. <code>delete(\"^a-z\")</code> löscht alles, was <em>kein</em> kleiner Buchstabe ist; so schrumpft der Satz auf „einesellesenie“. <code>reverse</code> dreht ihn um, und er lautet in beide Richtungen gleich. Zwei Wörter sind <strong>Anagramme</strong>, wenn sie aus denselben Buchstaben bestehen: „Lampe“ und „Palme“. Sortier die Buchstaben beider Wörter wie in Lektion {{nr:sortieren}} und vergleiche:</p>"
           },
           {
             "t": "c",
@@ -16746,7 +16746,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Sammle zuerst die Teiler: die Zahlen von 1 bis unter <code>n</code> (<code>1...n</code>, drei Punkte), die <code>n</code> ohne Rest teilen – <code>select</code> mit <code>n % t == 0</code>. Dann vergleichst du ihre <code>sum</code> mit <code>n</code>."
             ],
-            "check": "(1..500).select { |n| vollkommen?(n) } == [6, 28, 496] && vollkommen?(8128) && !vollkommen?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { vollkommen?(1000) }; events > 50 }.(0, nil)",
+            "check": "(1..500).select { |n| vollkommen?(n) } == [6, 28, 496] && vollkommen?(8128) && !vollkommen?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| vollkommen?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def vollkommen?(n)</code>, darin <code>(1...n).select { |t| n % t == 0 }.sum == n</code>, dann <code>end</code>.",
             "solution": "def vollkommen?(n)\n  teiler = (1...n).select { |t| n % t == 0 }\n  teiler.sum == n\nend\n\n(1..500).select { |n| vollkommen?(n) }",
             "feedback": [
@@ -16759,7 +16759,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>vollkommen?</code> sagt zu jeder Zahl ja. Die Methode gibt die Teiler oder ihre Summe zurück, und Ruby zählt jede Zahl und jede Liste als wahr. Lass sie mit einem Vergleich enden: die Summe <code>== n</code>."
               },
               {
-                "if": "vollkommen?(28) && !vollkommen?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { vollkommen?(1000) }; events <= 50 }.(0, nil)",
+                "if": "vollkommen?(28) && !vollkommen?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| vollkommen?(n) } }; events <= 300 }.(0, nil)",
                 "say": "<code>vollkommen?</code> kennt die Antworten, rechnet sie aber nicht aus. Lass die Methode die Teiler von <code>n</code> zusammenzählen: Dann kann sie jede Zahl beurteilen, auch über 500."
               }
             ]
@@ -16787,7 +16787,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Classic puzzles</h2><p>Some small problems are known to programmers all over the world. The first is the <strong>palindrome</strong>, which reads the same backwards. <code>reverse</code> from lesson {{nr:strings}} turns a string around. This test also ignores capitals, spaces and punctuation: <code>delete(\"^a-z\")</code> deletes everything that is <em>not</em> a small letter. Which of the three lines do you expect to be <code>true</code>?</p>"
+            "html": "<h2>Classic puzzles</h2><p>Some small problems are known to programmers all over the world. The first is the <strong>palindrome</strong>, which reads the same backwards. The test below ignores capitals, spaces and punctuation. Which of the three lines do you expect to be <code>true</code>?</p>"
           },
           {
             "t": "c",
@@ -16795,7 +16795,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The first and the last. Without its spaces, capitals and question mark, the sentence reads “wasitacaroracatisaw”, the same both ways. Two words are <strong>anagrams</strong> when they are made of the same letters: “listen” and “silent”. Sort the letters of both, as in lesson {{nr:sortieren}}, and compare:</p>"
+            "html": "<p>The first and the last. <code>delete(\"^a-z\")</code> deletes everything that is <em>not</em> a small letter, so the sentence shrinks to “wasitacaroracatisaw”. <code>reverse</code> turns it around, and it reads the same both ways. Two words are <strong>anagrams</strong> when they are made of the same letters: “listen” and “silent”. Sort the letters of both, as in lesson {{nr:sortieren}}, and compare:</p>"
           },
           {
             "t": "c",
@@ -16827,7 +16827,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Collect the divisors first: the numbers from 1 to below <code>n</code> (<code>1...n</code>, three dots) that divide <code>n</code> without a remainder – <code>select</code> with <code>n % d == 0</code>. Then compare their <code>sum</code> with <code>n</code>."
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events > 50 }.(0, nil)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>, inside <code>(1...n).select { |d| n % d == 0 }.sum == n</code>, then <code>end</code>.",
             "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
             "feedback": [
@@ -16840,7 +16840,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>perfect?</code> says yes to every number. It returns the divisors or their sum, and Ruby counts any number or list as true. End the method with a comparison: the sum <code>== n</code>."
               },
               {
-                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events <= 50 }.(0, nil)",
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
                 "say": "<code>perfect?</code> knows the answers but doesn't work them out. Let it add up the divisors of <code>n</code>: then it can judge any number, also those beyond 500."
               }
             ]
@@ -16868,7 +16868,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>定番パズル</h2><p>小さな問題の中には、世界中のプログラマーが知っているものがあります。最初は<strong>回文</strong>、逆から読んでも同じになる言葉です。レッスン{{nr:strings}}の<code>reverse</code>は、文字列を逆にします。今度のテストは、大文字、空白、句読点も無視します。<code>delete(\"^a-z\")</code>は、小文字<em>ではない</em>ものをすべて消します。3行のうち、<code>true</code>になるのはどれだと思いますか？</p>"
+            "html": "<h2>定番パズル</h2><p>小さな問題の中には、世界中のプログラマーが知っているものがあります。最初は<strong>回文</strong>、逆から読んでも同じになる言葉です。下のテストは、大文字、空白、句読点を無視します。3行のうち、<code>true</code>になるのはどれだと思いますか？</p>"
           },
           {
             "t": "c",
@@ -16876,7 +16876,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1行目と3行目です。空白と大文字と疑問符を取ると、文は“wasitacaroracatisaw”になり、どちらから読んでも同じです。“listen”と“silent”のように、同じ文字でできた2つの単語を<strong>アナグラム</strong>といいます。レッスン{{nr:sortieren}}と同じように両方の文字を並べかえて、比べます：</p>"
+            "html": "<p>1行目と3行目です。<code>delete(\"^a-z\")</code>は小文字<em>ではない</em>ものをすべて消すので、文は“wasitacaroracatisaw”に縮みます。<code>reverse</code>で逆にしても、同じ並びです。“listen”と“silent”のように、同じ文字でできた2つの単語を<strong>アナグラム</strong>といいます。レッスン{{nr:sortieren}}と同じように両方の文字を並べかえて、比べます：</p>"
           },
           {
             "t": "c",
@@ -16908,7 +16908,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず約数を集めよう。1から<code>n</code>の手前まで（<code>1...n</code>、点が3つ）で、<code>n</code>を割り切る数だよ。<code>n % d == 0</code>で<code>select</code>してね。それから、その<code>sum</code>を<code>n</code>と比べるんだ。"
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events > 50 }.(0, nil)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>、中に<code>(1...n).select { |d| n % d == 0 }.sum == n</code>、それから<code>end</code>だよ。",
             "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
             "feedback": [
@@ -16921,7 +16921,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>perfect?</code>がどの数にもtrueを返してるよ。約数かその和を返していて、Rubyではどんな数も配列も真として扱われるんだ。最後は比較で終わらせよう：和<code>== n</code>。"
               },
               {
-                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events <= 50 }.(0, nil)",
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
                 "say": "<code>perfect?</code>は答えを知ってるけど、計算してないね。<code>n</code>の約数をたし合わせるようにしよう。そうすれば500より大きい数も含めて、どんな数でも判定できるよ。"
               }
             ]
@@ -16949,7 +16949,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Casse-têtes classiques</h2><p>Certains petits problèmes sont connus des programmeurs du monde entier. Le premier : le <strong>palindrome</strong>, qui se lit de la même façon dans les deux sens. <code>reverse</code>, vu dans la leçon {{nr:strings}}, retourne une chaîne. Ce test ignore en plus les majuscules, les espaces et la ponctuation : <code>delete(\"^a-z\")</code> supprime tout ce qui n'est <em>pas</em> une lettre minuscule. D'après vous, lesquelles des trois lignes donneront <code>true</code> ?</p>"
+            "html": "<h2>Casse-têtes classiques</h2><p>Certains petits problèmes sont connus des programmeurs du monde entier. Le premier : le <strong>palindrome</strong>, qui se lit de la même façon dans les deux sens. Le test ci-dessous ignore les majuscules, les espaces et la ponctuation. D'après vous, lesquelles des trois lignes donneront <code>true</code> ?</p>"
           },
           {
             "t": "c",
@@ -16957,7 +16957,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La première et la dernière. Sans espaces, majuscules ni point d'interrogation, la phrase devient « wasitacaroracatisaw », identique dans les deux sens. Deux mots sont des <strong>anagrammes</strong> quand ils sont faits des mêmes lettres, comme « listen » et « silent » en anglais. Triez les lettres des deux mots, comme dans la leçon {{nr:sortieren}}, puis comparez :</p>"
+            "html": "<p>La première et la dernière. <code>delete(\"^a-z\")</code> supprime tout ce qui n'est <em>pas</em> une lettre minuscule : la phrase se réduit à « wasitacaroracatisaw ». <code>reverse</code> la retourne, et elle reste identique dans les deux sens. Deux mots sont des <strong>anagrammes</strong> quand ils sont faits des mêmes lettres, comme « listen » et « silent » en anglais. Triez les lettres des deux mots, comme dans la leçon {{nr:sortieren}}, puis comparez :</p>"
           },
           {
             "t": "c",
@@ -16989,7 +16989,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Rassemblez d'abord les diviseurs : les nombres de 1 jusqu'à <code>n</code> exclu (<code>1...n</code>, trois points) qui divisent <code>n</code> sans reste, avec <code>select</code> et <code>n % d == 0</code>. Puis comparez leur <code>sum</code> avec <code>n</code>."
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events > 50 }.(0, nil)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>, à l'intérieur <code>(1...n).select { |d| n % d == 0 }.sum == n</code>, puis <code>end</code>.",
             "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
             "feedback": [
@@ -17002,7 +17002,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>perfect?</code> répond oui pour tous les nombres. La méthode renvoie les diviseurs ou leur somme, et Ruby considère tout nombre et toute liste comme vrais. Terminez-la par une comparaison : la somme <code>== n</code>."
               },
               {
-                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events <= 50 }.(0, nil)",
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
                 "say": "<code>perfect?</code> connaît les réponses, mais ne les calcule pas. Faites-lui additionner les diviseurs de <code>n</code> : elle pourra alors juger n'importe quel nombre, même au-delà de 500."
               }
             ]
@@ -17030,7 +17030,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Rompicapi classici</h2><p>Alcuni piccoli problemi li conoscono i programmatori di tutto il mondo. Il primo è il <strong>palindromo</strong>, che si legge uguale anche al contrario. <code>reverse</code>, dalla lezione {{nr:strings}}, gira una stringa al contrario. Questo test ignora anche maiuscole, spazi e punteggiatura: <code>delete(\"^a-z\")</code> cancella tutto ciò che <em>non</em> è una lettera minuscola. Quali delle tre righe pensi che diano <code>true</code>?</p>"
+            "html": "<h2>Rompicapi classici</h2><p>Alcuni piccoli problemi li conoscono i programmatori di tutto il mondo. Il primo è il <strong>palindromo</strong>, che si legge uguale anche al contrario. Il test qui sotto ignora maiuscole, spazi e punteggiatura. Quali delle tre righe pensi che diano <code>true</code>?</p>"
           },
           {
             "t": "c",
@@ -17038,7 +17038,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La prima e l'ultima. Senza spazi, maiuscole e punto di domanda, la frase diventa “wasitacaroracatisaw”, uguale nei due sensi. Due parole sono <strong>anagrammi</strong> quando sono fatte delle stesse lettere, come le inglesi “listen” e “silent”. Ordina le lettere di tutte e due, come nella lezione {{nr:sortieren}}, e confrontale:</p>"
+            "html": "<p>La prima e l'ultima. <code>delete(\"^a-z\")</code> cancella tutto ciò che <em>non</em> è una lettera minuscola: la frase si riduce a “wasitacaroracatisaw”. <code>reverse</code> la gira al contrario, e resta uguale nei due sensi. Due parole sono <strong>anagrammi</strong> quando sono fatte delle stesse lettere, come le inglesi “listen” e “silent”. Ordina le lettere di tutte e due, come nella lezione {{nr:sortieren}}, e confrontale:</p>"
           },
           {
             "t": "c",
@@ -17070,7 +17070,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima raccogli i divisori: i numeri da 1 fino a <code>n</code> escluso (<code>1...n</code>, tre punti) che dividono <code>n</code> senza resto, con <code>select</code> e <code>n % d == 0</code>. Poi confronta la loro somma (<code>sum</code>) con <code>n</code>."
             ],
-            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events > 50 }.(0, nil)",
+            "check": "(1..500).select { |n| perfect?(n) } == [6, 28, 496] && perfect?(8128) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events > 300 }.(0, nil)",
             "hint": "<code>def perfect?(n)</code>, dentro <code>(1...n).select { |d| n % d == 0 }.sum == n</code>, poi <code>end</code>.",
             "solution": "def perfect?(n)\n  divisors = (1...n).select { |d| n % d == 0 }\n  divisors.sum == n\nend\n\n(1..500).select { |n| perfect?(n) }",
             "feedback": [
@@ -17083,7 +17083,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>perfect?</code> dice sì a ogni numero. Il metodo restituisce i divisori o la loro somma, e Ruby considera vero ogni numero e ogni lista. Fallo finire con un confronto: la somma <code>== n</code>."
               },
               {
-                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { perfect?(1000) }; events <= 50 }.(0, nil)",
+                "if": "perfect?(28) && !perfect?(12) && ->(events, tp) { tp = TracePoint.new(:line, :b_call, :c_call) { events += 1 }; tp.enable { (997..1006).each { |n| perfect?(n) } }; events <= 300 }.(0, nil)",
                 "say": "<code>perfect?</code> conosce le risposte, ma non le calcola. Fagli sommare i divisori di <code>n</code>: così potrà giudicare qualsiasi numero, anche oltre 500."
               }
             ]
@@ -17186,7 +17186,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Wie <code>quadrate</code> oben, nur mit zwei Variablen: <code>summe</code> und <code>reihe</code>. In jeder Runde von <code>loop</code> zählst du die Reihe zur Summe, gibst die Summe mit <code>y &lt;&lt;</code> heraus und zählst die Reihe eins hoch."
             ],
-            "check": "dreieckszahlen.is_a?(Enumerator) && dreieckszahlen.first(6) == [1, 3, 6, 10, 15, 21] && dreieckszahlen.first(100).last == 5050 && dreieckszahlen.take_while { |d| d < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\")",
+            "check": "dreieckszahlen.is_a?(Enumerator) && dreieckszahlen.first(6) == [1, 3, 6, 10, 15, 21] && dreieckszahlen.first(100).last == 5050 && dreieckszahlen.take_while { |d| d < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>summe = 0</code> und <code>reihe = 1</code>, dann <code>loop do</code> mit <code>summe += reihe</code>, <code>y &lt;&lt; summe</code> und <code>reihe += 1</code>, dann zweimal <code>end</code>.",
             "solution": "dreieckszahlen = Enumerator.new do |y|\n  summe = 0\n  reihe = 1\n  loop do\n    summe += reihe\n    y << summe\n    reihe += 1\n  end\nend\n\ndreieckszahlen.first(6)",
             "feedback": [
@@ -17203,7 +17203,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>dreieckszahlen</code> ergibt 1, 2, 3, 4 …, jedes Mal eins mehr. Gib die Summe heraus, nicht die Reihe, und lass die Reihe in jeder Runde um eins wachsen."
               },
               {
-                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\") && (dreieckszahlen.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (dreieckszahlen.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
                 "say": "Die Werte stimmen, aber die Aufgabe übt <code>Enumerator.new</code>: Bau <code>dreieckszahlen</code> damit und gib jede Summe mit <code>y &lt;&lt;</code> heraus."
               }
             ]
@@ -17303,7 +17303,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Like <code>squares</code> above, only with two variables: <code>total</code> and <code>row</code>. In every round of the <code>loop</code> you add the row to the total, hand out the total with <code>y &lt;&lt;</code> and count the row up by one."
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code> and <code>row = 1</code>, then <code>loop do</code> with <code>total += row</code>, <code>y &lt;&lt; total</code> and <code>row += 1</code>, then <code>end</code> twice.",
             "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
             "feedback": [
@@ -17320,7 +17320,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>triangles</code> gives 1, 2, 3, 4 …, one more each time. Hand out the total, not the row, and let the row grow by one every round."
               },
               {
-                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
                 "say": "The values are right, but the task practises <code>Enumerator.new</code>: build <code>triangles</code> with it and hand out each total with <code>y &lt;&lt;</code>."
               }
             ]
@@ -17420,7 +17420,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上の<code>squares</code>と同じで、変数を2つ使うんだ。<code>total</code>と<code>row</code>だよ。<code>loop</code>の1回ごとに、段の長さを合計にたして、<code>y &lt;&lt;</code>で合計を差し出して、段を1つ増やそう。"
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code>と<code>row = 1</code>、それから<code>loop do</code>の中に<code>total += row</code>、<code>y &lt;&lt; total</code>、<code>row += 1</code>。最後に<code>end</code>を2つだよ。",
             "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
             "feedback": [
@@ -17437,7 +17437,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>triangles</code>が1、2、3、4……と1つずつしか増えてないね。段じゃなくて合計を差し出して、段は毎回1つ増やそう。"
               },
               {
-                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
                 "say": "値は合ってるけど、この課題は<code>Enumerator.new</code>の練習だよ。それで<code>triangles</code>を作って、合計を<code>y &lt;&lt;</code>で差し出そう。"
               }
             ]
@@ -17537,7 +17537,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Comme <code>squares</code> plus haut, mais avec deux variables : <code>total</code> et <code>row</code>. À chaque tour du <code>loop</code>, ajoutez la rangée au total, livrez le total avec <code>y &lt;&lt;</code> et augmentez la rangée de un."
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code> et <code>row = 1</code>, puis <code>loop do</code> avec <code>total += row</code>, <code>y &lt;&lt; total</code> et <code>row += 1</code>, puis deux fois <code>end</code>.",
             "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
             "feedback": [
@@ -17554,7 +17554,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>triangles</code> donne 1, 2, 3, 4…, un de plus à chaque fois. Livrez le total, pas la rangée, et faites grandir la rangée de un à chaque tour."
               },
               {
-                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
                 "say": "Les valeurs sont justes, mais l’exercice porte sur <code>Enumerator.new</code> : construisez <code>triangles</code> avec lui et livrez chaque total avec <code>y &lt;&lt;</code>."
               }
             ]
@@ -17654,7 +17654,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Come <code>squares</code> qui sopra, solo con due variabili: <code>total</code> e <code>row</code>. A ogni giro del <code>loop</code> aggiungi la fila al totale, consegni il totale con <code>y &lt;&lt;</code> e aumenti la fila di uno."
             ],
-            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\")",
+            "check": "triangles.is_a?(Enumerator) && triangles.first(6) == [1, 3, 6, 10, 15, 21] && triangles.first(100).last == 5050 && triangles.take_while { |t| t < 50 } == [1, 3, 6, 10, 15, 21, 28, 36, 45] && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\")",
             "hint": "<code>total = 0</code> e <code>row = 1</code>, poi <code>loop do</code> con <code>total += row</code>, <code>y &lt;&lt; total</code> e <code>row += 1</code>, poi due volte <code>end</code>.",
             "solution": "triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n    row += 1\n  end\nend\n\ntriangles.first(6)",
             "feedback": [
@@ -17671,7 +17671,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "<code>triangles</code> dà 1, 2, 3, 4…, uno in più ogni volta. Consegna il totale, non la fila, e fai crescere la fila di uno a ogni giro."
               },
               {
-                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
+                "if": "!code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.include?(\"Enumerator.new\") && (triangles.first(6) rescue nil) == [1, 3, 6, 10, 15, 21]",
                 "say": "I valori sono giusti, ma l'esercizio allena <code>Enumerator.new</code>: costruisci <code>triangles</code> con quello e consegna ogni totale con <code>y &lt;&lt;</code>."
               }
             ]
@@ -17734,7 +17734,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Im <code>else</code>-Zweig steht viermal ein Aufruf von <code>koch</code> mit einem Drittel der <code>laenge</code> und <code>tiefe - 1</code>; zwischen je zwei Aufrufen kommt eine Drehung mit <code>left</code> oder <code>right</code>, wie in der Aufgabe beschrieben."
             ],
-            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) }",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Vier Aufrufe, drei Drehungen: <code>koch(laenge / 3.0, tiefe - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
             "solution": "def koch(laenge, tiefe)\n  if tiefe == 0\n    forward laenge\n  else\n    koch(laenge / 3.0, tiefe - 1)\n    left 60\n    koch(laenge / 3.0, tiefe - 1)\n    right 120\n    koch(laenge / 3.0, tiefe - 1)\n    left 60\n    koch(laenge / 3.0, tiefe - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
             "feedback": [
@@ -17807,7 +17807,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "In the <code>else</code> branch, call <code>koch</code> four times with a third of <code>length</code> and <code>depth - 1</code>; between each pair of calls, put one turn with <code>left</code> or <code>right</code> as the task describes."
             ],
-            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) }",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Four calls, three turns: <code>koch(length / 3.0, depth - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
             "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
             "feedback": [
@@ -17880,7 +17880,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>else</code>の中で、<code>length</code>を3分の1に、<code>depth - 1</code>にして<code>koch</code>を4回呼んでみて。呼び出しのあいだには、課題にある<code>left</code>か<code>right</code>の回転を1つずつ入れるんだよ。"
             ],
-            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) }",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "呼び出し4回に、回転3回だよ：<code>koch(length / 3.0, depth - 1)</code>、<code>left 60</code>、<code>koch(…)</code>、<code>right 120</code>、<code>koch(…)</code>、<code>left 60</code>、<code>koch(…)</code>！",
             "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
             "feedback": [
@@ -17953,7 +17953,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Dans la branche <code>else</code>, appelez <code>koch</code> quatre fois avec un tiers de <code>length</code> et <code>depth - 1</code> ; entre deux appels, placez un virage avec <code>left</code> ou <code>right</code>, comme le décrit l'exercice."
             ],
-            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) }",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Quatre appels, trois virages : <code>koch(length / 3.0, depth - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
             "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
             "feedback": [
@@ -18026,7 +18026,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Nel ramo <code>else</code> chiama <code>koch</code> quattro volte con un terzo di <code>length</code> e <code>depth - 1</code>; tra una chiamata e l'altra metti una svolta con <code>left</code> o <code>right</code>, come descritto nell'esercizio."
             ],
-            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) }",
+            "check": "Turtle.from(images).last.then { |t| !t.nil? && t.closed? && [48, 192, 768].include?(t.edges.size) && t.edges.map { |e| e.length.round(1) }.uniq.size == 1 && ->(n) { [1.6 - 0.6 * (4.0 / 9)**n, 0.4 + 0.6 * (4.0 / 9)**n].any? { |r| (t.area / (Math.sqrt(3) / 4 * (t.edges.first.length * 3**n)**2) - r).abs < 0.001 } }.(Math.log(t.edges.size / 3, 4).round) && ->(n, k, tc) { k = ->(dd, a) { dd == 0 ? [] : k.(dd - 1, a) + [a] + k.(dd - 1, a) + [-2 * a] + k.(dd - 1, a) + [a] + k.(dd - 1, a) }; [60, -60].product([120, -120]).any? { |a, c| tc == (k.(n, a) + [c]) * 3 } }.(Math.log(t.edges.size / 3, 4).round, nil, t.corners.map(&:round)) }",
             "hint": "Quattro chiamate, tre svolte: <code>koch(length / 3.0, depth - 1)</code>, <code>left 60</code>, <code>koch(…)</code>, <code>right 120</code>, <code>koch(…)</code>, <code>left 60</code>, <code>koch(…)</code>.",
             "solution": "def koch(length, depth)\n  if depth == 0\n    forward length\n  else\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n    right 120\n    koch(length / 3.0, depth - 1)\n    left 60\n    koch(length / 3.0, depth - 1)\n  end\nend\n\nturtle do\n  3.times do\n    koch(270, 3)\n    right 120\n  end\nend",
             "feedback": [
@@ -18142,12 +18142,12 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fang mit einer leeren <code>hand</code> an und geh <code>liste</code> mit <code>each</code> durch. Für jede Karte findet <code>index</code> mit einem Block die erste grössere Karte in der Hand, wie in der Demo mit <code>[2, 5, 8]</code>. Gibt es keine, liefert <code>index</code> <code>nil</code>, und die Karte kommt ans Ende, an Stelle <code>hand.size</code>."
             ],
-            "check": "einsortieren([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && einsortieren([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && einsortieren([]) == [] && einsortieren([7]) == [7] && einsortieren(%w[Speck Ei Toast]) == %w[Ei Speck Toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| einsortieren(l.dup) == l.sort } && !code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+            "check": "einsortieren([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && einsortieren([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && einsortieren([]) == [] && einsortieren([7]) == [7] && einsortieren(%w[Speck Ei Toast]) == %w[Ei Speck Toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| einsortieren(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>stelle = hand.index { |k| k &gt; karte } || hand.size</code>, dann <code>hand.insert(stelle, karte)</code> – beides im <code>each</code> über <code>liste</code>. Am Ende gibt die Methode <code>hand</code> zurück.",
             "solution": "def einsortieren(liste)\n  hand = []\n  liste.each do |karte|\n    stelle = hand.index { |k| k > karte } || hand.size\n    hand.insert(stelle, karte)\n  end\n  hand\nend\n\neinsortieren([5, 2, 8, 1, 9, 3])",
             "feedback": [
               {
-                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
                 "say": "<code>sort</code>, <code>min</code> und <code>max</code> nehmen dir das Sortieren ab. Hier sortiert deine Hand: <code>index</code> findet die Stelle, <code>insert</code> steckt die Karte hinein."
               },
               {
@@ -18259,12 +18259,12 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Start with an empty <code>hand</code> and walk through <code>list</code> with <code>each</code>. For each card, <code>index</code> with a block finds the first bigger card in the hand, as in the demo with <code>[2, 5, 8]</code>. If there is none, <code>index</code> gives <code>nil</code> and the card goes at the end, at <code>hand.size</code>."
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>, then <code>hand.insert(place, card)</code> – both inside the <code>each</code> over <code>list</code>. At the end the method returns <code>hand</code>.",
             "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
             "feedback": [
               {
-                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
                 "say": "<code>sort</code>, <code>min</code> and <code>max</code> do the sorting for you. Here your hand does it: <code>index</code> finds the place, <code>insert</code> slips the card in."
               },
               {
@@ -18376,12 +18376,12 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "空の<code>hand</code>から始めて、<code>list</code>を<code>each</code>でたどろう。カードごとに、ブロックつきの<code>index</code>で手札の中の最初の大きいカードを探すんだ。<code>[2, 5, 8]</code>の例と同じだよ。見つからないと<code>index</code>は<code>nil</code>を返すから、そのカードはいちばん後ろ、<code>hand.size</code>の位置に入れよう。"
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>、それから<code>hand.insert(place, card)</code>。どちらも<code>list</code>の<code>each</code>の中だよ。最後にメソッドは<code>hand</code>を返すんだ。",
             "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
             "feedback": [
               {
-                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
                 "say": "<code>sort</code>や<code>min</code>、<code>max</code>を使うと、並べかえをまかせてしまうことになるよ。ここでは手で並べよう：<code>index</code>で場所を探して、<code>insert</code>でカードを差しこむんだ。"
               },
               {
@@ -18493,12 +18493,12 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Commencez avec une <code>hand</code> vide et parcourez <code>list</code> avec <code>each</code>. Pour chaque carte, <code>index</code> avec un bloc trouve la première carte plus grande dans la main, comme dans l'exemple avec <code>[2, 5, 8]</code>. S'il n'y en a pas, <code>index</code> donne <code>nil</code> et la carte va à la fin, à la position <code>hand.size</code>."
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>, puis <code>hand.insert(place, card)</code> – les deux dans le <code>each</code> sur <code>list</code>. À la fin, la méthode renvoie <code>hand</code>.",
             "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
             "feedback": [
               {
-                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
                 "say": "<code>sort</code>, <code>min</code> et <code>max</code> trient à votre place. Ici, c'est votre main qui trie : <code>index</code> trouve la place, <code>insert</code> y glisse la carte."
               },
               {
@@ -18610,12 +18610,12 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Parti con una <code>hand</code> vuota e percorri <code>list</code> con <code>each</code>. Per ogni carta, <code>index</code> con un blocco trova la prima carta più grande nella mano, come nell'esempio con <code>[2, 5, 8]</code>. Se non c'è, <code>index</code> dà <code>nil</code> e la carta va in fondo, alla posizione <code>hand.size</code>."
             ],
-            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+            "check": "insertion_sort([5, 2, 8, 1, 9, 3]) == [1, 2, 3, 5, 8, 9] && insertion_sort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3] && insertion_sort([]) == [] && insertion_sort([7]) == [7] && insertion_sort(%w[toast bacon egg]) == %w[bacon egg toast] && [[9, 8, 7, 6, 5, 4], (1..12).to_a, [4, 4, 4, 1], [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]].all? { |l| insertion_sort(l.dup) == l.sort } && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
             "hint": "<code>place = hand.index { |c| c &gt; card } || hand.size</code>, poi <code>hand.insert(place, card)</code>, tutti e due dentro l'<code>each</code> su <code>list</code>. Alla fine il metodo restituisce <code>hand</code>.",
             "solution": "def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend\n\ninsertion_sort([5, 2, 8, 1, 9, 3])",
             "feedback": [
               {
-                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/(\\.|&:)(sort|min|max)/)",
+                "if": "code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { |m| m.start_with?(\"#\") ? \"\" : m }.match?(/(\\.|&:)(sort|min|max)/)",
                 "say": "<code>sort</code>, <code>min</code> e <code>max</code> ordinano al posto tuo. Qui ordina la tua mano: <code>index</code> trova il posto, <code>insert</code> ci infila la carta."
               },
               {

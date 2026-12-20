@@ -754,6 +754,7 @@ WRONG = {
   # (a method a solution defined before would stay, so each answer defines both)
   "knobeln" => [%(def perfect?(n)\n  [6, 28, 496, 8128].include?(n)\nend\n\ndef vollkommen?(n)\n  [6, 28, 496, 8128].include?(n)\nend),
                 %(def perfect?(n) = n == 6 || n == 28 || n == 496 || n == 8128\ndef vollkommen?(n) = perfect?(n)),
+                %(def perfect?(n)\n  case n\n  when 6, 28, 496, 8128 then true\n  else false\n  end\nend\ndef vollkommen?(n) = perfect?(n)),
                 %(def vollkommen?(n)\n  [6, 28, 496, 8128].any? { |z| z == n }   # (1...n).select { |t| n % t == 0 }.sum == n\nend\ndef perfect?(n) = vollkommen?(n))],
   # enumeratoren: the six numbers handed out and nothing after them
   "enumeratoren" => [%(triangles = Enumerator.new { |y| [1, 3, 6, 10, 15, 21].each { |t| y << t } }\ntriangles.first(6)),
@@ -899,6 +900,7 @@ ENUM_FEEDBACK = [
   [%(triangles = Enumerator.new do |y|\n  total = 0\n  row = 1\n  loop do\n    total += row\n    y << total\n  end\nend\n\ntriangles.first(6)), 2],
   [%(triangles = (1..).lazy.map { |n| n * (n + 1) / 2 }\n\ntriangles.first(6)), 3],
   [%(triangles = [1, 3, 6, 10, 15, 21]\ntriangles.first(6)), 3],
+  [%(triangles = Enumerator.produce(1) { |t| t + ((Math.sqrt(8 * t + 1) - 1) / 2).round + 1 }   # "Enumerator.new" isn't needed\ntriangles.first(6)), 3],
   [%(# with Enumerator.new\ntriangles = Enumerator.produce(1) { |t| t + ((Math.sqrt(8 * t + 1) - 1) / 2).round + 1 }\ntriangles.first(6)), 3]
 ].freeze
 ENUM_FEEDBACK_DE = ENUM_FEEDBACK.map do |c, k|
@@ -919,7 +921,10 @@ TURTLE_FEEDBACK = [
   [KOCH_EN.(KOCH_TURNS.("left 60", "left 60", "right 120")), 1],
   [KOCH_EN.(KOCH_TURNS.("left 60", "right 120", "right 60")), 1],
   [KOCH_EN.(KOCH_TURNS.("left 60", "right 60", "left 60")), 2],
-  [KOCH_EN.(KOCH_TURNS.("left 60", "right 120")), 2]
+  [KOCH_EN.(KOCH_TURNS.("left 60", "right 120")), 2],
+  # 48 equal edges, closed, with the anti-snowflake's area - but hexagons
+  # and triangles, not the Koch curve's turns
+  [%(turtle do\n  7.times { 6.times { forward 1; right 60 } }\n  3.times { forward 1; right 120 }\n  3.times { forward 1; left 120 }\nend), 1]
 ].freeze
 TURTLE_FEEDBACK_DE = TURTLE_FEEDBACK.map do |c, k|
   [c.gsub("length", "laenge").gsub("depth", "tiefe"), k]
@@ -931,6 +936,7 @@ INSERTION_CALL = "\n\ninsertion_sort([5, 2, 8, 1, 9, 3])"
 SORTIER_FEEDBACK = [
   [%(def insertion_sort(list)\n  list.sort\nend) + INSERTION_CALL, 0],
   [%(def insertion_sort(list)\n  [list].map(&:sort).first\nend) + INSERTION_CALL, 0],
+  [%(def insertion_sort(list)\n  puts "# sorting"; list.sort\nend) + INSERTION_CALL, 0],
   [%(def insertion_sort(list)\n  rest = list.dup\n  hand = []\n  hand << rest.delete_at(rest.index(rest.min)) until rest.empty?\n  hand\nend) + INSERTION_CALL, 0],
   [%(def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c < card } || hand.size\n    hand.insert(place, card)\n  end\n  hand\nend) + INSERTION_CALL, 1],
   [%(def insertion_sort(list)\n  hand = []\n  list.each do |card|\n    place = hand.index { |c| c > card } || 0\n    hand.insert(place, card)\n  end\n  hand\nend) + INSERTION_CALL, 2],
@@ -5205,9 +5211,10 @@ show_browser DinerApp, "/bacon")]
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
 MORE_SOLUTIONS = {
-# knobeln: sum with a block, inject, and the divisor test as a helper method
+# knobeln: sum with a block, inject, the divisor test as a helper method, and
+# early exits (a multiple of 20; odd numbers, up to the square root)
 "knobeln" => {
-  "en" => [<<~'R', <<~'R'],
+  "en" => [<<~'R', <<~'R', <<~'R', <<~'R'],
     def perfect?(n)
       (1...n).sum { |d| n % d == 0 ? d : 0 } == n
     end
@@ -5224,18 +5231,65 @@ MORE_SOLUTIONS = {
     end
 
     (1..500).select { |n| perfect?(n) }
-  R
-  "de" => [<<~'R'],
+R
+  def perfect?(n)
+    return false if n % 20 == 0
+    (1...n).select { |d| n % d == 0 }.sum == n
+  end
+
+  (1..500).select { |n| perfect?(n) }
+R
+  def perfect?(n)
+    return false if n.odd?   # every perfect number known so far is even
+    total = 1
+    d = 2
+    while d * d <= n
+      if n % d == 0
+        total += d
+        total += n / d if d * d != n
+      end
+      d += 1
+    end
+    total == n
+  end
+
+  (1..500).select { |n| perfect?(n) }
+R
+"de" => [<<~'R', <<~'R', <<~'R'],
     def vollkommen?(n)
       (1...n).sum { |t| n % t == 0 ? t : 0 } == n
     end
 
     p (1..500).select { |n| vollkommen?(n) }
   R
+    def vollkommen?(n)
+      return false if n % 20 == 0
+      (1...n).select { |t| n % t == 0 }.sum == n
+    end
+
+    (1..500).select { |n| vollkommen?(n) }
+  R
+    def vollkommen?(n)
+      return false if n.odd?   # alle bisher bekannten vollkommenen Zahlen sind gerade
+      summe = 1
+      t = 2
+      while t * t <= n
+        if n % t == 0
+          summe += t
+          summe += n / t if t * t != n
+        end
+        t += 1
+      end
+      summe == n
+    end
+
+    (1..500).select { |n| vollkommen?(n) }
+  R
 },
-# enumeratoren: a counter with the formula, and { } in place of do ... end
+# enumeratoren: a counter with the formula, { } in place of do ... end, and a
+# "#" inside a string on the constructor's line (not a comment)
 "enumeratoren" => {
-  "en" => [<<~'R', <<~'R'],
+  "en" => [<<~'R', <<~'R', <<~'R'],
     triangles = Enumerator.new do |y|
       n = 0
       loop do
@@ -5248,7 +5302,16 @@ MORE_SOLUTIONS = {
     triangles = Enumerator.new { |y| total = 0; (1..).each { |row| y << (total += row) } }
     triangles.first(6)
   R
-  "de" => [<<~'R'],
+    puts "# triangles"; triangles = Enumerator.new do |y|
+      n = 0
+      loop do
+        n += 1
+        y << n * (n + 1) / 2
+      end
+    end
+    triangles.first(6)
+  R
+  "de" => [<<~'R', <<~'R'],
     dreieckszahlen = Enumerator.new do |y|
       n = 0
       loop do
@@ -5257,6 +5320,15 @@ MORE_SOLUTIONS = {
       end
     end
     p dreieckszahlen.first(6)
+  R
+    puts "# Dreieckszahlen"; dreieckszahlen = Enumerator.new do |y|
+      n = 0
+      loop do
+        n += 1
+        y << n * (n + 1) / 2
+      end
+    end
+    dreieckszahlen.first(6)
   R
 },
   # turtle: integer thirds, the turns from a list, a guard clause, depth 4
@@ -5375,7 +5447,19 @@ MORE_SOLUTIONS = {
   # while loop under a comment that names sort and min (comments don't count),
   # and bsearch_index
   "sortierverfahren" => {
-    "en" => [<<~'R', <<~'R', <<~'R', <<~'R'],
+    "en" => [<<~'R', <<~'R', <<~'R', <<~'R', <<~'R'],
+      # insertion by hand - don't call .sort, it's the lesson's point
+      def insertion_sort(list)
+        hand = []
+        list.each do |card|
+          place = hand.index { |c| c > card } || hand.size
+          hand.insert(place, card)
+        end
+        hand
+      end
+
+      p insertion_sort([5, 2, 8, 1, 9, 3])
+    R
       def insertion_sort(list)
         list.each_with_object([]) do |card, hand|
           place = hand.find_index { |c| c > card }
@@ -5508,6 +5592,7 @@ MORE_SOLUTIONS = {
   "backtracking" => {
     "en" => [<<~'R', <<~'R', <<~'R'],
       def fill_basket(packets, target)
+        return [] if target.zero?
         (1..packets.size).each do |n|
           packets.combination(n) { |pick| return pick if pick.sum == target }
         end
@@ -5545,6 +5630,7 @@ MORE_SOLUTIONS = {
     R
     "de" => [<<~'R'],
       def korb_fuellen(pakete, ziel)
+        return [] if ziel.zero?
         (1..pakete.size).each do |n|
           pakete.combination(n) { |wahl| return wahl if wahl.sum == ziel }
         end
