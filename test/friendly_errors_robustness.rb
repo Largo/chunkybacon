@@ -25,6 +25,11 @@ errors = FriendlyErrors::CORPUS.filter_map do |item|
     eval(item[:setup], bind, "setup.rb") if item[:setup]
     if item[:live]
       AutoRun.with_time_limit(["chunky.rb"], 0.2) { eval(item[:code], bind, "chunky.rb") }
+    elsif item[:run]
+      # as ▶ runs it (friendly_errors_harness.rb)
+      raise AutoRun::SilentLoop if AutoRun.silent_loop?(item[:code], bind.local_variables)
+
+      AutoRun.with_time_limit(["chunky.rb"], 0.2, error: AutoRun::TooLong) { eval(item[:code], bind, "chunky.rb") }
     else
       eval(item[:code], bind, "chunky.rb")
     end

@@ -478,7 +478,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "Das Programm schrieb nach stderr:",
       "hintAsk": "Brauchst du mehr? Der 💡-Knopf an der Zelle hat den nächsten Tipp.",
       "starterComment": "In der Zelle steht noch nichts von dir. Schreib deine Zeile unter die Zeile mit dem #, dann ▶ Ausführen.",
-      "starterSame": "Die Zelle ist noch so, wie sie war. Ändere den Code so, wie es die Aufgabe verlangt, dann ▶ Ausführen."
+      "starterSame": "Die Zelle ist noch so, wie sie war. Ändere den Code so, wie es die Aufgabe verlangt, dann ▶ Ausführen.",
+      "runTooLong": "Nach %d Sekunden angehalten – hört eine Schleife nie auf?",
+      "runSilentLoop": "Nicht ausgeführt: Hörte diese Schleife nie auf, könnte nichts sie anhalten, und die Seite würde hängen. Schreib ihren Inhalt in eine eigene Zeile – dann führt ▶ sie aus und hält sie notfalls an.",
+      "checkTooLong": "Die Prüfung hat deinen Code nach %d Sekunden angehalten – hört eine Schleife darin nie auf?"
     },
     "en": {
       "title": "Let's Ruby",
@@ -945,7 +948,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "The program wrote to stderr:",
       "hintAsk": "Need more? The 💡 button on the cell has the next hint.",
       "starterComment": "The cell has nothing of yours yet. Write your line under the line that starts with #, then ▶ Run.",
-      "starterSame": "The cell is still as it was. Change the code the way the task asks, then ▶ Run."
+      "starterSame": "The cell is still as it was. Change the code the way the task asks, then ▶ Run.",
+      "runTooLong": "Stopped after %d seconds – does a loop never end?",
+      "runSilentLoop": "Not run: if this loop never ended, nothing could stop it and the page would freeze. Put its body on a line of its own – then ▶ runs it and stops it if need be.",
+      "checkTooLong": "The check stopped your code after %d seconds – does a loop in it never end?"
     },
     "ja": {
       "title": "Let's Ruby",
@@ -1412,7 +1418,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "プログラムがstderrに書いたもの：",
       "hintAsk": "もっと知りたいときは、セルの💡ボタンに次のヒントがあるよ。",
       "starterComment": "セルにはまだ何も書かれていないよ。# で始まる行の下にコードを書いて、▶ 実行を押してね。",
-      "starterSame": "セルはまだ最初のままだよ。課題に合わせてコードを書きかえてから、▶ 実行を押してね。"
+      "starterSame": "セルはまだ最初のままだよ。課題に合わせてコードを書きかえてから、▶ 実行を押してね。",
+      "runTooLong": "%d秒たっても終わらないので止めました。終わらないループはありませんか?",
+      "runSilentLoop": "実行しませんでした。このループが終わらないと止める方法がなく、ページが固まってしまいます。ループの中身を別の行に書けば、▶ で実行でき、必要なら止められます。",
+      "checkTooLong": "チェック中にコードが%d秒たっても終わらなかったので止めました。終わらないループはありませんか?"
     },
     "fr": {
       "title": "Let's Ruby",
@@ -1879,7 +1888,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "Le programme a écrit sur stderr :",
       "hintAsk": "Besoin d'aide ? Le bouton 💡 de la cellule donne l'indice suivant.",
       "starterComment": "La cellule ne contient encore rien de vous. Écrivez votre ligne sous celle qui commence par #, puis ▶ Exécuter.",
-      "starterSame": "La cellule est encore telle quelle. Modifiez le code comme le demande l'exercice, puis ▶ Exécuter."
+      "starterSame": "La cellule est encore telle quelle. Modifiez le code comme le demande l'exercice, puis ▶ Exécuter.",
+      "runTooLong": "Arrêté au bout de %d secondes – une boucle ne s'arrête-t-elle jamais ?",
+      "runSilentLoop": "Non exécuté : si cette boucle ne s'arrêtait jamais, rien ne pourrait l'interrompre et la page se figerait. Mettez son contenu sur une ligne à part – ▶ l'exécutera alors et l'arrêtera si besoin.",
+      "checkTooLong": "La vérification a arrêté votre code au bout de %d secondes – une boucle ne s'y arrête-t-elle jamais ?"
     },
     "it": {
       "title": "Let's Ruby",
@@ -2346,7 +2358,10 @@ window.LESSONS_JSON = JSON.stringify({
       "fluxStderr": "Il programma ha scritto su stderr:",
       "hintAsk": "Ti serve altro? Il pulsante 💡 della cella ha il prossimo suggerimento.",
       "starterComment": "Nella cella non c'è ancora niente di tuo. Scrivi la tua riga sotto quella che inizia con #, poi ▶ Esegui.",
-      "starterSame": "La cella è ancora com'era. Modifica il codice come chiede l'esercizio, poi ▶ Esegui."
+      "starterSame": "La cella è ancora com'era. Modifica il codice come chiede l'esercizio, poi ▶ Esegui.",
+      "runTooLong": "Interrotto dopo %d secondi – c'è un ciclo che non finisce mai?",
+      "runSilentLoop": "Non eseguito: se questo ciclo non finisse mai, niente potrebbe fermarlo e la pagina si bloccherebbe. Metti il suo contenuto su una riga a sé: allora ▶ lo esegue e, se serve, lo ferma.",
+      "checkTooLong": "Il controllo ha interrotto il tuo codice dopo %d secondi – c'è un ciclo che non finisce mai?"
     }
   },
   "lessons": [

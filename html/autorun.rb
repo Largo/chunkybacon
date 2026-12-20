@@ -15,9 +15,20 @@
 #   later run), and installing a cached gem or loading a library (require)
 #   does not count towards the LIMIT
 #
-# A run with the Run button is the real thing and none of this applies.
+# A run with the Run button is the real thing and none of this applies -
+# except a far longer time limit (with_run_limit, RUN_LIMIT seconds, raising
+# TooLong): the page runs Ruby on its only thread, so a loop that never ends
+# would freeze it for good. That limit watches only the learner's own
+# compiled code (a TracePoint per piece of it, enable(target:)), so a gem or
+# the page's code runs at full speed and the learner's at about a quarter
+# of it; a loop whose round makes no line event (`i += 1 while i < 9`)
+# switches on the slower watch of every call. A loop that makes no event at
+# all (silent_loop?) could not be stopped, so ▶ does not start one
+# (SilentLoop).
 module AutoRun
   LIMIT = 1.0
+  # seconds of the learner's own code a ▶ run, or an exercise's check, may take
+  RUN_LIMIT = 10
 
   # Exceptions, not StandardErrors: a `rescue => e` in the learner's code
   # must not swallow them.
@@ -26,6 +37,10 @@ module AutoRun
   # the cells above, rehearsed first (main.rb's run_earlier), took up the
   # second: ▶ runs them
   class NeedsEarlier < NeedsRun; end
+  # a ▶ run (or a check) that ran longer than RUN_LIMIT
+  class TooLong < Stopped; end
+  # code with a loop that ▶ could not stop, not started
+  class SilentLoop < Stopped; end
 
   # "while x < 3\nend", "until done; end", "while true do end",
   # "while x\n  # wait\nend"
@@ -51,10 +66,97 @@ module AutoRun
       false
     end
 
-    # Runs the block, raising Stopped once the learner's own code (lines in
-    # +paths+) has run longer than +seconds+.
-    def with_time_limit(paths, seconds = LIMIT)
+    # Instructions that make a TracePoint event (:c_call, :b_call): a call
+    # of any kind - `i < 10` and `i += 1` are calls too (opt_lt, opt_plus)
+    CALLS = /\A(?:send|opt_|invoke|yield|sendforward|objtostring)/
+    LOOP_JUMPS = %i[jump branchif branchunless branchnil].freeze
+
+    # true when the code has a loop the time limit could never stop: one
+    # whose round makes no event - no line of its own and no call
+    # (`while true do x = 1 end`, `x = 1 while true`, an empty `until`).
+    # The compiled code tells: a jump back to an earlier label with neither
+    # a line event nor a call in between. Such a loop may also end (`while f
+    # do f = false end`); written over several lines, it runs.
+    def silent_loop?(code, locals = [])
+      iseq = RubyVM::InstructionSequence.compile(locals.map { |name| "#{name} = nil\n" }.join + code)
+      loop_kind(iseq.to_a) == :silent
+    rescue SyntaxError, ArgumentError, NotImplementedError
+      false   # eval says what is wrong with it
+    end
+
+    # Runs the block, raising TooLong once the learner's own code (compiled
+    # from one of +paths+) has run longer than +seconds+: ▶ and an
+    # exercise's check (main.rb's run_limited). Code compiled before (a
+    # method from a cell above) is watched too.
+    def with_run_limit(paths, seconds = RUN_LIMIT)
       @deadline = clock + seconds
+      @late = false
+      @limited = true
+      events = 0
+      tick = lambda do |_tp|
+        events += 1
+        @late = clock > @deadline if (events & 127).zero?
+        raise TooLong if @late
+      end
+      hooks = []
+      # a loop that makes no line event: from now on every call is watched
+      # (the slower way of with_time_limit)
+      every_call = lambda do |*|
+        next if @trace
+
+        @trace = TracePoint.new(:line, :b_call, :c_call) do |tp|
+          events += 1
+          @late = clock > @deadline if (events & 127).zero?
+          raise TooLong if @late && own?(tp.path, paths)
+        end
+        @trace.enable
+      end
+      watch = lambda do |iseq, events_of, &hook_block|
+        hook = TracePoint.new(*events_of, &hook_block)
+        hook.enable(target: iseq)
+        hooks << hook
+      rescue ArgumentError, RuntimeError
+        nil   # a piece with nothing to watch
+      end
+      # code from earlier runs: its lines are watched; one with
+      # such a loop switches every_call on once it runs at all
+      learned.each do |iseq, calls|
+        watch.(iseq, %i[line], &tick)
+        watch.(iseq, %i[call b_call line], &every_call) if calls
+      end
+      compiled = TracePoint.new(:script_compiled) do |tp|
+        iseq = tp.instruction_sequence
+        next unless iseq && own?(iseq.path, paths)
+
+        calls = loop_kind(iseq.to_a) == :calls
+        learn(iseq, calls)
+        watch.(iseq, %i[line], &tick)
+        every_call.() if calls
+      end
+      compiled.enable { yield }
+    ensure
+      hooks&.each(&:disable)
+      @trace&.disable
+      @trace = nil
+      @limited = false
+    end
+
+    # the learner's code compiled so far (its methods stay after the lesson's
+    # binding is replaced): the newest MAX_LEARNED pieces
+    MAX_LEARNED = 300
+
+    def learned = (@learned ||= [])
+
+    def learn(iseq, calls)
+      learned << [iseq, calls]
+      learned.shift while learned.size > MAX_LEARNED
+    end
+
+    # Runs the block, raising +error+ (Stopped) once the learner's own code
+    # (lines in +paths+) has run longer than +seconds+.
+    def with_time_limit(paths, seconds = LIMIT, error: Stopped)
+      @deadline = clock + seconds
+      @limited = true
       events = 0
       @late = false
       # c_call too: a one-line `while true do x += 1 end` makes no line
@@ -65,11 +167,12 @@ module AutoRun
       @trace = TracePoint.new(:line, :b_call, :c_call) do |tp|
         events += 1
         @late = clock > @deadline if (events & 127).zero?
-        raise Stopped if @late && own?(tp.path, paths)
+        raise error if @late && own?(tp.path, paths)
       end
       @trace.enable { yield }
     ensure
       @trace = nil
+      @limited = false
     end
 
     # a line of the learner's own: in one of +paths+, or in code an `eval`
@@ -94,7 +197,7 @@ module AutoRun
         @trace ? @trace.disable { yield } : yield
       ensure
         spent = clock - started
-        @deadline += spent if @trace
+        @deadline += spent if @limited
         @late = false   # the next sample decides against the moved deadline
         @library_time = library_time + spent
         @untraced = false
@@ -118,6 +221,47 @@ module AutoRun
     end
 
     private
+
+    # The loops in one compiled piece of code (InstructionSequence#to_a)
+    # and the blocks and methods inside it: :silent when a round of one makes
+    # no event at all, :calls when one makes no line event but calls, or a
+    # block has no line (only with_time_limit's watch of every call and
+    # block sees those), else nil
+    def loop_kind(data)
+      body = data.last
+      return nil unless body.is_a?(Array)
+
+      # a block with no line of its own (`loop { }`): only :b_call sees it run
+      kind = data[9] == :block && !body.include?(:RUBY_EVENT_LINE) ? :calls : nil
+      labels = {}
+      steps = []
+      body.each do |item|
+        case item
+        when :RUBY_EVENT_LINE then steps << :line
+        when Symbol then labels[item] = steps.size
+        when Array
+          steps << item.first
+          item.each do |arg|
+            next unless nested?(arg)
+
+            inner = loop_kind(arg)
+            return :silent if inner == :silent
+
+            kind ||= inner
+          end
+          next unless LOOP_JUMPS.include?(item.first) && labels.key?(item[1])
+
+          round = steps[labels[item[1]]..]
+          next if round.include?(:line)
+          return :silent unless round.any? { |step| step.to_s.match?(CALLS) }
+
+          kind = :calls
+        end
+      end
+      kind
+    end
+
+    def nested?(arg) = arg.is_a?(Array) && arg.first == "YARVInstructionSequence/SimpleDataFormat"
 
     def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
   end

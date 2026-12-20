@@ -1,7 +1,7 @@
 # Offline harness for the friendly error explanations (html/friendly_errors.rb):
 # runs every beginner mistake of friendly_errors_corpus.rb like a notebook
 # cell - in a fresh binding, as chunky.rb, a live one under the live-run time
-# limit - and checks that the rule it expects explains it (or none, where
+# limit, a +run+ one as ▶ runs it (its time limit, no silent loop) - and checks that the rule it expects explains it (or none, where
 # Ruby's own message is meant to stay). Prints each explanation in every
 # language of FriendlyErrors::LANGS (de en ja fr it), then a table; exits 1 on a MISS.
 #
@@ -50,6 +50,12 @@ def run_cell(item)
     eval(item[:setup], bind, "setup.rb") if item[:setup]
     if item[:live]
       AutoRun.with_time_limit([FILE], 0.2) { eval(item[:code], bind, FILE) }
+    elsif item[:run]
+      # ▶ (main.rb's evaluate and run_limited): a silent loop is not started,
+      # any other runs under the ▶ time limit (shortened here)
+      raise AutoRun::SilentLoop if AutoRun.silent_loop?(item[:code], bind.local_variables)
+
+      AutoRun.with_time_limit([FILE], 0.2, error: AutoRun::TooLong) { eval(item[:code], bind, FILE) }
     else
       eval(item[:code], bind, FILE)
     end

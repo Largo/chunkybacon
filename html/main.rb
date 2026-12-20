@@ -2264,7 +2264,8 @@ class ChunkyApp
     failed = []
     EarlierCells.rehearsing = live
     list.each do |i, code|
-      error = run_quietly(i, code)
+      # a rehearsal is inside the live run's limit; on ▶ each cell has its own
+      error = live ? run_quietly(i, code) : run_limited([EVAL_FILE]) { run_quietly(i, code) }
       ran << i
       if error
         failed << i
@@ -2301,6 +2302,11 @@ class ChunkyApp
     $stdout = StringIO.new
     evaluate(idx, code, EVAL_FILE)
     nil
+  rescue AutoRun::TooLong, AutoRun::SilentLoop => e
+    # ▶: that cell above failed (show_earlier says so); a rehearsal leaves it to ▶
+    raise AutoRun::NeedsEarlier if EarlierCells.rehearsing
+
+    e
   rescue AutoRun::Stopped
     raise AutoRun::NeedsEarlier
   rescue AutoRun::NeedsRun
@@ -2424,14 +2430,14 @@ class ChunkyApp
         # one time limit for the cells above and this one - and for the
         # program a cell hands to spinel(...)/fluxpinel(...), which CRuby
         # runs here first as a file of its own (spinel.rb's oracle)
-        AutoRun.with_time_limit((workshop? ? Workshop.paths : [file]) + ChunkySpinel::ORACLE_FILES) do
+        AutoRun.with_time_limit(own_paths(file)) do
           run_earlier(earlier, live: true) unless earlier.empty?
           evaluate(idx, source, file).tap { start_sketch }
         end
       elsif recorder
-        recorder.run { evaluate(idx, source, file) }.tap { start_sketch }
+        run_limited(own_paths(file)) { recorder.run { evaluate(idx, source, file) } }.tap { start_sketch }
       else
-        evaluate(idx, source, file).tap { start_sketch }
+        run_limited(own_paths(file)) { evaluate(idx, source, file) }.tap { start_sketch }
       end
     rescue Exception => e
       error = e
@@ -2577,7 +2583,7 @@ class ChunkyApp
     show_steps(idx, recorder) if recorder
 
     if error
-      return :stopped if error.is_a?(AutoRun::Stopped)
+      return :stopped if auto && error.is_a?(AutoRun::Stopped)
       return :needs if error.is_a?(AutoRun::NeedsRun)
 
       # a live run marks no line: the learner is still typing
@@ -2598,6 +2604,10 @@ class ChunkyApp
   end
 
   def evaluate(idx, code, file)
+    # a loop that makes no TracePoint event would run past every time limit
+    # and freeze the page (autorun.rb): not started
+    raise AutoRun::SilentLoop if AutoRun.silent_loop?(code, workshop? ? [] : @bind.local_variables)
+
     outer, @evaluating = @evaluating, code
     cell = workshop? ? :workshop : [@lesson_id, idx]
     # its apps are emptied now: if this run fails, the cell has to run again
@@ -2660,6 +2670,8 @@ class ChunkyApp
   # what a live run says instead of an error when it stopped or wants ▶
   def live_hint(error)
     return ui["liveNeedsEarlier"] if error.is_a?(AutoRun::NeedsEarlier)
+    return format(ui["runTooLong"].to_s, AutoRun::RUN_LIMIT) if error.is_a?(AutoRun::TooLong)
+    return ui["runSilentLoop"] if error.is_a?(AutoRun::SilentLoop)
     return ui["liveStopped"] if error.is_a?(AutoRun::Stopped)
     return ui["liveNeedsRun"] if error.is_a?(AutoRun::NeedsRun)
 
@@ -2688,11 +2700,21 @@ class ChunkyApp
   # lesson, where no learner's variable of that name is overwritten by it
   def check_exercise(cell, code, output, result, board: nil)
     @feedback = nil
+    @check_too_long = false
     return true if check_passes?(cell, code, output, result, board: board)
+    if @check_too_long
+      # the check called the learner's code, and it did not end
+      @feedback = format(ui["checkTooLong"].to_s, AutoRun::RUN_LIMIT)
+      return false
+    end
 
     # what the attempt looks like to the lesson (exercise_feedback.rb): the
-    # shell says it in place of a hint (bridge.ran's last argument)
-    @feedback = ExerciseFeedback.text(cell["feedback"], @bind, output, result)
+    # shell says it in place of a hint (bridge.ran's last argument); its
+    # conditions may call the learner's code too
+    @feedback = run_limited([EVAL_FILE]) { ExerciseFeedback.text(cell["feedback"], @bind, output, result) }
+    false
+  rescue AutoRun::TooLong
+    @feedback = format(ui["checkTooLong"].to_s, AutoRun::RUN_LIMIT)
     false
   rescue Exception
     false
@@ -2718,7 +2740,9 @@ class ChunkyApp
     @bind.local_variable_set(:sketch, (@run_sketches || []).last)
     @bind.local_variable_set(:audios, (@run_audios || []).dup)
     @bind.local_variable_set(:games, [])
-    return !!eval(cell["check"], @bind, "check.rb") if (@run_games || []).empty?
+    # a check calls the learner's methods: one that never ends is stopped
+    # (the check fails, check_exercise says why)
+    return run_limited([EVAL_FILE]) { !!eval(cell["check"], @bind, "check.rb") } if (@run_games || []).empty?
 
     # A check that plays a game runs the learner's ticks, here and at once:
     # an endless loop in one would freeze the page, so it gets a time limit
@@ -2728,9 +2752,22 @@ class ChunkyApp
       @bind.local_variable_set(:games, @run_games.map(&:fresh))
       !!eval(cell["check"], @bind, "check.rb")
     end
+  rescue AutoRun::TooLong
+    @check_too_long = true
+    false
   rescue Exception
     false
   end
+
+  # The ▶ run's time limit (autorun.rb's RUN_LIMIT): the page has one
+  # thread, so code that never ends must not keep it
+  def run_limited(paths, &block)
+    AutoRun.with_run_limit(paths, &block)
+  end
+
+  # the files whose lines are the learner's own: the cell (or the workshop's
+  # program) and what a cell hands to spinel(...)/fluxpinel(...)
+  def own_paths(file) = (workshop? ? Workshop.paths : [file]) + ChunkySpinel::ORACLE_FILES
 end
 
 # show_audio's side of a WAV file (experiments/05-ruby-music): read its

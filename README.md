@@ -478,6 +478,7 @@ node progress_test.mjs    # progress file, workshop, connected folder
 node boot_failure_test.mjs # what the page says when a runtime fails
 node language_test.mjs    # ?lang=, last choice, browser languages, English
 node live_test.mjs        # live runs in a lesson and in the workshop
+node endless_loop_test.mjs # code that never ends stops (▶, a cell above, a check); the page goes on
 node offline_test.mjs     # offline mode: the copy, offline, a deploy, turning it off
 node spinel_test.mjs      # lesson `spinel` in a browser: Spinel compiling, IRB on it (after tools/build_spinel.rb)
 ruby spinel_rb_test.rb    # spinel(code) without the page: CRuby's run, the shell's ui strings

@@ -149,7 +149,8 @@ html/
   workshop.rb           the workshop's runs: project files as the virtual FS,
                         require_relative between them, gets, write-back
   autorun.rb            live runs (§6b): what may run by itself, the time
-                        limit, taking back the files a rehearsal wrote
+                        limit, taking back the files a rehearsal wrote;
+                        ▶'s own time limit and the loops it refuses (§6b)
   earlier_cells.rb      the cells above a cell that have not run yet, which
                         ▶ runs first (§6p)
   exercise_feedback.rb  what a failed check says about the attempt: an
@@ -239,7 +240,7 @@ test/friendly_errors_harness.rb  92 beginner mistakes (friendly_errors_corpus.rb
                            against the explanations; friendly_errors_robustness.rb
 test/gems_harness.rb       gem installer offline under CRuby
 test/shell/run.rb          Minitest for the shell, on a stub of PicoRuby's js
-test/autorun_test.rb       live runs under CRuby: runnable?, the time limit
+test/autorun_test.rb       live runs under CRuby: runnable?, the time limit; ▶'s limit, silent loops
 test/earlier_cells_test.rb which cells above ▶ runs first (§6p)
 test/exercise_feedback_test.rb  an exercise's "feedback": the first entry that
                            holds, the attempt quoted and escaped (§6v)
@@ -250,6 +251,7 @@ test/game_test.rb          show_game under CRuby: the lesson's Snake by timer an
 test/ruby2d_test.rb        ruby2d under CRuby: windows frame by frame, draw commands, keys, mouse, replayed copies, mixing, every cell of lesson `ruby2d`
 test/step_recorder_test.rb ⏯'s recorder under CRuby: steps, frames, hidden locals, caps, every cell of the stepper lessons
 test/live_test.mjs         Playwright: live runs in a lesson and the workshop, a lesson without them
+test/endless_loop_test.mjs Playwright: code that never ends - ▶, a cell above, a check - stops, the page goes on
 test/server_test.rb        the optional server under Rack::MockRequest
 test/permalink_test.mjs    Playwright: permalinks, against the server (port 8012)
 test/browser_test.mjs      Playwright end-to-end
@@ -1318,6 +1320,30 @@ shell does the timing, the kernel the guarding:
   descend from `Exception`, so `rescue => e` in learner code cannot swallow
   them. The output gets `.is-rehearsal` (errors fainter, an explained error
   as its headline only, §6); no line is marked.
+- **▶ has a time limit too** (added 2026-12-20): the page runs Ruby on its
+  only thread, so code that never ends froze the tab for good. Now ▶, each
+  cell above that ▶ runs first, an exercise's check and its feedback
+  conditions stop after `AutoRun::RUN_LIMIT` (10 s) of the learner's own
+  code (`ChunkyApp#run_limited` → `AutoRun.with_run_limit`, raising
+  `AutoRun::TooLong`, a `Stopped`): outcome `error`, the line marked, the
+  hint `runTooLong` and the friendly `endless_loop` explanation; a stopped
+  check fails with `checkTooLong` as its feedback. It cannot cost what a
+  live run's watch costs - in ruby.wasm each TracePoint event takes about
+  1.6 µs, 40× a tight loop's round - so it watches only the learner's
+  compiled code: a `:script_compiled` TracePoint catches each piece compiled
+  from an own file and a TracePoint per piece listens to its `:line`
+  events (`enable(target:)`), gems and the page run untouched. Pieces stay
+  in `AutoRun.learned` (newest 300), so a method from an earlier cell is
+  watched when a later one calls it. A loop whose round has no line event
+  (`i += 1 while i < 9`) or a block without a line (`loop { }`) - found in
+  the compiled code, `AutoRun.loop_kind` → `:calls` - switches on the
+  slower watch of every call (`with_time_limit`'s) from the moment it runs.
+  A loop with neither a line nor a call in its round (`while true do x = 1
+  end`) could not be stopped at all: `evaluate` does not start it
+  (`AutoRun.silent_loop?` → `SilentLoop`, hint `runSilentLoop`). No cell or
+  solution of the course is such a loop (checked 2026-12-20); measured in
+  the page, the lessons' demo cells run a few ms slower (lebensspiel 10 →
+  42 ms), a micro-benchmark of 300 000 rounds up to 40×.
 - **Games** (`show_game`, §6): a live run mounts the game, paused, and
   never starts it - it runs only with the focus, which the editor keeps -
   so the Snake lesson keeps its live runs, and so does the ruby2d lesson

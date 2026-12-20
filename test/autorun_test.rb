@@ -45,6 +45,69 @@ class AutoRunTest < Minitest::Test
     assert runnable?("x = 0\nwhile x < 3 do\n  x += 1\nend"), "over several lines it makes :line events"
   end
 
+  # ▶ runs with a time limit too; a loop no limit can stop is not started
+  def test_silent_loops_are_found
+    ["while true do end", "while true do x = 1 end", "x = 1 while true", "until false; end",
+     "begin; end while true", "while true\n  # wait\nend", "def f\n  while true do y = 2 end\nend",
+     "[1].each { while true; end }"].each do |code|
+      assert AutoRun.silent_loop?(code), code
+    end
+  end
+
+  def test_loops_that_make_events_are_not_silent
+    ["loop {}", "i = 0\ni += 1 while i < 10", "while true\n  puts 1\nend", "while true\n  x = 1\nend",
+     "i = 0\nwhile i < 5\n  i += 1\nend", "x = 0\nx = x + 1 until x > 3", "for i in 1..3 do end",
+     "3.times { }", "loop do\n  break\nend", "puts 'no loop'", "def f(x\n"].each do |code|
+      refute AutoRun.silent_loop?(code), code
+    end
+  end
+
+  def test_the_bindings_locals_decide_for_silent_loops_too
+    refute AutoRun.silent_loop?("x /2"), "a regexp that never ends: a SyntaxError, eval says so"
+    refute AutoRun.silent_loop?("x /2", [:x])
+  end
+
+  def test_a_run_stops_with_the_error_it_is_given
+    error = assert_raises(AutoRun::TooLong) do
+      AutoRun.with_time_limit(["chunky.rb"], 0.2, error: AutoRun::TooLong) do
+        eval("def forever(n)\n  n += 1 while n > 0\nend\nforever(1)", binding, "chunky.rb")
+      end
+    end
+    assert_kind_of AutoRun::Stopped, error, "the friendly endless-loop rule knows it"
+    refute AutoRun::TooLong <= StandardError
+    refute AutoRun::SilentLoop <= StandardError
+  end
+
+  # ▶'s limit (with_run_limit) watches only the learner's compiled code
+  def run_limited(code, seconds = 0.2, bind = binding)
+    AutoRun.with_run_limit(["chunky.rb"], seconds) { eval(code, bind, "chunky.rb") }
+  end
+
+  def test_the_run_limit_stops_every_kind_of_endless_loop
+    ["loop { }", "loop do\n  1 + 1\nend", "x = 0\nwhile true\n  x += 1\nend", "i = 0\ni += 1 while i >= 0",
+     "def fib(n) = n < 2 ? n : fib(n - 1) + fib(n - 2)\nfib(60)", "[1].cycle { |x| x }"].each do |code|
+      assert_raises(AutoRun::TooLong, code) { run_limited(code) }
+    end
+  end
+
+  def test_the_run_limit_watches_methods_from_earlier_runs
+    bind = binding
+    run_limited("def spin_#{object_id}(n)\n  n += 1 while n > 0\nend", 0.2, bind)
+    run_limited("def wait_#{object_id}\n  loop do\n    1 + 1\n  end\nend", 0.2, bind)
+    assert_raises(AutoRun::TooLong) { run_limited("spin_#{object_id}(1)", 0.2, bind) }
+    assert_raises(AutoRun::TooLong) { run_limited("[1].each { wait_#{object_id} }", 0.2, bind) }
+  end
+
+  def test_the_run_limit_lets_finished_code_through
+    assert_equal 4950, run_limited("(1..99).sum { |i| i }")
+    assert_equal 100, run_limited("i = 0\ni += 1 while i < 100\ni")
+  end
+
+  def test_the_run_limit_does_not_watch_code_elsewhere
+    result = AutoRun.with_run_limit(["chunky.rb"], 0.0) { eval("(1..20_000).sum { |i| i * 2 }", binding, "/gems/x.rb") }
+    assert_equal 400_020_000, result
+  end
+
   def test_an_irb_cell_does_not
     refute runnable?("show_irb")
   end

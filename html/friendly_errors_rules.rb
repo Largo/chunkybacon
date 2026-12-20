@@ -789,8 +789,9 @@ module FriendlyErrors
     find(:stack, { meth: meth }, at: at, label: :lbl_here)
   end
 
-  # a live run's time limit (html/autorun.rb): only when a loop looks endless
-  rule :endless_loop, "AutoRun::Stopped" do |c|
+  # a run's time limit, or a loop ▶ did not start (html/autorun.rb): only
+  # when a loop looks endless
+  rule :endless_loop, "AutoRun::Stopped", "AutoRun::TooLong", "AutoRun::SilentLoop" do |c|
     found = nil
     c.lines.each_with_index do |l, i|
       code = c.strip_comment(l)
