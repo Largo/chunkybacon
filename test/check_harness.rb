@@ -981,7 +981,129 @@ BACKTRACK_FEEDBACK_DE = BACKTRACK_FEEDBACK.map do |c, k|
   [c.gsub("fill_basket", "korb_fuellen").gsub("packets", "pakete").gsub("target", "ziel").gsub("first", "erstes")
     .gsub("with", "mit").gsub("pakete.erstes", "pakete.first"), k]
 end.freeze
+# stapel: one counter for all kinds (order lost), no "is the stack empty?"
+# at the end, the closing bracket compared with itself, and letters taken
+# for closing brackets; a typed-in answer fits no other text
+STAPEL_CALL = %Q^\n\nbalanced?("{bacon [and (egg)]}")^.freeze
+STAPEL_LOOP = lambda do |closing, tail|
+  %Q^def balanced?(text)\n  partner = { ")" => "(", "]" => "[", "}" => "{" }\n  stack = []\n  text.each_char do |ch|\n    if "([{".include?(ch)\n      stack.push(ch)\n#{closing}    end\n  end\n#{tail}\nend^ + STAPEL_CALL
+end
+STAPEL_FEEDBACK = [
+  [%Q^def balanced?(text)\n  open = 0\n  text.each_char do |ch|\n    open += 1 if "([{".include?(ch)\n    open -= 1 if ")]}".include?(ch)\n    return false if open < 0\n  end\n  open == 0\nend^ + STAPEL_CALL, 0],
+  [STAPEL_LOOP.(%Q^    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n^, "  true"), 1],
+  [STAPEL_LOOP.(%Q^    elsif partner[ch]\n      return false if stack.pop != ch\n^, "  stack.empty?"), 2],
+  [STAPEL_LOOP.(%Q^    else\n      return false if stack.pop != partner[ch]\n^, "  stack.empty?"), 3],
+  # review: the top only looked at with last, never taken off (the same
+  # answers as comparing with the closing bracket itself), and puts as the
+  # method's last line
+  [STAPEL_LOOP.(%Q^    elsif partner[ch]\n      return false if stack.last != partner[ch]\n^, "  stack.empty?"), 2],
+  [STAPEL_LOOP.(%Q^    elsif partner[ch]\n      return false if stack.pop != partner[ch]\n^, "  puts stack.empty?"), 4],
+  [%Q^def balanced?(text)\n  text == "{bacon [and (egg)]}"\nend^ + STAPEL_CALL, nil]
+].freeze
+STAPEL_FEEDBACK_DE = STAPEL_FEEDBACK.map do |c, k|
+  [c.gsub("balanced?", "ausgeglichen?").gsub("stack", "stapel").gsub(/\bch\b/, "z").gsub("{bacon [and (egg)]}", "{Speck [mit (Ei)]}"), k]
+end.freeze
+# labyrinth: the method's value left to the until loop (nil), the cells on
+# the way counted in place of the steps, pop in place of shift (a stack:
+# the search goes deep, not ring by ring), and no nil when walls cut G off
+LAB_SEARCH = lambda do |take, tail|
+  %Q^def steps_to_bacon(maze)\n  start = locate(maze, "S")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.#{take}\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n#{tail}end\n\np steps_to_bacon(maze)^
+end
+LAB_WALK = %Q^  cell = locate(maze, "G")\n  path = [cell]\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    path << cell\n  end\n^.freeze
+LAB_FEEDBACK = [
+  [LAB_SEARCH.("shift", ""), 0],
+  [LAB_SEARCH.("shift", LAB_WALK + "  path.size\n"), 1],
+  [LAB_SEARCH.("pop", %Q^  dist[locate(maze, "G")]\n^), 2],
+  [LAB_SEARCH.("shift", %Q^  dist[locate(maze, "G")] || -1\n^), 3],
+  [LAB_SEARCH.("shift", LAB_WALK + "  path.size - 1\n"), 3],
+  # review: puts as the method's last line
+  [LAB_SEARCH.("shift", %Q^  puts dist[locate(maze, "G")]\n^), 0],
+  [%Q^def steps_to_bacon(maze)\n  15\nend\n\np steps_to_bacon(maze)^, nil]
+].freeze
+LAB_FEEDBACK_DE = LAB_FEEDBACK.map do |c, k|
+  [c.gsub("steps_to_bacon", "schritte_zum_speck").gsub("open_neighbours", "freie_nachbarn").gsub("maze", "labyrinth")
+    .gsub("locate", "finde").gsub("dist", "abstand").gsub("queue", "schlange").gsub("cell", "zelle").gsub("path", "weg")
+    .gsub('"G"', '"Z"'), k]
+end.freeze
+# aehnlich: the distance returned in place of the word, every close word in
+# an array (select without min_by), no limit (a far word still gets its
+# nearest), and < 2 where the task says "at most 2"; a typed-in answer fits
+# no other word
+AE_CALL = %(\n\np suggest("bacn", %w[bacon egg toast])).freeze
+AE_FEEDBACK = [
+  [%(def suggest(word, words)\n  words.map { |w| levenshtein_memo(word, w) }.min\nend) + AE_CALL, 0],
+  [%(def suggest(word, words)\n  words.select { |w| levenshtein_memo(word, w) <= 2 }\nend) + AE_CALL, 1],
+  [%(def suggest(word, words)\n  words.min_by { |w| levenshtein_memo(word, w) }\nend) + AE_CALL, 2],
+  [%(def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  best if levenshtein_memo(word, best) < 2\nend) + AE_CALL, 3],
+  # review: the word printed with puts, the method's value nil
+  [%(def suggest(word, words)\n  best = words.min_by { |w| levenshtein_memo(word, w) }\n  puts best if levenshtein_memo(word, best) <= 2\nend) + AE_CALL, 4],
+  [%(def suggest(word, words)\n  "bacon"\nend) + AE_CALL, nil]
+].freeze
+AE_FEEDBACK_DE = AE_FEEDBACK.map do |c, k|
+  [c.gsub("suggest", "vorschlag").gsub("words", "woerter").gsub("word", "wort").gsub("best", "bestes")
+    .gsub('"bacn"', '"Spek"').gsub("%w[bacon egg toast]", "%w[Speck Ei Toast]").gsub('"bacon"', '"Speck"'), k]
+end.freeze
+# lebensspiel: puts as the method's last line (nil), the rows left as arrays
+# of characters, the grid changed while it is counted (a name is no copy),
+# and a count that reads the other edge through a negative index; a typed-in
+# blinker fits no other grid
+LIFE_CALL = %(\n\nputs next_generation(blinker)).freeze
+LIFE_ROWS = lambda do |cell_line, tail|
+  %(def next_generation(grid)\n  grid.length.times.map do |r|\n    grid[r].length.times.map do |c|\n#{cell_line}      n == 3 || (alive && n == 2) ? "#" : "."\n    end#{tail}\n  end\nend)
+end
+LIFE_COUNT = %(      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == "#"\n).freeze
+LIFE_FEEDBACK = [
+  [%(def next_generation(grid)\n  new_grid = #{LIFE_ROWS.(LIFE_COUNT, ".join").sub(/\Adef next_generation\(grid\)\n  /, "").sub(/\nend\z/, "")}\n  puts new_grid\nend) + LIFE_CALL, 0],
+  [LIFE_ROWS.(LIFE_COUNT, "") + LIFE_CALL, 1],
+  [%(def next_generation(grid)\n  new_grid = grid\n  grid.length.times do |r|\n    grid[r].length.times do |c|\n      n = live_neighbours(grid, r, c)\n      alive = grid[r][c] == "#"\n      new_grid[r][c] = n == 3 || (alive && n == 2) ? "#" : "."\n    end\n  end\n  new_grid\nend) + LIFE_CALL, 2],
+  [LIFE_ROWS.(%(      n = 0\n      [-1, 0, 1].each do |dr|\n        [-1, 0, 1].each do |dc|\n          next if dr == 0 && dc == 0\n          row = grid[r + dr]\n          n += 1 if row && row[c + dc] == "#"\n        end\n      end\n      alive = grid[r][c] == "#"\n), ".join") + LIFE_CALL, 3],
+  [%(def next_generation(grid)\n  %w[..... ..... .###. ..... .....]\nend) + LIFE_CALL, nil]
+].freeze
+LIFE_FEEDBACK_DE = LIFE_FEEDBACK.map do |c, k|
+  [c.gsub("next_generation", "naechste_generation").gsub("live_neighbours", "lebende_nachbarn").gsub("new_grid", "neues_gitter")
+    .gsub("grid", "gitter").gsub("alive", "lebt").gsub("|r|", "|z|").gsub("|c|", "|s|").gsub("[r]", "[z]").gsub("[c]", "[s]")
+    .gsub("(gitter, r, c)", "(gitter, z, s)").gsub("[r + dr]", "[z + dr]").gsub("[c + dc]", "[s + dc]"), k]
+end.freeze
+MARKOV_FEEDBACK = [
+  # puts on the method's last line: nil
+  [%(def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  puts table.transform_values(&:tally)\nend), 0],
+  # Hash.new([]): one shared list, no key stored
+  [%(def follower_counts(text)\n  table = Hash.new([])\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend), 1],
+  [%(def follower_counts(text)\n  counts = Hash.new(Hash.new(0))\n  text.split.each_cons(2) { |a, b| counts[a][b] += 1 }\n  counts\nend), 1],
+  # the lists without tally
+  [%(def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table\nend), 2],
+  # pairs that do not overlap
+  [%(def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_slice(2) { |a, b| table[a] << b if b }\n  table.transform_values(&:tally)\nend), 3],
+  # the example typed in
+  [%(def follower_counts(text)\n  { "the" => { "fox" => 2 }, "fox" => { "and" => 1, "naps" => 1 }, "and" => { "the" => 1 } }\nend), nil]
+].freeze
+MARKOV_FEEDBACK_DE = MARKOV_FEEDBACK.map do |c, k|
+  [c.gsub("follower_counts", "zaehle_nachfolger").gsub("table", "tabelle")
+    .gsub(%("the" => { "fox" => 2 }, "fox" => { "and" => 1, "naps" => 1 }, "and" => { "the" => 1 }),
+          %("der" => { "fuchs" => 2 }, "fuchs" => { "und" => 1, "schnarcht" => 1 }, "und" => { "der" => 1 })), k]
+end.freeze
+STRUCT_FEEDBACK = [
+  # short? outside the block: a private method of Object, none of Book
+  [%(Book = Struct.new(:title, :author, :pages)\n\ndef short?\n  pages < 200\nend\n\nBook.new("Why's (Poignant) Guide", "why", 176)), 0],
+  # the fields in another order
+  [%(Book = Struct.new(:title, :pages, :author) do\n  def short?\n    pages < 200\n  end\nend), 1],
+  # the comparison the other way round
+  [%(Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages > 200\n  end\nend), 2],
+  # 200 pages counted as short
+  [%(Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages <= 200\n  end\nend), 3],
+  # no Struct: a hash
+  [%(Book = { title: "Why's (Poignant) Guide", author: "why", pages: 176 }\nBook[:pages] < 200), nil]
+].freeze
+STRUCT_FEEDBACK_DE = STRUCT_FEEDBACK.map do |c, k|
+  [c.gsub("Book", "Buch").gsub("short?", "kurz?").gsub("title", "titel").gsub("author", "autor").gsub("pages", "seiten"), k]
+end.freeze
 FEEDBACK_WRONG = {
+  "markov" => { "en" => MARKOV_FEEDBACK, "de" => MARKOV_FEEDBACK_DE },
+  "struct" => { "en" => STRUCT_FEEDBACK, "de" => STRUCT_FEEDBACK_DE },
+  "aehnlich" => { "en" => AE_FEEDBACK, "de" => AE_FEEDBACK_DE },
+  "lebensspiel" => { "en" => LIFE_FEEDBACK, "de" => LIFE_FEEDBACK_DE },
+  "stapel" => { "en" => STAPEL_FEEDBACK, "de" => STAPEL_FEEDBACK_DE },
+  "labyrinth" => { "en" => LAB_FEEDBACK, "de" => LAB_FEEDBACK_DE },
   "kombinatorik" => { "en" => KOMBI_FEEDBACK, "de" => KOMBI_FEEDBACK_DE },
   "backtracking" => { "en" => BACKTRACK_FEEDBACK, "de" => BACKTRACK_FEEDBACK_DE },
   "turtle" => { "en" => TURTLE_FEEDBACK, "de" => TURTLE_FEEDBACK_DE },
@@ -1312,9 +1434,11 @@ SOLUTIONS = {
   },
   "struct" => {
     "de" => ["Buch = Struct.new(:titel, :autor, :seiten) do\n  def kurz?\n    seiten < 200\n  end\nend\n\nBuch.new(\"Why's (Poignant) Guide\", \"why\", 176).kurz?",
-             "Buch = Struct.new(:titel, :autor, :seiten) do\n  def kurz? = seiten < 200\nend\np Buch.new(\"Why's (Poignant) Guide\", \"why\", 176).kurz?"],
+             "Buch = Struct.new(:titel, :autor, :seiten) do\n  def kurz? = seiten < 200\nend\np Buch.new(\"Why's (Poignant) Guide\", \"why\", 176).kurz?",
+             "Buch = Struct.new(:titel, :autor, :seiten) do\n  def kurz?\n    seiten <= 199\n  end\nend\nputs Buch.new(\"Why's (Poignant) Guide\", \"why\", 176).kurz?"],
     "en" => ["Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages < 200\n  end\nend\n\nBook.new(\"Why's (Poignant) Guide\", \"why\", 176).short?",
-             "Book = Struct.new(:title, :author, :pages) do\n  def short? = pages < 200\nend\np Book.new(\"Why's (Poignant) Guide\", \"why\", 176).short?"]
+             "Book = Struct.new(:title, :author, :pages) do\n  def short? = pages < 200\nend\np Book.new(\"Why's (Poignant) Guide\", \"why\", 176).short?",
+             "Book = Struct.new(:title, :author, :pages) do\n  def short?\n    pages <= 199\n  end\nend\nputs Book.new(\"Why's (Poignant) Guide\", \"why\", 176).short?"]
   },
   "regex" => {
     "de" => [%(notizen = ["Frühstück um 07:45: Speck", "Znüni um 10:15: Apfel", "Mittag um 12:30: speck und Ei", "Abend: kein Hunger"]\nzeiten = notizen.join(" ").scan(/\\d\\d:\\d\\d/)\nspeck_tage = notizen.count { |notiz| notiz.match?(/speck/i) }),
@@ -1500,9 +1624,13 @@ p items)]
   },
   "markov" => {
     "de" => ["def zaehle_nachfolger(text)\n  tabelle = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| tabelle[a] << b }\n  tabelle.transform_values(&:tally)\nend\n\nzaehle_nachfolger(\"der fuchs und der fuchs schnarcht\")",
-             "def zaehle_nachfolger(text)\n  zaehler = Hash.new { |hash, key| hash[key] = Hash.new(0) }\n  text.split.each_cons(2) { |a, b| zaehler[a][b] += 1 }\n  zaehler\nend\np zaehle_nachfolger(text)"],
+             "def zaehle_nachfolger(text)\n  zaehler = Hash.new { |hash, key| hash[key] = Hash.new(0) }\n  text.split.each_cons(2) { |a, b| zaehler[a][b] += 1 }\n  zaehler\nend\np zaehle_nachfolger(text)",
+             "def zaehle_nachfolger(text)\n  text.split.each_cons(2).group_by(&:first).transform_values { |paare| paare.map(&:last).tally }\nend\nputs zaehle_nachfolger(\"der fuchs und der fuchs schnarcht\")",
+             "def zaehle_nachfolger(text)\n  ergebnis = {}\n  woerter = text.split\n  (0...woerter.length - 1).each do |i|\n    ergebnis[woerter[i]] ||= {}\n    ergebnis[woerter[i]][woerter[i + 1]] = ergebnis[woerter[i]].fetch(woerter[i + 1], 0) + 1\n  end\n  ergebnis\nend"],
     "en" => ["def follower_counts(text)\n  table = Hash.new { |hash, key| hash[key] = [] }\n  text.split.each_cons(2) { |a, b| table[a] << b }\n  table.transform_values(&:tally)\nend\n\nfollower_counts(\"the fox and the fox naps\")",
-             "def follower_counts(text)\n  counts = Hash.new { |hash, key| hash[key] = Hash.new(0) }\n  text.split.each_cons(2) { |a, b| counts[a][b] += 1 }\n  counts\nend\np follower_counts(text)"]
+             "def follower_counts(text)\n  counts = Hash.new { |hash, key| hash[key] = Hash.new(0) }\n  text.split.each_cons(2) { |a, b| counts[a][b] += 1 }\n  counts\nend\np follower_counts(text)",
+             "def follower_counts(text)\n  text.split.each_cons(2).group_by(&:first).transform_values { |pairs| pairs.map(&:last).tally }\nend\nputs follower_counts(\"the fox and the fox naps\")",
+             "def follower_counts(text)\n  result = {}\n  words = text.split\n  (0...words.length - 1).each do |i|\n    result[words[i]] ||= {}\n    result[words[i]][words[i + 1]] = result[words[i]].fetch(words[i + 1], 0) + 1\n  end\n  result\nend"]
   },
   "operatoren" => {
     "de" => ["class Geld\n  attr_reader :rappen\n\n  def initialize(rappen)\n    @rappen = rappen\n  end\n\n  def +(other)\n    Geld.new(rappen + other.rappen)\n  end\n\n  def to_s\n    format(\"%.2f CHF\", rappen / 100.0)\n  end\n\n  def ==(other)\n    other.is_a?(Geld) && rappen == other.rappen\n  end\nend\n\neinkauf = [Geld.new(450), Geld.new(120), Geld.new(230)]\nputs einkauf.sum(Geld.new(0))",
@@ -5211,6 +5339,47 @@ show_browser DinerApp, "/bacon")]
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
 MORE_SOLUTIONS = {
+# stapel: no pop needed (the check asks for the answers only): the pairs
+# cut out of the brackets until none is left, and the stack's top read
+# with last and dropped by slicing
+"stapel" => {
+  "en" => [<<~'R', <<~'R'],
+    def balanced?(text)
+      brackets = text.delete("^()[]{}")
+      while brackets.gsub!(/\(\)|\[\]|\{\}/, "")
+      end
+      brackets.empty?
+    end
+
+    puts balanced?("{bacon [and (egg)]}")
+  R
+    def balanced?(text)
+      closer = { "(" => ")", "[" => "]", "{" => "}" }
+      expected = []
+      text.chars.each do |ch|
+        if closer.key?(ch)
+          expected << closer[ch]
+        elsif closer.value?(ch)
+          return false unless expected.last == ch
+          expected = expected[0...-1]
+        end
+      end
+      expected.empty?
+    end
+
+    balanced?("{bacon [and (egg)]}")
+  R
+  "de" => [<<~'R'],
+    def ausgeglichen?(text)
+      klammern = text.delete("^()[]{}")
+      while klammern.gsub!(/\(\)|\[\]|\{\}/, "")
+      end
+      klammern.empty?
+    end
+
+    ausgeglichen?("{Speck [mit (Ei)]}")
+  R
+},
 # knobeln: sum with a block, inject, the divisor test as a helper method, and
 # early exits (a multiple of 20; odd numbers, up to the square root)
 "knobeln" => {
@@ -5638,6 +5807,141 @@ R
       end
 
       korb_fuellen([8, 6, 7, 5, 3], 16)
+    R
+  },
+  # aehnlich: the distances as a hash and an if/else, the words sorted by
+  # the slow levenshtein and the first close one, and one loop that keeps
+  # the best word so far (starting below 3)
+  "aehnlich" => {
+    "en" => [<<~'R', <<~'R', <<~'R'],
+      def suggest(word, words)
+        distances = words.to_h { |w| [w, levenshtein_memo(word, w)] }
+        best, distance = distances.min_by { |w, d| d }
+        if distance <= 2
+          best
+        else
+          nil
+        end
+      end
+
+      puts suggest("bacn", %w[bacon egg toast]).inspect
+    R
+      def suggest(word, words)
+        words.sort_by { |w| levenshtein(word, w) }.find { |w| levenshtein(word, w) <= 2 }
+      end
+
+      p suggest("bacn", %w[bacon egg toast])
+    R
+      def suggest(word, words)
+        best = nil
+        best_distance = 3
+        words.each do |w|
+          d = levenshtein_memo(word, w)
+          if d < best_distance
+            best = w
+            best_distance = d
+          end
+        end
+        best
+      end
+
+      suggest("bacn", %w[bacon egg toast])
+    R
+    "de" => [<<~'R', <<~'R'],
+      def vorschlag(wort, woerter)
+        abstaende = woerter.to_h { |w| [w, levenshtein_memo(wort, w)] }
+        bestes, abstand = abstaende.min_by { |w, a| a }
+        if abstand <= 2
+          bestes
+        else
+          nil
+        end
+      end
+
+      puts vorschlag("Spek", %w[Speck Ei Toast]).inspect
+    R
+      def vorschlag(wort, woerter)
+        bestes = nil
+        bester_abstand = 3
+        woerter.each do |w|
+          a = levenshtein_memo(wort, w)
+          if a < bester_abstand
+            bestes = w
+            bester_abstand = a
+          end
+        end
+        bestes
+      end
+
+      vorschlag("Spek", %w[Speck Ei Toast])
+    R
+  },
+  # lebensspiel: a copy of every row (map(&:dup)) changed where the rules
+  # say so, counted in the old grid; and a case on the count, with each_char
+  "lebensspiel" => {
+    "en" => [<<~'R', <<~'R'],
+      def next_generation(grid)
+        new_grid = grid.map(&:dup)
+        grid.each_index do |r|
+          grid[r].length.times do |c|
+            n = live_neighbours(grid, r, c)
+            if grid[r][c] == "#"
+              new_grid[r][c] = "." unless n == 2 || n == 3
+            else
+              new_grid[r][c] = "#" if n == 3
+            end
+          end
+        end
+        new_grid
+      end
+
+      puts next_generation(blinker)
+    R
+      def next_generation(grid)
+        grid.each_with_index.map do |line, r|
+          line.each_char.with_index.map do |cell, c|
+            case live_neighbours(grid, r, c)
+            when 3 then "#"
+            when 2 then cell
+            else "."
+            end
+          end.join
+        end
+      end
+
+      next_generation(glider)
+    R
+    "de" => [<<~'R', <<~'R'],
+      def naechste_generation(gitter)
+        neues_gitter = gitter.map(&:dup)
+        gitter.each_index do |z|
+          gitter[z].length.times do |s|
+            n = lebende_nachbarn(gitter, z, s)
+            if gitter[z][s] == "#"
+              neues_gitter[z][s] = "." unless n == 2 || n == 3
+            else
+              neues_gitter[z][s] = "#" if n == 3
+            end
+          end
+        end
+        neues_gitter
+      end
+
+      puts naechste_generation(blinker)
+    R
+      def naechste_generation(gitter)
+        gitter.each_with_index.map do |text, z|
+          text.each_char.with_index.map do |zelle, s|
+            case lebende_nachbarn(gitter, z, s)
+            when 3 then "#"
+            when 2 then zelle
+            else "."
+            end
+          end.join
+        end
+      end
+
+      naechste_generation(gleiter)
     R
   },
   "iteratoren" => {
@@ -6414,6 +6718,113 @@ R
   }
 }.freeze
 MORE_SOLUTIONS.each do |key, by_lang|
+  by_lang.each { |lang, more| SOLUTIONS.fetch(key).fetch(lang).concat(more) }
+end
+
+# Review of lessons 37 to 42 (2026-12): more honest roads that must pass -
+# own helper names, a while loop with an index, a search ring by ring with
+# arrays, zip and each_with_object, a Struct subclass and a reopened Struct.
+REVIEW_37_42_SOLUTIONS = {
+  "stapel" => {
+    "en" => [<<~'R'],
+      def opening?(ch) = "([{".include?(ch)
+      def partner_of(ch) = { ")" => "(", "]" => "[", "}" => "{" }[ch]
+
+      def balanced?(text)
+        open = []
+        i = 0
+        while i < text.length
+          ch = text[i]
+          if opening?(ch)
+            open << ch
+          elsif partner_of(ch)
+            return false if open.empty? || open.last != partner_of(ch)
+            open.pop
+          end
+          i += 1
+        end
+        open.empty?
+      end
+
+      puts balanced?("{bacon [and (egg)]}")
+    R
+  },
+  "labyrinth" => {
+    "en" => [<<~'R'],
+      def steps_to_bacon(maze)
+        goal = locate(maze, "G")
+        frontier = [locate(maze, "S")]
+        seen = frontier.dup
+        steps = 0
+        until frontier.empty?
+          return steps if frontier.include?(goal)
+          frontier = frontier.flat_map { |cell| open_neighbours(maze, cell) }.uniq - seen
+          seen += frontier
+          steps += 1
+        end
+        nil
+      end
+
+      p steps_to_bacon(maze)
+    R
+  },
+  "lebensspiel" => {
+    "en" => [<<~'R'],
+      def next_generation(grid)
+        result = []
+        grid.each_with_index do |line, r|
+          row = ""
+          line.chars.each_with_index do |cell, c|
+            n = 0
+            (r - 1..r + 1).each do |y|
+              (c - 1..c + 1).each do |x|
+                next if (y == r && x == c) || y < 0 || x < 0 || y >= grid.size || x >= grid[y].size
+                n += 1 if grid[y][x] == "#"
+              end
+            end
+            row << (n == 3 || (cell == "#" && n == 2) ? "#" : ".")
+          end
+          result << row
+        end
+        result
+      end
+
+      puts next_generation(blinker)
+    R
+  },
+  "markov" => {
+    "en" => [<<~'R', <<~'R'],
+      def follower_counts(text)
+        words = text.split
+        words.zip(words.drop(1)).each_with_object({}) do |(a, b), counts|
+          next unless b
+          counts[a] ||= Hash.new(0)
+          counts[a][b] += 1
+        end
+      end
+
+      p follower_counts("the fox and the fox naps")
+    R
+      def follower_counts(text)
+        result = {}
+        text.split.each_cons(2).tally.each { |(a, b), n| (result[a] ||= {})[b] = n }
+        result
+      end
+    R
+  },
+  "struct" => {
+    "en" => [<<~'R'],
+      Book = Struct.new(:title, :author, :pages)
+
+      class Book
+        def short? = pages < 200
+      end
+
+      p Book.new("Why's (Poignant) Guide", "why", 176).short?
+    R
+  }
+}.freeze
+REVIEW_37_42_SOLUTIONS.each do |key, by_lang|
   by_lang.each { |lang, more| SOLUTIONS.fetch(key).fetch(lang).concat(more) }
 end
 
