@@ -840,6 +840,59 @@ class AppTest < Minitest::Test
     assert_equal "2 + 2", window.storage[saved_key]
   end
 
+  def reset_button(idx) = find(".reset-cell[data-idx='#{idx}']")
+
+  def test_every_code_cell_has_its_own_reset_button
+    start
+    find_all("#lessonBody .run-cell").each_with_index do |run, n|
+      button = reset_button(run.attrs["data-idx"])
+      assert button, "cell #{n + 1}"
+      assert_equal "↺", button.text
+      assert_equal "Zelle #{n + 1} zurücksetzen", button.attrs["aria-label"]
+      assert_equal button.attrs["aria-label"], button.attrs["title"]
+      assert button.js_closest(".cell-toolbar")
+    end
+  end
+
+  def test_a_cell_reset_puts_back_only_that_cell
+    start(storage: { saved_key => "2 + 2" })
+    other = exercise_idx
+    other_key = saved_key(other, calls("setCellCode").find { |c| c[1] == other.to_s }[2])
+    window.storage[other_key] = "puts :mine"
+    window.calls.clear
+    window.confirms.clear
+    byid("cell-out-1").props["style"] = { "display" => "block" }
+    click(reset_button(1))
+    assert_equal ["Zelle 1 auf den Anfangscode zurücksetzen? Deine Änderungen darin gehen verloren."], window.confirms
+    assert_nil window.storage[saved_key]
+    assert_equal ["setCellCode", "1", "1 + 1"], calls("setCellCode").first
+    assert_equal "none", byid("cell-out-1").props["style"]["display"]
+    assert_equal "puts :mine", window.storage[other_key], "the other cell keeps its code"
+    assert_empty calls("reset"), "the kernel keeps its variables"
+  end
+
+  def test_a_cell_reset_asks_only_when_there_is_something_to_lose
+    start(storage: { saved_key => "2 + 2" })
+    window.confirm = false
+    click(reset_button(1))
+    assert_equal "2 + 2", window.storage[saved_key], "declined"
+    window.editors["1"].type("1 + 1")   # back to the starter by hand
+    window.confirms.clear
+    byid("cell-out-1").props["style"] = { "display" => "block" }
+    click(reset_button(1))
+    assert_empty window.confirms, "nothing to lose, nothing asked"
+    assert_equal "none", byid("cell-out-1").props["style"]["display"]
+  end
+
+  def test_a_cell_reset_clears_its_hints
+    start
+    idx = exercise_idx
+    show_all_hints(idx)
+    click(reset_button(idx))
+    assert hint_panel(idx).js_get("hidden")
+    assert_equal "💡 Tipp", hint_button(idx).text
+  end
+
   # ---------- saved code ----------
 
   def test_a_run_saves_the_code_under_the_cells_fingerprint

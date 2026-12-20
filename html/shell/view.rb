@@ -127,8 +127,10 @@ module ChunkyShell
     #   lesson's tick, §3)
     # +runs_on+: the Rubies that run the lesson's cells ("Fluxpinel +
     #   CRuby", Course#runs_on), the label above every code cell, or nil
+    # +reset+: [label, name] of ↺, which puts one cell back to its starter
+    #   (App#reset_cell); nil: none
     def self.lesson_html(cells, task_label, run_label, live = "", run_name = "", step = nil, tab_labels = nil, hint = nil,
-                         bonus_label = nil, runs_on = nil)
+                         bonus_label = nil, runs_on = nil, reset = nil)
       html = "".dup
       number = 0
       cells.each_with_index do |cell, idx|
@@ -141,9 +143,10 @@ module ChunkyShell
           exercise = cell.t == "x"
           bonus = exercise && cell[:bonus] == true
           hint_btn = hint.nil? || !exercise ? "" : hint_html(idx, hint[0], format(hint[1], number))
+          reset_btn = reset.nil? ? "" : reset_html(idx, reset[0], format(reset[1], number))
           html << cell_html(idx, exercise, bonus ? bonus_label.to_s : task_label, run_label, switch, name, stepper,
                             tab_list(cell), !cell[:board].nil?, tab_labels || ["Files", "read-only"],
-                            hint_btn, hint.nil? || !exercise ? nil : hint[2], bonus, runs_on)
+                            hint_btn, hint.nil? || !exercise ? nil : hint[2], bonus, runs_on, reset_btn)
         else
           html << %(<div class="lessonText">#{cell.html}</div>)
         end
@@ -164,8 +167,10 @@ module ChunkyShell
     #   the name of the panel the hints appear in (nil: no panel)
     # +runs_on+: the Rubies that run the cell, a label above the code (nil:
     #   none)
+    # +reset_btn+: reset_html's ↺, first of the buttons on the right
     def self.cell_html(idx, exercise, task_label, run_label, live = "", name = "", step = "", tabs = [], board = false,
-                       tab_labels = ["Files", "read-only"], hint_btn = "", hint_region = nil, bonus = false, runs_on = nil)
+                       tab_labels = ["Files", "read-only"], hint_btn = "", hint_region = nil, bonus = false, runs_on = nil,
+                       reset_btn = "")
       label = name == "" ? "" : %( aria-label="#{escape_html(name)}")
       keys = exercise && !bonus ? ' aria-keyshortcuts="Alt+R"' : ""
       editors = tabs.length > 1 ? tabs_html(idx, tabs, tab_labels) : %(<textarea title="code" id="cell-code-#{idx}"></textarea>)
@@ -176,7 +181,7 @@ module ChunkyShell
         <div class="cell#{exercise ? ' exercise' : ''}#{bonus ? ' bonus' : ''}" data-label="#{task_label}">
           #{ruby}
           #{editors}
-          <div class="cell-toolbar">#{hint_btn}#{live}#{step}<button type="button" class="run-cell" data-idx="#{idx}"#{label}#{keys}>#{run_label}</button></div>
+          <div class="cell-toolbar">#{hint_btn}#{reset_btn}#{live}#{step}<button type="button" class="run-cell" data-idx="#{idx}"#{label}#{keys}>#{run_label}</button></div>
           #{hints}
           <div class="cell-out" id="cell-out-#{idx}" style="display:none"></div>
           #{slot}
@@ -187,6 +192,12 @@ module ChunkyShell
     # 💡 Tipp beside the exercise's ▶: one hint per click (App#reveal_hint)
     def self.hint_html(idx, label, name)
       %(<button type="button" class="hint-cell" data-idx="#{idx}" aria-label="#{escape_html(name)}">#{escape_html(label)}</button>)
+    end
+
+    # ↺: this cell back to its starter code (App#reset_cell). Only a
+    # symbol shows, so +name+ ("Zelle 2 zurücksetzen") is its name and title.
+    def self.reset_html(idx, label, name)
+      %(<button type="button" class="reset-cell" data-idx="#{idx}" aria-label="#{escape_html(name)}" title="#{escape_html(name)}">#{escape_html(label)}</button>)
     end
 
     # the hint panel's entries (App#reveal_hint): a hint, or the solution

@@ -2007,6 +2007,18 @@ kbd {
 .cell-toolbar .hint-cell { order: -1; }
 .cell-toolbar:has(.hint-cell) .run-time { margin-left: 0.7rem; }
 .cell-toolbar:has(.run-time) .hint-cell { margin-right: 0; }
+/* ↺: one cell back to its starter code (shell/app.rb reset_cell), the
+   quietest button in the toolbar - a symbol, its name in title/aria-label */
+.cell-toolbar .reset-cell {
+  margin-right: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: transparent;
+  box-shadow: none;
+}
+.cell-toolbar .reset-cell:hover { color: var(--ink); background: var(--fat); }
 .cell-hints {
   border-top: 2px solid var(--ink);
   background: var(--fat);
