@@ -143,7 +143,7 @@ module AutoRun
         # a cell before it starts - raising stops it before its first line
         raise SilentLoop if kind == :silent
 
-        learn(iseq, kind == :calls, definitions(data))
+        learn(iseq, kind == :calls, callable?(data))
         watch.(iseq, %i[line], &tick)
         every_call.() if kind == :calls
       end
@@ -156,39 +156,32 @@ module AutoRun
     end
 
     # the learner's code compiled so far (its methods stay after the lesson's
-    # binding is replaced). Past MAX_LEARNED pieces the oldest go - but not
-    # one that defines a method or class a newer piece has not defined again:
-    # that method can still be called, and its loop must still be stopped.
-    # Only a plain `def` at the top or in a class body can be "defined again";
-    # `def obj.x`, `class << obj` and a `def` inside a block get a name of
-    # their own, so they are never taken as replaced. Past HARD_MAX pieces the
-    # oldest go whatever they define; once one that defined a method has
-    # gone, every later run watches all calls (the slower way), so that
-    # method's loop is still stopped.
+    # binding is replaced). Past MAX_LEARNED pieces the oldest go, but only
+    # ones with nothing in them that could be called later (no method, block
+    # or class: `y = 1`). The others stay up to HARD_MAX; past it the oldest
+    # go too, and from then on every run watches all calls (the slower way),
+    # so a method of theirs - under its own name, an alias or a stored
+    # lambda - is still stopped.
     MAX_LEARNED = 300
     HARD_MAX = 2000
 
     def learned = (@learned ||= [])
 
-    def learn(iseq, calls, defines = [])
-      learned << [iseq, calls, defines]
+    def learn(iseq, calls, callable = true)
+      learned << [iseq, calls, callable]
       return if learned.size <= MAX_LEARNED
 
-      if learned.size > HARD_MAX
-        gone = learned.shift(learned.size - HARD_MAX)
-        @lost_methods ||= gone.any? { |_, _, names| names.any? }
-      end
-
-      newer = Hash.new(0)
-      learned.each { |_, _, names| names.each { |name| newer[name] += 1 } }
       drop = learned.size - MAX_LEARNED
-      learned.reject! do |_, _, names|
-        next false if drop.zero? || names.any? { |name| newer[name] == 1 }
+      learned.reject! do |_, _, keeps|
+        next false if drop.zero? || keeps
 
-        names.each { |name| newer[name] -= 1 }
         drop -= 1
         true
       end
+      return if learned.size <= HARD_MAX
+
+      learned.shift(learned.size - HARD_MAX)
+      @lost_methods = true
     end
 
     # Runs the block, raising +error+ (Stopped) once the learner's own code
@@ -205,7 +198,7 @@ module AutoRun
         kind = loop_kind(data)
         raise SilentLoop if kind == :silent
 
-        learn(iseq, kind == :calls, definitions(data))
+        learn(iseq, kind == :calls, callable?(data))
       end
       compiled.enable { time_limited(paths, seconds, error, &block) }
     end
@@ -357,36 +350,12 @@ module AutoRun
       worst
     end
 
-    # the methods and classes a piece of code defines, by where they live:
-    # "<class:Fox>/to_s", "<class:Fox>/self.x", "top"
-    def definitions(data, prefix = "", out = [])
+    # true when a piece of code leaves something that can run later: a
+    # method, a block (a stored lambda) or a class body
+    def callable?(data)
       body = data.last
-      return out unless body.is_a?(Array)
-
-      body.each do |item|
-        next unless item.is_a?(Array)
-
-        item.each do |arg|
-          next unless nested?(arg)
-
-          label = arg[5].to_s
-          case arg[9]
-          when :method
-            # a singleton method may belong to any object: never "the same"
-            own = item.first == :definesmethod || prefix.include?("~")
-            out << (own ? unique_name(label) : "#{prefix}#{label}")
-          when :class
-            inner = label.start_with?("singleton class") ? "~" : label
-            definitions(arg, "#{prefix}#{inner}/", out)
-          when :block then definitions(arg, "#{prefix}~/", out)
-          else definitions(arg, prefix, out)
-          end
-        end
-      end
-      out
+      body.is_a?(Array) && body.any? { |item| item.is_a?(Array) && item.any? { |arg| nested?(arg) } }
     end
-
-    def unique_name(label) = "#{label}~#{@unique = (@unique || 0) + 1}"
 
     def nested?(arg) = arg.is_a?(Array) && arg.first == "YARVInstructionSequence/SimpleDataFormat"
 

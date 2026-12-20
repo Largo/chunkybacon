@@ -253,19 +253,23 @@ class AutoRunTest < Minitest::Test
     assert_raises(AutoRun::TooLong) { run_limited(name, 0.2, bind) }
   end
 
-  def test_a_redefined_method_lets_its_old_piece_go
+  # an alias still calls the old method after its name is defined again:
+  # pieces with methods are not let go before HARD_MAX
+  def test_an_aliased_old_method_stays_watched
+    AutoRun.instance_variable_set(:@lost_methods, nil)
     bind = binding
-    name = "again_#{object_id}"
-    2.times { run_limited("def #{name} = 1", 0.2, bind) }
-    (AutoRun.singleton_class::MAX_LEARNED + 5).times { |i| run_limited("z = #{i}", 0.2, bind) }
-    assert_equal 1, AutoRun.learned.count { |_, _, names| names.include?(name) }
+    run_limited("def spin_#{object_id}\n  n = 1\n  n += 1 while n > 0\nend\nalias saved_#{object_id} spin_#{object_id}", 0.2, bind)
+    run_limited("def spin_#{object_id} = 1", 0.2, bind)
+    (AutoRun.singleton_class::MAX_LEARNED + 5).times { |i| run_limited("v = #{i}", 0.2, bind) }
+    assert_nil AutoRun.instance_variable_get(:@lost_methods)
+    assert_raises(AutoRun::TooLong) { run_limited("saved_#{object_id}", 0.2, bind) }
   end
 
-  def test_definitions_name_where_a_method_lives
-    data = RubyVM::InstructionSequence.compile("class Fox\n  def to_s = 'fox'\n  def self.x = 1\nend\ndef top = 2").to_a
-    names = AutoRun.send(:definitions, data)
-    assert_equal ["<class:Fox>/to_s", "top"], names.values_at(0, 2)
-    assert_match(/\Ax~\d+\z/, names[1]) # a singleton method has a name of its own
+  def test_callable_tells_pieces_that_leave_code_behind
+    yes = ["def f = 1", "class Fox; end", "l = -> { 1 }", "[1].each { |x| x }", "def self.x = 1"]
+    no = ["y = 1", "puts 1 + 2", "x = [1, 2].max"]
+    yes.each { |code| assert AutoRun.send(:callable?, RubyVM::InstructionSequence.compile(code).to_a), code }
+    no.each { |code| refute AutoRun.send(:callable?, RubyVM::InstructionSequence.compile(code).to_a), code }
   end
 
   # def a.spin and def b.spin are two methods: the second must not let the
@@ -296,7 +300,6 @@ class AutoRunTest < Minitest::Test
     assert_operator AutoRun.learned.size, :<=, hard
     assert_equal 7, run_limited("unique_7_#{object_id}", 0.2, bind)
     # the first piece has gone, but its method is still stopped
-    refute AutoRun.learned.any? { |_, _, names| names.include?("oldest_#{object_id}") }
     assert_raises(AutoRun::TooLong) { run_limited("oldest_#{object_id}", 0.2, bind) }
   ensure
     AutoRun.learned.clear # 2000 kept pieces would hold up the other tests
