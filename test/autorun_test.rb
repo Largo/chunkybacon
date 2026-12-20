@@ -203,4 +203,38 @@ class AutoRunTest < Minitest::Test
     refute AutoRun.send(:own?, "(eval at /gems/x.rb:3)", ["chunky.rb"])
     refute AutoRun.send(:own?, "/gems/x.rb", ["chunky.rb"])
   end
+  # a silent loop an eval compiles while the cell runs: stopped before it
+  # starts, on ▶ and in a live run
+  def test_a_silent_loop_compiled_while_running_is_not_started
+    code = %(x = 0\neval("while true do x = 1 end"))
+    assert_raises(AutoRun::SilentLoop) { run_limited(code) }
+    assert_raises(AutoRun::SilentLoop) do
+      AutoRun.with_time_limit(["chunky.rb"], 0.2) { eval(code, binding, "chunky.rb") }
+    end
+    assert_equal 3, run_limited(%(eval("1 + 2")))
+  end
+
+  # past MAX_LEARNED pieces, one that defines a method no newer piece
+  # defines again stays watched: its method can still be called
+  def test_a_method_stays_watched_after_many_runs
+    bind = binding
+    name = "spin_late_#{object_id}"
+    run_limited("def #{name}\n  n = 1\n  n += 1 while n > 0\nend", 0.2, bind)
+    (AutoRun.singleton_class::MAX_LEARNED + 5).times { |i| run_limited("y = #{i}", 0.2, bind) }
+    assert_operator AutoRun.learned.size, :<=, AutoRun.singleton_class::MAX_LEARNED
+    assert_raises(AutoRun::TooLong) { run_limited(name, 0.2, bind) }
+  end
+
+  def test_a_redefined_method_lets_its_old_piece_go
+    bind = binding
+    name = "again_#{object_id}"
+    2.times { run_limited("def #{name} = 1", 0.2, bind) }
+    (AutoRun.singleton_class::MAX_LEARNED + 5).times { |i| run_limited("z = #{i}", 0.2, bind) }
+    assert_equal 1, AutoRun.learned.count { |_, _, names| names.include?(name) }
+  end
+
+  def test_definitions_name_where_a_method_lives
+    data = RubyVM::InstructionSequence.compile("class Fox\n  def to_s = 'fox'\n  def self.x = 1\nend\ndef top = 2").to_a
+    assert_equal ["<class:Fox>/to_s", "<class:Fox>/self.x", "top"], AutoRun.send(:definitions, data)
+  end
 end

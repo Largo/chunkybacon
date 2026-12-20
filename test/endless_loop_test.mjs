@@ -74,6 +74,16 @@ const codeCells = page => page.$$eval('.run-cell', list => list.map(b => b.getAt
   check('▶ below a cell that never ends: it stops, this one runs', r.out.includes('below') && r.seconds < 2 * LIMIT + 20, `${r.seconds}s ${r.out}`);
   await page.evaluate(([i]) => window.cellEditors[i].setValue('puts 1'), [String(first)]);
 
+  // a silent loop an eval compiles while the cell runs is not started either
+  r = await run(page, second, 'x = 0\neval("while true do x = 1 end")');
+  check('▶: a silent loop inside an eval is not started', /Not run/.test(r.out) && r.seconds < 10, `${r.seconds}s ${r.out}`);
+
+  // a sketch's setup runs inside the limit too
+  r = await run(page, second, 'require "processing"\nusing Processing\nsetup do\n  size 100, 100\n  n = 0\n  while n >= 0\n    n += 1\n  end\nend\ndraw do\nend');
+  check("▶: a sketch's setup that never ends stops", /Stopped after/.test(r.out), `${r.seconds}s ${r.out}`);
+  r = await run(page, second, 'puts "still here"');
+  check('the page runs the next cell afterwards', r.out.includes('still here'), r.out);
+
   // a fast cell stays fast: the limit watches, it does not slow down much
   r = await run(page, second, 's = 0\n200_000.times { |i| s += i }\ns');
   check('a quick loop still runs through', r.out.includes('19999900000'), `${r.seconds}s ${r.out}`);

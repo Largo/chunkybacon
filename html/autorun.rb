@@ -128,10 +128,15 @@ module AutoRun
         iseq = tp.instruction_sequence
         next unless iseq && own?(iseq.path, paths)
 
-        calls = loop_kind(iseq.to_a) == :calls
-        learn(iseq, calls)
+        data = iseq.to_a
+        kind = loop_kind(data)
+        # code compiled while it runs (eval, load): checked here, as ▶ checks
+        # a cell before it starts - raising stops it before its first line
+        raise SilentLoop if kind == :silent
+
+        learn(iseq, kind == :calls, definitions(data))
         watch.(iseq, %i[line], &tick)
-        every_call.() if calls
+        every_call.() if kind == :calls
       end
       compiled.enable { yield }
     ensure
@@ -142,19 +147,41 @@ module AutoRun
     end
 
     # the learner's code compiled so far (its methods stay after the lesson's
-    # binding is replaced): the newest MAX_LEARNED pieces
+    # binding is replaced). Past MAX_LEARNED pieces the oldest go - but not
+    # one that defines a method or class a newer piece has not defined again:
+    # that method can still be called, and its loop must still be stopped
     MAX_LEARNED = 300
 
     def learned = (@learned ||= [])
 
-    def learn(iseq, calls)
-      learned << [iseq, calls]
-      learned.shift while learned.size > MAX_LEARNED
+    def learn(iseq, calls, defines = [])
+      learned << [iseq, calls, defines]
+      return if learned.size <= MAX_LEARNED
+
+      newer = Hash.new(0)
+      learned.each { |_, _, names| names.each { |name| newer[name] += 1 } }
+      drop = learned.size - MAX_LEARNED
+      learned.reject! do |_, _, names|
+        next false if drop.zero? || names.any? { |name| newer[name] == 1 }
+
+        names.each { |name| newer[name] -= 1 }
+        drop -= 1
+        true
+      end
     end
 
     # Runs the block, raising +error+ (Stopped) once the learner's own code
     # (lines in +paths+) has run longer than +seconds+.
-    def with_time_limit(paths, seconds = LIMIT, error: Stopped)
+    def with_time_limit(paths, seconds = LIMIT, error: Stopped, &block)
+      # a silent loop compiled while the run runs (eval) is not started
+      compiled = TracePoint.new(:script_compiled) do |tp|
+        iseq = tp.instruction_sequence
+        raise SilentLoop if iseq && own?(iseq.path, paths) && loop_kind(iseq.to_a) == :silent
+      end
+      compiled.enable { time_limited(paths, seconds, error, &block) }
+    end
+
+    def time_limited(paths, seconds, error)
       @deadline = clock + seconds
       @limited = true
       events = 0
@@ -259,6 +286,29 @@ module AutoRun
         end
       end
       kind
+    end
+
+    # the methods and classes a piece of code defines, by where they live:
+    # "<class:Fox>/to_s", "<class:Fox>/self.x", "top"
+    def definitions(data, prefix = "", out = [])
+      body = data.last
+      return out unless body.is_a?(Array)
+
+      body.each do |item|
+        next unless item.is_a?(Array)
+
+        item.each do |arg|
+          next unless nested?(arg)
+
+          label = arg[5].to_s
+          case arg[9]
+          when :method then out << "#{prefix}#{'self.' if item.first == :definesmethod}#{label}"
+          when :class then definitions(arg, "#{prefix}#{label}/", out)
+          else definitions(arg, prefix, out)
+          end
+        end
+      end
+      out
     end
 
     def nested?(arg) = arg.is_a?(Array) && arg.first == "YARVInstructionSequence/SimpleDataFormat"

@@ -2265,7 +2265,7 @@ class ChunkyApp
     EarlierCells.rehearsing = live
     list.each do |i, code|
       # a rehearsal is inside the live run's limit; on ▶ each cell has its own
-      error = live ? run_quietly(i, code) : run_limited([EVAL_FILE]) { run_quietly(i, code) }
+      error = live ? run_quietly(i, code) : run_limited(own_paths(EVAL_FILE)) { run_quietly(i, code) }
       ran << i
       if error
         failed << i
@@ -2435,9 +2435,9 @@ class ChunkyApp
           evaluate(idx, source, file).tap { start_sketch }
         end
       elsif recorder
-        run_limited(own_paths(file)) { recorder.run { evaluate(idx, source, file) } }.tap { start_sketch }
+        run_limited(own_paths(file)) { recorder.run { evaluate(idx, source, file) }.tap { start_sketch } }
       else
-        run_limited(own_paths(file)) { evaluate(idx, source, file) }.tap { start_sketch }
+        run_limited(own_paths(file)) { evaluate(idx, source, file).tap { start_sketch } }
       end
     rescue Exception => e
       error = e
