@@ -1449,8 +1449,8 @@ class ChunkyApp
     # does not pass for CRuby's
     return session[:buffer].empty? ? "irb>" : "irb*" if session[:pico]
 
-    depth = session[:buffer].empty? ? 0 : session[:buffer].lines.length
-    format("irb(main):%03d:%d%s", session[:line], depth, depth.positive? ? "*" : ">")
+    # like IRB 1.9 and later: irb(main):001>, and irb(main):002* while it waits
+    format("irb(main):%03d%s", session[:line], session[:buffer].empty? ? ">" : "*")
   end
 
   def irb_widget_html(sid)
@@ -1485,6 +1485,7 @@ class ChunkyApp
       return picoruby_irb_line(term, session, line, append)
     else
       session[:buffer] = session[:buffer].empty? ? line : session[:buffer] + "\n" + line
+      session[:line] += 1   # IRB numbers every line it reads, finished or not
       old_stdout = $stdout
       buffer = StringIO.new
       $stdout = buffer
@@ -1507,7 +1508,6 @@ class ChunkyApp
 
       unless incomplete
         session[:buffer] = ""
-        session[:line] += 1
         append += "<pre class=\"irb-stdout\">#{AnsiHtml.to_html(buffer.string)}</pre>" unless buffer.string.empty?
         if error
           append += "<div class=\"irb-error\">#{escape_html("#{error.class}: #{error.message.lines.first.to_s.strip}")}</div>"
