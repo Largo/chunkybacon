@@ -20934,7 +20934,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>„Meintest du <code>fruehstueck</code>?“ Ruby hat <code>fruehstuck</code> mit jedem Namen verglichen, den es kennt, und den ähnlichsten genommen. Ähnlichkeit muss also eine Zahl sein. Bei gleich langen Wörtern zählst du die Stellen, an denen sie sich unterscheiden: der <strong>Hamming-Abstand</strong>. <code>zip</code> bildet Buchstabenpaare, <code>count</code> zählt die ungleichen:</p>"
+            "html": "<p>Ein <code>NameError</code>, darunter: „Meintest du <code>fruehstueck</code>?“ Ruby hat <code>fruehstuck</code> mit jedem Namen verglichen, den es kennt, und den ähnlichsten genommen. Ähnlichkeit muss also eine Zahl sein. Bei gleich langen Wörtern zählst du die Stellen, an denen sie sich unterscheiden: der <strong>Hamming-Abstand</strong>. <code>zip</code> bildet Buchstabenpaare, <code>count</code> zählt die ungleichen:</p>"
           },
           {
             "t": "c",
@@ -21064,7 +21064,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“Did you mean <code>breakfast</code>?” Ruby compared <code>breakfst</code> with every name it knows and took the most similar one. So similarity has to be a number. For words of the same length, count the places where they differ: the <strong>Hamming distance</strong>. <code>zip</code> pairs up the letters, <code>count</code> counts the unequal pairs:</p>"
+            "html": "<p>A <code>NameError</code>, and below it: “Did you mean <code>breakfast</code>?” Ruby compared <code>breakfst</code> with every name it knows and took the most similar one. So similarity has to be a number. For words of the same length, count the places where they differ: the <strong>Hamming distance</strong>. <code>zip</code> pairs up the letters, <code>count</code> counts the unequal pairs:</p>"
           },
           {
             "t": "c",
@@ -21194,7 +21194,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>「もしかして <code>breakfast</code>？」と出ました。Rubyは<code>breakfst</code>を知っている名前すべてと比べて、いちばん似ているものを選びました。そのためには、似ている度合いを数にする必要があります。同じ長さの2つの単語なら、文字がちがう位置を数えます。これが<strong>ハミング距離</strong>です。<code>zip</code>が文字を組にして、<code>count</code>が合わない組を数えます：</p>"
+            "html": "<p><code>NameError</code>の下に「もしかして <code>breakfast</code>？」と出ました。Rubyは<code>breakfst</code>を知っている名前すべてと比べて、いちばん似ているものを選びました。そのためには、似ている度合いを数にする必要があります。同じ長さの2つの単語なら、文字がちがう位置を数えます。これが<strong>ハミング距離</strong>です。<code>zip</code>が文字を組にして、<code>count</code>が合わない組を数えます：</p>"
           },
           {
             "t": "c",
@@ -21324,7 +21324,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>« Did you mean <code>breakfast</code>? » (« Vouliez-vous dire… ? ») Ruby a comparé <code>breakfst</code> à tous les noms qu’il connaît et a pris le plus proche. La ressemblance doit donc être un nombre. Pour des mots de même longueur, comptez les positions où ils diffèrent : c’est la <strong>distance de Hamming</strong>. <code>zip</code> forme des paires de lettres, <code>count</code> compte celles qui diffèrent :</p>"
+            "html": "<p>Une <code>NameError</code>, et en dessous : « Did you mean <code>breakfast</code>? » (« Vouliez-vous dire… ? ») Ruby a comparé <code>breakfst</code> à tous les noms qu’il connaît et a pris le plus proche. La ressemblance doit donc être un nombre. Pour des mots de même longueur, comptez les positions où ils diffèrent : c’est la <strong>distance de Hamming</strong>. <code>zip</code> forme des paires de lettres, <code>count</code> compte celles qui diffèrent :</p>"
           },
           {
             "t": "c",
@@ -21454,7 +21454,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>“Did you mean <code>breakfast</code>?” (“Intendevi…?”). Ruby ha confrontato <code>breakfst</code> con tutti i nomi che conosce e ha preso il più simile. La somiglianza deve quindi essere un numero. Per parole della stessa lunghezza conta le posizioni in cui sono diverse: è la <strong>distanza di Hamming</strong>. <code>zip</code> mette le lettere in coppia, <code>count</code> conta le coppie diverse:</p>"
+            "html": "<p>Un <code>NameError</code>, e sotto: “Did you mean <code>breakfast</code>?” (“Intendevi…?”). Ruby ha confrontato <code>breakfst</code> con tutti i nomi che conosce e ha preso il più simile. La somiglianza deve quindi essere un numero. Per parole della stessa lunghezza conta le posizioni in cui sono diverse: è la <strong>distanza di Hamming</strong>. <code>zip</code> mette le lettere in coppia, <code>count</code> conta le coppie diverse:</p>"
           },
           {
             "t": "c",
