@@ -576,7 +576,8 @@ module JS
          setCellTabSrc clearCellTabSrc scrollTo].each do |name|
         props[name] = proc { |*args| @calls << [name, *args]; nil }
       end
-      props["confirm"] = proc { |_msg| @confirm }
+      props["confirm"] = proc { |msg| @confirms << msg.to_s; @confirm }
+      @confirms = []
       # as the browser's: /ja/ループ goes in the address as %E3%83%AB...
       props["encodeURIComponent"] = proc { |text| ERB::Util.url_encode(text.to_s) }
       props["decodeURIComponent"] = proc { |text| URI.decode_uri_component(text.to_s) }
@@ -586,6 +587,7 @@ module JS
     end
 
     attr_writer :confirm, :narrow
+    attr_reader :confirms
 
     def location = props["location"]
 

@@ -292,6 +292,7 @@ module ChunkyShell
       return @cheatsheet&.open_at(cheat.getAttribute("data-cheat")) unless cheat.nil?
       return reveal_hint(target.getAttribute("data-idx").to_i) if css_class.include?("hint-cell")
       return apply_solution(target.getAttribute("data-idx").to_i) if css_class.include?("hint-apply")
+      return ask_reset_cell(target.getAttribute("data-idx").to_i) if css_class.include?("reset-cell")
       return toggle_live if css_class.include?("live-toggle")
       step = css_class.include?("step-cell")
       return unless step || css_class.include?("run-cell")
@@ -528,8 +529,9 @@ module ChunkyShell
       step = @course.stepper?(idx) ? [ui.stepButton, ui.stepCellLabel] : nil
       tab_labels = [(ui[:tabsLabel] || "Files").to_s, (ui[:tabReadonly] || "read-only").to_s]
       hint = [ui.hintButton, ui.hintCellLabel, ui.hintLabel]
+      reset = [ui.resetCell, ui.resetCellLabel]
       el("lessonBody").innerHTML = View.lesson_html(cells, ui.taskLabel, ui.runCell, live_toggle_html, ui.runCellLabel, step, tab_labels, hint,
-                                                    ui.bonusLabel, @course.runs_on(idx))
+                                                    ui.bonusLabel, @course.runs_on(idx), reset)
       number = 0
       cells.each_with_index do |cell, i|
         next unless code_cell?(cell)
@@ -703,25 +705,59 @@ module ChunkyShell
     end
 
     def reset_lesson
-      id = current_lesson_id
-      current_cells.each_with_index do |cell, i|
-        next unless code_cell?(cell)
-
-        Store.remove(Store.code_key(@lang, id, i, cell.code))
-        set_code(i, cell.code)
-        # an editable tab goes back to its starter too
-        @course.tabs(cell).each_with_index do |tab, k|
-          next unless tab[:src].nil?
-
-          Store.remove(Store.tab_key(@lang, id, i, tab[:name].to_s, tab[:code].to_s))
-          set_code("#{i}-#{k + 1}", tab[:code].to_s)
-        end
-        out = el("cell-out-#{i}")
-        out.style.display = "none" if out
-        reset_hints(i) if cell.t == "x"
-      end
+      current_cells.each_with_index { |cell, i| reset_cell(i, cell) if code_cell?(cell) }
       @bridge.reset
       show_bubble(ui.welcome, nil)
+    end
+
+    # ↺ in a cell's toolbar: only this cell goes back to its starter. The
+    # kernel keeps its binding - the variables of the cells around it stay.
+    # Asked first only when there is something to lose; not while it runs.
+    def ask_reset_cell(idx)
+      cell = current_cells[idx]
+      return unless cell && code_cell?(cell) && !@running[idx]
+      return if cell_changed?(idx, cell) && !JSG.w.confirm(format(ui.resetCellConfirm, @cell_numbers[idx] || idx + 1))
+
+      reset_cell(idx, cell)
+      _, button = cell_parts(idx)
+      button.focus if button
+    end
+
+    # the cell's code and its editable tabs: saved code forgotten, the
+    # starters back in the editors, the output and the hints gone
+    def reset_cell(idx, cell)
+      id = current_lesson_id
+      drop_live_run(idx)
+      Store.remove(Store.code_key(@lang, id, idx, cell.code))
+      set_code(idx, cell.code)
+      # an editable tab goes back to its starter too
+      @course.tabs(cell).each_with_index do |tab, k|
+        next unless tab[:src].nil?
+
+        Store.remove(Store.tab_key(@lang, id, idx, tab[:name].to_s, tab[:code].to_s))
+        set_code("#{idx}-#{k + 1}", tab[:code].to_s)
+      end
+      out = el("cell-out-#{idx}")
+      out.style.display = "none" if out
+      reset_hints(idx) if cell.t == "x"
+    end
+
+    # does the editor (or an editable tab) hold something else than the starter?
+    def cell_changed?(idx, cell)
+      return true if editor_code(idx.to_s) != cell.code.to_s
+
+      changed = false
+      @course.tabs(cell).each_with_index do |tab, k|
+        next unless tab[:src].nil? && tab[:readonly] == false
+
+        changed = true if editor_code("#{idx}-#{k + 1}") != tab[:code].to_s
+      end
+      changed
+    end
+
+    def editor_code(key)
+      editor = JSG.w.cellEditors[key]
+      editor.nil? ? "" : editor.getValue.to_s
     end
 
     # what localStorage holds now, in the language it names
