@@ -31,7 +31,10 @@ module ExerciseFeedback
     return false unless entry.is_a?(Hash) && entry["if"].is_a?(String) && entry["say"].is_a?(String)
 
     !!eval(entry["if"], bind, FILE) # rubocop:disable Security/Eval - the lesson's own condition, like its check
-  rescue Exception # rubocop:disable Lint/RescueException - like main.rb's check_exercise
+  rescue Exception => e # rubocop:disable Lint/RescueException - like main.rb's check_exercise
+    # past ▶'s time limit: the check says so (main.rb's check_exercise)
+    raise if defined?(AutoRun::TooLong) && e.is_a?(AutoRun::TooLong)
+
     false
   end
 

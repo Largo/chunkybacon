@@ -3664,9 +3664,10 @@ cell: plain Ruby ("spinel": true)       (main.rb wraps it: spinel(code) -> spine
   dispatches to it where its analysis knows the receiver.)
   `docs/limitations.md` in Spinel's repository is the full list.
   Integers overflow fast at 32 bits: `x += 1 while true` is a `RangeError`
-  within milliseconds, not an endless loop. CRuby's run of a cell has no
-  time limit, as no ▶ run has (a TracePoint, AutoRun's way, makes fib 5-13
-  times slower - the time beside Spinel's would be wrong): an endless loop
+  within milliseconds, not an endless loop. CRuby's run of the program on ▶
+  is left out of ▶'s time limit (`own_paths(file, oracle: false)` in
+  main.rb: its TracePoints would make fib several times slower - the time
+  beside Spinel's would be wrong): an endless loop
   in a cell freezes the tab there, before Spinel sees it; in IRB, which is
   Spinel's alone, it is stopped after 10 s.
 - **IRB** (`show_spinel_irb`, `SpinelSession` in shell/spinel.rb): a

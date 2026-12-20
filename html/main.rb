@@ -2265,7 +2265,7 @@ class ChunkyApp
     EarlierCells.rehearsing = live
     list.each do |i, code|
       # a rehearsal is inside the live run's limit; on ▶ each cell has its own
-      error = live ? run_quietly(i, code) : run_limited(own_paths(EVAL_FILE)) { run_quietly(i, code) }
+      error = live ? run_quietly(i, code) : run_limited(own_paths(EVAL_FILE, oracle: false)) { run_quietly(i, code) }
       ran << i
       if error
         failed << i
@@ -2435,9 +2435,9 @@ class ChunkyApp
           evaluate(idx, source, file).tap { start_sketch }
         end
       elsif recorder
-        run_limited(own_paths(file)) { recorder.run { evaluate(idx, source, file) }.tap { start_sketch } }
+        run_limited(own_paths(file, oracle: false)) { recorder.run { evaluate(idx, source, file) }.tap { start_sketch } }
       else
-        run_limited(own_paths(file)) { evaluate(idx, source, file).tap { start_sketch } }
+        run_limited(own_paths(file, oracle: false)) { evaluate(idx, source, file).tap { start_sketch } }
       end
     rescue Exception => e
       error = e
@@ -2767,7 +2767,11 @@ class ChunkyApp
 
   # the files whose lines are the learner's own: the cell (or the workshop's
   # program) and what a cell hands to spinel(...)/fluxpinel(...)
-  def own_paths(file) = (workshop? ? Workshop.paths : [file]) + ChunkySpinel::ORACLE_FILES
+  # the files of the learner's own code. CRuby's run of a spinel(...) or
+  # fluxpinel(...) program counts only for a live run's limit: on ▶ its time
+  # is shown beside Spinel's, and the ▶ limit's line hooks would slow it
+  # down (HANDOVER §6n)
+  def own_paths(file, oracle: true) = (workshop? ? Workshop.paths : [file]) + (oracle ? ChunkySpinel::ORACLE_FILES : [])
 end
 
 # show_audio's side of a WAV file (experiments/05-ruby-music): read its

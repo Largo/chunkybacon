@@ -237,4 +237,16 @@ class AutoRunTest < Minitest::Test
     data = RubyVM::InstructionSequence.compile("class Fox\n  def to_s = 'fox'\n  def self.x = 1\nend\ndef top = 2").to_a
     assert_equal ["<class:Fox>/to_s", "<class:Fox>/self.x", "top"], AutoRun.send(:definitions, data)
   end
+  # a method a live run defines is watched when a check calls it after the
+  # live run (main.rb's check_exercise under with_run_limit)
+  def test_a_method_from_a_live_run_is_watched_by_the_check
+    bind = binding
+    AutoRun.with_time_limit(["chunky.rb"], 0.2) do
+      eval("def live_spin_#{object_id}\n  n = 1\n  while n > 0\n    n += 1\n  end\nend\ndef live_done_#{object_id} = 7", bind, "chunky.rb")
+    end
+    assert_raises(AutoRun::TooLong) do
+      AutoRun.with_run_limit(["chunky.rb"], 0.2) { eval("live_spin_#{object_id}", bind, "check.rb") }
+    end
+    assert_equal 7, AutoRun.with_run_limit(["chunky.rb"], 0.2) { eval("live_done_#{object_id}", bind, "check.rb") }
+  end
 end

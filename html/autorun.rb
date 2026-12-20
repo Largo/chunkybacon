@@ -174,9 +174,17 @@ module AutoRun
     # (lines in +paths+) has run longer than +seconds+.
     def with_time_limit(paths, seconds = LIMIT, error: Stopped, &block)
       # a silent loop compiled while the run runs (eval) is not started
+      # A method it defines is learned too: a check after the live run may
+      # call it under with_run_limit
       compiled = TracePoint.new(:script_compiled) do |tp|
         iseq = tp.instruction_sequence
-        raise SilentLoop if iseq && own?(iseq.path, paths) && loop_kind(iseq.to_a) == :silent
+        next unless iseq && own?(iseq.path, paths)
+
+        data = iseq.to_a
+        kind = loop_kind(data)
+        raise SilentLoop if kind == :silent
+
+        learn(iseq, kind == :calls, definitions(data))
       end
       compiled.enable { time_limited(paths, seconds, error, &block) }
     end
