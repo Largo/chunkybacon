@@ -336,6 +336,7 @@ ruboto_sim/vendor/ruboto/toast.rb
 ruboto_sim/vendor/ruboto/widget.rb
 ruby+stdlib.wasm
 ruby2d.rb
+ruby_wasm.js
 sandbox_sim.rb
 shell/app.rb
 shell/boot.rb

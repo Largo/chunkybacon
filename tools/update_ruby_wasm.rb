@@ -25,7 +25,9 @@ system("tar", "xzf", tgz, "-C", dir) or abort "untar failed"
 iife = File.read(File.join(dir, "package/dist/browser.script.iife.js"))
 cdn_fetch = %r{fetch\(`https://cdn\.jsdelivr\.net/npm/\$\{pkg\.name\}@\$\{pkg\.version\}/dist/ruby\+stdlib\.wasm`\)}
 abort "CDN fetch pattern not found - loader layout changed, adjust this script" unless iife =~ cdn_fetch
-iife = iife.sub(cdn_fetch, 'fetch("ruby+stdlib.wasm")')
+# the course page's copy from Cache Storage (html/ruby_wasm.js), already on
+# its way since <head>; elsewhere (the embed) a plain fetch
+iife = iife.sub(cdn_fetch, 'window.chunkyRubyWasm ? window.chunkyRubyWasm.response() : fetch("ruby+stdlib.wasm")')
 
 File.write(File.join(HTML, "browser.script.iife.js"), iife)
 FileUtils.cp(File.join(dir, "package/dist/ruby+stdlib.wasm"), File.join(HTML, "ruby+stdlib.wasm"))

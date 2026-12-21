@@ -86,6 +86,10 @@
   <script src="pages.js" defer></script>
   <script src="welcome.js" defer></script>
   <script src="legal_links.js" defer></script>
+  <!-- CRuby (10 MB) into Cache Storage once this page is idle, so the
+       course starts without the wait (ruby_wasm.js); not on a slow or
+       data-saving connection -->
+  <script src="ruby_wasm.js" defer data-start="idle"></script>
 </head>
 <body>
 
