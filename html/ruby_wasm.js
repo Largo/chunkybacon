@@ -12,8 +12,8 @@
 //
 // A cached copy is still checked: one conditional request (If-None-Match,
 // a 304 of a few hundred bytes), so after a deploy the new Ruby comes at
-// once and never meets an old main.rb. Without a network the cached copy
-// is used; without Cache Storage (an opaque origin, some private modes)
+// once and never meets an old main.rb. Without a network, or with a
+// server error for the check, the cached copy is used; without Cache Storage (an opaque origin, some private modes)
 // it is a plain fetch, as before.
 (function () {
   "use strict";
@@ -50,6 +50,8 @@
           // cache "no-store": past the HTTP cache, our validators reach the server
           return fetch(URL_, { cache: "no-store", headers: validators(cached) }).then(function (response) {
             if (response.status === 304) return keep ? cached : null;
+            // a server error (a 500 mid-deploy) is no answer either: the copy
+            if (!response.ok) return keep ? cached : null;
             return fresh(store, response, keep);
           }, function () {
             return keep ? cached : null;   // offline: the copy we have

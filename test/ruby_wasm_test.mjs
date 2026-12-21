@@ -63,6 +63,14 @@ await page.goto(COURSE + '#hallo');
 check('without an answer for the wasm, the copy starts Ruby', await kernelReady(page));
 await ctx.unroute(WASM);
 
+// a server error for the check (a 500 mid-deploy): the copy too, kept
+await ctx.route(WASM, route => route.fulfill({ status: 500, body: 'oops' }));
+await page.goto('about:blank');
+await page.goto(COURSE + '#hallo');
+check('with a 500 for the wasm, the copy starts Ruby', await kernelReady(page));
+check('…and stays', (await cachedEtag(page)) === etag, await cachedEtag(page));
+await ctx.unroute(WASM);
+
 // a new version on the server (another ETag): downloaded and kept
 await ctx.route(WASM, async route => {
   const headers = { ...route.request().headers() };
