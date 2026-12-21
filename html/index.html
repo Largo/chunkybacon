@@ -34,12 +34,16 @@
       }
     </script>
     <!-- The page is drawn by Ruby on PicoRuby.wasm (shell/, 0.9 MB), the
-         lessons' code runs on CRuby ruby.wasm (main.rb, 10 MB), which loads
+         lessons' code runs on CRuby ruby.wasm (main.rb, 10 MB), which starts
          once the page is up (shell/bridge.js). The shell's runtime downloads
          from here on, while the rest of the page loads. -->
     <link rel="modulepreload" href="assets/picoruby/picoruby.js">
     <link rel="preload" href="assets/picoruby/picoruby.wasm" as="fetch" type="application/wasm" crossorigin>
     <link rel="preload" href="assets/picoruby/init.iife.js" as="script">
+    <!-- CRuby's 10 MB too, at low priority: from Cache Storage after the
+         first visit, else downloading while the shell starts (ruby_wasm.js);
+         browser.script.iife.js takes this download when the kernel starts -->
+    <script src="ruby_wasm.js" async data-start="now"></script>
     <script>
       // The Ruby sources (main.rb and what it require_relative's, the
       // shell's files) are loaded with fetch(), which reuses a cached copy

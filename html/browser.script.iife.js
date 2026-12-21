@@ -2890,7 +2890,7 @@ SOFTWARE.
    */
   const main$1 = async (pkg, options) => {
       const scriptEnv = parseDataEnv(document.currentScript);
-      const response = fetch("ruby+stdlib.wasm");
+      const response = window.chunkyRubyWasm ? window.chunkyRubyWasm.response() : fetch("ruby+stdlib.wasm");
       const module = await compileWebAssemblyModule(response);
       const { vm } = await DefaultRubyVM(module, Object.assign(Object.assign({}, options), { env: Object.assign(Object.assign({}, scriptEnv), void 0 ) }));
       await mainWithRubyVM(vm);

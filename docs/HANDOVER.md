@@ -263,6 +263,7 @@ test/progress_test.mjs     Playwright: progress file, workshop, folder (52 check
 test/boot_failure_test.mjs Playwright: what the page says when a runtime fails
 test/language_test.mjs     Playwright: which language a visitor gets (11 checks)
 test/offline_test.mjs      Playwright: offline mode, behind a proxy it takes down
+test/ruby_wasm_test.mjs    Playwright: CRuby's wasm in Cache Storage, a 304 on the next visit (§6c2)
 test/embed_test.mjs        Playwright: an embedded cell on another (made-up) site (§6k)
 test/picoruby_test.mjs     Playwright: the PicoRuby lesson - cells, IRB, exercise, live runs, the stop (§6m)
 test/jruby_test.mjs        Playwright: the JRuby lesson - every demo, CRuby's side, the exercise, en + de,
@@ -1419,6 +1420,35 @@ no service worker is registered and nothing changes. The choice is
   offline switch does not reach a service worker in Firefox, so the test
   puts a proxy in front of `BASE` and takes that down instead. To look at it
   in a browser: DevTools → Application → Service workers / Cache storage.
+
+## 6c2. Ruby kept between visits (`ruby_wasm.js`)
+
+Without offline mode, too, a visitor downloads CRuby's `ruby+stdlib.wasm`
+(10 MB gzipped, 32 MB in memory) once, not on every visit:
+
+- **Cache Storage, not the HTTP cache.** nginx sends no `Cache-Control` for
+  the wasm, and a browser's HTTP cache often does not keep a file this big
+  at all (measured in Chrome 156: even `cache: "force-cache"` downloaded all
+  10 MB again). `html/ruby_wasm.js` keeps it in the cache
+  `chunky-ruby-wasm-1` under `ruby+stdlib.wasm`.
+- **Checked every time.** A copy goes out with its ETag/Last-Modified as
+  `If-None-Match`/`If-Modified-Since` (`cache: "no-store"`, so the request
+  reaches the server): a 304 of ~300 bytes uses the copy, a 200 replaces
+  it. So after a deploy the new Ruby comes at once and never meets an old
+  `main.rb`. No answer at all (offline) uses the copy.
+- **Started with the page.** index.html loads `ruby_wasm.js` `async` with
+  `data-start="now"`: the request goes out at ~0.7 s (low priority, the
+  shell's files first) instead of when the shell is up (~1.6 s). The loader
+  (`browser.script.iife.js`, patched by `tools/update_ruby_wasm.rb`) takes
+  that same download through `chunkyRubyWasm.response()`; without
+  `ruby_wasm.js` (the embed) it is a plain `fetch` as before.
+- **The landing page fills it.** welcome.html loads it `defer` with
+  `data-start="idle"`: once the page has loaded and is idle, the wasm goes
+  into the cache without being kept in memory, so "Begin with lesson 1"
+  finds Ruby there. Not with Save-Data on or on a 2G connection.
+- Test: `test/ruby_wasm_test.mjs` (landing page → cache, the course's 304,
+  the copy when the wasm gets no answer, a new ETag replacing the copy). In
+  a browser: DevTools → Application → Cache storage → chunky-ruby-wasm-1.
 
 ## 6d. The 📦 Program button (lesson `spinel`: Windows and Linux programs)
 
