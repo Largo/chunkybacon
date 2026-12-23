@@ -98,5 +98,7 @@ jobs:
       - name: Test main
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE: ${{ github.event.pull_request.base.ref }}
-        run: gh workflow run test.yml --repo "$GITHUB_REPOSITORY" --ref "$BASE"
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .base.ref)
+          gh workflow run test.yml --repo "$GITHUB_REPOSITORY" --ref "$base"
