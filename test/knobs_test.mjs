@@ -42,6 +42,14 @@ check('a line without a plain value switches the knob off', await hunger.isDisab
 await page.evaluate(() => window.cellEditors['1'].undo());
 check('and undo switches it on again', !(await hunger.isDisabled()));
 
+// ---- a knob turned while SQLite (or Python) loads ----
+await page.evaluate(() => { window.chunkySqlite.loading = new Promise((done) => { window.loadOver = () => { window.chunkySqlite.loading = null; done(true); }; }); });
+await hunger.fill('9');
+await page.waitForTimeout(700);
+const meanwhile = await page.locator('#cell-out-1').innerText();
+await page.evaluate(() => window.loadOver());
+check('a knob turned while SQLite loads runs once it is there', await page.waitForFunction((was) => document.getElementById('cell-out-1').innerText !== was, meanwhile, { timeout: 5000 }).then(() => true, () => false), meanwhile);
+
 // ---- a decimal step ----
 await open('bereiche');
 const water = page.locator('#cell-knobs-7 input');
@@ -61,6 +69,12 @@ await page.waitForSelector('.playground .cell-out img');
 await page.waitForTimeout(2000);
 check('its own run does not replace the picture ▶ drew', await page.locator('.playground .cell-out img').first()
   .evaluate((img) => atob(img.src.split(',')[1]).includes('animateMotion')));
+
+// ---- a Turtle the learner changed stays under the live run's time limit ----
+await open('turtle');
+await page.evaluate(() => { const e = window.cellEditors['1']; e.setValue('class Mine < Turtle\n  def to_data_url\n    loop { 1 + 1 }\n  end\nend\nshow_image Mine.new'); window.chunkyTurned(1, 'done'); });
+check('an endless to_data_url is stopped', await outHas(1, 'angehalten'));
+await page.evaluate(() => { window.cellEditors['1'].undo(); Object.keys(localStorage).filter((k) => k.startsWith('chunky_cell_de_turtle')).forEach((k) => localStorage.removeItem(k)); });
 
 // ---- a playground ----
 await open('turtle');

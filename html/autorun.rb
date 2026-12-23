@@ -272,6 +272,23 @@ module AutoRun
       end
     end
 
+    # true when +object+ is a plain instance of the first of the page's own
+    # +classes+ and the learner changed no method of them: only then may its
+    # work run untraced. A subclass, a reopened class, a prepended module or a
+    # method of the object's own may hold a loop only the time limit ends.
+    def unchanged?(object, *classes)
+      return false unless object.instance_of?(classes.first) && object.singleton_methods.empty?
+
+      classes.all? do |klass|
+        file = Object.const_source_location(klass.name).first
+        own = klass.instance_methods(false) + klass.private_instance_methods(false)
+        methods = own.map { |name| klass.instance_method(name) } +
+                  klass.singleton_methods(false).map { |name| klass.method(name) }
+        klass.ancestors.first.equal?(klass) &&
+          methods.all? { |method| [nil, file].include?(method.source_location&.first) }
+      end
+    end
+
     attr_writer :library_time
 
     def library_time = @library_time || 0.0

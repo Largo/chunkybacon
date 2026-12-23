@@ -292,6 +292,28 @@ class LiveTest < Minitest::Test
     assert_equal [["autorun", play]], calls("autorun")
   end
 
+  def test_a_reset_playground_runs_though_its_last_run_was_slow
+    start_ready(hash: "#turtle")
+    play = find(".playground .run-cell").attrs["data-idx"].to_i
+    window.confirm = true
+    turn(play)
+    live_ran(play, "ok", 0.6)
+    click(find(".reset-cell[data-idx='#{play}']"))
+    assert_equal 2, calls("autorun").length
+  end
+
+  def test_a_knob_refused_while_python_loads_runs_afterwards
+    start_ready(hash: "#wenn")
+    bridge = window.props["ChunkyBridge"]
+    takes = bridge["autorun"]
+    bridge["autorun"] = proc { false }
+    turn(1)
+    assert_empty calls("autorun")
+    bridge["autorun"] = takes
+    fire("chunky:load-over")
+    assert_equal [["autorun", 1]], calls("autorun")
+  end
+
   def test_running_an_untouched_starter_saves_nothing
     start_ready(hash: "#turtle")
     code = JSON.parse(File.read(LESSONS_JSON))["lessons"][lesson_number("turtle") - 1]["de"]["cells"][1]["code"]

@@ -178,6 +178,33 @@ class AutoRunTest < Minitest::Test
     assert_equal :done, result
   end
 
+  class Pen
+    Dot = Struct.new(:x) { def far = x * 2 }
+    def draw = line
+    def self.make = new
+    private def line = 1
+  end
+
+  def test_unchanged_page_objects
+    unchanged = ->(object) { AutoRun.unchanged?(object, Pen, Pen::Dot) }
+    assert unchanged.(Pen.new)
+    refute unchanged.("text")
+    refute unchanged.(Class.new(Pen).new), "a subclass"
+    own = Pen.new
+    own.instance_eval("def draw = loop {}", "chunky.rb")
+    refute unchanged.(own), "a method of its own"
+    [Pen, Pen::Dot].each do |klass|
+      name = klass == Pen ? :line : :far
+      before = klass.instance_method(name)
+      klass.class_eval("def #{name} = loop {}", "chunky.rb")
+      refute unchanged.(Pen.new), "#{klass} reopened"
+      klass.remove_method(name)
+      klass.define_method(name, before)
+      klass.send(:private, name) if klass == Pen
+      assert unchanged.(Pen.new)
+    end
+  end
+
   # a cached install or a require taking longer than the limit, then a
   # moment of the learner's own code: not stopped
   def test_untraced_time_does_not_count

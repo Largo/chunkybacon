@@ -2877,8 +2877,9 @@ module Kernel
   def show_image(image, alt: nil)
     app = ChunkyApp.instance
     # drawing a turtle's picture is the page's work, not the learner's: without
-    # the live run's trace it takes half the time, which a knob's drag shows
-    url = image.is_a?(Turtle) ? AutoRun.untraced { app.image_data_url(image) } : app.image_data_url(image)
+    # the live run's trace it takes half the time, which a knob's drag shows.
+    # A Turtle the learner changed stays under the time limit
+    url = AutoRun.unchanged?(image, Turtle, Turtle::Step) ? AutoRun.untraced { app.image_data_url(image) } : app.image_data_url(image)
     app.add_image(url, alt || (image.respond_to?(:alt_text) ? image.alt_text : nil))
     nil
   end

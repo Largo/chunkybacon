@@ -1402,8 +1402,9 @@ in the code each of them changes. Added 2026-12-23 to `strings`, `wenn`,
   typing.
 - **Runs**: `window.chunkyTurned(idx, done)` → `App#turned`, a live run (§6b)
   at once, whatever the ⚡ switch says. One at a time: what is turned
-  during a run, or while CRuby loads, runs afterwards with the code as it
-  is then (`@knob_due`). A slow cell (`LIVE_SLOW`) runs only when the knob is
+  during a run, or while CRuby, Python or SQLite loads (`chunky:load-over`
+  from bridge.js), runs afterwards with the code as it is then
+  (`@knob_due`). A slow cell (`LIVE_SLOW`) runs only when the knob is
   let go (`done`). Letting go also puts the result in `#runStatus`; other
   live runs stay silent.
 - **`"playground": true`**: controls on top, then the output and the code,
@@ -1420,7 +1421,8 @@ in the code each of them changes. Added 2026-12-23 to `strings`, `wenn`,
 - **Speed** (headless Chromium in a container, 2026-12-23): the spiral of
   `turtle` about 40 ms a run, the tree at depth 7 about 140 ms - half of
   what it was, since `show_image` draws a Turtle's SVG outside the live run's
-  trace (`AutoRun.untraced`).
+  trace (`AutoRun.untraced`). Only a Turtle as the page made it: one the
+  learner changed (`AutoRun.unchanged?`) stays under the time limit.
 - `save_code` no longer stores the untouched starter of a cell with nothing
   saved: a playground runs by itself, and every write reaches the folder.
 - **Not possible** in a lesson with `"live": false` or another engine.

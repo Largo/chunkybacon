@@ -130,6 +130,7 @@ module ChunkyShell
       window.addEventListener("chunky:gems", sync: true) { |event| guard("gems") { gems_changed(event.detail.installed) } }
       window.addEventListener("chunky:installed", sync: true) { |event| guard("installed") { installed(event.detail) } }
       window.addEventListener("chunky:kernel-ready", sync: true) { guard("kernel") { kernel_ready } }
+      window.addEventListener("chunky:load-over", sync: true) { guard("load over") { run_due_knobs } }
       window.addEventListener("chunky:kernel-failed", sync: true) { guard("kernel failed") { kernel_failed } }
       # typing in a cell (index.html's initCell), for live runs
       app = self
@@ -751,6 +752,8 @@ module ChunkyShell
       end
       out = el("cell-out-#{idx}")
       out.style.display = "none" if out
+      @slow.delete(idx)   # that was the learner's code, not the starter's
+      refresh_live_toggle(idx)
       reset_hints(idx) if cell.t == "x"
     end
 
@@ -1365,6 +1368,9 @@ module ChunkyShell
       end
     end
 
+    # what waited for Ruby, or for Python or SQLite to load (bridge.js)
+    def run_due_knobs = @knob_due.keys.each { |idx| run_knob(idx) }
+
     # after every run: the next one, if a knob moved on meanwhile; else a
     # screen reader hears the result the knob was let go at (live runs
     # are silent otherwise)
@@ -1429,7 +1435,7 @@ module ChunkyShell
     def kernel_ready
       @kernel_ready = true
       kernel_status
-      @knob_due.keys.each { |idx| run_knob(idx) }
+      run_due_knobs
     end
 
     # the runs that were waiting will not happen: their cells go back to idle
