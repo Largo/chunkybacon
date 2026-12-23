@@ -9918,7 +9918,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Die zwei besten Paare aus Name und Punkten: ein Siegerpodest, ohne die ganze Liste zu sortieren.</p><p><code>partition</code> teilt eine Liste auf zwei Haufen auf: die Elemente, für die der Block <code>true</code> sagt, und den Rest. Es gibt beide Haufen in einem Array zurück, und <code>bestanden, durchgefallen = …</code> fängt sie in zwei Variablen auf:</p>"
+            "html": "<p>Die zwei Besten: ein Siegerpodest, ohne die ganze Liste zu sortieren.</p><p><code>partition</code> teilt eine Liste auf zwei Haufen auf: die Elemente, für die der Block <code>true</code> sagt, und den Rest. Es gibt beide Haufen in einem Array zurück, und <code>bestanden, durchgefallen = …</code> fängt sie in zwei Variablen auf:</p>"
           },
           {
             "t": "c",
@@ -9926,7 +9926,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> schneidet eine Liste in Stücke zu <code>n</code>: die Zeilen einer Tabelle, Viererteams. Das Alphabet hat 26 Buchstaben. Wie viele bekommt die letzte Zeile?</p>"
+            "html": "<p>Und wenn eine Liste mehr Elemente hat, als du Namen angibst? Was erwartest du in <code>andere</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "wartende = [\"Kaz\", \"Isi\", \"Noor\"]\nerste, *andere = wartende\np erste\nandere"
+          },
+          {
+            "t": "h",
+            "html": "<p>Der Stern fängt den Rest in einem Array auf. Ohne ihn fällt der Rest weg, probier es aus. Und bei zu vielen Namen?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = wartende\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>: Für <code>d</code> ist niemand mehr da.</p><p><code>each_slice(n)</code> schneidet eine Liste in Stücke zu <code>n</code>. Das Alphabet hat 26 Buchstaben. Wie viele bekommt die letzte Zeile?</p>"
           },
           {
             "t": "c",
@@ -9934,7 +9950,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fünf: Das letzte Stück bekommt, was übrig bleibt.</p><p>Auch <code>each_cons(2)</code> verteilt Stücke, aber sie überlappen sich: jedes Element zusammen mit seinem Nachbarn. Das brauchst du für Änderungen von einem Tag zum nächsten. Ohne Block reicht es die Paare weiter, an <code>to_a</code> oder gleich an <code>map</code>:</p>"
+            "html": "<p>Fünf: Das letzte Stück bekommt, was übrig bleibt.</p><p>Auch <code>each_cons(2)</code> verteilt Stücke, aber sie überlappen sich: jedes Element zusammen mit seinem Nachbarn. Ohne Block reicht es die Paare weiter, an <code>to_a</code> oder gleich an <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -9958,7 +9974,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Eine Faustregel: Wenn du dich dabei ertappst, eine Schleife mit Zähler, „vorherigem Element“ oder zwei Hilfs-Arrays zu schreiben, schau zuerst in die Werkzeugkiste. Zwei Listen nebeneinander: <code>zip</code>. Stücke: <code>each_slice</code>. Nachbarn: <code>each_cons</code>. Folgen: <code>chunk_while</code>. Zwei Haufen: <code>partition</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Aufgabe:</strong> Chunkys Schrittzähler, eine Woche lang. Mach aus <code>tage</code> und <code>schritte</code> drei Dinge: <code>pro_tag</code> – einen Hash von jedem Tag zu seinen Schritten; <code>aenderungen</code> – für jeden Tag ab Dienstag, wie viele Schritte mehr (oder weniger) als am Vortag; und <code>top_zwei</code> – die zwei grössten Schrittzahlen.</div>"
+            "html": "<p>Eine Faustregel: Wenn du dich dabei ertappst, eine Schleife mit Zähler, „vorherigem Element“ oder zwei Hilfs-Arrays zu schreiben, schau zuerst in die Werkzeugkiste.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Aufgabe:</strong> Chunkys Schrittzähler, eine Woche lang. Mach aus <code>tage</code> und <code>schritte</code> drei Dinge: <code>pro_tag</code> – einen Hash von jedem Tag zu seinen Schritten; <code>aenderungen</code> – für jeden Tag ab Dienstag, wie viele Schritte mehr (oder weniger) als am Vortag; und <code>top_zwei</code> – die zwei grössten Schrittzahlen.</div>"
           },
           {
             "t": "x",
@@ -10043,7 +10059,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The two best pairs of name and score: a podium, without sorting the whole list.</p><p><code>partition</code> splits a list into two piles: the elements for which the block says <code>true</code>, and the rest. It returns both in one array, and <code>passed, failed = …</code> catches them in two variables:</p>"
+            "html": "<p>The two best: a podium, without sorting the whole list.</p><p><code>partition</code> splits a list into two piles: the elements for which the block says <code>true</code>, and the rest. It returns both in one array, and <code>passed, failed = …</code> catches them in two variables:</p>"
           },
           {
             "t": "c",
@@ -10051,7 +10067,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> cuts a list into pieces of <code>n</code>: the rows of a table, teams of four. The alphabet has 26 letters. How many will the last row have?</p>"
+            "html": "<p>What if there are more elements than names? What do you expect in <code>others</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
+          },
+          {
+            "t": "h",
+            "html": "<p>The star catches the rest in an array. Without it the rest is dropped; try it. And too many names?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>: nobody left for <code>d</code>.</p><p><code>each_slice(n)</code> cuts a list into pieces of <code>n</code>. The alphabet has 26 letters. How many will the last row have?</p>"
           },
           {
             "t": "c",
@@ -10059,7 +10091,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Five: the last piece gets what is left.</p><p><code>each_cons(2)</code> hands out pieces too, but they overlap: every element with its neighbour. Changes from one day to the next need that. Without a block it passes the pairs on, to <code>to_a</code> or straight to <code>map</code>:</p>"
+            "html": "<p>Five: the last piece gets what is left.</p><p><code>each_cons(2)</code> hands out pieces too, but they overlap: every element with its neighbour. Without a block it passes the pairs on, to <code>to_a</code> or straight to <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -10083,7 +10115,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>A rule of thumb: when you catch yourself writing a loop with a counter, a “previous element” or two helper arrays, look in the toolbox first. Two lists side by side: <code>zip</code>. Pieces: <code>each_slice</code>. Neighbours: <code>each_cons</code>. Runs: <code>chunk_while</code>. Two piles: <code>partition</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Task:</strong> Chunky's step counter, one week long. Make three things out of <code>days</code> and <code>steps</code>: <code>per_day</code> – a hash from each day to its steps; <code>changes</code> – for every day from Tuesday on, how many steps more (or fewer) than the day before; and <code>top_two</code> – the two largest step counts.</div>"
+            "html": "<p>A rule of thumb: when you catch yourself writing a loop with a counter, a “previous element” or two helper arrays, look in the toolbox first.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Task:</strong> Chunky's step counter, one week long. Make three things out of <code>days</code> and <code>steps</code>: <code>per_day</code> – a hash from each day to its steps; <code>changes</code> – for every day from Tuesday on, how many steps more (or fewer) than the day before; and <code>top_two</code> – the two largest step counts.</div>"
           },
           {
             "t": "x",
@@ -10168,7 +10200,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>名前と点数のペアの上位2つです。リスト全体を並べかえなくても、表彰台ができます。</p><p><code>partition</code>はリストを2つの山に分けます。ブロックが<code>true</code>を返した要素と、残りです。2つの山を1つの配列に入れて返すので、<code>passed, failed = …</code>と書けば2つの変数で受け取れます：</p>"
+            "html": "<p>上位2つです。リスト全体を並べかえなくても、表彰台ができます。</p><p><code>partition</code>はリストを2つの山に分けます。ブロックが<code>true</code>を返した要素と、残りです。2つの山を1つの配列に入れて返すので、<code>passed, failed = …</code>と書けば2つの変数で受け取れます：</p>"
           },
           {
             "t": "c",
@@ -10176,7 +10208,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code>はリストを<code>n</code>個ずつに切り分けます。表の行や、4人ずつのチームです。アルファベットは26文字です。最後の行は何文字になるでしょうか？</p>"
+            "html": "<p>リストの要素が変数より多いときは、どうなるでしょうか？<code>others</code>には何が入ると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
+          },
+          {
+            "t": "h",
+            "html": "<p>アスタリスク（*）を付けた変数が、残りを配列で受け取ります。付けないと、残りは捨てられます。試してみましょう。では、変数のほうが多いときは？</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>です。<code>d</code>に入る人はもう残っていません。</p><p><code>each_slice(n)</code>はリストを<code>n</code>個ずつに切り分けます。アルファベットは26文字です。最後の行は何文字になるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -10184,7 +10232,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>5文字です。最後の切れはしは、残ったぶんです。</p><p><code>each_cons(2)</code>も切り分けますが、切れはしが重なります。どの要素も、となりの要素と組になります。前の日からの変化を調べるのにぴったりです。ブロックなしで呼ぶと、ペアを<code>to_a</code>や<code>map</code>にそのまま渡せます：</p>"
+            "html": "<p>5文字です。最後の切れはしは、残ったぶんです。</p><p><code>each_cons(2)</code>も切り分けますが、切れはしが重なります。どの要素も、となりの要素と組になります。ブロックなしで呼ぶと、ペアを<code>to_a</code>や<code>map</code>にそのまま渡せます：</p>"
           },
           {
             "t": "c",
@@ -10208,7 +10256,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>カウンターや「1つ前の要素」や2つの補助配列を使うループを書きそうになったら、まず道具箱をのぞきましょう。2つのリストを横に並べるなら<code>zip</code>、切り分けるなら<code>each_slice</code>、となり同士なら<code>each_cons</code>、連続なら<code>chunk_while</code>、2つの山なら<code>partition</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/zip.html' target='_blank'>Enumerable#zip</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_slice.html' target='_blank'>Enumerable#each_slice</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_cons.html' target='_blank'>Enumerable#each_cons</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/chunk_while.html' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>課題：</strong>Chunkyの歩数計の、1週間ぶんの記録です。<code>days</code>と<code>steps</code>から3つのものを作りましょう。<code>per_day</code>は日ごとの歩数のハッシュです。<code>changes</code>には、火曜から日曜までの毎日について、前の日より何歩多かったか（少なければマイナス）を入れます。<code>top_two</code>は、いちばん多い歩数2つです。</div>"
+            "html": "<p>カウンターや「1つ前の要素」や2つの補助配列を使うループを書きそうになったら、まず道具箱をのぞきましょう。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/zip.html' target='_blank'>Enumerable#zip</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_slice.html' target='_blank'>Enumerable#each_slice</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/each_cons.html' target='_blank'>Enumerable#each_cons</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Enumerable/i/chunk_while.html' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>課題：</strong>Chunkyの歩数計の、1週間ぶんの記録です。<code>days</code>と<code>steps</code>から3つのものを作りましょう。<code>per_day</code>は日ごとの歩数のハッシュです。<code>changes</code>には、火曜から日曜までの毎日について、前の日より何歩多かったか（少なければマイナス）を入れます。<code>top_two</code>は、いちばん多い歩数2つです。</div>"
           },
           {
             "t": "x",
@@ -10293,7 +10341,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Les deux meilleures paires de nom et de score : un podium, sans trier toute la liste.</p><p><code>partition</code> répartit une liste en deux tas : les éléments pour lesquels le bloc dit <code>true</code>, et les autres. Il renvoie les deux tas dans un seul array, et <code>passed, failed = …</code> les récupère dans deux variables :</p>"
+            "html": "<p>Les deux meilleurs : un podium, sans trier toute la liste.</p><p><code>partition</code> répartit une liste en deux tas : les éléments pour lesquels le bloc dit <code>true</code>, et les autres. Il renvoie les deux tas dans un seul array, et <code>passed, failed = …</code> les récupère dans deux variables :</p>"
           },
           {
             "t": "c",
@@ -10301,7 +10349,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> découpe une liste en morceaux de <code>n</code> : les lignes d’un tableau, des équipes de quatre. L’alphabet compte 26 lettres. Combien la dernière ligne en aura-t-elle ?</p>"
+            "html": "<p>Et si une liste a plus d’éléments que vous n’avez de noms ? Qu’attendez-vous dans <code>others</code> ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
+          },
+          {
+            "t": "h",
+            "html": "<p>L’étoile récupère le reste dans un array. Sans elle, le reste est perdu ; essayez. Et avec trop de noms ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code> : il ne reste personne pour <code>d</code>.</p><p><code>each_slice(n)</code> découpe une liste en morceaux de <code>n</code>. L’alphabet compte 26 lettres. Combien la dernière ligne en aura-t-elle ?</p>"
           },
           {
             "t": "c",
@@ -10309,7 +10373,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cinq : le dernier morceau reçoit ce qui reste.</p><p><code>each_cons(2)</code> distribue aussi des morceaux, mais ils se chevauchent : chaque élément avec son voisin. C’est ce qu’il faut pour les changements d’un jour à l’autre. Sans bloc, il transmet les paires, à <code>to_a</code> ou directement à <code>map</code> :</p>"
+            "html": "<p>Cinq : le dernier morceau reçoit ce qui reste.</p><p><code>each_cons(2)</code> distribue aussi des morceaux, mais ils se chevauchent : chaque élément avec son voisin. Sans bloc, il transmet les paires, à <code>to_a</code> ou directement à <code>map</code> :</p>"
           },
           {
             "t": "c",
@@ -10333,7 +10397,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Une règle pratique : quand vous vous surprenez à écrire une boucle avec un compteur, un « élément précédent » ou deux arrays auxiliaires, regardez d’abord dans la boîte à outils. Deux listes côte à côte : <code>zip</code>. Des morceaux : <code>each_slice</code>. Des voisins : <code>each_cons</code>. Des séries : <code>chunk_while</code>. Deux tas : <code>partition</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Exercice :</strong> Le podomètre de Chunky, pendant une semaine. Tirez trois choses de <code>days</code> et <code>steps</code> : <code>per_day</code> – un hash qui associe à chaque jour ses pas ; <code>changes</code> – pour chaque jour à partir du mardi, combien de pas de plus (ou de moins) que la veille ; et <code>top_two</code> – les deux plus grands nombres de pas.</div>"
+            "html": "<p>Une règle pratique : quand vous vous surprenez à écrire une boucle avec un compteur, un « élément précédent » ou deux arrays auxiliaires, regardez d’abord dans la boîte à outils.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Exercice :</strong> Le podomètre de Chunky, pendant une semaine. Tirez trois choses de <code>days</code> et <code>steps</code> : <code>per_day</code> – un hash qui associe à chaque jour ses pas ; <code>changes</code> – pour chaque jour à partir du mardi, combien de pas de plus (ou de moins) que la veille ; et <code>top_two</code> – les deux plus grands nombres de pas.</div>"
           },
           {
             "t": "x",
@@ -10418,7 +10482,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le due migliori coppie di nome e punteggio: un podio, senza ordinare tutto l'elenco.</p><p><code>partition</code> divide un elenco in due mucchi: gli elementi per cui il blocco dice <code>true</code>, e gli altri. Restituisce i due mucchi in un solo array, e <code>passed, failed = …</code> li raccoglie in due variabili:</p>"
+            "html": "<p>I due migliori: un podio, senza ordinare tutto l'elenco.</p><p><code>partition</code> divide un elenco in due mucchi: gli elementi per cui il blocco dice <code>true</code>, e gli altri. Restituisce i due mucchi in un solo array, e <code>passed, failed = …</code> li raccoglie in due variabili:</p>"
           },
           {
             "t": "c",
@@ -10426,7 +10490,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>each_slice(n)</code> taglia un elenco in pezzi da <code>n</code>: le righe di una tabella, squadre da quattro. L'alfabeto ha 26 lettere. Quante ne avrà l'ultima riga?</p>"
+            "html": "<p>E se un elenco ha più elementi dei nomi che indichi? Che cosa ti aspetti in <code>others</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
+          },
+          {
+            "t": "h",
+            "html": "<p>L'asterisco raccoglie il resto in un array. Senza, il resto va perso; prova. E con troppi nomi?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>: per <code>d</code> non è rimasto nessuno.</p><p><code>each_slice(n)</code> taglia un elenco in pezzi da <code>n</code>. L'alfabeto ha 26 lettere. Quante ne avrà l'ultima riga?</p>"
           },
           {
             "t": "c",
@@ -10434,7 +10514,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Cinque: l'ultimo pezzo prende quello che avanza.</p><p>Anche <code>each_cons(2)</code> distribuisce pezzi, ma si sovrappongono: ogni elemento insieme al suo vicino. È quello che serve per le variazioni da un giorno all'altro. Senza blocco passa le coppie a <code>to_a</code> o direttamente a <code>map</code>:</p>"
+            "html": "<p>Cinque: l'ultimo pezzo prende quello che avanza.</p><p>Anche <code>each_cons(2)</code> distribuisce pezzi, ma si sovrappongono: ogni elemento insieme al suo vicino. Senza blocco passa le coppie a <code>to_a</code> o direttamente a <code>map</code>:</p>"
           },
           {
             "t": "c",
@@ -10458,7 +10538,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Una regola pratica: quando ti sorprendi a scrivere un ciclo con un contatore, un “elemento precedente” o due array d'appoggio, guarda prima nella cassetta degli attrezzi. Due elenchi affiancati: <code>zip</code>. Pezzi: <code>each_slice</code>. Vicini: <code>each_cons</code>. Sequenze: <code>chunk_while</code>. Due mucchi: <code>partition</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Esercizio:</strong> Il contapassi di Chunky, per una settimana. Ricava tre cose da <code>days</code> e <code>steps</code>: <code>per_day</code>, un hash che associa a ogni giorno i suoi passi; <code>changes</code>, per ogni giorno da martedì in poi, quanti passi in più (o in meno) del giorno prima; e <code>top_two</code>, i due numeri di passi più grandi.</div>"
+            "html": "<p>Una regola pratica: quando ti sorprendi a scrivere un ciclo con un contatore, un “elemento precedente” o due array d'appoggio, guarda prima nella cassetta degli attrezzi.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-zip' target='_blank'>Enumerable#zip</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_slice' target='_blank'>Enumerable#each_slice</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-each_cons' target='_blank'>Enumerable#each_cons</a> · <a href='https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-chunk_while' target='_blank'>Enumerable#chunk_while</a></div><div class='task'><strong>Esercizio:</strong> Il contapassi di Chunky, per una settimana. Ricava tre cose da <code>days</code> e <code>steps</code>: <code>per_day</code>, un hash che associa a ogni giorno i suoi passi; <code>changes</code>, per ogni giorno da martedì in poi, quanti passi in più (o in meno) del giorno prima; e <code>top_two</code>, i due numeri di passi più grandi.</div>"
           },
           {
             "t": "x",
@@ -52039,7 +52119,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vergleiche <code>gruss(name: \"Kaz\")</code> mit einem anonymen <code>gruss(\"Kaz\", true)</code> – bei mehreren Argumenten gewinnt die Keyword-Variante klar an Lesbarkeit. Weitere Konventionen: <code>*rest</code> sammelt beliebig viele Argumente ein, Methoden mit <code>?</code> geben wahr/falsch zurück, Methoden mit <code>!</code> sind die „gefährliche“ Variante. Und: Der Wert der letzten Zeile ist automatisch der Rückgabewert.</p><p>Zur Erinnerung aus Lektion {{nr:methoden}}: Klammern sind optional. Zusammen mit Keyword-Argumenten entsteht so der deklarative Ruby-Stil, den du aus <code>attr_reader :name</code> kennst – <code>add_entry projekt: \"X\", von: \"08:30\", bis: \"10:00\"</code> liest sich fast wie Konfiguration. In verschachtelten Ausdrücken gehören die Klammern aber wieder hin.</p><p>Für timelog brauchen wir Zeitrechnung – <code>\"08:30\"</code> in Stunden seit Mitternacht:</p>"
+            "html": "<p>Vergleiche <code>gruss(name: \"Kaz\")</code> mit einem anonymen <code>gruss(\"Kaz\", true)</code> – bei mehreren Argumenten gewinnt die Keyword-Variante klar an Lesbarkeit.</p><p>Manchmal weisst du nicht, wie viele Werte kommen. Der Stern aus Lektion {{nr:listen}} (<code>erste, *andere</code>) funktioniert auch bei Parametern. Was zeigt <code>p stunden</code> wohl?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def zusammen(*stunden)\n  p stunden\n  stunden.sum\nend\n\nzusammen(1.5, 2, 0.75)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Ein Array: <code>*stunden</code> sammelt so viele Argumente ein, wie kommen. Und wenn deine Zahlen schon in einem Array stehen? Was zeigt <code>p stunden</code> jetzt?</p>"
+          },
+          {
+            "t": "c",
+            "code": "woche = [8, 7.5, 6]\nzusammen(*woche)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Drei Zahlen sind angekommen, nicht ein Array: Im Aufruf macht der Stern das Gegenteil und nimmt das Array auseinander. Lösch ihn und führ die Zelle noch einmal aus: <code>zusammen</code> bekommt das ganze Array als ein einziges Argument, und <code>sum</code> scheitert.</p><p>Zwei weitere Konventionen: Methoden mit <code>?</code> geben wahr/falsch zurück, Methoden mit <code>!</code> sind die „gefährliche“ Variante. Und: Der Wert der letzten Zeile ist automatisch der Rückgabewert.</p><p>Zur Erinnerung aus Lektion {{nr:methoden}}: Klammern sind optional. Zusammen mit Keyword-Argumenten entsteht so der deklarative Ruby-Stil, den du aus <code>attr_reader :name</code> kennst – <code>add_entry projekt: \"X\", von: \"08:30\", bis: \"10:00\"</code> liest sich fast wie Konfiguration. In verschachtelten Ausdrücken gehören die Klammern aber wieder hin.</p><p>Für timelog brauchen wir Zeitrechnung – <code>\"08:30\"</code> in Stunden seit Mitternacht:</p>"
           },
           {
             "t": "c",
@@ -52075,7 +52171,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Compare <code>greet(name: \"Kaz\")</code> with an anonymous <code>greet(\"Kaz\", true)</code> – with several arguments the keyword variant clearly wins on readability. More conventions: <code>*rest</code> collects any number of arguments, methods ending in <code>?</code> return true/false, methods ending in <code>!</code> are the “dangerous” variant. And: the value of the last line is automatically the return value.</p><p>Remember lesson {{nr:methoden}}: parentheses are optional. Combined with keyword arguments this creates the declarative Ruby style you know from <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> reads almost like configuration. In nested expressions, though, the parentheses go back in.</p><p>timelog needs time math – <code>\"08:30\"</code> as hours since midnight:</p>"
+            "html": "<p>Compare <code>greet(name: \"Kaz\")</code> with an anonymous <code>greet(\"Kaz\", true)</code> – with several arguments the keyword variant clearly wins on readability.</p><p>Sometimes you don’t know how many values will come. The star from lesson {{nr:listen}} (<code>first, *others</code>) works for parameters too. What do you expect <code>p hours</code> to show?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
+          },
+          {
+            "t": "h",
+            "html": "<p>An array: <code>*hours</code> collects however many arguments come. But what if your numbers are in an array already? What does <code>p hours</code> show now?</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Three numbers arrived, not one array: in a call the star does the opposite and takes the array apart. Remove it and run the cell again: <code>add_up</code> gets the whole array as one argument, and <code>sum</code> fails.</p><p>Two more conventions: methods ending in <code>?</code> return true/false, methods ending in <code>!</code> are the “dangerous” variant. And: the value of the last line is automatically the return value.</p><p>Remember lesson {{nr:methoden}}: parentheses are optional. Combined with keyword arguments this creates the declarative Ruby style you know from <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> reads almost like configuration. In nested expressions, though, the parentheses go back in.</p><p>timelog needs time math – <code>\"08:30\"</code> as hours since midnight:</p>"
           },
           {
             "t": "c",
@@ -52111,7 +52223,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>greet(name: \"Kaz\")</code>と、何を渡しているのかわからない<code>greet(\"Kaz\", true)</code>を比べてみてください。引数がいくつもあるときは、読みやすさの点でキーワード引数のほうがはっきり有利です。ほかにも決まりごとがあります。<code>*rest</code>は任意の数の引数をまとめて受け取ります。<code>?</code>で終わるメソッドはtrueかfalseを返し、<code>!</code>で終わるメソッドは「危険な」バージョンです。そして、最後の行の値が自動的に戻り値になります。</p><p>レッスン{{nr:methoden}}を思い出してください。メソッド呼び出しのかっこは省略できるのでした。これをキーワード引数と組み合わせると、<code>attr_reader :name</code>でおなじみの、宣言的なRubyのスタイルになります。<code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code>は、まるで設定ファイルのように読めます。ただし、式が入れ子になるときは、かっこを付けましょう。</p><p>timelogには時刻の計算が必要です。<code>\"08:30\"</code>を、午前0時から数えて何時間かという数値に直します：</p>"
+            "html": "<p><code>greet(name: \"Kaz\")</code>と、何を渡しているのかわからない<code>greet(\"Kaz\", true)</code>を比べてみてください。引数がいくつもあるときは、読みやすさの点でキーワード引数のほうがはっきり有利です。</p><p>値がいくつ渡されるか、前もってわからないこともあります。レッスン{{nr:listen}}のアスタリスク（<code>first, *others</code>）は、メソッドの引数にも使えます。<code>p hours</code>は何を表示すると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
+          },
+          {
+            "t": "h",
+            "html": "<p>配列です。<code>*hours</code>は、引数がいくつあってもまとめて受け取ります。では、数がもう配列に入っているときは？今度は<code>p hours</code>が何を表示するでしょうか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>届いたのは1つの配列ではなく、3つの数です。呼び出す側のアスタリスクは逆の働きをして、配列をばらします。アスタリスクを消して、もう一度実行してみましょう。<code>add_up</code>は配列全体を1つの引数として受け取り、<code>sum</code>がエラーになります。</p><p>決まりごとがあと2つあります。<code>?</code>で終わるメソッドはtrueかfalseを返し、<code>!</code>で終わるメソッドは「危険な」バージョンです。そして、最後の行の値が自動的に戻り値になります。</p><p>レッスン{{nr:methoden}}を思い出してください。メソッド呼び出しのかっこは省略できるのでした。これをキーワード引数と組み合わせると、<code>attr_reader :name</code>でおなじみの、宣言的なRubyのスタイルになります。<code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code>は、まるで設定ファイルのように読めます。ただし、式が入れ子になるときは、かっこを付けましょう。</p><p>timelogには時刻の計算が必要です。<code>\"08:30\"</code>を、午前0時から数えて何時間かという数値に直します：</p>"
           },
           {
             "t": "c",
@@ -52147,7 +52275,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Comparez <code>greet(name: \"Kaz\")</code> à un anonyme <code>greet(\"Kaz\", true)</code> – dès qu'il y a plusieurs arguments, la variante nommée l'emporte nettement en lisibilité. Autres conventions : <code>*rest</code> recueille un nombre quelconque d'arguments, les méthodes terminées par <code>?</code> renvoient true/false, celles terminées par <code>!</code> sont la variante « dangereuse ». Et : la valeur de la dernière ligne est automatiquement la valeur de retour.</p><p>Souvenez-vous de la leçon {{nr:methoden}} : les parenthèses sont facultatives. Combiné aux arguments nommés, cela donne le style déclaratif de Ruby que vous connaissez avec <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> se lit presque comme de la configuration. Dans les expressions imbriquées, en revanche, on remet les parenthèses.</p><p>timelog a besoin de calculs horaires – <code>\"08:30\"</code> en heures depuis minuit :</p>"
+            "html": "<p>Comparez <code>greet(name: \"Kaz\")</code> à un anonyme <code>greet(\"Kaz\", true)</code> – dès qu'il y a plusieurs arguments, la variante nommée l'emporte nettement en lisibilité.</p><p>Parfois, vous ne savez pas combien de valeurs vont arriver. L'étoile de la leçon {{nr:listen}} (<code>first, *others</code>) fonctionne aussi pour les paramètres. Que montrera <code>p hours</code>, à votre avis ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Un array : <code>*hours</code> recueille tous les arguments, quel que soit leur nombre. Et si vos nombres sont déjà dans un array ? Que montre <code>p hours</code> cette fois ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Trois nombres sont arrivés, pas un array : dans un appel, l'étoile fait l'inverse et défait l'array. Enlevez-la et réexécutez la cellule : <code>add_up</code> reçoit tout l'array comme un seul argument, et <code>sum</code> échoue.</p><p>Deux autres conventions : les méthodes terminées par <code>?</code> renvoient true/false, celles terminées par <code>!</code> sont la variante « dangereuse ». Et : la valeur de la dernière ligne est automatiquement la valeur de retour.</p><p>Souvenez-vous de la leçon {{nr:methoden}} : les parenthèses sont facultatives. Combiné aux arguments nommés, cela donne le style déclaratif de Ruby que vous connaissez avec <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> se lit presque comme de la configuration. Dans les expressions imbriquées, en revanche, on remet les parenthèses.</p><p>timelog a besoin de calculs horaires – <code>\"08:30\"</code> en heures depuis minuit :</p>"
           },
           {
             "t": "c",
@@ -52183,7 +52327,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Confronta <code>greet(name: \"Kaz\")</code> con un anonimo <code>greet(\"Kaz\", true)</code> – con più argomenti la variante keyword vince nettamente in leggibilità. Altre convenzioni: <code>*rest</code> raccoglie un numero qualsiasi di argomenti, i metodi che terminano con <code>?</code> restituiscono true/false, quelli che terminano con <code>!</code> sono la variante “pericolosa”. E ancora: il valore dell'ultima riga è automaticamente il valore di ritorno.</p><p>Ricorda la lezione {{nr:methoden}}: le parentesi sono facoltative. Insieme agli argomenti keyword nasce così lo stile dichiarativo di Ruby che conosci da <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> si legge quasi come una configurazione. Nelle espressioni annidate, però, le parentesi tornano.</p><p>timelog ha bisogno di calcoli con gli orari – <code>\"08:30\"</code> come ore dalla mezzanotte:</p>"
+            "html": "<p>Confronta <code>greet(name: \"Kaz\")</code> con un anonimo <code>greet(\"Kaz\", true)</code> – con più argomenti la variante keyword vince nettamente in leggibilità.</p><p>A volte non sai quanti valori arriveranno. L'asterisco della lezione {{nr:listen}} (<code>first, *others</code>) funziona anche per i parametri. Secondo te, che cosa mostra <code>p hours</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Un array: <code>*hours</code> raccoglie tutti gli argomenti, quanti che siano. E se i tuoi numeri sono già in un array? Che cosa mostra adesso <code>p hours</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Sono arrivati tre numeri, non un array: in una chiamata l'asterisco fa il contrario e scompone l'array. Toglilo ed esegui di nuovo la cella: <code>add_up</code> riceve l'intero array come un solo argomento, e <code>sum</code> fallisce.</p><p>Altre due convenzioni: i metodi che terminano con <code>?</code> restituiscono true/false, quelli che terminano con <code>!</code> sono la variante “pericolosa”. E ancora: il valore dell'ultima riga è automaticamente il valore di ritorno.</p><p>Ricorda la lezione {{nr:methoden}}: le parentesi sono facoltative. Insieme agli argomenti keyword nasce così lo stile dichiarativo di Ruby che conosci da <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> si legge quasi come una configurazione. Nelle espressioni annidate, però, le parentesi tornano.</p><p>timelog ha bisogno di calcoli con gli orari – <code>\"08:30\"</code> come ore dalla mezzanotte:</p>"
           },
           {
             "t": "c",
@@ -59640,6 +59800,15 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "due variabili in una volta"
         },
         {
+          "c": "first, *rest = list",
+          "l": "listen",
+          "de": "das erste Element und den Rest, als Array",
+          "en": "the first element and the rest, as an array",
+          "ja": "最初の要素と、残り（配列）",
+          "fr": "le premier élément et le reste, sous forme d'array",
+          "it": "il primo elemento e il resto, come array"
+        },
+        {
           "c": "MAX = 10",
           "l": "module",
           "de": "Konstante: Name mit Grossbuchstaben am Anfang",
@@ -61358,6 +61527,15 @@ window.LESSONS_JSON = JSON.stringify({
           "ja": "任意の数の引数を配列で",
           "fr": "un nombre quelconque d'arguments, sous forme d'array",
           "it": "un numero qualsiasi di argomenti, come array"
+        },
+        {
+          "c": "total(*list)",
+          "l": "tl-methods",
+          "de": "ein Array als einzelne Argumente übergeben",
+          "en": "pass an array as separate arguments",
+          "ja": "配列をばらして、1つずつ引数として渡す",
+          "fr": "passer un array sous forme d'arguments séparés",
+          "it": "passare un array come argomenti separati"
         },
         {
           "c": "double = ->(x) { x * 2 }",

@@ -32,6 +32,7 @@ module ChunkyShell
       "module" => { 6 => 8, 8 => 14 },
       "html" => { 7 => 13 },
       "bigdecimal" => { 9 => 11 },
+      "tl-methods" => { 3 => 7, 5 => 9 },
       "tl-mixins" => { 3 => 5 },
       "tl-cli" => { 4 => 5 },
       "tl-pattern" => { 5 => 7 },
