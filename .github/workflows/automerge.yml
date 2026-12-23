@@ -10,6 +10,12 @@ name: automerge
 # event). Anyone else's pull request waits for a person, approved or not.
 # Only the reviewed (or labelled) head commit is merged: a push after the
 # approval makes the merge fail instead of merging unreviewed code.
+#
+# The merge waits until test.yml has passed for that commit. When the tests
+# fail, this job fails and nothing is merged: push a fix (and get it
+# approved or set the label again), or, after a re-run of the tests went
+# green, re-run this job. To stop a merge that is waiting, convert the pull
+# request to a draft.
 
 on:
   pull_request_review:
@@ -20,6 +26,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write   # read the Tests runs, start one on main
 
 jobs:
   merge:
@@ -32,6 +39,7 @@ jobs:
        (github.event_name == 'pull_request_target' &&
         github.event.label.name == 'automerge'))
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check who wrote it (and who labelled it)
         env:
@@ -45,6 +53,28 @@ jobs:
           }
           allowed "$AUTHOR"
           if [ -n "$LABELLER" ]; then allowed "$LABELLER"; fi
+      - name: Wait for the tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.review.commit_id || github.event.pull_request.head.sha }}
+        run: |
+          # every 15 seconds for 30 minutes; test.yml itself stops after 20
+          for _ in $(seq 120); do
+            # the newest run counts: an older one may have been cancelled for it.
+            # A failed request counts as "no answer yet".
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml/runs?head_sha=$HEAD_SHA&event=pull_request" \
+              --jq '.workflow_runs | max_by(.run_number) // empty | "\(.status) \(.conclusion) \(.html_url)"') || run=""
+            read -r status conclusion url <<< "$run" || true
+            if [ "$status" = completed ]; then
+              if [ "$conclusion" = success ]; then echo "Tests passed: $url"; exit 0; fi
+              echo "::error::not merged, the tests ended with '$conclusion': $url"
+              exit 1
+            fi
+            echo "Tests for $HEAD_SHA: ${status:-no run yet} $url"
+            sleep 15
+          done
+          echo "::error::not merged, no finished test run for $HEAD_SHA after 30 minutes"
+          exit 1
       - name: Merge
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,3 +84,10 @@ jobs:
         run: |
           echo "Merging #$PR at $HEAD_SHA ($WHY)"
           gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge --match-head-commit "$HEAD_SHA"
+      # A merge made with the workflow's own token triggers no push workflow,
+      # so the tests of main have to be started here.
+      - name: Test main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: gh workflow run test.yml --repo "$GITHUB_REPOSITORY" --ref "$BASE"

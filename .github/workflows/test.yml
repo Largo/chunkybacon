@@ -16,6 +16,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:   # automerge.yml starts it on main after a merge
 
 permissions:
   contents: read
@@ -96,3 +97,28 @@ jobs:
 
       - name: The linter's own tests (fault injection, about 2 minutes)
         run: ruby test/lint_lessons_test.rb
+
+  # A failure on main is live already, and no pull request shows it: open an
+  # issue assigned to the repository's owner, or add to the one still open.
+  report:
+    needs: checks
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Tests fail on main
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="The tests failed on main at $GITHUB_SHA: $RUN"
+          issue=$(gh issue list --state open --limit 200 --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
