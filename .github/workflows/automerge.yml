@@ -57,13 +57,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.review.commit_id || github.event.pull_request.head.sha }}
+          # the run-name of test.yml: a commit can be the head of several pull requests
+          RUN_NAME: "PR #${{ github.event.pull_request.number }} into ${{ github.event.pull_request.base.ref }}"
         run: |
           # every 15 seconds for 30 minutes; test.yml itself stops after 20
           for _ in $(seq 120); do
             # the newest run counts: an older one may have been cancelled for it.
             # A failed request counts as "no answer yet".
             run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml/runs?head_sha=$HEAD_SHA&event=pull_request" \
-              --jq '.workflow_runs | max_by(.run_number) // empty | "\(.status) \(.conclusion) \(.html_url)"') || run=""
+              --jq '[.workflow_runs[] | select(.display_title == env.RUN_NAME)] | max_by(.run_number) // empty | "\(.status) \(.conclusion) \(.html_url)"') || run=""
             read -r status conclusion url <<< "$run" || true
             if [ "$status" = completed ]; then
               if [ "$conclusion" = success ]; then echo "Tests passed: $url"; exit 0; fi

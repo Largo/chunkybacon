@@ -11,6 +11,8 @@
 # - tools/vendor_*.rb --check, tools/build_spinel.rb --check: they compare
 #   with html/assets/..., which the deploy host builds and git does not have
 name: Tests
+# automerge.yml looks for exactly this name (empty: GitHub's default)
+run-name: "${{ github.event_name == 'pull_request' && format('PR #{0} into {1}', github.event.pull_request.number, github.event.pull_request.base.ref) || '' }}"
 
 on:
   pull_request:
@@ -29,7 +31,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 20   # ends the job as cancelled; the test steps' own limit is a failure, which `report` sees
     env:
       LC_ALL: C.UTF-8   # the tests read UTF-8 files (lessons.json, the shell's sources)
     steps:
@@ -71,6 +73,7 @@ jobs:
           ruby tools/lesson_slugs.rb --check
 
       - name: The optional server and its MCP endpoint
+        timeout-minutes: 10
         working-directory: server
         run: |
           bundle exec ruby ../test/server_test.rb
@@ -80,9 +83,11 @@ jobs:
         run: node test/make_lessons_json.js
 
       - name: The page shell under CRuby
+        timeout-minutes: 10
         run: ruby test/shell/run.rb
 
       - name: Unit tests
+        timeout-minutes: 10
         run: |
           status=0
           for name in ansi autorun dev_server earlier_cells exercise_feedback funicular game lesson_slugs \
@@ -96,6 +101,7 @@ jobs:
           exit "$status"
 
       - name: The linter's own tests (fault injection, about 2 minutes)
+        timeout-minutes: 10
         run: ruby test/lint_lessons_test.rb
 
   # A failure on main is live already, and no pull request shows it: open an
@@ -115,7 +121,7 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           body="The tests failed on main at $GITHUB_SHA: $RUN"
-          issue=$(gh issue list --state open --limit 200 --json number,title \
+          issue=$(gh issue list --state open --limit 10000 --json number,title \
             --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
           if [ -n "$issue" ]; then
             gh issue comment "$issue" --body "$body"
