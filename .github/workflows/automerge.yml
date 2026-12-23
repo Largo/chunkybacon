@@ -82,8 +82,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.review.commit_id || github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.ref }}
           WHY: ${{ github.event_name == 'pull_request_review' && 'approved by CodeRabbit' || 'label automerge' }}
         run: |
+          # the tests ran for this base; it may have been changed during the wait
+          base=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .base.ref)
+          if [ "$base" != "$BASE" ]; then
+            echo "::error::not merged, the base is '$base' now and was '$BASE' for the tests"
+            exit 1
+          fi
           echo "Merging #$PR at $HEAD_SHA ($WHY)"
           gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge --match-head-commit "$HEAD_SHA"
       # A merge made with the workflow's own token triggers no push workflow,

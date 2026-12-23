@@ -31,7 +31,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20   # ends the job as cancelled; the test steps' own limit is a failure, which `report` sees
+    timeout-minutes: 20
     env:
       LC_ALL: C.UTF-8   # the tests read UTF-8 files (lessons.json, the shell's sources)
     steps:
@@ -108,7 +108,9 @@ jobs:
   # issue assigned to the repository's owner, or add to the one still open.
   report:
     needs: checks
-    if: failure() && github.ref == 'refs/heads/main'
+    # not failure(): a job over its time limit ends as cancelled. cancelled() is
+    # about the whole run: a newer push to main ended it, and tests main itself.
+    if: ${{ !cancelled() && needs.checks.result != 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       issues: write
