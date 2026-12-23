@@ -9926,15 +9926,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Und wenn eine Liste mehr Elemente hat, als du Namen angibst? Ein Stern fängt den Rest auf. Was erwartest du in <code>andere</code>, und was in <code>d</code>?</p>"
+            "html": "<p>Und wenn eine Liste mehr Elemente hat, als du Namen angibst? Was erwartest du in <code>andere</code>?</p>"
           },
           {
             "t": "c",
-            "code": "wartende = [\"Kaz\", \"Isi\", \"Noor\"]\nerste, *andere = wartende\np erste\np andere\na, b, c, d = wartende\np d"
+            "code": "wartende = [\"Kaz\", \"Isi\", \"Noor\"]\nerste, *andere = wartende\np erste\nandere"
           },
           {
             "t": "h",
-            "html": "<p>Ein Array und <code>nil</code>: Für <code>d</code> ist niemand mehr da. Lösch den Stern und führ die Zelle noch einmal aus: Der Rest fällt weg.</p><p><code>each_slice(n)</code> schneidet eine Liste in Stücke zu <code>n</code>. Das Alphabet hat 26 Buchstaben. Wie viele bekommt die letzte Zeile?</p>"
+            "html": "<p>Der Stern fängt den Rest in einem Array auf. Ohne ihn fällt der Rest weg, probier es aus. Und bei zu vielen Namen?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = wartende\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>: Für <code>d</code> ist niemand mehr da.</p><p><code>each_slice(n)</code> schneidet eine Liste in Stücke zu <code>n</code>. Das Alphabet hat 26 Buchstaben. Wie viele bekommt die letzte Zeile?</p>"
           },
           {
             "t": "c",
@@ -10059,15 +10067,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>What if there are more elements than names? A star catches the rest. What do you expect in <code>others</code> and <code>d</code>?</p>"
+            "html": "<p>What if there are more elements than names? What do you expect in <code>others</code>?</p>"
           },
           {
             "t": "c",
-            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\np others\na, b, c, d = waiting\np d"
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
           },
           {
             "t": "h",
-            "html": "<p>An array, and <code>nil</code>: nobody is left for <code>d</code>. Without the star the rest is dropped; try it.</p><p><code>each_slice(n)</code> cuts a list into pieces of <code>n</code>. The alphabet has 26 letters. How many will the last row have?</p>"
+            "html": "<p>The star catches the rest in an array. Without it the rest is dropped; try it. And too many names?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>: nobody left for <code>d</code>.</p><p><code>each_slice(n)</code> cuts a list into pieces of <code>n</code>. The alphabet has 26 letters. How many will the last row have?</p>"
           },
           {
             "t": "c",
@@ -10192,15 +10208,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>リストの要素が変数より多いときは、どうなるでしょうか？ 名前の前にアスタリスク（*）を付けると、残りをまとめて受け取れます。<code>others</code>と<code>d</code>には何が入ると思いますか？</p>"
+            "html": "<p>リストの要素が変数より多いときは、どうなるでしょうか？<code>others</code>には何が入ると思いますか？</p>"
           },
           {
             "t": "c",
-            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\np others\na, b, c, d = waiting\np d"
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
           },
           {
             "t": "h",
-            "html": "<p>配列と<code>nil</code>です。<code>d</code>に入る人はもう残っていません。アスタリスクを消して、もう一度実行してみましょう。残りは捨てられます。</p><p><code>each_slice(n)</code>はリストを<code>n</code>個ずつに切り分けます。アルファベットは26文字です。最後の行は何文字になるでしょうか？</p>"
+            "html": "<p>アスタリスク（*）を付けた変数が、残りを配列で受け取ります。付けないと、残りは捨てられます。試してみましょう。では、変数のほうが多いときは？</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>です。<code>d</code>に入る人はもう残っていません。</p><p><code>each_slice(n)</code>はリストを<code>n</code>個ずつに切り分けます。アルファベットは26文字です。最後の行は何文字になるでしょうか？</p>"
           },
           {
             "t": "c",
@@ -10325,15 +10349,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Et si une liste a plus d’éléments que vous n’avez de noms ? Une étoile récupère le reste. Qu’attendez-vous dans <code>others</code>, et dans <code>d</code> ?</p>"
+            "html": "<p>Et si une liste a plus d’éléments que vous n’avez de noms ? Qu’attendez-vous dans <code>others</code> ?</p>"
           },
           {
             "t": "c",
-            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\np others\na, b, c, d = waiting\np d"
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
           },
           {
             "t": "h",
-            "html": "<p>Un array, et <code>nil</code> : il ne reste personne pour <code>d</code>. Enlevez l’étoile et réexécutez la cellule : le reste est perdu.</p><p><code>each_slice(n)</code> découpe une liste en morceaux de <code>n</code>. L’alphabet compte 26 lettres. Combien la dernière ligne en aura-t-elle ?</p>"
+            "html": "<p>L’étoile récupère le reste dans un array. Sans elle, le reste est perdu ; essayez. Et avec trop de noms ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code> : il ne reste personne pour <code>d</code>.</p><p><code>each_slice(n)</code> découpe une liste en morceaux de <code>n</code>. L’alphabet compte 26 lettres. Combien la dernière ligne en aura-t-elle ?</p>"
           },
           {
             "t": "c",
@@ -10458,15 +10490,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>E se un elenco ha più elementi dei nomi che indichi? Un asterisco raccoglie il resto. Che cosa ti aspetti in <code>others</code>, e in <code>d</code>?</p>"
+            "html": "<p>E se un elenco ha più elementi dei nomi che indichi? Che cosa ti aspetti in <code>others</code>?</p>"
           },
           {
             "t": "c",
-            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\np others\na, b, c, d = waiting\np d"
+            "code": "waiting = [\"Kaz\", \"Isi\", \"Noor\"]\nfirst, *others = waiting\np first\nothers"
           },
           {
             "t": "h",
-            "html": "<p>Un array e <code>nil</code>: per <code>d</code> non è rimasto nessuno. Togli l'asterisco ed esegui di nuovo la cella: il resto va perso.</p><p><code>each_slice(n)</code> taglia un elenco in pezzi da <code>n</code>. L'alfabeto ha 26 lettere. Quante ne avrà l'ultima riga?</p>"
+            "html": "<p>L'asterisco raccoglie il resto in un array. Senza, il resto va perso; prova. E con troppi nomi?</p>"
+          },
+          {
+            "t": "c",
+            "code": "a, b, c, d = waiting\np d"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>nil</code>: per <code>d</code> non è rimasto nessuno.</p><p><code>each_slice(n)</code> taglia un elenco in pezzi da <code>n</code>. L'alfabeto ha 26 lettere. Quante ne avrà l'ultima riga?</p>"
           },
           {
             "t": "c",
@@ -52079,15 +52119,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Vergleiche <code>gruss(name: \"Kaz\")</code> mit einem anonymen <code>gruss(\"Kaz\", true)</code> – bei mehreren Argumenten gewinnt die Keyword-Variante klar an Lesbarkeit.</p><p>Manchmal weisst du nicht, wie viele Werte kommen. Der Stern aus Lektion {{nr:listen}} (<code>erste, *andere</code>) funktioniert auch bei Parametern. Was zeigt <code>p stunden</code> wohl bei jedem der beiden Aufrufe?</p>"
+            "html": "<p>Vergleiche <code>gruss(name: \"Kaz\")</code> mit einem anonymen <code>gruss(\"Kaz\", true)</code> – bei mehreren Argumenten gewinnt die Keyword-Variante klar an Lesbarkeit.</p><p>Manchmal weisst du nicht, wie viele Werte kommen. Der Stern aus Lektion {{nr:listen}} (<code>erste, *andere</code>) funktioniert auch bei Parametern. Was zeigt <code>p stunden</code> wohl?</p>"
           },
           {
             "t": "c",
-            "code": "def zusammen(*stunden)\n  p stunden\n  stunden.sum\nend\n\np zusammen(1.5, 2, 0.75)\nwoche = [8, 7.5, 6]\nzusammen(*woche)"
+            "code": "def zusammen(*stunden)\n  p stunden\n  stunden.sum\nend\n\nzusammen(1.5, 2, 0.75)"
           },
           {
             "t": "h",
-            "html": "<p>Beide Male ein Array: <code>*stunden</code> sammelt so viele Argumente ein, wie kommen. Im Aufruf macht der Stern das Gegenteil: <code>zusammen(*woche)</code> nimmt das Array auseinander und übergibt drei Zahlen.</p><p>Zwei weitere Konventionen: Methoden mit <code>?</code> geben wahr/falsch zurück, Methoden mit <code>!</code> sind die „gefährliche“ Variante. Und: Der Wert der letzten Zeile ist automatisch der Rückgabewert.</p><p>Zur Erinnerung aus Lektion {{nr:methoden}}: Klammern sind optional. Zusammen mit Keyword-Argumenten entsteht so der deklarative Ruby-Stil, den du aus <code>attr_reader :name</code> kennst – <code>add_entry projekt: \"X\", von: \"08:30\", bis: \"10:00\"</code> liest sich fast wie Konfiguration. In verschachtelten Ausdrücken gehören die Klammern aber wieder hin.</p><p>Für timelog brauchen wir Zeitrechnung – <code>\"08:30\"</code> in Stunden seit Mitternacht:</p>"
+            "html": "<p>Ein Array: <code>*stunden</code> sammelt so viele Argumente ein, wie kommen. Und wenn deine Zahlen schon in einem Array stehen? Was zeigt <code>p stunden</code> jetzt?</p>"
+          },
+          {
+            "t": "c",
+            "code": "woche = [8, 7.5, 6]\nzusammen(*woche)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Drei Zahlen sind angekommen, nicht ein Array: Im Aufruf macht der Stern das Gegenteil und nimmt das Array auseinander. Lösch ihn und führ die Zelle noch einmal aus: <code>zusammen</code> bekommt das ganze Array als ein einziges Argument, und <code>sum</code> scheitert.</p><p>Zwei weitere Konventionen: Methoden mit <code>?</code> geben wahr/falsch zurück, Methoden mit <code>!</code> sind die „gefährliche“ Variante. Und: Der Wert der letzten Zeile ist automatisch der Rückgabewert.</p><p>Zur Erinnerung aus Lektion {{nr:methoden}}: Klammern sind optional. Zusammen mit Keyword-Argumenten entsteht so der deklarative Ruby-Stil, den du aus <code>attr_reader :name</code> kennst – <code>add_entry projekt: \"X\", von: \"08:30\", bis: \"10:00\"</code> liest sich fast wie Konfiguration. In verschachtelten Ausdrücken gehören die Klammern aber wieder hin.</p><p>Für timelog brauchen wir Zeitrechnung – <code>\"08:30\"</code> in Stunden seit Mitternacht:</p>"
           },
           {
             "t": "c",
@@ -52123,15 +52171,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Compare <code>greet(name: \"Kaz\")</code> with an anonymous <code>greet(\"Kaz\", true)</code> – with several arguments the keyword variant clearly wins on readability.</p><p>Sometimes you don’t know how many values will come. The star from lesson {{nr:listen}} (<code>first, *others</code>) works for parameters too. What do you expect <code>p hours</code> to show in each call?</p>"
+            "html": "<p>Compare <code>greet(name: \"Kaz\")</code> with an anonymous <code>greet(\"Kaz\", true)</code> – with several arguments the keyword variant clearly wins on readability.</p><p>Sometimes you don’t know how many values will come. The star from lesson {{nr:listen}} (<code>first, *others</code>) works for parameters too. What do you expect <code>p hours</code> to show?</p>"
           },
           {
             "t": "c",
-            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\np add_up(1.5, 2, 0.75)\nweek = [8, 7.5, 6]\nadd_up(*week)"
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
           },
           {
             "t": "h",
-            "html": "<p>An array both times: <code>*hours</code> collects however many arguments come. In a call the star does the opposite: <code>add_up(*week)</code> takes the array apart and passes three numbers.</p><p>Two more conventions: methods ending in <code>?</code> return true/false, methods ending in <code>!</code> are the “dangerous” variant. And: the value of the last line is automatically the return value.</p><p>Remember lesson {{nr:methoden}}: parentheses are optional. Combined with keyword arguments this creates the declarative Ruby style you know from <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> reads almost like configuration. In nested expressions, though, the parentheses go back in.</p><p>timelog needs time math – <code>\"08:30\"</code> as hours since midnight:</p>"
+            "html": "<p>An array: <code>*hours</code> collects however many arguments come. But what if your numbers are in an array already? What does <code>p hours</code> show now?</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Three numbers arrived, not one array: in a call the star does the opposite and takes the array apart. Remove it and run the cell again: <code>add_up</code> gets the whole array as one argument, and <code>sum</code> fails.</p><p>Two more conventions: methods ending in <code>?</code> return true/false, methods ending in <code>!</code> are the “dangerous” variant. And: the value of the last line is automatically the return value.</p><p>Remember lesson {{nr:methoden}}: parentheses are optional. Combined with keyword arguments this creates the declarative Ruby style you know from <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> reads almost like configuration. In nested expressions, though, the parentheses go back in.</p><p>timelog needs time math – <code>\"08:30\"</code> as hours since midnight:</p>"
           },
           {
             "t": "c",
@@ -52167,15 +52223,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>greet(name: \"Kaz\")</code>と、何を渡しているのかわからない<code>greet(\"Kaz\", true)</code>を比べてみてください。引数がいくつもあるときは、読みやすさの点でキーワード引数のほうがはっきり有利です。</p><p>値がいくつ渡されるか、前もってわからないこともあります。レッスン{{nr:listen}}のアスタリスク（<code>first, *others</code>）は、メソッドの引数にも使えます。2回の呼び出しで、<code>p hours</code>はそれぞれ何を表示すると思いますか？</p>"
+            "html": "<p><code>greet(name: \"Kaz\")</code>と、何を渡しているのかわからない<code>greet(\"Kaz\", true)</code>を比べてみてください。引数がいくつもあるときは、読みやすさの点でキーワード引数のほうがはっきり有利です。</p><p>値がいくつ渡されるか、前もってわからないこともあります。レッスン{{nr:listen}}のアスタリスク（<code>first, *others</code>）は、メソッドの引数にも使えます。<code>p hours</code>は何を表示すると思いますか？</p>"
           },
           {
             "t": "c",
-            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\np add_up(1.5, 2, 0.75)\nweek = [8, 7.5, 6]\nadd_up(*week)"
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
           },
           {
             "t": "h",
-            "html": "<p>どちらも配列です。<code>*hours</code>は、引数がいくつあってもまとめて受け取ります。呼び出す側のアスタリスクは逆の働きをします。<code>add_up(*week)</code>は配列をばらして、3つの数を渡します。</p><p>決まりごとがあと2つあります。<code>?</code>で終わるメソッドはtrueかfalseを返し、<code>!</code>で終わるメソッドは「危険な」バージョンです。そして、最後の行の値が自動的に戻り値になります。</p><p>レッスン{{nr:methoden}}を思い出してください。メソッド呼び出しのかっこは省略できるのでした。これをキーワード引数と組み合わせると、<code>attr_reader :name</code>でおなじみの、宣言的なRubyのスタイルになります。<code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code>は、まるで設定ファイルのように読めます。ただし、式が入れ子になるときは、かっこを付けましょう。</p><p>timelogには時刻の計算が必要です。<code>\"08:30\"</code>を、午前0時から数えて何時間かという数値に直します：</p>"
+            "html": "<p>配列です。<code>*hours</code>は、引数がいくつあってもまとめて受け取ります。では、数がもう配列に入っているときは？今度は<code>p hours</code>が何を表示するでしょうか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>届いたのは1つの配列ではなく、3つの数です。呼び出す側のアスタリスクは逆の働きをして、配列をばらします。アスタリスクを消して、もう一度実行してみましょう。<code>add_up</code>は配列全体を1つの引数として受け取り、<code>sum</code>がエラーになります。</p><p>決まりごとがあと2つあります。<code>?</code>で終わるメソッドはtrueかfalseを返し、<code>!</code>で終わるメソッドは「危険な」バージョンです。そして、最後の行の値が自動的に戻り値になります。</p><p>レッスン{{nr:methoden}}を思い出してください。メソッド呼び出しのかっこは省略できるのでした。これをキーワード引数と組み合わせると、<code>attr_reader :name</code>でおなじみの、宣言的なRubyのスタイルになります。<code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code>は、まるで設定ファイルのように読めます。ただし、式が入れ子になるときは、かっこを付けましょう。</p><p>timelogには時刻の計算が必要です。<code>\"08:30\"</code>を、午前0時から数えて何時間かという数値に直します：</p>"
           },
           {
             "t": "c",
@@ -52211,15 +52275,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Comparez <code>greet(name: \"Kaz\")</code> à un anonyme <code>greet(\"Kaz\", true)</code> – dès qu'il y a plusieurs arguments, la variante nommée l'emporte nettement en lisibilité.</p><p>Parfois, vous ne savez pas combien de valeurs vont arriver. L'étoile de la leçon {{nr:listen}} (<code>first, *others</code>) fonctionne aussi pour les paramètres. Que montrera <code>p hours</code> à chacun des deux appels, à votre avis ?</p>"
+            "html": "<p>Comparez <code>greet(name: \"Kaz\")</code> à un anonyme <code>greet(\"Kaz\", true)</code> – dès qu'il y a plusieurs arguments, la variante nommée l'emporte nettement en lisibilité.</p><p>Parfois, vous ne savez pas combien de valeurs vont arriver. L'étoile de la leçon {{nr:listen}} (<code>first, *others</code>) fonctionne aussi pour les paramètres. Que montrera <code>p hours</code>, à votre avis ?</p>"
           },
           {
             "t": "c",
-            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\np add_up(1.5, 2, 0.75)\nweek = [8, 7.5, 6]\nadd_up(*week)"
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
           },
           {
             "t": "h",
-            "html": "<p>Un array, les deux fois : <code>*hours</code> recueille tous les arguments, quel que soit leur nombre. Dans un appel, l'étoile fait l'inverse : <code>add_up(*week)</code> défait l'array et transmet trois nombres.</p><p>Deux autres conventions : les méthodes terminées par <code>?</code> renvoient true/false, celles terminées par <code>!</code> sont la variante « dangereuse ». Et : la valeur de la dernière ligne est automatiquement la valeur de retour.</p><p>Souvenez-vous de la leçon {{nr:methoden}} : les parenthèses sont facultatives. Combiné aux arguments nommés, cela donne le style déclaratif de Ruby que vous connaissez avec <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> se lit presque comme de la configuration. Dans les expressions imbriquées, en revanche, on remet les parenthèses.</p><p>timelog a besoin de calculs horaires – <code>\"08:30\"</code> en heures depuis minuit :</p>"
+            "html": "<p>Un array : <code>*hours</code> recueille tous les arguments, quel que soit leur nombre. Et si vos nombres sont déjà dans un array ? Que montre <code>p hours</code> cette fois ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Trois nombres sont arrivés, pas un array : dans un appel, l'étoile fait l'inverse et défait l'array. Enlevez-la et réexécutez la cellule : <code>add_up</code> reçoit tout l'array comme un seul argument, et <code>sum</code> échoue.</p><p>Deux autres conventions : les méthodes terminées par <code>?</code> renvoient true/false, celles terminées par <code>!</code> sont la variante « dangereuse ». Et : la valeur de la dernière ligne est automatiquement la valeur de retour.</p><p>Souvenez-vous de la leçon {{nr:methoden}} : les parenthèses sont facultatives. Combiné aux arguments nommés, cela donne le style déclaratif de Ruby que vous connaissez avec <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> se lit presque comme de la configuration. Dans les expressions imbriquées, en revanche, on remet les parenthèses.</p><p>timelog a besoin de calculs horaires – <code>\"08:30\"</code> en heures depuis minuit :</p>"
           },
           {
             "t": "c",
@@ -52255,15 +52327,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Confronta <code>greet(name: \"Kaz\")</code> con un anonimo <code>greet(\"Kaz\", true)</code> – con più argomenti la variante keyword vince nettamente in leggibilità.</p><p>A volte non sai quanti valori arriveranno. L'asterisco della lezione {{nr:listen}} (<code>first, *others</code>) funziona anche per i parametri. Secondo te, che cosa mostra <code>p hours</code> in ciascuna delle due chiamate?</p>"
+            "html": "<p>Confronta <code>greet(name: \"Kaz\")</code> con un anonimo <code>greet(\"Kaz\", true)</code> – con più argomenti la variante keyword vince nettamente in leggibilità.</p><p>A volte non sai quanti valori arriveranno. L'asterisco della lezione {{nr:listen}} (<code>first, *others</code>) funziona anche per i parametri. Secondo te, che cosa mostra <code>p hours</code>?</p>"
           },
           {
             "t": "c",
-            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\np add_up(1.5, 2, 0.75)\nweek = [8, 7.5, 6]\nadd_up(*week)"
+            "code": "def add_up(*hours)\n  p hours\n  hours.sum\nend\n\nadd_up(1.5, 2, 0.75)"
           },
           {
             "t": "h",
-            "html": "<p>Un array, tutte e due le volte: <code>*hours</code> raccoglie tutti gli argomenti, quanti che siano. In una chiamata l'asterisco fa il contrario: <code>add_up(*week)</code> scompone l'array e passa tre numeri.</p><p>Altre due convenzioni: i metodi che terminano con <code>?</code> restituiscono true/false, quelli che terminano con <code>!</code> sono la variante “pericolosa”. E ancora: il valore dell'ultima riga è automaticamente il valore di ritorno.</p><p>Ricorda la lezione {{nr:methoden}}: le parentesi sono facoltative. Insieme agli argomenti keyword nasce così lo stile dichiarativo di Ruby che conosci da <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> si legge quasi come una configurazione. Nelle espressioni annidate, però, le parentesi tornano.</p><p>timelog ha bisogno di calcoli con gli orari – <code>\"08:30\"</code> come ore dalla mezzanotte:</p>"
+            "html": "<p>Un array: <code>*hours</code> raccoglie tutti gli argomenti, quanti che siano. E se i tuoi numeri sono già in un array? Che cosa mostra adesso <code>p hours</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "week = [8, 7.5, 6]\nadd_up(*week)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Sono arrivati tre numeri, non un array: in una chiamata l'asterisco fa il contrario e scompone l'array. Toglilo ed esegui di nuovo la cella: <code>add_up</code> riceve l'intero array come un solo argomento, e <code>sum</code> fallisce.</p><p>Altre due convenzioni: i metodi che terminano con <code>?</code> restituiscono true/false, quelli che terminano con <code>!</code> sono la variante “pericolosa”. E ancora: il valore dell'ultima riga è automaticamente il valore di ritorno.</p><p>Ricorda la lezione {{nr:methoden}}: le parentesi sono facoltative. Insieme agli argomenti keyword nasce così lo stile dichiarativo di Ruby che conosci da <code>attr_reader :name</code> – <code>add_entry project: \"X\", from: \"08:30\", to: \"10:00\"</code> si legge quasi come una configurazione. Nelle espressioni annidate, però, le parentesi tornano.</p><p>timelog ha bisogno di calcoli con gli orari – <code>\"08:30\"</code> come ore dalla mezzanotte:</p>"
           },
           {
             "t": "c",
