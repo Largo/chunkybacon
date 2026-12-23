@@ -752,6 +752,8 @@ module ChunkyShell
       end
       out = el("cell-out-#{idx}")
       out.style.display = "none" if out
+      @knob_due.delete(idx)
+      @knob_said.delete(idx)
       @slow.delete(idx)   # that was the learner's code, not the starter's
       refresh_live_toggle(idx)
       reset_hints(idx) if cell.t == "x"

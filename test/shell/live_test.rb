@@ -314,6 +314,16 @@ class LiveTest < Minitest::Test
     assert_equal [["autorun", 1]], calls("autorun")
   end
 
+  def test_a_reset_cancels_what_a_knob_left_waiting
+    start(hash: "#wenn")
+    window.confirm = true
+    turn(1, "done")
+    click(find(".reset-cell[data-idx='1']"))
+    window.props["ChunkyBridge"]["ready"] = true
+    fire("chunky:kernel-ready")
+    assert_empty calls("autorun")
+  end
+
   def test_running_an_untouched_starter_saves_nothing
     start_ready(hash: "#turtle")
     code = JSON.parse(File.read(LESSONS_JSON))["lessons"][lesson_number("turtle") - 1]["de"]["cells"][1]["code"]

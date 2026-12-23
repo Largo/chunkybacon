@@ -1419,11 +1419,10 @@ in the code each of them changes. Added 2026-12-23 to `strings`, `wenn`,
   over `LIVE_SLOW`. ▶ still runs them. Leave it off where a cell uses a
   method from above (`geheimschrift`).
 - **Speed** (headless Chromium in a container, 2026-12-23): the spiral of
-  `turtle` about 40 ms a run, the tree at depth 7 about 140 ms - half of
-  what it was, since `show_image` draws a Turtle's SVG outside the live run's
-  trace (`AutoRun.untraced`). Only a Turtle as the page made it: one the
-  learner changed, or put an object of their own into (`AutoRun.unchanged?`),
-  stays under the time limit.
+  `turtle` and its tree at depth 5 take about 90-150 ms a run, half of it
+  the live run's trace over `Turtle#to_svg`. Drawing outside the trace
+  (`AutoRun.untraced`) was tried and dropped: the picture calls methods of
+  what the learner put into the Turtle, and an endless one must be stopped.
 - `save_code` no longer stores the untouched starter of a cell with nothing
   saved: a playground runs by itself, and every write reaches the folder.
 - **Not possible** in a lesson with `"live": false` or another engine.

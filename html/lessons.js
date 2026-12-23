@@ -20781,7 +20781,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "max": 8
               }
             ],
-            "code": "winkel = 25\nfaktor = 0.7\ntiefe = 6\n\ndef pflanze(laenge, tiefe, winkel, faktor)\n  return if tiefe == 0\n\n  forward laenge\n  left winkel\n  pflanze(laenge * faktor, tiefe - 1, winkel, faktor)\n  right winkel * 2\n  pflanze(laenge * faktor, tiefe - 1, winkel, faktor)\n  left winkel\n  back laenge\nend\n\nturtle { color \"#3a8d3a\"; pflanze(80, tiefe, winkel, faktor) }"
+            "code": "winkel = 25\nfaktor = 0.7\ntiefe = 5\n\ndef pflanze(laenge, tiefe, winkel, faktor)\n  return if tiefe == 0\n\n  forward laenge\n  left winkel\n  pflanze(laenge * faktor, tiefe - 1, winkel, faktor)\n  right winkel * 2\n  pflanze(laenge * faktor, tiefe - 1, winkel, faktor)\n  left winkel\n  back laenge\nend\n\nturtle { color \"#3a8d3a\"; pflanze(80, tiefe, winkel, faktor) }"
           },
           {
             "t": "h",
@@ -20908,7 +20908,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "max": 8
               }
             ],
-            "code": "angle = 25\nshrink = 0.7\ndepth = 6\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
           },
           {
             "t": "h",
@@ -21035,7 +21035,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "max": 8
               }
             ],
-            "code": "angle = 25\nshrink = 0.7\ndepth = 6\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
           },
           {
             "t": "h",
@@ -21162,7 +21162,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "max": 8
               }
             ],
-            "code": "angle = 25\nshrink = 0.7\ndepth = 6\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
           },
           {
             "t": "h",
@@ -21289,7 +21289,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "max": 8
               }
             ],
-            "code": "angle = 25\nshrink = 0.7\ndepth = 6\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
           },
           {
             "t": "h",

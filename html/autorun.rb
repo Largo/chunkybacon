@@ -272,47 +272,6 @@ module AutoRun
       end
     end
 
-    # true when +object+ is a plain instance of the first of the page's own
-    # +classes+ and the learner changed no method of them: only then may its
-    # work run untraced. A subclass, a reopened class, a prepended module or a
-    # method of the object's own may hold a loop only the time limit ends -
-    # and so may a value the learner put into it (a duration with a to_f).
-    # Asked untraced itself (it looks at every step of a drawing), so it calls
-    # no method the learner could have written: Object's own, by bind_call.
-    def unchanged?(object, *classes) = untraced { as_made?(object, classes) }
-
-    CLASS_OF = Kernel.instance_method(:class)
-    METHODS_OF = Kernel.instance_method(:singleton_methods)
-
-    def as_made?(object, classes)
-      return false unless CLASS_OF.bind_call(object) == classes.first && METHODS_OF.bind_call(object).empty?
-
-      classes.all? do |klass|
-        file = Object.const_source_location(klass.name).first
-        own = klass.instance_methods(false) + klass.private_instance_methods(false)
-        methods = own.map { |name| klass.instance_method(name) } +
-                  klass.singleton_methods(false).map { |name| klass.method(name) }
-        klass.ancestors.first.equal?(klass) &&
-          methods.all? { |method| [nil, file].include?(method.source_location&.first) }
-      end && object.instance_variables.all? { |name| plain?(object.instance_variable_get(name), classes) }
-    end
-
-    # Ruby's own numbers, texts and the like, or an Array or a Struct (of
-    # +structs+) of them
-    def plain?(value, structs)
-      case value
-      when Float, Integer, nil, true, false then true
-      when String, Array, Struct
-        kind = CLASS_OF.bind_call(value)
-        return false unless METHODS_OF.bind_call(value).empty?
-        return true if kind == String
-        return false unless kind == Array || structs.include?(kind)
-
-        value.to_a.all? { |part| plain?(part, structs) }
-      else false
-      end
-    end
-
     attr_writer :library_time
 
     def library_time = @library_time || 0.0
