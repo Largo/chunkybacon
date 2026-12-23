@@ -23156,11 +23156,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zwei Katzen, und zwei Pfeile zeigen auf die erste. <code>noch_mimi = mimi</code> kopiert nichts, sondern gibt demselben Objekt einen zweiten Namen. <code>zwilling</code> ist ein eigenes Objekt, das gleich heisst. <code>equal?</code> fragt, ob zwei Namen <em>dasselbe</em> Objekt meinen: <code>mimi.equal?(noch_mimi)</code> ist <code>true</code>, <code>mimi.equal?(zwilling)</code> ist <code>false</code>.</p>"
+            "html": "<p>Zwei Katzen, und zwei Pfeile zeigen auf die erste. <code>noch_mimi = mimi</code> kopiert nichts, sondern gibt demselben Objekt einen zweiten Namen. <code>zwilling</code> ist ein eigenes Objekt, das gleich heisst. <code>equal?</code> fragt, ob zwei Namen <em>dasselbe</em> Objekt meinen: <code>mimi.equal?(noch_mimi)</code> ist <code>true</code>, <code>mimi.equal?(zwilling)</code> ist <code>false</code>.</p><p>Den Namen einer Katze kannst du von aussen lesen, aber nicht ändern. Der Papagei unten hat <code>attr_accessor</code> statt <code>attr_reader</code>. Welches Wort erwartest du von der letzten Zeile?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Papagei\n  attr_accessor :wort\n\n  def initialize(wort)\n    @wort = wort\n  end\nend\n\nrio = Papagei.new(\"Hallo\")\nrio.wort = \"Speck\"\nrio.wort"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Klasse <code>Fuchs</code>, gebaut wie <code>Katze</code>. <code>Fuchs.new(\"Kaz\")</code> macht einen Fuchs, dessen <code>name</code> <code>\"Kaz\"</code> ist, und seine Methode <code>sprich</code> gibt <code>\"Chunky Bacon!\"</code> zurück.</div>"
+            "html": "<p><code>\"Speck\"</code>: <code>attr_accessor :wort</code> schreibt dir zwei Methoden, <code>wort</code> zum Lesen und <code>wort=</code> zum Setzen. <code>rio.wort = \"Speck\"</code> ruft die zweite auf. Eine Katze hat nur die erste: Schreib <code>mimi.name = \"Tom\"</code> ans Ende der Zelle, und Ruby antwortet, dass es keine Methode <code>name=</code> gibt. Nimm <code>attr_accessor</code> darum nur für das, was andere ändern dürfen.</p><p>Auch eine Klasse kann eigene Methoden haben. Was steht in der nächsten Zelle vor <code>.margherita</code>: eine Pizza oder die Klasse?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Pizza\n  attr_reader :belag\n\n  def initialize(belag)\n    @belag = belag\n  end\n\n  def self.margherita\n    new([\"Tomate\", \"Mozzarella\"])\n  end\nend\n\nPizza.margherita.belag"
+          },
+          {
+            "t": "h",
+            "html": "<p>Die Klasse: <code>self.</code> in der <code>def</code>-Zeile macht <code>margherita</code> zu einer <strong>Klassenmethode</strong>. Du rufst sie auf <code>Pizza</code> selbst auf, bevor es überhaupt eine Pizza gibt. In ihr bedeutet <code>new</code> dasselbe wie <code>Pizza.new</code>, also bekommst du eine fertige Pizza zurück. Eine kennst du schon: <code>Time.now</code> aus Lektion {{nr:zeit}}.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Module und Klassen</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Aufgabe:</strong> Schreib die Klasse <code>Fuchs</code>, gebaut wie <code>Katze</code>. <code>Fuchs.new(\"Kaz\")</code> macht einen Fuchs, dessen <code>name</code> <code>\"Kaz\"</code> ist, und seine Methode <code>sprich</code> gibt <code>\"Chunky Bacon!\"</code> zurück.</div>"
           },
           {
             "t": "x",
@@ -23253,11 +23265,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Two cats, and two arrows point at the first one. <code>also_mimi = mimi</code> copies nothing: it gives the same object a second name. <code>twin</code> is an object of its own that has the same name. <code>equal?</code> asks whether two names mean the <em>same</em> object: <code>mimi.equal?(also_mimi)</code> is <code>true</code>, <code>mimi.equal?(twin)</code> is <code>false</code>.</p>"
+            "html": "<p>Two cats, and two arrows point at the first one. <code>also_mimi = mimi</code> copies nothing: it gives the same object a second name. <code>twin</code> is an object of its own that has the same name. <code>equal?</code> asks whether two names mean the <em>same</em> object: <code>mimi.equal?(also_mimi)</code> is <code>true</code>, <code>mimi.equal?(twin)</code> is <code>false</code>.</p><p>From outside you can read a cat's name, but not change it. The parrot below has <code>attr_accessor</code> in place of <code>attr_reader</code>. Which word do you expect from the last line?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Parrot\n  attr_accessor :word\n\n  def initialize(word)\n    @word = word\n  end\nend\n\nrio = Parrot.new(\"Hello\")\nrio.word = \"Bacon\"\nrio.word"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Task:</strong> Write the class <code>Fox</code>, built like <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> makes a fox whose <code>name</code> is <code>\"Kaz\"</code>, and its method <code>speak</code> returns <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<p><code>\"Bacon\"</code>: <code>attr_accessor :word</code> writes two methods, <code>word</code> to read and <code>word=</code> to set. <code>rio.word = \"Bacon\"</code> calls the second one. A cat has only the first: add <code>mimi.name = \"Tom\"</code> at the end of the cell, and Ruby answers that there is no method <code>name=</code>. So choose <code>attr_accessor</code> only for what others may change.</p><p>A class can have methods of its own, too. In the next cell, what stands in front of <code>.margherita</code>: a pizza or the class?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Pizza\n  attr_reader :toppings\n\n  def initialize(toppings)\n    @toppings = toppings\n  end\n\n  def self.margherita\n    new([\"tomato\", \"mozzarella\"])\n  end\nend\n\nPizza.margherita.toppings"
+          },
+          {
+            "t": "h",
+            "html": "<p>The class: <code>self.</code> in the <code>def</code> line makes <code>margherita</code> a <strong>class method</strong>. You call it on <code>Pizza</code> itself, before there is any pizza. Inside it, <code>new</code> means <code>Pizza.new</code>, so you get a finished pizza back. You know one already: <code>Time.now</code> from lesson {{nr:zeit}}.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules and classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Task:</strong> Write the class <code>Fox</code>, built like <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> makes a fox whose <code>name</code> is <code>\"Kaz\"</code>, and its method <code>speak</code> returns <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
@@ -23350,11 +23374,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>ネコは2匹で、1匹目には矢印が2本向いています。<code>also_mimi = mimi</code>は何もコピーしません。同じオブジェクトに2つめの名前をつけます。<code>twin</code>は、名前が同じ別のオブジェクトです。<code>equal?</code>は、2つの名前が<em>同じ</em>オブジェクトを指しているかを調べます。<code>mimi.equal?(also_mimi)</code>は<code>true</code>、<code>mimi.equal?(twin)</code>は<code>false</code>です。</p>"
+            "html": "<p>ネコは2匹で、1匹目には矢印が2本向いています。<code>also_mimi = mimi</code>は何もコピーしません。同じオブジェクトに2つめの名前をつけます。<code>twin</code>は、名前が同じ別のオブジェクトです。<code>equal?</code>は、2つの名前が<em>同じ</em>オブジェクトを指しているかを調べます。<code>mimi.equal?(also_mimi)</code>は<code>true</code>、<code>mimi.equal?(twin)</code>は<code>false</code>です。</p><p>ネコの名前は外から読めますが、変えることはできません。下のオウムには、<code>attr_reader</code>のかわりに<code>attr_accessor</code>があります。最後の行はどの言葉になるでしょう？</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Parrot\n  attr_accessor :word\n\n  def initialize(word)\n    @word = word\n  end\nend\n\nrio = Parrot.new(\"Hello\")\nrio.word = \"Bacon\"\nrio.word"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/attr_reader.html' target='_blank'>attr_reader</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Object.html' target='_blank'>Object</a></div><div class='task'><strong>課題：</strong><code>Cat</code>と同じ作りで、クラス<code>Fox</code>を書いてください。<code>Fox.new(\"Kaz\")</code>で作ったキツネの<code>name</code>は<code>\"Kaz\"</code>で、メソッド<code>speak</code>は<code>\"Chunky Bacon!\"</code>を返します。</div>"
+            "html": "<p>答えは<code>\"Bacon\"</code>。<code>attr_accessor :word</code>はメソッドを2つ作ります。読むための<code>word</code>と、値を入れるための<code>word=</code>です。<code>rio.word = \"Bacon\"</code>は2つ目を呼びます。ネコには1つ目しかありません。セルの最後に<code>mimi.name = \"Tom\"</code>を足して実行すると、Rubyは<code>name=</code>というメソッドがないと答えます。ですから<code>attr_accessor</code>は、外から変えてもよいものだけに使いましょう。</p><p>クラスも自分のメソッドを持てます。次のセルで<code>.margherita</code>の前にあるのは、ピザでしょうか、それともクラスでしょうか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Pizza\n  attr_reader :toppings\n\n  def initialize(toppings)\n    @toppings = toppings\n  end\n\n  def self.margherita\n    new([\"tomato\", \"mozzarella\"])\n  end\nend\n\nPizza.margherita.toppings"
+          },
+          {
+            "t": "h",
+            "html": "<p>クラスです。<code>def</code>の行の<code>self.</code>が、<code>margherita</code>を<strong>クラスメソッド</strong>にします。ピザがまだ1枚もなくても、<code>Pizza</code>そのものに対して呼び出せます。この中の<code>new</code>は<code>Pizza.new</code>のことなので、できあがったピザが返ってきます。レッスン{{nr:zeit}}の<code>Time.now</code>もクラスメソッドです。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html#class' target='_blank'>クラス定義</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/attr_reader.html' target='_blank'>attr_reader</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Module/i/attr_accessor.html' target='_blank'>attr_accessor</a>・<a href='https://docs.ruby-lang.org/ja/latest/class/Object.html' target='_blank'>Object</a></div><div class='task'><strong>課題：</strong><code>Cat</code>と同じ作りで、クラス<code>Fox</code>を書いてください。<code>Fox.new(\"Kaz\")</code>で作ったキツネの<code>name</code>は<code>\"Kaz\"</code>で、メソッド<code>speak</code>は<code>\"Chunky Bacon!\"</code>を返します。</div>"
           },
           {
             "t": "x",
@@ -23447,11 +23483,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux chats, et deux flèches pointent vers le premier. <code>also_mimi = mimi</code> ne copie rien : la ligne donne un second nom au même objet. <code>twin</code> est un objet à part, qui porte le même nom. <code>equal?</code> demande si deux noms désignent le <em>même</em> objet : <code>mimi.equal?(also_mimi)</code> vaut <code>true</code>, <code>mimi.equal?(twin)</code> vaut <code>false</code>.</p>"
+            "html": "<p>Deux chats, et deux flèches pointent vers le premier. <code>also_mimi = mimi</code> ne copie rien : la ligne donne un second nom au même objet. <code>twin</code> est un objet à part, qui porte le même nom. <code>equal?</code> demande si deux noms désignent le <em>même</em> objet : <code>mimi.equal?(also_mimi)</code> vaut <code>true</code>, <code>mimi.equal?(twin)</code> vaut <code>false</code>.</p><p>De l'extérieur, vous pouvez lire le nom d'un chat, mais pas le changer. Le perroquet ci-dessous a <code>attr_accessor</code> à la place de <code>attr_reader</code>. Quel mot attendez-vous de la dernière ligne ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Parrot\n  attr_accessor :word\n\n  def initialize(word)\n    @word = word\n  end\nend\n\nrio = Parrot.new(\"Hello\")\nrio.word = \"Bacon\"\nrio.word"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Exercice :</strong> Écrivez la classe <code>Fox</code>, construite comme <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> crée un renard dont le <code>name</code> est <code>\"Kaz\"</code>, et sa méthode <code>speak</code> renvoie <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<p><code>\"Bacon\"</code> : <code>attr_accessor :word</code> écrit deux méthodes, <code>word</code> pour lire et <code>word=</code> pour modifier. <code>rio.word = \"Bacon\"</code> appelle la seconde. Un chat n'a que la première : ajoutez <code>mimi.name = \"Tom\"</code> à la fin de la cellule, et Ruby répond qu'il n'y a pas de méthode <code>name=</code>. Réservez donc <code>attr_accessor</code> à ce que les autres ont le droit de changer.</p><p>Une classe peut aussi avoir ses propres méthodes. Dans la cellule suivante, qu'y a-t-il devant <code>.margherita</code> : une pizza ou la classe ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Pizza\n  attr_reader :toppings\n\n  def initialize(toppings)\n    @toppings = toppings\n  end\n\n  def self.margherita\n    new([\"tomato\", \"mozzarella\"])\n  end\nend\n\nPizza.margherita.toppings"
+          },
+          {
+            "t": "h",
+            "html": "<p>La classe : <code>self.</code> dans la ligne <code>def</code> fait de <code>margherita</code> une <strong>méthode de classe</strong>. Vous l'appelez sur <code>Pizza</code> elle-même, avant qu'il existe la moindre pizza. À l'intérieur, <code>new</code> veut dire <code>Pizza.new</code> : vous recevez donc une pizza toute prête. Vous en connaissez déjà une : <code>Time.now</code>, dans la leçon {{nr:zeit}}.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Modules et classes</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Exercice :</strong> Écrivez la classe <code>Fox</code>, construite comme <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> crée un renard dont le <code>name</code> est <code>\"Kaz\"</code>, et sa méthode <code>speak</code> renvoie <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
@@ -23544,11 +23592,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due gatti, e due frecce puntano al primo. <code>also_mimi = mimi</code> non copia niente: dà un secondo nome allo stesso oggetto. <code>twin</code> è un oggetto a sé, con lo stesso nome. <code>equal?</code> chiede se due nomi indicano lo <em>stesso</em> oggetto: <code>mimi.equal?(also_mimi)</code> è <code>true</code>, <code>mimi.equal?(twin)</code> è <code>false</code>.</p>"
+            "html": "<p>Due gatti, e due frecce puntano al primo. <code>also_mimi = mimi</code> non copia niente: dà un secondo nome allo stesso oggetto. <code>twin</code> è un oggetto a sé, con lo stesso nome. <code>equal?</code> chiede se due nomi indicano lo <em>stesso</em> oggetto: <code>mimi.equal?(also_mimi)</code> è <code>true</code>, <code>mimi.equal?(twin)</code> è <code>false</code>.</p><p>Da fuori puoi leggere il nome di un gatto, ma non cambiarlo. Il pappagallo qui sotto ha <code>attr_accessor</code> al posto di <code>attr_reader</code>. Quale parola ti aspetti dall'ultima riga?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Parrot\n  attr_accessor :word\n\n  def initialize(word)\n    @word = word\n  end\nend\n\nrio = Parrot.new(\"Hello\")\nrio.word = \"Bacon\"\nrio.word"
           },
           {
             "t": "h",
-            "html": "<div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Esercizio:</strong> scrivi la classe <code>Fox</code>, costruita come <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> crea una volpe il cui <code>name</code> è <code>\"Kaz\"</code>, e il suo metodo <code>speak</code> restituisce <code>\"Chunky Bacon!\"</code>.</div>"
+            "html": "<p><code>\"Bacon\"</code>: <code>attr_accessor :word</code> scrive due metodi, <code>word</code> per leggere e <code>word=</code> per modificare. <code>rio.word = \"Bacon\"</code> chiama il secondo. Un gatto ha solo il primo: aggiungi <code>mimi.name = \"Tom\"</code> alla fine della cella, e Ruby risponde che il metodo <code>name=</code> non esiste. Usa quindi <code>attr_accessor</code> solo per ciò che gli altri possono cambiare.</p><p>Anche una classe può avere metodi suoi. Nella prossima cella, che cosa c'è davanti a <code>.margherita</code>: una pizza o la classe?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Pizza\n  attr_reader :toppings\n\n  def initialize(toppings)\n    @toppings = toppings\n  end\n\n  def self.margherita\n    new([\"tomato\", \"mozzarella\"])\n  end\nend\n\nPizza.margherita.toppings"
+          },
+          {
+            "t": "h",
+            "html": "<p>La classe: <code>self.</code> nella riga <code>def</code> rende <code>margherita</code> un <strong>metodo di classe</strong>. Lo chiami su <code>Pizza</code> stessa, prima che esista una sola pizza. Al suo interno <code>new</code> vuol dire <code>Pizza.new</code>, quindi ricevi una pizza già pronta. Uno lo conosci già: <code>Time.now</code> della lezione {{nr:zeit}}.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html' target='_blank'>Moduli e classi</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_reader' target='_blank'>attr_reader</a> · <a href='https://docs.ruby-lang.org/en/4.0/Module.html#method-i-attr_accessor' target='_blank'>attr_accessor</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html' target='_blank'>Object</a></div><div class='task'><strong>Esercizio:</strong> scrivi la classe <code>Fox</code>, costruita come <code>Cat</code>. <code>Fox.new(\"Kaz\")</code> crea una volpe il cui <code>name</code> è <code>\"Kaz\"</code>, e il suo metodo <code>speak</code> restituisce <code>\"Chunky Bacon!\"</code>.</div>"
           },
           {
             "t": "x",
@@ -24031,7 +24091,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Wald::Fuchs</code> ist die Klasse <code>Fuchs</code> im Modul <code>Wald</code>; ein <code>Fuchs</code> ausserhalb davon ist eine andere Klasse. So benennen Gems ihre Klassen, etwa <code>ChunkyPNG::Image</code> in Lektion {{nr:gems}}.</p><p>Die zweite Aufgabe ist Teilen. <code>include</code> mischt die Methoden eines Moduls in eine Klasse; das Modul heisst dann <strong>Mixin</strong>. Der Igel unten bekommt <code>hallo</code> von <code>Begruessung</code>:</p>"
+            "html": "<p><code>Wald::Fuchs</code> ist die Klasse <code>Fuchs</code> im Modul <code>Wald</code>; ein <code>Fuchs</code> ausserhalb davon ist eine andere Klasse. So benennen Gems ihre Klassen, etwa <code>ChunkyPNG::Image</code> in Lektion {{nr:gems}}.</p><p>Auch eigene Konstanten haben in einem Modul Platz. Unten bekommt <code>SNACK</code> zweimal einen Wert: einmal ausserhalb und einmal im Modul <code>Bau</code>. Was bekommt der Welpe für <code>SNACK</code>, und was für <code>::SNACK</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "SNACK = \"Toast\"\n\nmodule Bau\n  SNACK = \"Speck\"\n\n  class Welpe\n    def snacks\n      [SNACK, ::SNACK]\n    end\n  end\nend\n\nBau::Welpe.new.snacks"
+          },
+          {
+            "t": "h",
+            "html": "<p>Zuerst <code>\"Speck\"</code>, dann <code>\"Toast\"</code>. Ruby sucht eine Konstante von innen nach aussen: in der Klasse, dann im Modul darum herum. <code>::</code> ohne etwas davor geht direkt zur äussersten Ebene. Von aussen schreibst du den Weg hin, <code>Bau::SNACK</code>, wie bei <code>Math::PI</code>. Eine Unterklasse findet auch die Konstanten ihrer Elternklasse.</p><p>Die zweite Aufgabe ist Teilen. <code>include</code> mischt die Methoden eines Moduls in eine Klasse; das Modul heisst dann <strong>Mixin</strong>. Der Igel unten bekommt <code>hallo</code> von <code>Begruessung</code>:</p>"
           },
           {
             "t": "c",
@@ -24128,7 +24196,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Forest::Fox</code> is the class <code>Fox</code> inside the module <code>Forest</code>; a <code>Fox</code> written outside it is another class. Gems name their classes this way, like <code>ChunkyPNG::Image</code> in lesson {{nr:gems}}.</p><p>The second job is sharing. <code>include</code> mixes a module's methods into a class, and the module is then called a <strong>mixin</strong>. The hedgehog below gets <code>hello</code> from <code>Greeting</code>:</p>"
+            "html": "<p><code>Forest::Fox</code> is the class <code>Fox</code> inside the module <code>Forest</code>; a <code>Fox</code> written outside it is another class. Gems name their classes this way, like <code>ChunkyPNG::Image</code> in lesson {{nr:gems}}.</p><p>A module holds constants of its own as well. Below, <code>SNACK</code> is set twice: once outside and once in the module <code>Den</code>. What does the cub get for <code>SNACK</code>, and what for <code>::SNACK</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "SNACK = \"toast\"\n\nmodule Den\n  SNACK = \"bacon\"\n\n  class Cub\n    def snacks\n      [SNACK, ::SNACK]\n    end\n  end\nend\n\nDen::Cub.new.snacks"
+          },
+          {
+            "t": "h",
+            "html": "<p>First <code>\"bacon\"</code>, then <code>\"toast\"</code>. Ruby looks for a constant from the inside out: in the class, then in the module around it. <code>::</code> with nothing in front goes straight to the outermost level. From outside you write the path, <code>Den::SNACK</code>, as with <code>Math::PI</code>. A subclass also finds the constants of its parent class.</p><p>The second job is sharing. <code>include</code> mixes a module's methods into a class, and the module is then called a <strong>mixin</strong>. The hedgehog below gets <code>hello</code> from <code>Greeting</code>:</p>"
           },
           {
             "t": "c",
@@ -24225,7 +24301,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Forest::Fox</code>は、モジュール<code>Forest</code>の中にあるクラス<code>Fox</code>です。外に書いた<code>Fox</code>とは別のクラスです。gemもこうしてクラスに名前をつけます。レッスン{{nr:gems}}の<code>ChunkyPNG::Image</code>がその例です。</p><p>2つ目の仕事は共有です。<code>include</code>を使うと、モジュールのメソッドをクラスに混ぜ込めます。このときのモジュールを<strong>Mix-in</strong>と呼びます。下のハリネズミは<code>Greeting</code>から<code>hello</code>をもらいます：</p>"
+            "html": "<p><code>Forest::Fox</code>は、モジュール<code>Forest</code>の中にあるクラス<code>Fox</code>です。外に書いた<code>Fox</code>とは別のクラスです。gemもこうしてクラスに名前をつけます。レッスン{{nr:gems}}の<code>ChunkyPNG::Image</code>がその例です。</p><p>モジュールには自分の定数も入れられます。下では<code>SNACK</code>に2回、値を入れています。1回は外側で、もう1回はモジュール<code>Den</code>の中です。子ギツネが<code>SNACK</code>で受け取るのはどちらでしょう？<code>::SNACK</code>ではどうでしょう？</p>"
+          },
+          {
+            "t": "c",
+            "code": "SNACK = \"toast\"\n\nmodule Den\n  SNACK = \"bacon\"\n\n  class Cub\n    def snacks\n      [SNACK, ::SNACK]\n    end\n  end\nend\n\nDen::Cub.new.snacks"
+          },
+          {
+            "t": "h",
+            "html": "<p>1つ目は<code>\"bacon\"</code>、2つ目は<code>\"toast\"</code>です。Rubyは定数を内側から外側へ探します。まずクラスの中、次にそれを囲むモジュールです。前に何もつけない<code>::</code>は、いちばん外側を直接見ます。外からは<code>Math::PI</code>と同じように、<code>Den::SNACK</code>と道順を書きます。子クラスからは、親クラスの定数も見つかります。</p><p>2つ目の仕事は共有です。<code>include</code>を使うと、モジュールのメソッドをクラスに混ぜ込めます。このときのモジュールを<strong>Mix-in</strong>と呼びます。下のハリネズミは<code>Greeting</code>から<code>hello</code>をもらいます：</p>"
           },
           {
             "t": "c",
@@ -24322,7 +24406,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Forest::Fox</code> est la classe <code>Fox</code> à l'intérieur du module <code>Forest</code> ; une classe <code>Fox</code> écrite dehors en est une autre. Les gems nomment ainsi leurs classes, par exemple <code>ChunkyPNG::Image</code> dans la leçon {{nr:gems}}.</p><p>Le second rôle, c'est le partage. <code>include</code> mélange les méthodes d'un module dans une classe ; le module s'appelle alors un <strong>mixin</strong>. Le hérisson ci-dessous reçoit <code>hello</code> de <code>Greeting</code> :</p>"
+            "html": "<p><code>Forest::Fox</code> est la classe <code>Fox</code> à l'intérieur du module <code>Forest</code> ; une classe <code>Fox</code> écrite dehors en est une autre. Les gems nomment ainsi leurs classes, par exemple <code>ChunkyPNG::Image</code> dans la leçon {{nr:gems}}.</p><p>Un module peut aussi contenir ses propres constantes. Ci-dessous, <code>SNACK</code> reçoit deux fois une valeur : une fois à l'extérieur et une fois dans le module <code>Den</code>. Qu'obtient le renardeau pour <code>SNACK</code>, et pour <code>::SNACK</code> ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "SNACK = \"toast\"\n\nmodule Den\n  SNACK = \"bacon\"\n\n  class Cub\n    def snacks\n      [SNACK, ::SNACK]\n    end\n  end\nend\n\nDen::Cub.new.snacks"
+          },
+          {
+            "t": "h",
+            "html": "<p>D'abord <code>\"bacon\"</code>, puis <code>\"toast\"</code>. Ruby cherche une constante de l'intérieur vers l'extérieur : dans la classe, puis dans le module qui l'entoure. <code>::</code> sans rien devant va directement au niveau le plus extérieur. De l'extérieur, vous écrivez le chemin, <code>Den::SNACK</code>, comme pour <code>Math::PI</code>. Une sous-classe trouve aussi les constantes de sa classe parente.</p><p>Le second rôle, c'est le partage. <code>include</code> mélange les méthodes d'un module dans une classe ; le module s'appelle alors un <strong>mixin</strong>. Le hérisson ci-dessous reçoit <code>hello</code> de <code>Greeting</code> :</p>"
           },
           {
             "t": "c",
@@ -24419,7 +24511,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>Forest::Fox</code> è la classe <code>Fox</code> dentro il modulo <code>Forest</code>; una classe <code>Fox</code> scritta fuori è un'altra classe. Le gem chiamano così le loro classi, per esempio <code>ChunkyPNG::Image</code> nella lezione {{nr:gems}}.</p><p>Il secondo compito è condividere. <code>include</code> mescola i metodi di un modulo dentro una classe, e il modulo si chiama allora <strong>mixin</strong>. Il riccio qui sotto riceve <code>hello</code> da <code>Greeting</code>:</p>"
+            "html": "<p><code>Forest::Fox</code> è la classe <code>Fox</code> dentro il modulo <code>Forest</code>; una classe <code>Fox</code> scritta fuori è un'altra classe. Le gem chiamano così le loro classi, per esempio <code>ChunkyPNG::Image</code> nella lezione {{nr:gems}}.</p><p>Un modulo può contenere anche costanti sue. Qui sotto <code>SNACK</code> riceve un valore due volte: una volta fuori e una volta nel modulo <code>Den</code>. Che cosa ottiene il volpacchiotto per <code>SNACK</code>, e che cosa per <code>::SNACK</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "SNACK = \"toast\"\n\nmodule Den\n  SNACK = \"bacon\"\n\n  class Cub\n    def snacks\n      [SNACK, ::SNACK]\n    end\n  end\nend\n\nDen::Cub.new.snacks"
+          },
+          {
+            "t": "h",
+            "html": "<p>Prima <code>\"bacon\"</code>, poi <code>\"toast\"</code>. Ruby cerca una costante dall'interno verso l'esterno: nella classe, poi nel modulo che la circonda. <code>::</code> senza niente davanti va dritto al livello più esterno. Da fuori scrivi il percorso, <code>Den::SNACK</code>, come per <code>Math::PI</code>. Una sottoclasse trova anche le costanti della sua classe madre.</p><p>Il secondo compito è condividere. <code>include</code> mescola i metodi di un modulo dentro una classe, e il modulo si chiama allora <strong>mixin</strong>. Il riccio qui sotto riceve <code>hello</code> da <code>Greeting</code>:</p>"
           },
           {
             "t": "c",
@@ -57187,6 +57287,15 @@ window.LESSONS_JSON = JSON.stringify({
           "ja": "定数：大文字で始まる名前",
           "fr": "constante : un nom qui commence par une majuscule",
           "it": "costante: un nome che inizia con una lettera maiuscola"
+        },
+        {
+          "c": "Den::SNACK   ::SNACK",
+          "l": "module",
+          "de": "die Konstante im Modul <code>Den</code> / die ganz aussen",
+          "en": "the constant in the module <code>Den</code> / the outermost one",
+          "ja": "モジュール<code>Den</code>の中の定数／いちばん外側の定数",
+          "fr": "la constante du module <code>Den</code> / celle du niveau le plus extérieur",
+          "it": "la costante nel modulo <code>Den</code> / quella del livello più esterno"
         }
       ]
     },
@@ -59023,6 +59132,15 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "come appare l'oggetto come testo (<code>puts</code>, interpolazione)"
         },
         {
+          "c": "def self.create",
+          "de": "Klassenmethode: <code>Fox.create</code>",
+          "en": "class method: <code>Fox.create</code>",
+          "ja": "クラスメソッド：<code>Fox.create</code>",
+          "fr": "méthode de classe : <code>Fox.create</code>",
+          "it": "metodo di classe: <code>Fox.create</code>",
+          "l": "klassen"
+        },
+        {
           "c": "class RedFox < Fox",
           "l": "vererbung",
           "de": "Vererbung: <code>RedFox</code> erbt alles von <code>Fox</code>",
@@ -59120,15 +59238,6 @@ window.LESSONS_JSON = JSON.stringify({
           "ja": "+ <code>def each</code>で<code>map</code>、<code>select</code>などがもらえる",
           "fr": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; cie offerts",
           "it": "+ <code>def each</code> → <code>map</code>, <code>select</code> &amp; co. in omaggio"
-        },
-        {
-          "c": "def self.create",
-          "de": "Klassenmethode: <code>Fox.create</code>",
-          "en": "class method: <code>Fox.create</code>",
-          "ja": "クラスメソッド：<code>Fox.create</code>",
-          "fr": "méthode de classe : <code>Fox.create</code>",
-          "it": "metodo di classe: <code>Fox.create</code>",
-          "l": "mikro-lookup"
         }
       ]
     },
