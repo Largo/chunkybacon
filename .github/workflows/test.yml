@@ -11,11 +11,14 @@
 # - tools/vendor_*.rb --check, tools/build_spinel.rb --check: they compare
 #   with html/assets/..., which the deploy host builds and git does not have
 name: Tests
+# automerge.yml looks for exactly this name (empty: GitHub's default)
+run-name: "${{ github.event_name == 'pull_request' && format('PR #{0} into {1}', github.event.pull_request.number, github.event.pull_request.base.ref) || '' }}"
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:   # automerge.yml starts it on main after a merge
 
 permissions:
   contents: read
@@ -70,6 +73,7 @@ jobs:
           ruby tools/lesson_slugs.rb --check
 
       - name: The optional server and its MCP endpoint
+        timeout-minutes: 10
         working-directory: server
         run: |
           bundle exec ruby ../test/server_test.rb
@@ -79,9 +83,11 @@ jobs:
         run: node test/make_lessons_json.js
 
       - name: The page shell under CRuby
+        timeout-minutes: 10
         run: ruby test/shell/run.rb
 
       - name: Unit tests
+        timeout-minutes: 10
         run: |
           status=0
           for name in ansi autorun dev_server earlier_cells exercise_feedback funicular game lesson_slugs \
@@ -95,4 +101,33 @@ jobs:
           exit "$status"
 
       - name: The linter's own tests (fault injection, about 2 minutes)
+        timeout-minutes: 10
         run: ruby test/lint_lessons_test.rb
+
+  # A failure on main is live already, and no pull request shows it: open an
+  # issue assigned to the repository's owner, or add to the one still open.
+  report:
+    needs: checks
+    # not failure(): a job over its time limit ends as cancelled. cancelled() is
+    # about the whole run: a newer push to main ended it, and tests main itself.
+    if: ${{ !cancelled() && needs.checks.result != 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Tests fail on main
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="The tests failed on main at $GITHUB_SHA: $RUN"
+          # the API lists pull requests as issues too
+          issue=$(gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" \
+            --jq '.[] | select(.title == env.TITLE and .pull_request == null) | .number' | sed -n 1p)
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi

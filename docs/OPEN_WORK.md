@@ -67,11 +67,6 @@ Exercises in general:
 `.github/workflows/test.yml` runs on every pull request since 2026-12-14
 (52 runs by 2026-12-23, the last ones green).
 
-- **`main` itself is never tested.** All 52 runs are `pull_request` runs:
-  `automerge.yml` merges with the workflow's own token, and such a push
-  starts no workflow. It also merges on CodeRabbit's approval without
-  waiting for the tests. In work on 2026-12-23 (branch
-  `claude/project-thread-nte1f0`).
 - **`live_test.mjs` has one failure on `main`**: "a live error shows just the
   headline of its explanation" (run on 2026-12-23; PR #72 saw the same).
   `browser_test.mjs` passed that day, the Snake check included.

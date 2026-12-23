@@ -31,9 +31,11 @@ update, and a single-file mount would keep serving the old one). Consequences:
   `.github/workflows/automerge.yml` merges a pull request when CodeRabbit
   approves it (it does once all its comments are resolved:
   `reviews.request_changes_workflow` in `.coderabbit.yaml`) or when the
-  label `automerge` is set; only the approved/labelled head commit. Keep a
-  pull request that must not go live yet as a draft or leave a comment
-  unresolved.
+  label `automerge` is set; only the approved/labelled head commit, and only
+  once `test.yml` has passed for it. Keep a pull request that must not go
+  live yet as a draft or leave a comment unresolved. After the merge it
+  starts `test.yml` on `main`; if that fails, an issue "Tests fail on main"
+  is opened - the deploy has happened by then.
 - **Changing `nginx/default.conf`** by hand on the host needs `docker exec chunkybacon nginx -t && docker exec chunkybacon nginx -s reload`.
 - **Compression**: nginx gzips text on the fly; `ruby+stdlib.wasm` goes out
   as the `ruby+stdlib.wasm.gz` next to it (`gzip_static`, 33 → 10 MB). That
