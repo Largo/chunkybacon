@@ -26459,7 +26459,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zuerst <code>\"Speck\"</code>, dann <code>\"Toast\"</code>. Ruby sucht eine Konstante von innen nach aussen: in der Klasse, dann im Modul darum herum. <code>::</code> davor geht zur äussersten Ebene. Von aussen schreibst du <code>Bau::SNACK</code>. Eine Unterklasse findet auch die Konstanten ihrer Elternklasse.</p><p>Die zweite Aufgabe ist Teilen. <code>include</code> mischt die Methoden eines Moduls in eine Klasse; das Modul heisst dann <strong>Mixin</strong>. Der Igel unten bekommt <code>hallo</code> von <code>Begruessung</code>:</p>"
+            "html": "<p>Zuerst <code>\"Speck\"</code>, dann <code>\"Toast\"</code>. Ruby sucht eine Konstante von innen nach aussen: in der Klasse, dann im Modul darum herum. <code>::</code> davor geht zur äussersten Ebene. Von aussen schreibst du <code>Bau::SNACK</code>.</p><p>Die zweite Aufgabe ist Teilen. <code>include</code> mischt die Methoden eines Moduls in eine Klasse; das Modul heisst dann <strong>Mixin</strong>. Der Igel unten bekommt <code>hallo</code> von <code>Begruessung</code>:</p>"
           },
           {
             "t": "c",
@@ -26564,7 +26564,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>First <code>\"bacon\"</code>, then <code>\"toast\"</code>. Ruby looks from the inside out: in the class, then in the module around it. <code>::</code> in front goes to the outermost level. From outside you write <code>Den::SNACK</code>. A subclass also finds its parent's constants.</p><p>The second job is sharing. <code>include</code> mixes a module's methods into a class, and the module is then called a <strong>mixin</strong>. The hedgehog below gets <code>hello</code> from <code>Greeting</code>:</p>"
+            "html": "<p>First <code>\"bacon\"</code>, then <code>\"toast\"</code>. Ruby looks from the inside out: in the class, then in the module around it. <code>::</code> in front goes to the outermost level. From outside you write <code>Den::SNACK</code>.</p><p>The second job is sharing. <code>include</code> mixes a module's methods into a class, and the module is then called a <strong>mixin</strong>. The hedgehog below gets <code>hello</code> from <code>Greeting</code>:</p>"
           },
           {
             "t": "c",
@@ -26669,7 +26669,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>1つ目は<code>\"bacon\"</code>、2つ目は<code>\"toast\"</code>です。Rubyは定数を内側から外側へ探します。まずクラスの中、次にそれを囲むモジュールです。前に<code>::</code>をつけると、いちばん外側を見ます。外からは<code>Den::SNACK</code>と書きます。子クラスからは、親クラスの定数も見つかります。</p><p>2つ目の仕事は共有です。<code>include</code>を使うと、モジュールのメソッドをクラスに混ぜ込めます。このときのモジュールを<strong>Mix-in</strong>と呼びます。下のハリネズミは<code>Greeting</code>から<code>hello</code>をもらいます：</p>"
+            "html": "<p>1つ目は<code>\"bacon\"</code>、2つ目は<code>\"toast\"</code>です。Rubyは定数を内側から外側へ探します。まずクラスの中、次にそれを囲むモジュールです。前に<code>::</code>をつけると、いちばん外側を見ます。外からは<code>Den::SNACK</code>と書きます。</p><p>2つ目の仕事は共有です。<code>include</code>を使うと、モジュールのメソッドをクラスに混ぜ込めます。このときのモジュールを<strong>Mix-in</strong>と呼びます。下のハリネズミは<code>Greeting</code>から<code>hello</code>をもらいます：</p>"
           },
           {
             "t": "c",
@@ -26774,7 +26774,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>D'abord <code>\"bacon\"</code>, puis <code>\"toast\"</code>. Ruby cherche une constante de l'intérieur vers l'extérieur : dans la classe, puis dans le module qui l'entoure. <code>::</code> devant le nom va au niveau le plus extérieur. De l'extérieur, vous écrivez <code>Den::SNACK</code>. Une sous-classe trouve aussi les constantes de sa classe parente.</p><p>Le second rôle, c'est le partage. <code>include</code> mélange les méthodes d'un module dans une classe ; le module s'appelle alors un <strong>mixin</strong>. Le hérisson ci-dessous reçoit <code>hello</code> de <code>Greeting</code> :</p>"
+            "html": "<p>D'abord <code>\"bacon\"</code>, puis <code>\"toast\"</code>. Ruby cherche une constante de l'intérieur vers l'extérieur : dans la classe, puis dans le module qui l'entoure. <code>::</code> devant le nom va au niveau le plus extérieur. De l'extérieur, vous écrivez <code>Den::SNACK</code>.</p><p>Le second rôle, c'est le partage. <code>include</code> mélange les méthodes d'un module dans une classe ; le module s'appelle alors un <strong>mixin</strong>. Le hérisson ci-dessous reçoit <code>hello</code> de <code>Greeting</code> :</p>"
           },
           {
             "t": "c",
@@ -26879,7 +26879,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Prima <code>\"bacon\"</code>, poi <code>\"toast\"</code>. Ruby cerca una costante dall'interno verso l'esterno: nella classe, poi nel modulo che la circonda. <code>::</code> davanti al nome va al livello più esterno. Da fuori scrivi <code>Den::SNACK</code>. Una sottoclasse trova anche le costanti della classe madre.</p><p>Il secondo compito è condividere. <code>include</code> mescola i metodi di un modulo dentro una classe, e il modulo si chiama allora <strong>mixin</strong>. Il riccio qui sotto riceve <code>hello</code> da <code>Greeting</code>:</p>"
+            "html": "<p>Prima <code>\"bacon\"</code>, poi <code>\"toast\"</code>. Ruby cerca una costante dall'interno verso l'esterno: nella classe, poi nel modulo che la circonda. <code>::</code> davanti al nome va al livello più esterno. Da fuori scrivi <code>Den::SNACK</code>.</p><p>Il secondo compito è condividere. <code>include</code> mescola i metodi di un modulo dentro una classe, e il modulo si chiama allora <strong>mixin</strong>. Il riccio qui sotto riceve <code>hello</code> da <code>Greeting</code>:</p>"
           },
           {
             "t": "c",

@@ -29,7 +29,7 @@ module ChunkyShell
       "hashes" => { 3 => 14 },
       "methoden" => { 6 => 11 },
       "klassen" => { 3 => 15 },
-      "module" => { 8 => 14 },
+      "module" => { 6 => 8, 8 => 14 },
       "html" => { 7 => 13 },
       "bigdecimal" => { 9 => 11 },
       "tl-mixins" => { 3 => 5 },
