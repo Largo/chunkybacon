@@ -2235,11 +2235,16 @@ class ChunkyApp
   # program, run from scratch), a PicoRuby lesson (its cells run in a
   # worker, and stand alone) or the Spinel lesson (each cell a program of
   # its own).
-  def earlier_cells(idx)
+  def earlier_cells(idx, live: false)
     # (the JRuby lesson: its CRuby cells, "on": "cruby", stand alone - the
     # cells above them ran on JRuby; the IronRuby lesson: its cells run in the
     # worker, which runs the cells above there - start_ironruby_run)
     return [] if workshop? || picoruby? || spinel_lesson? || fluxpinel_lesson? || funicular_lesson? || jruby? || ironruby? || truffleruby?
+
+    # a cell that needs nothing from above says so ("alone": true): its live
+    # runs, many a second while a knob turns, do not rehearse the cells
+    # above. ▶ runs them all the same - the learner may have changed the code
+    return [] if live && (cells[idx] || {})["alone"] == true
 
     EarlierCells.before(idx, cells, @ran) { |i| $window.getCellCode(i).to_s }
   end
@@ -2377,7 +2382,7 @@ class ChunkyApp
     # what the cells above make, first (earlier_cells.rb): ▶ runs them now,
     # before this cell's files are watched; a live run rehearses them with
     # this cell, below
-    earlier = earlier_cells(idx)
+    earlier = earlier_cells(idx, live: auto)
     run_earlier(earlier) unless auto || earlier.empty?
     # a live run keeps no file it writes: the lesson's virtual ones come back
     lesson_files = SandboxFS.store.transform_values(&:dup) if auto && !workshop?

@@ -576,6 +576,7 @@ module JS
          setCellTabSrc clearCellTabSrc scrollTo].each do |name|
         props[name] = proc { |*args| @calls << [name, *args]; nil }
       end
+      props["ChunkyKnobs"] = { "mount" => proc { |*args| @calls << ["mountKnobs", *args]; nil } }   # knobs.js
       props["confirm"] = proc { |msg| @confirms << msg.to_s; @confirm }
       @confirms = []
       # as the browser's: /ja/ループ goes in the address as %E3%83%AB...

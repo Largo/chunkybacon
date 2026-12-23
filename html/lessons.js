@@ -484,7 +484,11 @@ window.LESSONS_JSON = JSON.stringify({
       "starterSame": "Die Zelle ist noch so, wie sie war. Ändere den Code so, wie es die Aufgabe verlangt, dann ▶ Ausführen.",
       "runTooLong": "Nach %d Sekunden angehalten – hört eine Schleife nie auf?",
       "runSilentLoop": "Nicht ausgeführt: Hörte diese Schleife nie auf, könnte nichts sie anhalten, und die Seite würde hängen. Schreib ihren Inhalt in eine eigene Zeile – dann führt ▶ sie aus und hält sie notfalls an.",
-      "checkTooLong": "Die Prüfung hat deinen Code nach %d Sekunden angehalten – hört eine Schleife darin nie auf?"
+      "checkTooLong": "Die Prüfung hat deinen Code nach %d Sekunden angehalten – hört eine Schleife darin nie auf?",
+      "knobsLabel": "Regler zu Zelle %d",
+      "knobLost": "In der Zeile dieses Reglers steht gerade kein einfacher Wert. ↺ holt den Code der Lektion zurück.",
+      "playground": "Spielwiese",
+      "playgroundWait": "Hier erscheint das Ergebnis, sobald Ruby geladen ist."
     },
     "en": {
       "title": "Let's Ruby",
@@ -957,7 +961,11 @@ window.LESSONS_JSON = JSON.stringify({
       "starterSame": "The cell is still as it was. Change the code the way the task asks, then ▶ Run.",
       "runTooLong": "Stopped after %d seconds – does a loop never end?",
       "runSilentLoop": "Not run: if this loop never ended, nothing could stop it and the page would freeze. Put its body on a line of its own – then ▶ runs it and stops it if need be.",
-      "checkTooLong": "The check stopped your code after %d seconds – does a loop in it never end?"
+      "checkTooLong": "The check stopped your code after %d seconds – does a loop in it never end?",
+      "knobsLabel": "Controls for cell %d",
+      "knobLost": "The line of this control holds no plain value at the moment. ↺ brings the lesson's code back.",
+      "playground": "Playground",
+      "playgroundWait": "The result shows up here once Ruby has loaded."
     },
     "ja": {
       "title": "Let's Ruby",
@@ -1430,7 +1438,11 @@ window.LESSONS_JSON = JSON.stringify({
       "starterSame": "セルはまだ最初のままだよ。課題に合わせてコードを書きかえてから、▶ 実行を押してね。",
       "runTooLong": "%d秒たっても終わらないので止めました。終わらないループはありませんか?",
       "runSilentLoop": "実行しませんでした。このループが終わらないと止める方法がなく、ページが固まってしまいます。ループの中身を別の行に書けば、▶ で実行でき、必要なら止められます。",
-      "checkTooLong": "チェック中にコードが%d秒たっても終わらなかったので止めました。終わらないループはありませんか?"
+      "checkTooLong": "チェック中にコードが%d秒たっても終わらなかったので止めました。終わらないループはありませんか?",
+      "knobsLabel": "セル%dの調整",
+      "knobLost": "この項目の行は、いま単純な値になっていません。↺ でレッスンのコードに戻せます。",
+      "playground": "あそび場",
+      "playgroundWait": "Rubyの読み込みが終わると、ここに結果が出ます。"
     },
     "fr": {
       "title": "Let's Ruby",
@@ -1903,7 +1915,11 @@ window.LESSONS_JSON = JSON.stringify({
       "starterSame": "La cellule est encore telle quelle. Modifiez le code comme le demande l'exercice, puis ▶ Exécuter.",
       "runTooLong": "Arrêté au bout de %d secondes – une boucle ne s'arrête-t-elle jamais ?",
       "runSilentLoop": "Non exécuté : si cette boucle ne s'arrêtait jamais, rien ne pourrait l'interrompre et la page se figerait. Mettez son contenu sur une ligne à part – ▶ l'exécutera alors et l'arrêtera si besoin.",
-      "checkTooLong": "La vérification a arrêté votre code au bout de %d secondes – une boucle ne s'y arrête-t-elle jamais ?"
+      "checkTooLong": "La vérification a arrêté votre code au bout de %d secondes – une boucle ne s'y arrête-t-elle jamais ?",
+      "knobsLabel": "Réglages de la cellule %d",
+      "knobLost": "La ligne de ce réglage ne contient pas de valeur simple pour le moment. ↺ rétablit le code de la leçon.",
+      "playground": "Terrain de jeu",
+      "playgroundWait": "Le résultat s’affichera ici dès que Ruby sera chargé."
     },
     "it": {
       "title": "Let's Ruby",
@@ -2376,7 +2392,11 @@ window.LESSONS_JSON = JSON.stringify({
       "starterSame": "La cella è ancora com'era. Modifica il codice come chiede l'esercizio, poi ▶ Esegui.",
       "runTooLong": "Interrotto dopo %d secondi – c'è un ciclo che non finisce mai?",
       "runSilentLoop": "Non eseguito: se questo ciclo non finisse mai, niente potrebbe fermarlo e la pagina si bloccherebbe. Metti il suo contenuto su una riga a sé: allora ▶ lo esegue e, se serve, lo ferma.",
-      "checkTooLong": "Il controllo ha interrotto il tuo codice dopo %d secondi – c'è un ciclo che non finisce mai?"
+      "checkTooLong": "Il controllo ha interrotto il tuo codice dopo %d secondi – c'è un ciclo che non finisce mai?",
+      "knobsLabel": "Regolazioni della cella %d",
+      "knobLost": "La riga di questa regolazione al momento non contiene un valore semplice. ↺ ripristina il codice della lezione.",
+      "playground": "Area di gioco",
+      "playgroundWait": "Il risultato compare qui appena Ruby è caricato."
     }
   },
   "lessons": [
@@ -3625,11 +3645,18 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "tier = \"Fuchs\"\n\"Der #{tier} bestellt Bacon.\""
+            "code": "tier = \"Fuchs\"\n\"Der #{tier} bestellt Bacon.\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "tier",
+                "type": "text"
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p>Ruby hat an die Stelle von <code>#{tier}</code> den Wert von <code>tier</code> gesetzt. Das heisst <strong>Interpolation</strong>. Ruby rechnet aus, was zwischen <code>#{</code> und <code>}</code> steht – auch eine Rechnung. Was erwartest du von der nächsten Zelle?</p>"
+            "html": "<p>Ruby hat an die Stelle von <code>#{tier}</code> den Wert von <code>tier</code> gesetzt. Das heisst <strong>Interpolation</strong>. Tipp unter dem Code ein anderes Tier ein: Der Satz ändert sich mit. Ruby rechnet aus, was zwischen <code>#{</code> und <code>}</code> steht – auch eine Rechnung. Was erwartest du von der nächsten Zelle?</p>"
           },
           {
             "t": "c",
@@ -3730,11 +3757,18 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "animal",
+                "type": "text"
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p>Ruby put the value of <code>animal</code> in place of <code>#{animal}</code>. That is called <strong>interpolation</strong>. Ruby works out whatever is between <code>#{</code> and <code>}</code> – a calculation, too. What do you expect from the next cell?</p>"
+            "html": "<p>Ruby put the value of <code>animal</code> in place of <code>#{animal}</code>. That is called <strong>interpolation</strong>. Type another animal into the field below the code: the sentence changes with it. Ruby works out whatever is between <code>#{</code> and <code>}</code> – a calculation, too. What do you expect from the next cell?</p>"
           },
           {
             "t": "c",
@@ -3835,11 +3869,18 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "animal",
+                "type": "text"
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p>Rubyは<code>#{animal}</code>のところに<code>animal</code>の値を入れました。これを<strong>式展開</strong>といいます。Rubyは<code>#{</code>と<code>}</code>のあいだにあるものを計算します。計算式でもかまいません。次のセルはどうなると思いますか？</p>"
+            "html": "<p>Rubyは<code>#{animal}</code>のところに<code>animal</code>の値を入れました。これを<strong>式展開</strong>といいます。コードの下の欄に別の動物を入れてみてください。文もいっしょに変わります。Rubyは<code>#{</code>と<code>}</code>のあいだにあるものを計算します。計算式でもかまいません。次のセルはどうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -3940,11 +3981,18 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "animal",
+                "type": "text"
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p>Ruby a mis la valeur de <code>animal</code> à la place de <code>#{animal}</code>. Cela s’appelle l’<strong>interpolation</strong>. Ruby calcule tout ce qui se trouve entre <code>#{</code> et <code>}</code> – une opération aussi. Qu’attendez-vous de la cellule suivante ?</p>"
+            "html": "<p>Ruby a mis la valeur de <code>animal</code> à la place de <code>#{animal}</code>. Cela s’appelle l’<strong>interpolation</strong>. Tapez un autre animal dans le champ sous le code : la phrase change avec lui. Ruby calcule tout ce qui se trouve entre <code>#{</code> et <code>}</code> – une opération aussi. Qu’attendez-vous de la cellule suivante ?</p>"
           },
           {
             "t": "c",
@@ -4045,11 +4093,18 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\""
+            "code": "animal = \"fox\"\n\"The #{animal} orders bacon.\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "animal",
+                "type": "text"
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p>Ruby ha messo il valore di <code>animal</code> al posto di <code>#{animal}</code>. Si chiama <strong>interpolazione</strong>. Ruby calcola tutto ciò che sta tra <code>#{</code> e <code>}</code>, anche un'operazione. Che cosa ti aspetti dalla prossima cella?</p>"
+            "html": "<p>Ruby ha messo il valore di <code>animal</code> al posto di <code>#{animal}</code>. Si chiama <strong>interpolazione</strong>. Scrivi un altro animale nel campo sotto il codice: la frase cambia con lui. Ruby calcola tutto ciò che sta tra <code>#{</code> e <code>}</code>, anche un'operazione. Che cosa ti aspetti dalla prossima cella?</p>"
           },
           {
             "t": "c",
@@ -4153,15 +4208,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "hunger = 9\nif hunger > 7\n  \"Zeit für Speck!\"\nelse\n  \"Alles gut.\"\nend"
+            "code": "hunger = 9\nif hunger > 7\n  \"Zeit für Speck!\"\nelse\n  \"Alles gut.\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "hunger",
+                "min": 0,
+                "max": 10
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p><code>\"Zeit für Speck!\"</code>: 9 ist grösser als 7, also nimmt Ruby die Zeile nach <code>if</code>; sonst nimmt es die nach <code>else</code>. <code>end</code> schliesst die Entscheidung ab. Was nach <code>if</code> steht, heisst <strong>Bedingung</strong>. Setz <code>hunger</code> auf <code>3</code> und führ die Zelle noch einmal aus.</p><p><code>elsif</code> (ohne zweites e) fügt eine zweite Bedingung hinzu. Welchen Satz erwartest du bei 18 Grad?</p>"
+            "html": "<p><code>\"Zeit für Speck!\"</code>: 9 ist grösser als 7, also nimmt Ruby die Zeile nach <code>if</code>; sonst nimmt es die nach <code>else</code>. <code>end</code> schliesst die Entscheidung ab. Was nach <code>if</code> steht, heisst <strong>Bedingung</strong>. Zieh den Regler unter dem Code nach links: Er ändert die Zahl im Code, und Ruby rechnet gleich neu. Wo kippt der Satz?</p><p><code>elsif</code> (ohne zweites e) fügt eine zweite Bedingung hinzu. Welchen Satz erwartest du bei 18 Grad?</p>"
           },
           {
             "t": "c",
-            "code": "temperatur = 18\nif temperatur > 25\n  \"Ab an den See!\"\nelsif temperatur > 15\n  \"T-Shirt-Wetter\"\nelse\n  \"Pulli an!\"\nend"
+            "code": "temperatur = 18\nif temperatur > 25\n  \"Ab an den See!\"\nelsif temperatur > 15\n  \"T-Shirt-Wetter\"\nelse\n  \"Pulli an!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "temperatur",
+                "min": -5,
+                "max": 35
+              }
+            ]
           },
           {
             "t": "h",
@@ -4193,7 +4264,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "punkte = 72\ncase punkte\nwhen 90..100 then \"Ausgezeichnet!\"\nwhen 50..89  then \"Bestanden\"\nelse              \"Nochmal üben\"\nend"
+            "code": "punkte = 72\ncase punkte\nwhen 90..100 then \"Ausgezeichnet!\"\nwhen 50..89  then \"Bestanden\"\nelse              \"Nochmal üben\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "punkte",
+                "min": 0,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -4262,15 +4341,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend"
+            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "hunger",
+                "min": 0,
+                "max": 10
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code>: 9 is greater than 7, so Ruby takes the line after <code>if</code>; otherwise the one after <code>else</code>. <code>end</code> closes the decision. What follows <code>if</code> is called the <strong>condition</strong>. Set <code>hunger</code> to <code>3</code> and run it again.</p><p><code>elsif</code> (no second e) adds a second condition. Which sentence do you expect at 18 degrees?</p>"
+            "html": "<p><code>\"Time for bacon!\"</code>: 9 is greater than 7, so Ruby takes the line after <code>if</code>; otherwise the one after <code>else</code>. <code>end</code> closes the decision. What follows <code>if</code> is called the <strong>condition</strong>. Drag the slider below the code to the left: it changes the number in the code, and Ruby answers at once. Where does the sentence flip?</p><p><code>elsif</code> (no second e) adds a second condition. Which sentence do you expect at 18 degrees?</p>"
           },
           {
             "t": "c",
-            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend"
+            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "temperature",
+                "min": -5,
+                "max": 35
+              }
+            ]
           },
           {
             "t": "h",
@@ -4302,7 +4397,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend"
+            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "points",
+                "min": 0,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -4371,15 +4474,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend"
+            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "hunger",
+                "min": 0,
+                "max": 10
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code>でした。9は7より大きいので、Rubyは<code>if</code>の次の行を選びます。そうでなければ<code>else</code>の次の行です。<code>end</code>で判断が終わります。<code>if</code>の後ろに書いたものを<strong>条件</strong>といいます。<code>hunger</code>を<code>3</code>に変えて、もう一度実行しましょう。</p><p><code>elsif</code>（2つめのeはありません）で、条件をもう1つ足せます。18度なら、どの文が出ると思いますか？</p>"
+            "html": "<p><code>\"Time for bacon!\"</code>でした。9は7より大きいので、Rubyは<code>if</code>の次の行を選びます。そうでなければ<code>else</code>の次の行です。<code>end</code>で判断が終わります。<code>if</code>の後ろに書いたものを<strong>条件</strong>といいます。コードの下のスライダーを左に動かしてみましょう。コードの中の数が変わり、Rubyがすぐに答えます。文が切りかわるのはどこでしょう？</p><p><code>elsif</code>（2つめのeはありません）で、条件をもう1つ足せます。18度なら、どの文が出ると思いますか？</p>"
           },
           {
             "t": "c",
-            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend"
+            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "temperature",
+                "min": -5,
+                "max": 35
+              }
+            ]
           },
           {
             "t": "h",
@@ -4411,7 +4530,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend"
+            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "points",
+                "min": 0,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -4480,15 +4607,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend"
+            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "hunger",
+                "min": 0,
+                "max": 10
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code> : 9 est plus grand que 7, Ruby prend donc la ligne qui suit <code>if</code> ; sinon, il prend celle qui suit <code>else</code>. <code>end</code> termine la décision. Ce qui suit <code>if</code> s’appelle la <strong>condition</strong>. Mettez <code>hunger</code> à <code>3</code> et exécutez à nouveau la cellule.</p><p><code>elsif</code> (sans deuxième e) ajoute une deuxième condition. Quelle phrase attendez-vous à 18 degrés ?</p>"
+            "html": "<p><code>\"Time for bacon!\"</code> : 9 est plus grand que 7, Ruby prend donc la ligne qui suit <code>if</code> ; sinon, il prend celle qui suit <code>else</code>. <code>end</code> termine la décision. Ce qui suit <code>if</code> s’appelle la <strong>condition</strong>. Faites glisser le curseur sous le code vers la gauche : il change le nombre dans le code, et Ruby répond aussitôt. Où la phrase bascule-t-elle ?</p><p><code>elsif</code> (sans deuxième e) ajoute une deuxième condition. Quelle phrase attendez-vous à 18 degrés ?</p>"
           },
           {
             "t": "c",
-            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend"
+            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "temperature",
+                "min": -5,
+                "max": 35
+              }
+            ]
           },
           {
             "t": "h",
@@ -4520,7 +4663,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend"
+            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "points",
+                "min": 0,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -4589,15 +4740,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend"
+            "code": "hunger = 9\nif hunger > 7\n  \"Time for bacon!\"\nelse\n  \"All good.\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "hunger",
+                "min": 0,
+                "max": 10
+              }
+            ]
           },
           {
             "t": "h",
-            "html": "<p><code>\"Time for bacon!\"</code>: 9 è maggiore di 7, quindi Ruby prende la riga dopo <code>if</code>; altrimenti prende quella dopo <code>else</code>. <code>end</code> chiude la decisione. Ciò che sta dopo <code>if</code> si chiama <strong>condizione</strong>. Metti <code>3</code> in <code>hunger</code> ed esegui di nuovo la cella.</p><p><code>elsif</code> (senza la seconda e) aggiunge una seconda condizione. Quale frase ti aspetti con 18 gradi?</p>"
+            "html": "<p><code>\"Time for bacon!\"</code>: 9 è maggiore di 7, quindi Ruby prende la riga dopo <code>if</code>; altrimenti prende quella dopo <code>else</code>. <code>end</code> chiude la decisione. Ciò che sta dopo <code>if</code> si chiama <strong>condizione</strong>. Trascina verso sinistra il cursore sotto il codice: cambia il numero nel codice e Ruby risponde subito. Dove cambia la frase?</p><p><code>elsif</code> (senza la seconda e) aggiunge una seconda condizione. Quale frase ti aspetti con 18 gradi?</p>"
           },
           {
             "t": "c",
-            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend"
+            "code": "temperature = 18\nif temperature > 25\n  \"Off to the lake!\"\nelsif temperature > 15\n  \"T-shirt weather\"\nelse\n  \"Grab a sweater!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "temperature",
+                "min": -5,
+                "max": 35
+              }
+            ]
           },
           {
             "t": "h",
@@ -4629,7 +4796,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend"
+            "code": "points = 72\ncase points\nwhen 90..100 then \"Excellent!\"\nwhen 50..89  then \"Passed\"\nelse              \"Keep practicing\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "points",
+                "min": 0,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -4733,7 +4908,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "speck = 10\nbissen = 0\nwhile speck > 0\n  speck -= 3\n  bissen += 1\nend\n\"#{bissen} Bissen, und der Speck ist weg\""
+            "code": "speck = 10\nbissen = 0\nwhile speck > 0\n  speck -= 3\n  bissen += 1\nend\n\"#{bissen} Bissen, und der Speck ist weg\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "speck",
+                "min": 0,
+                "max": 30
+              }
+            ]
           },
           {
             "t": "h",
@@ -4842,7 +5025,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\""
+            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "bacon",
+                "min": 0,
+                "max": 30
+              }
+            ]
           },
           {
             "t": "h",
@@ -4951,7 +5142,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\""
+            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "bacon",
+                "min": 0,
+                "max": 30
+              }
+            ]
           },
           {
             "t": "h",
@@ -5060,7 +5259,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\""
+            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "bacon",
+                "min": 0,
+                "max": 30
+              }
+            ]
           },
           {
             "t": "h",
@@ -5169,7 +5376,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\""
+            "code": "bacon = 10\nbites = 0\nwhile bacon > 0\n  bacon -= 3\n  bites += 1\nend\n\"#{bites} bites, and the bacon is gone\"",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "bacon",
+                "min": 0,
+                "max": 30
+              }
+            ]
           },
           {
             "t": "h",
@@ -5266,7 +5481,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "hoehe = 5\n1.upto(hoehe) do |zeile|\n  leer = \" \" * (hoehe - zeile)\n  sterne = \"*\" * (2 * zeile - 1)\n  puts leer + sterne\nend"
+            "code": "hoehe = 5\n1.upto(hoehe) do |zeile|\n  leer = \" \" * (hoehe - zeile)\n  sterne = \"*\" * (2 * zeile - 1)\n  puts leer + sterne\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "hoehe",
+                "min": 1,
+                "max": 15
+              }
+            ]
           },
           {
             "t": "h",
@@ -5274,7 +5497,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "breite = 11\n1.step(breite, 2) do |n|\n  ast = \"*\" * n\n  puts ast.center(breite)\nend\nputs \"|\".center(breite)"
+            "code": "breite = 11\n1.step(breite, 2) do |n|\n  ast = \"*\" * n\n  puts ast.center(breite)\nend\nputs \"|\".center(breite)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "breite",
+                "min": 1,
+                "max": 31,
+                "step": 2
+              }
+            ]
           },
           {
             "t": "h",
@@ -5290,7 +5522,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "groesse = 9\ngroesse.times do |zeile|\n  reihe = \"\"\n  groesse.times do |spalte|\n    auf_diagonale = spalte == zeile || spalte == groesse - 1 - zeile\n    reihe += auf_diagonale ? \"X\" : \".\"\n  end\n  puts reihe\nend"
+            "code": "groesse = 9\ngroesse.times do |zeile|\n  reihe = \"\"\n  groesse.times do |spalte|\n    auf_diagonale = spalte == zeile || spalte == groesse - 1 - zeile\n    reihe += auf_diagonale ? \"X\" : \".\"\n  end\n  puts reihe\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "groesse",
+                "min": 1,
+                "max": 21
+              }
+            ]
           },
           {
             "t": "h",
@@ -5375,7 +5615,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend"
+            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "height",
+                "min": 1,
+                "max": 15
+              }
+            ]
           },
           {
             "t": "h",
@@ -5383,7 +5631,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)"
+            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "width",
+                "min": 1,
+                "max": 31,
+                "step": 2
+              }
+            ]
           },
           {
             "t": "h",
@@ -5399,7 +5656,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend"
+            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "size",
+                "min": 1,
+                "max": 21
+              }
+            ]
           },
           {
             "t": "h",
@@ -5484,7 +5749,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend"
+            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "height",
+                "min": 1,
+                "max": 15
+              }
+            ]
           },
           {
             "t": "h",
@@ -5492,7 +5765,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)"
+            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "width",
+                "min": 1,
+                "max": 31,
+                "step": 2
+              }
+            ]
           },
           {
             "t": "h",
@@ -5508,7 +5790,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend"
+            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "size",
+                "min": 1,
+                "max": 21
+              }
+            ]
           },
           {
             "t": "h",
@@ -5593,7 +5883,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend"
+            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "height",
+                "min": 1,
+                "max": 15
+              }
+            ]
           },
           {
             "t": "h",
@@ -5601,7 +5899,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)"
+            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "width",
+                "min": 1,
+                "max": 31,
+                "step": 2
+              }
+            ]
           },
           {
             "t": "h",
@@ -5617,7 +5924,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend"
+            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "size",
+                "min": 1,
+                "max": 21
+              }
+            ]
           },
           {
             "t": "h",
@@ -5702,7 +6017,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend"
+            "code": "height = 5\n1.upto(height) do |row|\n  spaces = \" \" * (height - row)\n  stars = \"*\" * (2 * row - 1)\n  puts spaces + stars\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "height",
+                "min": 1,
+                "max": 15
+              }
+            ]
           },
           {
             "t": "h",
@@ -5710,7 +6033,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)"
+            "code": "width = 11\n1.step(width, 2) do |n|\n  branch = \"*\" * n\n  puts branch.center(width)\nend\nputs \"|\".center(width)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "width",
+                "min": 1,
+                "max": 31,
+                "step": 2
+              }
+            ]
           },
           {
             "t": "h",
@@ -5726,7 +6058,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend"
+            "code": "size = 9\nsize.times do |row|\n  line = \"\"\n  size.times do |col|\n    on_diagonal = col == row || col == size - 1 - row\n    line += on_diagonal ? \"X\" : \".\"\n  end\n  puts line\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "size",
+                "min": 1,
+                "max": 21
+              }
+            ]
           },
           {
             "t": "h",
@@ -6410,7 +6750,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "wasser = 37.5\np (36..38).include?(wasser)\ncase wasser\nwhen 0...36 then \"zu kalt\"\nwhen 36..38 then \"genau richtig\"\nelse             \"zu heiss!\"\nend"
+            "code": "wasser = 37.5\np (36..38).include?(wasser)\ncase wasser\nwhen 0...36 then \"zu kalt\"\nwhen 36..38 then \"genau richtig\"\nelse             \"zu heiss!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "wasser",
+                "min": 30,
+                "max": 45,
+                "step": 0.5
+              }
+            ]
           },
           {
             "t": "h",
@@ -6535,7 +6884,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend"
+            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "water",
+                "min": 30,
+                "max": 45,
+                "step": 0.5
+              }
+            ]
           },
           {
             "t": "h",
@@ -6660,7 +7018,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend"
+            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "water",
+                "min": 30,
+                "max": 45,
+                "step": 0.5
+              }
+            ]
           },
           {
             "t": "h",
@@ -6785,7 +7152,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend"
+            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "water",
+                "min": 30,
+                "max": 45,
+                "step": 0.5
+              }
+            ]
           },
           {
             "t": "h",
@@ -6910,7 +7286,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend"
+            "code": "water = 37.5\np (36..38).include?(water)\ncase water\nwhen 0...36 then \"too cold\"\nwhen 36..38 then \"just right\"\nelse             \"too hot!\"\nend",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "water",
+                "min": 30,
+                "max": 45,
+                "step": 0.5
+              }
+            ]
           },
           {
             "t": "h",
@@ -12397,7 +12782,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "preis = 4.5\nputs preis\nputs format(\"%.2f\", preis)\nputs format(\"%.2f Franken\", 12)\nformat(\"%6.2f\", preis)"
+            "code": "preis = 4.5\nputs preis\nputs format(\"%.2f\", preis)\nputs format(\"%.2f Franken\", 12)\nformat(\"%6.2f\", preis)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "preis",
+                "min": 0,
+                "max": 20,
+                "step": 0.25
+              }
+            ]
           },
           {
             "t": "h",
@@ -12510,7 +12904,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)"
+            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "price",
+                "min": 0,
+                "max": 20,
+                "step": 0.25
+              }
+            ]
           },
           {
             "t": "h",
@@ -12623,7 +13026,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)"
+            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "price",
+                "min": 0,
+                "max": 20,
+                "step": 0.25
+              }
+            ]
           },
           {
             "t": "h",
@@ -12736,7 +13148,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)"
+            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "price",
+                "min": 0,
+                "max": 20,
+                "step": 0.25
+              }
+            ]
           },
           {
             "t": "h",
@@ -12849,7 +13270,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)"
+            "code": "price = 4.5\nputs price\nputs format(\"%.2f\", price)\nputs format(\"%.2f francs\", 12)\nformat(\"%6.2f\", price)",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "price",
+                "min": 0,
+                "max": 20,
+                "step": 0.25
+              }
+            ]
           },
           {
             "t": "h",
@@ -15347,7 +15777,27 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby hat eine Abkürzung zum Vertauschen von Zeichen: <code>tr</code> („translate“) ersetzt jedes Zeichen seiner ersten Liste durch das an derselben Stelle der zweiten. Hier werden a bis m zu n bis z und n bis z zu a bis m: eine Verschiebung um 13, bekannt als ROT13. Die Zelle wendet sie zweimal an. Was erwartest du?</p>"
+            "html": "<p>Jetzt zum Spielen: Schreib eine eigene Nachricht und dreh am Schlüssel. Bei welchem Schlüssel ausser 0 steht wieder der Klartext da?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "knobs": [
+              {
+                "name": "nachricht",
+                "type": "text"
+              },
+              {
+                "name": "schluessel",
+                "min": 0,
+                "max": 26
+              }
+            ],
+            "code": "nachricht = \"chunky bacon!\"\nschluessel = 3\n\nnachricht.chars.map { |z| verschieben(z, schluessel) }.join"
+          },
+          {
+            "t": "h",
+            "html": "<p>Bei 26, einmal rund ums Alphabet.</p><p>Ruby hat eine Abkürzung zum Vertauschen von Zeichen: <code>tr</code> („translate“) ersetzt jedes Zeichen seiner ersten Liste durch das an derselben Stelle der zweiten. Hier werden a bis m zu n bis z und n bis z zu a bis m: eine Verschiebung um 13, bekannt als ROT13. Die Zelle wendet sie zweimal an. Was erwartest du?</p>"
           },
           {
             "t": "c",
@@ -15456,7 +15906,27 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby has a shortcut for swapping characters: <code>tr</code> (“translate”) replaces each character of its first list by the one at the same place in the second. Here a to m turn into n to z, and n to z into a to m: a shift by 13, known as ROT13. The cell applies it twice. What do you expect?</p>"
+            "html": "<p>Now play with it: write a message of your own and turn the key. At which key other than 0 can you read the message again?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "knobs": [
+              {
+                "name": "message",
+                "type": "text"
+              },
+              {
+                "name": "key",
+                "min": 0,
+                "max": 26
+              }
+            ],
+            "code": "message = \"chunky bacon!\"\nkey = 3\n\nmessage.chars.map { |c| shift_letter(c, key) }.join"
+          },
+          {
+            "t": "h",
+            "html": "<p>At 26, once round the alphabet.</p><p>Ruby has a shortcut for swapping characters: <code>tr</code> (“translate”) replaces each character of its first list by the one at the same place in the second. Here a to m turn into n to z, and n to z into a to m: a shift by 13, known as ROT13. The cell applies it twice. What do you expect?</p>"
           },
           {
             "t": "c",
@@ -15565,7 +16035,27 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Rubyには、文字を入れかえる近道があります。<code>tr</code>（“translate”）は、1つ目のリストの文字を、2つ目のリストの同じ位置の文字に置きかえます。ここではaからmがnからzに、nからzがaからmになります。13文字分ずらす暗号で、ROT13と呼ばれます。セルはこれを2回かけます。どうなると思いますか？</p>"
+            "html": "<p>今度は遊んでみましょう。自分のメッセージを書いて、keyを動かしてください。0のほかに、元の文がまた読めるkeyはいくつでしょう？</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "knobs": [
+              {
+                "name": "message",
+                "type": "text"
+              },
+              {
+                "name": "key",
+                "min": 0,
+                "max": 26
+              }
+            ],
+            "code": "message = \"chunky bacon!\"\nkey = 3\n\nmessage.chars.map { |c| shift_letter(c, key) }.join"
+          },
+          {
+            "t": "h",
+            "html": "<p>26です。アルファベットをちょうど1周します。</p><p>Rubyには、文字を入れかえる近道があります。<code>tr</code>（“translate”）は、1つ目のリストの文字を、2つ目のリストの同じ位置の文字に置きかえます。ここではaからmがnからzに、nからzがaからmになります。13文字分ずらす暗号で、ROT13と呼ばれます。セルはこれを2回かけます。どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -15674,7 +16164,27 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby a un raccourci pour échanger des caractères : <code>tr</code> (« translate ») remplace chaque caractère de sa première liste par celui qui occupe la même place dans la seconde. Ici, a à m deviennent n à z, et n à z deviennent a à m : un décalage de 13, connu sous le nom de ROT13. La cellule l’applique deux fois. Qu’attendez-vous ?</p>"
+            "html": "<p>À vous de jouer : écrivez votre propre message et tournez la clé. Avec quelle clé, à part 0, le message redevient-il lisible ?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "knobs": [
+              {
+                "name": "message",
+                "type": "text"
+              },
+              {
+                "name": "key",
+                "min": 0,
+                "max": 26
+              }
+            ],
+            "code": "message = \"chunky bacon!\"\nkey = 3\n\nmessage.chars.map { |c| shift_letter(c, key) }.join"
+          },
+          {
+            "t": "h",
+            "html": "<p>À 26, un tour complet de l’alphabet.</p><p>Ruby a un raccourci pour échanger des caractères : <code>tr</code> (« translate ») remplace chaque caractère de sa première liste par celui qui occupe la même place dans la seconde. Ici, a à m deviennent n à z, et n à z deviennent a à m : un décalage de 13, connu sous le nom de ROT13. La cellule l’applique deux fois. Qu’attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -15783,7 +16293,27 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ruby ha una scorciatoia per scambiare caratteri: <code>tr</code> (“translate”) sostituisce ogni carattere della sua prima lista con quello che occupa lo stesso posto nella seconda. Qui le lettere da a a m diventano da n a z, e quelle da n a z diventano da a a m: uno spostamento di 13, noto come ROT13. La cella lo applica due volte. Che cosa ti aspetti?</p>"
+            "html": "<p>Ora gioca: scrivi un messaggio tuo e gira la chiave. Con quale chiave, a parte 0, il messaggio torna leggibile?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "knobs": [
+              {
+                "name": "message",
+                "type": "text"
+              },
+              {
+                "name": "key",
+                "min": 0,
+                "max": 26
+              }
+            ],
+            "code": "message = \"chunky bacon!\"\nkey = 3\n\nmessage.chars.map { |c| shift_letter(c, key) }.join"
+          },
+          {
+            "t": "h",
+            "html": "<p>A 26, un giro completo dell'alfabeto.</p><p>Ruby ha una scorciatoia per scambiare caratteri: <code>tr</code> (“translate”) sostituisce ogni carattere della sua prima lista con quello che occupa lo stesso posto nella seconda. Qui le lettere da a a m diventano da n a z, e quelle da n a z diventano da a a m: uno spostamento di 13, noto come ROT13. La cella lo applica due volte. Che cosa ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -17003,7 +17533,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "minuten = 135\np minuten / 60          # ganze Stunden\np minuten % 60          # übrige Minuten\nstunden, rest = minuten.divmod(60)\nputs \"#{stunden} h #{rest} min\"\n(22 + 5) % 24           # 5 Stunden nach 22 Uhr"
+            "code": "minuten = 135\np minuten / 60          # ganze Stunden\np minuten % 60          # übrige Minuten\nstunden, rest = minuten.divmod(60)\nputs \"#{stunden} h #{rest} min\"\n(22 + 5) % 24           # 5 Stunden nach 22 Uhr",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "minuten",
+                "min": 0,
+                "max": 600,
+                "step": 5
+              }
+            ]
           },
           {
             "t": "h",
@@ -17104,7 +17643,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "minutes = 135\np minutes / 60          # whole hours\np minutes % 60          # minutes left over\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 5 hours after 22 o'clock"
+            "code": "minutes = 135\np minutes / 60          # whole hours\np minutes % 60          # minutes left over\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 5 hours after 22 o'clock",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "minutes",
+                "min": 0,
+                "max": 600,
+                "step": 5
+              }
+            ]
           },
           {
             "t": "h",
@@ -17205,7 +17753,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "minutes = 135\np minutes / 60          # 何時間\np minutes % 60          # 余りの分\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 22時の5時間後"
+            "code": "minutes = 135\np minutes / 60          # 何時間\np minutes % 60          # 余りの分\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 22時の5時間後",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "minutes",
+                "min": 0,
+                "max": 600,
+                "step": 5
+              }
+            ]
           },
           {
             "t": "h",
@@ -17306,7 +17863,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "minutes = 135\np minutes / 60          # heures entières\np minutes % 60          # minutes restantes\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 5 heures après 22 h"
+            "code": "minutes = 135\np minutes / 60          # heures entières\np minutes % 60          # minutes restantes\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 5 heures après 22 h",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "minutes",
+                "min": 0,
+                "max": 600,
+                "step": 5
+              }
+            ]
           },
           {
             "t": "h",
@@ -17407,7 +17973,16 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "minutes = 135\np minutes / 60          # ore intere\np minutes % 60          # minuti che avanzano\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 5 ore dopo le 22"
+            "code": "minutes = 135\np minutes / 60          # ore intere\np minutes % 60          # minuti che avanzano\nhours, rest = minutes.divmod(60)\nputs \"#{hours} h #{rest} min\"\n(22 + 5) % 24           # 5 ore dopo le 22",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "minutes",
+                "min": 0,
+                "max": 600,
+                "step": 5
+              }
+            ]
           },
           {
             "t": "h",
@@ -19204,7 +19779,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "n = 27\nschritte = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  schritte += 1\nend\nschritte"
+            "code": "n = 27\nschritte = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  schritte += 1\nend\nschritte",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "n",
+                "min": 1,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -19285,7 +19868,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps"
+            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "n",
+                "min": 1,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -19366,7 +19957,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps"
+            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "n",
+                "min": 1,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -19447,7 +20046,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps"
+            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "n",
+                "min": 1,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -19528,7 +20135,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "c",
-            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps"
+            "code": "n = 27\nsteps = 0\nwhile n != 1\n  n = n.even? ? n / 2 : 3 * n + 1\n  steps += 1\nend\nsteps",
+            "alone": true,
+            "knobs": [
+              {
+                "name": "n",
+                "min": 1,
+                "max": 100
+              }
+            ]
           },
           {
             "t": "h",
@@ -20188,7 +20803,33 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Auch die Rekursion aus Lektion {{nr:rekursion}} kann zeichnen. Ein Baum ist ein Stamm mit zwei kleineren Bäumen darauf, und <code>return if tiefe == 0</code> ist der Basisfall. Neu ist ein Befehl: <code>back</code> geht rückwärts. Chunky läuft den Stamm wieder hinunter und endet dort, wo der Baum begann – wie beim Quadrat:</p>"
+            "html": "<p>Eine Spielwiese: Jeder Regler ändert seine Zahl im Code, und Chunky zeichnet neu. In jeder Runde geht er ein Stück weiter als in der letzten. Bei welchem <code>winkel</code> entsteht eine eckige Spirale aus Quadraten, bei welchem eine aus Dreiecken?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "winkel",
+                "min": 1,
+                "max": 179
+              },
+              {
+                "name": "runden",
+                "min": 1,
+                "max": 90
+              },
+              {
+                "name": "farbe",
+                "type": "color"
+              }
+            ],
+            "code": "winkel = 59\nrunden = 60\nfarbe = \"#bd2d00\"\n\nturtle do\n  color farbe\n  runden.times do |i|\n    forward i * 3\n    right winkel\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>90 und 120 Grad. Gleich daneben, bei 91 oder 119, verschiebt sich jede Ecke ein wenig, und die Spirale dreht sich.</p><p>Auch die Rekursion aus Lektion {{nr:rekursion}} kann zeichnen. Ein Baum ist ein Stamm mit zwei kleineren Bäumen darauf, und <code>return if tiefe == 0</code> ist der Basisfall. Neu ist ein Befehl: <code>back</code> geht rückwärts. Chunky läuft den Stamm wieder hinunter und endet dort, wo der Baum begann – wie beim Quadrat:</p>"
           },
           {
             "t": "c",
@@ -20196,7 +20837,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Lösch jetzt die Zeile <code>back laenge</code> und zeichne den Baum noch einmal: Jeder kleine Baum beginnt dort, wo der vorige aufgehört hat, und die Äste laufen kreuz und quer. Setz die Zeile danach wieder ein.</p><div class='task'><strong>Aufgabe:</strong> Zeichne die <strong>Koch-Schneeflocke</strong>. Eine Koch-Kurve der Tiefe 0 ist ein gerader Strich. Eine Kurve der Tiefe <code>n</code> besteht aus vier Kurven der Tiefe <code>n - 1</code>, jede ein Drittel so lang, mit <code>left 60</code>, <code>right 120</code> und <code>left 60</code> dazwischen. Ergänze den <code>else</code>-Zweig – drei Kurven der Tiefe 3 ergeben die Flocke.</div>"
+            "html": "<p>Lösch jetzt die Zeile <code>back laenge</code> und zeichne den Baum noch einmal: Jeder kleine Baum beginnt dort, wo der vorige aufgehört hat, und die Äste laufen kreuz und quer. Setz die Zeile danach wieder ein.</p><p>In der nächsten Zelle sind die Zahlen des Baums Variablen mit Reglern. Was erwartest du bei einem <code>winkel</code> von 90?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "winkel",
+                "min": 0,
+                "max": 120
+              },
+              {
+                "name": "faktor",
+                "min": 0.4,
+                "max": 0.8,
+                "step": 0.05
+              },
+              {
+                "name": "tiefe",
+                "min": 1,
+                "max": 8
+              }
+            ],
+            "code": "winkel = 25\nfaktor = 0.7\ntiefe = 5\n\ndef pflanze(laenge, tiefe, winkel, faktor)\n  return if tiefe == 0\n\n  forward laenge\n  left winkel\n  pflanze(laenge * faktor, tiefe - 1, winkel, faktor)\n  right winkel * 2\n  pflanze(laenge * faktor, tiefe - 1, winkel, faktor)\n  left winkel\n  back laenge\nend\n\nturtle { color \"#3a8d3a\"; pflanze(80, tiefe, winkel, faktor) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Bei 90 Grad gibt es nur noch waagrechte und senkrechte Äste.</p><div class='task'><strong>Aufgabe:</strong> Zeichne die <strong>Koch-Schneeflocke</strong>. Eine Koch-Kurve der Tiefe 0 ist ein gerader Strich. Eine Kurve der Tiefe <code>n</code> besteht aus vier Kurven der Tiefe <code>n - 1</code>, jede ein Drittel so lang, mit <code>left 60</code>, <code>right 120</code> und <code>left 60</code> dazwischen. Ergänze den <code>else</code>-Zweig – drei Kurven der Tiefe 3 ergeben die Flocke.</div>"
           },
           {
             "t": "x",
@@ -20261,7 +20930,33 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Recursion from lesson {{nr:rekursion}} draws too. A tree is a trunk with two smaller trees on top, and <code>return if depth == 0</code> is the base case. One command is new: <code>back</code> walks backwards. Chunky goes back down the trunk and ends where the tree began, as the square did:</p>"
+            "html": "<p>A playground: each slider changes its number in the code, and Chunky draws again. On every round he walks a little further than on the last. Which <code>angle</code> makes a square spiral, and which a triangular one?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 1,
+                "max": 179
+              },
+              {
+                "name": "rounds",
+                "min": 1,
+                "max": 90
+              },
+              {
+                "name": "ink",
+                "type": "color"
+              }
+            ],
+            "code": "angle = 59\nrounds = 60\nink = \"#bd2d00\"\n\nturtle do\n  color ink\n  rounds.times do |i|\n    forward i * 3\n    right angle\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>90 and 120 degrees. Right beside them, at 91 or 119, every corner shifts a little, and the spiral twists.</p><p>Recursion from lesson {{nr:rekursion}} draws too. A tree is a trunk with two smaller trees on top, and <code>return if depth == 0</code> is the base case. One command is new: <code>back</code> walks backwards. Chunky goes back down the trunk and ends where the tree began, as the square did:</p>"
           },
           {
             "t": "c",
@@ -20269,7 +20964,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Now delete the line <code>back length</code> and run the tree again: each small tree starts where the one before it stopped, and the branches go astray. Put the line back afterwards.</p><div class='task'><strong>Task:</strong> Draw the <strong>Koch snowflake</strong>. A Koch curve of depth 0 is a straight line. A curve of depth <code>n</code> is four curves of depth <code>n - 1</code>, each a third as long, with <code>left 60</code>, <code>right 120</code> and <code>left 60</code> in between. Fill in the <code>else</code> branch – three curves of depth 3 make the flake.</div>"
+            "html": "<p>Now delete the line <code>back length</code> and run the tree again: each small tree starts where the one before it stopped, and the branches go astray. Put the line back afterwards.</p><p>In the next cell the tree's numbers are variables with sliders. What do you expect at an <code>angle</code> of 90?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 0,
+                "max": 120
+              },
+              {
+                "name": "shrink",
+                "min": 0.4,
+                "max": 0.8,
+                "step": 0.05
+              },
+              {
+                "name": "depth",
+                "min": 1,
+                "max": 8
+              }
+            ],
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>At 90 degrees every branch lies flat or stands upright.</p><div class='task'><strong>Task:</strong> Draw the <strong>Koch snowflake</strong>. A Koch curve of depth 0 is a straight line. A curve of depth <code>n</code> is four curves of depth <code>n - 1</code>, each a third as long, with <code>left 60</code>, <code>right 120</code> and <code>left 60</code> in between. Fill in the <code>else</code> branch – three curves of depth 3 make the flake.</div>"
           },
           {
             "t": "x",
@@ -20334,7 +21057,33 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>レッスン{{nr:rekursion}}の再帰でも絵が描けます。木は、幹の上に小さな木が2本のったものです。<code>return if depth == 0</code>が基本ケースです。新しい命令は<code>back</code>で、後ろ向きに歩きます。Chunkyは幹を下まで戻り、正方形と同じように、描き始めた場所で終わります：</p>"
+            "html": "<p>ここはあそび場です。スライダーを動かすとコードの数が変わり、Chunkyが描き直します。Chunkyは1周ごとに、前より少し長く歩きます。四角いうずまきになる<code>angle</code>はいくつでしょう？三角のうずまきは？</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 1,
+                "max": 179
+              },
+              {
+                "name": "rounds",
+                "min": 1,
+                "max": 90
+              },
+              {
+                "name": "ink",
+                "type": "color"
+              }
+            ],
+            "code": "angle = 59\nrounds = 60\nink = \"#bd2d00\"\n\nturtle do\n  color ink\n  rounds.times do |i|\n    forward i * 3\n    right angle\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>90度と120度です。そのすぐ隣の91度や119度では、角が少しずつずれて、うずまきがねじれます。</p><p>レッスン{{nr:rekursion}}の再帰でも絵が描けます。木は、幹の上に小さな木が2本のったものです。<code>return if depth == 0</code>が基本ケースです。新しい命令は<code>back</code>で、後ろ向きに歩きます。Chunkyは幹を下まで戻り、正方形と同じように、描き始めた場所で終わります：</p>"
           },
           {
             "t": "c",
@@ -20342,7 +21091,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>次に、<code>back length</code>の行を消して、もう一度木を描いてみてください。小さな木がそれぞれ前の木の終わったところから始まるので、枝がばらばらになります。終わったら行を元に戻しましょう。</p><div class='task'><strong>課題：</strong><strong>コッホ雪片</strong>をかきましょう。深さ0のコッホ曲線は、まっすぐな線です。深さ<code>n</code>の曲線は、長さ3分の1の深さ<code>n - 1</code>の曲線4本でできていて、あいだに<code>left 60</code>、<code>right 120</code>、<code>left 60</code>が入ります。<code>else</code>の中を書いてください。深さ3の曲線3本で、雪の結晶になります。</div>"
+            "html": "<p>次に、<code>back length</code>の行を消して、もう一度木を描いてみてください。小さな木がそれぞれ前の木の終わったところから始まるので、枝がばらばらになります。終わったら行を元に戻しましょう。</p><p>次のセルでは、木の数を変数にして、スライダーをつけました。<code>angle</code>を90にすると、どうなると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 0,
+                "max": 120
+              },
+              {
+                "name": "shrink",
+                "min": 0.4,
+                "max": 0.8,
+                "step": 0.05
+              },
+              {
+                "name": "depth",
+                "min": 1,
+                "max": 8
+              }
+            ],
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>90度では、枝はどれも水平か垂直になります。</p><div class='task'><strong>課題：</strong><strong>コッホ雪片</strong>をかきましょう。深さ0のコッホ曲線は、まっすぐな線です。深さ<code>n</code>の曲線は、長さ3分の1の深さ<code>n - 1</code>の曲線4本でできていて、あいだに<code>left 60</code>、<code>right 120</code>、<code>left 60</code>が入ります。<code>else</code>の中を書いてください。深さ3の曲線3本で、雪の結晶になります。</div>"
           },
           {
             "t": "x",
@@ -20407,7 +21184,33 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La récursivité de la leçon {{nr:rekursion}} sait dessiner, elle aussi. Un arbre, c'est un tronc avec deux arbres plus petits dessus, et <code>return if depth == 0</code> est le cas de base. Une commande est nouvelle : <code>back</code> recule. Chunky redescend le long du tronc et finit là où l'arbre a commencé, comme pour le carré :</p>"
+            "html": "<p>Un terrain de jeu : chaque curseur change son nombre dans le code, et Chunky redessine. À chaque tour, il marche un peu plus loin qu'au précédent. Quel <code>angle</code> donne une spirale carrée, et lequel une spirale triangulaire ?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 1,
+                "max": 179
+              },
+              {
+                "name": "rounds",
+                "min": 1,
+                "max": 90
+              },
+              {
+                "name": "ink",
+                "type": "color"
+              }
+            ],
+            "code": "angle = 59\nrounds = 60\nink = \"#bd2d00\"\n\nturtle do\n  color ink\n  rounds.times do |i|\n    forward i * 3\n    right angle\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>90 et 120 degrés. Juste à côté, à 91 ou 119, chaque coin se décale un peu, et la spirale se tord.</p><p>La récursivité de la leçon {{nr:rekursion}} sait dessiner, elle aussi. Un arbre, c'est un tronc avec deux arbres plus petits dessus, et <code>return if depth == 0</code> est le cas de base. Une commande est nouvelle : <code>back</code> recule. Chunky redescend le long du tronc et finit là où l'arbre a commencé, comme pour le carré :</p>"
           },
           {
             "t": "c",
@@ -20415,7 +21218,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Supprimez maintenant la ligne <code>back length</code> et redessinez l'arbre : chaque petit arbre part de l'endroit où le précédent s'est arrêté, et les branches partent dans tous les sens. Remettez ensuite la ligne.</p><div class='task'><strong>Exercice :</strong> Dessinez le <strong>flocon de Koch</strong>. Une courbe de Koch de profondeur 0 est un segment de droite. Une courbe de profondeur <code>n</code>, ce sont quatre courbes de profondeur <code>n - 1</code>, chacune trois fois plus courte, avec <code>left 60</code>, <code>right 120</code> et <code>left 60</code> entre elles. Complétez la branche <code>else</code> : trois courbes de profondeur 3 forment le flocon.</div>"
+            "html": "<p>Supprimez maintenant la ligne <code>back length</code> et redessinez l'arbre : chaque petit arbre part de l'endroit où le précédent s'est arrêté, et les branches partent dans tous les sens. Remettez ensuite la ligne.</p><p>Dans la cellule suivante, les nombres de l'arbre sont des variables avec des curseurs. Qu'attendez-vous avec un <code>angle</code> de 90 ?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 0,
+                "max": 120
+              },
+              {
+                "name": "shrink",
+                "min": 0.4,
+                "max": 0.8,
+                "step": 0.05
+              },
+              {
+                "name": "depth",
+                "min": 1,
+                "max": 8
+              }
+            ],
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>À 90 degrés, toutes les branches sont horizontales ou verticales.</p><div class='task'><strong>Exercice :</strong> Dessinez le <strong>flocon de Koch</strong>. Une courbe de Koch de profondeur 0 est un segment de droite. Une courbe de profondeur <code>n</code>, ce sont quatre courbes de profondeur <code>n - 1</code>, chacune trois fois plus courte, avec <code>left 60</code>, <code>right 120</code> et <code>left 60</code> entre elles. Complétez la branche <code>else</code> : trois courbes de profondeur 3 forment le flocon.</div>"
           },
           {
             "t": "x",
@@ -20480,7 +21311,33 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Anche la ricorsione della lezione {{nr:rekursion}} sa disegnare. Un albero è un tronco con sopra due alberi più piccoli, e <code>return if depth == 0</code> è il caso base. C'è un comando nuovo: <code>back</code> cammina all'indietro. Chunky ridiscende il tronco e finisce dove l'albero è cominciato, come per il quadrato:</p>"
+            "html": "<p>Un'area di gioco: ogni cursore cambia il suo numero nel codice e Chunky ridisegna. A ogni giro cammina un po' più lontano di prima. Quale <code>angle</code> dà una spirale quadrata, e quale una triangolare?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 1,
+                "max": 179
+              },
+              {
+                "name": "rounds",
+                "min": 1,
+                "max": 90
+              },
+              {
+                "name": "ink",
+                "type": "color"
+              }
+            ],
+            "code": "angle = 59\nrounds = 60\nink = \"#bd2d00\"\n\nturtle do\n  color ink\n  rounds.times do |i|\n    forward i * 3\n    right angle\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p>90 e 120 gradi. Subito accanto, a 91 o 119, ogni angolo si sposta un po' e la spirale si avvita.</p><p>Anche la ricorsione della lezione {{nr:rekursion}} sa disegnare. Un albero è un tronco con sopra due alberi più piccoli, e <code>return if depth == 0</code> è il caso base. C'è un comando nuovo: <code>back</code> cammina all'indietro. Chunky ridiscende il tronco e finisce dove l'albero è cominciato, come per il quadrato:</p>"
           },
           {
             "t": "c",
@@ -20488,7 +21345,35 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Ora cancella la riga <code>back length</code> e disegna di nuovo l'albero: ogni alberello parte da dove si è fermato il precedente e i rami vanno per conto loro. Poi rimetti la riga al suo posto.</p><div class='task'><strong>Esercizio:</strong> disegna il <strong>fiocco di neve di Koch</strong>. Una curva di Koch di profondità 0 è una linea retta. Una curva di profondità <code>n</code> è fatta di quattro curve di profondità <code>n - 1</code>, ciascuna lunga un terzo, con <code>left 60</code>, <code>right 120</code> e <code>left 60</code> in mezzo. Completa il ramo <code>else</code>: tre curve di profondità 3 formano il fiocco.</div>"
+            "html": "<p>Ora cancella la riga <code>back length</code> e disegna di nuovo l'albero: ogni alberello parte da dove si è fermato il precedente e i rami vanno per conto loro. Poi rimetti la riga al suo posto.</p><p>Nella prossima cella i numeri dell'albero sono variabili con dei cursori. Che cosa ti aspetti con un <code>angle</code> di 90?</p>"
+          },
+          {
+            "t": "c",
+            "playground": true,
+            "alone": true,
+            "knobs": [
+              {
+                "name": "angle",
+                "min": 0,
+                "max": 120
+              },
+              {
+                "name": "shrink",
+                "min": 0.4,
+                "max": 0.8,
+                "step": 0.05
+              },
+              {
+                "name": "depth",
+                "min": 1,
+                "max": 8
+              }
+            ],
+            "code": "angle = 25\nshrink = 0.7\ndepth = 5\n\ndef plant(length, depth, angle, shrink)\n  return if depth == 0\n\n  forward length\n  left angle\n  plant(length * shrink, depth - 1, angle, shrink)\n  right angle * 2\n  plant(length * shrink, depth - 1, angle, shrink)\n  left angle\n  back length\nend\n\nturtle { color \"#3a8d3a\"; plant(80, depth, angle, shrink) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>A 90 gradi tutti i rami sono orizzontali o verticali.</p><div class='task'><strong>Esercizio:</strong> disegna il <strong>fiocco di neve di Koch</strong>. Una curva di Koch di profondità 0 è una linea retta. Una curva di profondità <code>n</code> è fatta di quattro curve di profondità <code>n - 1</code>, ciascuna lunga un terzo, con <code>left 60</code>, <code>right 120</code> e <code>left 60</code> in mezzo. Completa il ramo <code>else</code>: tre curve di profondità 3 formano il fiocco.</div>"
           },
           {
             "t": "x",

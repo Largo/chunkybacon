@@ -77,6 +77,23 @@
     return bridge.ready;
   }
 
+  // Python or SQLite still loads, or matplotlib's first import runs
+  // (index.html): what ends when it is over, or null
+  function loading() {
+    var python = window.chunkyPython, sqlite = window.chunkySqlite;
+    return (python && (python.loading || python.warming)) || (sqlite && sqlite.loading) || null;
+  }
+
+  // an autorun was refused for that: say when it is over, once. The shell
+  // asks again then (a playground, a knob) - and may be refused again
+  var freeSoon = false;
+  function sayWhenFree(load) {
+    if (freeSoon) return;
+    freeSoon = true;
+    var free = function () { freeSoon = false; emit("chunky:load-over", {}); };
+    load.then(free, free);
+  }
+
   function startKernel() {
     if (kernelStarted) return;
     kernelStarted = true;
@@ -205,8 +222,9 @@
     autorun: function (idx) {
       // (while Python or SQLite loads, typing is just typing too - and while
       // matplotlib's first import runs, index.html's warmMatplotlib)
-      if (!bridge.ready || (window.chunkyPython && (window.chunkyPython.loading || window.chunkyPython.warming)) ||
-          (window.chunkySqlite && window.chunkySqlite.loading)) return false;
+      if (!bridge.ready) return false;
+      var load = loading();
+      if (load) { sayWhenFree(load); return false; }
       send({ type: "autorun", idx: Number(idx) });
       return true;
     },

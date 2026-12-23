@@ -129,8 +129,11 @@ module ChunkyShell
     #   CRuby", Course#runs_on), the label above every code cell, or nil
     # +reset+: [label, name] of ↺, which puts one cell back to its starter
     #   (App#reset_cell); nil: none
+    # +knobs+: [the name of a cell's controls ("Regler für Zelle %d"), a
+    #   playground's label ("Spielwiese"), what its output says before the
+    #   first run], for the cells with "knobs" (knobs.js); nil: none
     def self.lesson_html(cells, task_label, run_label, live = "", run_name = "", step = nil, tab_labels = nil, hint = nil,
-                         bonus_label = nil, runs_on = nil, reset = nil)
+                         bonus_label = nil, runs_on = nil, reset = nil, knobs = nil)
       html = "".dup
       number = 0
       cells.each_with_index do |cell, idx|
@@ -144,9 +147,11 @@ module ChunkyShell
           bonus = exercise && cell[:bonus] == true
           hint_btn = hint.nil? || !exercise ? "" : hint_html(idx, hint[0], format(hint[1], number))
           reset_btn = reset.nil? ? "" : reset_html(idx, reset[0], format(reset[1], number))
+          turns = knobs.nil? || cell[:knobs].nil? ? "" : knobs_html(idx, format(knobs[0], number))
+          play = turns != "" && cell[:playground] == true ? [knobs[1], knobs[2]] : nil
           html << cell_html(idx, exercise, bonus ? bonus_label.to_s : task_label, run_label, switch, name, stepper,
                             tab_list(cell), !cell[:board].nil?, tab_labels || ["Files", "read-only"],
-                            hint_btn, hint.nil? || !exercise ? nil : hint[2], bonus, runs_on, reset_btn)
+                            hint_btn, hint.nil? || !exercise ? nil : hint[2], bonus, runs_on, reset_btn, turns, play)
         else
           html << %(<div class="lessonText">#{cell.html}</div>)
         end
@@ -168,23 +173,49 @@ module ChunkyShell
     # +runs_on+: the Rubies that run the cell, a label above the code (nil:
     #   none)
     # +reset_btn+: reset_html's ↺, first of the buttons on the right
+    # +knobs+: knobs_html's box, between the code and the toolbar
+    # +play+: [label, waiting text] of a playground: its controls and its
+    #   output come first, the code beside or below them (app.css), so
+    #   nothing moves under the pointer when the output grows
     def self.cell_html(idx, exercise, task_label, run_label, live = "", name = "", step = "", tabs = [], board = false,
                        tab_labels = ["Files", "read-only"], hint_btn = "", hint_region = nil, bonus = false, runs_on = nil,
-                       reset_btn = "")
+                       reset_btn = "", knobs = "", play = nil)
       label = name == "" ? "" : %( aria-label="#{escape_html(name)}")
       keys = exercise && !bonus ? ' aria-keyshortcuts="Alt+R"' : ""
       editors = tabs.length > 1 ? tabs_html(idx, tabs, tab_labels) : %(<textarea title="code" id="cell-code-#{idx}"></textarea>)
       slot = board ? %(<div class="pico-slot" id="pico-slot-#{idx}" hidden></div>) : ""
       ruby = runs_on.nil? ? "" : %(<p class="cell-ruby">#{escape_html(runs_on)}</p>)
       hints = hint_region.nil? ? "" : %(<div class="cell-hints" id="cell-hints-#{idx}" role="region" aria-label="#{escape_html(hint_region)}" aria-live="polite" hidden></div>)
+      toolbar = %(<div class="cell-toolbar">#{hint_btn}#{reset_btn}#{live}#{step}<button type="button" class="run-cell" data-idx="#{idx}"#{label}#{keys}>#{run_label}</button></div>)
+      return playground_html(idx, play, knobs, editors, toolbar) unless play.nil?
+
       <<~HTML
         <div class="cell#{exercise ? ' exercise' : ''}#{bonus ? ' bonus' : ''}" data-label="#{task_label}">
           #{ruby}
           #{editors}
-          <div class="cell-toolbar">#{hint_btn}#{reset_btn}#{live}#{step}<button type="button" class="run-cell" data-idx="#{idx}"#{label}#{keys}>#{run_label}</button></div>
+          #{knobs}
+          #{toolbar}
           #{hints}
           <div class="cell-out" id="cell-out-#{idx}" style="display:none"></div>
           #{slot}
+        </div>
+      HTML
+    end
+
+    # the box knobs.js builds a cell's controls in
+    def self.knobs_html(idx, name)
+      %(<div class="cell-knobs" id="cell-knobs-#{idx}" role="group" aria-label="#{escape_html(name)}"></div>)
+    end
+
+    # A demo to play with ("playground": true): the same parts as any cell,
+    # in another order and with a label
+    def self.playground_html(idx, play, knobs, editors, toolbar)
+      <<~HTML
+        <div class="cell playground">
+          <div class="play-head"><p class="play-label">#{escape_html(play[0])}</p>#{knobs}</div>
+          <div class="cell-out" id="cell-out-#{idx}" data-wait="#{escape_html(play[1])}" style="display:none"></div>
+          <div class="play-code">#{editors}</div>
+          #{toolbar}
         </div>
       HTML
     end
