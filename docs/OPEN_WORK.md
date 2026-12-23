@@ -27,7 +27,7 @@ machine, a site), it says **not checked** and why.
 
 ## The lesson revision: continue at `roda`
 
-The lessons `hallo` to `sinatra` (54 of 143) were reworked in five languages
+The lessons `hallo` to `sinatra` were reworked in five languages
 by the `lesson-craft` rules (PRs #65-#73, 2026-12-14 to 2026-12-20). **Next
 is `roda`** (55th), then the rest of the Basics (`rails` to `bigdecimal`),
 the side trips and the other parts (`three` to `mikro-gc`). Left in the
@@ -53,7 +53,7 @@ lessons already done:
 
 Exercises in general:
 
-- **Bonus exercises**: 46 lessons have one. `hallo`, `irb`, `doku` and
+- **Bonus exercises**: the Basics have one up to `dateien`. `hallo`, `irb`, `doku` and
   everything from `gems` (50) on have none; one per timelog lesson would make a
   second pass through the project.
 - **A second nudge** for the long exercises (timelog, Pico): `hints` is an
