@@ -47,6 +47,8 @@ module ChunkyShell
       @last_outcome = {}    # a live pass celebrates only when it is new
       @hints_shown = {}     # per exercise cell: how many hints are out (reveal_hint)
       @ran_untouched = {}   # per exercise cell: the run under way is of the starter (note_untouched)
+      @knob_due = {}        # cells a knob changed since their last run (turned)
+      @knob_said = {}       # ... whose result the status line says (the knob was let go)
       @nav_closed = Store.get(NAV_CLOSED_KEY, "").split(",")
       @nav_query = ""       # the index's search field
       @plain = {}           # texts folded for the search (plain)
@@ -124,7 +126,7 @@ module ChunkyShell
       # the kernel's answers (shell/bridge.js)
       # ...and the moment it takes a cell's code to run it
       window.addEventListener("chunky:run", sync: true) { |event| guard("run") { note_untouched(event.detail) } }
-      window.addEventListener("chunky:ran", sync: true) { |event| guard("ran") { ran(event.detail) } }
+      window.addEventListener("chunky:ran", sync: true) { |event| guard("ran") { ran(event.detail); knob_ran(event.detail) } }
       window.addEventListener("chunky:gems", sync: true) { |event| guard("gems") { gems_changed(event.detail.installed) } }
       window.addEventListener("chunky:installed", sync: true) { |event| guard("installed") { installed(event.detail) } }
       window.addEventListener("chunky:kernel-ready", sync: true) { guard("kernel") { kernel_ready } }
@@ -133,6 +135,9 @@ module ChunkyShell
       app = self
       JS::Object.register_callback("chunkyEdited") { |idx| app.edited(idx.to_i) }
       window["chunkyEdited"] = JS.generic_callbacks[:chunkyEdited]
+      # a knob beside a cell was turned, or a playground came into view (knobs.js)
+      JS::Object.register_callback("chunkyTurned") { |idx, done| app.turned(idx.to_i, done.to_s == "done") }
+      window["chunkyTurned"] = JS.generic_callbacks[:chunkyTurned]
       # the kernel runs a cell (main.rb's run_cell): its code is kept
       JS::Object.register_callback("chunkySaveCode") { |idx, code| app.save_code(idx.to_i, code) }
       window["chunkySaveCode"] = JS.generic_callbacks[:chunkySaveCode]
@@ -473,6 +478,8 @@ module ChunkyShell
       @last_outcome = {}
       @hints_shown = {}
       @ran_untouched = {}
+      @knob_due = {}
+      @knob_said = {}
       @cell_numbers = {}
       @refocus = nil
       JSG.d.body.classList.toggle("in-workshop", workshop?)
@@ -531,7 +538,8 @@ module ChunkyShell
       hint = [ui.hintButton, ui.hintCellLabel, ui.hintLabel]
       reset = [ui.resetCell, ui.resetCellLabel]
       el("lessonBody").innerHTML = View.lesson_html(cells, ui.taskLabel, ui.runCell, live_toggle_html, ui.runCellLabel, step, tab_labels, hint,
-                                                    ui.bonusLabel, @course.runs_on(idx), reset)
+                                                    ui.bonusLabel, @course.runs_on(idx), reset,
+                                                    [ui.knobsLabel, ui.playground, ui.playgroundWait])
       number = 0
       cells.each_with_index do |cell, i|
         next unless code_cell?(cell)
@@ -544,6 +552,7 @@ module ChunkyShell
         # saved code only where it was saved for this cell (Store.code_key)
         set_code(i, Store.get(Store.code_key(@lang, id, i, cell.code), cell.code))
         init_tabs(i, number, cell, id)
+        JSG.w.ChunkyKnobs.mount(i.to_s, ui.knobLost) unless cell[:knobs].nil?
       end
       # the benches before the first ▶ (pico_board.js, docs/HANDOVER.md §6r)
       JSG.w.picoBoardPreviews if board
@@ -707,6 +716,8 @@ module ChunkyShell
     def reset_lesson
       current_cells.each_with_index { |cell, i| reset_cell(i, cell) if code_cell?(cell) }
       @bridge.reset
+      # an empty playground would look broken: it shows its starter's result
+      current_cells.each_with_index { |cell, i| turned(i, false) if cell[:playground] == true }
       show_bubble(ui.welcome, nil)
     end
 
@@ -719,6 +730,7 @@ module ChunkyShell
       return if cell_changed?(idx, cell) && !JSG.w.confirm(format(ui.resetCellConfirm, @cell_numbers[idx] || idx + 1))
 
       reset_cell(idx, cell)
+      turned(idx, false) if cell[:playground] == true
       _, button = cell_parts(idx)
       button.focus if button
     end
@@ -782,7 +794,10 @@ module ChunkyShell
       cell = current_cells[idx]
       return unless cell && code_cell?(cell)
 
-      Store.set(Store.code_key(@lang, current_lesson_id, idx, cell.code), code.to_s)
+      # the starter of a cell nobody changed is not worth keeping: a
+      # playground runs it by itself, and every write reaches the folder
+      key = Store.code_key(@lang, current_lesson_id, idx, cell.code)
+      Store.set(key, code.to_s) unless Store.get(key, cell.code) == code.to_s
     end
 
     # an editable tab of cell idx, as main.rb ran it (chunkySaveTab): under
@@ -812,6 +827,7 @@ module ChunkyShell
 
       @running[idx] = true
       drop_live_run(idx)   # this run replaces the live one still waiting
+      @knob_due.delete(idx)   # ... and a knob's
       if cell
         cell.classList.remove("shake", "celebrate")
         cell.classList.add("running")
@@ -1319,6 +1335,47 @@ module ChunkyShell
       end
     end
 
+    # ---------- knobs (knobs.js) ----------
+
+    # A knob of cell idx changed its code (+done+: and was let go), or a
+    # playground came into view: a live run now, not a second later. The
+    # ⚡ switch does not matter here - turning a knob asks for the result. One
+    # run at a time: what is turned while the cell runs, or while Ruby
+    # loads, is due afterwards, with the code as it is then. A slow cell
+    # waits until the knob is let go.
+    def turned(idx, done)
+      return if workshop? || @kernel_failed
+
+      @knob_said[idx] = true if done
+      return if @slow[idx] && !done
+
+      @knob_due[idx] = true
+      run_knob(idx)
+    end
+
+    def run_knob(idx)
+      return unless @knob_due[idx] && @kernel_ready && !@running[idx]
+
+      drop_live_run(idx)
+      @running[idx] = true
+      if @bridge.autorun(idx)
+        @knob_due.delete(idx)
+      else
+        @running.delete(idx)
+      end
+    end
+
+    # after every run: the next one, if a knob moved on meanwhile; else a
+    # screen reader hears the result the knob was let go at (live runs
+    # are silent otherwise)
+    def knob_ran(detail)
+      idx = detail.idx
+      return run_knob(idx) if @knob_due[idx]
+      return unless @knob_said.delete(idx) && detail.auto == true
+
+      announce_run(idx, detail.outcome, "") if %w[ok error].include?(detail.outcome)
+    end
+
     # A live run is a rehearsal: no shake, no reveal, no bubble for an
     # error or a wrong answer. Chunky cheers for a pass - once, when it is new.
     def settle_live(idx, outcome, before)
@@ -1372,6 +1429,7 @@ module ChunkyShell
     def kernel_ready
       @kernel_ready = true
       kernel_status
+      @knob_due.keys.each { |idx| run_knob(idx) }
     end
 
     # the runs that were waiting will not happen: their cells go back to idle

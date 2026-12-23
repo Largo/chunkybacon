@@ -213,4 +213,92 @@ class LiveTest < Minitest::Test
     assert_equal irb - 1, switches
     assert_empty JS.console_errors
   end
+  # ---------- knobs (knobs.js) and playgrounds ----------
+
+  def turn(idx, done = "") = window.props["chunkyTurned"].call(idx.to_s, done)
+
+  def test_a_cell_with_knobs_gets_its_controls
+    start_ready(hash: "#wenn")
+    box = byid("cell-knobs-1")
+    assert box, "the first demo of the lesson on if has a slider"
+    assert_equal "Regler zu Zelle 1", box.attrs["aria-label"]
+    assert_equal %w[1 3 11], calls("mountKnobs").map { |c| c[1] }
+  end
+
+  def test_a_knob_runs_the_cell_at_once_and_one_run_at_a_time
+    start_ready(hash: "#wenn")
+    turn(1)
+    assert_equal [["autorun", 1]], calls("autorun")
+    turn(1)
+    turn(1)
+    assert_equal 1, calls("autorun").length, "not while it runs"
+    live_ran(1, "ok")
+    assert_equal 2, calls("autorun").length, "then once, with the latest code"
+    live_ran(1, "ok")
+    assert_equal 2, calls("autorun").length
+  end
+
+  def test_a_knob_runs_the_cell_with_the_live_switch_off
+    start_ready(hash: "#wenn", storage: { "chunkyui_live" => "off" })
+    turn(1)
+    assert_equal [["autorun", 1]], calls("autorun")
+  end
+
+  def test_a_knob_turned_while_ruby_loads_runs_afterwards
+    start(hash: "#wenn")
+    turn(1)
+    assert_empty calls("autorun")
+    window.props["ChunkyBridge"]["ready"] = true
+    fire("chunky:kernel-ready")
+    assert_equal [["autorun", 1]], calls("autorun")
+  end
+
+  def test_run_replaces_what_a_knob_left_waiting
+    start(hash: "#wenn")
+    turn(1)
+    click(run_button(1))
+    window.props["ChunkyBridge"]["ready"] = true
+    fire("chunky:kernel-ready")
+    fire("chunky:ran", { "idx" => 1, "outcome" => "ok", "elapsed" => 0.1, "auto" => false, "own" => 0.1 })
+    assert_empty calls("autorun")
+  end
+
+  def test_a_slow_cell_waits_until_the_knob_is_let_go
+    start_ready(hash: "#wenn")
+    turn(1)
+    live_ran(1, "ok", 0.6)
+    turn(1)
+    assert_equal 1, calls("autorun").length
+    turn(1, "done")
+    assert_equal 2, calls("autorun").length
+  end
+
+  def test_the_status_line_says_the_result_a_knob_was_let_go_at
+    start_ready(hash: "#wenn")
+    turn(1)
+    live_ran(1, "ok")
+    assert_equal "", byid("runStatus").text
+    turn(1, "done")
+    byid("cell-out-1").js_set("innerHTML", '<div class="cell-result">=> "Alles gut."</div>')
+    live_ran(1, "ok")
+    assert_includes byid("runStatus").text, "Alles gut."
+  end
+
+  def test_a_playground_shows_its_result_again_after_a_reset
+    start_ready(hash: "#turtle")
+    play = find(".playground .run-cell").attrs["data-idx"].to_i
+    window.confirm = true
+    click(find(".reset-cell[data-idx='#{play}']"))
+    assert_equal [["autorun", play]], calls("autorun")
+  end
+
+  def test_running_an_untouched_starter_saves_nothing
+    start_ready(hash: "#turtle")
+    code = JSON.parse(File.read(LESSONS_JSON))["lessons"][lesson_number("turtle") - 1]["de"]["cells"][1]["code"]
+    window.props["chunkySaveCode"].call(1, code)
+    assert_empty window.storage.keys.grep(/^chunky_cell_/)
+    window.props["chunkySaveCode"].call(1, "#{code} # mine")
+    window.props["chunkySaveCode"].call(1, code)
+    assert_equal [code], window.storage.select { |key, _| key.start_with?("chunky_cell_") }.values, "a change taken back is kept"
+  end
 end

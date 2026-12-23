@@ -255,6 +255,7 @@ jruby_swing.html
 jruby_swing.js
 jruby_swing_boot.js
 jruby_worker.js
+knobs.js
 legal_links.js
 lesson-index.js
 lessons.js

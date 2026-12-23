@@ -779,7 +779,8 @@
       // typing - not code the page puts in - tells the shell, for live runs
       // (shell/app.rb); the cell number goes over as a string
       window.cellEditors[idx].on("change", function (cm, change) {
-        if (change.origin !== "setValue" && window.chunkyEdited) window.chunkyEdited(String(idx));
+        // (a knob runs its cell itself, knobs.js)
+        if (change.origin !== "setValue" && change.origin !== "+knob" && window.chunkyEdited) window.chunkyEdited(String(idx));
       });
     };
     window.getCellCode = function (idx) {
@@ -795,7 +796,7 @@
     // stepper's recording of the last ⏯ (stepper.js)
     window.clearCellMarks = function (idx) {
       var ed = window.cellEditors[idx];
-      if (ed) ed.getAllMarks().forEach(function (m) { m.clear(); });
+      if (ed) ed.getAllMarks().forEach(function (m) { if (!m.knob) m.clear(); });   // a knob's value stays marked
       // and the marks in its tabs (an error in a driver)
       Object.keys(window.cellEditors).forEach(function (key) {
         if (key.indexOf(idx + "-") === 0) window.cellEditors[key].getAllMarks().forEach(function (m) { m.clear(); });
@@ -950,6 +951,9 @@
   <!-- ⏯ beside ▶ (a lesson with "stepper": true): a recorded run, step by
        step - the line in the editor, the variables, the output so far -->
   <script src="stepper.js"></script>
+  <!-- sliders and fields that change a value in a cell's code ("knobs" on a
+       code cell), and playgrounds -->
+  <script src="knobs.js"></script>
   <!-- the preview of a Funicular app (lesson `funicular`): a PicoRuby of its
        own in an iframe, the patcher's changes flashed and counted -->
   <script src="funicular_frame.js"></script>

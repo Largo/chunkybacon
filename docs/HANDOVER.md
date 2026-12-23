@@ -164,6 +164,8 @@ html/
                         line - the line, each frame's variables, the output
   stepper.js            ⏯'s stepper below the cell: the fox's sentence, the
                         variables, a slider; the line marked in the editor (§6)
+  knobs.js              the sliders, text and colour fields that change a value in
+                        a demo's code, and when a playground runs by itself (§6b2)
   friendly_errors.rb    a failing cell's error explained in de/en/ja (§6);
                         its rules (_rules.rb) and texts (_messages.rb) apart
   welcome.html          the landing page at / (§7c): welcome.js draws "Continue: <lesson>"
@@ -462,6 +464,7 @@ Cells, per language:
 | `c` | `code` | runnable demo cell |
 | `x` | `code`, `probe`, `check`, `hint` | (an `"engine": "ironruby"` or `"truffleruby"` lesson) `probe` is code run there after the learner's, its inspect is the check's local `probe` (§6s, §6z) |
 | `c` | `code`, `raises` | a demo that fails on purpose (the errors lesson): `raises` names the error class, and the harness checks the cell raises exactly that |
+| `c` | `knobs`, `playground`, `alone` | controls that change a value in the cell's code, a cell laid out for playing, and "needs nothing from the cells above" (§6b2) |
 | `x` | `code`, `check`, `hint` | the exercise cell of the lesson (one main one; bonus ones below, `"bonus": true`); `check` is Ruby evaluated in the lesson binding with locals `output`, `result`, `code`, `images`, `downloads`, `audios` (the WAVs `show_audio` got), `games` (copies of the games `show_game` made, to play headless) |
 | `x` | `bonus` | `true` on a second exercise at the end of a lesson (after its `<div class='task bonus'>`): checked and praised like the main one, with its own 💡, but the lesson's tick comes from the main exercise alone (`App#bonus_passed`), Alt+R runs the main one, and the harness takes its solutions from `SOLUTIONS["<id>#bonus"]`. Most Basics lessons (rechnen to operatoren, dateien) end with one; `fehler`'s is a bug without a message, `turtle`'s a seven-pointed star |
 | `x` | `hints`, `solution` | the exercise's help behind 💡 (§6v): `hints` are the lighter hints shown before `hint` (one nudge today: where to start, which method), `solution` a finished solution the learner can compare with and put into the cell. `solution` must be one of `check_harness.rb`'s `SOLUTIONS[id]` for the language (ja shows en's), so what 💡 offers is verified; the browser-only lessons' are run by `browser_test.mjs` |
@@ -1370,6 +1373,60 @@ shell does the timing, the kernel the guarding:
   and `silent_loop?` do not recognise would hang the page - add its shape
   there (to probe a shape, run it in a child process with a timeout: an
   event-less loop hangs the tracing parent too).
+
+## 6b2. Knobs and playgrounds (`knobs.js`)
+
+A demo cell can have controls that change its code while it runs, in the
+manner of Josh Comeau's CSS articles - but the learner sees *which* value
+in the code each of them changes. Added 2026-12-23 to `strings`, `wenn`,
+`schleifen`, `muster`, `bereiche`, `formatieren`, `geheimschrift`,
+`brueche`, `knobeln` and `turtle`.
+
+```json
+{ "t": "c", "code": "height = 5\n...", "alone": true,
+  "knobs": [ { "name": "height", "min": 1, "max": 15 } ] }
+```
+
+- **A knob belongs to one variable**: `knobs.js` looks for the first line
+  `name = <a plain value>` (a comment may follow) and writes the new value
+  there. The label is the variable's name, so a knob needs no translation;
+  `de` has its own names, the other languages en's. Kinds: a slider (`min`,
+  `max`, `step`, 1 unless given; a decimal step writes Floats, `38.0`),
+  `"type": "color"` (`"#rrggbb"`) and `"type": "text"` (a string in double
+  quotes; `"`, `\` and `#` are dropped, so it stays one).
+- **The code is the truth**: typing moves the slider; a line without a plain
+  value (`height = 2 + 2`) switches the knob off, `ui.knobLost` as its
+  title. The value is marked in the editor (`.knob-mark`, `mark.knob`:
+  `clearCellMarks` leaves it). A knob's change has CodeMirror's origin
+  `+knob`: one drag is one undo step, and `initCell` does not count it as
+  typing.
+- **Runs**: `window.chunkyTurned(idx, done)` → `App#turned`, a live run (§6b)
+  at once, whatever the ⚡ switch says. One at a time: what is turned
+  during a run, or while CRuby loads, runs afterwards with the code as it
+  is then (`@knob_due`). A slow cell (`LIVE_SLOW`) runs only when the knob is
+  let go (`done`). Letting go also puts the result in `#runStatus`; other
+  live runs stay silent.
+- **`"playground": true`**: controls on top, then the output and the code,
+  side by side where the lesson has 52rem (`@container lesson`), wider than
+  the text column. The controls come first so that nothing moves under the
+  pointer when the output grows. It runs once by itself when it scrolls into
+  view (IntersectionObserver) and after ↺, so it must not give away the
+  answer to a question asked before it. Ordinary knob cells wait for the
+  learner, as a prediction above them needs.
+- **`"alone": true`**: the cell needs nothing from the cells above, so its
+  live runs do not rehearse them (§6p) - with them the tree of `turtle` was
+  over `LIVE_SLOW`. ▶ still runs them. Leave it off where a cell uses a
+  method from above (`geheimschrift`).
+- **Speed** (headless Chromium in a container, 2026-12-23): the spiral of
+  `turtle` about 40 ms a run, the tree at depth 7 about 140 ms - half of
+  what it was, since `show_image` draws a Turtle's SVG outside the live run's
+  trace (`AutoRun.untraced`).
+- `save_code` no longer stores the untouched starter of a cell with nothing
+  saved: a playground runs by itself, and every write reaches the folder.
+- **Not possible** in a lesson with `"live": false` or another engine.
+- **Tests**: `test/knobs_test.rb` (every knob finds its value in every
+  language, `alone` cells run alone at both ends of each slider),
+  `test/shell/live_test.rb`, `test/knobs_test.mjs` (browser).
 
 ## 6c. Offline mode
 
@@ -4597,6 +4654,7 @@ ruby shell/run.rb              # the shell under Minitest, with PicoRuby portabi
 ruby autorun_test.rb           # live runs: runnable?, the time limit, rescue-proof
 ruby earlier_cells_test.rb     # which cells above ▶ runs first (§6p)
 ruby exercise_feedback_test.rb # an exercise's "feedback" (§6v)
+ruby knobs_test.rb             # knobs and playgrounds: values found, ranges, "alone" (§6b2)
 ruby sim_thread_test.rb       # the browser's threads (SimThread): sleep, Mutex, Queue, deadlock (§5)
 ruby ansi_test.rb              # terminal colours in a cell's output
 ruby game_test.rb              # show_game headless: the lesson's Snake, restart, check copies
@@ -4611,6 +4669,7 @@ BASE=http://127.0.0.1:8011/ node browser_test.mjs   # Playwright, ~5 min
 node progress_test.mjs                   # progress file, workshop, a connected folder, saves that fail, a full storage (§6a), ~1 min
 node language_test.mjs                   # which language a visitor gets (§3), ~30 s
 node live_test.mjs                       # live runs (§6b), ~3 min
+node knobs_test.mjs                      # knobs and playgrounds (§6b2), ~30 s
 node boot_failure_test.mjs               # what the page says when a runtime does not load, ~30 s
 BASE=http://127.0.0.1:8011/ node offline_test.mjs   # offline mode (§6c), ~1 min
 ruby dev_server_test.rb                  # the bridge rule and the embed's headers, dev server and nginx alike (§7)
@@ -4682,7 +4741,7 @@ browser - `lint_lessons.rb`, the `--check` of `build_lesson_index.rb`,
 `build_embed_ui.rb`, `offline_files.rb` and `lesson_slugs.rb`,
 `server_test.rb` and `mcp_test.rb` with the server's bundle,
 `shell/run.rb`, `lint_lessons_test.rb` and the unit tests `ansi`,
-`autorun`, `dev_server`, `earlier_cells`, `exercise_feedback`, `funicular`, `game`,
+`autorun`, `dev_server`, `earlier_cells`, `exercise_feedback`, `funicular`, `game`, `knobs`,
 `lesson_slugs`, `microscope_rb`, `object_graph`, `pico_laptop`, `pico_sim`, `ruby2d`,
 `sandbox_sim`, `sim_thread`, `spinel_build`, `spinel_rb`, `step_recorder`,
 `turtle` (`*_test.rb`). Not in it: every `*.mjs` (a browser), the

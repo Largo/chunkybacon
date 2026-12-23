@@ -114,6 +114,13 @@ Each rule says what to do in a cell.
     comments in general words ("# start value", "# repeat"); the evidence
     for such labels is mixed (P9).
 
+13. **Let them turn it.** Where one value decides what a demo shows, give the
+    cell a knob (`"knobs"`, HANDOVER §6b2) and ask a question the knob
+    answers: "Where does the sentence flip?" A `"playground"` runs by itself
+    when it comes into view, so ask only what its first picture does not
+    show, and answer it in the prose cell below. The line behind a knob
+    has no comment that names its value.
+
 ## 3. The exercise, its check and its hints
 
 - **One goal**, stated as a result the learner can see: what the cell

@@ -1373,11 +1373,11 @@ kbd {
 }
 .live-toggle:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
 .live-toggle[aria-pressed="true"] {
-  color: var(--clip);
-  background: var(--cap);
-  border: 1.5px solid var(--cap);
+  color: var(--ink);
+  background: var(--fat);
+  border: 1.5px solid var(--fat);
 }
-.live-toggle[aria-pressed="true"]:hover { background: #2c323c; color: var(--clip); }
+.live-toggle[aria-pressed="true"]:hover { background: var(--fat); color: var(--ink); border-color: var(--ink); }
 .live-toggle.is-paused {
   color: var(--ink-soft);
   background: var(--fat);
@@ -1984,10 +1984,151 @@ kbd {
   padding: 0.3rem 0.8rem;
   font-size: 0.85rem;
   font-weight: 600;
-  background: var(--paper);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
+.cell-toolbar .step-cell:hover, .cell-toolbar .step-cell:focus-visible { border-color: var(--ink); }
 .cell-toolbar .step-cell:hover { background: var(--fat); }
 .cell-toolbar .step-cell[disabled] { opacity: 0.45; cursor: progress; }
+
+/* ---------- knobs: controls that change a value in a cell's code (knobs.js),
+   and playgrounds, the cells made to be played with ---------- */
+.cell-knobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  padding: 0.6rem 0.9rem;
+  border-top: 2px solid var(--ink);
+  background: var(--sheet);
+}
+.cell-knobs + .cell-toolbar { border-top: 1px solid var(--rule); }
+.knob {
+  flex: 1 1 15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  min-height: 2rem;
+}
+.knob-name { font: 600 0.92rem/1.3 var(--font-code); }
+/* as wide as "-12.75", so the slider keeps its length while the value grows */
+.knob-value {
+  min-width: 3.4em;
+  font: 700 0.92rem/1.3 var(--font-code);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.knob.is-lost { opacity: 0.45; cursor: help; }
+.knob-range .knob-input {
+  flex: 1;
+  min-width: 5rem;
+  height: 1.8rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+  --track: linear-gradient(90deg, var(--bacon) var(--at, 50%), var(--rule) var(--at, 50%));
+}
+.knob-range .knob-input:active { cursor: grabbing; }
+.knob-range .knob-input:focus-visible { border-radius: 6px; }
+.knob-range .knob-input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+.knob-range .knob-input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+.knob-range .knob-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: calc(3px - 0.75rem);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bakelite);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.knob-range .knob-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bakelite);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.knob-range .knob-input:hover::-webkit-slider-thumb { background: var(--fat); }
+.knob-range .knob-input:hover::-moz-range-thumb { background: var(--fat); }
+.knob-text .knob-input {
+  flex: 1;
+  min-width: 6rem;
+  padding: 0.3rem 0.6rem;
+  font: 0.92rem/1.4 var(--font-code);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 6px;
+}
+.knob-color { flex: 0 1 auto; }
+.knob-color .knob-input {
+  width: 3rem;
+  height: 1.9rem;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--bakelite);
+  cursor: pointer;
+}
+/* the value a knob holds, in the code */
+.cell .CodeMirror .knob-mark {
+  background: #4a3a26;
+  border-bottom: 2px solid var(--glow);
+  border-radius: 3px 3px 0 0;
+}
+
+/* A playground: controls first, then the output, then the code - and side by
+   side, code left and output right, where the page has the room. It may
+   then be wider than the text; the rest of the lesson keeps its column. */
+#lessonBody:has(> .playground) { max-width: 66rem; container: lesson / inline-size; }
+#lessonBody:has(> .playground) > :not(.playground) { max-width: var(--column); }
+.playground { display: grid; grid-template-columns: minmax(0, 1fr); }
+.play-head { background: var(--sheet); }
+.play-label {
+  margin: 0;
+  padding: 0.35rem 0.9rem 0;
+  font: 700 0.8rem/1.6 var(--font-hand);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bacon);
+}
+.playground .cell-knobs { border-top: 0; padding-top: 0.2rem; }
+.playground .cell-out {
+  display: grid !important;   /* inline display:none until the first run */
+  align-content: center;
+  justify-items: center;
+  min-height: 9rem;
+  border-top: 2px solid var(--ink);
+  background: #fffaf2;
+  overflow-x: auto;
+}
+.playground .cell-out:empty::before {
+  content: attr(data-wait);
+  max-width: 22rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+/* room for the tallest drawing (turtle.rb: 400px and its caption), so the
+   text below keeps its place while a drawing grows and shrinks */
+.playground .cell-out:has(.cell-image) { min-height: 29rem; }
+.playground .cell-out .cell-image { border: 0; margin: 0; }
+.playground .cell-out .cell-result, .playground .cell-out .cell-stdout { font-size: 1rem; }
+/* below a picture the value is a caption; the note on the cells above would
+   come and go with every turn of a knob */
+.playground .cell-out:has(.cell-image) .cell-result { order: 1; margin-top: 0.4rem; font-size: 0.8rem; color: var(--ink-soft); }
+.playground .cell-earlier { display: none; }
+.play-code { border-top: 2px solid var(--ink); background: var(--cap); min-width: 0; }
+@container lesson (min-width: 52rem) {
+  .playground { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .play-head, .playground .cell-toolbar { grid-column: 1 / -1; }
+  .play-code { grid-area: 2 / 1; }
+  .playground .cell-out { grid-area: 2 / 2; border-left: 2px solid var(--ink); }
+}
 
 /* 💡 Tipp, at the left of the exercise's toolbar: one hint per click, then
    the solution (shell/app.rb reveal_hint); they collect in .cell-hints */
@@ -2016,8 +2157,10 @@ kbd {
   line-height: 1;
   color: var(--ink-soft);
   background: transparent;
+  border-color: transparent;
   box-shadow: none;
 }
+.cell-toolbar .reset-cell:hover, .cell-toolbar .reset-cell:focus-visible { border-color: var(--ink); }
 .cell-toolbar .reset-cell:hover { color: var(--ink); background: var(--fat); }
 .cell-hints {
   border-top: 2px solid var(--ink);
