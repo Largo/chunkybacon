@@ -4234,8 +4234,9 @@ the answer at once (`App#reveal_hint`, `View.hint_html`, lessons.js
     whatever a failed check says is also put below the cell's output
     (`App#say_at_cell`, `.cell-said`; not the nudge, which the cell's hint
     panel shows; the next run writes the output anew, and the spoken
-    announcement leaves it out, the verdict says it). The first six
-    lessons carry `feedback` (2026-12-17). An exercise without `hints` shows
+    announcement leaves it out, the verdict says it). The main
+    exercises of lessons `hallo` to `sinatra` carry `feedback` (2026-12-23).
+    An exercise without `hints` shows
     nothing by itself - its `hint` is nearly the solution. With every
     hint out, Chunky points at "Lösung zeigen"; a failed check never
     shows the solution.
