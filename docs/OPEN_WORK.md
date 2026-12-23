@@ -6,7 +6,7 @@ flight. Keep it short and current: tick items off, delete finished sections
 (what was done is in the git log and the pull requests).
 
 Last updated 2026-12-23. Every entry was checked that day against `main`
-(718b752), the pull requests and the CI runs. Where an entry needs
+(718b752, and #79 after it), the pull requests and the CI runs. Where an entry needs
 something the repository cannot show (a device, the host, a Windows
 machine, a site), it says **not checked** and why.
 
@@ -33,10 +33,8 @@ is `roda`** (55th), then the rest of the Basics (`rails` to `bigdecimal`),
 the side trips and the other parts (`three` to `mikro-gc`). Left in the
 lessons already done:
 
-- **No `feedback` from `muster` to `geheimschrift`** (7th to 24th): their main
-  exercises do not answer the likely wrong attempts in words. `hallo` to
-  `schleifen` and `gitter` to `sinatra` do; of the bonus exercises only
-  `dateien`'s does. In work on 2026-12-23.
+- **Bonus exercises have no `feedback`**, except `dateien`'s: they do not
+  answer the likely wrong attempts in words. The main exercises do.
 - **Checks that a typed-in answer still passes**, because a comment
   satisfies the check's look at the code (tried with the English checks):
   `bereiche`, `zufall`, `hashes`, `mengen`. E.g.
