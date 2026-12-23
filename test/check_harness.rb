@@ -1356,7 +1356,301 @@ SINATRA_CASES = lambda do |cls, path, route, ph, text, other|
 end
 SINATRA_FEEDBACK = SINATRA_CASES.("MySite", "/special/tea", "/special/:dish", "dish", "Today we serve", "bacon").freeze
 SINATRA_FEEDBACK_DE = SINATRA_CASES.("MeineSeite", "/angebot/Tee", "/angebot/:gericht", "gericht", "Heute gibt es", "Speck").freeze
+# Lessons muster to geheimschrift. Each table holds the English answers; the
+# German ones are the same code with the lesson's German names put in.
+IN_GERMAN = lambda do |samples, words|
+  samples.map { |code, k| [code.gsub(/(?<!\w)(?:#{words.keys.map(&:to_s).sort_by { |w| -w.length }.join("|")})(?!\w)/) { |w| words[w.to_sym] }, k] }.freeze
+end
+
+# muster: typed by hand; up instead of down (from 1, and times from 0); five
+# equal rows; print; no puts at all; a row too few, and spaces in between
+MUSTER_FEEDBACK = [
+  [%w[##### #### ### ## #].map { |row| %(puts "#{row}") }.join("\n"), 0],
+  [%(1.upto(5) do |row|\n  puts "#" * row\nend), 1], [%(5.times do |row|\n  puts "#" * row\nend), 1],
+  [%(5.times do\n  puts "#" * 5\nend), 2], [%(5.downto(1) do |row|\n  puts "#####"\nend), 2],
+  [%(5.downto(1) do |row|\n  print "#" * row\nend), 3],
+  [%(5.downto(1) do |row|\n  "#" * row\nend), 4], [%(5.downto(1).map { |row| "#" * row }), 4],
+  [%(4.downto(1) do |row|\n  puts "#" * row\nend), 5], [%(5.downto(1) do |row|\n  puts "# " * row\nend), 5], [%(puts "#####"), 5]
+].freeze
+MUSTER_FEEDBACK_DE = IN_GERMAN.(MUSTER_FEEDBACK, { row: "zeile" })
+
+# arrays: the text stored over the array; bacon added with + or typed into the
+# output only; not sorted (sort's result thrown away); other separators; the array itself
+ARRAYS_CASES = lambda do |list, first, second, new, sorted|
+  start = %(#{list} = ["#{first}", "#{second}"]\n)
+  [[start + %(#{list} << "#{new}"\n#{list} = #{list}.sort.join(", ")), 0],
+   [start + %(puts (#{list} + ["#{new}"]).sort.join(", ")), 1], [start + %(puts "#{sorted}"), 1], [start + %(#{list}.sort.join(", ")), 1],
+   [start + %(#{list} << "#{new}"\nputs #{list}.join(", ")), 2], [start + %(#{list} << "#{new}"\n#{list}.sort\n#{list}.join(", ")), 2],
+   [start + %(#{list} << "#{new}"\nputs #{list}.sort.join(",")), 3], [start + %(#{list} << "#{new}"\n#{list}.sort.join(" ")), 3],
+   [start + %(#{list} << "#{new}"\n#{list}.sort.join), 3],
+   [start + %(#{list} << "#{new}"\nputs #{list}.sort), 4], [start + %(#{list} << "#{new}"\np #{list}.sort), 4], [start + %(#{list} << "#{new}"), 4]].freeze
+end
+ARRAYS_FEEDBACK = ARRAYS_CASES.("breakfast", "egg", "toast", "bacon", "bacon, egg, toast")
+ARRAYS_FEEDBACK_DE = ARRAYS_CASES.("fruehstueck", "Ei", "Brot", "Speck", "Brot, Ei, Speck")
+
+# bereiche: one variable only; the weekend with last(2) or typed in; one
+# number, one day too few, the first two; 3 counted with >= and <=; every day
+# counted; = instead of +=, and comfy made inside the block
+BEREICHE_WEEKEND = %(temperatures = [14, 19, 23, 31, 22, 17, 26]\nweekend = temperatures[-2..]\n)
+BEREICHE_COMFY = %(\ncomfy = 0\ntemperatures.each { |t| comfy += 1 if (18..24).include?(t) })
+BEREICHE_FEEDBACK = [
+  [BEREICHE_WEEKEND, 0], [%(temperatures = [14, 19, 23, 31, 22, 17, 26]\n# weekend = temperatures[-2..]) + BEREICHE_COMFY, 0],
+  *["temperatures.last(2)", "[17, 26]", "temperatures[-2, 2]"].map { |w| [%(temperatures = [14, 19, 23, 31, 22, 17, 26]\nweekend = #{w}) + BEREICHE_COMFY, 1] },
+  *["temperatures[-2]", "temperatures[5...6]", "temperatures[0..1]", "temperatures[-1..-2]"].map { |w| [%(temperatures = [14, 19, 23, 31, 22, 17, 26]\nweekend = #{w}) + BEREICHE_COMFY, 2] },
+  [BEREICHE_WEEKEND + %(comfy = 0\ntemperatures.each { |t| comfy += 1 if t >= 18 && t <= 24 }), 3], [BEREICHE_WEEKEND + %(comfy = 3), 3],
+  [BEREICHE_WEEKEND + %(comfy = 0\ntemperatures.each { |t| comfy += 1 }), 4], [BEREICHE_WEEKEND + %(comfy = temperatures.count), 4],
+  [BEREICHE_WEEKEND + %(comfy = 0\ntemperatures.each { |t| comfy = 1 if (18..24).include?(t) }), 5],
+  [BEREICHE_WEEKEND + %(temperatures.each do |t|\n  comfy = 0\n  comfy += 1 if (18..24).include?(t)\nend), 5],
+  [BEREICHE_WEEKEND + %(comfy = temperatures.select { |t| (18..24).include?(t) }), 5]
+].freeze
+BEREICHE_FEEDBACK_DE = IN_GERMAN.(BEREICHE_FEEDBACK, { temperatures: "temperaturen", weekend: "wochenende", comfy: "angenehm" })
+
+# zufall: one variable only; times without map, too few throws; pairs; one
+# die; rand(6) and one big die (seeded: 0 or 1 is among the 100); sevens wrong
+ZUFALL_TOTALS = %(totals = 100.times.map { rand(1..6) + rand(1..6) }\n)
+ZUFALL_FEEDBACK = [
+  [ZUFALL_TOTALS, 0], [%(100.times.map { rand(1..6) + rand(1..6) }), 0],
+  [%(totals = 100.times { rand(1..6) + rand(1..6) }\nsevens = 0), 1], [%(totals = 10.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)), 1],
+  [%(totals = rand(1..6) + rand(1..6)\nsevens = 0), 1],
+  [%(totals = 100.times.map { [rand(1..6), rand(1..6)] }\nsevens = totals.count(7)), 2],
+  [%(totals = 100.times.map { rand(1..6) }\nsevens = totals.count(7)), 3],
+  [%(srand(42)\ntotals = 100.times.map { rand(6) + rand(6) }\nsevens = totals.count(7)), 4],
+  [%(srand(42)\ntotals = 100.times.map { rand(1..12) }\nsevens = totals.count(7)), 4],
+  [ZUFALL_TOTALS + %(sevens = totals.count), 5], [ZUFALL_TOTALS + %(sevens = totals.select { |t| t == 7 }), 5]
+].freeze
+ZUFALL_FEEDBACK_DE = IN_GERMAN.(ZUFALL_FEEDBACK, { totals: "summen", sevens: "siebener" })
+
+# hashes: no name; strings as keys; a key missing, misspelled or empty; no
+# age (forgotten, compared with ==, under a string); the age as text or with
+# a point; the age in the braces
+HASHES_FOX = %(fox = { name: "Chunky", food: "bacon" }\n)
+HASHES_FEEDBACK = [
+  [%({ name: "Chunky", food: "bacon" }), 0], [%(fox = { "name" => "Chunky", "food" => "bacon" }\nfox[:age] = 3), 1],
+  [%(fox = { name: "Chunky" }\nfox[:age] = 3), 2], [%(fox = { Name: "Chunky", food: "bacon" }\nfox[:age] = 3), 2],
+  [%(fox = { name: "", food: "bacon" }\nfox[:age] = 3), 2],
+  [HASHES_FOX, 3], [HASHES_FOX + %(fox[:age] == 3), 3], [HASHES_FOX + %(fox["age"] = 3), 3],
+  [HASHES_FOX + %(fox[:age] = "3"), 4], [HASHES_FOX + %(fox[:age] = 3.5), 4],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }), 5]
+].freeze
+HASHES_FEEDBACK_DE = IN_GERMAN.(HASHES_FEEDBACK, { fox: "fuchs", food: "essen", age: "alter" })
+
+# mengen: a variable missing; the operators on the arrays; | and ^ for &;
+# Kaz's minus Chunky's, and ^; the shared stickers counted twice, no size;
+# all three right without &
+MENGEN_START = %(chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\na = chunky_stickers.to_set\nb = kaz_stickers.to_set\n)
+MENGEN_FEEDBACK = [
+  [MENGEN_START + %(both = a & b\nfor_kaz = a - b), 0],
+  [MENGEN_START + %(both = chunky_stickers & kaz_stickers\nfor_kaz = chunky_stickers - kaz_stickers\nkinds = (chunky_stickers | kaz_stickers).size), 1],
+  [MENGEN_START + %(both = a | b\nfor_kaz = a - b\nkinds = (a | b).size), 2], [MENGEN_START + %(both = a ^ b\nfor_kaz = a - b\nkinds = (a | b).size), 2],
+  [MENGEN_START + %(both = a & b\nfor_kaz = b - a\nkinds = (a | b).size), 3], [MENGEN_START + %(both = a & b\nfor_kaz = a ^ b\nkinds = (a | b).size), 3],
+  [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = a.size + b.size), 4], [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = a | b), 4],
+  [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = chunky_stickers.size + kaz_stickers.size), 4],
+  [MENGEN_START + %(both = a.select { |sticker| b.include?(sticker) }.to_set\nfor_kaz = a - b\nkinds = (a | b).size), 5]
+].freeze
+MENGEN_FEEDBACK_DE = IN_GERMAN.(MENGEN_FEEDBACK, { chunky_stickers: "chunky_sticker", kaz_stickers: "kaz_sticker", both: "beide", for_kaz: "fuer_kaz", kinds: "sorten",
+                                                   fox: "Fuchs", owl: "Eule", bear: "Bär", frog: "Frosch", hedgehog: "Igel", deer: "Reh" })
+
+# iteratoren: one variable only; > for >=; map for select; the bonus on every
+# score; each and select for map; typed in
+ITERATOREN_PASSED = %(scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score >= 60 }\n)
+ITERATOREN_FEEDBACK = [
+  [ITERATOREN_PASSED, 0],
+  [%(scores = [72, 45, 88, 91, 30, 60]\npassed = scores.select { |score| score > 60 }\nwith_bonus = passed.map { |score| score + 5 }), 1],
+  [%(scores = [72, 45, 88, 91, 30, 60]\npassed = scores.map { |score| score >= 60 }\nwith_bonus = scores.map { |score| score + 5 }), 2],
+  [ITERATOREN_PASSED + %(with_bonus = scores.map { |score| score + 5 }), 3],
+  [ITERATOREN_PASSED + %(with_bonus = passed.each { |score| score + 5 }), 4], [ITERATOREN_PASSED + %(with_bonus = passed.select { |score| score + 5 }), 4],
+  [%(scores = [72, 45, 88, 91, 30, 60]\npassed = [72, 88, 91, 60]\nwith_bonus = [77, 93, 96, 65]), 5]
+].freeze
+ITERATOREN_FEEDBACK_DE = IN_GERMAN.(ITERATOREN_FEEDBACK, { scores: "punkte", score: "punkt", passed: "bestanden", with_bonus: "mit_bonus" })
+
+# reduce: not stored; no clamp (also with sum); clamp once at the end; no
+# start value or 0; clamp on the change alone; right without reduce
+REDUCE_START = %(events = [30, 40, -90, 20, 25]\n)
+REDUCE_FEEDBACK = [
+  [REDUCE_START + %(events.reduce(50) { |e, change| (e + change).clamp(0..100) }), 0],
+  [REDUCE_START + %(energy = events.reduce(50) { |e, change| e + change }), 1], [REDUCE_START + %(energy = 50 + events.sum), 1],
+  [REDUCE_START + %(energy = events.reduce(50) { |e, change| e + change }.clamp(0..100)), 2],
+  [REDUCE_START + %(energy = events.reduce { |e, change| (e + change).clamp(0..100) }), 3],
+  [REDUCE_START + %(energy = events.reduce(0) { |e, change| (e + change).clamp(0..100) }), 3], [REDUCE_START + %(energy = events.reduce(:+)), 3],
+  [REDUCE_START + %(energy = events.reduce(50) { |e, change| e + change.clamp(0..100) }), 4],
+  [REDUCE_START + %(energy = 50\nevents.each { |change| energy = (energy + change).clamp(0..100) }), 5]
+].freeze
+REDUCE_FEEDBACK_DE = IN_GERMAN.(REDUCE_FEEDBACK, { events: "ereignisse", energy: "energie", change: "aenderung" })
+
+# listen: a variable missing; zip without to_h, and from the wrong list; the
+# pairs without map; before - after; max without 2, the days with their
+# steps, the first two; the changes typed in
+LISTEN_START = %(days = %w[Mon Tue Wed Thu Fri Sat Sun]\nsteps = [4200, 6100, 5800, 9000, 3500, 12000, 7400]\n)
+LISTEN_RIGHT = ["per_day = days.zip(steps).to_h", "changes = steps.each_cons(2).map { |before, after| after - before }", "top_two = steps.max(2)"].freeze
+LISTEN_WITH = ->(at, line) { LISTEN_START + LISTEN_RIGHT.each_with_index.map { |right, i| i == at ? line : right }.join("\n") }
+LISTEN_FEEDBACK = [
+  [LISTEN_START + LISTEN_RIGHT.first(2).join("\n"), 0],
+  [LISTEN_WITH.(0, "per_day = days.zip(steps)"), 1], [LISTEN_WITH.(0, "per_day = steps.zip(days).to_h"), 1],
+  [LISTEN_WITH.(1, "changes = steps.each_cons(2).to_a"), 2], [LISTEN_WITH.(1, "changes = steps.each_cons(2)"), 2],
+  [LISTEN_WITH.(1, "changes = steps.each_cons(2).map { |before, after| before - after }"), 3],
+  [LISTEN_WITH.(2, "top_two = steps.max"), 4], [LISTEN_WITH.(2, "top_two = steps.first(2)"), 4],
+  [LISTEN_WITH.(2, "top_two = days.zip(steps).max_by(2) { |day, count| count }"), 4],
+  [LISTEN_WITH.(1, "changes = [1900, -300, 3200, -5500, 8500, -4600]"), 5]
+].freeze
+LISTEN_FEEDBACK_DE = IN_GERMAN.(LISTEN_FEEDBACK, { days: "tage", steps: "schritte", per_day: "pro_tag", changes: "aenderungen", top_two: "top_zwei",
+                                                   Mon: "Mo", Tue: "Di", Wed: "Mi", Thu: "Do", Fri: "Fr", Sat: "Sa", Sun: "So" })
+
+# symbole: one variable only; looked up with the strings, in both lines and
+# in one; map for sum; nil? forgotten; the order turned into symbols; typed in
+SYMBOLE_START = %(menu = { bacon: 4.5, egg: 1.2 }\norder = ["bacon", "toast", "egg"]\n)
+SYMBOLE_TOTAL = %(total = order.sum { |dish| menu[dish.to_sym] || 0 }\n)
+SYMBOLE_FEEDBACK = [
+  [SYMBOLE_START + SYMBOLE_TOTAL, 0],
+  [SYMBOLE_START + %(total = order.sum { |dish| menu[dish] || 0 }\nmissing = order.select { |dish| menu[dish].nil? }), 1],
+  [SYMBOLE_START + SYMBOLE_TOTAL + %(missing = order.select { |dish| menu[dish].nil? }), 1],
+  [SYMBOLE_START + %(total = order.map { |dish| menu[dish.to_sym] || 0 }\nmissing = order.select { |dish| menu[dish.to_sym].nil? }), 2],
+  [SYMBOLE_START + SYMBOLE_TOTAL + %(missing = order.select { |dish| menu[dish.to_sym] }), 3],
+  [SYMBOLE_START + SYMBOLE_TOTAL + %(missing = order.map(&:to_sym).select { |dish| menu[dish].nil? }), 4],
+  [SYMBOLE_START + SYMBOLE_TOTAL + %(missing = ["toast"]), 5]
+].freeze
+SYMBOLE_FEEDBACK_DE = IN_GERMAN.(SYMBOLE_FEEDBACK, { menu: "karte", order: "bestellung", total: "summe", missing: "fehlt", dish: "gericht", bacon: "speck", egg: "ei" })
+
+# sortieren: one variable only; the pairs kept; fewest first; no tie rule, and
+# the tie reversed; min_by's pair, and the points; typed in
+SORTIEREN_START = %(scores = { "Isi" => 42, "Kaz" => 17, "Chunky" => 42, "Bo" => 8, "Mo" => 17 }\n)
+SORTIEREN_RANKING = %(ranking = scores.sort_by { |name, points| [-points, name] }.map { |name, points| name }\n)
+SORTIEREN_LAST = "last_place = scores.min_by { |name, points| points }.first"
+SORTIEREN_FEEDBACK = [
+  [SORTIEREN_START + SORTIEREN_RANKING, 0],
+  [SORTIEREN_START + %(ranking = scores.sort_by { |name, points| [-points, name] }\n) + SORTIEREN_LAST, 1],
+  [SORTIEREN_START + %(ranking = scores.sort_by { |name, points| points }.map { |name, points| name }\n) + SORTIEREN_LAST, 2],
+  [SORTIEREN_START + %(ranking = scores.sort_by { |name, points| [points, name] }.map { |name, points| name }\n) + SORTIEREN_LAST, 2],
+  [SORTIEREN_START + %(ranking = scores.sort_by { |name, points| -points }.map { |name, points| name }\n) + SORTIEREN_LAST, 3],
+  [SORTIEREN_START + %(ranking = scores.sort_by { |name, points| [points, name] }.reverse.map { |name, points| name }\n) + SORTIEREN_LAST, 3],
+  [SORTIEREN_START + SORTIEREN_RANKING + SORTIEREN_LAST.delete_suffix(".first"), 4], [SORTIEREN_START + SORTIEREN_RANKING + %(last_place = scores.values.min), 4],
+  [SORTIEREN_START + %(ranking = ["Chunky", "Isi", "Kaz", "Mo", "Bo"]\nlast_place = "Bo"), 5]
+].freeze
+SORTIEREN_FEEDBACK_DE = IN_GERMAN.(SORTIEREN_FEEDBACK, { scores: "punkte", points: "p", ranking: "rangliste", last_place: "letzter" })
+
+# regex: one variable only; map for flat_map; groups in the pattern, and
+# \d+; one \d per number, only the first time; no i; select for count; typed in
+REGEX_CASES = lambda do |start, word|
+  times = "times = notes.join(\" \").scan(/\\d\\d:\\d\\d/)\n"
+  days = "bacon_days = notes.count { |note| note.match?(/#{word}/i) }"
+  [[start + times, 0], [start + "times = notes.map { |note| note.scan(/\\d\\d:\\d\\d/) }\n" + days, 1],
+   [start + "times = notes.join(\" \").scan(/(\\d\\d):(\\d\\d)/)\n" + days, 2],
+   [start + "times = notes.join(\" \").scan(/\\d+/)\n" + days, 2],
+   *["scan(/\\d:\\d/)", "match(/\\d\\d:\\d\\d/)", "[/\\d\\d:\\d\\d/]"].map do |call|
+     [start + "times = notes.join(\" \")#{"." unless call.start_with?("[")}#{call}\n" + days, 3]
+   end,
+   [start + times + days.sub("/i)", "/)"), 4], [start + times + days.sub("count", "select"), 5], [start + times + "bacon_days = notes.count", 5],
+   [start + %(times = ["07:45", "10:15", "12:30"]\nbacon_days = 2), 6]].freeze
+end
+REGEX_FEEDBACK = REGEX_CASES.(%(notes = ["Breakfast at 07:45: Bacon", "Snack at 10:15: apple", "Lunch at 12:30: bacon and egg", "Evening: not hungry"]\n), "bacon")
+REGEX_FEEDBACK_DE = IN_GERMAN.(REGEX_CASES.(%(notes = ["Frühstück um 07:45: Speck", "Znüni um 10:15: Apfel", "Mittag um 12:30: speck und Ei", "Abend: kein Hunger"]\n), "speck"),
+                               { notes: "notizen", note: "notiz", times: "zeiten", bacon_days: "speck_tage" })
+
+# formatieren: no name; no join; joined with a space, and with '\n' in single
+# quotes; a break after the last line; the price with to_s; no widths, a
+# space too many; typed in
+FORMATIEREN_START = %(shopping = { "Bacon" => 4.5, "Bread" => 2, "Honey" => 6.8 }\n)
+FORMATIEREN_LINES = %(shopping.map { |item, price| item.ljust(10) + format("%7.2f", price) })
+FORMATIEREN_FEEDBACK = [
+  [FORMATIEREN_START + FORMATIEREN_LINES + %(.join("\\n")), 0], [FORMATIEREN_START + "list = " + FORMATIEREN_LINES, 1],
+  [FORMATIEREN_START + "list = " + FORMATIEREN_LINES + %(.join(" ")), 2], [FORMATIEREN_START + "list = " + FORMATIEREN_LINES + %(.join('\\n')), 2],
+  [FORMATIEREN_START + "list = " + FORMATIEREN_LINES + %(.join("\\n") + "\\n"), 3],
+  [FORMATIEREN_START + %(list = shopping.map { |item, price| item.ljust(10) + price.to_s.rjust(7) }.join("\\n")), 4],
+  [FORMATIEREN_START + %(list = shopping.map { |item, price| item + " " + format("%.2f", price) }.join("\\n")), 5],
+  [FORMATIEREN_START + %(list = shopping.map { |item, price| item.ljust(10) + " " + format("%7.2f", price) }.join("\\n")), 5],
+  [FORMATIEREN_START + %(list = shopping.map { |item, price| item.rjust(10) + format("%7.2f", price) }.join("\\n")), 5]
+].freeze
+FORMATIEREN_WORDS = { shopping: "einkauf", list: "zettel", item: "artikel", price: "preis", Bacon: "Speck", Bread: "Brot", Honey: "Honig" }.freeze
+FORMATIEREN_FEEDBACK_DE = IN_GERMAN.(FORMATIEREN_FEEDBACK, FORMATIEREN_WORDS)
+
+# unicode: one variable only; length for what people see; two numbers, and
+# the wrong order; the list turned round; no join; reverse on the string; typed in
+UNICODE_START = %(posts = ["Grüezi!", "ルビー", "🦊❤️🥓", "Hopp 🇨🇭!", "👨‍👩‍👧"]\n)
+UNICODE_SIZES = %(sizes = posts.map { |post| [post.bytesize, post.length, post.grapheme_clusters.length] }\n)
+UNICODE_BACKWARDS = "backwards = posts.map { |post| post.grapheme_clusters.reverse.join }"
+UNICODE_FEEDBACK = [
+  [UNICODE_START + UNICODE_SIZES, 0], [UNICODE_START + %(sizes = posts.map { |post| [post.bytesize, post.length, post.chars.length] }\n) + UNICODE_BACKWARDS, 1],
+  [UNICODE_START + %(sizes = posts.map { |post| [post.bytesize, post.length] }\n) + UNICODE_BACKWARDS, 2],
+  [UNICODE_START + %(sizes = posts.map { |post| [post.length, post.bytesize, post.grapheme_clusters.length] }\n) + UNICODE_BACKWARDS, 2],
+  [UNICODE_START + UNICODE_SIZES + "backwards = posts.reverse", 3],
+  [UNICODE_START + UNICODE_SIZES + "backwards = posts.map { |post| post.grapheme_clusters.reverse }", 4],
+  [UNICODE_START + UNICODE_SIZES + "backwards = posts.map { |post| post.reverse }", 5],
+  [UNICODE_START + %(sizes = [[8, 7, 7], [9, 3, 3], [14, 4, 3], [14, 8, 7], [18, 5, 1]]\n) + UNICODE_BACKWARDS, 6]
+].freeze
+UNICODE_FEEDBACK_DE = IN_GERMAN.(UNICODE_FEEDBACK, { posts: "nachrichten", post: "text", sizes: "groessen", backwards: "rueckwaerts" })
+
+# zeit: one variable only; wday's number; the short name (de: strftime's
+# English); an array that begins with Monday; the dates swapped; no to_i; typed in
+ZEIT_CASES = lambda do |start, weekday, monday_first, *wrong_words|
+  days = "days_until = (Date.new(2026, 12, 24) - Date.new(2026, 11, 2)).to_i"
+  [[start + weekday, 0], [start + "weekday = release.wday\n" + days, 1], *wrong_words.map { |word| [start + word + days, 2] },
+   [start + "weekday = %w[#{monday_first}][release.wday]\n" + days, 3],
+   [start + weekday + "days_until = (Date.new(2026, 11, 2) - Date.new(2026, 12, 24)).to_i", 4],
+   [start + weekday + "days_until = Date.new(2026, 11, 2) - Date.new(2026, 12, 24)", 4],
+   [start + weekday + "days_until = Date.new(2026, 12, 24) - Date.new(2026, 11, 2)", 5], [start + weekday + "days_until = 52", 6]].freeze
+end
+ZEIT_START = %(require "date"\nrelease = Date.new(1995, 12, 21)\n)
+ZEIT_FEEDBACK = ZEIT_CASES.(ZEIT_START, %(weekday = release.strftime("%A")\n), "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+                            %(weekday = release.strftime("%a")\n), %(weekday = release.strftime("%A").downcase\n))
+ZEIT_FEEDBACK_DE = IN_GERMAN.(ZEIT_CASES.(ZEIT_START, "weekday = %w[Sonntag Montag Dienstag Mittwoch Donnerstag Freitag Samstag][release.wday]\n",
+                                          "Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag",
+                                          %(weekday = release.strftime("%A")\n), %(weekday = release.strftime("%a")\n)),
+                              { release: "veroeffentlicht", weekday: "wochentag", days_until: "tage_bis" })
+
+# methoden: no method; puts for the value, and an empty method; doubled; ^ for
+# "to the power of"; a fixed 9 and a fixed 81
+METHODEN_BODY = ->(body) { %(def square(number)\n  #{body}\nend\n\nsquare(9)) }
+METHODEN_FEEDBACK = [
+  [%(9 * 9), 0], [%(# def square(number)\nnumber = 9\nnumber * number\n# end), 0],
+  [METHODEN_BODY.("puts number * number"), 1], [METHODEN_BODY.("# ..."), 1],
+  [METHODEN_BODY.("number + number"), 2], [METHODEN_BODY.("number * 2"), 2], [METHODEN_BODY.("number ^ 2"), 3],
+  [METHODEN_BODY.("9 * 9"), 4], [METHODEN_BODY.("number * 9"), 4]
+].freeze
+METHODEN_FEEDBACK_DE = IN_GERMAN.(METHODEN_FEEDBACK, { square: "quadrat", number: "zahl" })
+
+# bloecke: no method; the results not kept (times, each, the array not
+# returned, while); from 0; the numbers without yield; one too few
+BLOECKE_BODY = ->(body) { %(def repeat(n)\n  #{body}\nend\n\nrepeat(4) { |i| i * i }) }
+BLOECKE_FEEDBACK = [
+  [%((1..4).map { |i| i * i }), 0], [BLOECKE_BODY.("n.times { |i| yield(i + 1) }"), 1],
+  [BLOECKE_BODY.("results = []\n  (1..n).each { |i| results << yield(i) }"), 1], [BLOECKE_BODY.("i = 1\n  while i <= n\n    yield(i)\n    i += 1\n  end"), 1],
+  [BLOECKE_BODY.("n.times.map { |i| yield(i) }"), 2], [BLOECKE_BODY.("results = []\n  (0..n).each { |i| results << yield(i) }\n  results"), 2],
+  [BLOECKE_BODY.("results = []\n  (1..n).each { |i| results << i }\n  results"), 3], [BLOECKE_BODY.("(1..n).to_a"), 3],
+  [BLOECKE_BODY.("(1...n).map { |i| yield(i) }"), 4],
+  [BLOECKE_BODY.("results = []\n  i = 1\n  while i < n\n    results << yield(i)\n    i += 1\n  end\n  results"), 4]
+].freeze
+BLOECKE_FEEDBACK_DE = IN_GERMAN.(BLOECKE_FEEDBACK, { repeat: "wiederhole", results: "ergebnisse" })
+
+# geheimschrift: no method; puts for the value; no join; each for map, and the
+# whole text given to shift_letter; everything shifted; no way round after z
+GEHEIM_BODY = ->(body) { %(def caesar(text, key)\n  #{body}\nend\n\ncaesar("fox!", 1)) }
+GEHEIM_FEEDBACK = [
+  [%("hello, fox!".chars.map { |c| shift_letter(c, 1) }.join), 0],
+  [GEHEIM_BODY.("puts text.chars.map { |c| shift_letter(c, key) }.join"), 1], [GEHEIM_BODY.("text.chars.map { |c| shift_letter(c, key) }"), 2],
+  [GEHEIM_BODY.("text.chars.each { |c| shift_letter(c, key) }.join"), 3], [GEHEIM_BODY.("shift_letter(text, key)"), 3],
+  [GEHEIM_BODY.("text.chars.map { |c| (c.ord + key).chr }.join"), 4],
+  [GEHEIM_BODY.(%(text.chars.map { |c| ("a".."z").include?(c) ? (c.ord + key).chr : c }.join)), 5]
+].freeze
+GEHEIM_FEEDBACK_DE = IN_GERMAN.(GEHEIM_FEEDBACK, { shift_letter: "verschieben", key: "schluessel" })
+
 FEEDBACK_WRONG = {
+  "muster" => { "en" => MUSTER_FEEDBACK, "de" => MUSTER_FEEDBACK_DE },
+  "arrays" => { "en" => ARRAYS_FEEDBACK, "de" => ARRAYS_FEEDBACK_DE },
+  "bereiche" => { "en" => BEREICHE_FEEDBACK, "de" => BEREICHE_FEEDBACK_DE },
+  "zufall" => { "en" => ZUFALL_FEEDBACK, "de" => ZUFALL_FEEDBACK_DE },
+  "hashes" => { "en" => HASHES_FEEDBACK, "de" => HASHES_FEEDBACK_DE },
+  "mengen" => { "en" => MENGEN_FEEDBACK, "de" => MENGEN_FEEDBACK_DE },
+  "iteratoren" => { "en" => ITERATOREN_FEEDBACK, "de" => ITERATOREN_FEEDBACK_DE },
+  "reduce" => { "en" => REDUCE_FEEDBACK, "de" => REDUCE_FEEDBACK_DE },
+  "listen" => { "en" => LISTEN_FEEDBACK, "de" => LISTEN_FEEDBACK_DE },
+  "symbole" => { "en" => SYMBOLE_FEEDBACK, "de" => SYMBOLE_FEEDBACK_DE },
+  "sortieren" => { "en" => SORTIEREN_FEEDBACK, "de" => SORTIEREN_FEEDBACK_DE },
+  "regex" => { "en" => REGEX_FEEDBACK, "de" => REGEX_FEEDBACK_DE },
+  "formatieren" => { "en" => FORMATIEREN_FEEDBACK, "de" => FORMATIEREN_FEEDBACK_DE },
+  "unicode" => { "en" => UNICODE_FEEDBACK, "de" => UNICODE_FEEDBACK_DE },
+  "zeit" => { "en" => ZEIT_FEEDBACK, "de" => ZEIT_FEEDBACK_DE },
+  "methoden" => { "en" => METHODEN_FEEDBACK, "de" => METHODEN_FEEDBACK_DE },
+  "bloecke" => { "en" => BLOECKE_FEEDBACK, "de" => BLOECKE_FEEDBACK_DE },
+  "geheimschrift" => { "en" => GEHEIM_FEEDBACK, "de" => GEHEIM_FEEDBACK_DE },
   "bundler" => { "en" => BUNDLER_FEEDBACK, "de" => BUNDLER_FEEDBACK_DE },
   "html" => { "en" => HTML_FEEDBACK, "de" => HTML_FEEDBACK_DE },
   "rack" => { "en" => RACK_FEEDBACK, "de" => RACK_FEEDBACK_DE },
