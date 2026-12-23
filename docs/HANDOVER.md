@@ -1422,7 +1422,8 @@ in the code each of them changes. Added 2026-12-23 to `strings`, `wenn`,
   `turtle` about 40 ms a run, the tree at depth 7 about 140 ms - half of
   what it was, since `show_image` draws a Turtle's SVG outside the live run's
   trace (`AutoRun.untraced`). Only a Turtle as the page made it: one the
-  learner changed (`AutoRun.unchanged?`) stays under the time limit.
+  learner changed, or put an object of their own into (`AutoRun.unchanged?`),
+  stays under the time limit.
 - `save_code` no longer stores the untouched starter of a cell with nothing
   saved: a playground runs by itself, and every write reaches the folder.
 - **Not possible** in a lesson with `"live": false` or another engine.

@@ -180,6 +180,7 @@ class AutoRunTest < Minitest::Test
 
   class Pen
     Dot = Struct.new(:x) { def far = x * 2 }
+    attr_accessor :parts
     def draw = line
     def self.make = new
     private def line = 1
@@ -193,6 +194,15 @@ class AutoRunTest < Minitest::Test
     own = Pen.new
     own.instance_eval("def draw = loop {}", "chunky.rb")
     refute unchanged.(own), "a method of its own"
+    drawn = Pen.new
+    drawn.parts = [Pen::Dot.new(1.5), "red", nil, true]
+    assert unchanged.(drawn)
+    [Object.new, Class.new(String).new("red"), Class.new(Array).new, Struct.new(:x).new(1)].each do |value|
+      drawn.parts = value
+      refute unchanged.(drawn), "a value of the learner's own"
+      drawn.parts = [Pen::Dot.new(value)]
+      refute unchanged.(drawn), "... further in"
+    end
     [Pen, Pen::Dot].each do |klass|
       name = klass == Pen ? :line : :far
       before = klass.instance_method(name)

@@ -74,7 +74,11 @@ check('its own run does not replace the picture ▶ drew', await page.locator('.
 await open('turtle');
 await page.evaluate(() => { const e = window.cellEditors['1']; e.setValue('class Mine < Turtle\n  def to_data_url\n    loop { 1 + 1 }\n  end\nend\nshow_image Mine.new'); window.chunkyTurned(1, 'done'); });
 check('an endless to_data_url is stopped', await outHas(1, 'angehalten'));
-await page.evaluate(() => { window.cellEditors['1'].undo(); Object.keys(localStorage).filter((k) => k.startsWith('chunky_cell_de_turtle')).forEach((k) => localStorage.removeItem(k)); });
+await page.evaluate(() => { const e = window.cellEditors['1']; e.setValue('1'); window.chunkyTurned(1, 'done'); });
+await outHas(1, '=> 1');
+await page.evaluate(() => { const e = window.cellEditors['1']; e.setValue('class Slow\n  def to_f\n    loop { 1 + 1 }\n  end\nend\nshow_image Turtle.new(duration: Slow.new)'); window.chunkyTurned(1, 'done'); });
+check('... and an endless to_f of its duration', await outHas(1, 'angehalten'));
+await page.evaluate(() => { Object.keys(localStorage).filter((k) => k.startsWith('chunky_cell_de_turtle')).forEach((k) => localStorage.removeItem(k)); });
 
 // ---- a playground ----
 await open('turtle');
