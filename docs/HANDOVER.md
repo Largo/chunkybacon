@@ -574,7 +574,7 @@ section where the first use is only in passing). A section's rows stand in
 the order of those lessons, and `lessons` lists each of them in the course's
 order; the sheet draws one table per lesson under "Lektion n", so no row
 reads as if an earlier lesson had taught it. A row no lesson introduces has
-no `l` and comes last, under `ui.cheatMore` ("Ausserdem"; seven rows,
+no `l` and comes last, under `ui.cheatMore` ("Ausserdem"; three rows,
 2026-12). `cheatsheet_test.rb` checks order and lists; a new row needs its
 `l` and its place. The header's `#cheatBtn` opens it as `#cheatsheet`,
 an aside beside the layout (`shell/cheatsheet.rb`, the CSS under "the cheat

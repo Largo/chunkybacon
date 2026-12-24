@@ -918,9 +918,9 @@ class AppTest < Minitest::Test
   def test_code_saved_before_fingerprints_is_shown_in_its_cell
     exercise = "x = 1"
     start(hash: "#hashes", storage: { "chunky_cell_de_hashes_3" => exercise, "chunky_cell_de_hashes_1" => "demo" })
-    assert_equal 14, exercise_idx
+    assert_equal 16, exercise_idx
     shown = calls("setCellCode").to_h { |_, idx, code| [idx, code] }
-    assert_equal exercise, shown["14"], "the old exercise code, in the exercise"
+    assert_equal exercise, shown["16"], "the old exercise code, in the exercise"
     assert_equal "demo", shown["1"]
     refute_equal exercise, shown["3"], "not in the new demo cell"
     refute window.storage.key?("chunky_cell_de_hashes_3")

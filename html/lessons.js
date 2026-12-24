@@ -7958,7 +7958,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Drei: <code>tier[:alter] = 3</code> hat ein Paar hinzugefügt, und dieselbe Schreibweise hat <code>:essen</code> einen neuen Wert gegeben. <code>each</code> gibt dem Block in jeder Runde zwei Dinge, den Schlüssel und den Wert.</p><p>Die Kommentare in der nächsten Zelle sagen, was jede Methode fragt. Die letzte Zeile holt eine Farbe, die <code>tier</code> gar nicht hat. Was erwartest du?</p>"
+            "html": "<p>Drei: <code>tier[:alter] = 3</code> hat ein Paar hinzugefügt, und dieselbe Schreibweise hat <code>:essen</code> einen neuen Wert gegeben. <code>each</code> gibt dem Block in jeder Runde zwei Dinge, den Schlüssel und den Wert.</p><p>Die letzte Zeile der nächsten Zelle holt eine Farbe, die <code>tier</code> gar nicht hat. Was erwartest du?</p>"
           },
           {
             "t": "c",
@@ -7966,7 +7966,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"orange\"</code>: <code>fetch</code> schlägt einen Schlüssel nach wie <code>[]</code>, und fehlt er, liefert es den Ersatzwert, den du mitgegeben hast. Ohne Ersatzwert meldet <code>fetch</code> einen Fehler, wo <code>[]</code> still <code>nil</code> liefert.</p><p>Schlüssel sind oft Strings, zum Beispiel bei Daten aus dem Internet (Lektion {{nr:http}}). Dann steht ein Pfeil <code>=&gt;</code> zwischen Schlüssel und Wert. Die letzte Zeile fragt trotzdem mit einem Symbol: Was erwartest du?</p>"
+            "html": "<p><code>\"orange\"</code>: <code>fetch</code> schlägt einen Schlüssel nach wie <code>[]</code>, und fehlt er, liefert es den Ersatzwert, den du mitgegeben hast. Ohne Ersatzwert meldet <code>fetch</code> einen Fehler, wo <code>[]</code> still <code>nil</code> liefert.</p><p><code>merge</code> vereint zwei Hashes. Beide hier haben ein Getränk: Welches erwartest du im Ergebnis?</p>"
+          },
+          {
+            "t": "c",
+            "code": "sonst = { essen: \"Speck\", getraenk: \"Wasser\" }\nheute = { getraenk: \"Kaffee\" }\np sonst.merge(heute)\nsonst"
+          },
+          {
+            "t": "h",
+            "html": "<p>Kaffee: Haben beide den Schlüssel, gewinnt der zweite Hash. <code>sonst</code> selbst bleibt, wie es war.</p><p>Auch Strings können Schlüssel sein, mit einem Pfeil <code>=&gt;</code> zwischen Schlüssel und Wert. Die letzte Zeile fragt trotzdem mit einem Symbol: Was erwartest du?</p>"
           },
           {
             "t": "c",
@@ -7974,7 +7982,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code>: Der Schlüssel ist der String <code>\"Ei\"</code>, und das Symbol <code>:Ei</code> ist ein anderer Schlüssel. Darüber stolpern fast alle einmal.</p><p>Hashes können gut zählen. Die nächste Zelle zählt die Buchstaben von <code>\"chunky bacon\"</code>: <code>delete(\" \")</code> nimmt das Leerzeichen heraus, und <code>each_char</code> gibt dem Block die Buchstaben einzeln. Wie oft erwartest du das <code>\"n\"</code>?</p>"
+            "html": "<p><code>nil</code>: Der Schlüssel ist der String <code>\"Ei\"</code>, und das Symbol <code>:Ei</code> ist ein anderer Schlüssel.</p><p>Hashes können gut zählen. Die nächste Zelle zählt die Buchstaben von <code>\"chunky bacon\"</code>: <code>delete(\" \")</code> nimmt das Leerzeichen heraus, und <code>each_char</code> gibt dem Block die Buchstaben einzeln. Wie oft erwartest du das <code>\"n\"</code>?</p>"
           },
           {
             "t": "c",
@@ -7982,7 +7990,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Zweimal, wie das <code>\"c\"</code>. <code>Hash.new(0)</code> baut einen leeren Hash, der für einen Schlüssel, den er nicht hat, <code>0</code> antwortet statt <code>nil</code>. Darum klappt <code>zaehler[buchstabe] += 1</code> schon, wenn ein Buchstabe zum ersten Mal kommt: 0 + 1.</p><p>Zum Schluss ein Hash, in dem ein Array steckt. Die nächste Zelle kopiert ihn mit <code>dup</code>. Die Kopie bekommt einen neuen Namen und Toast, und <code>show_objects</code> zeichnet das Ergebnis, wie in Lektion {{nr:arrays}}. Wer mag danach Toast?</p>"
+            "html": "<p>Zweimal. <code>Hash.new(0)</code> baut einen leeren Hash, der für einen Schlüssel, den er nicht hat, <code>0</code> antwortet statt <code>nil</code>. Darum klappt <code>zaehler[buchstabe] += 1</code> schon, wenn ein Buchstabe zum ersten Mal kommt: 0 + 1.</p><p>Zum Schluss ein Hash, in dem ein Array steckt. Die nächste Zelle kopiert ihn mit <code>dup</code>. Die Kopie bekommt einen neuen Namen und Toast, und <code>show_objects</code> zeichnet das Ergebnis. Wer mag danach Toast?</p>"
           },
           {
             "t": "c",
@@ -8071,7 +8079,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Three: <code>animal[:age] = 3</code> added a pair, and the same notation gave <code>:food</code> a new value. <code>each</code> hands the block two things per round, the key and the value.</p><p>The comments in the next cell say what each method asks. Its last line fetches a colour that <code>animal</code> doesn't have. What do you expect?</p>"
+            "html": "<p>Three: <code>animal[:age] = 3</code> added a pair, and the same notation gave <code>:food</code> a new value. <code>each</code> hands the block two things per round, the key and the value.</p><p>The last line of the next cell fetches a colour that <code>animal</code> doesn't have. What do you expect?</p>"
           },
           {
             "t": "c",
@@ -8079,7 +8087,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"orange\"</code>: <code>fetch</code> looks a key up like <code>[]</code>, and for a missing key it gives the fallback you handed it. Without a fallback <code>fetch</code> reports an error, where <code>[]</code> quietly gives <code>nil</code>.</p><p>Keys are often strings, for example in data from the internet (lesson {{nr:http}}). Then an arrow <code>=&gt;</code> goes between key and value. The last line asks with a symbol all the same: what do you expect?</p>"
+            "html": "<p><code>\"orange\"</code>: <code>fetch</code> looks a key up like <code>[]</code>, and for a missing key it gives the fallback you handed it. Without a fallback <code>fetch</code> reports an error, where <code>[]</code> gives <code>nil</code>.</p><p><code>merge</code> joins two hashes. Both have a drink: which one do you expect?</p>"
+          },
+          {
+            "t": "c",
+            "code": "usual = { food: \"bacon\", drink: \"water\" }\ntoday = { drink: \"coffee\" }\np usual.merge(today)\nusual"
+          },
+          {
+            "t": "h",
+            "html": "<p>Coffee: where both have the key, the second hash wins. <code>usual</code> stays as it was.</p><p>Keys can be strings too, with an arrow <code>=&gt;</code> between key and value. The last line asks with a symbol all the same: what do you expect?</p>"
           },
           {
             "t": "c",
@@ -8087,7 +8103,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code>: the key is the string <code>\"egg\"</code>, and the symbol <code>:egg</code> is a different key. This trips up almost everyone once.</p><p>Hashes are good at counting. The next cell counts the letters of <code>\"chunky bacon\"</code>: <code>delete(\" \")</code> takes the space out, and <code>each_char</code> hands the letters to the block one by one. How often do you expect <code>\"n\"</code>?</p>"
+            "html": "<p><code>nil</code>: the key is the string <code>\"egg\"</code>, and the symbol <code>:egg</code> is a different key.</p><p>Hashes are good at counting. The next cell counts the letters of <code>\"chunky bacon\"</code>: <code>delete(\" \")</code> takes the space out, and <code>each_char</code> hands the letters to the block one by one. How often do you expect <code>\"n\"</code>?</p>"
           },
           {
             "t": "c",
@@ -8095,7 +8111,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Twice, like <code>\"c\"</code>. <code>Hash.new(0)</code> makes an empty hash that answers <code>0</code>, not <code>nil</code>, for a key it doesn't have. So <code>counter[letter] += 1</code> works the first time a letter turns up: 0 + 1.</p><p>Last, a hash with an array inside. The next cell copies it with <code>dup</code>. The copy gets a new name and toast, and <code>show_objects</code> draws the result, as in lesson {{nr:arrays}}. Who likes toast afterwards?</p>"
+            "html": "<p>Twice. <code>Hash.new(0)</code> makes an empty hash that answers <code>0</code>, not <code>nil</code>, for a key it doesn't have. So <code>counter[letter] += 1</code> works the first time a letter turns up: 0 + 1.</p><p>Last, a hash with an array inside. The next cell copies it with <code>dup</code>. The copy gets a new name and toast, and <code>show_objects</code> draws the result. Who likes toast afterwards?</p>"
           },
           {
             "t": "c",
@@ -8184,7 +8200,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>3行です。<code>animal[:age] = 3</code>で組が1つ加わり、同じ書き方で<code>:food</code>の値が新しくなりました。ハッシュの<code>each</code>は、1回ごとにキーと値の2つをブロックに渡します。</p><p>次のセルのメソッドの意味は、コメントに書いてあります。最後の行は、<code>animal</code>にない色を取り出そうとします。どうなると思いますか？</p>"
+            "html": "<p>3行です。<code>animal[:age] = 3</code>で組が1つ加わり、同じ書き方で<code>:food</code>の値が新しくなりました。ハッシュの<code>each</code>は、1回ごとにキーと値の2つをブロックに渡します。</p><p>次のセルの最後の行は、<code>animal</code>にない色を取り出そうとします。どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -8192,7 +8208,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"orange\"</code>です。<code>fetch</code>は<code>[]</code>と同じようにキーを引き、キーがなければ、渡しておいた代わりの値を返します。代わりの値がないとき、<code>[]</code>は黙って<code>nil</code>を返しますが、<code>fetch</code>はエラーを知らせます。</p><p>インターネットから取ってきたデータ（レッスン{{nr:http}}）のように、文字列がキーになっていることもよくあります。その場合は、キーと値のあいだに矢印<code>=&gt;</code>を書きます。最後の行は、それでもシンボルで聞いています。どうなると思いますか？</p>"
+            "html": "<p><code>\"orange\"</code>です。<code>fetch</code>は<code>[]</code>と同じようにキーを引き、キーがなければ、渡しておいた代わりの値を返します。代わりの値がないとき、<code>[]</code>は黙って<code>nil</code>を返しますが、<code>fetch</code>はエラーを知らせます。</p><p><code>merge</code>は2つのハッシュを1つにまとめます。どちらにも飲み物があります。結果にはどちらが入ると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "usual = { food: \"bacon\", drink: \"water\" }\ntoday = { drink: \"coffee\" }\np usual.merge(today)\nusual"
+          },
+          {
+            "t": "h",
+            "html": "<p>コーヒーです。両方にあるキーでは、2つ目のハッシュが勝ちます。<code>usual</code>そのものは変わりません。</p><p>文字列もキーにできます。その場合は、キーと値のあいだに矢印<code>=&gt;</code>を書きます。最後の行は、それでもシンボルで聞いています。どうなると思いますか？</p>"
           },
           {
             "t": "c",
@@ -8200,7 +8224,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code>です。キーは文字列の<code>\"egg\"</code>で、シンボルの<code>:egg</code>は別のキーだからです。ここでは、ほとんどの人が一度はつまずきます。</p><p>ハッシュは数えるのが得意です。次のセルは<code>\"chunky bacon\"</code>の文字を数えます。<code>delete(\" \")</code>が空白を取りのぞき、<code>each_char</code>が文字を1つずつブロックに渡します。<code>\"n\"</code>は何回だと思いますか？</p>"
+            "html": "<p><code>nil</code>です。キーは文字列の<code>\"egg\"</code>で、シンボルの<code>:egg</code>は別のキーだからです。</p><p>ハッシュは数えるのが得意です。次のセルは<code>\"chunky bacon\"</code>の文字を数えます。<code>delete(\" \")</code>が空白を取りのぞき、<code>each_char</code>が文字を1つずつブロックに渡します。<code>\"n\"</code>は何回だと思いますか？</p>"
           },
           {
             "t": "c",
@@ -8208,7 +8232,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>2回です。<code>\"c\"</code>も同じです。<code>Hash.new(0)</code>は空のハッシュを作ります。このハッシュは、持っていないキーを聞かれると、<code>nil</code>ではなく<code>0</code>と答えます。だから<code>counter[letter] += 1</code>は、文字が初めて出てきたときも動きます。0 + 1です。</p><p>最後は、配列が入ったハッシュです。次のセルは<code>dup</code>でコピーを作り、コピーの名前を変えて、toastを加えます。結果は、レッスン{{nr:arrays}}と同じように<code>show_objects</code>が描きます。そのあと、toastが好きなのはだれでしょうか？</p>"
+            "html": "<p>2回です。<code>Hash.new(0)</code>は空のハッシュを作ります。このハッシュは、持っていないキーを聞かれると、<code>nil</code>ではなく<code>0</code>と答えます。だから<code>counter[letter] += 1</code>は、文字が初めて出てきたときも動きます。0 + 1です。</p><p>最後は、配列が入ったハッシュです。次のセルは<code>dup</code>でコピーを作り、コピーの名前を変えて、toastを加えます。結果は<code>show_objects</code>が描きます。そのあと、toastが好きなのはだれでしょうか？</p>"
           },
           {
             "t": "c",
@@ -8297,7 +8321,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Trois : <code>animal[:age] = 3</code> a ajouté une paire, et la même notation a donné une nouvelle valeur à <code>:food</code>. <code>each</code> passe deux choses au bloc à chaque tour, la clé et la valeur.</p><p>Les commentaires de la cellule suivante disent ce que chaque méthode demande. Sa dernière ligne va chercher une couleur que <code>animal</code> n’a pas. Qu’attendez-vous ?</p>"
+            "html": "<p>Trois : <code>animal[:age] = 3</code> a ajouté une paire, et la même notation a donné une nouvelle valeur à <code>:food</code>. <code>each</code> passe deux choses au bloc à chaque tour, la clé et la valeur.</p><p>La dernière ligne de la cellule suivante va chercher une couleur que <code>animal</code> n’a pas. Qu’attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -8305,7 +8329,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"orange\"</code> : <code>fetch</code> cherche une clé comme <code>[]</code> et, si elle manque, donne la valeur de repli que vous lui avez passée. Sans valeur de repli, <code>fetch</code> signale une erreur là où <code>[]</code> donne <code>nil</code> sans rien dire.</p><p>Les clés sont souvent des chaînes, par exemple dans des données venant d’internet (leçon {{nr:http}}). Une flèche <code>=&gt;</code> sépare alors la clé de la valeur. La dernière ligne demande quand même avec un symbole : qu’attendez-vous ?</p>"
+            "html": "<p><code>\"orange\"</code> : <code>fetch</code> cherche une clé comme <code>[]</code> et, si elle manque, donne la valeur de repli que vous lui avez passée. Sans valeur de repli, <code>fetch</code> signale une erreur là où <code>[]</code> donne <code>nil</code> sans rien dire.</p><p><code>merge</code> réunit deux hashes. Les deux ont ici une boisson : laquelle attendez-vous dans le résultat ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "usual = { food: \"bacon\", drink: \"water\" }\ntoday = { drink: \"coffee\" }\np usual.merge(today)\nusual"
+          },
+          {
+            "t": "h",
+            "html": "<p>Le café : quand les deux ont la clé, le second hash l’emporte. <code>usual</code> lui-même reste tel quel.</p><p>Une chaîne peut aussi servir de clé, avec une flèche <code>=&gt;</code> entre la clé et la valeur. La dernière ligne demande quand même avec un symbole : qu’attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -8313,7 +8345,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code> : la clé est la chaîne <code>\"egg\"</code>, et le symbole <code>:egg</code> est une autre clé. Presque tout le monde s’y laisse prendre une fois.</p><p>Les hashes savent bien compter. La cellule suivante compte les lettres de <code>\"chunky bacon\"</code> : <code>delete(\" \")</code> enlève l’espace, et <code>each_char</code> passe les lettres au bloc une par une. Combien de <code>\"n\"</code> attendez-vous ?</p>"
+            "html": "<p><code>nil</code> : la clé est la chaîne <code>\"egg\"</code>, et le symbole <code>:egg</code> est une autre clé.</p><p>Les hashes savent bien compter. La cellule suivante compte les lettres de <code>\"chunky bacon\"</code> : <code>delete(\" \")</code> enlève l’espace, et <code>each_char</code> passe les lettres au bloc une par une. Combien de <code>\"n\"</code> attendez-vous ?</p>"
           },
           {
             "t": "c",
@@ -8321,7 +8353,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Deux, comme pour <code>\"c\"</code>. <code>Hash.new(0)</code> crée un hash vide qui répond <code>0</code>, et non <code>nil</code>, pour une clé qu’il n’a pas. <code>counter[letter] += 1</code> fonctionne donc dès la première apparition d’une lettre : 0 + 1.</p><p>Pour finir, un hash qui contient un array. La cellule suivante le copie avec <code>dup</code>. La copie reçoit un nouveau nom et du toast, et <code>show_objects</code> dessine le résultat, comme dans la leçon {{nr:arrays}}. Qui aime le toast ensuite ?</p>"
+            "html": "<p>Deux. <code>Hash.new(0)</code> crée un hash vide qui répond <code>0</code>, et non <code>nil</code>, pour une clé qu’il n’a pas. <code>counter[letter] += 1</code> fonctionne donc dès la première apparition d’une lettre : 0 + 1.</p><p>Pour finir, un hash qui contient un array. La cellule suivante le copie avec <code>dup</code>. La copie reçoit un nouveau nom et du toast, et <code>show_objects</code> dessine le résultat. Qui aime le toast ensuite ?</p>"
           },
           {
             "t": "c",
@@ -8410,7 +8442,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Tre: <code>animal[:age] = 3</code> ha aggiunto una coppia, e la stessa notazione ha dato a <code>:food</code> un nuovo valore. <code>each</code> passa al blocco due cose a ogni giro, la chiave e il valore.</p><p>I commenti della prossima cella dicono che cosa chiede ogni metodo. L'ultima riga va a prendere un colore che <code>animal</code> non ha. Che cosa ti aspetti?</p>"
+            "html": "<p>Tre: <code>animal[:age] = 3</code> ha aggiunto una coppia, e la stessa notazione ha dato a <code>:food</code> un nuovo valore. <code>each</code> passa al blocco due cose a ogni giro, la chiave e il valore.</p><p>L'ultima riga della prossima cella va a prendere un colore che <code>animal</code> non ha. Che cosa ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -8418,7 +8450,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>\"orange\"</code>: <code>fetch</code> cerca una chiave come <code>[]</code> e, se manca, dà il valore di riserva che gli hai passato. Senza valore di riserva <code>fetch</code> segnala un errore, là dove <code>[]</code> dà <code>nil</code> in silenzio.</p><p>Spesso le chiavi sono stringhe, per esempio nei dati che arrivano da internet (lezione {{nr:http}}). In quel caso tra chiave e valore c'è una freccia <code>=&gt;</code>. L'ultima riga chiede lo stesso con un simbolo: che cosa ti aspetti?</p>"
+            "html": "<p><code>\"orange\"</code>: <code>fetch</code> cerca una chiave come <code>[]</code> e, se manca, dà il valore di riserva che gli hai passato. Senza valore di riserva <code>fetch</code> segnala un errore, là dove <code>[]</code> dà <code>nil</code> in silenzio.</p><p><code>merge</code> unisce due hash. Qui tutti e due hanno una bevanda: quale ti aspetti nel risultato?</p>"
+          },
+          {
+            "t": "c",
+            "code": "usual = { food: \"bacon\", drink: \"water\" }\ntoday = { drink: \"coffee\" }\np usual.merge(today)\nusual"
+          },
+          {
+            "t": "h",
+            "html": "<p>Il caffè: quando tutti e due hanno la chiave, vince il secondo hash. <code>usual</code> resta com'era.</p><p>Anche le stringhe possono fare da chiave, con una freccia <code>=&gt;</code> tra chiave e valore. L'ultima riga chiede lo stesso con un simbolo: che cosa ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -8426,7 +8466,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>nil</code>: la chiave è la stringa <code>\"egg\"</code>, e il simbolo <code>:egg</code> è un'altra chiave. Qui quasi tutti inciampano una volta.</p><p>Gli hash sono bravi a contare. La prossima cella conta le lettere di <code>\"chunky bacon\"</code>: <code>delete(\" \")</code> toglie lo spazio, ed <code>each_char</code> passa le lettere al blocco una alla volta. Quante <code>\"n\"</code> ti aspetti?</p>"
+            "html": "<p><code>nil</code>: la chiave è la stringa <code>\"egg\"</code>, e il simbolo <code>:egg</code> è un'altra chiave.</p><p>Gli hash sono bravi a contare. La prossima cella conta le lettere di <code>\"chunky bacon\"</code>: <code>delete(\" \")</code> toglie lo spazio, ed <code>each_char</code> passa le lettere al blocco una alla volta. Quante <code>\"n\"</code> ti aspetti?</p>"
           },
           {
             "t": "c",
@@ -8434,7 +8474,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Due, come per <code>\"c\"</code>. <code>Hash.new(0)</code> crea un hash vuoto che, per una chiave che non ha, risponde <code>0</code> invece di <code>nil</code>. Per questo <code>counter[letter] += 1</code> funziona già la prima volta che compare una lettera: 0 + 1.</p><p>Per finire, un hash con dentro un array. La prossima cella lo copia con <code>dup</code>. La copia riceve un nuovo nome e del toast, e <code>show_objects</code> disegna il risultato, come nella lezione {{nr:arrays}}. A chi piace il toast, dopo?</p>"
+            "html": "<p>Due. <code>Hash.new(0)</code> crea un hash vuoto che, per una chiave che non ha, risponde <code>0</code> invece di <code>nil</code>. Per questo <code>counter[letter] += 1</code> funziona già la prima volta che compare una lettera: 0 + 1.</p><p>Per finire, un hash con dentro un array. La prossima cella lo copia con <code>dup</code>. La copia riceve un nuovo nome e del toast, e <code>show_objects</code> disegna il risultato. A chi piace il toast, dopo?</p>"
           },
           {
             "t": "c",
@@ -52822,7 +52862,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>match</code> liefert ein <code>MatchData</code>-Objekt – benannte Gruppen holst du mit <code>treffer[:von]</code> heraus. Passt nichts, kommt <code>nil</code> zurück (perfekt für <code>if</code>). Schnelltest ohne Daten: <code>zeile.match?(muster)</code>.</p><p>Für Fallunterscheidungen hat Ruby das elegante <code>case/when</code> – es versteht Ranges, Klassen und sogar Regexe:</p>"
+            "html": "<p><code>match</code> liefert ein <code>MatchData</code>-Objekt – benannte Gruppen holst du mit <code>treffer[:von]</code> heraus. Passt nichts, kommt <code>nil</code> zurück (perfekt für <code>if</code>). Schnelltest ohne Daten: <code>zeile.match?(muster)</code>.</p><p>Muster können eine Auswahl lassen. Welche der drei Zeilen erwartest du?</p>"
+          },
+          {
+            "t": "c",
+            "code": "zeilen = [\"ProjectX Planung\", \"ProjectX Mittagessen\", \"ProjectX Meeting\"]\nzeilen.select { |text| text.match?(/ProjectX (Planung|Meeting)/) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Planung und Meeting: <code>|</code> heisst „oder“, und die runden Klammern begrenzen die Auswahl auf das letzte Wort.</p><p>Jetzt zählst du ein Wort. Beide Zeilen suchen „Plan“, die zweite mit <code>\\b</code> darum herum. Was erwartest du?</p>"
+          },
+          {
+            "t": "c",
+            "code": "notiz = \"Plan, Planung, Plan B\"\np notiz.scan(/Plan/).length\nnotiz.scan(/\\bPlan\\b/).length"
+          },
+          {
+            "t": "h",
+            "html": "<p>Drei und zwei: <code>\\b</code> ist eine Wortgrenze, der Rand eines Wortes. Damit fällt <code>Planung</code> weg.</p><p>Eine Eingabe soll ein Datum sein und sonst nichts, aber eine zweite Zeile hat sich eingeschlichen. Welcher der beiden Tests merkt es?</p>"
+          },
+          {
+            "t": "c",
+            "code": "eingabe = \"2026-09-15\\nund eine zweite Zeile\"\np eingabe.match?(/^\\d{4}-\\d{2}-\\d{2}$/)\neingabe.match?(/\\A\\d{4}-\\d{2}-\\d{2}\\z/)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Der zweite: <code>^</code> und <code>$</code> stehen für Anfang und Ende einer <em>Zeile</em>, <code>\\A</code> und <code>\\z</code> für Anfang und Ende des ganzen Textes. Prüfst du Eingaben, nimm <code>\\A</code> und <code>\\z</code>.</p><p>Für Fallunterscheidungen hat Ruby das elegante <code>case/when</code> – es versteht Ranges, Klassen und sogar Regexe:</p>"
           },
           {
             "t": "c",
@@ -52858,7 +52922,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>match</code> returns a <code>MatchData</code> object – you fetch named groups with <code>hit[:from]</code>. If nothing matches you get <code>nil</code> (perfect for <code>if</code>). Quick test without data: <code>line.match?(pattern)</code>.</p><p>For branching, Ruby has the elegant <code>case/when</code> – it understands ranges, classes and even regexes:</p>"
+            "html": "<p><code>match</code> returns a <code>MatchData</code> object – you fetch named groups with <code>hit[:from]</code>. If nothing matches you get <code>nil</code> (perfect for <code>if</code>). Quick test without data: <code>line.match?(pattern)</code>.</p><p>Patterns can leave a choice. Which of the three lines do you expect?</p>"
+          },
+          {
+            "t": "c",
+            "code": "lines = [\"ProjectX planning\", \"ProjectX lunch\", \"ProjectX meeting\"]\nlines.select { |text| text.match?(/ProjectX (planning|meeting)/) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Planning and meeting: <code>|</code> means “or”, and the round brackets limit the choice to the last word.</p><p>Now count a word. Both lines look for “plan”, the second with <code>\\b</code> around it. What do you expect?</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"plan, planning, plan B\"\np note.scan(/plan/).length\nnote.scan(/\\bplan\\b/).length"
+          },
+          {
+            "t": "h",
+            "html": "<p>Three and two: <code>\\b</code> is a word boundary, the edge of a word. That drops <code>planning</code>.</p><p>An input is supposed to be a date and nothing else, but a second line has slipped in. Which of the two tests notices?</p>"
+          },
+          {
+            "t": "c",
+            "code": "input = \"2026-09-15\\nand a second line\"\np input.match?(/^\\d{4}-\\d{2}-\\d{2}$/)\ninput.match?(/\\A\\d{4}-\\d{2}-\\d{2}\\z/)"
+          },
+          {
+            "t": "h",
+            "html": "<p>The second: <code>^</code> and <code>$</code> stand for the start and end of a <em>line</em>, <code>\\A</code> and <code>\\z</code> for the start and end of the whole text. Use <code>\\A</code> and <code>\\z</code> to check input.</p><p>For branching, Ruby has the elegant <code>case/when</code> – it understands ranges, classes and even regexes:</p>"
           },
           {
             "t": "c",
@@ -52894,7 +52982,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>match</code>は<code>MatchData</code>オブジェクトを返します。名前付きグループは<code>hit[:from]</code>のように取り出せます。何もマッチしなければ<code>nil</code>が返ってきます（<code>if</code>にぴったりです）。データはいらず、マッチするかどうかだけを手早く調べたいなら<code>line.match?(pattern)</code>を使います。</p><p>条件分岐には、Rubyのエレガントな<code>case/when</code>があります。範囲やクラス、さらには正規表現まで理解してくれます：</p>"
+            "html": "<p><code>match</code>は<code>MatchData</code>オブジェクトを返します。名前付きグループは<code>hit[:from]</code>のように取り出せます。何もマッチしなければ<code>nil</code>が返ってきます（<code>if</code>にぴったりです）。データはいらず、マッチするかどうかだけを手早く調べたいなら<code>line.match?(pattern)</code>を使います。</p><p>パターンには選択肢を入れられます。3行のうち、どれが残ると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "lines = [\"ProjectX planning\", \"ProjectX lunch\", \"ProjectX meeting\"]\nlines.select { |text| text.match?(/ProjectX (planning|meeting)/) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>planningとmeetingの行です。<code>|</code>は「または」という意味で、丸かっこが選択の範囲を最後の単語だけにしています。</p><p>次は単語を数えます。どちらの行も「plan」を探しますが、2つ目は前後に<code>\\b</code>が付いています。どうなると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"plan, planning, plan B\"\np note.scan(/plan/).length\nnote.scan(/\\bplan\\b/).length"
+          },
+          {
+            "t": "h",
+            "html": "<p>3と2です。<code>\\b</code>は単語の境界、つまり単語の端を表します。そのため<code>planning</code>が外れます。</p><p>日付だけのはずの入力に、2行目がまぎれこんでいます。気づくのは、どちらのテストでしょうか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "input = \"2026-09-15\\nand a second line\"\np input.match?(/^\\d{4}-\\d{2}-\\d{2}$/)\ninput.match?(/\\A\\d{4}-\\d{2}-\\d{2}\\z/)"
+          },
+          {
+            "t": "h",
+            "html": "<p>2つ目です。<code>^</code>と<code>$</code>は<em>行</em>の先頭と末尾、<code>\\A</code>と<code>\\z</code>はテキスト全体の先頭と末尾を表します。入力をチェックするときは<code>\\A</code>と<code>\\z</code>を使いましょう。</p><p>条件分岐には、Rubyのエレガントな<code>case/when</code>があります。範囲やクラス、さらには正規表現まで理解してくれます：</p>"
           },
           {
             "t": "c",
@@ -52930,7 +53042,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>match</code> renvoie un objet <code>MatchData</code> – vous récupérez les groupes nommés avec <code>hit[:from]</code>. Si rien ne correspond, vous obtenez <code>nil</code> (parfait pour un <code>if</code>). Test rapide sans données : <code>line.match?(pattern)</code>.</p><p>Pour les branchements, Ruby propose l'élégant <code>case/when</code> – il comprend les intervalles, les classes et même les regex :</p>"
+            "html": "<p><code>match</code> renvoie un objet <code>MatchData</code> – vous récupérez les groupes nommés avec <code>hit[:from]</code>. Si rien ne correspond, vous obtenez <code>nil</code> (parfait pour un <code>if</code>). Test rapide sans données : <code>line.match?(pattern)</code>.</p><p>Un motif peut laisser un choix. Lesquelles des trois lignes attendez-vous ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "lines = [\"ProjectX planning\", \"ProjectX lunch\", \"ProjectX meeting\"]\nlines.select { |text| text.match?(/ProjectX (planning|meeting)/) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Planning et meeting : <code>|</code> signifie « ou », et les parenthèses limitent le choix au dernier mot.</p><p>Comptez maintenant un mot. Les deux lignes cherchent « plan », la seconde avec <code>\\b</code> de chaque côté. Qu'attendez-vous ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"plan, planning, plan B\"\np note.scan(/plan/).length\nnote.scan(/\\bplan\\b/).length"
+          },
+          {
+            "t": "h",
+            "html": "<p>Trois et deux : <code>\\b</code> est une limite de mot, le bord d'un mot. <code>planning</code> est donc écarté.</p><p>Une saisie devrait être une date et rien d'autre, mais une deuxième ligne s'y est glissée. Lequel des deux tests le remarque ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "input = \"2026-09-15\\nand a second line\"\np input.match?(/^\\d{4}-\\d{2}-\\d{2}$/)\ninput.match?(/\\A\\d{4}-\\d{2}-\\d{2}\\z/)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Le second : <code>^</code> et <code>$</code> désignent le début et la fin d'une <em>ligne</em>, <code>\\A</code> et <code>\\z</code> le début et la fin du texte entier. Pour vérifier une saisie, prenez <code>\\A</code> et <code>\\z</code>.</p><p>Pour les branchements, Ruby propose l'élégant <code>case/when</code> – il comprend les intervalles, les classes et même les regex :</p>"
           },
           {
             "t": "c",
@@ -52966,7 +53102,31 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>match</code> restituisce un oggetto <code>MatchData</code> – i gruppi con nome si leggono con <code>hit[:from]</code>. Se non c'è corrispondenza ottieni <code>nil</code> (perfetto per <code>if</code>). Verifica rapida senza dati: <code>line.match?(pattern)</code>.</p><p>Per le diramazioni Ruby ha l'elegante <code>case/when</code> – capisce intervalli, classi e persino regex:</p>"
+            "html": "<p><code>match</code> restituisce un oggetto <code>MatchData</code> – i gruppi con nome si leggono con <code>hit[:from]</code>. Se non c'è corrispondenza ottieni <code>nil</code> (perfetto per <code>if</code>). Verifica rapida senza dati: <code>line.match?(pattern)</code>.</p><p>Uno schema può lasciare una scelta. Quali delle tre righe ti aspetti?</p>"
+          },
+          {
+            "t": "c",
+            "code": "lines = [\"ProjectX planning\", \"ProjectX lunch\", \"ProjectX meeting\"]\nlines.select { |text| text.match?(/ProjectX (planning|meeting)/) }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Planning e meeting: <code>|</code> significa “oppure”, e le parentesi tonde limitano la scelta all'ultima parola.</p><p>Ora conta una parola. Le due righe cercano “plan”, la seconda con <code>\\b</code> ai lati. Che cosa ti aspetti?</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"plan, planning, plan B\"\np note.scan(/plan/).length\nnote.scan(/\\bplan\\b/).length"
+          },
+          {
+            "t": "h",
+            "html": "<p>Tre e due: <code>\\b</code> è un confine di parola, il bordo di una parola. Così <code>planning</code> resta fuori.</p><p>Un input dovrebbe essere una data e nient'altro, ma si è infilata una seconda riga. Quale dei due test se ne accorge?</p>"
+          },
+          {
+            "t": "c",
+            "code": "input = \"2026-09-15\\nand a second line\"\np input.match?(/^\\d{4}-\\d{2}-\\d{2}$/)\ninput.match?(/\\A\\d{4}-\\d{2}-\\d{2}\\z/)"
+          },
+          {
+            "t": "h",
+            "html": "<p>Il secondo: <code>^</code> e <code>$</code> indicano l'inizio e la fine di una <em>riga</em>, <code>\\A</code> e <code>\\z</code> l'inizio e la fine di tutto il testo. Per controllare un input usa <code>\\A</code> e <code>\\z</code>.</p><p>Per le diramazioni Ruby ha l'elegante <code>case/when</code> – capisce intervalli, classi e persino regex:</p>"
           },
           {
             "t": "c",
@@ -53274,7 +53434,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Das <code>self</code> am Ende von <code>add</code> erlaubt Verkettung: <code>blatt.add(a).add(b)</code>.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Sichtbarkeit: private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Aufgabe:</strong> Ergänze <code>Timesheet</code> um <code>total_for(projekt)</code>: die Gesamtstunden aller Einträge dieses Projekts. Nutze <code>select</code> und <code>sum</code> auf <code>@eintraege</code>.</div>"
+            "html": "<p>Das <code>self</code> am Ende von <code>add</code> erlaubt Verkettung: <code>blatt.add(a).add(b)</code>.</p><p>Unterklassen erben auch Konstanten. <code>Praktikum</code> ist leer: Was erwartest du von der letzten Zeile?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Vertrag\n  TAGESSTUNDEN = 8\n\n  def regel\n    \"#{TAGESSTUNDEN} Stunden am Tag\"\n  end\nend\n\nclass Praktikum < Vertrag\nend\n\nPraktikum::TAGESSTUNDEN"
+          },
+          {
+            "t": "h",
+            "html": "<p>8, aus der Elternklasse. Die Teilzeit bekommt eine eigene Konstante. Was sagt <code>regel</code> jetzt wohl?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Teilzeit < Vertrag\n  TAGESSTUNDEN = 4\nend\n\np Teilzeit::TAGESSTUNDEN\nTeilzeit.new.regel"
+          },
+          {
+            "t": "h",
+            "html": "<p>Immer noch 8 Stunden: <code>Teilzeit</code> hat zwar eine eigene Konstante, aber <code>regel</code> steht in <code>Vertrag</code>, und Ruby sucht eine Konstante dort, wo die Methode geschrieben ist. Schreib in <code>regel</code> <code>self.class::TAGESSTUNDEN</code> und führ beide Zellen noch einmal aus: Jetzt entscheidet die Klasse des Objekts.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Sichtbarkeit: private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Aufgabe:</strong> Ergänze <code>Timesheet</code> um <code>total_for(projekt)</code>: die Gesamtstunden aller Einträge dieses Projekts. Nutze <code>select</code> und <code>sum</code> auf <code>@eintraege</code>.</div>"
           },
           {
             "t": "x",
@@ -53310,7 +53486,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The <code>self</code> at the end of <code>add</code> enables chaining: <code>sheet.add(a).add(b)</code>.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Visibility: private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Task:</strong> Extend <code>Timesheet</code> with <code>total_for(project)</code>: the total hours of all entries for that project. Use <code>select</code> and <code>sum</code> on <code>@entries</code>.</div>"
+            "html": "<p>The <code>self</code> at the end of <code>add</code> enables chaining: <code>sheet.add(a).add(b)</code>.</p><p>Subclasses inherit constants too. <code>Internship</code> is empty: what do you expect from the last line?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Contract\n  DAILY_HOURS = 8\n\n  def rule\n    \"#{DAILY_HOURS} hours a day\"\n  end\nend\n\nclass Internship < Contract\nend\n\nInternship::DAILY_HOURS"
+          },
+          {
+            "t": "h",
+            "html": "<p>8, from the parent class. Part-time gets a constant of its own. What will <code>rule</code> say now?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class PartTime < Contract\n  DAILY_HOURS = 4\nend\n\np PartTime::DAILY_HOURS\nPartTime.new.rule"
+          },
+          {
+            "t": "h",
+            "html": "<p>Still 8 hours: <code>PartTime</code> has its own constant, but <code>rule</code> stands in <code>Contract</code>, and Ruby looks a constant up where the method is written. Write <code>self.class::DAILY_HOURS</code> in <code>rule</code> and run both cells again: now the object’s own class decides.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Visibility: private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Task:</strong> Extend <code>Timesheet</code> with <code>total_for(project)</code>: the total hours of all entries for that project. Use <code>select</code> and <code>sum</code> on <code>@entries</code>.</div>"
           },
           {
             "t": "x",
@@ -53346,7 +53538,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p><code>add</code>の最後で<code>self</code>を返しているので、<code>sheet.add(a).add(b)</code>のように呼び出しをつなげられます（メソッドチェーン）。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html' target='_blank'>可視性：private</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Object/i/to_s.html' target='_blank'>to_s</a></div><div class='task'><strong>課題：</strong><code>Timesheet</code>に<code>total_for(project)</code>を追加しましょう。指定したプロジェクトのエントリをすべて集めて、時間を合計するメソッドです。<code>@entries</code>に<code>select</code>と<code>sum</code>を使います。</div>"
+            "html": "<p><code>add</code>の最後で<code>self</code>を返しているので、<code>sheet.add(a).add(b)</code>のように呼び出しをつなげられます（メソッドチェーン）。</p><p>子クラスは定数も受け継ぎます。<code>Internship</code>は空です。最後の行は何を返すと思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Contract\n  DAILY_HOURS = 8\n\n  def rule\n    \"#{DAILY_HOURS} hours a day\"\n  end\nend\n\nclass Internship < Contract\nend\n\nInternship::DAILY_HOURS"
+          },
+          {
+            "t": "h",
+            "html": "<p>親クラスの8です。次のクラスには自分の定数があります。<code>rule</code>は何と答えるでしょうか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "class PartTime < Contract\n  DAILY_HOURS = 4\nend\n\np PartTime::DAILY_HOURS\nPartTime.new.rule"
+          },
+          {
+            "t": "h",
+            "html": "<p>やはり8時間です。<code>PartTime</code>には自分の定数がありますが、<code>rule</code>は<code>Contract</code>の中にあり、Rubyはメソッドが書かれている場所から定数を探します。<code>rule</code>の中を<code>self.class::DAILY_HOURS</code>に変えて、両方のセルをもう一度実行してみましょう。今度はオブジェクト自身のクラスで決まります。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fdef.html' target='_blank'>可視性：private</a>・<a href='https://docs.ruby-lang.org/ja/latest/method/Object/i/to_s.html' target='_blank'>to_s</a></div><div class='task'><strong>課題：</strong><code>Timesheet</code>に<code>total_for(project)</code>を追加しましょう。指定したプロジェクトのエントリをすべて集めて、時間を合計するメソッドです。<code>@entries</code>に<code>select</code>と<code>sum</code>を使います。</div>"
           },
           {
             "t": "x",
@@ -53382,7 +53590,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le <code>self</code> à la fin de <code>add</code> permet d'enchaîner les appels : <code>sheet.add(a).add(b)</code>.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Visibilité : private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Exercice :</strong> Ajoutez à <code>Timesheet</code> une méthode <code>total_for(project)</code> : le total des heures de toutes les saisies de ce projet. Utilisez <code>select</code> et <code>sum</code> sur <code>@entries</code>.</div>"
+            "html": "<p>Le <code>self</code> à la fin de <code>add</code> permet d'enchaîner les appels : <code>sheet.add(a).add(b)</code>.</p><p>Les sous-classes héritent aussi des constantes. <code>Internship</code> est vide : qu'attendez-vous de la dernière ligne ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Contract\n  DAILY_HOURS = 8\n\n  def rule\n    \"#{DAILY_HOURS} hours a day\"\n  end\nend\n\nclass Internship < Contract\nend\n\nInternship::DAILY_HOURS"
+          },
+          {
+            "t": "h",
+            "html": "<p>8, venu de la classe parente. Le temps partiel reçoit sa propre constante. Que dira <code>rule</code> maintenant ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class PartTime < Contract\n  DAILY_HOURS = 4\nend\n\np PartTime::DAILY_HOURS\nPartTime.new.rule"
+          },
+          {
+            "t": "h",
+            "html": "<p>Toujours 8 heures : <code>PartTime</code> a bien sa propre constante, mais <code>rule</code> se trouve dans <code>Contract</code>, et Ruby cherche une constante là où la méthode est écrite. Mettez <code>self.class::DAILY_HOURS</code> dans <code>rule</code> et réexécutez les deux cellules : c'est maintenant la classe de l'objet qui décide.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Visibilité : private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Exercice :</strong> Ajoutez à <code>Timesheet</code> une méthode <code>total_for(project)</code> : le total des heures de toutes les saisies de ce projet. Utilisez <code>select</code> et <code>sum</code> sur <code>@entries</code>.</div>"
           },
           {
             "t": "x",
@@ -53418,7 +53642,23 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il <code>self</code> alla fine di <code>add</code> permette di concatenare: <code>sheet.add(a).add(b)</code>.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Visibilità: private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Esercizio:</strong> Estendi <code>Timesheet</code> con <code>total_for(project)</code>: il totale delle ore di tutte le voci di quel progetto. Usa <code>select</code> e <code>sum</code> su <code>@entries</code>.</div>"
+            "html": "<p>Il <code>self</code> alla fine di <code>add</code> permette di concatenare: <code>sheet.add(a).add(b)</code>.</p><p>Le sottoclassi ereditano anche le costanti. <code>Internship</code> è vuota: che cosa ti aspetti dall'ultima riga?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class Contract\n  DAILY_HOURS = 8\n\n  def rule\n    \"#{DAILY_HOURS} hours a day\"\n  end\nend\n\nclass Internship < Contract\nend\n\nInternship::DAILY_HOURS"
+          },
+          {
+            "t": "h",
+            "html": "<p>8, dalla classe genitore. Il part-time riceve una costante tutta sua. Che cosa dirà adesso <code>rule</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "class PartTime < Contract\n  DAILY_HOURS = 4\nend\n\np PartTime::DAILY_HOURS\nPartTime.new.rule"
+          },
+          {
+            "t": "h",
+            "html": "<p>Ancora 8 ore: <code>PartTime</code> ha la sua costante, ma <code>rule</code> si trova in <code>Contract</code>, e Ruby cerca una costante là dove è scritto il metodo. Scrivi <code>self.class::DAILY_HOURS</code> in <code>rule</code> ed esegui di nuovo le due celle: ora decide la classe dell'oggetto.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/modules_and_classes_rdoc.html#label-Visibility' target='_blank'>Visibilità: private</a> · <a href='https://docs.ruby-lang.org/en/4.0/Object.html#method-i-to_s' target='_blank'>to_s</a></div><div class='task'><strong>Esercizio:</strong> Estendi <code>Timesheet</code> con <code>total_for(project)</code>: il totale delle ore di tutte le voci di quel progetto. Usa <code>select</code> e <code>sum</code> su <code>@entries</code>.</div>"
           },
           {
             "t": "x",
@@ -53758,7 +53998,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Willst du eine echte Kopie, sag es: <code>dup</code> baut ein neues Objekt mit demselben Inhalt. Danach sind die beiden unabhängig voneinander:</p>"
+            "html": "<p>Auch Strings können geteilt sein. Welche der beiden Änderungen an <code>etikett</code> siehst du wohl auch in <code>notiz</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "notiz = \"Stand-up\"\netikett = notiz\netikett << \" um 9\"\netikett += \", Raum 2\"\np etikett\nnotiz"
+          },
+          {
+            "t": "h",
+            "html": "<p>Nur die erste: <code>&lt;&lt;</code> verändert den einen String, auf den beide Namen zeigen. <code>+=</code> baut einen neuen String und hängt den Namen <code>etikett</code> daran.</p><p>Willst du eine echte Kopie, sag es: <code>dup</code> baut ein neues Objekt mit demselben Inhalt. Danach sind die beiden unabhängig voneinander:</p>"
           },
           {
             "t": "c",
@@ -53790,7 +54038,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Der sicherste Schutz gegen ungewollte Änderungen: Objekte <strong>einfrieren</strong>. <code>freeze</code> macht ein Objekt unveränderlich. Wer es trotzdem versucht, bekommt einen <code>FrozenError</code> – sofort und genau dort, wo es passiert, statt irgendwann später als rätselhaft falsche Daten:</p>"
+            "html": "<p>Der sicherste Schutz gegen ungewollte Änderungen: Objekte <strong>einfrieren</strong>. <code>freeze</code> macht ein Objekt unveränderlich. Wer es trotzdem versucht, bekommt einen <code>FrozenError</code> – sofort und genau dort, wo es passiert:</p>"
           },
           {
             "t": "c",
@@ -53835,7 +54083,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>If you want a real copy, say so: <code>dup</code> builds a new object with the same content. Afterwards the two are independent of each other:</p>"
+            "html": "<p>Strings can be shared too. Which of the two changes to <code>label</code> will <code>note</code> show?</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"Stand-up\"\nlabel = note\nlabel << \" at 9\"\nlabel += \", room 2\"\np label\nnote"
+          },
+          {
+            "t": "h",
+            "html": "<p>Only the first: <code>&lt;&lt;</code> changes the one string both names point at. <code>+=</code> builds a new string and hangs the name <code>label</code> on it.</p><p>If you want a real copy, say so: <code>dup</code> builds a new object with the same content. Afterwards the two are independent of each other:</p>"
           },
           {
             "t": "c",
@@ -53867,7 +54123,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The safest protection against unwanted changes: <strong>freeze</strong> objects. <code>freeze</code> makes an object unchangeable. Anyone who tries anyway gets a <code>FrozenError</code> – at once and right where it happens, instead of as puzzlingly wrong data at some later point:</p>"
+            "html": "<p>The safest protection against unwanted changes: <strong>freeze</strong> objects. <code>freeze</code> makes an object unchangeable. Anyone who tries anyway gets a <code>FrozenError</code> – at once, right where it happens:</p>"
           },
           {
             "t": "c",
@@ -53912,7 +54168,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>本当のコピーがほしいなら、そう伝えましょう。<code>dup</code>は、同じ中身を持つ新しいオブジェクトを作ります。そのあとは、2つはおたがいに無関係です：</p>"
+            "html": "<p>文字列も共有されることがあります。<code>label</code>への2つの変更のうち、<code>note</code>にも現れるのはどちらだと思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"Stand-up\"\nlabel = note\nlabel << \" at 9\"\nlabel += \", room 2\"\np label\nnote"
+          },
+          {
+            "t": "h",
+            "html": "<p>最初のほうだけです。<code>&lt;&lt;</code>は、2つの名前が指している1つの文字列を変えます。<code>+=</code>は新しい文字列を作り、<code>label</code>という名前をそちらに付けかえます。</p><p>本当のコピーがほしいなら、そう伝えましょう。<code>dup</code>は、同じ中身を持つ新しいオブジェクトを作ります。そのあとは、2つはおたがいに無関係です：</p>"
           },
           {
             "t": "c",
@@ -53944,7 +54208,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>意図しない変更を防ぐいちばん確実な方法は、オブジェクトを<strong>凍結</strong>することです。<code>freeze</code>はオブジェクトを変更できなくします。それでも変えようとすると<code>FrozenError</code>が発生します。あとになってから謎のおかしなデータとして気づくのではなく、その場ですぐにわかるのです：</p>"
+            "html": "<p>意図しない変更を防ぐいちばん確実な方法は、オブジェクトを<strong>凍結</strong>することです。<code>freeze</code>はオブジェクトを変更できなくします。それでも変えようとすると<code>FrozenError</code>が発生します。その場ですぐにわかるのです：</p>"
           },
           {
             "t": "c",
@@ -53989,7 +54253,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Si vous voulez une vraie copie, demandez-la : <code>dup</code> construit un nouvel objet avec le même contenu. Ensuite, les deux sont indépendants l'un de l'autre :</p>"
+            "html": "<p>Les chaînes aussi peuvent être partagées. Laquelle des deux modifications de <code>label</code> verrez-vous aussi dans <code>note</code>, à votre avis ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"Stand-up\"\nlabel = note\nlabel << \" at 9\"\nlabel += \", room 2\"\np label\nnote"
+          },
+          {
+            "t": "h",
+            "html": "<p>Seulement la première : <code>&lt;&lt;</code> modifie l'unique chaîne vers laquelle pointent les deux noms. <code>+=</code> construit une nouvelle chaîne et y accroche le nom <code>label</code>.</p><p>Si vous voulez une vraie copie, demandez-la : <code>dup</code> construit un nouvel objet avec le même contenu. Ensuite, les deux sont indépendants l'un de l'autre :</p>"
           },
           {
             "t": "c",
@@ -54021,7 +54293,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La protection la plus sûre contre les modifications indésirables : <strong>geler</strong> les objets. <code>freeze</code> rend un objet non modifiable. Quiconque essaie quand même obtient une <code>FrozenError</code> – immédiatement et à l'endroit exact où cela se produit, au lieu de données mystérieusement fausses plus tard :</p>"
+            "html": "<p>La protection la plus sûre contre les modifications indésirables : <strong>geler</strong> les objets. <code>freeze</code> rend un objet non modifiable. Quiconque essaie quand même obtient une <code>FrozenError</code> – immédiatement, à l'endroit exact où cela se produit :</p>"
           },
           {
             "t": "c",
@@ -54066,7 +54338,15 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Se vuoi una copia vera, devi dirlo: <code>dup</code> costruisce un nuovo oggetto con lo stesso contenuto. Da quel momento i due sono indipendenti l'uno dall'altro:</p>"
+            "html": "<p>Anche le stringhe possono essere condivise. Quale delle due modifiche a <code>label</code> ti aspetti di vedere anche in <code>note</code>?</p>"
+          },
+          {
+            "t": "c",
+            "code": "note = \"Stand-up\"\nlabel = note\nlabel << \" at 9\"\nlabel += \", room 2\"\np label\nnote"
+          },
+          {
+            "t": "h",
+            "html": "<p>Solo la prima: <code>&lt;&lt;</code> modifica l'unica stringa a cui puntano i due nomi. <code>+=</code> costruisce una nuova stringa e le attacca il nome <code>label</code>.</p><p>Se vuoi una copia vera, devi dirlo: <code>dup</code> costruisce un nuovo oggetto con lo stesso contenuto. Da quel momento i due sono indipendenti l'uno dall'altro:</p>"
           },
           {
             "t": "c",
@@ -54098,7 +54378,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>La protezione più sicura contro le modifiche indesiderate: <strong>congelare</strong> gli oggetti. <code>freeze</code> rende un oggetto immodificabile. Chi ci prova lo stesso riceve un <code>FrozenError</code> – subito e proprio nel punto in cui succede, invece che più tardi sotto forma di dati misteriosamente sbagliati:</p>"
+            "html": "<p>La protezione più sicura contro le modifiche indesiderate: <strong>congelare</strong> gli oggetti. <code>freeze</code> rende un oggetto immodificabile. Chi ci prova lo stesso riceve un <code>FrozenError</code> – subito, proprio nel punto in cui succede:</p>"
           },
           {
             "t": "c",
@@ -55667,7 +55947,32 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Dazu passt der Rest des modernen Rubys: <em>endless methods</em> für Einzeiler (<code>def quadrat(x) = x * x</code>) und die Hash-Kurzform <code>{ projekt:, stunden: }</code>, wenn Variable und Schlüssel gleich heissen.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern Matching</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe <code>dispatch(befehl)</code> mit <code>case/in</code>: <code>[\"add\", projekt, stunden]</code> → <code>\"Eintrag: &lt;projekt&gt; (&lt;stunden&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Bericht\"</code>, <code>[\"export\", format]</code> → <code>\"Export als &lt;format&gt;\"</code>, alles andere (<code>else</code>) → <code>\"Unbekanntes Kommando\"</code>.</div>"
+            "html": "<p>Auch diese Muster können eine Auswahl lassen. Was erwartest du für die drei Wörter?</p>"
+          },
+          {
+            "t": "c",
+            "code": "[\"report\", \"add\", \"list\"].map do |wort|\n  case wort\n  in \"report\" | \"list\" then \"liest\"\n  in \"add\"             then \"schreibt\"\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>|</code> heisst „oder“, wie in einer Regex. Das nächste <code>case</code> bekommt ein Wort, das kein Zweig kennt, und ein <code>else</code> gibt es nicht. Was passiert?</p>"
+          },
+          {
+            "t": "c",
+            "code": "case \"delete\"\nin \"report\" | \"list\" then \"liest\"\nin \"add\"             then \"schreibt\"\nend",
+            "raises": "NoMatchingPatternError"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>NoMatchingPatternError</code>, mit dem Wert, der nicht passte. <code>case/when</code> gäbe hier still <code>nil</code> zurück, <code>case/in</code> meldet sich. Ein <code>else</code> fängt alles auf, was übrig bleibt.</p><p>Ein blosser Name im Muster nimmt, was an der Stelle steht. Und wenn du mit einer Variable vergleichen willst, die du schon hast? Wie viele Kommandos erwartest du?</p>"
+          },
+          {
+            "t": "c",
+            "code": "meins = \"ProjectX\"\nkommandos = [[\"add\", \"Intern\"], [\"add\", \"ProjectX\"]]\nkommandos.select { |eintrag| eintrag in [\"add\", ^meins] }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Eines: <code>^meins</code>, der <em>Pin</em>, vergleicht mit dem Wert von <code>meins</code>. Lösch das <code>^</code> und führ die Zelle noch einmal aus: Jetzt überschreibt jedes Projekt den Wert von <code>meins</code>, und beide Kommandos passen.</p><p>Dazu passt der Rest des modernen Rubys: <em>endless methods</em> für Einzeiler (<code>def quadrat(x) = x * x</code>) und die Hash-Kurzform <code>{ projekt:, stunden: }</code>, wenn Variable und Schlüssel gleich heissen.</p><div class='docs'><strong>Nachschlagen</strong> (englisch): <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern Matching</a></div><div class='task'><strong>Aufgabe:</strong> Schreibe <code>dispatch(befehl)</code> mit <code>case/in</code>: <code>[\"add\", projekt, stunden]</code> → <code>\"Eintrag: &lt;projekt&gt; (&lt;stunden&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Bericht\"</code>, <code>[\"export\", format]</code> → <code>\"Export als &lt;format&gt;\"</code>, alles andere (<code>else</code>) → <code>\"Unbekanntes Kommando\"</code>.</div>"
           },
           {
             "t": "x",
@@ -55711,7 +56016,32 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>The rest of modern Ruby fits right in: <em>endless methods</em> for one-liners (<code>def square(x) = x * x</code>) and the hash shorthand <code>{ project:, hours: }</code> when variable and key share a name.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern matching</a></div><div class='task'><strong>Task:</strong> Write <code>dispatch(command)</code> with <code>case/in</code>: <code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Report\"</code>, <code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>, anything else (<code>else</code>) → <code>\"Unknown command\"</code>.</div>"
+            "html": "<p>Patterns can leave a choice as well. What do you expect for the three words?</p>"
+          },
+          {
+            "t": "c",
+            "code": "[\"report\", \"add\", \"list\"].map do |word|\n  case word\n  in \"report\" | \"list\" then \"reads\"\n  in \"add\"             then \"writes\"\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>|</code> means “or”, as in a regex. The next <code>case</code> gets a word that no branch knows, and there is no <code>else</code>. What happens?</p>"
+          },
+          {
+            "t": "c",
+            "code": "case \"delete\"\nin \"report\" | \"list\" then \"reads\"\nin \"add\"             then \"writes\"\nend",
+            "raises": "NoMatchingPatternError"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>NoMatchingPatternError</code>, with the value that didn’t fit. <code>case/when</code> would quietly give <code>nil</code> here; <code>case/in</code> speaks up. An <code>else</code> catches everything that is left.</p><p>A plain name in a pattern takes whatever stands there. But what if you want to compare with a variable you already have? How many commands do you expect?</p>"
+          },
+          {
+            "t": "c",
+            "code": "mine = \"ProjectX\"\ncommands = [[\"add\", \"Intern\"], [\"add\", \"ProjectX\"]]\ncommands.select { |entry| entry in [\"add\", ^mine] }"
+          },
+          {
+            "t": "h",
+            "html": "<p>One: <code>^mine</code>, the <em>pin</em>, compares with the value of <code>mine</code>. Remove the <code>^</code> and run it again: now each project overwrites the value of <code>mine</code>, and both commands fit.</p><p>The rest of modern Ruby fits right in: <em>endless methods</em> for one-liners (<code>def square(x) = x * x</code>) and the hash shorthand <code>{ project:, hours: }</code> when variable and key share a name.</p><div class='docs'><strong>Look it up:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern matching</a></div><div class='task'><strong>Task:</strong> Write <code>dispatch(command)</code> with <code>case/in</code>: <code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Report\"</code>, <code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>, anything else (<code>else</code>) → <code>\"Unknown command\"</code>.</div>"
           },
           {
             "t": "x",
@@ -55755,7 +56085,32 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>モダンなRubyのほかの機能も、これとよくなじみます。1行で書ける<em>エンドレスメソッド</em>（<code>def square(x) = x * x</code>）、そして変数とキーが同じ名前のときのハッシュの省略記法<code>{ project:, hours: }</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fpattern_matching.html' target='_blank'>パターンマッチ</a></div><div class='task'><strong>課題：</strong><code>case/in</code>を使って、次のように値を返す<code>dispatch(command)</code>を書きましょう：<code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>、<code>[\"report\"]</code> → <code>\"Report\"</code>、<code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>、それ以外（<code>else</code>）→ <code>\"Unknown command\"</code>。</div>"
+            "html": "<p>こちらのパターンにも選択肢を入れられます。3つの単語はそれぞれどうなると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "[\"report\", \"add\", \"list\"].map do |word|\n  case word\n  in \"report\" | \"list\" then \"reads\"\n  in \"add\"             then \"writes\"\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>|</code>は、正規表現と同じく「または」という意味です。次の<code>case</code>には、どの枝にも当てはまらない単語を渡します。<code>else</code>もありません。どうなるでしょうか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "case \"delete\"\nin \"report\" | \"list\" then \"reads\"\nin \"add\"             then \"writes\"\nend",
+            "raises": "NoMatchingPatternError"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>NoMatchingPatternError</code>が発生し、当てはまらなかった値も表示されます。<code>case/when</code>なら黙って<code>nil</code>を返すところですが、<code>case/in</code>は知らせてくれます。残りをすべて受け止めるには<code>else</code>を書きます。</p><p>パターンにただの名前を書くと、その位置の値が何でも入ります。では、すでにある変数と比べたいときは？コマンドはいくつ残ると思いますか？</p>"
+          },
+          {
+            "t": "c",
+            "code": "mine = \"ProjectX\"\ncommands = [[\"add\", \"Intern\"], [\"add\", \"ProjectX\"]]\ncommands.select { |entry| entry in [\"add\", ^mine] }"
+          },
+          {
+            "t": "h",
+            "html": "<p>1つです。<code>^mine</code>（<em>ピン</em>）は<code>mine</code>の値と比べます。<code>^</code>を消して、もう一度実行してみましょう。今度は<code>mine</code>の値がプロジェクトごとに上書きされ、コマンドは両方とも当てはまります。</p><p>モダンなRubyのほかの機能も、これとよくなじみます。1行で書ける<em>エンドレスメソッド</em>（<code>def square(x) = x * x</code>）、そして変数とキーが同じ名前のときのハッシュの省略記法<code>{ project:, hours: }</code>です。</p><div class='docs'><strong>調べてみよう：</strong><a href='https://docs.ruby-lang.org/ja/latest/doc/spec=2fpattern_matching.html' target='_blank'>パターンマッチ</a></div><div class='task'><strong>課題：</strong><code>case/in</code>を使って、次のように値を返す<code>dispatch(command)</code>を書きましょう：<code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>、<code>[\"report\"]</code> → <code>\"Report\"</code>、<code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>、それ以外（<code>else</code>）→ <code>\"Unknown command\"</code>。</div>"
           },
           {
             "t": "x",
@@ -55799,7 +56154,32 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Le reste du Ruby moderne s'intègre parfaitement : les <em>endless methods</em> (méthodes sans le mot-clé end) pour les one-liners (<code>def square(x) = x * x</code>) et le raccourci de hash <code>{ project:, hours: }</code> quand la variable et la clé portent le même nom.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern matching</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>dispatch(command)</code> avec <code>case/in</code> : <code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Report\"</code>, <code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>, tout le reste (<code>else</code>) → <code>\"Unknown command\"</code>.</div>"
+            "html": "<p>Ces motifs aussi peuvent laisser un choix. Qu'attendez-vous pour les trois mots ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "[\"report\", \"add\", \"list\"].map do |word|\n  case word\n  in \"report\" | \"list\" then \"reads\"\n  in \"add\"             then \"writes\"\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>|</code> signifie « ou », comme dans une regex. Le <code>case</code> suivant reçoit un mot qu'aucune branche ne connaît, et il n'y a pas de <code>else</code>. Que se passe-t-il ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "case \"delete\"\nin \"report\" | \"list\" then \"reads\"\nin \"add\"             then \"writes\"\nend",
+            "raises": "NoMatchingPatternError"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>NoMatchingPatternError</code>, avec la valeur qui ne convenait pas. <code>case/when</code> donnerait ici <code>nil</code> sans rien dire ; <code>case/in</code> le signale. Un <code>else</code> récupère tout ce qui reste.</p><p>Un simple nom dans un motif prend ce qui se trouve à cet endroit. Et si vous voulez comparer avec une variable que vous avez déjà ? Combien de commandes attendez-vous ?</p>"
+          },
+          {
+            "t": "c",
+            "code": "mine = \"ProjectX\"\ncommands = [[\"add\", \"Intern\"], [\"add\", \"ProjectX\"]]\ncommands.select { |entry| entry in [\"add\", ^mine] }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Une seule : <code>^mine</code>, le <em>pin</em>, compare avec la valeur de <code>mine</code>. Enlevez le <code>^</code> et réexécutez la cellule : chaque projet écrase maintenant la valeur de <code>mine</code>, et les deux commandes conviennent.</p><p>Le reste du Ruby moderne s'intègre parfaitement : les <em>endless methods</em> (méthodes sans le mot-clé end) pour les one-liners (<code>def square(x) = x * x</code>) et le raccourci de hash <code>{ project:, hours: }</code> quand la variable et la clé portent le même nom.</p><div class='docs'><strong>Pour aller plus loin :</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern matching</a></div><div class='task'><strong>Exercice :</strong> Écrivez <code>dispatch(command)</code> avec <code>case/in</code> : <code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Report\"</code>, <code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>, tout le reste (<code>else</code>) → <code>\"Unknown command\"</code>.</div>"
           },
           {
             "t": "x",
@@ -55843,7 +56223,32 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Il resto del Ruby moderno si inserisce alla perfezione: gli <em>endless method</em> per le funzioni di una riga (<code>def square(x) = x * x</code>) e la forma abbreviata degli hash <code>{ project:, hours: }</code> quando variabile e chiave hanno lo stesso nome.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern matching</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>dispatch(command)</code> con <code>case/in</code>: <code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Report\"</code>, <code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>, tutto il resto (<code>else</code>) → <code>\"Unknown command\"</code>.</div>"
+            "html": "<p>Anche questi schemi possono lasciare una scelta. Che cosa ti aspetti per le tre parole?</p>"
+          },
+          {
+            "t": "c",
+            "code": "[\"report\", \"add\", \"list\"].map do |word|\n  case word\n  in \"report\" | \"list\" then \"reads\"\n  in \"add\"             then \"writes\"\n  end\nend"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>|</code> significa “oppure”, come in una regex. Il prossimo <code>case</code> riceve una parola che nessun ramo conosce, e non c'è un <code>else</code>. Che cosa succede?</p>"
+          },
+          {
+            "t": "c",
+            "code": "case \"delete\"\nin \"report\" | \"list\" then \"reads\"\nin \"add\"             then \"writes\"\nend",
+            "raises": "NoMatchingPatternError"
+          },
+          {
+            "t": "h",
+            "html": "<p><code>NoMatchingPatternError</code>, con il valore che non andava bene. Qui <code>case/when</code> darebbe <code>nil</code> in silenzio; <code>case/in</code> lo segnala. Un <code>else</code> raccoglie tutto quello che resta.</p><p>Un semplice nome in uno schema prende quello che trova in quel punto. E se vuoi confrontare con una variabile che hai già? Quanti comandi ti aspetti?</p>"
+          },
+          {
+            "t": "c",
+            "code": "mine = \"ProjectX\"\ncommands = [[\"add\", \"Intern\"], [\"add\", \"ProjectX\"]]\ncommands.select { |entry| entry in [\"add\", ^mine] }"
+          },
+          {
+            "t": "h",
+            "html": "<p>Uno: <code>^mine</code>, il <em>pin</em>, confronta con il valore di <code>mine</code>. Togli il <code>^</code> ed esegui di nuovo la cella: ora ogni progetto sovrascrive il valore di <code>mine</code>, e vanno bene tutti e due i comandi.</p><p>Il resto del Ruby moderno si inserisce alla perfezione: gli <em>endless method</em> per le funzioni di una riga (<code>def square(x) = x * x</code>) e la forma abbreviata degli hash <code>{ project:, hours: }</code> quando variabile e chiave hanno lo stesso nome.</p><div class='docs'><strong>Approfondimenti:</strong> <a href='https://docs.ruby-lang.org/en/4.0/syntax/pattern_matching_rdoc.html' target='_blank'>Pattern matching</a></div><div class='task'><strong>Esercizio:</strong> Scrivi <code>dispatch(command)</code> con <code>case/in</code>: <code>[\"add\", project, hours]</code> → <code>\"Entry: &lt;project&gt; (&lt;hours&gt;h)\"</code>, <code>[\"report\"]</code> → <code>\"Report\"</code>, <code>[\"export\", format]</code> → <code>\"Export as &lt;format&gt;\"</code>, tutto il resto (<code>else</code>) → <code>\"Unknown command\"</code>.</div>"
           },
           {
             "t": "x",
@@ -62185,6 +62590,15 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "per contare: le chiavi mancanti danno <code>0</code>"
         },
         {
+          "c": "h.merge(other)",
+          "l": "hashes",
+          "de": "zwei Hashes vereinen – bei gleichem Schlüssel gewinnt <code>other</code>",
+          "en": "join two hashes – where both have a key, <code>other</code> wins",
+          "ja": "2つのハッシュをまとめる。同じキーがあれば<code>other</code>の値になる",
+          "fr": "réunir deux hashes – pour une clé commune, <code>other</code> l'emporte",
+          "it": "unire due hash – se una chiave è in tutti e due, vince <code>other</code>"
+        },
+        {
           "c": "h.select { |k, v| v > 1 }",
           "l": "iteratoren",
           "de": "Paare auswählen → wieder ein Hash",
@@ -62254,14 +62668,6 @@ window.LESSONS_JSON = JSON.stringify({
           "ja": "入れ子を読む（途中が<code>nil</code>でもエラーにならない）",
           "fr": "lire des valeurs imbriquées, sans erreur sur <code>nil</code>",
           "it": "leggere valori annidati, senza errore su <code>nil</code>"
-        },
-        {
-          "c": "h.merge(other)",
-          "de": "zwei Hashes zusammenführen",
-          "en": "merge two hashes",
-          "ja": "2つのハッシュを合わせる",
-          "fr": "fusionner deux hashes",
-          "it": "unire due hash"
         }
       ]
     },
@@ -62899,6 +63305,15 @@ window.LESSONS_JSON = JSON.stringify({
           "it": "lo stesso oggetto? / lo stesso contenuto?"
         },
         {
+          "c": "s << \"!\"   s += \"!\"",
+          "l": "tl-objects",
+          "de": "den String selbst verändern / einen neuen bauen",
+          "en": "change the string itself / build a new one",
+          "ja": "文字列そのものを変える／新しい文字列を作る",
+          "fr": "modifier la chaîne elle-même / en construire une nouvelle",
+          "it": "modificare la stringa stessa / costruirne una nuova"
+        },
+        {
           "c": "a.freeze   a.frozen?",
           "l": "tl-objects",
           "de": "unveränderlich machen / ist es eingefroren?",
@@ -63284,6 +63699,15 @@ window.LESSONS_JSON = JSON.stringify({
           "ja": "パターンで置き換え",
           "fr": "remplacer selon un motif",
           "it": "sostituire in base a un pattern"
+        },
+        {
+          "c": "(a|b)   \\b   \\A  \\z",
+          "l": "tl-parsing",
+          "de": "a oder b, Wortgrenze, Anfang und Ende des ganzen Textes",
+          "en": "a or b, word boundary, start and end of the whole text",
+          "ja": "aまたはb、単語の境界、テキスト全体の先頭と末尾",
+          "fr": "a ou b, limite de mot, début et fin du texte entier",
+          "it": "a oppure b, confine di parola, inizio e fine di tutto il testo"
         }
       ]
     },
@@ -63362,7 +63786,26 @@ window.LESSONS_JSON = JSON.stringify({
           "en": "either of the two",
           "ja": "どちらか一方",
           "fr": "l'un ou l'autre",
-          "it": "l'uno o l'altro"
+          "it": "l'uno o l'altro",
+          "l": "tl-pattern"
+        },
+        {
+          "c": "in [\"add\", ^name]",
+          "l": "tl-pattern",
+          "de": "mit dem Wert einer Variable vergleichen, die es schon gibt",
+          "en": "compare with the value of a variable you already have",
+          "ja": "すでにある変数の値と比べる",
+          "fr": "comparer avec la valeur d'une variable existante",
+          "it": "confrontare con il valore di una variabile che esiste già"
+        },
+        {
+          "c": "NoMatchingPatternError",
+          "l": "tl-pattern",
+          "de": "kein Muster passt, und es gibt kein <code>else</code>",
+          "en": "no pattern fits, and there is no <code>else</code>",
+          "ja": "どのパターンにも当てはまらず、<code>else</code>もない",
+          "fr": "aucun motif ne convient, et il n'y a pas de <code>else</code>",
+          "it": "nessuno schema va bene, e non c'è un <code>else</code>"
         }
       ]
     },
