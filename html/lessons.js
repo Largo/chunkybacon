@@ -46788,7 +46788,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwischen <code>schritte = 0</code> und <code>schritte</code> fehlt eine Schleife, die läuft, solange <code>n</code> nicht 1 ist. In jeder Runde wird <code>n</code> nach der Regel aus dem Kommentar neu berechnet und ein Schritt gezählt."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source + \"\\nputs collatz(6)\").output.split.last == \"8\"",
             "hint": "Eine Schleife: <code>while n != 1</code> … <code>end</code>. Darin <code>n = n.even? ? n / 2 : 3 * n + 1</code> und <code>schritte += 1</code>.",
             "solution": "def collatz(n)\n  schritte = 0\n  while n != 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    schritte += 1\n  end\n  schritte\nend\n\nputs collatz(27)",
             "feedback": [
@@ -46870,7 +46870,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Between <code>steps = 0</code> and <code>steps</code> a loop is missing that runs as long as <code>n</code> is not 1. Each round recomputes <code>n</code> by the rule in the comment and counts one step."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source + \"\\nputs collatz(6)\").output.split.last == \"8\"",
             "hint": "A loop: <code>while n != 1</code> … <code>end</code>. Inside it <code>n = n.even? ? n / 2 : 3 * n + 1</code> and <code>steps += 1</code>.",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [
@@ -46952,7 +46952,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>steps = 0</code>と<code>steps</code>の間に、<code>n</code>が1でない間まわるループが足りないよ。1周ごとにコメントのルールで<code>n</code>を計算しなおして、ステップを1つ数えるんだ。"
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source + \"\\nputs collatz(6)\").output.split.last == \"8\"",
             "hint": "ループを使おう。<code>while n != 1</code> … <code>end</code>の中で、<code>n = n.even? ? n / 2 : 3 * n + 1</code>と<code>steps += 1</code>。",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [
@@ -47034,7 +47034,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entre <code>steps = 0</code> et <code>steps</code>, il manque une boucle qui tourne tant que <code>n</code> ne vaut pas 1. Chaque tour recalcule <code>n</code> selon la règle du commentaire et compte une étape."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source + \"\\nputs collatz(6)\").output.split.last == \"8\"",
             "hint": "Une boucle : <code>while n != 1</code> … <code>end</code>. À l'intérieur, <code>n = n.even? ? n / 2 : 3 * n + 1</code> et <code>steps += 1</code>.",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [
@@ -47116,7 +47116,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tra <code>steps = 0</code> e <code>steps</code> manca un ciclo che giri finché <code>n</code> non è 1. Ogni giro ricalcola <code>n</code> secondo la regola del commento e conta un passo."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source + \"\\nputs collatz(6)\").output.split.last == \"8\"",
             "hint": "Un ciclo: <code>while n != 1</code> … <code>end</code>. Al suo interno <code>n = n.even? ? n / 2 : 3 * n + 1</code> e <code>steps += 1</code>.",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [

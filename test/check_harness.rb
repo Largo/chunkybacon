@@ -3494,7 +3494,17 @@ puts collatz(27))
   steps
 end
 
-puts collatz(27))
+puts collatz(27)),
+      %(def collatz(n)
+  steps = 0
+  until n == 1
+    n = n.even? ? n / 2 : 3 * n + 1
+    steps += 1
+  end
+  steps
+end
+
+puts collatz(20 + 7))
     ]
   },
   "qr-rechnung" => {
