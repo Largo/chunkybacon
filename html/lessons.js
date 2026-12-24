@@ -64117,7 +64117,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 4 && aufrufe_zaehlen(\"1 + 2 * 3\") == 2 && aufrufe_zaehlen(\"a.b.c\") == 3",
             "hint": "<code>def visit_call_node(node)</code>, darin <code>@aufrufe += 1</code> und <code>super</code> (es besucht Empfänger, Argumente und Block). Ohne <code>super</code> bekommst du 1: <code>puts</code> – der Rest steckt darin.",
-            "solution": "require \"prism\"\n\nclass AufrufZaehler < Prism::Visitor\n  attr_reader :aufrufe\n\n  def initialize\n    @aufrufe = 0\n  end\n\n  def visit_call_node(node)\n    @aufrufe += 1\n    super\n  end\nend\n\ndef aufrufe_zaehlen(code)\n  zaehler = AufrufZaehler.new\n  Prism.parse(code).value.accept(zaehler)\n  zaehler.aufrufe\nend\n\naufrufe_zaehlen(\"puts [1, 2].map { |x| x * 2 }.sum\")"
+            "solution": "require \"prism\"\n\nclass AufrufZaehler < Prism::Visitor\n  attr_reader :aufrufe\n\n  def initialize\n    @aufrufe = 0\n  end\n\n  def visit_call_node(node)\n    @aufrufe += 1\n    super\n  end\nend\n\ndef aufrufe_zaehlen(code)\n  zaehler = AufrufZaehler.new\n  Prism.parse(code).value.accept(zaehler)\n  zaehler.aufrufe\nend\n\naufrufe_zaehlen(\"puts [1, 2].map { |x| x * 2 }.sum\")",
+            "feedback": [
+              {
+                "if": "aufrufe_zaehlen(\"a.b.c\") == 0",
+                "say": "Kein Aufruf wird gezählt, <code>@aufrufe</code> bleibt 0. Prism sucht eine Methode, die genau <code>visit_call_node</code> heisst, in der Klasse <code>AufrufZaehler</code>. Darin steigt <code>@aufrufe</code> um eins."
+              },
+              {
+                "if": "aufrufe_zaehlen(\"a.b.c\") == 1 && code.gsub(/#(?!\\{).*/, \"\").sub(/def initialize.*?end/m, \"\").match?(/@aufrufe\\s*=\\s*\\+?\\s*1\\b/)",
+                "say": "Der Zähler kommt nie über 1 hinaus: Die Zeile setzt <code>@aufrufe</code> bei jedem Knoten wieder auf 1. <code>+=</code>, mit dem Plus davor, zählt zum bisherigen Wert dazu."
+              },
+              {
+                "if": "aufrufe_zaehlen(\"a.b.c\") == 1",
+                "say": "Nur der äusserste Aufruf wird gezählt: <code>a.b.c</code> ergibt 1 statt 3. Die anderen Aufrufe stecken darin, und deine Methode beendet den Weg dort. <code>super</code> schickt den Visitor weiter in den Knoten hinein."
+              },
+              {
+                "if": "result != 4 && aufrufe_zaehlen(\"1 + 2 * 3\") == 2 && aufrufe_zaehlen(\"a.b.c\") == 3",
+                "say": "Dein Zähler zählt richtig. Die Zelle soll mit der 4 als Wert enden: Lass den Aufruf von <code>aufrufe_zaehlen</code> aus der Aufgabe als letzte Zeile stehen, ohne <code>puts</code>, denn das gibt <code>nil</code> zurück."
+              }
+            ]
           },
           {
             "t": "h",
@@ -64173,7 +64191,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
             "hint": "<code>def visit_call_node(node)</code>, inside it <code>@calls += 1</code> and <code>super</code> (it visits the receiver, the arguments and the block). Without <code>super</code> you get 1: <code>puts</code> – the rest sits inside it.",
-            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")"
+            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")",
+            "feedback": [
+              {
+                "if": "count_calls(\"a.b.c\") == 0",
+                "say": "No call is counted, <code>@calls</code> stays 0. Prism looks for a method named exactly <code>visit_call_node</code>, inside the class <code>CallCounter</code>. In it, <code>@calls</code> goes up by one."
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1 && code.gsub(/#(?!\\{).*/, \"\").sub(/def initialize.*?end/m, \"\").match?(/@calls\\s*=\\s*\\+?\\s*1\\b/)",
+                "say": "The count never gets past 1: the line sets <code>@calls</code> to 1 again at every node. <code>+=</code>, with the plus in front, adds to what is already there."
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1",
+                "say": "Only the outermost call is counted: <code>a.b.c</code> gives 1 instead of 3. The other calls sit inside it, and your method ends the walk there. <code>super</code> sends the visitor on into the node."
+              },
+              {
+                "if": "result != 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
+                "say": "Your counter counts correctly. The cell should end with the 4 as its value: keep the call of <code>count_calls</code> from the task as the last line, without <code>puts</code>, which gives back <code>nil</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -64229,7 +64265,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
             "hint": "<code>def visit_call_node(node)</code>、その中で<code>@calls += 1</code>と<code>super</code>だよ（superがレシーバ、引数、ブロックをたどってくれる）。<code>super</code>がないと1になっちゃう：<code>puts</code>だけ。残りはその中にあるからね。",
-            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")"
+            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")",
+            "feedback": [
+              {
+                "if": "count_calls(\"a.b.c\") == 0",
+                "say": "呼び出しが1つも数えられていなくて、<code>@calls</code>が0のままだよ。Prismが探すのは、名前がぴったり<code>visit_call_node</code>のメソッドなんだ。場所は<code>CallCounter</code>クラスの中。そこで<code>@calls</code>を1増やそう。"
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1 && code.gsub(/#(?!\\{).*/, \"\").sub(/def initialize.*?end/m, \"\").match?(/@calls\\s*=\\s*\\+?\\s*1\\b/)",
+                "say": "数が1より先に進まないね。その行は、ノードのたびに<code>@calls</code>をまた1にしているんだ。プラスが前に来る<code>+=</code>なら、今ある値に足してくれるよ。"
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1",
+                "say": "いちばん外側の呼び出しだけが数えられているよ。<code>a.b.c</code>が3ではなく1になるんだ。残りの呼び出しはその中にあって、きみのメソッドはそこでたどるのを止めている。<code>super</code>を呼ぶと、ノードの中へ進んでくれるよ。"
+              },
+              {
+                "if": "result != 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
+                "say": "カウンターは正しく数えているよ。セルの値が4になるように終わろう。課題にある<code>count_calls</code>の呼び出しを最後の行に残してね。<code>puts</code>は<code>nil</code>を返すから、付けないでおこう。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -64285,7 +64339,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
             "hint": "<code>def visit_call_node(node)</code>, à l'intérieur <code>@calls += 1</code> et <code>super</code> (il visite le receveur, les arguments et le bloc). Sans <code>super</code>, vous obtenez 1 : <code>puts</code> – le reste se trouve à l'intérieur.",
-            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")"
+            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")",
+            "feedback": [
+              {
+                "if": "count_calls(\"a.b.c\") == 0",
+                "say": "Aucun appel n'est compté, <code>@calls</code> reste à 0. Prism cherche une méthode qui s'appelle exactement <code>visit_call_node</code>, dans la classe <code>CallCounter</code>. C'est là que <code>@calls</code> augmente de un."
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1 && code.gsub(/#(?!\\{).*/, \"\").sub(/def initialize.*?end/m, \"\").match?(/@calls\\s*=\\s*\\+?\\s*1\\b/)",
+                "say": "Le compte ne dépasse jamais 1 : la ligne remet <code>@calls</code> à 1 à chaque nœud. <code>+=</code>, avec le plus devant, ajoute à la valeur déjà présente."
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1",
+                "say": "Seul l'appel le plus extérieur est compté : <code>a.b.c</code> donne 1 au lieu de 3. Les autres appels se trouvent à l'intérieur, et votre méthode arrête le parcours à cet endroit. <code>super</code> envoie le visiteur plus loin, dans le nœud."
+              },
+              {
+                "if": "result != 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
+                "say": "Votre compteur compte juste. La cellule doit se terminer avec 4 comme valeur : gardez l'appel de <code>count_calls</code> de l'exercice en dernière ligne, sans <code>puts</code>, qui renvoie <code>nil</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -64341,7 +64413,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
             "hint": "<code>def visit_call_node(node)</code>, al suo interno <code>@calls += 1</code> e <code>super</code> (visita il ricevente, gli argomenti e il blocco). Senza <code>super</code> ottieni 1: <code>puts</code> – il resto sta dentro di lei.",
-            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")"
+            "solution": "require \"prism\"\n\nclass CallCounter < Prism::Visitor\n  attr_reader :calls\n\n  def initialize\n    @calls = 0\n  end\n\n  def visit_call_node(node)\n    @calls += 1\n    super\n  end\nend\n\ndef count_calls(code)\n  counter = CallCounter.new\n  Prism.parse(code).value.accept(counter)\n  counter.calls\nend\n\ncount_calls(\"puts [1, 2].map { |x| x * 2 }.sum\")",
+            "feedback": [
+              {
+                "if": "count_calls(\"a.b.c\") == 0",
+                "say": "Nessuna chiamata viene contata, <code>@calls</code> resta 0. Prism cerca un metodo che si chiama esattamente <code>visit_call_node</code>, dentro la classe <code>CallCounter</code>. Lì <code>@calls</code> aumenta di uno."
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1 && code.gsub(/#(?!\\{).*/, \"\").sub(/def initialize.*?end/m, \"\").match?(/@calls\\s*=\\s*\\+?\\s*1\\b/)",
+                "say": "Il conteggio non va mai oltre 1: la riga rimette <code>@calls</code> a 1 a ogni nodo. <code>+=</code>, con il più davanti, aggiunge al valore che c'è già."
+              },
+              {
+                "if": "count_calls(\"a.b.c\") == 1",
+                "say": "Viene contata solo la chiamata più esterna: <code>a.b.c</code> dà 1 invece di 3. Le altre chiamate stanno al suo interno, e il tuo metodo ferma lì il percorso. <code>super</code> manda il visitor avanti, dentro il nodo."
+              },
+              {
+                "if": "result != 4 && count_calls(\"1 + 2 * 3\") == 2 && count_calls(\"a.b.c\") == 3",
+                "say": "Il tuo contatore conta bene. La cella deve finire con il 4 come valore: tieni la chiamata di <code>count_calls</code> dell'esercizio come ultima riga, senza <code>puts</code>, che restituisce <code>nil</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -64399,7 +64489,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == %i[putobject_INT2FIX_1_ putobject opt_plus dup setlocal_WC_0 leave] && instruktionen(\"nil\") == %i[putnil leave]",
             "hint": "<code>rumpf.select { |teil| teil.is_a?(Array) }.map(&:first)</code> – oder kürzer <code>rumpf.grep(Array)</code>: <code>grep</code> vergleicht mit <code>===</code>, und <code>Array === x</code> fragt, ob x ein Array ist.",
-            "solution": "def instruktionen(code)\n  rumpf = RubyVM::InstructionSequence.compile(code).to_a.last\n  rumpf.select { |teil| teil.is_a?(Array) }.map(&:first)\nend\n\ninstruktionen(\"a = 1 + 2\")"
+            "solution": "def instruktionen(code)\n  rumpf = RubyVM::InstructionSequence.compile(code).to_a.last\n  rumpf.select { |teil| teil.is_a?(Array) }.map(&:first)\nend\n\ninstruktionen(\"a = 1 + 2\")",
+            "feedback": [
+              {
+                "if": "instruktionen(\"nil\").grep(Array).any? && instruktionen(\"nil\").grep(Integer).any?",
+                "say": "Die Methode gibt noch den ganzen Rumpf zurück: Zeilennummern, Ereignisse und Instruktionen zusammen. <code>select</code> und <code>map</code> lassen <code>rumpf</code>, wie er ist, und geben ein neues Array zurück. Dieses neue Array muss die letzte Zeile der Methode sein, an Stelle von <code>rumpf</code>."
+              },
+              {
+                "if": "instruktionen(\"nil\").include?(nil)",
+                "say": "Zwischen den Namen stehen <code>nil</code>. <code>map</code> gibt für jeden Teil ein Ergebnis zurück, also hinterlässt jede Zeilennummer und jedes Ereignis ein <code>nil</code>. Behalte zuerst nur die Arrays, mit <code>select</code>, und nimm dann <code>map</code>."
+              },
+              {
+                "if": "instruktionen(\"nil\") == [[:putnil], [:leave]]",
+                "say": "Du hast die richtigen Teile behalten, aber jeder ist noch die ganze Instruktion: der Name mit seinen Operanden. Der Name ist das erste Element jedes Arrays; <code>map</code> sammelt, was du aus jedem nimmst, <code>each</code> gibt die Liste unverändert zurück."
+              },
+              {
+                "if": "[[:putnil], :putnil].include?(instruktionen(\"nil\"))",
+                "say": "Es kommt nur die erste Instruktion zurück. <code>first</code> auf der ganzen Liste nimmt einen einzigen Teil heraus. Die Aufgabe möchte das erste Element <em>jeder</em> Instruktion: Das ist etwas für <code>map</code>."
+              },
+              {
+                "if": "instruktionen(\"a = 1 + 2\").last == :leave && instruktionen(\"nil\") == %i[putnil leave]",
+                "say": "Deine Methode liefert die richtigen Namen. Auch die Zelle soll damit enden: Lass <code>instruktionen(\"a = 1 + 2\")</code> als letzte Zeile stehen, ohne <code>puts</code>, denn das gibt <code>nil</code> zurück."
+              }
+            ]
           }
         ]
       },
@@ -64451,7 +64563,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == %i[putobject_INT2FIX_1_ putobject opt_plus dup setlocal_WC_0 leave] && insn_names(\"nil\") == %i[putnil leave]",
             "hint": "<code>body.select { |item| item.is_a?(Array) }.map(&:first)</code> – or shorter, <code>body.grep(Array)</code>: <code>grep</code> compares with <code>===</code>, and <code>Array === x</code> asks whether x is an Array.",
-            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")"
+            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")",
+            "feedback": [
+              {
+                "if": "insn_names(\"nil\").grep(Array).any? && insn_names(\"nil\").grep(Integer).any?",
+                "say": "The method still gives back the whole body: line numbers, events and instructions together. <code>select</code> and <code>map</code> leave <code>body</code> as it is and return a new Array. That new Array must be the method's last line, in place of <code>body</code>."
+              },
+              {
+                "if": "insn_names(\"nil\").include?(nil)",
+                "say": "There are <code>nil</code>s among the names. <code>map</code> gives back one result for every item, so each line number and each event leaves a <code>nil</code>. Keep only the Arrays first, with <code>select</code>, then use <code>map</code>."
+              },
+              {
+                "if": "insn_names(\"nil\") == [[:putnil], [:leave]]",
+                "say": "You kept the right items, but each one is still the whole instruction: the name with its operands. The name is the first element of each Array; <code>map</code> collects what you take from each one, while <code>each</code> gives back the list unchanged."
+              },
+              {
+                "if": "[[:putnil], :putnil].include?(insn_names(\"nil\"))",
+                "say": "Only the first instruction comes back. <code>first</code> on the whole list takes one item out of it. The first element of <em>each</em> instruction is what the task asks for: that is a job for <code>map</code>."
+              },
+              {
+                "if": "insn_names(\"a = 1 + 2\").last == :leave && insn_names(\"nil\") == %i[putnil leave]",
+                "say": "Your method gives the right names. The cell should also end with them: keep <code>insn_names(\"a = 1 + 2\")</code> as the last line, without <code>puts</code>, which gives back <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -64503,7 +64637,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == %i[putobject_INT2FIX_1_ putobject opt_plus dup setlocal_WC_0 leave] && insn_names(\"nil\") == %i[putnil leave]",
             "hint": "<code>body.select { |item| item.is_a?(Array) }.map(&:first)</code>。もっと短く<code>body.grep(Array)</code>でもいいよ：<code>grep</code>は<code>===</code>で比べて、<code>Array === x</code>は「xはArray？」って聞くんだ。",
-            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")"
+            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")",
+            "feedback": [
+              {
+                "if": "insn_names(\"nil\").grep(Array).any? && insn_names(\"nil\").grep(Integer).any?",
+                "say": "メソッドがまだ本体をまるごと返しているよ。行番号もイベントも命令も一緒だね。<code>select</code>と<code>map</code>は<code>body</code>を変えずに、新しいArrayを返すんだ。<code>body</code>の代わりに、その新しいArrayをメソッドの最後の行にしよう。"
+              },
+              {
+                "if": "insn_names(\"nil\").include?(nil)",
+                "say": "名前の間に<code>nil</code>が混ざっているよ。<code>map</code>は要素ごとに必ず1つ結果を返すから、行番号やイベントのところに<code>nil</code>が残るんだ。先に<code>select</code>でArrayだけを残して、それから<code>map</code>を使おう。"
+              },
+              {
+                "if": "insn_names(\"nil\") == [[:putnil], [:leave]]",
+                "say": "残した要素は合っているよ。ただ、どれもまだ命令まるごと、つまり名前とオペランドのままなんだ。名前はそれぞれのArrayの最初の要素だよ。<code>map</code>は1つずつ取り出したものを集めてくれる。<code>each</code>だと元のリストがそのまま返ってくるよ。"
+              },
+              {
+                "if": "[[:putnil], :putnil].include?(insn_names(\"nil\"))",
+                "say": "最初の命令しか返ってきていないよ。リスト全体に<code>first</code>を使うと、要素が1つだけ出てくるんだ。課題で必要なのは、<em>それぞれの</em>命令の最初の要素。それは<code>map</code>の仕事だね。"
+              },
+              {
+                "if": "insn_names(\"a = 1 + 2\").last == :leave && insn_names(\"nil\") == %i[putnil leave]",
+                "say": "メソッドは正しい名前を返しているよ。セルもその値で終わるようにしよう。<code>insn_names(\"a = 1 + 2\")</code>を最後の行に残してね。<code>puts</code>は<code>nil</code>を返すから、付けないでおこう。"
+              }
+            ]
           }
         ]
       },
@@ -64555,7 +64711,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == %i[putobject_INT2FIX_1_ putobject opt_plus dup setlocal_WC_0 leave] && insn_names(\"nil\") == %i[putnil leave]",
             "hint": "<code>body.select { |item| item.is_a?(Array) }.map(&:first)</code> – ou plus court, <code>body.grep(Array)</code> : <code>grep</code> compare avec <code>===</code>, et <code>Array === x</code> demande si x est un Array.",
-            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")"
+            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")",
+            "feedback": [
+              {
+                "if": "insn_names(\"nil\").grep(Array).any? && insn_names(\"nil\").grep(Integer).any?",
+                "say": "La méthode renvoie encore le corps entier : numéros de ligne, événements et instructions ensemble. <code>select</code> et <code>map</code> laissent <code>body</code> tel quel et renvoient un nouvel Array. C'est lui qui doit être la dernière ligne de la méthode, à la place de <code>body</code>."
+              },
+              {
+                "if": "insn_names(\"nil\").include?(nil)",
+                "say": "Il y a des <code>nil</code> parmi les noms. <code>map</code> renvoie un résultat pour chaque élément : chaque numéro de ligne et chaque événement laisse donc un <code>nil</code>. Ne gardez d'abord que les Arrays, avec <code>select</code>, puis utilisez <code>map</code>."
+              },
+              {
+                "if": "insn_names(\"nil\") == [[:putnil], [:leave]]",
+                "say": "Vous avez gardé les bons éléments, mais chacun est encore l'instruction entière : le nom avec ses opérandes. Le nom est le premier élément de chaque Array ; <code>map</code> rassemble ce que vous prenez dans chacun, alors que <code>each</code> renvoie la liste inchangée."
+              },
+              {
+                "if": "[[:putnil], :putnil].include?(insn_names(\"nil\"))",
+                "say": "Seule la première instruction revient. <code>first</code> appliqué à toute la liste en retire un seul élément. L'exercice demande le premier élément de <em>chaque</em> instruction : c'est un travail pour <code>map</code>."
+              },
+              {
+                "if": "insn_names(\"a = 1 + 2\").last == :leave && insn_names(\"nil\") == %i[putnil leave]",
+                "say": "Votre méthode donne les bons noms. La cellule doit aussi se terminer par eux : gardez <code>insn_names(\"a = 1 + 2\")</code> en dernière ligne, sans <code>puts</code>, qui renvoie <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -64607,7 +64785,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == %i[putobject_INT2FIX_1_ putobject opt_plus dup setlocal_WC_0 leave] && insn_names(\"nil\") == %i[putnil leave]",
             "hint": "<code>body.select { |item| item.is_a?(Array) }.map(&:first)</code> – o più breve, <code>body.grep(Array)</code>: <code>grep</code> confronta con <code>===</code>, e <code>Array === x</code> chiede se x è un Array.",
-            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")"
+            "solution": "def insn_names(code)\n  body = RubyVM::InstructionSequence.compile(code).to_a.last\n  body.select { |item| item.is_a?(Array) }.map(&:first)\nend\n\ninsn_names(\"a = 1 + 2\")",
+            "feedback": [
+              {
+                "if": "insn_names(\"nil\").grep(Array).any? && insn_names(\"nil\").grep(Integer).any?",
+                "say": "Il metodo restituisce ancora il corpo intero: numeri di riga, eventi e istruzioni insieme. <code>select</code> e <code>map</code> lasciano <code>body</code> com'è e restituiscono un nuovo Array. È quello che deve essere l'ultima riga del metodo, al posto di <code>body</code>."
+              },
+              {
+                "if": "insn_names(\"nil\").include?(nil)",
+                "say": "Tra i nomi ci sono dei <code>nil</code>. <code>map</code> restituisce un risultato per ogni elemento, quindi ogni numero di riga e ogni evento lascia un <code>nil</code>. Prima tieni solo gli Array, con <code>select</code>, poi usa <code>map</code>."
+              },
+              {
+                "if": "insn_names(\"nil\") == [[:putnil], [:leave]]",
+                "say": "Hai tenuto gli elementi giusti, ma ognuno è ancora l'istruzione intera: il nome con i suoi operandi. Il nome è il primo elemento di ogni Array; <code>map</code> raccoglie quello che prendi da ciascuno, mentre <code>each</code> restituisce la lista invariata."
+              },
+              {
+                "if": "[[:putnil], :putnil].include?(insn_names(\"nil\"))",
+                "say": "Torna solo la prima istruzione. <code>first</code> sull'intera lista ne prende un solo elemento. L'esercizio chiede il primo elemento di <em>ogni</em> istruzione: è un lavoro per <code>map</code>."
+              },
+              {
+                "if": "insn_names(\"a = 1 + 2\").last == :leave && insn_names(\"nil\") == %i[putnil leave]",
+                "say": "Il tuo metodo dà i nomi giusti. Anche la cella deve finire con loro: tieni <code>insn_names(\"a = 1 + 2\")</code> come ultima riga, senza <code>puts</code>, che restituisce <code>nil</code>."
+              }
+            ]
           }
         ]
       }
@@ -64653,7 +64853,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 10 && ausfuehren([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 12 && ausfuehren([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
             "hint": "<code>when :opt_plus</code>, dann <code>b = stack.pop</code>, <code>a = stack.pop</code>, <code>stack.push(a + b)</code> – der zweite Operand liegt oben. Dasselbe mit <code>*</code> für <code>:opt_mult</code>.",
-            "solution": "def ausfuehren(programm)\n  stack = []\n  programm.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nausfuehren([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])"
+            "solution": "def ausfuehren(programm)\n  stack = []\n  programm.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nausfuehren([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])",
+            "feedback": [
+              {
+                "if": "ausfuehren([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 5 || ausfuehren([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 3",
+                "say": "Die Maschine übergeht mindestens eine der zwei Instruktionen: Danach liegt immer noch die letzte Zahl oben. Ein <code>case</code> ohne passendes <code>when</code> tut nichts, und zwar stillschweigend. <code>:opt_plus</code> und <code>:opt_mult</code> brauchen je eines, geschrieben als Symbole mit dem Doppelpunkt."
+              },
+              {
+                "if": "ausfuehren([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 5",
+                "say": "Bei <code>:opt_mult</code> wird aus 2 und 3 eine 5: Die Maschine addiert dort. Jede der zwei Instruktionen braucht ihren eigenen Operator, <code>+</code> für <code>:opt_plus</code> und <code>*</code> für <code>:opt_mult</code>."
+              },
+              {
+                "if": "ausfuehren([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 16",
+                "say": "Das Programm in der Zelle funktioniert, aber <code>2 + 3 * 4</code> ergibt 16 statt 14: Verbrauchte Werte liegen noch auf dem Stack und werden nochmals gezählt. <code>last</code> und <code>stack[-1]</code> schauen einen Wert nur an; <code>pop</code> nimmt ihn herunter."
+              },
+              {
+                "if": "result != 10 && ausfuehren([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]]) == 10 && ausfuehren([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
+                "say": "Deine Maschine rechnet richtig. Die Zelle soll mit der 10 als Wert enden: Lass den Aufruf von <code>ausfuehren</code> als letzte Zeile stehen, ohne <code>puts</code>, denn das gibt <code>nil</code> zurück."
+              }
+            ]
           }
         ]
       },
@@ -64697,7 +64915,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 10 && run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 12 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
             "hint": "<code>when :opt_plus</code>, then <code>b = stack.pop</code>, <code>a = stack.pop</code>, <code>stack.push(a + b)</code> – the second operand is on top. The same with <code>*</code> for <code>:opt_mult</code>.",
-            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])"
+            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])",
+            "feedback": [
+              {
+                "if": "run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 5 || run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 3",
+                "say": "The machine passes over at least one of the two instructions: after it, the last number still lies on top. A <code>case</code> without a matching <code>when</code> does nothing, silently. <code>:opt_plus</code> and <code>:opt_mult</code> each need one, written as Symbols with the colon."
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 5",
+                "say": "At <code>:opt_mult</code> the 2 and the 3 become 5: the machine adds there. Each of the two instructions needs its own operator, <code>+</code> for <code>:opt_plus</code> and <code>*</code> for <code>:opt_mult</code>."
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 16",
+                "say": "The program in the cell works, but <code>2 + 3 * 4</code> gives 16 instead of 14: used values still lie on the stack and get counted again. <code>last</code> and <code>stack[-1]</code> only look at a value; <code>pop</code> takes it off."
+              },
+              {
+                "if": "result != 10 && run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]]) == 10 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
+                "say": "Your machine calculates correctly. The cell should end with the 10 as its value: keep the call of <code>run</code> as the last line, without <code>puts</code>, which gives back <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -64741,7 +64977,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 10 && run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 12 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
             "hint": "<code>when :opt_plus</code>、それから<code>b = stack.pop</code>、<code>a = stack.pop</code>、<code>stack.push(a + b)</code>。2つ目のオペランドが上にあるからね。<code>:opt_mult</code>も<code>*</code>で同じだよ。",
-            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])"
+            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])",
+            "feedback": [
+              {
+                "if": "run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 5 || run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 3",
+                "say": "2つの命令のうち、少なくとも1つが素通りされているよ。そのあとも、最後の数が上に載ったままなんだ。<code>case</code>は、合う<code>when</code>がないと何も言わずに何もしない。<code>:opt_plus</code>と<code>:opt_mult</code>にそれぞれ1つずつ、コロン付きのSymbolで書こう。"
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 5",
+                "say": "<code>:opt_mult</code>で2と3が5になっているよ。そこで足し算をしているんだ。2つの命令には、それぞれ自分の演算子が必要だよ。<code>+</code>は<code>:opt_plus</code>、<code>*</code>は<code>:opt_mult</code>だね。"
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 16",
+                "say": "セルのプログラムは動くけれど、<code>2 + 3 * 4</code>が14ではなく16になるよ。使い終わった値がスタックに残っていて、もう一度数えられているんだ。<code>last</code>や<code>stack[-1]</code>は値を見るだけ。<code>pop</code>なら取り出してくれるよ。"
+              },
+              {
+                "if": "result != 10 && run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]]) == 10 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
+                "say": "マシンの計算は合っているよ。セルの値が10になるように終わろう。<code>run</code>の呼び出しを最後の行に残してね。<code>puts</code>は<code>nil</code>を返すから、付けないでおこう。"
+              }
+            ]
           }
         ]
       },
@@ -64785,7 +65039,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 10 && run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 12 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
             "hint": "<code>when :opt_plus</code>, puis <code>b = stack.pop</code>, <code>a = stack.pop</code>, <code>stack.push(a + b)</code> – le second opérande est au sommet. Même chose avec <code>*</code> pour <code>:opt_mult</code>.",
-            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])"
+            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])",
+            "feedback": [
+              {
+                "if": "run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 5 || run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 3",
+                "say": "La machine passe par-dessus au moins une des deux instructions : après elle, le dernier nombre est encore au sommet. Un <code>case</code> sans <code>when</code> qui corresponde ne fait rien, sans le dire. <code>:opt_plus</code> et <code>:opt_mult</code> ont chacun besoin du leur, écrit comme un Symbol avec les deux-points."
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 5",
+                "say": "Avec <code>:opt_mult</code>, le 2 et le 3 deviennent 5 : la machine y fait une addition. Chacune des deux instructions a besoin de son propre opérateur, <code>+</code> pour <code>:opt_plus</code> et <code>*</code> pour <code>:opt_mult</code>."
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 16",
+                "say": "Le programme de la cellule fonctionne, mais <code>2 + 3 * 4</code> donne 16 au lieu de 14 : des valeurs déjà utilisées sont encore sur la pile et comptent une seconde fois. <code>last</code> et <code>stack[-1]</code> ne font que regarder une valeur ; <code>pop</code> la retire."
+              },
+              {
+                "if": "result != 10 && run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]]) == 10 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
+                "say": "Votre machine calcule juste. La cellule doit se terminer avec 10 comme valeur : gardez l'appel de <code>run</code> en dernière ligne, sans <code>puts</code>, qui renvoie <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -64829,7 +65101,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == 10 && run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 12 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
             "hint": "<code>when :opt_plus</code>, poi <code>b = stack.pop</code>, <code>a = stack.pop</code>, <code>stack.push(a + b)</code> – il secondo operando è in cima. Lo stesso con <code>*</code> per <code>:opt_mult</code>.",
-            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])"
+            "solution": "def run(program)\n  stack = []\n  program.each do |name, operand|\n    case name\n    when :putobject then stack.push(operand)\n    when :opt_plus\n      b = stack.pop\n      a = stack.pop\n      stack.push(a + b)\n    when :opt_mult\n      b = stack.pop\n      a = stack.pop\n      stack.push(a * b)\n    when :leave then return stack.pop\n    end\n  end\nend\n\nrun([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]])",
+            "feedback": [
+              {
+                "if": "run([[:putobject, 7], [:putobject, 5], [:opt_plus], [:leave]]) == 5 || run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 3",
+                "say": "La macchina salta almeno una delle due istruzioni: dopo, in cima c'è ancora l'ultimo numero. Un <code>case</code> senza un <code>when</code> adatto non fa niente, in silenzio. A <code>:opt_plus</code> e <code>:opt_mult</code> ne serve uno ciascuno, scritto come Symbol con i due punti."
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:leave]]) == 5",
+                "say": "Con <code>:opt_mult</code> il 2 e il 3 diventano 5: lì la macchina somma. Ognuna delle due istruzioni ha bisogno del suo operatore, <code>+</code> per <code>:opt_plus</code> e <code>*</code> per <code>:opt_mult</code>."
+              },
+              {
+                "if": "run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 16",
+                "say": "Il programma nella cella funziona, ma <code>2 + 3 * 4</code> dà 16 invece di 14: valori già usati sono ancora sullo stack e contano una seconda volta. <code>last</code> e <code>stack[-1]</code> guardano soltanto un valore; <code>pop</code> lo toglie."
+              },
+              {
+                "if": "result != 10 && run([[:putobject, 2], [:putobject, 3], [:opt_mult], [:putobject, 4], [:opt_plus], [:leave]]) == 10 && run([[:putobject, 2], [:putobject, 3], [:putobject, 4], [:opt_mult], [:opt_plus], [:leave]]) == 14",
+                "say": "La tua macchina calcola bene. La cella deve finire con il 10 come valore: tieni la chiamata di <code>run</code> come ultima riga, senza <code>puts</code>, che restituisce <code>nil</code>."
+              }
+            ]
           }
         ]
       }
@@ -64875,7 +65165,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == \"Speck\" && geheimnis_von(->(geheimnis) { -> { raise \"nein\" } }.(42)) == 42",
             "hint": "<code>pr.binding.local_variable_get(:geheimnis)</code> – der Name als Symbol.",
-            "solution": "def geheimnis_von(pr)\n  pr.binding.local_variable_get(:geheimnis)\nend\n\nverschlossen = ->(geheimnis) { -> { raise \"nicht aufrufen!\" } }.(\"Speck\")\ngeheimnis_von(verschlossen)"
+            "solution": "def geheimnis_von(pr)\n  pr.binding.local_variable_get(:geheimnis)\nend\n\nverschlossen = ->(geheimnis) { -> { raise \"nicht aufrufen!\" } }.(\"Speck\")\ngeheimnis_von(verschlossen)",
+            "feedback": [
+              {
+                "if": "geheimnis_von(->(geheimnis) { -> { } }.(42)).is_a?(Binding)",
+                "say": "Du bist am richtigen Ort: Das <code>Binding</code> ist das Env, das <code>pr</code> mitträgt. Die Aufgabe möchte einen Wert daraus. Ein Binding liest eine Variable beim Namen, mit <code>local_variable_get</code>, wie in der Zelle oben."
+              },
+              {
+                "if": "Array(geheimnis_von(->(geheimnis) { -> { } }.(42))).first.is_a?(Symbol)",
+                "say": "Ein Symbol ist nur der Name einer Variablen, und <code>local_variables</code> listet lauter Namen auf. Du brauchst den Wert hinter dem Namen: <code>local_variable_get</code> nimmt den Namen und gibt zurück, wofür er steht."
+              },
+              {
+                "if": "result.nil? && output.include?(\"Speck\")",
+                "say": "Das Geheimnis steht auf dem Bildschirm, aber niemand bekommt es zurück: <code>puts</code> zeigt einen Wert und gibt <code>nil</code> zurück. Lass <code>puts</code> weg, dann kommt am Ende der Wert selbst zurück."
+              },
+              {
+                "if": "geheimnis_von(->(geheimnis) { -> { } }.(42)) == \"Speck\"",
+                "say": "Für diesen Proc passt die Antwort, aber ein Proc, der 42 eingeschlossen hat, bekommt auch <code>\"Speck\"</code>. Der Wert muss aus <code>pr</code> selbst kommen: Sein <code>binding</code> kennt die Variablen, die er eingeschlossen hat."
+              }
+            ]
           }
         ]
       },
@@ -64919,7 +65227,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == \"bacon\" && secret_of(->(secret) { -> { raise \"no\" } }.(42)) == 42",
             "hint": "<code>pr.binding.local_variable_get(:secret)</code> – the name as a Symbol.",
-            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)"
+            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)",
+            "feedback": [
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)).is_a?(Binding)",
+                "say": "You have the right place: the <code>Binding</code> is the env that <code>pr</code> carries. The task asks for one value out of it. A Binding reads a variable by its name with <code>local_variable_get</code>, as in the cell above."
+              },
+              {
+                "if": "Array(secret_of(->(secret) { -> { } }.(42))).first.is_a?(Symbol)",
+                "say": "A Symbol is only the name of a variable, and <code>local_variables</code> lists nothing but names. You want the value behind the name: <code>local_variable_get</code> takes the name and gives back what it stands for."
+              },
+              {
+                "if": "result.nil? && output.include?(\"bacon\")",
+                "say": "The secret is on the screen, but nobody gets it back: <code>puts</code> shows a value and returns <code>nil</code>. Leave out <code>puts</code>, so that the value itself is what comes back at the end."
+              },
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)) == \"bacon\"",
+                "say": "For this Proc the answer fits, but a Proc that closed over 42 gets <code>\"bacon\"</code> as well. The value must come from <code>pr</code> itself: its <code>binding</code> knows the variables it closed over."
+              }
+            ]
           }
         ]
       },
@@ -64963,7 +65289,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == \"bacon\" && secret_of(->(secret) { -> { raise \"no\" } }.(42)) == 42",
             "hint": "<code>pr.binding.local_variable_get(:secret)</code>だよ。名前はSymbolで渡してね。",
-            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)"
+            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)",
+            "feedback": [
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)).is_a?(Binding)",
+                "say": "場所は合っているよ。その<code>Binding</code>が、<code>pr</code>の持ち歩いているenvなんだ。課題で必要なのは、その中の値1つだね。Bindingは<code>local_variable_get</code>で、変数を名前で読めるよ。上のセルと同じだね。"
+              },
+              {
+                "if": "Array(secret_of(->(secret) { -> { } }.(42))).first.is_a?(Symbol)",
+                "say": "Symbolは変数の名前でしかないんだ。<code>local_variables</code>が並べてくれるのも名前だけだよ。ほしいのは、その名前が指している値だね。<code>local_variable_get</code>に名前を渡すと、値が返ってくるよ。"
+              },
+              {
+                "if": "result.nil? && output.include?(\"bacon\")",
+                "say": "秘密は画面に出ているけれど、値としては返ってきていないよ。<code>puts</code>は値を表示して、<code>nil</code>を返すんだ。<code>puts</code>を外して、最後に値そのものが返るようにしよう。"
+              },
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)) == \"bacon\"",
+                "say": "このProcには合っているよ。でも、42を閉じ込めたProcにも<code>\"bacon\"</code>が返ってくるんだ。値は<code>pr</code>自身から取り出そう。<code>binding</code>が、閉じ込めた変数を知っているよ。"
+              }
+            ]
           }
         ]
       },
@@ -65007,7 +65351,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == \"bacon\" && secret_of(->(secret) { -> { raise \"no\" } }.(42)) == 42",
             "hint": "<code>pr.binding.local_variable_get(:secret)</code> – le nom sous forme de Symbol.",
-            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)"
+            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)",
+            "feedback": [
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)).is_a?(Binding)",
+                "say": "Vous êtes au bon endroit : le <code>Binding</code> est l'env que <code>pr</code> emporte. L'exercice demande une valeur qui s'y trouve. Un Binding lit une variable par son nom avec <code>local_variable_get</code>, comme dans la cellule plus haut."
+              },
+              {
+                "if": "Array(secret_of(->(secret) { -> { } }.(42))).first.is_a?(Symbol)",
+                "say": "Un Symbol n'est que le nom d'une variable, et <code>local_variables</code> ne donne que des noms. Il vous faut la valeur derrière le nom : <code>local_variable_get</code> prend le nom et renvoie ce qu'il désigne."
+              },
+              {
+                "if": "result.nil? && output.include?(\"bacon\")",
+                "say": "Le secret est à l'écran, mais personne ne le reçoit : <code>puts</code> affiche une valeur et renvoie <code>nil</code>. Enlevez <code>puts</code>, pour que ce soit la valeur elle-même qui revienne à la fin."
+              },
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)) == \"bacon\"",
+                "say": "Pour ce Proc, la réponse convient, mais un Proc qui a capturé 42 reçoit aussi <code>\"bacon\"</code>. La valeur doit venir de <code>pr</code> lui-même : son <code>binding</code> connaît les variables qu'il a capturées."
+              }
+            ]
           }
         ]
       },
@@ -65051,7 +65413,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == \"bacon\" && secret_of(->(secret) { -> { raise \"no\" } }.(42)) == 42",
             "hint": "<code>pr.binding.local_variable_get(:secret)</code> – il nome come Symbol.",
-            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)"
+            "solution": "def secret_of(pr)\n  pr.binding.local_variable_get(:secret)\nend\n\nlocked = ->(secret) { -> { raise \"don't call me!\" } }.(\"bacon\")\nsecret_of(locked)",
+            "feedback": [
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)).is_a?(Binding)",
+                "say": "Sei nel posto giusto: il <code>Binding</code> è l'env che <code>pr</code> si porta dietro. L'esercizio chiede un valore che sta lì dentro. Un Binding legge una variabile per nome con <code>local_variable_get</code>, come nella cella più in alto."
+              },
+              {
+                "if": "Array(secret_of(->(secret) { -> { } }.(42))).first.is_a?(Symbol)",
+                "say": "Un Symbol è solo il nome di una variabile, e <code>local_variables</code> elenca soltanto nomi. Ti serve il valore dietro il nome: <code>local_variable_get</code> prende il nome e restituisce ciò che indica."
+              },
+              {
+                "if": "result.nil? && output.include?(\"bacon\")",
+                "say": "Il segreto è sullo schermo, ma nessuno lo riceve: <code>puts</code> mostra un valore e restituisce <code>nil</code>. Togli <code>puts</code>, così alla fine torna il valore stesso."
+              },
+              {
+                "if": "secret_of(->(secret) { -> { } }.(42)) == \"bacon\"",
+                "say": "Per questo Proc la risposta va bene, ma anche un Proc che ha catturato 42 riceve <code>\"bacon\"</code>. Il valore deve venire da <code>pr</code> stesso: il suo <code>binding</code> conosce le variabili che ha catturato."
+              }
+            ]
           }
         ]
       }
@@ -65111,9 +65491,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Schleife, die <code>n</code> hochzählt, solange der nächstlängere String noch passt: <code>while</code> mit <code>eingebettet?(\"a\" * (n + 1))</code> als Bedingung."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while eingebettet?(\"a\" * (n + 1))</code>. Hier bekommst du 367: der 384-Byte-Slot, minus Kopf des Objekts, Länge und abschliessendes NUL-Byte.",
-            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef eingebettet?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef laengster_eingebetteter\n  n = 0\n  n += 1 while eingebettet?(\"a\" * (n + 1))\n  n\nend\n\nlaengster_eingebetteter"
+            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef eingebettet?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef laengster_eingebetteter\n  n = 0\n  n += 1 while eingebettet?(\"a\" * (n + 1))\n  n\nend\n\nlaengster_eingebetteter",
+            "feedback": [
+              {
+                "if": "->(slot) { slot.(result - 1) && !slot.(result) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "Eins zu viel: Ein String mit %{result} Zeichen passt nicht mehr in seinen Slot, einer mit einem Zeichen weniger schon. Die Schleife hielt beim ersten, der zu lang ist; der letzte, der passt, kommt gleich davor. Frag nach <code>n + 1</code>, bevor du hochzählst."
+              },
+              {
+                "if": "result == 0",
+                "say": "Die Antwort ist noch 0: <code>n</code> ist nie gestiegen. Die Schleife muss laufen, solange der nächstlängere String eingebettet <em>ist</em>, also mit <code>while</code>. Ein <code>until</code> würde sofort anhalten, denn ein einzelnes Zeichen passt längst hinein."
+              },
+              {
+                "if": "->(slot) { result > 0 && slot.(result + 1) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "Deine Antwort ist %{result}, aber ein String mit einem Zeichen mehr passt immer noch in seinen Slot. Die Suche hörte zu früh auf. <code>if</code> fragt nur einmal, und ein Bereich hat ein festes Ende; ein <code>while</code> läuft weiter, bis der nächste String nicht mehr passt."
+              },
+              {
+                "if": "result.is_a?(Integer) && result > 100 && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+                "say": "%{result} stimmt für dieses Ruby, aber die Zahl steht so in deinem Code. Ein Ruby mit anderen Slot-Grössen hat eine andere Grenze, etwa auf einem 64-Bit-Rechner. Lass <code>laengster_eingebetteter</code> sie finden, indem es <code>eingebettet?</code> fragt."
+              }
+            ]
           }
         ]
       },
@@ -65171,9 +65569,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A loop that counts <code>n</code> up as long as the next longer string still fits: <code>while</code> with <code>embedded?(\"a\" * (n + 1))</code> as its condition."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>. Here you will get 367: the 384-byte slot, minus the object's header, the length and the closing NUL byte.",
-            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded"
+            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
+            "feedback": [
+              {
+                "if": "->(slot) { slot.(result - 1) && !slot.(result) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "One too many: a String of %{result} characters no longer fits into its slot, one character less still does. The loop stopped at the first that is too long; the last that fits comes just before it. Ask about <code>n + 1</code> before you count up."
+              },
+              {
+                "if": "result == 0",
+                "say": "The answer is still 0: <code>n</code> never went up. The loop has to run as long as the next longer String <em>is</em> embedded, so with <code>while</code>. An <code>until</code> would stop at once, because a single character fits easily."
+              },
+              {
+                "if": "->(slot) { result > 0 && slot.(result + 1) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "Your answer is %{result}, but a String with one more character still fits into its slot. The search ended too early. <code>if</code> asks only once, and a range has a fixed end; a <code>while</code> goes on until the next String no longer fits."
+              },
+              {
+                "if": "result.is_a?(Integer) && result > 100 && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+                "say": "%{result} is right for this Ruby, but the number stands in your code. A Ruby with other slot sizes has another limit, on a 64-bit computer for example. Let <code>longest_embedded</code> find it by asking <code>embedded?</code>."
+              }
+            ]
           }
         ]
       },
@@ -65231,9 +65647,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "次に長い文字列がまだ収まるあいだ、<code>n</code>を増やすループだよ：条件に<code>embedded?(\"a\" * (n + 1))</code>を使った<code>while</code>。"
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>。ここでは367になるよ：384バイトのスロットから、オブジェクトのヘッダーと長さと終わりのNULバイトを引いた分だね。",
-            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded"
+            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
+            "feedback": [
+              {
+                "if": "->(slot) { slot.(result - 1) && !slot.(result) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "1つ多いよ。%{result}文字のStringはもうスロットに入らないけれど、1文字短ければまだ入るんだ。ループは、長すぎる最初のところで止まっている。入る最後のものは、そのすぐ前だね。数を増やす前に<code>n + 1</code>について調べよう。"
+              },
+              {
+                "if": "result == 0",
+                "say": "答えがまだ0だよ。<code>n</code>が一度も増えていないんだ。ループは、次に長いStringが埋め込まれて<em>いる</em>あいだ回るようにしよう。つまり<code>while</code>だね。<code>until</code>だとすぐ止まってしまうよ。1文字なら余裕で入るからね。"
+              },
+              {
+                "if": "->(slot) { result > 0 && slot.(result + 1) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "答えは%{result}だけれど、1文字長いStringもまだスロットに入るよ。探すのが早く終わりすぎたんだ。<code>if</code>は1回しか聞かないし、範囲には決まった終わりがある。<code>while</code>なら、次のStringが入らなくなるまで続くよ。"
+              },
+              {
+                "if": "result.is_a?(Integer) && result > 100 && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+                "say": "%{result}はこのRubyでは正しいけれど、数がコードにそのまま書いてあるね。スロットの大きさが違うRubyでは上限も変わるよ。たとえば64ビットのパソコンだね。<code>longest_embedded</code>が<code>embedded?</code>に聞いて、自分で見つけるようにしよう。"
+              }
+            ]
           }
         ]
       },
@@ -65291,9 +65725,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Une boucle qui augmente <code>n</code> tant que la chaîne suivante, plus longue d'un caractère, tient encore : <code>while</code> avec <code>embedded?(\"a\" * (n + 1))</code> comme condition."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>. Ici, vous obtiendrez 367 : le slot de 384 octets, moins l'en-tête de l'objet, la longueur et l'octet NUL final.",
-            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded"
+            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
+            "feedback": [
+              {
+                "if": "->(slot) { slot.(result - 1) && !slot.(result) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "Un de trop : une String de %{result} caractères ne tient plus dans son slot, avec un caractère de moins elle tient encore. La boucle s'est arrêtée à la première trop longue ; la dernière qui tient vient juste avant. Testez <code>n + 1</code> avant d'augmenter le compteur."
+              },
+              {
+                "if": "result == 0",
+                "say": "La réponse est encore 0 : <code>n</code> n'a jamais augmenté. La boucle doit tourner tant que la String suivante <em>est</em> embarquée, donc avec <code>while</code>. Un <code>until</code> s'arrêterait aussitôt, car un seul caractère tient largement."
+              },
+              {
+                "if": "->(slot) { result > 0 && slot.(result + 1) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "Votre réponse est %{result}, mais une String avec un caractère de plus tient encore dans son slot. La recherche s'est terminée trop tôt. <code>if</code> ne pose la question qu'une fois, et une plage a une fin fixe ; un <code>while</code> continue jusqu'à ce que la String suivante ne tienne plus."
+              },
+              {
+                "if": "result.is_a?(Integer) && result > 100 && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+                "say": "%{result} est juste pour ce Ruby, mais le nombre est écrit dans votre code. Un Ruby avec d'autres tailles de slot a une autre limite, par exemple sur un ordinateur 64 bits. Laissez <code>longest_embedded</code> la trouver en interrogeant <code>embedded?</code>."
+              }
+            ]
           }
         ]
       },
@@ -65351,9 +65803,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un ciclo che fa crescere <code>n</code> finché la stringa più lunga di uno ci sta ancora: <code>while</code> con <code>embedded?(\"a\" * (n + 1))</code> come condizione."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>. Qui ottieni 367: lo slot da 384 byte, meno l’intestazione dell’oggetto, la lunghezza e il byte NUL finale.",
-            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded"
+            "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
+            "feedback": [
+              {
+                "if": "->(slot) { slot.(result - 1) && !slot.(result) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "Uno di troppo: una String di %{result} caratteri non sta più nel suo slot, con un carattere in meno ci sta ancora. Il ciclo si è fermato alla prima troppo lunga; l'ultima che ci sta viene subito prima. Controlla <code>n + 1</code> prima di aumentare il conteggio."
+              },
+              {
+                "if": "result == 0",
+                "say": "La risposta è ancora 0: <code>n</code> non è mai aumentato. Il ciclo deve girare finché la String successiva <em>è</em> embedded, quindi con <code>while</code>. Un <code>until</code> si fermerebbe subito, perché un solo carattere ci sta senza problemi."
+              },
+              {
+                "if": "->(slot) { result > 0 && slot.(result + 1) }.(->(n) { JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] == true })",
+                "say": "La tua risposta è %{result}, ma una String con un carattere in più sta ancora nel suo slot. La ricerca è finita troppo presto. <code>if</code> chiede una volta sola, e un intervallo ha una fine fissa; un <code>while</code> continua finché la String successiva non ci sta più."
+              },
+              {
+                "if": "result.is_a?(Integer) && result > 100 && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+                "say": "%{result} è giusto per questo Ruby, ma il numero è scritto nel tuo codice. Un Ruby con altre dimensioni degli slot ha un altro limite, per esempio su un computer a 64 bit. Lascia che <code>longest_embedded</code> lo trovi chiedendo a <code>embedded?</code>."
+              }
+            ]
           }
         ]
       }
@@ -65415,7 +65885,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(baum, echt, reihen) { reihen.combination(2).all? { |a, b| baum.shape_fuer(a).equal?(baum.shape_fuer(b)) == (echt.(a) == echt.(b)) } && reihen.all? { |namen| namen.each_with_index.all? { |name, i| baum.index_von(baum.shape_fuer(namen), name) == i } && baum.index_von(baum.shape_fuer(namen), :@keine).nil? } && baum.shape_fuer([]).equal?(baum.wurzel) }.(ShapeBaum.new, ->(namen) { obj = Class.new.new; namen.each { |name| obj.instance_variable_set(name, 0) }; JSON.parse(ObjectSpace.dump(obj))[\"shape_id\"] }, [[:@x, :@y], [:@y, :@x], [:@x, :@y], [:@x], [:@x, :@y, :@z], [:@x, :@z, :@y], [:@x, :@y, :@z], [:@z]])",
             "hint": "<code>return shape.kanten[ivar] if shape.kanten.key?(ivar)</code>, dann den Knoten machen wie im Starter und mit <code>shape.kanten[ivar] = knoten</code> enden. <code>index_von</code>: <code>shape = shape.eltern until shape.nil? || shape.ivar == ivar</code>, dann <code>shape&.index</code> – die Schleife von <code>shape_get_iv_index</code>.",
-            "solution": "class ShapeKnoten\n  attr_reader :id, :eltern, :ivar, :index, :kanten\n\n  def initialize(id, eltern, ivar)\n    @id = id\n    @eltern = eltern\n    @ivar = ivar\n    @index = eltern ? eltern.index + 1 : -1\n    @kanten = {}\n  end\nend\n\nclass ShapeBaum\n  attr_reader :wurzel\n\n  def initialize\n    @wurzel = ShapeKnoten.new(0, nil, nil)\n    @naechste_id = 1\n  end\n\n  def shape_fuer(ivars)\n    ivars.reduce(wurzel) { |shape, ivar| uebergang(shape, ivar) }\n  end\n\n  def uebergang(shape, ivar)\n    return shape.kanten[ivar] if shape.kanten.key?(ivar)\n\n    knoten = ShapeKnoten.new(@naechste_id, shape, ivar)\n    @naechste_id += 1\n    shape.kanten[ivar] = knoten\n  end\n\n  def index_von(shape, ivar)\n    shape = shape.eltern until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\nbaum = ShapeBaum.new\nxy = baum.shape_fuer([:@x, :@y])\n[xy.equal?(baum.shape_fuer([:@x, :@y])), baum.index_von(xy, :@y)]"
+            "solution": "class ShapeKnoten\n  attr_reader :id, :eltern, :ivar, :index, :kanten\n\n  def initialize(id, eltern, ivar)\n    @id = id\n    @eltern = eltern\n    @ivar = ivar\n    @index = eltern ? eltern.index + 1 : -1\n    @kanten = {}\n  end\nend\n\nclass ShapeBaum\n  attr_reader :wurzel\n\n  def initialize\n    @wurzel = ShapeKnoten.new(0, nil, nil)\n    @naechste_id = 1\n  end\n\n  def shape_fuer(ivars)\n    ivars.reduce(wurzel) { |shape, ivar| uebergang(shape, ivar) }\n  end\n\n  def uebergang(shape, ivar)\n    return shape.kanten[ivar] if shape.kanten.key?(ivar)\n\n    knoten = ShapeKnoten.new(@naechste_id, shape, ivar)\n    @naechste_id += 1\n    shape.kanten[ivar] = knoten\n  end\n\n  def index_von(shape, ivar)\n    shape = shape.eltern until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\nbaum = ShapeBaum.new\nxy = baum.shape_fuer([:@x, :@y])\n[xy.equal?(baum.shape_fuer([:@x, :@y])), baum.index_von(xy, :@y)]",
+            "feedback": [
+              {
+                "if": "->(baum) { !baum.shape_fuer([:@x]).equal?(baum.shape_fuer([:@x])) && baum.wurzel.kanten.empty? }.(ShapeBaum.new)",
+                "say": "Derselbe Schritt ergibt jedes Mal einen neuen Knoten, und <code>kanten</code> bleibt leer. <code>uebergang</code> macht den Knoten, aber niemand bewahrt ihn auf, also findet ihn der nächste Aufruf nicht. Leg ihn in <code>shape.kanten</code> unter <code>ivar</code> ab."
+              },
+              {
+                "if": "->(baum) { !baum.shape_fuer([:@x]).equal?(baum.shape_fuer([:@x])) }.(ShapeBaum.new)",
+                "say": "Der Knoten liegt in <code>kanten</code>, aber derselbe Schritt gibt trotzdem einen neuen zurück. Schau dort nach, bevor du einen Knoten machst: Hat <code>shape.kanten</code> schon <code>ivar</code>, dann ist dieser Knoten die Antwort."
+              },
+              {
+                "if": "->(baum) { baum.index_von(baum.shape_fuer([:@x, :@y]), :@x).nil? }.(ShapeBaum.new)",
+                "say": "Der Baum gibt jetzt denselben Knoten. Aber bei einem Objekt mit <code>@x</code> und <code>@y</code> findet <code>index_von</code> kein <code>@x</code>: Diese Variable gehört zu einem Knoten weiter oben. Solange <code>shape.ivar</code> nicht die gesuchte ist, geh weiter zu <code>shape.eltern</code>."
+              },
+              {
+                "if": "->(baum) { baum.index_von(baum.shape_fuer([:@x, :@y]), :@x).is_a?(ShapeKnoten) }.(ShapeBaum.new)",
+                "say": "<code>index_von</code> findet den richtigen Knoten und gibt den Knoten selbst zurück. Die Aufgabe möchte den Platz, eine Zahl: Jeder Knoten kennt ihn als <code>index</code>. Wo nichts gefunden wurde, bleibt <code>nil</code> die Antwort."
+              },
+              {
+                "if": "->(baum) { !(baum.index_von(baum.shape_fuer([:@x, :@y]), :@none) rescue -1).nil? }.(ShapeBaum.new)",
+                "say": "<code>index_von</code> findet die Variablen, die da sind. Für eine, die das Objekt nicht hat, soll die Antwort <code>nil</code> sein, kein Fehler und keine Zahl. Der Weg hinauf endet an der Wurzel, deren <code>eltern</code> <code>nil</code> ist: Auch dort muss die Schleife anhalten."
+              }
+            ]
           }
         ]
       },
@@ -65475,7 +65967,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(tree, real, orders) { orders.combination(2).all? { |a, b| tree.shape_for(a).equal?(tree.shape_for(b)) == (real.(a) == real.(b)) } && orders.all? { |names| names.each_with_index.all? { |name, i| tree.index_of(tree.shape_for(names), name) == i } && tree.index_of(tree.shape_for(names), :@none).nil? } && tree.shape_for([]).equal?(tree.root) }.(ShapeTree.new, ->(names) { obj = Class.new.new; names.each { |name| obj.instance_variable_set(name, 0) }; JSON.parse(ObjectSpace.dump(obj))[\"shape_id\"] }, [[:@x, :@y], [:@y, :@x], [:@x, :@y], [:@x], [:@x, :@y, :@z], [:@x, :@z, :@y], [:@x, :@y, :@z], [:@z]])",
             "hint": "<code>return shape.edges[ivar] if shape.edges.key?(ivar)</code>, then make the node as the starter does and end with <code>shape.edges[ivar] = node</code>. <code>index_of</code>: <code>shape = shape.parent until shape.nil? || shape.ivar == ivar</code>, then <code>shape&.index</code> – the loop of <code>shape_get_iv_index</code>.",
-            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]"
+            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]",
+            "feedback": [
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) && tree.root.edges.empty? }.(ShapeTree.new)",
+                "say": "The same step gives a new node every time, and <code>edges</code> stays empty. <code>transition</code> makes the node, but nobody keeps it, so the next call cannot find it. Store it in <code>shape.edges</code> under <code>ivar</code>."
+              },
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) }.(ShapeTree.new)",
+                "say": "The node is stored in <code>edges</code>, but the same step still gives back a new one. Look there before you make a node: if <code>shape.edges</code> already has <code>ivar</code>, that node is the answer."
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).nil? }.(ShapeTree.new)",
+                "say": "The tree gives the same node now. But for an object with <code>@x</code> and <code>@y</code>, <code>index_of</code> finds no <code>@x</code>: that variable belongs to a node further up. As long as <code>shape.ivar</code> is not the one you want, go on to <code>shape.parent</code>."
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).is_a?(ShapeNode) }.(ShapeTree.new)",
+                "say": "<code>index_of</code> finds the right node and gives back the node itself. The task asks for the slot, a number: every node knows it as <code>index</code>. Where nothing was found, <code>nil</code> remains the answer."
+              },
+              {
+                "if": "->(tree) { !(tree.index_of(tree.shape_for([:@x, :@y]), :@none) rescue -1).nil? }.(ShapeTree.new)",
+                "say": "<code>index_of</code> finds the variables that are there. For one the object does not have, the answer should be <code>nil</code>, not an error and not a number. The way up ends at the root, whose <code>parent</code> is <code>nil</code>: the loop must stop there too."
+              }
+            ]
           }
         ]
       },
@@ -65535,7 +66049,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(tree, real, orders) { orders.combination(2).all? { |a, b| tree.shape_for(a).equal?(tree.shape_for(b)) == (real.(a) == real.(b)) } && orders.all? { |names| names.each_with_index.all? { |name, i| tree.index_of(tree.shape_for(names), name) == i } && tree.index_of(tree.shape_for(names), :@none).nil? } && tree.shape_for([]).equal?(tree.root) }.(ShapeTree.new, ->(names) { obj = Class.new.new; names.each { |name| obj.instance_variable_set(name, 0) }; JSON.parse(ObjectSpace.dump(obj))[\"shape_id\"] }, [[:@x, :@y], [:@y, :@x], [:@x, :@y], [:@x], [:@x, :@y, :@z], [:@x, :@z, :@y], [:@x, :@y, :@z], [:@z]])",
             "hint": "<code>return shape.edges[ivar] if shape.edges.key?(ivar)</code>。それからスターターと同じようにノードを作って、最後は<code>shape.edges[ivar] = node</code>。<code>index_of</code>は<code>shape = shape.parent until shape.nil? || shape.ivar == ivar</code>のあと<code>shape&.index</code>。<code>shape_get_iv_index</code>のループと同じだよ。",
-            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]"
+            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]",
+            "feedback": [
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) && tree.root.edges.empty? }.(ShapeTree.new)",
+                "say": "同じ段なのに毎回新しいノードができて、<code>edges</code>は空のままだよ。<code>transition</code>はノードを作るけれど、どこにもしまっていないから、次の呼び出しで見つけられないんだ。<code>shape.edges</code>に<code>ivar</code>をキーにして入れておこう。"
+              },
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) }.(ShapeTree.new)",
+                "say": "ノードは<code>edges</code>に入っているけれど、同じ段でもまだ新しいノードが返ってくるよ。ノードを作る前に、そこを見よう。<code>shape.edges</code>にもう<code>ivar</code>があれば、そのノードが答えだよ。"
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).nil? }.(ShapeTree.new)",
+                "say": "ツリーは同じノードを返すようになったね。でも、<code>@x</code>と<code>@y</code>を持つオブジェクトで、<code>index_of</code>が<code>@x</code>を見つけられないよ。その変数は、もっと上のノードのものなんだ。<code>shape.ivar</code>が探しているものでないあいだは、<code>shape.parent</code>へ進もう。"
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).is_a?(ShapeNode) }.(ShapeTree.new)",
+                "say": "<code>index_of</code>は正しいノードを見つけて、ノードそのものを返しているよ。課題で必要なのは位置、つまり数だね。どのノードも<code>index</code>として知っているよ。見つからなかったときの答えは、<code>nil</code>のままにしよう。"
+              },
+              {
+                "if": "->(tree) { !(tree.index_of(tree.shape_for([:@x, :@y]), :@none) rescue -1).nil? }.(ShapeTree.new)",
+                "say": "<code>index_of</code>は、ある変数はちゃんと見つけるよ。オブジェクトにない変数なら、答えはエラーでも数でもなく<code>nil</code>にしよう。のぼる道は根で終わって、根の<code>parent</code>は<code>nil</code>なんだ。ループはそこでも止まらないとね。"
+              }
+            ]
           }
         ]
       },
@@ -65595,7 +66131,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(tree, real, orders) { orders.combination(2).all? { |a, b| tree.shape_for(a).equal?(tree.shape_for(b)) == (real.(a) == real.(b)) } && orders.all? { |names| names.each_with_index.all? { |name, i| tree.index_of(tree.shape_for(names), name) == i } && tree.index_of(tree.shape_for(names), :@none).nil? } && tree.shape_for([]).equal?(tree.root) }.(ShapeTree.new, ->(names) { obj = Class.new.new; names.each { |name| obj.instance_variable_set(name, 0) }; JSON.parse(ObjectSpace.dump(obj))[\"shape_id\"] }, [[:@x, :@y], [:@y, :@x], [:@x, :@y], [:@x], [:@x, :@y, :@z], [:@x, :@z, :@y], [:@x, :@y, :@z], [:@z]])",
             "hint": "<code>return shape.edges[ivar] if shape.edges.key?(ivar)</code>, puis créez le nœud comme le fait le code de départ et terminez par <code>shape.edges[ivar] = node</code>. <code>index_of</code> : <code>shape = shape.parent until shape.nil? || shape.ivar == ivar</code>, puis <code>shape&.index</code> – la boucle de <code>shape_get_iv_index</code>.",
-            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]"
+            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]",
+            "feedback": [
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) && tree.root.edges.empty? }.(ShapeTree.new)",
+                "say": "Le même pas donne chaque fois un nouveau nœud, et <code>edges</code> reste vide. <code>transition</code> crée le nœud, mais personne ne le garde : l'appel suivant ne peut pas le trouver. Rangez-le dans <code>shape.edges</code> sous <code>ivar</code>."
+              },
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) }.(ShapeTree.new)",
+                "say": "Le nœud est rangé dans <code>edges</code>, mais le même pas en renvoie encore un nouveau. Regardez-y avant de créer un nœud : si <code>shape.edges</code> contient déjà <code>ivar</code>, c'est ce nœud-là, la réponse."
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).nil? }.(ShapeTree.new)",
+                "say": "L'arbre donne maintenant le même nœud. Mais pour un objet avec <code>@x</code> et <code>@y</code>, <code>index_of</code> ne trouve pas de <code>@x</code> : cette variable appartient à un nœud situé plus haut. Tant que <code>shape.ivar</code> n'est pas celle que vous cherchez, passez à <code>shape.parent</code>."
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).is_a?(ShapeNode) }.(ShapeTree.new)",
+                "say": "<code>index_of</code> trouve le bon nœud et renvoie le nœud lui-même. L'exercice demande la place, un nombre : chaque nœud la connaît sous le nom <code>index</code>. Si rien n'a été trouvé, la réponse reste <code>nil</code>."
+              },
+              {
+                "if": "->(tree) { !(tree.index_of(tree.shape_for([:@x, :@y]), :@none) rescue -1).nil? }.(ShapeTree.new)",
+                "say": "<code>index_of</code> trouve les variables présentes. Pour une variable que l'objet n'a pas, la réponse doit être <code>nil</code>, ni une erreur ni un nombre. Le chemin vers le haut finit à la racine, dont le <code>parent</code> est <code>nil</code> : la boucle doit s'arrêter là aussi."
+              }
+            ]
           }
         ]
       },
@@ -65655,7 +66213,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(tree, real, orders) { orders.combination(2).all? { |a, b| tree.shape_for(a).equal?(tree.shape_for(b)) == (real.(a) == real.(b)) } && orders.all? { |names| names.each_with_index.all? { |name, i| tree.index_of(tree.shape_for(names), name) == i } && tree.index_of(tree.shape_for(names), :@none).nil? } && tree.shape_for([]).equal?(tree.root) }.(ShapeTree.new, ->(names) { obj = Class.new.new; names.each { |name| obj.instance_variable_set(name, 0) }; JSON.parse(ObjectSpace.dump(obj))[\"shape_id\"] }, [[:@x, :@y], [:@y, :@x], [:@x, :@y], [:@x], [:@x, :@y, :@z], [:@x, :@z, :@y], [:@x, :@y, :@z], [:@z]])",
             "hint": "<code>return shape.edges[ivar] if shape.edges.key?(ivar)</code>, poi crea il nodo come fa il codice di partenza e chiudi con <code>shape.edges[ivar] = node</code>. <code>index_of</code>: <code>shape = shape.parent until shape.nil? || shape.ivar == ivar</code>, poi <code>shape&.index</code> – il ciclo di <code>shape_get_iv_index</code>.",
-            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]"
+            "solution": "class ShapeNode\n  attr_reader :id, :parent, :ivar, :index, :edges\n\n  def initialize(id, parent, ivar)\n    @id = id\n    @parent = parent\n    @ivar = ivar\n    @index = parent ? parent.index + 1 : -1\n    @edges = {}\n  end\nend\n\nclass ShapeTree\n  attr_reader :root\n\n  def initialize\n    @root = ShapeNode.new(0, nil, nil)\n    @next_id = 1\n  end\n\n  def shape_for(ivars)\n    ivars.reduce(root) { |shape, ivar| transition(shape, ivar) }\n  end\n\n  def transition(shape, ivar)\n    return shape.edges[ivar] if shape.edges.key?(ivar)\n\n    node = ShapeNode.new(@next_id, shape, ivar)\n    @next_id += 1\n    shape.edges[ivar] = node\n  end\n\n  def index_of(shape, ivar)\n    shape = shape.parent until shape.nil? || shape.ivar == ivar\n    shape&.index\n  end\nend\n\ntree = ShapeTree.new\nxy = tree.shape_for([:@x, :@y])\n[xy.equal?(tree.shape_for([:@x, :@y])), tree.index_of(xy, :@y)]",
+            "feedback": [
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) && tree.root.edges.empty? }.(ShapeTree.new)",
+                "say": "Lo stesso passo dà ogni volta un nodo nuovo, e <code>edges</code> resta vuoto. <code>transition</code> crea il nodo, ma nessuno lo conserva, così la chiamata successiva non può trovarlo. Mettilo in <code>shape.edges</code> sotto <code>ivar</code>."
+              },
+              {
+                "if": "->(tree) { !tree.shape_for([:@x]).equal?(tree.shape_for([:@x])) }.(ShapeTree.new)",
+                "say": "Il nodo è conservato in <code>edges</code>, ma lo stesso passo ne restituisce ancora uno nuovo. Guarda lì prima di creare un nodo: se <code>shape.edges</code> contiene già <code>ivar</code>, la risposta è quel nodo."
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).nil? }.(ShapeTree.new)",
+                "say": "L'albero ora dà lo stesso nodo. Ma per un oggetto con <code>@x</code> e <code>@y</code>, <code>index_of</code> non trova <code>@x</code>: quella variabile appartiene a un nodo più in alto. Finché <code>shape.ivar</code> non è quella che cerchi, passa a <code>shape.parent</code>."
+              },
+              {
+                "if": "->(tree) { tree.index_of(tree.shape_for([:@x, :@y]), :@x).is_a?(ShapeNode) }.(ShapeTree.new)",
+                "say": "<code>index_of</code> trova il nodo giusto e restituisce il nodo stesso. L'esercizio chiede il posto, un numero: ogni nodo lo conosce come <code>index</code>. Se non è stato trovato niente, la risposta resta <code>nil</code>."
+              },
+              {
+                "if": "->(tree) { !(tree.index_of(tree.shape_for([:@x, :@y]), :@none) rescue -1).nil? }.(ShapeTree.new)",
+                "say": "<code>index_of</code> trova le variabili che ci sono. Per una che l'oggetto non ha, la risposta deve essere <code>nil</code>, non un errore e non un numero. La salita finisce alla radice, il cui <code>parent</code> è <code>nil</code>: il ciclo deve fermarsi anche lì."
+              }
+            ]
           }
         ]
       }
@@ -65703,9 +66283,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "In der Schleife: <code>return mod if</code> die Methode in der eigenen Tabelle von <code>mod</code> steht – öffentlich oder privat (<code>puts</code> ist eine private Methode von <code>Kernel</code>)."
             ],
-            "check": "->(objs) { objs.all? { |o, n| besitzer_finden(o, n) == o.method(n).owner } }.([[jung, :gruss], [Jungfuchs.new, :gruss], [Welpe.new, :gruss], [\"x\", :puts], [[], :map]]) && !result.nil?",
+            "check": "->(objs) { objs.all? { |o, n| besitzer_finden(o, n) == o.method(n).owner } }.([[jung, :gruss], [Jungfuchs.new, :gruss], [Welpe.new, :gruss], [\"x\", :puts], [[], :map]]) && !result.nil? && besitzer_finden(Class.new(Welpe) { def method(*) = raise(\"ask Ruby\") }.new, :gruss) == Welpe",
             "hint": "<code>return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)</code>. Oder die ganze Methode als <code>ancestors.find { |mod| ... }</code>.",
-            "solution": "def besitzer_finden(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nbesitzer_finden(jung, :gruss)"
+            "solution": "def besitzer_finden(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nbesitzer_finden(jung, :gruss)",
+            "feedback": [
+              {
+                "if": "besitzer_finden(jung, :gruss).nil?",
+                "say": "<code>besitzer_finden</code> gibt <code>nil</code> zurück, obwohl <code>jung</code> ein <code>gruss</code> hat. <code>each</code> beachtet nicht, was sein Block zurückgibt, und nach der Schleife bleibt nur das <code>nil</code>. Sobald ein <code>mod</code> passt, verlass die Methode mit <code>return</code>."
+              },
+              {
+                "if": "(besitzer_finden(Class.new(Welpe) { def method(*) = raise(\"ask Ruby\") }.new, :gruss) rescue $!.message) == \"ask Ruby\"",
+                "say": "Die Antwort stimmt, aber Ruby hat sie für dich gefunden: <code>method</code> macht schon die ganze Suche. Hier machst du diese Arbeit selbst: Geh <code>obj.singleton_class.ancestors</code> entlang und frag jedes <code>mod</code> nach seinen eigenen Methoden."
+              },
+              {
+                "if": "->(o) { besitzer_finden(o, :gruss) == o.singleton_class }.(Jungfuchs.new)",
+                "say": "Bei <code>Jungfuchs.new</code> wird gleich die erste Station genommen, die Singleton-Klasse, obwohl dort nie ein <code>gruss</code> definiert wurde. Zählen geerbte Methoden mit, sagt jede Klasse am Anfang der Kette ja. Das zweite Argument <code>false</code> fragt nur nach der eigenen Tabelle."
+              },
+              {
+                "if": "besitzer_finden(jung, :gruss) == Grossschrift",
+                "say": "Bei <code>jung</code> beginnt die Suche einen Schritt zu spät. Dieses eine Objekt hat in einer Zelle weiter oben ein eigenes <code>gruss</code> bekommen, und das liegt in der Singleton-Klasse. <code>obj.class.ancestors</code> lässt diese Klasse aus, <code>obj.singleton_class.ancestors</code> beginnt mit ihr."
+              },
+              {
+                "if": "besitzer_finden(\"x\", :puts).nil?",
+                "say": "<code>gruss</code> wird gefunden, aber für <code>puts</code> bei einem String ist die Antwort <code>nil</code>. <code>puts</code> ist eine private Methode von <code>Kernel</code>, und <code>method_defined?</code> übergeht private. Frag auch <code>private_method_defined?</code>."
+              }
+            ]
           }
         ]
       },
@@ -65751,9 +66353,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Inside the loop: <code>return mod if</code> the method is in <code>mod</code>'s own table – public or private (<code>puts</code> is a private method of <code>Kernel</code>)."
             ],
-            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil?",
+            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil? && find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) == Pup",
             "hint": "<code>return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)</code>. Or the whole method as <code>ancestors.find { |mod| ... }</code>.",
-            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)"
+            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)",
+            "feedback": [
+              {
+                "if": "find_owner(kit, :greet).nil?",
+                "say": "<code>find_owner</code> gives back <code>nil</code>, although <code>kit</code> has a <code>greet</code>. <code>each</code> pays no attention to what its block gives back, and once the loop is over only the <code>nil</code> remains. As soon as a <code>mod</code> fits, leave the method with <code>return</code>."
+              },
+              {
+                "if": "(find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) rescue $!.message) == \"ask Ruby\"",
+                "say": "The answer is right, but Ruby found it for you: <code>method</code> already does the whole lookup. Here you do that work yourself: go along <code>obj.singleton_class.ancestors</code> and ask each <code>mod</code> about its own methods."
+              },
+              {
+                "if": "->(o) { find_owner(o, :greet) == o.singleton_class }.(Kit.new)",
+                "say": "For <code>Kit.new</code> the very first stop is taken, the singleton class, although no <code>greet</code> was ever defined there. If inherited methods count, every class at the start of the chain says yes. The second argument <code>false</code> asks only about its own table."
+              },
+              {
+                "if": "find_owner(kit, :greet) == Uppercase",
+                "say": "For <code>kit</code> the search starts one step too late. This one object got a <code>greet</code> of its own in a cell above, and it lies in the singleton class. <code>obj.class.ancestors</code> leaves that class out, <code>obj.singleton_class.ancestors</code> begins with it."
+              },
+              {
+                "if": "find_owner(\"x\", :puts).nil?",
+                "say": "<code>greet</code> is found, but for <code>puts</code> on a String the answer is <code>nil</code>. <code>puts</code> is a private method of <code>Kernel</code>, and <code>method_defined?</code> passes over private ones. Ask <code>private_method_defined?</code> as well."
+              }
+            ]
           }
         ]
       },
@@ -65799,9 +66423,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ループの中で：メソッドが<code>mod</code>自身のテーブルにあったら<code>return mod if</code>。publicでもprivateでもね（<code>puts</code>は<code>Kernel</code>のprivateメソッドなんだ）。"
             ],
-            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil?",
+            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil? && find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) == Pup",
             "hint": "<code>return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)</code>。メソッド全体を<code>ancestors.find { |mod| ... }</code>にしてもいいよ。",
-            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)"
+            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)",
+            "feedback": [
+              {
+                "if": "find_owner(kit, :greet).nil?",
+                "say": "<code>kit</code>には<code>greet</code>があるのに、<code>find_owner</code>が<code>nil</code>を返しているよ。<code>each</code>はブロックが返す値を気にしないから、ループのあとに残るのは<code>nil</code>だけなんだ。合う<code>mod</code>が見つかったら、すぐ<code>return</code>でメソッドを抜けよう。"
+              },
+              {
+                "if": "(find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) rescue $!.message) == \"ask Ruby\"",
+                "say": "答えは合っているけれど、見つけたのはRubyだね。<code>method</code>が探索を全部やってくれているんだ。ここではその仕事を自分でやってみよう。<code>obj.singleton_class.ancestors</code>をたどって、それぞれの<code>mod</code>に自分のメソッドがあるか聞くんだ。"
+              },
+              {
+                "if": "->(o) { find_owner(o, :greet) == o.singleton_class }.(Kit.new)",
+                "say": "<code>Kit.new</code>だと、いちばん最初の特異クラスが選ばれてしまうよ。そこに<code>greet</code>は一度も定義されていないのにね。継承したメソッドも数えると、チェーンの最初のクラスがどれも「ある」と答えるんだ。2つ目の引数<code>false</code>を付けると、自分のテーブルだけを調べるよ。"
+              },
+              {
+                "if": "find_owner(kit, :greet) == Uppercase",
+                "say": "<code>kit</code>では、探索が1段遅れて始まっているよ。このオブジェクトだけ、上のセルで自分の<code>greet</code>をもらっていて、それは特異クラスにあるんだ。<code>obj.class.ancestors</code>にはそのクラスが入っていない。<code>obj.singleton_class.ancestors</code>はそこから始まるよ。"
+              },
+              {
+                "if": "find_owner(\"x\", :puts).nil?",
+                "say": "<code>greet</code>は見つかるけれど、Stringの<code>puts</code>だと答えが<code>nil</code>になるよ。<code>puts</code>は<code>Kernel</code>のprivateメソッドで、<code>method_defined?</code>はprivateなものを数えないんだ。<code>private_method_defined?</code>にも聞いてみよう。"
+              }
+            ]
           }
         ]
       },
@@ -65847,9 +66493,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Dans la boucle : <code>return mod if</code> la méthode est dans la table propre de <code>mod</code> – publique ou privée (<code>puts</code> est une méthode privée de <code>Kernel</code>)."
             ],
-            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil?",
+            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil? && find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) == Pup",
             "hint": "<code>return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)</code>. Ou toute la méthode sous la forme <code>ancestors.find { |mod| ... }</code>.",
-            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)"
+            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)",
+            "feedback": [
+              {
+                "if": "find_owner(kit, :greet).nil?",
+                "say": "<code>find_owner</code> renvoie <code>nil</code>, alors que <code>kit</code> a un <code>greet</code>. <code>each</code> ne tient pas compte de ce que renvoie son bloc, et après la boucle il ne reste que le <code>nil</code>. Dès qu'un <code>mod</code> convient, quittez la méthode avec <code>return</code>."
+              },
+              {
+                "if": "(find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) rescue $!.message) == \"ask Ruby\"",
+                "say": "La réponse est juste, mais c'est Ruby qui l'a trouvée pour vous : <code>method</code> fait déjà toute la recherche. Ici, c'est vous qui faites ce travail : parcourez <code>obj.singleton_class.ancestors</code> et interrogez chaque <code>mod</code> sur ses propres méthodes."
+              },
+              {
+                "if": "->(o) { find_owner(o, :greet) == o.singleton_class }.(Kit.new)",
+                "say": "Pour <code>Kit.new</code>, c'est la toute première étape qui est retenue, la classe singleton, alors qu'aucun <code>greet</code> n'y a été défini. Si les méthodes héritées comptent, chaque classe au début de la chaîne répond oui. Le second argument <code>false</code> n'interroge que sa propre table."
+              },
+              {
+                "if": "find_owner(kit, :greet) == Uppercase",
+                "say": "Pour <code>kit</code>, la recherche commence un pas trop tard. Cet objet-là a reçu son propre <code>greet</code> dans une cellule plus haut, et il se trouve dans la classe singleton. <code>obj.class.ancestors</code> laisse cette classe de côté, <code>obj.singleton_class.ancestors</code> commence par elle."
+              },
+              {
+                "if": "find_owner(\"x\", :puts).nil?",
+                "say": "<code>greet</code> est trouvé, mais pour <code>puts</code> sur une String, la réponse est <code>nil</code>. <code>puts</code> est une méthode privée de <code>Kernel</code>, et <code>method_defined?</code> passe à côté des méthodes privées. Interrogez aussi <code>private_method_defined?</code>."
+              }
+            ]
           }
         ]
       },
@@ -65895,9 +66563,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Dentro il ciclo: <code>return mod if</code> il metodo è nella tabella propria di <code>mod</code> – pubblico o privato (<code>puts</code> è un metodo privato di <code>Kernel</code>)."
             ],
-            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil?",
+            "check": "->(objs) { objs.all? { |o, n| find_owner(o, n) == o.method(n).owner } }.([[kit, :greet], [Kit.new, :greet], [Pup.new, :greet], [\"x\", :puts], [[], :map]]) && !result.nil? && find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) == Pup",
             "hint": "<code>return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)</code>. Oppure tutto il metodo come <code>ancestors.find { |mod| ... }</code>.",
-            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)"
+            "solution": "def find_owner(obj, name)\n  obj.singleton_class.ancestors.each do |mod|\n    return mod if mod.method_defined?(name, false) || mod.private_method_defined?(name, false)\n  end\n  nil\nend\n\nfind_owner(kit, :greet)",
+            "feedback": [
+              {
+                "if": "find_owner(kit, :greet).nil?",
+                "say": "<code>find_owner</code> restituisce <code>nil</code>, anche se <code>kit</code> ha un <code>greet</code>. <code>each</code> non bada a ciò che restituisce il suo blocco, e finito il ciclo resta solo il <code>nil</code>. Appena un <code>mod</code> va bene, esci dal metodo con <code>return</code>."
+              },
+              {
+                "if": "(find_owner(Class.new(Pup) { def method(*) = raise(\"ask Ruby\") }.new, :greet) rescue $!.message) == \"ask Ruby\"",
+                "say": "La risposta è giusta, ma l'ha trovata Ruby per te: <code>method</code> fa già tutta la ricerca. Qui quel lavoro lo fai tu: percorri <code>obj.singleton_class.ancestors</code> e chiedi a ogni <code>mod</code> dei suoi metodi propri."
+              },
+              {
+                "if": "->(o) { find_owner(o, :greet) == o.singleton_class }.(Kit.new)",
+                "say": "Per <code>Kit.new</code> viene presa subito la prima tappa, la singleton class, anche se lì non è mai stato definito un <code>greet</code>. Se contano i metodi ereditati, ogni classe all'inizio della catena dice di sì. Il secondo argomento <code>false</code> chiede solo della tabella propria."
+              },
+              {
+                "if": "find_owner(kit, :greet) == Uppercase",
+                "say": "Per <code>kit</code> la ricerca comincia un passo troppo tardi. Questo oggetto ha ricevuto un <code>greet</code> tutto suo in una cella più in alto, e sta nella singleton class. <code>obj.class.ancestors</code> lascia fuori quella classe, <code>obj.singleton_class.ancestors</code> comincia da lei."
+              },
+              {
+                "if": "find_owner(\"x\", :puts).nil?",
+                "say": "<code>greet</code> viene trovato, ma per <code>puts</code> su una String la risposta è <code>nil</code>. <code>puts</code> è un metodo privato di <code>Kernel</code>, e <code>method_defined?</code> salta quelli privati. Chiedi anche a <code>private_method_defined?</code>."
+              }
+            ]
           }
         ]
       }
@@ -65959,7 +66649,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(jit, andere) { jit.call(6) == wandern(6) && jit.versionen.values.all? { |versionen| versionen.size <= 4 } && jit.versionen.values.any? { |versionen| versionen.size == 4 && versionen.key?({}) } && jit.protokoll.size.then { |kompiliert| jit.versionen.all? { |pc, versionen| versionen.all? { |kontext, version| jit.version_fuer(pc, kontext).equal?(version) } } && jit.protokoll.size == kompiliert } && andere.call(4) == 10.0 && andere.versionen.values.sum(&:size) == 5 }.(GedeckelterYjit.new(method(:wandern)), GedeckelterYjit.new(method(:ersparnis)))",
             "hint": "<code>versionen = @versionen[pc]</code>, dann <code>return versionen[kontext] if versionen[kontext]</code>, dann <code>kontext = {} if versionen.size + 1 >= max_versions</code> und zuletzt <code>versionen[kontext] ||= kompiliere(pc, kontext)</code> – das <code>||=</code> kompiliert die generische Version einmal und nimmt sie danach wieder.",
-            "solution": "def wandern(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass GedeckelterYjit < MiniYjit\n  def version_fuer(pc, kontext)\n    max_versions = 4\n    versionen = @versionen[pc]\n    return versionen[kontext] if versionen[kontext]\n    kontext = {} if versionen.size + 1 >= max_versions\n    versionen[kontext] ||= kompiliere(pc, kontext)\n  end\nend\n\njit = GedeckelterYjit.new(method(:wandern))\np jit.call(6)\nputs jit.protokoll"
+            "solution": "def wandern(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass GedeckelterYjit < MiniYjit\n  def version_fuer(pc, kontext)\n    max_versions = 4\n    versionen = @versionen[pc]\n    return versionen[kontext] if versionen[kontext]\n    kontext = {} if versionen.size + 1 >= max_versions\n    versionen[kontext] ||= kompiliere(pc, kontext)\n  end\nend\n\njit = GedeckelterYjit.new(method(:wandern))\np jit.call(6)\nputs jit.protokoll",
+            "feedback": [
+              {
+                "if": "->(jit) { jit.call(6); jit.versionen.values.any? { |versionen| versionen.size > 3 && !versionen.key?({}) } }.(GedeckelterYjit.new(method(:wandern)))",
+                "say": "Der Schleifenblock von <code>wandern</code> hat vier Versionen, aber keine davon ist die generische: Die vierte wurde noch für ihren eigenen Kontext kompiliert. Sind drei da, wäre eine neue die vierte. Zähl die neue also mit, <code>versionen.size + 1</code>, und nimm dann <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versionen.values.all? { |versionen| versionen.size < 4 } }.(GedeckelterYjit.new(method(:wandern)))",
+                "say": "Kein Block kommt auf vier Versionen: Der generische Kontext kommt zu früh. Die ersten drei Kontexte eines Blocks behalten je eine eigene Version; erst der, der die <code>max_versions</code>-te bekäme, wird durch <code>{}</code> ersetzt."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versionen.to_a.any? { |pc, versionen| versionen.to_a.any? { |kontext, code| !jit.version_fuer(pc, kontext).equal?(code) } } }.(GedeckelterYjit.new(method(:wandern)))",
+                "say": "Die Grenze hält. Aber fragst du nach einem Kontext, der schon seine Version hat, kommt eine andere zurück. Schau zuerst nach: Ist <code>versionen[kontext]</code> da, gib sie mit <code>return</code> zurück. Erst danach kommt die Frage, ob <code>{}</code> an der Reihe ist."
+              }
+            ]
           }
         ]
       },
@@ -66019,7 +66723,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>, then <code>return versions[ctx] if versions[ctx]</code>, then <code>ctx = {} if versions.size + 1 >= max_versions</code>, and last <code>versions[ctx] ||= compile(pc, ctx)</code> – the <code>||=</code> compiles the generic version once and reuses it after that.",
-            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log"
+            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
+            "feedback": [
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.any? { |versions| versions.size > 3 && !versions.key?({}) } }.(CappedYjit.new(method(:drift)))",
+                "say": "The loop block of <code>drift</code> has four versions, but none of them is the generic one: the fourth was still compiled for its own context. When three are there, a new one would be the fourth. So count the new one too, <code>versions.size + 1</code>, and take <code>{}</code> then."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.all? { |versions| versions.size < 4 } }.(CappedYjit.new(method(:drift)))",
+                "say": "No block gets to four versions: the generic context comes too early. The first three contexts of a block each keep a version of their own; only the one that would be the <code>max_versions</code>-th is replaced by <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
+                "say": "The limit holds. But when you ask for a context that already has its version, another one comes back. Look first: if <code>versions[ctx]</code> is there, give it back with <code>return</code>. Only after that comes the question whether <code>{}</code> is due."
+              }
+            ]
           }
         ]
       },
@@ -66079,7 +66797,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>、次に<code>return versions[ctx] if versions[ctx]</code>、次に<code>ctx = {} if versions.size + 1 >= max_versions</code>、最後に<code>versions[ctx] ||= compile(pc, ctx)</code>だよ。<code>||=</code>が汎用バージョンを1回だけコンパイルして、あとはそれを使い回すんだ。",
-            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log"
+            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
+            "feedback": [
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.any? { |versions| versions.size > 3 && !versions.key?({}) } }.(CappedYjit.new(method(:drift)))",
+                "say": "<code>drift</code>のループのブロックにはバージョンが4つあるけれど、汎用のものが1つもないよ。4つ目も、まだ自分のコンテキスト用にコンパイルされているんだ。もう3つあるなら、新しいのは4つ目だね。新しい分も入れて<code>versions.size + 1</code>で数えて、そのときに<code>{}</code>を使おう。"
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.all? { |versions| versions.size < 4 } }.(CappedYjit.new(method(:drift)))",
+                "say": "どのブロックもバージョンが4つまで届いていないよ。汎用コンテキストになるのが早すぎるんだ。ブロックの最初の3つのコンテキストには、それぞれ自分のバージョンがあるよ。<code>{}</code>に替えるのは、<code>max_versions</code>番目になるものからだね。"
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
+                "say": "上限は守られているよ。でも、もうバージョンがあるコンテキストを渡しても、別のものが返ってくるんだ。まず調べよう。<code>versions[ctx]</code>があれば、<code>return</code>で返すんだ。<code>{}</code>にするかどうかを考えるのは、そのあとだよ。"
+              }
+            ]
           }
         ]
       },
@@ -66139,7 +66871,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>, puis <code>return versions[ctx] if versions[ctx]</code>, puis <code>ctx = {} if versions.size + 1 >= max_versions</code>, et enfin <code>versions[ctx] ||= compile(pc, ctx)</code> – le <code>||=</code> compile la version générique une fois et la réutilise ensuite.",
-            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log"
+            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
+            "feedback": [
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.any? { |versions| versions.size > 3 && !versions.key?({}) } }.(CappedYjit.new(method(:drift)))",
+                "say": "Le bloc de boucle de <code>drift</code> a quatre versions, mais aucune n'est la version générique : la quatrième a encore été compilée pour son propre contexte. Quand il y en a trois, une nouvelle serait la quatrième. Comptez donc aussi la nouvelle, <code>versions.size + 1</code>, et prenez alors <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.all? { |versions| versions.size < 4 } }.(CappedYjit.new(method(:drift)))",
+                "say": "Aucun bloc n'arrive à quatre versions : le contexte générique vient trop tôt. Les trois premiers contextes d'un bloc gardent chacun leur version ; seul celui qui aurait la <code>max_versions</code>-ième est remplacé par <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
+                "say": "La limite tient. Mais quand on demande un contexte qui a déjà sa version, c'en est une autre qui revient. Regardez d'abord : si <code>versions[ctx]</code> existe, renvoyez-la avec <code>return</code>. Ce n'est qu'ensuite que se pose la question de <code>{}</code>."
+              }
+            ]
           }
         ]
       },
@@ -66199,7 +66945,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>, poi <code>return versions[ctx] if versions[ctx]</code>, poi <code>ctx = {} if versions.size + 1 >= max_versions</code>, e infine <code>versions[ctx] ||= compile(pc, ctx)</code> – il <code>||=</code> compila la versione generica una volta e poi la riusa.",
-            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log"
+            "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
+            "feedback": [
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.any? { |versions| versions.size > 3 && !versions.key?({}) } }.(CappedYjit.new(method(:drift)))",
+                "say": "Il blocco del ciclo di <code>drift</code> ha quattro versioni, ma nessuna è quella generica: la quarta è stata ancora compilata per il suo contesto. Quando ce ne sono tre, una nuova sarebbe la quarta. Conta quindi anche quella nuova, <code>versions.size + 1</code>, e prendi allora <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.values.all? { |versions| versions.size < 4 } }.(CappedYjit.new(method(:drift)))",
+                "say": "Nessun blocco arriva a quattro versioni: il contesto generico arriva troppo presto. I primi tre contesti di un blocco tengono ognuno la propria versione; solo quello che avrebbe la <code>max_versions</code>-esima viene sostituito da <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
+                "say": "Il limite tiene. Ma se chiedi un contesto che ha già la sua versione, ne torna un'altra. Guarda prima: se <code>versions[ctx]</code> c'è, restituiscila con <code>return</code>. Solo dopo viene la domanda se è il turno di <code>{}</code>."
+              }
+            ]
           }
         ]
       }
@@ -66253,7 +67013,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(schnell, gemischt, verkettet) { schnell == [[\"v1\", :Param, :breite], [\"v2\", :Param, :hoehe], [nil, :GuardType, \"v1\", :Fixnum], [nil, :GuardType, \"v2\", :Fixnum], [\"v3\", :FixnumMult, \"v1\", \"v2\"], [nil, :Return, \"v3\"]] && gemischt == zu_hir(method(:flaeche)) && verkettet.map { |insn| insn[1] } == %i[Param Param GuardType GuardType FixnumMult Const FixnumAdd Return] }.(spezialisiere(zu_hir(method(:flaeche)), { breite: [Integer], hoehe: [Integer] }), spezialisiere(zu_hir(method(:flaeche)), { breite: [Integer, Float], hoehe: [Integer] }), spezialisiere(zu_hir(method(:rechnung)), { preis: [Integer], anzahl: [Integer] }))",
             "hint": "<code>links, name, rechts = args</code>, dann für einen Send: <code>fixnum_op(name) && bekannt[links] && bekannt[rechts]</code>. Die Guards: <code>[links, rechts].uniq.select { |v| bekannt[v] == :vermutet }.map { |v| [nil, :GuardType, v, :Fixnum] }</code>, danach <code>[ziel, fixnum_op(name), links, rechts]</code> – und <code>bekannt[ziel] = :sicher</code>.",
-            "solution": "def spezialisiere(hir, profil)\n  bekannt = {}\n  hir.flat_map do |ziel, op, *args|\n    links, name, rechts = args\n    if op == :Param && profil[links] == [Integer]\n      bekannt[ziel] = :vermutet\n    elsif op == :Const && links.is_a?(Integer)\n      bekannt[ziel] = :sicher\n    elsif op == :SendWithoutBlock && fixnum_op(name) && bekannt[links] && bekannt[rechts]\n      waechter = [links, rechts].uniq.select { |v| bekannt[v] == :vermutet }\n      bekannt[ziel] = :sicher\n      next waechter.map { |v| [nil, :GuardType, v, :Fixnum] } + [[ziel, fixnum_op(name), links, rechts]]\n    end\n    [[ziel, op, *args]]\n  end\nend\n\nzeige_hir spezialisiere(zu_hir(method(:flaeche)), { breite: [Integer], hoehe: [Integer] })"
+            "solution": "def spezialisiere(hir, profil)\n  bekannt = {}\n  hir.flat_map do |ziel, op, *args|\n    links, name, rechts = args\n    if op == :Param && profil[links] == [Integer]\n      bekannt[ziel] = :vermutet\n    elsif op == :Const && links.is_a?(Integer)\n      bekannt[ziel] = :sicher\n    elsif op == :SendWithoutBlock && fixnum_op(name) && bekannt[links] && bekannt[rechts]\n      waechter = [links, rechts].uniq.select { |v| bekannt[v] == :vermutet }\n      bekannt[ziel] = :sicher\n      next waechter.map { |v| [nil, :GuardType, v, :Fixnum] } + [[ziel, fixnum_op(name), links, rechts]]\n    end\n    [[ziel, op, *args]]\n  end\nend\n\nzeige_hir spezialisiere(zu_hir(method(:flaeche)), { breite: [Integer], hoehe: [Integer] })",
+            "feedback": [
+              {
+                "if": "!spezialisiere(zu_hir(method(:flaeche)), { breite: [Integer], hoehe: [Integer] }).all?(Array)",
+                "say": "Eine Instruktion ist in ihre Teile zerfallen. <code>flat_map</code> hängt die Listen aneinander, die der Block zurückgibt, darum braucht eine einzelne Instruktion ein zweites Paar Klammern um sich: eine Liste mit einer Instruktion darin, wie <code>[[ziel, op, *args]]</code> im Starter."
+              },
+              {
+                "if": "spezialisiere(zu_hir(method(:flaeche)), { breite: [Integer], hoehe: [Integer] }) == zu_hir(method(:flaeche))",
+                "say": "<code>flaeche</code> kommt unverändert zurück, obwohl beide Parameter immer Integers waren. Schau an zwei Stellen nach. Ein Send nennt seine Operanden beim Wert, <code>\"v1\"</code>, also braucht <code>bekannt</code> als Schlüssel <code>ziel</code>, nicht den Namen des Parameters. Und die neue Liste muss das sein, was der Block zurückgibt, etwa mit <code>next</code>."
+              },
+              {
+                "if": "spezialisiere(zu_hir(method(:flaeche)), { breite: [Integer, Float], hoehe: [Integer] }) != zu_hir(method(:flaeche))",
+                "say": "Mit <code>breite: [Integer, Float]</code> soll die HIR bleiben, wie sie ist, und deine ändert sich. Ein Parameter, der manchmal ein Float war, würde immer wieder an seinem Guard scheitern. Nur ein Profil, das genau <code>[Integer]</code> ist, zählt: Vergleich mit <code>==</code>."
+              },
+              {
+                "if": "spezialisiere(zu_hir(method(:rechnung)), { preis: [Integer], anzahl: [Integer] }).count { |insn| insn[1] == :GuardType } > 2",
+                "say": "<code>flaeche</code> stimmt, aber <code>rechnung</code> bekommt mehr als zwei Guards. Nur die zwei Parameter muss man prüfen. Die Konstante 2 und das Ergebnis der <code>FixnumMult</code> sind sicher Fixnums: Sie stehen in <code>bekannt</code> als <code>:sicher</code>, und ein <code>GuardType</code> ist nur für <code>:vermutet</code> da."
+              },
+              {
+                "if": "spezialisiere(zu_hir(method(:rechnung)), { preis: [Integer], anzahl: [Integer] }).any? { |insn| insn[1] == :SendWithoutBlock }",
+                "say": "In <code>rechnung</code> bleibt ein <code>SendWithoutBlock</code> übrig: Das <code>+</code> kennt nicht beide Operanden. Der eine ist das Ergebnis der Multiplikation, der andere die Konstante 2. Beide gehören als <code>:sicher</code> in <code>bekannt</code>, das Ergebnis, sobald du die Fixnum-Instruktion machst."
+              }
+            ]
           }
         ]
       },
@@ -66305,7 +67087,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fast, mixed, chained) { fast == [[\"v1\", :Param, :w], [\"v2\", :Param, :h], [nil, :GuardType, \"v1\", :Fixnum], [nil, :GuardType, \"v2\", :Fixnum], [\"v3\", :FixnumMult, \"v1\", \"v2\"], [nil, :Return, \"v3\"]] && mixed == to_hir(method(:area)) && chained.map { |insn| insn[1] } == %i[Param Param GuardType GuardType FixnumMult Const FixnumAdd Return] }.(specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }), specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }), specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }))",
             "hint": "<code>left, name, right = args</code>, then for a Send: <code>fixnum_op(name) && known[left] && known[right]</code>. The guards: <code>[left, right].uniq.select { |v| known[v] == :param }.map { |v| [nil, :GuardType, v, :Fixnum] }</code>, then <code>[dst, fixnum_op(name), left, right]</code> – and <code>known[dst] = :sure</code>.",
-            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })"
+            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })",
+            "feedback": [
+              {
+                "if": "!specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }).all?(Array)",
+                "say": "An instruction fell apart into its pieces. <code>flat_map</code> joins the lists that the block gives back, so a single instruction needs a second pair of brackets around it: a list with one instruction in it, like <code>[[dst, op, *args]]</code> in the starter."
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }) == to_hir(method(:area))",
+                "say": "<code>area</code> comes back unchanged, although both parameters were always Integers. Look at two places. A Send names its operands by value, <code>\"v1\"</code>, so <code>known</code> needs <code>dst</code> as its key, not the parameter's name. And the new list must be what the block gives back, with <code>next</code> for example."
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }) != to_hir(method(:area))",
+                "say": "With <code>w: [Integer, Float]</code> the HIR should stay as it is, and yours changes. A parameter that was sometimes a Float would keep failing its guard. Only a profile that is exactly <code>[Integer]</code> counts: compare with <code>==</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).count { |insn| insn[1] == :GuardType } > 2",
+                "say": "<code>area</code> is right, but <code>bill</code> gets more than two guards. Only the two parameters need checking. The constant 2 and the result of the <code>FixnumMult</code> are certainly Fixnums: they stand in <code>known</code> as <code>:sure</code>, and a <code>GuardType</code> is only for <code>:param</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).any? { |insn| insn[1] == :SendWithoutBlock }",
+                "say": "In <code>bill</code> a <code>SendWithoutBlock</code> is left over: the <code>+</code> does not know both of its operands. One is the result of the multiplication, the other the constant 2. Both belong into <code>known</code> as <code>:sure</code>, the result as soon as you make the Fixnum instruction."
+              }
+            ]
           }
         ]
       },
@@ -66357,7 +67161,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fast, mixed, chained) { fast == [[\"v1\", :Param, :w], [\"v2\", :Param, :h], [nil, :GuardType, \"v1\", :Fixnum], [nil, :GuardType, \"v2\", :Fixnum], [\"v3\", :FixnumMult, \"v1\", \"v2\"], [nil, :Return, \"v3\"]] && mixed == to_hir(method(:area)) && chained.map { |insn| insn[1] } == %i[Param Param GuardType GuardType FixnumMult Const FixnumAdd Return] }.(specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }), specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }), specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }))",
             "hint": "<code>left, name, right = args</code>。Sendなら<code>fixnum_op(name) && known[left] && known[right]</code>。ガードは<code>[left, right].uniq.select { |v| known[v] == :param }.map { |v| [nil, :GuardType, v, :Fixnum] }</code>、そのあと<code>[dst, fixnum_op(name), left, right]</code> ― それから<code>known[dst] = :sure</code>だよ。",
-            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })"
+            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })",
+            "feedback": [
+              {
+                "if": "!specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }).all?(Array)",
+                "say": "命令がばらばらになっているよ。<code>flat_map</code>はブロックが返すリストをつなげるんだ。だから、1つだけの命令にも、外側にもう1組の角かっこが必要だよ。スターターの<code>[[dst, op, *args]]</code>のように、命令が1つ入ったリストにしよう。"
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }) == to_hir(method(:area))",
+                "say": "引数は2つともいつもIntegerだったのに、<code>area</code>が変わらずに返ってきているよ。見るところは2つ。Sendはオペランドを<code>\"v1\"</code>のような値の名前で呼ぶから、<code>known</code>のキーは引数の名前ではなく<code>dst</code>にしよう。それから、新しいリストがブロックの返す値になっているかな。たとえば<code>next</code>で返せるよ。"
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }) != to_hir(method(:area))",
+                "say": "<code>w: [Integer, Float]</code>ならHIRは変わらないはずなのに、変わっているよ。ときどきFloatだった引数は、ガードに何度も引っかかってしまうんだ。数えるのは、プロファイルがちょうど<code>[Integer]</code>のときだけ。<code>==</code>で比べよう。"
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).count { |insn| insn[1] == :GuardType } > 2",
+                "say": "<code>area</code>は合っているけれど、<code>bill</code>のガードが2つより多いよ。調べる必要があるのは2つの引数だけなんだ。定数の2と<code>FixnumMult</code>の結果は確実にFixnumだから、<code>known</code>では<code>:sure</code>だね。<code>GuardType</code>を付けるのは<code>:param</code>のときだけにしよう。"
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).any? { |insn| insn[1] == :SendWithoutBlock }",
+                "say": "<code>bill</code>に<code>SendWithoutBlock</code>が1つ残っているよ。<code>+</code>のオペランドが、2つともは既知になっていないんだ。1つは掛け算の結果、もう1つは定数の2だね。どちらも<code>:sure</code>として<code>known</code>に入れよう。結果のほうは、Fixnum命令を作るときに入れるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -66409,7 +67235,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fast, mixed, chained) { fast == [[\"v1\", :Param, :w], [\"v2\", :Param, :h], [nil, :GuardType, \"v1\", :Fixnum], [nil, :GuardType, \"v2\", :Fixnum], [\"v3\", :FixnumMult, \"v1\", \"v2\"], [nil, :Return, \"v3\"]] && mixed == to_hir(method(:area)) && chained.map { |insn| insn[1] } == %i[Param Param GuardType GuardType FixnumMult Const FixnumAdd Return] }.(specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }), specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }), specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }))",
             "hint": "<code>left, name, right = args</code>, puis pour un Send : <code>fixnum_op(name) && known[left] && known[right]</code>. Les gardes : <code>[left, right].uniq.select { |v| known[v] == :param }.map { |v| [nil, :GuardType, v, :Fixnum] }</code>, puis <code>[dst, fixnum_op(name), left, right]</code> – et <code>known[dst] = :sure</code>.",
-            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })"
+            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })",
+            "feedback": [
+              {
+                "if": "!specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }).all?(Array)",
+                "say": "Une instruction s'est défaite en morceaux. <code>flat_map</code> met bout à bout les listes que renvoie le bloc ; une instruction seule a donc besoin d'une seconde paire de crochets : une liste qui contient une instruction, comme <code>[[dst, op, *args]]</code> dans le code de départ."
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }) == to_hir(method(:area))",
+                "say": "<code>area</code> revient inchangée, alors que les deux paramètres ont toujours été des Integers. Regardez à deux endroits. Un Send désigne ses opérandes par le nom de la valeur, <code>\"v1\"</code> : la clé dans <code>known</code> doit donc être <code>dst</code>, pas le nom du paramètre. Et la nouvelle liste doit être ce que renvoie le bloc, par exemple avec <code>next</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }) != to_hir(method(:area))",
+                "say": "Avec <code>w: [Integer, Float]</code>, le HIR doit rester tel quel, et le vôtre change. Un paramètre qui a parfois été un Float échouerait sans cesse à sa garde. Seul compte un profil qui est exactement <code>[Integer]</code> : comparez avec <code>==</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).count { |insn| insn[1] == :GuardType } > 2",
+                "say": "<code>area</code> est juste, mais <code>bill</code> reçoit plus de deux gardes. Seuls les deux paramètres ont besoin d'être vérifiés. La constante 2 et le résultat du <code>FixnumMult</code> sont à coup sûr des Fixnums : ils figurent dans <code>known</code> comme <code>:sure</code>, et un <code>GuardType</code> n'est là que pour <code>:param</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).any? { |insn| insn[1] == :SendWithoutBlock }",
+                "say": "Dans <code>bill</code>, il reste un <code>SendWithoutBlock</code> : le <code>+</code> ne connaît pas ses deux opérandes. L'un est le résultat de la multiplication, l'autre la constante 2. Les deux doivent figurer dans <code>known</code> comme <code>:sure</code>, le résultat dès que vous créez l'instruction Fixnum."
+              }
+            ]
           }
         ]
       },
@@ -66461,7 +67309,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fast, mixed, chained) { fast == [[\"v1\", :Param, :w], [\"v2\", :Param, :h], [nil, :GuardType, \"v1\", :Fixnum], [nil, :GuardType, \"v2\", :Fixnum], [\"v3\", :FixnumMult, \"v1\", \"v2\"], [nil, :Return, \"v3\"]] && mixed == to_hir(method(:area)) && chained.map { |insn| insn[1] } == %i[Param Param GuardType GuardType FixnumMult Const FixnumAdd Return] }.(specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }), specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }), specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }))",
             "hint": "<code>left, name, right = args</code>, poi per un Send: <code>fixnum_op(name) && known[left] && known[right]</code>. Le guardie: <code>[left, right].uniq.select { |v| known[v] == :param }.map { |v| [nil, :GuardType, v, :Fixnum] }</code>, poi <code>[dst, fixnum_op(name), left, right]</code> – e <code>known[dst] = :sure</code>.",
-            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })"
+            "solution": "def specialize(hir, profile)\n  known = {}\n  hir.flat_map do |dst, op, *args|\n    left, name, right = args\n    if op == :Param && profile[left] == [Integer]\n      known[dst] = :param\n    elsif op == :Const && left.is_a?(Integer)\n      known[dst] = :sure\n    elsif op == :SendWithoutBlock && fixnum_op(name) && known[left] && known[right]\n      guards = [left, right].uniq.select { |v| known[v] == :param }\n      known[dst] = :sure\n      next guards.map { |v| [nil, :GuardType, v, :Fixnum] } + [[dst, fixnum_op(name), left, right]]\n    end\n    [[dst, op, *args]]\n  end\nend\n\nshow_hir specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] })",
+            "feedback": [
+              {
+                "if": "!specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }).all?(Array)",
+                "say": "Un'istruzione si è sfasciata nei suoi pezzi. <code>flat_map</code> unisce le liste che il blocco restituisce, quindi a un'istruzione da sola serve una seconda coppia di parentesi quadre: una lista con dentro un'istruzione, come <code>[[dst, op, *args]]</code> nel codice di partenza."
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer], h: [Integer] }) == to_hir(method(:area))",
+                "say": "<code>area</code> torna invariata, anche se tutti e due i parametri sono sempre stati Integer. Guarda in due punti. Un Send indica i suoi operandi con il nome del valore, <code>\"v1\"</code>, quindi in <code>known</code> la chiave deve essere <code>dst</code>, non il nome del parametro. E la nuova lista deve essere ciò che il blocco restituisce, per esempio con <code>next</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:area)), { w: [Integer, Float], h: [Integer] }) != to_hir(method(:area))",
+                "say": "Con <code>w: [Integer, Float]</code> la HIR deve restare com'è, e la tua cambia. Un parametro che a volte è stato un Float continuerebbe a fallire la sua guardia. Conta solo un profilo che è esattamente <code>[Integer]</code>: confronta con <code>==</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).count { |insn| insn[1] == :GuardType } > 2",
+                "say": "<code>area</code> è giusta, ma <code>bill</code> riceve più di due guardie. Solo i due parametri vanno controllati. La costante 2 e il risultato della <code>FixnumMult</code> sono di sicuro Fixnum: in <code>known</code> stanno come <code>:sure</code>, e un <code>GuardType</code> serve solo per <code>:param</code>."
+              },
+              {
+                "if": "specialize(to_hir(method(:bill)), { price: [Integer], count: [Integer] }).any? { |insn| insn[1] == :SendWithoutBlock }",
+                "say": "In <code>bill</code> resta un <code>SendWithoutBlock</code>: il <code>+</code> non conosce tutti e due i suoi operandi. Uno è il risultato della moltiplicazione, l'altro la costante 2. Tutti e due vanno in <code>known</code> come <code>:sure</code>, il risultato appena crei l'istruzione Fixnum."
+              }
+            ]
           }
         ]
       }
@@ -66507,7 +67377,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == true && ->(a) { erreichbar?(a, a[0]) && !erreichbar?(a, \"Schinken\") && !erreichbar?([1], a) }.([\"x\", { k: \"y\" }])",
             "hint": "<code>next if obj.is_a?(Module) || markiert.any? { |m| m.equal?(obj) }</code>, dann <code>markiert &lt;&lt; obj</code> und <code>grau.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code>, weil eine Zahl <code>nil</code> antwortet. Vergleich mit <code>equal?</code>: <code>include?</code> nimmt <code>==</code>, und zwei gleiche Arrays sind nicht dasselbe Objekt.",
-            "solution": "require \"objspace\"\n\ndef erreichbar?(wurzel, ziel)\n  markiert = []\n  grau = [wurzel]\n  until grau.empty?\n    obj = grau.shift\n    return true if obj.equal?(ziel)\n    next if obj.is_a?(Module) || markiert.any? { |m| m.equal?(obj) }\n\n    markiert << obj\n    grau.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nkiste = [\"Chunky\", [\"Speck\"]]\nkiste << kiste\nerreichbar?(kiste, kiste[1][0])"
+            "solution": "require \"objspace\"\n\ndef erreichbar?(wurzel, ziel)\n  markiert = []\n  grau = [wurzel]\n  until grau.empty?\n    obj = grau.shift\n    return true if obj.equal?(ziel)\n    next if obj.is_a?(Module) || markiert.any? { |m| m.equal?(obj) }\n\n    markiert << obj\n    grau.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nkiste = [\"Chunky\", [\"Speck\"]]\nkiste << kiste\nerreichbar?(kiste, kiste[1][0])",
+            "feedback": [
+              {
+                "if": "result == false && code.gsub(/#(?!\\{).*/, \"\").match?(/return false if .*(?:Module|markiert)/)",
+                "say": "<code>return false</code> beendet die ganze Methode, sobald ein Objekt übersprungen werden soll, lange bevor der Rest der Liste an der Reihe war. Ein einzelnes Objekt überspringst du mit <code>next</code>: Es macht mit dem nächsten aus der Liste weiter."
+              },
+              {
+                "if": "result == false",
+                "say": "Die Antwort ist <code>false</code>, aber es gibt einen Weg: von <code>kiste</code> zum inneren Array und von dort zum String. So weit kommt die Schleife nur, wenn jedes Objekt, das sie anschaut, seine eigenen Referenzen an <code>grau</code> anhängt, auch die weiter unten."
+              },
+              {
+                "if": "erreichbar?([\"x\"], \"ham\")",
+                "say": "Jetzt gilt alles als erreichbar: Auch für einen String, der nicht im Array ist, lautet die Antwort ja. <code>true</code> gehört nur an eine Stelle, dorthin, wo <code>obj</code> das <code>ziel</code> ist. Ist <code>grau</code> leer und nichts gefunden, ist die Antwort <code>false</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -66555,7 +67439,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>, then <code>marked &lt;&lt; obj</code> and <code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code> because a number answers <code>nil</code>. Compare with <code>equal?</code>: <code>include?</code> uses <code>==</code>, and two equal Arrays are not the same object.",
-            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])"
+            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
+            "feedback": [
+              {
+                "if": "result == false && code.gsub(/#(?!\\{).*/, \"\").match?(/return false if .*(?:Module|marked)/)",
+                "say": "<code>return false</code> ends the whole method as soon as one object is to be skipped, long before the rest of the list was looked at. Skipping a single object is the job of <code>next</code>: it goes on with the next one from the list."
+              },
+              {
+                "if": "result == false",
+                "say": "The answer is <code>false</code>, but there is a way: from <code>box</code> to the inner Array, and from there to the String. The loop only gets that far if every object it looks at puts its own references into <code>grey</code>, the ones deeper down too."
+              },
+              {
+                "if": "reachable?([\"x\"], \"ham\")",
+                "say": "Now everything counts as reachable: even for a String that is not in the Array the answer is yes. <code>true</code> belongs in one place only, where <code>obj</code> is <code>target</code>. When <code>grey</code> is empty and nothing was found, the answer is <code>false</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -66603,7 +67501,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>、それから<code>marked &lt;&lt; obj</code>と<code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code>。<code>Array(...)</code>なのは、数だと<code>nil</code>が返ってくるからだよ。比べるのは<code>equal?</code>でね：<code>include?</code>は<code>==</code>を使うし、等しい2つのArrayが同じオブジェクトとは限らないんだ。",
-            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])"
+            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
+            "feedback": [
+              {
+                "if": "result == false && code.gsub(/#(?!\\{).*/, \"\").match?(/return false if .*(?:Module|marked)/)",
+                "say": "<code>return false</code>だと、飛ばしたいオブジェクトに出会ったところでメソッド全体が終わってしまうよ。リストの残りはまだ見ていないのにね。1つだけ飛ばすなら<code>next</code>だよ。リストの次のオブジェクトへ進んでくれるんだ。"
+              },
+              {
+                "if": "result == false",
+                "say": "答えが<code>false</code>だけれど、道はあるよ。<code>box</code>から内側のArrayへ、そこからStringへ行けるんだ。ループがそこまで届くのは、見たオブジェクトがそれぞれ自分の参照を<code>grey</code>に足すときだけだよ。もっと奥のオブジェクトも同じだね。"
+              },
+              {
+                "if": "reachable?([\"x\"], \"ham\")",
+                "say": "今は何でも「たどり着ける」になっているよ。Arrayに入っていないStringでも、答えが「はい」なんだ。<code>true</code>を返すのは、<code>obj</code>が<code>target</code>だったところだけ。<code>grey</code>が空になっても見つからなければ、答えは<code>false</code>だよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -66651,7 +67563,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>, puis <code>marked &lt;&lt; obj</code> et <code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code> parce qu'un nombre répond <code>nil</code>. Comparez avec <code>equal?</code> : <code>include?</code> utilise <code>==</code>, et deux Arrays égaux ne sont pas le même objet.",
-            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])"
+            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
+            "feedback": [
+              {
+                "if": "result == false && code.gsub(/#(?!\\{).*/, \"\").match?(/return false if .*(?:Module|marked)/)",
+                "say": "<code>return false</code> termine toute la méthode dès qu'un objet est à passer, bien avant que le reste de la liste ait été examiné. Pour passer un seul objet, il y a <code>next</code> : il continue avec le suivant de la liste."
+              },
+              {
+                "if": "result == false",
+                "say": "La réponse est <code>false</code>, mais il y a un chemin : de <code>box</code> à l'Array intérieur, et de là à la String. La boucle n'arrive jusque-là que si chaque objet examiné ajoute ses propres références à <code>grey</code>, y compris ceux qui sont plus profonds."
+              },
+              {
+                "if": "reachable?([\"x\"], \"ham\")",
+                "say": "Maintenant, tout passe pour accessible : même pour une String qui n'est pas dans l'Array, la réponse est oui. <code>true</code> n'a sa place qu'à un endroit, là où <code>obj</code> est <code>target</code>. Quand <code>grey</code> est vide et que rien n'a été trouvé, la réponse est <code>false</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -66699,7 +67625,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>, poi <code>marked &lt;&lt; obj</code> e <code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code> perché un numero risponde <code>nil</code>. Confronta con <code>equal?</code>: <code>include?</code> usa <code>==</code>, e due Array uguali non sono lo stesso oggetto.",
-            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])"
+            "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
+            "feedback": [
+              {
+                "if": "result == false && code.gsub(/#(?!\\{).*/, \"\").match?(/return false if .*(?:Module|marked)/)",
+                "say": "<code>return false</code> chiude tutto il metodo appena c'è un oggetto da saltare, molto prima che il resto della lista sia stato guardato. Per saltare un solo oggetto c'è <code>next</code>: va avanti con il prossimo della lista."
+              },
+              {
+                "if": "result == false",
+                "say": "La risposta è <code>false</code>, ma una strada c'è: da <code>box</code> all'Array interno, e da lì alla String. Il ciclo arriva fin lì solo se ogni oggetto che guarda aggiunge i propri riferimenti a <code>grey</code>, anche quelli più in profondità."
+              },
+              {
+                "if": "reachable?([\"x\"], \"ham\")",
+                "say": "Adesso tutto risulta raggiungibile: anche per una String che non è nell'Array la risposta è sì. <code>true</code> va in un posto solo, dove <code>obj</code> è <code>target</code>. Quando <code>grey</code> è vuoto e non si è trovato niente, la risposta è <code>false</code>."
+              }
+            ]
           },
           {
             "t": "h",
