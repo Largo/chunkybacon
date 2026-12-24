@@ -1434,7 +1434,9 @@ HASHES_FEEDBACK = [
   [HASHES_FOX + %(fox[:age] = "3"), 4], [HASHES_FOX + %(fox[:age] = 3.5), 4],
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }), 5],
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }   # fox[:age] = 3), 5], [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nfox[:age]), 5],
-  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "fox[:age] = 3"), 5]
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "fox[:age] = 3"), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs 'fox[:age] = 3 \#{anything}'), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\#{fox[:name]}: fox[:age] = 3"), 5]
 ].freeze
 HASHES_FEEDBACK_DE = IN_GERMAN.(HASHES_FEEDBACK, { fox: "fuchs", food: "essen", age: "alter" })
 
@@ -5986,9 +5988,10 @@ show_browser DinerApp, "/bacon")]
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
 MORE_SOLUTIONS = {
-# zufall: a "#" inside a string is no comment
+# zufall: a "#" inside a string is no comment, rand inside an interpolation is code
 "zufall" => {
-  "en" => [%(totals = 100.times.map { |i| print "Roll #\#{i}: "; rand(1..6) + rand(1..6) }\nsevens = totals.count(7))],
+  "en" => [%(totals = 100.times.map { |i| print "Roll #\#{i}: "; rand(1..6) + rand(1..6) }\nsevens = totals.count(7)),
+           %(totals = 100.times.map { "\#{rand(1..6) + rand(1..6)}".to_i }\nsevens = totals.count(7))],
   "de" => [%(summen = 100.times.map { |i| print "Wurf #\#{i}: "; rand(1..6) + rand(1..6) }\nsiebener = summen.count(7))]
 },
 # hashes: the age and the food set in one line
