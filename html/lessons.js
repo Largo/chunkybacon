@@ -34905,9 +34905,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Führ zuerst die Zellen oben aus, damit <code>kamera</code> da ist. Dann nimm die auskommentierten Zeilen als Gerüst und bau die Würfel mit einer Schleife, jeder mit einem anderen <code>position.y</code>."
             ],
-            "check": "defined?(Three) && turm.is_a?(Three::Scene) && turm.children.count { |k| k.is_a?(Three::Mesh) } >= 3 && scenes.any? { |s| s.equal?(turm) }",
+            "check": "defined?(Three) && turm.is_a?(Three::Scene) && turm.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(turm) }",
             "hint": "Drei Würfel auf einmal: <code>3.times do |i|</code> … ein <code>Three::Mesh</code> bauen, <code>klotz.position.y = i - 1.0</code> setzen und mit <code>turm.add(klotz)</code> in die Szene hängen … <code>end</code>. Und nicht vergessen, zuerst die Zellen oben auszuführen, damit <code>kamera</code> existiert.",
-            "solution": "turm = Three::Scene.new\nturm.add(Three::AmbientLight.new(0xffffff, 0.4))\nlampe = Three::DirectionalLight.new(0xffffff, 2.0)\nlampe.position.set(2, 4, 3)\nturm.add(lampe)\n\n3.times do |i|\n  klotz = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  klotz.position.y = i - 1.0\n  turm.add(klotz)\nend\n\nshow_three turm, kamera do\n  turm.rotation.y += 0.01\nend"
+            "solution": "turm = Three::Scene.new\nturm.add(Three::AmbientLight.new(0xffffff, 0.4))\nlampe = Three::DirectionalLight.new(0xffffff, 2.0)\nlampe.position.set(2, 4, 3)\nturm.add(lampe)\n\n3.times do |i|\n  klotz = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  klotz.position.y = i - 1.0\n  turm.add(klotz)\nend\n\nshow_three turm, kamera do\n  turm.rotation.y += 0.01\nend",
+            "feedback": [
+              {
+                "if": "defined?(turm).nil?",
+                "say": "Einen <code>turm</code> gibt es noch nicht. Die Aufgabe möchte eine eigene Szene mit diesem Namen: <code>turm = Three::Scene.new</code>. Licht und Würfel kommen dann mit <code>turm.add</code> hinein."
+              },
+              {
+                "if": "turm.children.grep(Three::Mesh).empty?",
+                "say": "In <code>turm</code> ist noch kein Würfel. <code>Three::Mesh.new</code> baut ihn nur; zur Szene gehört er erst mit <code>turm.add</code>."
+              },
+              {
+                "if": "turm.children.grep(Three::Mesh).size < 3",
+                "say": "In <code>turm</code> sind weniger als drei Würfel. Jedes <code>Three::Mesh.new</code> ergibt genau einen Würfel, und wenn du denselben zweimal hinzufügst, bleibt es einer. In einer Schleife baust du in jeder Runde einen neuen, innerhalb des Blocks."
+              },
+              {
+                "if": "turm.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size < 3",
+                "say": "Würfel sind genug da, aber auf weniger als drei verschiedenen Höhen, einige stecken also ineinander. Gib jedem sein eigenes <code>position.y</code>; in der Demo sind die Würfel 1 hoch, also stapelst du sie in Schritten von 1."
+              },
+              {
+                "if": "scenes.none? { |s| s.equal?(turm) }",
+                "say": "Der Turm steht, nur zeigt ihn diese Zelle nicht. Der letzte Schritt ist <code>show_three</code> mit <code>turm</code> und <code>kamera</code>."
+              }
+            ]
           }
         ]
       },
@@ -34957,9 +34979,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Run the cells above first so <code>camera</code> exists. Then use the commented lines as the skeleton and build the cubes in a loop, each with a different <code>position.y</code>."
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.count { |k| k.is_a?(Three::Mesh) } >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
             "hint": "Three cubes at once: <code>3.times do |i|</code> … build a <code>Three::Mesh</code>, set <code>block.position.y = i - 1.0</code> and hang it in the scene with <code>tower.add(block)</code> … <code>end</code>. And remember to run the cells above first, so that <code>camera</code> exists.",
-            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend"
+            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
+            "feedback": [
+              {
+                "if": "defined?(tower).nil?",
+                "say": "There is no <code>tower</code> yet. The task asks for a scene of its own with this name: <code>tower = Three::Scene.new</code>. Light and cubes then go into it with <code>tower.add</code>."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).empty?",
+                "say": "There is no cube in <code>tower</code> yet. <code>Three::Mesh.new</code> only builds one; it becomes part of the scene with <code>tower.add</code>."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).size < 3",
+                "say": "Fewer than three cubes are in <code>tower</code>. Every <code>Three::Mesh.new</code> makes exactly one cube, and adding the same one twice still leaves one. In a loop, build a new cube in each round, inside the block."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size < 3",
+                "say": "There are enough cubes, but they stand at fewer than three different heights, so some sit inside each other. Give each its own <code>position.y</code>; the cubes are 1 high in the demo, so steps of 1 stack them neatly."
+              },
+              {
+                "if": "scenes.none? { |s| s.equal?(tower) }",
+                "say": "The tower is built, only this cell does not show it. The last step is <code>show_three</code> with <code>tower</code> and <code>camera</code>."
+              }
+            ]
           }
         ]
       },
@@ -35009,9 +35053,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず上のセルを実行して<code>camera</code>を作っておいてね。それからコメントの行を骨組みにして、ループで立方体を作ろう。それぞれ<code>position.y</code>を変えるんだよ。"
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.count { |k| k.is_a?(Three::Mesh) } >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
             "hint": "3つまとめて作るなら：<code>3.times do |i|</code> … <code>Three::Mesh</code>を作って<code>block.position.y = i - 1.0</code>を設定し、<code>tower.add(block)</code>でシーンに追加 … <code>end</code>。それから、<code>camera</code>ができるように、先に上のセルを実行しておくのを忘れないでね。",
-            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend"
+            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
+            "feedback": [
+              {
+                "if": "defined?(tower).nil?",
+                "say": "まだ<code>tower</code>がないよ。課題では、この名前で新しいシーンを作るんだったね。<code>tower = Three::Scene.new</code>と書いて、光と立方体は<code>tower.add</code>で入れていこう。"
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).empty?",
+                "say": "<code>tower</code>の中にまだ立方体がないよ。<code>Three::Mesh.new</code>は立方体を作るだけなんだ。<code>tower.add</code>で入れると、シーンの一部になるよ。"
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).size < 3",
+                "say": "<code>tower</code>の中の立方体が3つより少ないよ。<code>Three::Mesh.new</code>1回でできるのは1つだけ。同じものを2回入れても1つのままなんだ。ループなら、ブロックの中で毎回新しく作ろう。"
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size < 3",
+                "say": "立方体の数は足りているよ。でも高さが3種類より少ないから、重なって見えないものがあるんだ。それぞれに別の<code>position.y</code>をあげよう。デモの立方体は高さが1だから、1ずつずらすときれいに積めるよ。"
+              },
+              {
+                "if": "scenes.none? { |s| s.equal?(tower) }",
+                "say": "タワーはできているよ。でもこのセルではまだ表示していないんだ。最後に、<code>tower</code>と<code>camera</code>を渡して<code>show_three</code>を呼ぼう。"
+              }
+            ]
           }
         ]
       },
@@ -35061,9 +35127,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Exécutez d'abord les cellules ci-dessus pour que <code>camera</code> existe. Utilisez ensuite les lignes commentées comme squelette et construisez les cubes dans une boucle, chacun avec une <code>position.y</code> différente."
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.count { |k| k.is_a?(Three::Mesh) } >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
             "hint": "Trois cubes d'un coup : <code>3.times do |i|</code> … construisez un <code>Three::Mesh</code>, définissez <code>block.position.y = i - 1.0</code> et accrochez-le à la scène avec <code>tower.add(block)</code> … <code>end</code>. Et pensez à exécuter d'abord les cellules ci-dessus, pour que <code>camera</code> existe.",
-            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend"
+            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
+            "feedback": [
+              {
+                "if": "defined?(tower).nil?",
+                "say": "Il n'y a pas encore de <code>tower</code>. L'exercice demande une nouvelle scène qui porte ce nom : <code>tower = Three::Scene.new</code>. La lumière et les cubes s'y ajoutent ensuite avec <code>tower.add</code>."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).empty?",
+                "say": "Il n'y a pas encore de cube dans <code>tower</code>. <code>Three::Mesh.new</code> ne fait que le construire ; il entre dans la scène avec <code>tower.add</code>."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).size < 3",
+                "say": "Il y a moins de trois cubes dans <code>tower</code>. Chaque <code>Three::Mesh.new</code> donne un seul cube, et ajouter deux fois le même n'en fait toujours qu'un. Dans une boucle, construisez un nouveau cube à chaque tour, à l'intérieur du bloc."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size < 3",
+                "say": "Il y a assez de cubes, mais à moins de trois hauteurs différentes : certains sont donc l'un dans l'autre. Donnez à chacun sa propre <code>position.y</code> ; dans la démo, les cubes ont une hauteur de 1, des pas de 1 les empilent donc bien."
+              },
+              {
+                "if": "scenes.none? { |s| s.equal?(tower) }",
+                "say": "La tour est construite, mais cette cellule ne l'affiche pas. La dernière étape est <code>show_three</code> avec <code>tower</code> et <code>camera</code>."
+              }
+            ]
           }
         ]
       },
@@ -35113,9 +35201,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Esegui prima le celle qui sopra, così <code>camera</code> esiste. Poi usa le righe commentate come scheletro e costruisci i cubi in un ciclo, ognuno con un <code>position.y</code> diverso."
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.count { |k| k.is_a?(Three::Mesh) } >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
             "hint": "Tre cubi in un colpo solo: <code>3.times do |i|</code> … costruisci una <code>Three::Mesh</code>, imposta <code>block.position.y = i - 1.0</code> e appendila alla scena con <code>tower.add(block)</code> … <code>end</code>. E ricordati di eseguire prima le celle qui sopra, così <code>camera</code> esiste.",
-            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend"
+            "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
+            "feedback": [
+              {
+                "if": "defined?(tower).nil?",
+                "say": "Non c'è ancora nessuna <code>tower</code>. L'esercizio chiede una scena nuova con questo nome: <code>tower = Three::Scene.new</code>. La luce e i cubi si aggiungono poi con <code>tower.add</code>."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).empty?",
+                "say": "In <code>tower</code> non c'è ancora nessun cubo. <code>Three::Mesh.new</code> lo costruisce soltanto; entra nella scena con <code>tower.add</code>."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).size < 3",
+                "say": "In <code>tower</code> ci sono meno di tre cubi. Ogni <code>Three::Mesh.new</code> crea un solo cubo, e se aggiungi due volte lo stesso ne resta uno. In un ciclo costruisci un cubo nuovo a ogni giro, dentro il blocco."
+              },
+              {
+                "if": "tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size < 3",
+                "say": "I cubi bastano, ma stanno a meno di tre altezze diverse, quindi alcuni sono uno dentro l'altro. Dai a ciascuno la sua <code>position.y</code>; nella demo i cubi sono alti 1, quindi con passi di 1 si impilano bene."
+              },
+              {
+                "if": "scenes.none? { |s| s.equal?(tower) }",
+                "say": "La torre è costruita, ma questa cella non la mostra. L'ultimo passo è <code>show_three</code> con <code>tower</code> e <code>camera</code>."
+              }
+            ]
           }
         ]
       }
@@ -35185,7 +35295,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"karte.pptx\") && (k = Pptx::Presentation.open(\"karte.pptx\")).slides.size >= 3 && k.slides.all? { |f| !f.shapes.title.nil? && !f.shapes.title.text.strip.empty? }",
             "hint": "Drei Folien, jede mit einem Layout, das einen Titel hat (\"Title Slide\", \"Title and Content\"), jeweils <code>shapes.title.text</code> setzen – und am Ende <code>karte.save(\"karte.pptx\")</code>. Der Download muss unter <em>dieser</em> Zelle erscheinen.",
-            "solution": "karte = Pptx::Presentation.new_default\ntitel = karte.slides.add(karte.slide_layouts[\"Title Slide\"])\ntitel.shapes.title.text = \"Speisekarte\"\n%w[Vorspeisen Hauptgänge].each do |gang|\n  folie = karte.slides.add(karte.slide_layouts[\"Title and Content\"])\n  folie.shapes.title.text = gang\n  folie.placeholders[1].text_frame.text = \"Speck\nEier\"\nend\nkarte.save(\"karte.pptx\")"
+            "solution": "karte = Pptx::Presentation.new_default\ntitel = karte.slides.add(karte.slide_layouts[\"Title Slide\"])\ntitel.shapes.title.text = \"Speisekarte\"\n%w[Vorspeisen Hauptgänge].each do |gang|\n  folie = karte.slides.add(karte.slide_layouts[\"Title and Content\"])\n  folie.shapes.title.text = gang\n  folie.placeholders[1].text_frame.text = \"Speck\nEier\"\nend\nkarte.save(\"karte.pptx\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"karte.pptx\")",
+                "say": "Diese Zelle hat keine Datei <code>karte.pptx</code> geschrieben. Bis du sie speicherst, gibt es eine Präsentation nur im Speicher. Beende die Zelle mit <code>save</code> und genau diesem Dateinamen."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"karte.pptx\").slides.size < 3",
+                "say": "Die gespeicherte Datei hat weniger als drei Folien. Die Aufgabe möchte eine Titelfolie und mindestens zwei weitere, jede mit einem eigenen <code>slides.add</code>. Speichere erst ganz am Ende: Eine Folie, die nach <code>save</code> dazukommt, fehlt in der Datei."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"karte.pptx\").slides.any? { |s| s.shapes.title.nil? }",
+                "say": "Mindestens eine Folie hat keinen Platz für einen Titel, weil ihr Layout keinen vorsieht: <code>\"Blank\"</code> ist so eines. Nimm für jede Folie ein Layout mit Titel, zum Beispiel <code>\"Title and Content\"</code>."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"karte.pptx\").slides.any? { |s| s.shapes.title.text.strip.empty? }",
+                "say": "Die Folien sind da, aber mindestens ein Titel ist noch leer. Das Layout gibt der Folie nur ein Titelfeld; du füllst es mit <code>shapes.title.text =</code>, bei jeder Folie."
+              }
+            ]
           }
         ]
       },
@@ -35253,7 +35381,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"menu.pptx\") && (m = Pptx::Presentation.open(\"menu.pptx\")).slides.size >= 3 && m.slides.all? { |s| !s.shapes.title.nil? && !s.shapes.title.text.strip.empty? }",
             "hint": "Three slides, each from a layout that has a title (\"Title Slide\", \"Title and Content\"), each with <code>shapes.title.text</code> set – and finally <code>menu.save(\"menu.pptx\")</code>. The download has to appear below <em>this</em> cell.",
-            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")"
+            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"menu.pptx\")",
+                "say": "This cell did not write a file <code>menu.pptx</code>. Until you save it, a presentation exists only in memory. End the cell with <code>save</code> and exactly this file name."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.size < 3",
+                "say": "The saved file has fewer than three slides. The task asks for a title slide and at least two more, each with its own <code>slides.add</code>. Save at the very end: a slide added after <code>save</code> is missing from the file."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.nil? }",
+                "say": "At least one slide has no place for a title, as its layout has none: <code>\"Blank\"</code> is one of those. Take a layout with a title for every slide, for example <code>\"Title and Content\"</code>."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.text.strip.empty? }",
+                "say": "The slides are there, but at least one title is still empty. The layout only gives the slide a title box; you fill it with <code>shapes.title.text =</code>, on every slide."
+              }
+            ]
           }
         ]
       },
@@ -35321,7 +35467,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"menu.pptx\") && (m = Pptx::Presentation.open(\"menu.pptx\")).slides.size >= 3 && m.slides.all? { |s| !s.shapes.title.nil? && !s.shapes.title.text.strip.empty? }",
             "hint": "スライドは3枚だよ。どれもタイトルのあるレイアウト（\"Title Slide\"、\"Title and Content\"）から作って、それぞれ<code>shapes.title.text</code>を設定しよう。最後に<code>menu.save(\"menu.pptx\")</code>。ダウンロードが<em>この</em>セルの下に出てくればOKだよ。",
-            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")"
+            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"menu.pptx\")",
+                "say": "このセルは<code>menu.pptx</code>というファイルを書き出していないよ。プレゼンは、保存するまでメモリの中にしかないんだ。セルの最後で、このとおりのファイル名を渡して<code>save</code>を呼ぼう。"
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.size < 3",
+                "say": "保存したファイルのスライドが3枚より少ないよ。課題では、タイトルスライドのほかに2枚以上必要だったね。1枚ごとに<code>slides.add</code>を呼ぼう。保存はいちばん最後にね。<code>save</code>のあとに足したスライドは、ファイルに入らないんだ。"
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.nil? }",
+                "say": "タイトルを入れる場所のないスライドがあるよ。<code>\"Blank\"</code>みたいに、レイアウトにタイトルがないものもあるんだ。どのスライドも、<code>\"Title and Content\"</code>のようなタイトルのあるレイアウトで作ろう。"
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.text.strip.empty? }",
+                "say": "スライドはそろっているよ。でも、まだ空っぽのタイトルがあるんだ。レイアウトが用意してくれるのは、タイトルの枠だけ。どのスライドでも、<code>shapes.title.text =</code>で文字を入れよう。"
+              }
+            ]
           }
         ]
       },
@@ -35389,7 +35553,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"menu.pptx\") && (m = Pptx::Presentation.open(\"menu.pptx\")).slides.size >= 3 && m.slides.all? { |s| !s.shapes.title.nil? && !s.shapes.title.text.strip.empty? }",
             "hint": "Trois diapositives, chacune issue d'une mise en page qui a un titre (\"Title Slide\", \"Title and Content\"), chacune avec <code>shapes.title.text</code> défini – et pour finir <code>menu.save(\"menu.pptx\")</code>. Le téléchargement doit apparaître sous <em>cette</em> cellule.",
-            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")"
+            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"menu.pptx\")",
+                "say": "Cette cellule n'a pas écrit de fichier <code>menu.pptx</code>. Tant que vous ne l'enregistrez pas, une présentation n'existe qu'en mémoire. Terminez la cellule par <code>save</code> et exactement ce nom de fichier."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.size < 3",
+                "say": "Le fichier enregistré compte moins de trois diapositives. L'exercice demande une diapositive de titre et au moins deux autres, chacune avec son propre <code>slides.add</code>. Enregistrez tout à la fin : une diapositive ajoutée après <code>save</code> manque dans le fichier."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.nil? }",
+                "say": "Au moins une diapositive n'a pas de place pour un titre, car sa mise en page n'en prévoit pas : c'est le cas de <code>\"Blank\"</code>. Prenez pour chaque diapositive une mise en page avec titre, par exemple <code>\"Title and Content\"</code>."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.text.strip.empty? }",
+                "say": "Les diapositives sont là, mais au moins un titre est encore vide. La mise en page ne fournit qu'une zone de titre ; vous la remplissez avec <code>shapes.title.text =</code>, sur chaque diapositive."
+              }
+            ]
           }
         ]
       },
@@ -35457,7 +35639,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"menu.pptx\") && (m = Pptx::Presentation.open(\"menu.pptx\")).slides.size >= 3 && m.slides.all? { |s| !s.shapes.title.nil? && !s.shapes.title.text.strip.empty? }",
             "hint": "Tre slide, ognuna da un layout che ha un titolo (\"Title Slide\", \"Title and Content\"), ognuna con <code>shapes.title.text</code> impostato, e infine <code>menu.save(\"menu.pptx\")</code>. Il download deve comparire sotto <em>questa</em> cella.",
-            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")"
+            "solution": "menu = Pptx::Presentation.new_default\ntitle = menu.slides.add(menu.slide_layouts[\"Title Slide\"])\ntitle.shapes.title.text = \"Menu\"\n%w[Starters Mains].each do |course|\n  slide = menu.slides.add(menu.slide_layouts[\"Title and Content\"])\n  slide.shapes.title.text = course\n  slide.placeholders[1].text_frame.text = \"Bacon\nEggs\"\nend\nmenu.save(\"menu.pptx\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"menu.pptx\")",
+                "say": "Questa cella non ha scritto nessun file <code>menu.pptx</code>. Finché non la salvi, una presentazione esiste solo in memoria. Chiudi la cella con <code>save</code> e proprio questo nome di file."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.size < 3",
+                "say": "Il file salvato ha meno di tre slide. L'esercizio chiede una slide del titolo e almeno altre due, ognuna con il suo <code>slides.add</code>. Salva proprio alla fine: una slide aggiunta dopo <code>save</code> manca nel file."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.nil? }",
+                "say": "Almeno una slide non ha posto per un titolo, perché il suo layout non lo prevede: <code>\"Blank\"</code> è uno di questi. Per ogni slide prendi un layout con il titolo, per esempio <code>\"Title and Content\"</code>."
+              },
+              {
+                "if": "Pptx::Presentation.open(\"menu.pptx\").slides.any? { |s| s.shapes.title.text.strip.empty? }",
+                "say": "Le slide ci sono, ma almeno un titolo è ancora vuoto. Il layout dà alla slide solo la casella del titolo; la riempi con <code>shapes.title.text =</code>, su ogni slide."
+              }
+            ]
           }
         ]
       }
@@ -35773,7 +35973,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"postkarte.jpg\") && PureJPEG.read(\"postkarte.jpg\").then { |img| [img.width, img.height, img[40, 10], img[40, 50]] }.then { |w, h, oben, unten| w == 80 && h == 60 && oben.b > 180 && oben.b > oben.r + 50 && unten.g > 120 && unten.r < 120 && unten.b < 120 }",
             "hint": "Ein <code>PureJPEG::Source::RawSource.new(80, 60) do |x, y| … end</code>, der für <code>y &lt; 30</code> <code>[100, 160, 230]</code> liefert und sonst <code>[60, 160, 60]</code> – dann <code>PureJPEG.encode(…).write(\"postkarte.jpg\")</code>.",
-            "solution": "require \"pure_jpeg\"\nkarte = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(karte).write(\"postkarte.jpg\")"
+            "solution": "require \"pure_jpeg\"\nkarte = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(karte).write(\"postkarte.jpg\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"postkarte.jpg\")",
+                "say": "Diese Zelle hat keine Datei <code>postkarte.jpg</code> geschrieben. <code>PureJPEG.encode</code> berechnet das JPEG nur, und <code>show_image</code> zeigt es nur. Gespeichert wird es mit <code>write</code> und diesem Dateinamen."
+              },
+              {
+                "if": "PureJPEG.read(\"postkarte.jpg\").then { |img| [img.width, img.height] != [80, 60] }",
+                "say": "Die Datei ist da, aber das Bild hat eine andere Grösse. Die Aufgabe möchte 80 Pixel in der Breite und 60 in der Höhe: <code>RawSource.new</code> nimmt zuerst die Breite, dann die Höhe."
+              },
+              {
+                "if": "PureJPEG.read(\"postkarte.jpg\").then { |img| [5, 55].any? { |y| (img[5, y].b - img[75, y].b).abs > 40 } }",
+                "say": "Die Farbe wechselt von links nach rechts. <code>x</code> zählt die Spalten, <code>y</code> zählt die Zeilen von oben nach unten. Ob oben oder unten, entscheidet <code>y</code>."
+              },
+              {
+                "if": "PureJPEG.read(\"postkarte.jpg\").then { |img| img[40, 10].g > img[40, 10].b && img[40, 50].b > img[40, 50].g }",
+                "say": "Die Postkarte steht auf dem Kopf: oben grün, unten blau. In einem Bild ist <code>y</code> in der obersten Zeile 0 und wächst nach unten, die kleinen Werte von <code>y</code> sind also der Himmel."
+              },
+              {
+                "if": "PureJPEG.read(\"postkarte.jpg\").width == 80",
+                "say": "Datei und Grösse stimmen, aber die Farben sind noch nicht die der Aufgabe. Der Block soll für die oberen 30 Zeilen <code>[100, 160, 230]</code> liefern und für die 30 darunter <code>[60, 160, 60]</code>."
+              }
+            ]
           }
         ]
       },
@@ -35825,7 +36047,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"postcard.jpg\") && PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height, img[40, 10], img[40, 50]] }.then { |w, h, top, bottom| w == 80 && h == 60 && top.b > 180 && top.b > top.r + 50 && bottom.g > 120 && bottom.r < 120 && bottom.b < 120 }",
             "hint": "A <code>PureJPEG::Source::RawSource.new(80, 60) do |x, y| … end</code> that returns <code>[100, 160, 230]</code> for <code>y &lt; 30</code> and <code>[60, 160, 60]</code> otherwise – then <code>PureJPEG.encode(…).write(\"postcard.jpg\")</code>.",
-            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")"
+            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"postcard.jpg\")",
+                "say": "This cell did not write a file <code>postcard.jpg</code>. <code>PureJPEG.encode</code> only computes the JPEG, and <code>show_image</code> only shows it. <code>write</code> with this file name saves it."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height] != [80, 60] }",
+                "say": "The file is there, but the picture has another size. The task asks for 80 pixels across and 60 down: <code>RawSource.new</code> takes the width first, then the height."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [5, 55].any? { |y| (img[5, y].b - img[75, y].b).abs > 40 } }",
+                "say": "The colour changes from left to right. <code>x</code> counts the columns, <code>y</code> counts the rows from top to bottom. Top and bottom half are a question for <code>y</code>."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| img[40, 10].g > img[40, 10].b && img[40, 50].b > img[40, 50].g }",
+                "say": "The postcard is upside down: green on top, blue at the bottom. In a picture <code>y</code> is 0 in the top row and grows downwards, so the small values of <code>y</code> are the sky."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").width == 80",
+                "say": "The file and its size are right, but the colours are not those of the task yet. The block should return <code>[100, 160, 230]</code> for the top 30 rows and <code>[60, 160, 60]</code> for the 30 below."
+              }
+            ]
           }
         ]
       },
@@ -35877,7 +36121,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"postcard.jpg\") && PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height, img[40, 10], img[40, 50]] }.then { |w, h, top, bottom| w == 80 && h == 60 && top.b > 180 && top.b > top.r + 50 && bottom.g > 120 && bottom.r < 120 && bottom.b < 120 }",
             "hint": "<code>PureJPEG::Source::RawSource.new(80, 60) do |x, y| … end</code>で、<code>y &lt; 30</code>なら<code>[100, 160, 230]</code>、それ以外なら<code>[60, 160, 60]</code>を返すようにしてみて。最後に<code>PureJPEG.encode(…).write(\"postcard.jpg\")</code>だよ。",
-            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")"
+            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"postcard.jpg\")",
+                "say": "このセルは<code>postcard.jpg</code>というファイルを書き出していないよ。<code>PureJPEG.encode</code>はJPEGを計算するだけ、<code>show_image</code>は見せるだけなんだ。このファイル名を渡して<code>write</code>で保存しよう。"
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height] != [80, 60] }",
+                "say": "ファイルはできているよ。でも、画像の大きさが違うんだ。課題は横80、縦60ピクセルだったね。<code>RawSource.new</code>には、先に幅、次に高さを渡そう。"
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [5, 55].any? { |y| (img[5, y].b - img[75, y].b).abs > 40 } }",
+                "say": "色が左右で変わっているよ。<code>x</code>は左からの列、<code>y</code>は上からの行を数えるんだ。上半分か下半分かは、<code>y</code>で決めよう。"
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| img[40, 10].g > img[40, 10].b && img[40, 50].b > img[40, 50].g }",
+                "say": "ポストカードが上下逆さまだよ。上が緑、下が青になっているんだ。画像では、いちばん上の行の<code>y</code>が0で、下へ行くほど大きくなるよ。だから<code>y</code>が小さいほうが空だね。"
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").width == 80",
+                "say": "ファイルも大きさも合っているよ。違うのは色だね。ブロックは、上の30行で<code>[100, 160, 230]</code>、その下の30行で<code>[60, 160, 60]</code>を返すようにしよう。"
+              }
+            ]
           }
         ]
       },
@@ -35929,7 +36195,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"postcard.jpg\") && PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height, img[40, 10], img[40, 50]] }.then { |w, h, top, bottom| w == 80 && h == 60 && top.b > 180 && top.b > top.r + 50 && bottom.g > 120 && bottom.r < 120 && bottom.b < 120 }",
             "hint": "Un <code>PureJPEG::Source::RawSource.new(80, 60) do |x, y| … end</code> qui renvoie <code>[100, 160, 230]</code> pour <code>y &lt; 30</code> et <code>[60, 160, 60]</code> sinon – puis <code>PureJPEG.encode(…).write(\"postcard.jpg\")</code>.",
-            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")"
+            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"postcard.jpg\")",
+                "say": "Cette cellule n'a pas écrit de fichier <code>postcard.jpg</code>. <code>PureJPEG.encode</code> ne fait que calculer le JPEG, et <code>show_image</code> ne fait que l'afficher. C'est <code>write</code>, avec ce nom de fichier, qui l'enregistre."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height] != [80, 60] }",
+                "say": "Le fichier est là, mais l'image a une autre taille. L'exercice demande 80 pixels en largeur et 60 en hauteur : <code>RawSource.new</code> prend d'abord la largeur, puis la hauteur."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [5, 55].any? { |y| (img[5, y].b - img[75, y].b).abs > 40 } }",
+                "say": "La couleur change de gauche à droite. <code>x</code> compte les colonnes, <code>y</code> compte les lignes de haut en bas. Moitié supérieure ou inférieure, c'est <code>y</code> qui en décide."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| img[40, 10].g > img[40, 10].b && img[40, 50].b > img[40, 50].g }",
+                "say": "La carte postale est à l'envers : vert en haut, bleu en bas. Dans une image, <code>y</code> vaut 0 à la ligne du haut et augmente vers le bas ; les petites valeurs de <code>y</code> sont donc le ciel."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").width == 80",
+                "say": "Le fichier et sa taille sont bons, mais les couleurs ne sont pas encore celles de l'exercice. Le bloc doit renvoyer <code>[100, 160, 230]</code> pour les 30 lignes du haut et <code>[60, 160, 60]</code> pour les 30 du dessous."
+              }
+            ]
           }
         ]
       },
@@ -35981,7 +36269,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"postcard.jpg\") && PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height, img[40, 10], img[40, 50]] }.then { |w, h, top, bottom| w == 80 && h == 60 && top.b > 180 && top.b > top.r + 50 && bottom.g > 120 && bottom.r < 120 && bottom.b < 120 }",
             "hint": "Un <code>PureJPEG::Source::RawSource.new(80, 60) do |x, y| … end</code> che restituisce <code>[100, 160, 230]</code> per <code>y &lt; 30</code> e altrimenti <code>[60, 160, 60]</code>, poi <code>PureJPEG.encode(…).write(\"postcard.jpg\")</code>.",
-            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")"
+            "solution": "require \"pure_jpeg\"\ncard = PureJPEG::Source::RawSource.new(80, 60) do |x, y|\n  y < 30 ? [100, 160, 230] : [60, 160, 60]\nend\nPureJPEG.encode(card).write(\"postcard.jpg\")",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"postcard.jpg\")",
+                "say": "Questa cella non ha scritto nessun file <code>postcard.jpg</code>. <code>PureJPEG.encode</code> calcola soltanto il JPEG, e <code>show_image</code> lo mostra soltanto. A salvarlo è <code>write</code>, con questo nome di file."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [img.width, img.height] != [80, 60] }",
+                "say": "Il file c'è, ma l'immagine ha un'altra dimensione. L'esercizio chiede 80 pixel in larghezza e 60 in altezza: <code>RawSource.new</code> prende prima la larghezza, poi l'altezza."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| [5, 55].any? { |y| (img[5, y].b - img[75, y].b).abs > 40 } }",
+                "say": "Il colore cambia da sinistra a destra. <code>x</code> conta le colonne, <code>y</code> conta le righe dall'alto in basso. Se è la metà superiore o inferiore lo decide <code>y</code>."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").then { |img| img[40, 10].g > img[40, 10].b && img[40, 50].b > img[40, 50].g }",
+                "say": "La cartolina è capovolta: verde in alto, azzurro in basso. In un'immagine <code>y</code> vale 0 nella riga più in alto e cresce verso il basso, quindi i valori piccoli di <code>y</code> sono il cielo."
+              },
+              {
+                "if": "PureJPEG.read(\"postcard.jpg\").width == 80",
+                "say": "Il file e la dimensione vanno bene, ma i colori non sono ancora quelli dell'esercizio. Il blocco deve restituire <code>[100, 160, 230]</code> per le 30 righe in alto e <code>[60, 160, 60]</code> per le 30 sotto."
+              }
+            ]
           }
         ]
       }
@@ -37962,9 +38272,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zuerst <code>pixel</code>: Mach aus dem Bild eine Liste von 64 Zeichen (ohne Zeilenumbrüche) und verwandle jedes mit <code>map</code> in 16 oder 0. Dann frag <code>lerner</code> mit <code>predict</code>."
             ],
-            "check": "ziffer == 7 && code.include?(\"predict\")",
+            "check": "ziffer == 7 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
             "hint": "<code>sieben.delete(\"\\n\").chars</code> gibt die 64 Zeichen; <code>map { |z| z == \"#\" ? 16 : 0 }</code> macht Zahlen daraus. <code>lerner.predict(Numo::DFloat[pixel])</code> will eine Tabelle mit einer Zeile pro Bild – hier eine Zeile –, und <code>[0]</code> holt die Antwort heraus.",
-            "solution": "sieben = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixel = sieben.delete(\"\\n\").chars.map { |z| z == \"#\" ? 16 : 0 }\nziffer = lerner.predict(Numo::DFloat[pixel])[0]"
+            "solution": "sieben = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixel = sieben.delete(\"\\n\").chars.map { |z| z == \"#\" ? 16 : 0 }\nziffer = lerner.predict(Numo::DFloat[pixel])[0]",
+            "feedback": [
+              {
+                "if": "ziffer.is_a?(Array) || ziffer.is_a?(Numo::NArray)",
+                "say": "In <code>ziffer</code> steckt eine ganze Liste. <code>predict</code> antwortet mit einem Eintrag pro Bild, auch wenn es nur ein Bild ist. Hol den ersten Eintrag mit <code>[0]</code> heraus."
+              },
+              {
+                "if": "ziffer.is_a?(String)",
+                "say": "<code>ziffer</code> ist ein Text, keine Zahl: <code>join</code> und <code>to_s</code> machen Strings. In der Antwort von <code>predict</code> stehen schon Zahlen; <code>[0]</code> holt die erste unverändert heraus."
+              },
+              {
+                "if": "ziffer == 7",
+                "say": "7 stimmt, kommt aber von dir und nicht von <code>lerner</code>. Mach aus dem Bild die 64 Zahlen und gib sie <code>predict</code>, damit der Klassifikator selbst liest."
+              },
+              {
+                "if": "ziffer.is_a?(Integer) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
+                "say": "<code>lerner</code> sieht in den Zahlen, die er bekommen hat, eine andere Ziffer. In <code>digits.csv</code> ist 16 volle Tinte und 0 leeres Papier, also wird jedes <code>#</code> zu 16 und jedes <code>.</code> zu 0. Mit 1 statt 16 ist die Tinte viel zu blass."
+              }
+            ]
           }
         ]
       },
@@ -38030,9 +38358,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First <code>pixels</code>: turn the picture into a list of 64 characters (without the line breaks) and map each one to 16 or 0 with <code>map</code>. Then ask <code>learner</code> with <code>predict</code>."
             ],
-            "check": "digit == 7 && code.include?(\"predict\")",
+            "check": "digit == 7 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
             "hint": "<code>seven.delete(\"\\n\").chars</code> gives the 64 characters; <code>map { |c| c == \"#\" ? 16 : 0 }</code> makes numbers of them. <code>learner.predict(Numo::DFloat[pixels])</code> wants a table, one row per picture – here one row – and <code>[0]</code> takes out the answer.",
-            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]"
+            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]",
+            "feedback": [
+              {
+                "if": "digit.is_a?(Array) || digit.is_a?(Numo::NArray)",
+                "say": "<code>digit</code> holds a whole list. <code>predict</code> answers with one entry per picture, even when there is only one picture. Take the first entry out with <code>[0]</code>."
+              },
+              {
+                "if": "digit.is_a?(String)",
+                "say": "<code>digit</code> is a text, not a number: <code>join</code> and <code>to_s</code> make strings. The answer of <code>predict</code> holds numbers already; <code>[0]</code> takes the first one out as it is."
+              },
+              {
+                "if": "digit == 7",
+                "say": "7 is right, but it comes from you and not from <code>learner</code>. Turn the picture into its 64 numbers and hand them to <code>predict</code>, so that the classifier does the reading."
+              },
+              {
+                "if": "digit.is_a?(Integer) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
+                "say": "<code>learner</code> sees another digit in the numbers it got. In <code>digits.csv</code> 16 is full ink and 0 is empty paper, so each <code>#</code> has to become 16 and each <code>.</code> 0. With 1 in place of 16 the ink is far too pale."
+              }
+            ]
           }
         ]
       },
@@ -38098,9 +38444,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず<code>pixels</code>だよ。絵を改行なしの64文字のリストにして、<code>map</code>で1文字ずつ16か0に変えてね。それから<code>learner</code>に<code>predict</code>で聞いてみよう。"
             ],
-            "check": "digit == 7 && code.include?(\"predict\")",
+            "check": "digit == 7 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
             "hint": "<code>seven.delete(\"\\n\").chars</code>で64個の文字になるよ。<code>map { |c| c == \"#\" ? 16 : 0 }</code>で数にしてね。<code>learner.predict(Numo::DFloat[pixels])</code>は1枚の絵を1行とする表がほしいから、ここでは1行だけ。<code>[0]</code>で答えを取り出してね。",
-            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]"
+            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]",
+            "feedback": [
+              {
+                "if": "digit.is_a?(Array) || digit.is_a?(Numo::NArray)",
+                "say": "<code>digit</code>に入っているのは、リストまるごとだよ。<code>predict</code>は絵1枚につき1つずつ答えるから、1枚だけでもリストで返すんだ。<code>[0]</code>で最初の答えを取り出そう。"
+              },
+              {
+                "if": "digit.is_a?(String)",
+                "say": "<code>digit</code>が数じゃなくて文字列になっているよ。<code>join</code>や<code>to_s</code>は文字列を作るんだ。<code>predict</code>の答えの中身はもう数だから、<code>[0]</code>で最初の1つをそのまま取り出そう。"
+              },
+              {
+                "if": "digit == 7",
+                "say": "7は合っているよ。でも、それは<code>learner</code>の答えじゃないんだ。絵を64個の数にして<code>predict</code>に渡し、分類器に読んでもらおう。"
+              },
+              {
+                "if": "digit.is_a?(Integer) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
+                "say": "<code>learner</code>には、受け取った数が別の数字に見えているよ。<code>digits.csv</code>では16がいちばん濃いインク、0が白い紙なんだ。だから<code>#</code>は16に、<code>.</code>は0にしよう。16のかわりに1だと、インクが薄すぎるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -38166,9 +38530,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "D'abord <code>pixels</code> : transformez l'image en une liste de 64 caractères (sans les sauts de ligne) et convertissez chacun en 16 ou 0 avec <code>map</code>. Ensuite, interrogez <code>learner</code> avec <code>predict</code>."
             ],
-            "check": "digit == 7 && code.include?(\"predict\")",
+            "check": "digit == 7 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
             "hint": "<code>seven.delete(\"\\n\").chars</code> donne les 64 caractères ; <code>map { |c| c == \"#\" ? 16 : 0 }</code> en fait des nombres. <code>learner.predict(Numo::DFloat[pixels])</code> attend un tableau, une ligne par image – ici une seule ligne – et <code>[0]</code> en extrait la réponse.",
-            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]"
+            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]",
+            "feedback": [
+              {
+                "if": "digit.is_a?(Array) || digit.is_a?(Numo::NArray)",
+                "say": "<code>digit</code> contient toute une liste. <code>predict</code> répond avec un élément par image, même s'il n'y en a qu'une. Prenez le premier élément avec <code>[0]</code>."
+              },
+              {
+                "if": "digit.is_a?(String)",
+                "say": "<code>digit</code> est un texte, pas un nombre : <code>join</code> et <code>to_s</code> créent des chaînes. La réponse de <code>predict</code> contient déjà des nombres ; <code>[0]</code> en extrait le premier tel quel."
+              },
+              {
+                "if": "digit == 7",
+                "say": "7 est juste, mais la réponse vient de vous et non de <code>learner</code>. Transformez l'image en 64 nombres et donnez-les à <code>predict</code>, pour que le classifieur lise lui-même."
+              },
+              {
+                "if": "digit.is_a?(Integer) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
+                "say": "<code>learner</code> voit un autre chiffre dans les nombres reçus. Dans <code>digits.csv</code>, 16 est l'encre pleine et 0 le papier vide : chaque <code>#</code> doit donc devenir 16 et chaque <code>.</code> 0. Avec 1 au lieu de 16, l'encre est bien trop pâle."
+              }
+            ]
           }
         ]
       },
@@ -38234,9 +38616,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima <code>pixels</code>: trasforma l'immagine in una lista di 64 caratteri (senza gli a capo) e con <code>map</code> converti ciascuno in 16 o 0. Poi interroga <code>learner</code> con <code>predict</code>."
             ],
-            "check": "digit == 7 && code.include?(\"predict\")",
+            "check": "digit == 7 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
             "hint": "<code>seven.delete(\"\\n\").chars</code> restituisce i 64 caratteri; <code>map { |c| c == \"#\" ? 16 : 0 }</code> li trasforma in numeri. <code>learner.predict(Numo::DFloat[pixels])</code> vuole una tabella, una riga per immagine (qui una sola riga), e <code>[0]</code> estrae la risposta.",
-            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]"
+            "solution": "seven = %w[.######. ......#. .....#.. ....#... ...#.... ...#.... ..#..... ..#.....].join(\"\\n\") + \"\\n\"\npixels = seven.delete(\"\\n\").chars.map { |c| c == \"#\" ? 16 : 0 }\ndigit = learner.predict(Numo::DFloat[pixels])[0]",
+            "feedback": [
+              {
+                "if": "digit.is_a?(Array) || digit.is_a?(Numo::NArray)",
+                "say": "<code>digit</code> contiene un'intera lista. <code>predict</code> risponde con un elemento per immagine, anche se l'immagine è una sola. Prendi il primo elemento con <code>[0]</code>."
+              },
+              {
+                "if": "digit.is_a?(String)",
+                "say": "<code>digit</code> è un testo, non un numero: <code>join</code> e <code>to_s</code> creano stringhe. La risposta di <code>predict</code> contiene già numeri; <code>[0]</code> estrae il primo così com'è."
+              },
+              {
+                "if": "digit == 7",
+                "say": "7 è giusto, ma viene da te e non da <code>learner</code>. Trasforma l'immagine nei suoi 64 numeri e passali a <code>predict</code>, così è il classificatore a leggere."
+              },
+              {
+                "if": "digit.is_a?(Integer) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").include?(\"predict\")",
+                "say": "<code>learner</code> vede un'altra cifra nei numeri che ha ricevuto. In <code>digits.csv</code> 16 è inchiostro pieno e 0 è carta vuota, quindi ogni <code>#</code> deve diventare 16 e ogni <code>.</code> 0. Con 1 al posto di 16 l'inchiostro è troppo pallido."
+              }
+            ]
           }
         ]
       }
@@ -38344,9 +38744,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Gruppiere <code>snacks</code> nach <code>:snack</code> und lass die Gruppen summieren – wie in der Demo. Davon brauchst du nur die Spalte <code>:gramm</code>, als Hash."
             ],
-            "check": "pro_snack.is_a?(Hash) && pro_snack.transform_values(&:to_i) == { \"Beeren\" => 120, \"Ei\" => 60, \"Speck\" => 360 } && code.include?(\"group_by\")",
+            "check": "pro_snack.is_a?(Hash) && pro_snack.transform_values(&:to_i) == { \"Beeren\" => 120, \"Ei\" => 60, \"Speck\" => 360 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> zählt pro Snack zusammen. Davon nimmst du die Spalte <code>[:gramm]</code>, und <code>to_h</code> macht aus dem Vector einen Hash.",
-            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ tag: [\"Mo\", \"Mo\", \"Di\", \"Mi\", \"Mi\", \"Mi\"], snack: [\"Speck\", \"Beeren\", \"Speck\", \"Ei\", \"Speck\", \"Beeren\"], gramm: [120, 80, 150, 60, 90, 40] })\npro_snack = snacks.group_by(:snack).sum[:gramm].to_h"
+            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ tag: [\"Mo\", \"Mo\", \"Di\", \"Mi\", \"Mi\", \"Mi\"], snack: [\"Speck\", \"Beeren\", \"Speck\", \"Ei\", \"Speck\", \"Beeren\"], gramm: [120, 80, 150, 60, 90, 40] })\npro_snack = snacks.group_by(:snack).sum[:gramm].to_h",
+            "feedback": [
+              {
+                "if": "pro_snack.is_a?(Daru::Vector)",
+                "say": "<code>pro_snack</code> ist noch ein Vector, eine Spalte von Daru. Das sieht ähnlich aus, aber die Aufgabe möchte einen Hash von Ruby selbst: <code>to_h</code> macht das eine zum anderen."
+              },
+              {
+                "if": "pro_snack.is_a?(Daru::DataFrame) || (pro_snack.is_a?(Hash) && pro_snack.key?(:gramm))",
+                "say": "In <code>pro_snack</code> steckt eine ganze Tabelle samt Spaltennamen. Du brauchst nur eine Spalte davon: Nimm zuerst <code>[:gramm]</code>, dann mach mit <code>to_h</code> einen Hash."
+              },
+              {
+                "if": "pro_snack.is_a?(Daru::Core::GroupBy)",
+                "say": "<code>group_by</code> hat die Zeilen in Gruppen sortiert, zusammengezählt ist noch nichts. Ruf <code>sum</code> auf den Gruppen auf; das gibt eine Tabelle mit den Gramm pro Snack."
+              },
+              {
+                "if": "pro_snack.is_a?(Hash) && pro_snack.size == 3 && (pro_snack.keys - [\"Speck\", \"Beeren\", \"Ei\"]).empty? && pro_snack[\"Speck\"].to_i != 360",
+                "say": "Die drei Snacks sind da, aber nicht mit ihren Gramm zusammen: Bei <code>\"Speck\"</code> sind das 120 + 150 + 90. <code>count</code> und <code>size</code> zählen die Zeilen, <code>mean</code> gibt den Durchschnitt; <code>sum</code> zählt zusammen."
+              },
+              {
+                "if": "pro_snack.is_a?(Hash) && pro_snack[\"Speck\"].to_i == 360 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "Die Gramm für <code>\"Speck\"</code> stimmen, nur <code>group_by</code> fehlt. Die Aufgabe möchte, dass Daru die Zeilen von <code>snacks</code> gruppiert: Dann stimmen die Zahlen auch, wenn neue Zeilen dazukommen."
+              }
+            ]
           }
         ]
       },
@@ -38452,9 +38874,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Group <code>snacks</code> by <code>:snack</code> and let the groups sum up – as in the demo. Of that you only need the <code>:grams</code> column, as a hash."
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> adds up per snack. Take the column <code>[:grams]</code> from that, and <code>to_h</code> turns the Vector into a hash.",
-            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h"
+            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
+            "feedback": [
+              {
+                "if": "per_snack.is_a?(Daru::Vector)",
+                "say": "<code>per_snack</code> is still a Vector, a column of Daru's. It looks similar, but the task asks for a hash of Ruby's own: <code>to_h</code> turns one into the other."
+              },
+              {
+                "if": "per_snack.is_a?(Daru::DataFrame) || (per_snack.is_a?(Hash) && per_snack.key?(:grams))",
+                "say": "<code>per_snack</code> holds a whole table, column names and all. You need only one column of it: first take <code>[:grams]</code>, then make a hash with <code>to_h</code>."
+              },
+              {
+                "if": "per_snack.is_a?(Daru::Core::GroupBy)",
+                "say": "<code>group_by</code> has sorted the rows into groups, nothing is added up yet. Call <code>sum</code> on the groups; it gives a table with the grams per snack."
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack.size == 3 && (per_snack.keys - [\"bacon\", \"berries\", \"egg\"]).empty? && per_snack[\"bacon\"].to_i != 360",
+                "say": "The three snacks are there, but not with their grams in all: for <code>\"bacon\"</code> that is 120 + 150 + 90. <code>count</code> and <code>size</code> count the rows, <code>mean</code> gives the average; <code>sum</code> adds up."
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack[\"bacon\"].to_i == 360 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "The grams for <code>\"bacon\"</code> are right, only <code>group_by</code> is missing. The task asks you to let Daru group the rows of <code>snacks</code>: then the numbers stay right when new rows come in."
+              }
+            ]
           }
         ]
       },
@@ -38560,9 +39004,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>snacks</code>を<code>:snack</code>でグループにして、デモみたいに合計してみて。そこから必要なのは<code>:grams</code>の列だけ。それをハッシュにするんだよ。"
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code>でおやつごとに合計できるよ。そこから<code>[:grams]</code>の列を取って、<code>to_h</code>でVectorをハッシュにしてね。",
-            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h"
+            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
+            "feedback": [
+              {
+                "if": "per_snack.is_a?(Daru::Vector)",
+                "say": "<code>per_snack</code>はまだVector、つまりDaruの列だよ。見た目は似ているけれど、課題で作るのはRubyのハッシュなんだ。<code>to_h</code>で変えよう。"
+              },
+              {
+                "if": "per_snack.is_a?(Daru::DataFrame) || (per_snack.is_a?(Hash) && per_snack.key?(:grams))",
+                "say": "<code>per_snack</code>には、列の名前もついた表がまるごと入っているよ。必要なのは1列だけなんだ。先に<code>[:grams]</code>を取って、それから<code>to_h</code>でハッシュにしよう。"
+              },
+              {
+                "if": "per_snack.is_a?(Daru::Core::GroupBy)",
+                "say": "<code>group_by</code>は行をグループに分けただけで、まだ何も足していないよ。グループに<code>sum</code>を呼ぶと、おやつごとのグラム数の表になるんだ。"
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack.size == 3 && (per_snack.keys - [\"bacon\", \"berries\", \"egg\"]).empty? && per_snack[\"bacon\"].to_i != 360",
+                "say": "おやつは3つともあるけれど、数がグラムの合計になっていないよ。<code>\"bacon\"</code>なら120 + 150 + 90だね。<code>count</code>と<code>size</code>は行の数、<code>mean</code>は平均。合計は<code>sum</code>だよ。"
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack[\"bacon\"].to_i == 360 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "<code>\"bacon\"</code>のグラム数は合っているよ。足りないのは<code>group_by</code>だね。課題では、<code>snacks</code>の行をDaruにグループ分けしてもらうんだ。そうすれば、行が増えても正しい数になるよ。"
+              }
+            ]
           }
         ]
       },
@@ -38668,9 +39134,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regroupez <code>snacks</code> par <code>:snack</code> et laissez les groupes faire la somme – comme dans la démo. De ce résultat, vous n'avez besoin que de la colonne <code>:grams</code>, sous forme de hash."
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> additionne par en-cas. Prenez-en la colonne <code>[:grams]</code>, et <code>to_h</code> transforme le Vector en hash.",
-            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h"
+            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
+            "feedback": [
+              {
+                "if": "per_snack.is_a?(Daru::Vector)",
+                "say": "<code>per_snack</code> est encore un Vector, une colonne de Daru. Cela se ressemble, mais l'exercice demande un hash de Ruby : <code>to_h</code> transforme l'un en l'autre."
+              },
+              {
+                "if": "per_snack.is_a?(Daru::DataFrame) || (per_snack.is_a?(Hash) && per_snack.key?(:grams))",
+                "say": "<code>per_snack</code> contient tout un tableau, noms de colonnes compris. Vous n'avez besoin que d'une colonne : prenez d'abord <code>[:grams]</code>, puis faites-en un hash avec <code>to_h</code>."
+              },
+              {
+                "if": "per_snack.is_a?(Daru::Core::GroupBy)",
+                "say": "<code>group_by</code> a réparti les lignes en groupes, rien n'est encore additionné. Appelez <code>sum</code> sur les groupes : vous obtenez un tableau avec les grammes par en-cas."
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack.size == 3 && (per_snack.keys - [\"bacon\", \"berries\", \"egg\"]).empty? && per_snack[\"bacon\"].to_i != 360",
+                "say": "Les trois en-cas sont là, mais pas avec leur total de grammes : pour <code>\"bacon\"</code>, c'est 120 + 150 + 90. <code>count</code> et <code>size</code> comptent les lignes, <code>mean</code> donne la moyenne ; <code>sum</code> additionne."
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack[\"bacon\"].to_i == 360 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "Les grammes pour <code>\"bacon\"</code> sont justes, il ne manque que <code>group_by</code>. L'exercice demande de laisser Daru regrouper les lignes de <code>snacks</code> : les nombres restent alors justes quand de nouvelles lignes arrivent."
+              }
+            ]
           }
         ]
       },
@@ -38776,9 +39264,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Raggruppa <code>snacks</code> per <code>:snack</code> e fai sommare i gruppi, come nella demo. Di questo ti serve solo la colonna <code>:grams</code>, come hash."
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> somma per spuntino. Prendi da qui la colonna <code>[:grams]</code>, e <code>to_h</code> trasforma il Vector in un hash.",
-            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h"
+            "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
+            "feedback": [
+              {
+                "if": "per_snack.is_a?(Daru::Vector)",
+                "say": "<code>per_snack</code> è ancora un Vector, una colonna di Daru. Si assomigliano, ma l'esercizio chiede un hash di Ruby: <code>to_h</code> trasforma l'uno nell'altro."
+              },
+              {
+                "if": "per_snack.is_a?(Daru::DataFrame) || (per_snack.is_a?(Hash) && per_snack.key?(:grams))",
+                "say": "<code>per_snack</code> contiene un'intera tabella, nomi delle colonne compresi. Te ne serve una sola colonna: prima prendi <code>[:grams]</code>, poi crea un hash con <code>to_h</code>."
+              },
+              {
+                "if": "per_snack.is_a?(Daru::Core::GroupBy)",
+                "say": "<code>group_by</code> ha diviso le righe in gruppi, ma non ha ancora sommato niente. Chiama <code>sum</code> sui gruppi: ottieni una tabella con i grammi per spuntino."
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack.size == 3 && (per_snack.keys - [\"bacon\", \"berries\", \"egg\"]).empty? && per_snack[\"bacon\"].to_i != 360",
+                "say": "I tre spuntini ci sono, ma non con i grammi in tutto: per <code>\"bacon\"</code> sono 120 + 150 + 90. <code>count</code> e <code>size</code> contano le righe, <code>mean</code> dà la media; <code>sum</code> somma."
+              },
+              {
+                "if": "per_snack.is_a?(Hash) && per_snack[\"bacon\"].to_i == 360 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "I grammi per <code>\"bacon\"</code> sono giusti, manca solo <code>group_by</code>. L'esercizio chiede che sia Daru a raggruppare le righe di <code>snacks</code>: così i numeri restano giusti anche quando arrivano righe nuove."
+              }
+            ]
           }
         ]
       }
@@ -38870,9 +39380,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Schau in der Demo, wie die Binomialverteilung mit <code>cdf</code> «höchstens so viele» rechnet. «Mindestens 5» ist 1 minus «höchstens 4» – und schreib die Wahrscheinlichkeit einer Sechs als Dezimalzahl."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.001 && code.include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
             "hint": "«Mindestens 5» ist das Gegenteil von «höchstens 4», und «höchstens» rechnet <code>cdf</code>. Die Wahrscheinlichkeit für eine Sechs schreibst du <code>1 / 6.0</code> – mit <code>1 / 6</code> rechnet Ruby in ganzen Zahlen, und das gibt 0.",
-            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)"
+            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(%r{(?<![\\d.])1\\s*/\\s*6(?![\\d.r])})",
+                "say": "<code>1 / 6</code> teilt zwei ganze Zahlen, und das gibt in Ruby 0: ein Würfel, der nie eine Sechs zeigt. Mit <code>1 / 6.0</code> rechnet Ruby mit Dezimalzahlen."
+              },
+              {
+                "if": "(chance - 0.1294).abs < 0.002",
+                "say": "Das ist die Wahrscheinlichkeit für genau 5 Sechsen, denn die rechnet <code>pdf</code> aus. Zu «mindestens 5» gehören auch 6, 7 und so weiter bis 20. Kürzer geht es mit <code>cdf</code>: 1 minus «höchstens 4»."
+              },
+              {
+                "if": "(chance - 0.7687).abs < 0.002 || (chance - 0.8982).abs < 0.002",
+                "say": "Das ist die Wahrscheinlichkeit für wenige Sechsen: <code>cdf</code> beantwortet «höchstens so viele». «Mindestens 5» ist das Gegenteil von «höchstens 4», zieh das also von 1 ab."
+              },
+              {
+                "if": "(chance - 0.1018).abs < 0.002",
+                "say": "Fast: Das ist die Wahrscheinlichkeit für mindestens 6 Sechsen. Wenn du «höchstens 5» abziehst, ist auch der Fall mit genau 5 weg, und der soll zählen. Zieh nur «höchstens 4» ab."
+              },
+              {
+                "if": "(chance - 0.2313).abs < 0.03 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+                "say": "Die Zahl passt, kommt aber noch nicht aus der Binomialverteilung. Lass <code>Distribution::Binomial</code> rechnen, wie in der Demo mit der Münze: 20 Würfe, und eine Sechs statt Kopf."
+              }
+            ]
           }
         ]
       },
@@ -38962,9 +39494,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "See how the demo uses the binomial distribution's <code>cdf</code> for \"at most this many\". \"At least 5\" is 1 minus \"at most 4\" – and write the probability of a six as a decimal."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.001 && code.include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
             "hint": "\"At least 5\" is the opposite of \"at most 4\", and \"at most\" is what <code>cdf</code> works out. Write the probability of a six as <code>1 / 6.0</code> – with <code>1 / 6</code> Ruby computes in whole numbers, and that gives 0.",
-            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)"
+            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(%r{(?<![\\d.])1\\s*/\\s*6(?![\\d.r])})",
+                "say": "<code>1 / 6</code> divides two whole numbers, and in Ruby that gives 0: a die that never shows a six. With <code>1 / 6.0</code> Ruby computes with decimals."
+              },
+              {
+                "if": "(chance - 0.1294).abs < 0.002",
+                "say": "That is the probability of exactly 5 sixes, which is what <code>pdf</code> computes. \"At least 5\" also includes 6, 7 and so on up to 20. The way round it is <code>cdf</code>: 1 minus \"at most 4\"."
+              },
+              {
+                "if": "(chance - 0.7687).abs < 0.002 || (chance - 0.8982).abs < 0.002",
+                "say": "This is the probability of few sixes: <code>cdf</code> answers \"at most this many\". \"At least 5\" is the opposite of \"at most 4\", so subtract that from 1."
+              },
+              {
+                "if": "(chance - 0.1018).abs < 0.002",
+                "say": "Nearly there: this is the probability of at least 6 sixes. If you take away \"at most 5\", the case with exactly 5 is gone too, and it should count. Take away only \"at most 4\"."
+              },
+              {
+                "if": "(chance - 0.2313).abs < 0.03 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+                "say": "The number fits, but it does not come from the binomial distribution yet. Let <code>Distribution::Binomial</code> compute it, as in the demo with the coin: 20 throws, and a six in place of heads."
+              }
+            ]
           }
         ]
       },
@@ -39054,9 +39608,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "デモで二項分布の<code>cdf</code>が「多くてもこの回数」を計算しているのを見てみて。「少なくとも5回」は1引く「多くても4回」だよ。6が出る確率は小数で書いてね。"
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.001 && code.include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
             "hint": "「少なくとも5回」は「多くても4回」の反対で、「多くても」を計算するのが<code>cdf</code>だよ。6が出る確率は<code>1 / 6.0</code>と書いてね。<code>1 / 6</code>だとRubyは整数で計算して、0になっちゃうんだ。",
-            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)"
+            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(%r{(?<![\\d.])1\\s*/\\s*6(?![\\d.r])})",
+                "say": "<code>1 / 6</code>は整数どうしの割り算だから、Rubyでは0になるよ。それだと、6が絶対に出ないサイコロになっちゃうんだ。<code>1 / 6.0</code>と書けば小数で計算するよ。"
+              },
+              {
+                "if": "(chance - 0.1294).abs < 0.002",
+                "say": "それは6が「ちょうど5回」出る確率だよ。<code>pdf</code>が計算するのはこれなんだ。「少なくとも5回」には、6回、7回、そして20回までが全部入るね。<code>cdf</code>を使って、1から「多くても4回」を引こう。"
+              },
+              {
+                "if": "(chance - 0.7687).abs < 0.002 || (chance - 0.8982).abs < 0.002",
+                "say": "それは6があまり出ないほうの確率だよ。<code>cdf</code>が答えるのは「多くてもこの回数」なんだ。「少なくとも5回」は「多くても4回」の反対だから、1から引こう。"
+              },
+              {
+                "if": "(chance - 0.1018).abs < 0.002",
+                "say": "あと少し！これは6が「少なくとも6回」出る確率だよ。「多くても5回」を引くと、ちょうど5回の場合まで消えちゃうんだ。それは数えたいから、引くのは「多くても4回」だけにしよう。"
+              },
+              {
+                "if": "(chance - 0.2313).abs < 0.03 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+                "say": "数は合っているけれど、まだ二項分布で計算したものじゃないよ。デモのコインと同じように、<code>Distribution::Binomial</code>に計算してもらおう。投げるのは20回、表のかわりに6が出る場合だね。"
+              }
+            ]
           }
         ]
       },
@@ -39146,9 +39722,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regardez comment la démo utilise le <code>cdf</code> de la loi binomiale pour « au plus tant ». « Au moins 5 », c'est 1 moins « au plus 4 » – et écrivez la probabilité d'un six sous forme de nombre décimal."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.001 && code.include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
             "hint": "« Au moins 5 » est le contraire de « au plus 4 », et « au plus » est ce que calcule <code>cdf</code>. Écrivez la probabilité d'un six sous la forme <code>1 / 6.0</code> – avec <code>1 / 6</code>, Ruby calcule en nombres entiers, et cela donne 0.",
-            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)"
+            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(%r{(?<![\\d.])1\\s*/\\s*6(?![\\d.r])})",
+                "say": "<code>1 / 6</code> divise deux nombres entiers, et en Ruby cela donne 0 : un dé qui ne montre jamais de six. Avec <code>1 / 6.0</code>, Ruby calcule avec des décimales."
+              },
+              {
+                "if": "(chance - 0.1294).abs < 0.002",
+                "say": "C'est la probabilité d'obtenir exactement 5 six : voilà ce que calcule <code>pdf</code>. « Au moins 5 » comprend aussi 6, 7 et ainsi de suite jusqu'à 20. Le plus court passe par <code>cdf</code> : 1 moins « au plus 4 »."
+              },
+              {
+                "if": "(chance - 0.7687).abs < 0.002 || (chance - 0.8982).abs < 0.002",
+                "say": "C'est la probabilité d'avoir peu de six : <code>cdf</code> répond à « au plus tant ». « Au moins 5 » est le contraire de « au plus 4 » ; soustrayez donc cette valeur de 1."
+              },
+              {
+                "if": "(chance - 0.1018).abs < 0.002",
+                "say": "Presque : c'est la probabilité d'obtenir au moins 6 six. En retirant « au plus 5 », vous retirez aussi le cas d'exactement 5, qui doit compter. Retirez seulement « au plus 4 »."
+              },
+              {
+                "if": "(chance - 0.2313).abs < 0.03 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+                "say": "Le nombre convient, mais il ne vient pas encore de la loi binomiale. Laissez <code>Distribution::Binomial</code> le calculer, comme dans la démo avec la pièce : 20 lancers, et un six à la place de face."
+              }
+            ]
           }
         ]
       },
@@ -39238,9 +39836,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Guarda come la demo usa la <code>cdf</code> della distribuzione binomiale per \"al massimo tanti\". \"Almeno 5\" è 1 meno \"al massimo 4\"; e scrivi la probabilità di un sei come numero decimale."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.001 && code.include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
             "hint": "\"Almeno 5\" è il contrario di \"al massimo 4\", e \"al massimo\" è ciò che calcola <code>cdf</code>. Scrivi la probabilità di un sei come <code>1 / 6.0</code>: con <code>1 / 6</code> Ruby calcola con i numeri interi, e il risultato è 0.",
-            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)"
+            "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(%r{(?<![\\d.])1\\s*/\\s*6(?![\\d.r])})",
+                "say": "<code>1 / 6</code> divide due numeri interi, e in Ruby dà 0: un dado che non mostra mai un sei. Con <code>1 / 6.0</code> Ruby calcola con i decimali."
+              },
+              {
+                "if": "(chance - 0.1294).abs < 0.002",
+                "say": "Questa è la probabilità di esattamente 5 sei: è ciò che calcola <code>pdf</code>. \"Almeno 5\" comprende anche 6, 7 e così via fino a 20. La via più breve è <code>cdf</code>: 1 meno \"al massimo 4\"."
+              },
+              {
+                "if": "(chance - 0.7687).abs < 0.002 || (chance - 0.8982).abs < 0.002",
+                "say": "Questa è la probabilità di avere pochi sei: <code>cdf</code> risponde a \"al massimo tanti\". \"Almeno 5\" è il contrario di \"al massimo 4\", quindi sottrai quel valore da 1."
+              },
+              {
+                "if": "(chance - 0.1018).abs < 0.002",
+                "say": "Ci sei quasi: questa è la probabilità di almeno 6 sei. Se togli \"al massimo 5\", sparisce anche il caso con esattamente 5, che deve contare. Togli solo \"al massimo 4\"."
+              },
+              {
+                "if": "(chance - 0.2313).abs < 0.03 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+                "say": "Il numero va bene, ma non viene ancora dalla distribuzione binomiale. Lascialo calcolare a <code>Distribution::Binomial</code>, come nella demo con la moneta: 20 lanci, e un sei al posto di testa."
+              }
+            ]
           }
         ]
       }
@@ -39316,9 +39936,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trag zuerst jeden Weg aus dem Kommentar mit <code>add_edge</code> und seinem <code>weight</code> in <code>wald</code> ein. Dann lass Dijkstra zweimal rechnen: einmal den Pfad, einmal seine Länge."
             ],
-            "check": "weg == [\"Fuchsbau\", \"Bach\", \"Lichtung\", \"Hühnerstall\"] && minuten == 11 && code.include?(\"dijkstra\")",
+            "check": "weg == [\"Fuchsbau\", \"Bach\", \"Lichtung\", \"Hühnerstall\"] && minuten == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
             "hint": "Für jeden Weg ein <code>wald.add_edge(\"Fuchsbau\", \"Bach\", weight: 4)</code>. Dann <code>NetworkX.dijkstra_path(wald, \"Fuchsbau\", \"Hühnerstall\")</code> und dasselbe mit <code>dijkstra_path_length</code>. Der schnellste Weg hat nicht die wenigsten Stationen!",
-            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwald = NetworkX::Graph.new\n[[\"Fuchsbau\", \"Bach\", 4], [\"Fuchsbau\", \"Lichtung\", 7], [\"Bach\", \"Lichtung\", 2], [\"Bach\", \"Hühnerstall\", 9], [\"Lichtung\", \"Hühnerstall\", 5]].each { |a, b, m| wald.add_edge(a, b, weight: m) }\nweg = NetworkX.dijkstra_path(wald, \"Fuchsbau\", \"Hühnerstall\")\nminuten = NetworkX.dijkstra_path_length(wald, \"Fuchsbau\", \"Hühnerstall\")"
+            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwald = NetworkX::Graph.new\n[[\"Fuchsbau\", \"Bach\", 4], [\"Fuchsbau\", \"Lichtung\", 7], [\"Bach\", \"Lichtung\", 2], [\"Bach\", \"Hühnerstall\", 9], [\"Lichtung\", \"Hühnerstall\", 5]].each { |a, b, m| wald.add_edge(a, b, weight: m) }\nweg = NetworkX.dijkstra_path(wald, \"Fuchsbau\", \"Hühnerstall\")\nminuten = NetworkX.dijkstra_path_length(wald, \"Fuchsbau\", \"Hühnerstall\")",
+            "feedback": [
+              {
+                "if": "wald.number_of_edges < 5",
+                "say": "<code>wald</code> hat weniger als fünf Wege, Dijkstra kennt also nur einen Teil des Waldes. Jeder der fünf Wege aus dem Kommentar braucht ein eigenes <code>add_edge</code>."
+              },
+              {
+                "if": "wald.edges(data: true).any? { |_from, _to, data| !data.key?(:weight) }",
+                "say": "Mindestens ein Weg in <code>wald</code> hat kein <code>weight</code>, und ohne das zählt er für Dijkstra als 1. So gewinnen die wenigsten Stationen, nicht die wenigsten Minuten. Gib bei jedem <code>add_edge</code> die Minuten mit."
+              },
+              {
+                "if": "defined?(weg).nil? || defined?(minuten).nil?",
+                "say": "Das Netz steht. Die Aufgabe möchte zwei Variablen: den Weg in <code>weg</code> und seine Dauer in <code>minuten</code>. Für beides gibt es eine Dijkstra-Methode, wie in der Demo von Genève nach St. Gallen."
+              },
+              {
+                "if": "weg == [\"Fuchsbau\", \"Bach\", \"Lichtung\", \"Hühnerstall\"] && minuten != 11",
+                "say": "In <code>weg</code> steht der schnellste Weg. <code>minuten</code> soll die Summe seiner Minuten enthalten, 4 + 2 + 5, nicht die Zahl der Stationen. Diese Summe gibt dir <code>dijkstra_path_length</code>."
+              },
+              {
+                "if": "weg == [\"Fuchsbau\", \"Bach\", \"Lichtung\", \"Hühnerstall\"] && minuten == 11 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+                "say": "Weg und Zeit stimmen, aber Dijkstra hat sie nicht ausgerechnet. Bei fünf Wegen geht das im Kopf, bei fünfzig nicht mehr: Lass <code>dijkstra_path</code> und <code>dijkstra_path_length</code> in <code>wald</code> suchen."
+              }
+            ]
           }
         ]
       },
@@ -39392,9 +40034,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First add every path from the comment to <code>wood</code> with <code>add_edge</code> and its <code>weight</code>. Then let Dijkstra work twice: once for the path, once for its length."
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
             "hint": "One <code>wood.add_edge(\"den\", \"stream\", weight: 4)</code> for every path. Then <code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>, and the same with <code>dijkstra_path_length</code>. The fastest way does not have the fewest stops!",
-            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")"
+            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
+            "feedback": [
+              {
+                "if": "wood.number_of_edges < 5",
+                "say": "<code>wood</code> has fewer than five paths, so Dijkstra knows only part of the wood. Each of the five paths in the comment needs its own <code>add_edge</code>."
+              },
+              {
+                "if": "wood.edges(data: true).any? { |_from, _to, data| !data.key?(:weight) }",
+                "say": "At least one path in <code>wood</code> has no <code>weight</code>, and without it Dijkstra counts it as 1. So the fewest stops win, not the fewest minutes. Give the minutes along with every <code>add_edge</code>."
+              },
+              {
+                "if": "defined?(path).nil? || defined?(minutes).nil?",
+                "say": "The network is ready. The task asks for two variables: the way in <code>path</code> and its time in <code>minutes</code>. Dijkstra has a method for each, as in the demo from Geneva to St. Gallen."
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes != 11",
+                "say": "The way in <code>path</code> is the fastest one. <code>minutes</code> should hold the sum of its minutes, 4 + 2 + 5, and not the number of stops. <code>dijkstra_path_length</code> gives you that sum."
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+                "say": "Way and time are right, but Dijkstra did not work them out. With five paths you can do it in your head, with fifty no longer: let <code>dijkstra_path</code> and <code>dijkstra_path_length</code> search in <code>wood</code>."
+              }
+            ]
           }
         ]
       },
@@ -39468,9 +40132,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まずコメントにある道を1本ずつ<code>add_edge</code>と<code>weight</code>で<code>wood</code>に入れてね。それからダイクストラに2回計算してもらおう。1回は道、もう1回はその長さだよ。"
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
             "hint": "道ごとに<code>wood.add_edge(\"den\", \"stream\", weight: 4)</code>を書くよ。それから<code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>、<code>dijkstra_path_length</code>でも同じようにね。いちばん速い道は、通る場所がいちばん少ない道とは限らないよ！",
-            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")"
+            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
+            "feedback": [
+              {
+                "if": "wood.number_of_edges < 5",
+                "say": "<code>wood</code>の道が5本より少ないよ。だから、ダイクストラは森の一部しか知らないんだ。コメントにある5本の道を、1本ずつ<code>add_edge</code>で入れよう。"
+              },
+              {
+                "if": "wood.edges(data: true).any? { |_from, _to, data| !data.key?(:weight) }",
+                "say": "<code>wood</code>の中に、<code>weight</code>のない道があるよ。そういう道は、ダイクストラが1と数えるんだ。すると、かかる時間ではなく、通る場所の少なさで選んでしまうよ。どの<code>add_edge</code>にも分の数をつけよう。"
+              },
+              {
+                "if": "defined?(path).nil? || defined?(minutes).nil?",
+                "say": "森の地図はできているよ。課題で使う変数は2つ、道を入れる<code>path</code>と、かかる時間の<code>minutes</code>だね。ダイクストラのメソッドはそれぞれにあるよ。ジュネーブからザンクト・ガレンへのデモを見てみよう。"
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes != 11",
+                "say": "<code>path</code>はいちばん速い道になっているよ。<code>minutes</code>に入れるのは、通る場所の数じゃなくて、かかる分の合計、4 + 2 + 5だね。<code>dijkstra_path_length</code>がその合計を返してくれるよ。"
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+                "say": "道も時間も合っているよ。でも、ダイクストラが計算したものじゃないんだ。道が5本なら頭で解けても、50本だと大変だよね。<code>dijkstra_path</code>と<code>dijkstra_path_length</code>に<code>wood</code>の中を探してもらおう。"
+              }
+            ]
           }
         ]
       },
@@ -39544,9 +40230,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Ajoutez d'abord à <code>wood</code> chaque sentier du commentaire avec <code>add_edge</code> et son <code>weight</code>. Puis faites travailler Dijkstra deux fois : une fois pour le chemin, une fois pour sa longueur."
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
             "hint": "Un <code>wood.add_edge(\"den\", \"stream\", weight: 4)</code> pour chaque sentier. Puis <code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>, et la même chose avec <code>dijkstra_path_length</code>. Le chemin le plus rapide n'est pas celui qui compte le moins d'étapes !",
-            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")"
+            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
+            "feedback": [
+              {
+                "if": "wood.number_of_edges < 5",
+                "say": "<code>wood</code> compte moins de cinq sentiers : Dijkstra ne connaît donc qu'une partie du bois. Chacun des cinq sentiers du commentaire a besoin de son propre <code>add_edge</code>."
+              },
+              {
+                "if": "wood.edges(data: true).any? { |_from, _to, data| !data.key?(:weight) }",
+                "say": "Au moins un sentier de <code>wood</code> n'a pas de <code>weight</code>, et sans lui, Dijkstra le compte pour 1. Ce sont alors les étapes les moins nombreuses qui gagnent, pas les minutes. Donnez les minutes à chaque <code>add_edge</code>."
+              },
+              {
+                "if": "defined?(path).nil? || defined?(minutes).nil?",
+                "say": "Le réseau est prêt. L'exercice demande deux variables : le chemin dans <code>path</code> et sa durée dans <code>minutes</code>. Il y a une méthode de Dijkstra pour chacune, comme dans la démo de Genève à Saint-Gall."
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes != 11",
+                "say": "<code>path</code> contient bien le chemin le plus rapide. <code>minutes</code> doit contenir la somme de ses minutes, 4 + 2 + 5, et non le nombre d'étapes. <code>dijkstra_path_length</code> vous donne cette somme."
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+                "say": "Le chemin et la durée sont justes, mais Dijkstra ne les a pas calculés. Avec cinq sentiers, on peut le faire de tête, avec cinquante, plus du tout : laissez <code>dijkstra_path</code> et <code>dijkstra_path_length</code> chercher dans <code>wood</code>."
+              }
+            ]
           }
         ]
       },
@@ -39620,9 +40328,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima aggiungi a <code>wood</code> ogni sentiero del commento con <code>add_edge</code> e il suo <code>weight</code>. Poi fai lavorare Dijkstra due volte: una per il percorso, una per la sua lunghezza."
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
             "hint": "Un <code>wood.add_edge(\"den\", \"stream\", weight: 4)</code> per ogni sentiero. Poi <code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>, e lo stesso con <code>dijkstra_path_length</code>. Il percorso più veloce non è quello con meno fermate!",
-            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")"
+            "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
+            "feedback": [
+              {
+                "if": "wood.number_of_edges < 5",
+                "say": "<code>wood</code> ha meno di cinque sentieri, quindi Dijkstra conosce solo una parte del bosco. Ognuno dei cinque sentieri del commento ha bisogno del suo <code>add_edge</code>."
+              },
+              {
+                "if": "wood.edges(data: true).any? { |_from, _to, data| !data.key?(:weight) }",
+                "say": "Almeno un sentiero di <code>wood</code> non ha un <code>weight</code>, e senza Dijkstra lo conta come 1. Così vince chi ha meno fermate, non chi ha meno minuti. Passa i minuti a ogni <code>add_edge</code>."
+              },
+              {
+                "if": "defined?(path).nil? || defined?(minutes).nil?",
+                "say": "La rete è pronta. L'esercizio chiede due variabili: il percorso in <code>path</code> e la sua durata in <code>minutes</code>. Dijkstra ha un metodo per ciascuna, come nella demo da Ginevra a San Gallo."
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes != 11",
+                "say": "In <code>path</code> c'è il percorso più veloce. <code>minutes</code> deve contenere la somma dei suoi minuti, 4 + 2 + 5, non il numero di fermate. Questa somma te la dà <code>dijkstra_path_length</code>."
+              },
+              {
+                "if": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+                "say": "Percorso e tempo sono giusti, ma non li ha calcolati Dijkstra. Con cinque sentieri si può fare a mente, con cinquanta non più: lascia che <code>dijkstra_path</code> e <code>dijkstra_path_length</code> cerchino in <code>wood</code>."
+              }
+            ]
           }
         ]
       }
@@ -40176,9 +40906,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> und füll die Lücken: Das Eingabefeld kommt in <code>@feld</code>, der Gruss in <code>@gruss</code>. Im Knopf-Block ersetzt du den Text von <code>@gruss</code> mit dem, was in <code>@feld</code> steht."
             ],
-            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2",
+            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m) && (code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) || code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bedit_line\\b[^\\n]*(?:\\bdo\\s*\\||\\{\\s*\\|)/))",
             "hint": "Etwa so: <code>@feld = edit_line \"\"</code>, dann <code>@gruss = para \"...\"</code>, und im Knopf-Block <code>@gruss.replace(\"Hallo, #{@feld.text}!\")</code>. <code>title</code> zählt übrigens auch als <code>para</code> – zwei Textzeilen brauchst du trotzdem.",
-            "solution": "show_shoes do\n  stack do\n    title \"Gruss-App\"\n    @feld = edit_line \"\"\n    @gruss = para \"Wer bist du?\"\n    button \"Gruess mich\" do\n      @gruss.replace(\"Hallo, #{@feld.text}!\")\n    end\n  end\nend"
+            "solution": "show_shoes do\n  stack do\n    title \"Gruss-App\"\n    @feld = edit_line \"\"\n    @gruss = para \"Wer bist du?\"\n    button \"Gruess mich\" do\n      @gruss.replace(\"Hallo, #{@feld.text}!\")\n    end\n  end\nend",
+            "feedback": [
+              {
+                "if": "!shoes_types.include?(\"EditLine\") || !shoes_types.include?(\"Button\")",
+                "say": "Die App braucht beides: ein <code>edit_line</code>, in das man den Namen tippt, und einen <code>button</code> zum Klicken. Mindestens eines davon fehlt noch in deinem Fenster."
+              },
+              {
+                "if": "shoes_types.count { |t| t == \"Para\" } < 2",
+                "say": "Das Fenster beginnt mit weniger als zwei Textzeilen. Die Aufgabe möchte einen <code>title</code> und einen <code>para</code>, der von Anfang an da ist. Halte den <code>para</code> in einer Variablen fest, damit der Knopf seinen Text ändern kann."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m)",
+                "say": "Im Fenster ist alles da, aber ein Klick bewirkt nichts: Der <code>button</code> hat keinen Block. Was beim Klick passieren soll, steht dahinter zwischen <code>do</code> und <code>end</code>."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "Beim Klick würde die App das Wort <code>@feld.text</code> zeigen und nicht den Namen: In Anführungszeichen ist es nur Text. Innerhalb von <code>#{}</code>, und zwischen doppelten Anführungszeichen, setzt Ruby ein, was im Feld steht."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "Die App hat alle Teile, aber dein Code fragt nirgends nach dem Namen im Eingabefeld. Lies ihn im Block des Knopfs mit <code>@feld.text</code> und setz ihn in den Gruss ein."
+              }
+            ]
           }
         ]
       },
@@ -40228,9 +40980,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> and fill the gaps: the field goes into <code>@field</code>, the greeting into <code>@greeting</code>. In the button block, replace the text of <code>@greeting</code> with what is in <code>@field</code>."
             ],
-            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2",
+            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m) && (code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) || code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bedit_line\\b[^\\n]*(?:\\bdo\\s*\\||\\{\\s*\\|)/))",
             "hint": "Something like: <code>@field = edit_line \"\"</code>, then <code>@greeting = para \"...\"</code>, and inside the button block <code>@greeting.replace(\"Hello, #{@field.text}!\")</code>. Note that <code>title</code> counts as a <code>para</code> too – you still need two lines of text.",
-            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend"
+            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend",
+            "feedback": [
+              {
+                "if": "!shoes_types.include?(\"EditLine\") || !shoes_types.include?(\"Button\")",
+                "say": "The app needs both: an <code>edit_line</code> to type the name into and a <code>button</code> to click. At least one of the two is not in your window yet."
+              },
+              {
+                "if": "shoes_types.count { |t| t == \"Para\" } < 2",
+                "say": "The window starts with fewer than two lines of text. The task asks for a <code>title</code> and a <code>para</code> that is there from the start. Keep the <code>para</code> in a variable, so that the button can change its text."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m)",
+                "say": "The window has everything, but a click does nothing: the <code>button</code> has no block. What should happen on a click goes between <code>do</code> and <code>end</code> after it."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "On a click the app would show the word <code>@field.text</code> and not the name: between quotes it is only text. Inside <code>#{}</code>, and between double quotes, Ruby puts in what the field holds."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "The app has all its parts, but your code never asks for the name in the field. Read it with <code>@field.text</code> in the button's block, and put it into the greeting."
+              }
+            ]
           }
         ]
       },
@@ -40280,9 +41054,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>#</code>を外して空いているところを埋めてみて。入力欄は<code>@field</code>に、あいさつは<code>@greeting</code>に入れるよ。ボタンのブロックでは、<code>@greeting</code>の文字を<code>@field</code>の中身で置きかえるんだ。"
             ],
-            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2",
+            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m) && (code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) || code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bedit_line\\b[^\\n]*(?:\\bdo\\s*\\||\\{\\s*\\|)/))",
             "hint": "たとえばこんな感じ：<code>@field = edit_line \"\"</code>、次に<code>@greeting = para \"...\"</code>、そしてボタンのブロックの中で<code>@greeting.replace(\"Hello, #{@field.text}!\")</code>。ちなみに<code>title</code>も<code>para</code>として数えられるけど、テキストの行が2つ必要なことに変わりはないよ。",
-            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend"
+            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend",
+            "feedback": [
+              {
+                "if": "!shoes_types.include?(\"EditLine\") || !shoes_types.include?(\"Button\")",
+                "say": "このアプリには、名前を入力する<code>edit_line</code>と、クリックする<code>button</code>の両方が必要だよ。まだウィンドウにないものがあるから、足してみよう。"
+              },
+              {
+                "if": "shoes_types.count { |t| t == \"Para\" } < 2",
+                "say": "最初にウィンドウに出る文字が2行より少ないよ。課題では、<code>title</code>と、最初からある<code>para</code>の両方が必要だったね。<code>para</code>を変数に入れておくと、ボタンで文字を変えられるよ。"
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m)",
+                "say": "ウィンドウには全部そろっているよ。でも<code>button</code>にブロックがないから、クリックしても何も起きないんだ。クリックしたときにすることを、そのあとの<code>do</code>と<code>end</code>のあいだに書こう。"
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "このままだと、クリックしたときに名前ではなく<code>@field.text</code>という文字が出てしまうよ。引用符の中では、ただの文字だからね。ダブルクォートの中で<code>#{}</code>に入れると、入力欄の中身に置きかわるんだ。"
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "アプリの部品はそろっているよ。でも、入力欄の名前をまだどこでも読んでいないんだ。ボタンのブロックの中で<code>@field.text</code>を使って名前を読み、あいさつに入れよう。"
+              }
+            ]
           }
         ]
       },
@@ -40332,9 +41128,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Retirez les <code>#</code> et complétez les trous : le champ va dans <code>@field</code>, la salutation dans <code>@greeting</code>. Dans le bloc du bouton, remplacez le texte de <code>@greeting</code> par le contenu de <code>@field</code>."
             ],
-            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2",
+            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m) && (code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) || code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bedit_line\\b[^\\n]*(?:\\bdo\\s*\\||\\{\\s*\\|)/))",
             "hint": "Par exemple : <code>@field = edit_line \"\"</code>, puis <code>@greeting = para \"...\"</code>, et dans le bloc du bouton <code>@greeting.replace(\"Hello, #{@field.text}!\")</code>. Notez que <code>title</code> compte aussi comme un <code>para</code> – il vous faut quand même deux lignes de texte.",
-            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend"
+            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend",
+            "feedback": [
+              {
+                "if": "!shoes_types.include?(\"EditLine\") || !shoes_types.include?(\"Button\")",
+                "say": "L'application a besoin des deux : un <code>edit_line</code> où taper le nom et un <code>button</code> sur lequel cliquer. Il manque encore au moins l'un des deux dans votre fenêtre."
+              },
+              {
+                "if": "shoes_types.count { |t| t == \"Para\" } < 2",
+                "say": "La fenêtre s'ouvre avec moins de deux lignes de texte. L'exercice demande un <code>title</code> et un <code>para</code> présent dès le début. Gardez le <code>para</code> dans une variable, pour que le bouton puisse changer son texte."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m)",
+                "say": "La fenêtre contient tout, mais un clic ne fait rien : le <code>button</code> n'a pas de bloc. Ce qui doit se passer au clic s'écrit juste après, entre <code>do</code> et <code>end</code>."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "Au clic, l'application afficherait le mot <code>@field.text</code> et non le nom : entre guillemets, ce n'est que du texte. À l'intérieur de <code>#{}</code>, et entre guillemets doubles, Ruby insère le contenu du champ."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "L'application a toutes ses pièces, mais votre code ne demande nulle part le nom saisi dans le champ. Lisez-le avec <code>@field.text</code> dans le bloc du bouton et placez-le dans la salutation."
+              }
+            ]
           }
         ]
       },
@@ -40384,9 +41202,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> e riempi gli spazi vuoti: il campo va in <code>@field</code>, il saluto in <code>@greeting</code>. Nel blocco del pulsante, sostituisci il testo di <code>@greeting</code> con ciò che c'è in <code>@field</code>."
             ],
-            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2",
+            "check": "apps >= 1 && shoes_types.include?(\"EditLine\") && shoes_types.include?(\"Button\") && shoes_types.count { |t| t == \"Para\" } >= 2 && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m) && (code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) || code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bedit_line\\b[^\\n]*(?:\\bdo\\s*\\||\\{\\s*\\|)/))",
             "hint": "Più o meno così: <code>@field = edit_line \"\"</code>, poi <code>@greeting = para \"...\"</code>, e dentro il blocco del pulsante <code>@greeting.replace(\"Hello, #{@field.text}!\")</code>. Nota che anche <code>title</code> conta come <code>para</code>: ti servono comunque due righe di testo.",
-            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend"
+            "solution": "show_shoes do\n  stack do\n    title \"Greeter\"\n    @field = edit_line \"\"\n    @greeting = para \"Who are you?\"\n    button \"Greet me\" do\n      @greeting.replace(\"Hello, #{@field.text}!\")\n    end\n  end\nend",
+            "feedback": [
+              {
+                "if": "!shoes_types.include?(\"EditLine\") || !shoes_types.include?(\"Button\")",
+                "say": "All'app servono tutti e due: un <code>edit_line</code> in cui scrivere il nome e un <code>button</code> da premere. Nella tua finestra ne manca ancora almeno uno."
+              },
+              {
+                "if": "shoes_types.count { |t| t == \"Para\" } < 2",
+                "say": "La finestra si apre con meno di due righe di testo. L'esercizio chiede un <code>title</code> e un <code>para</code> presente fin dall'inizio. Conserva il <code>para</code> in una variabile, così il pulsante può cambiarne il testo."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\bbutton\\b.*?(?:\\bdo\\b|(?<!#)\\{|&)/m)",
+                "say": "Nella finestra c'è tutto, ma un clic non fa niente: il <code>button</code> non ha un blocco. Quello che deve succedere al clic va subito dopo, tra <code>do</code> e <code>end</code>."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").gsub(/\"(?:#\\{[^}]*\\}|[^\"])*\"/) { |s| s.scan(/#\\{[^}]*\\}/).join }.gsub(/'[^'\\n]*'/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/) && code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "Al clic l'app mostrerebbe la parola <code>@field.text</code> e non il nome: tra virgolette è solo testo. Dentro <code>#{}</code>, e tra virgolette doppie, Ruby inserisce ciò che c'è nel campo."
+              },
+              {
+                "if": "!code.gsub(/(?:^|\\s)#(?!\\{).*/, \"\").match?(/\\.text\\b(?!\\s*=[^=])/)",
+                "say": "L'app ha tutte le sue parti, ma il tuo codice non chiede mai il nome scritto nel campo. Leggilo con <code>@field.text</code> nel blocco del pulsante e mettilo nel saluto."
+              }
+            ]
           }
         ]
       }
@@ -40456,7 +41296,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "begin\n  ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Imbiss.exe\"\n  as_exe = rechnungspfad\nensure\n  ENV.delete(\"OCRAN_EXECUTABLE\")\nend\nas_exe == \"D:/Apps/rechnung.txt\" && rechnungspfad.to_s.end_with?(\"rechnung.txt\") && !rechnungspfad.to_s.include?(\"Apps\")",
             "hint": "<code>File.join(programmordner, \"rechnung.txt\")</code> – <code>programmordner</code> von oben weiss schon, wo die .exe liegt.",
-            "solution": "def rechnungspfad\n  File.join(programmordner, \"rechnung.txt\")\nend"
+            "solution": "def rechnungspfad\n  File.join(programmordner, \"rechnung.txt\")\nend",
+            "feedback": [
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; rechnungspfad.nil?; ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "<code>rechnungspfad</code> gibt <code>nil</code> zurück, wo die .exe einen Pfad braucht. Eine Methode gibt den Wert ihrer letzten Zeile zurück, und <code>puts</code> zeigt einen Text nur an. Mach den Pfad selbst zur letzten Zeile."
+              },
+              {
+                "if": "begin; rechnungspfad.nil?; rescue TypeError; true; end",
+                "say": "Ohne .exe findet <code>rechnungspfad</code> keinen Pfad: <code>ENV[\"OCRAN_EXECUTABLE\"]</code> ist <code>nil</code>, wenn das Programm als Skript läuft. Dieser Fall braucht <code>__dir__</code>. Die Methode <code>programmordner</code> von oben kennt beide Fälle."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !rechnungspfad.to_s.include?(\"D:/Apps\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "Als .exe führt <code>rechnungspfad</code> nicht in den Ordner der .exe. Dort ist <code>__dir__</code> der temporäre Ordner, der danach verschwindet. Den Ort, den Ida wiederfindet, kennt <code>ENV[\"OCRAN_EXECUTABLE\"]</code>, und <code>programmordner</code> fragt danach."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; rechnungspfad.include?(\"Diner.exe\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "Der Pfad führt durch die .exe, als wäre sie ein Ordner. <code>ENV[\"OCRAN_EXECUTABLE\"]</code> nennt die Datei selbst; <code>File.dirname</code> gibt dir den Ordner, in dem sie liegt, und <code>programmordner</code> macht das schon."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !rechnungspfad.end_with?(\"/rechnung.txt\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "Der Ordner stimmt, aber der Pfad endet nicht auf <code>/rechnung.txt</code>. <code>File.join</code> nimmt den Ordner und den Dateinamen und setzt den Schrägstrich dazwischen."
+              }
+            ]
           }
         ]
       },
@@ -40524,7 +41386,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "begin\n  ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Imbiss.exe\"\n  as_exe = receipt_path\nensure\n  ENV.delete(\"OCRAN_EXECUTABLE\")\nend\nas_exe == \"D:/Apps/receipt.txt\" && receipt_path.to_s.end_with?(\"receipt.txt\") && !receipt_path.to_s.include?(\"Apps\")",
             "hint": "<code>File.join(app_folder, \"receipt.txt\")</code> – <code>app_folder</code> from above already knows where the .exe is.",
-            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend"
+            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend",
+            "feedback": [
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.nil?; ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "<code>receipt_path</code> gives back <code>nil</code> where the .exe needs a path. A method returns the value of its last line, and <code>puts</code> only shows a text. Let the path itself be the last line."
+              },
+              {
+                "if": "begin; receipt_path.nil?; rescue TypeError; true; end",
+                "say": "Without an .exe, <code>receipt_path</code> finds no path: <code>ENV[\"OCRAN_EXECUTABLE\"]</code> is <code>nil</code> when the program runs as a script. That case needs <code>__dir__</code>. The method <code>app_folder</code> above handles both."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.to_s.include?(\"D:/Apps\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "As an .exe, <code>receipt_path</code> does not lead to the folder of the .exe. There <code>__dir__</code> is the temporary folder that disappears afterwards. The place Ida finds again is in <code>ENV[\"OCRAN_EXECUTABLE\"]</code>, and <code>app_folder</code> asks for it."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.include?(\"Diner.exe\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "The path runs through the .exe as if it were a folder. <code>ENV[\"OCRAN_EXECUTABLE\"]</code> names the file itself; <code>File.dirname</code> gives you the folder it lies in, and <code>app_folder</code> does that already."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.end_with?(\"/receipt.txt\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "The folder is right, but the path does not end in <code>/receipt.txt</code>. <code>File.join</code> takes the folder and the file name and sets the slash between them."
+              }
+            ]
           }
         ]
       },
@@ -40592,7 +41476,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "begin\n  ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Imbiss.exe\"\n  as_exe = receipt_path\nensure\n  ENV.delete(\"OCRAN_EXECUTABLE\")\nend\nas_exe == \"D:/Apps/receipt.txt\" && receipt_path.to_s.end_with?(\"receipt.txt\") && !receipt_path.to_s.include?(\"Apps\")",
             "hint": "<code>File.join(app_folder, \"receipt.txt\")</code>だよ。上の<code>app_folder</code>が、.exeの場所をもう知ってるからね。",
-            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend"
+            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend",
+            "feedback": [
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.nil?; ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": ".exeにはパスが必要なのに、<code>receipt_path</code>は<code>nil</code>を返しているよ。メソッドが返すのは最後の行の値で、<code>puts</code>は文字を見せるだけなんだ。パスそのものを最後の行にしよう。"
+              },
+              {
+                "if": "begin; receipt_path.nil?; rescue TypeError; true; end",
+                "say": ".exeじゃないとき、<code>receipt_path</code>はパスを作れていないよ。スクリプトとして動くと<code>ENV[\"OCRAN_EXECUTABLE\"]</code>は<code>nil</code>なんだ。その場合は<code>__dir__</code>が必要だよ。上の<code>app_folder</code>は、どちらの場合も知っているよ。"
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.to_s.include?(\"D:/Apps\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": ".exeとして動かすと、<code>receipt_path</code>が.exeのフォルダーを指していないよ。そのとき<code>__dir__</code>は、あとで消える一時フォルダーなんだ。Idaさんが見つけられる場所は<code>ENV[\"OCRAN_EXECUTABLE\"]</code>でわかるよ。<code>app_folder</code>がそれを調べてくれるんだ。"
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.include?(\"Diner.exe\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "パスの途中で、.exeがフォルダーみたいに扱われているよ。<code>ENV[\"OCRAN_EXECUTABLE\"]</code>が指すのはファイルそのものなんだ。<code>File.dirname</code>を使うと、それが入っているフォルダーがわかるよ。<code>app_folder</code>ならもうそうしているね。"
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.end_with?(\"/receipt.txt\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "フォルダーは合っているよ。でも、パスの終わりが<code>/receipt.txt</code>になっていないんだ。<code>File.join</code>にフォルダーとファイル名を渡すと、あいだにスラッシュを入れてつないでくれるよ。"
+              }
+            ]
           }
         ]
       },
@@ -40660,7 +41566,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "begin\n  ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Imbiss.exe\"\n  as_exe = receipt_path\nensure\n  ENV.delete(\"OCRAN_EXECUTABLE\")\nend\nas_exe == \"D:/Apps/receipt.txt\" && receipt_path.to_s.end_with?(\"receipt.txt\") && !receipt_path.to_s.include?(\"Apps\")",
             "hint": "<code>File.join(app_folder, \"receipt.txt\")</code> – <code>app_folder</code>, vue plus haut, sait déjà où se trouve le .exe.",
-            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend"
+            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend",
+            "feedback": [
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.nil?; ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "<code>receipt_path</code> renvoie <code>nil</code> alors que le .exe a besoin d'un chemin. Une méthode renvoie la valeur de sa dernière ligne, et <code>puts</code> ne fait qu'afficher un texte. Faites du chemin lui-même la dernière ligne."
+              },
+              {
+                "if": "begin; receipt_path.nil?; rescue TypeError; true; end",
+                "say": "Sans .exe, <code>receipt_path</code> ne trouve pas de chemin : <code>ENV[\"OCRAN_EXECUTABLE\"]</code> vaut <code>nil</code> quand le programme s'exécute comme script. Ce cas a besoin de <code>__dir__</code>. La méthode <code>app_folder</code>, plus haut, gère les deux."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.to_s.include?(\"D:/Apps\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "En tant que .exe, <code>receipt_path</code> ne mène pas au dossier du .exe. <code>__dir__</code> y est le dossier temporaire, qui disparaît ensuite. L'endroit qu'Ida retrouve est dans <code>ENV[\"OCRAN_EXECUTABLE\"]</code>, et <code>app_folder</code> va l'y chercher."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.include?(\"Diner.exe\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "Le chemin traverse le .exe comme si c'était un dossier. <code>ENV[\"OCRAN_EXECUTABLE\"]</code> désigne le fichier lui-même ; <code>File.dirname</code> vous donne le dossier où il se trouve, et <code>app_folder</code> le fait déjà."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.end_with?(\"/receipt.txt\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "Le dossier est le bon, mais le chemin ne se termine pas par <code>/receipt.txt</code>. <code>File.join</code> prend le dossier et le nom du fichier et place la barre oblique entre les deux."
+              }
+            ]
           }
         ]
       },
@@ -40728,7 +41656,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "begin\n  ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Imbiss.exe\"\n  as_exe = receipt_path\nensure\n  ENV.delete(\"OCRAN_EXECUTABLE\")\nend\nas_exe == \"D:/Apps/receipt.txt\" && receipt_path.to_s.end_with?(\"receipt.txt\") && !receipt_path.to_s.include?(\"Apps\")",
             "hint": "<code>File.join(app_folder, \"receipt.txt\")</code>: <code>app_folder</code> qui sopra sa già dove si trova il .exe.",
-            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend"
+            "solution": "def receipt_path\n  File.join(app_folder, \"receipt.txt\")\nend",
+            "feedback": [
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.nil?; ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "<code>receipt_path</code> restituisce <code>nil</code> dove il .exe ha bisogno di un percorso. Un metodo restituisce il valore della sua ultima riga, e <code>puts</code> mostra soltanto un testo. Fai del percorso stesso l'ultima riga."
+              },
+              {
+                "if": "begin; receipt_path.nil?; rescue TypeError; true; end",
+                "say": "Senza .exe, <code>receipt_path</code> non trova un percorso: <code>ENV[\"OCRAN_EXECUTABLE\"]</code> è <code>nil</code> quando il programma gira come script. In quel caso serve <code>__dir__</code>. Il metodo <code>app_folder</code> qui sopra gestisce entrambi."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.to_s.include?(\"D:/Apps\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "Come .exe, <code>receipt_path</code> non porta nella cartella del .exe. Lì <code>__dir__</code> è la cartella temporanea, che poi sparisce. Il posto che Ida ritrova è in <code>ENV[\"OCRAN_EXECUTABLE\"]</code>, e <code>app_folder</code> lo va a leggere."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; receipt_path.include?(\"Diner.exe\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "Il percorso passa attraverso il .exe come se fosse una cartella. <code>ENV[\"OCRAN_EXECUTABLE\"]</code> indica il file stesso; <code>File.dirname</code> ti dà la cartella in cui si trova, e <code>app_folder</code> lo fa già."
+              },
+              {
+                "if": "begin; ENV[\"OCRAN_EXECUTABLE\"] = \"D:/Apps/Diner.exe\"; !receipt_path.end_with?(\"/receipt.txt\"); ensure; ENV.delete(\"OCRAN_EXECUTABLE\"); end",
+                "say": "La cartella è giusta, ma il percorso non finisce con <code>/receipt.txt</code>. <code>File.join</code> prende la cartella e il nome del file e mette la barra tra i due."
+              }
+            ]
           }
         ]
       }
@@ -40788,9 +41738,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Schau in der Demo, wie eine <code>TTY::Table</code> mit <code>header:</code> und <code>rows:</code> gebaut wird. Dann <code>render</code> mit dem Unicode-Stil und das Ergebnis mit <code>puts</code> ausgeben."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Artikel\\s*│\\s*Menge/) && t.match?(/Speck\\s*│\\s*3/) && t.match?(/Brezel\\s*│\\s*2/) }",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Artikel\\s*│\\s*Menge/) && t.match?(/Speck\\s*│\\s*3/) && t.match?(/Brezel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Artikel\", \"Menge\"], rows: [[\"Speck\", 3], [\"Brezel\", 2]])</code> – und dann <code>puts</code> mit <code>.render(:unicode)</code>.",
-            "solution": "zettel = TTY::Table.new(header: [\"Artikel\", \"Menge\"], rows: [[\"Speck\", 3], [\"Brezel\", 2]])\nputs zettel.render(:unicode)"
+            "solution": "zettel = TTY::Table.new(header: [\"Artikel\", \"Menge\"], rows: [[\"Speck\", 3], [\"Brezel\", 2]])\nputs zettel.render(:unicode)",
+            "feedback": [
+              {
+                "if": "![output, result.to_s].join.include?(\"┌\")",
+                "say": "Die Zelle zeigt noch keine Unicode-Linien: %{shown}. Eine <code>TTY::Table</code> allein hat keine Linien, und <code>:ascii</code> zeichnet sie mit <code>+</code> und <code>-</code>. Verlang von <code>render</code> den Stil <code>:unicode</code>."
+              },
+              {
+                "if": "[output, result.to_s].join.match?(/Speck\\s*│\\s*Brezel/)",
+                "say": "<code>Speck</code> und <code>Brezel</code> stehen nebeneinander in einer Zeile. Jedes innere Array von <code>rows:</code> ist eine Zeile der Tabelle, ein Snack und seine Zahl gehören also zusammen: <code>[\"Speck\", 3]</code>."
+              },
+              {
+                "if": "![output, result.to_s].join.match?(/Artikel\\s*│\\s*Menge/)",
+                "say": "Die Linien stimmen, aber die Kopfzeile fehlt oder lautet anders. Die Aufgabe möchte <code>Artikel</code> und <code>Menge</code>, in dieser Reihenfolge; sie kommen als Array in <code>header:</code>."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+                "say": "Diese Tabelle ist von Hand gezeichnet: Mit einem Snack mehr müsstest du jede Linie verschieben. Gib die Daten einer <code>TTY::Table</code>, dann berechnet sie Breiten und Linien selbst."
+              }
+            ]
           }
         ]
       },
@@ -40848,9 +41816,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "See how the demo builds a <code>TTY::Table</code> with <code>header:</code> and <code>rows:</code>. Then <code>render</code> it in the Unicode style and print the result with <code>puts</code>."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) }",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code> – then <code>puts</code> it with <code>.render(:unicode)</code>.",
-            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)"
+            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
+            "feedback": [
+              {
+                "if": "![output, result.to_s].join.include?(\"┌\")",
+                "say": "The cell shows no Unicode lines yet: %{shown}. A <code>TTY::Table</code> on its own has no lines, and <code>:ascii</code> draws them with <code>+</code> and <code>-</code>. Ask <code>render</code> for the style <code>:unicode</code>."
+              },
+              {
+                "if": "[output, result.to_s].join.match?(/Bacon\\s*│\\s*Pretzel/)",
+                "say": "<code>Bacon</code> and <code>Pretzel</code> stand side by side in one row. Each inner array of <code>rows:</code> is one row of the table, so a snack and its number belong together: <code>[\"Bacon\", 3]</code>."
+              },
+              {
+                "if": "![output, result.to_s].join.match?(/Item\\s*│\\s*Qty/)",
+                "say": "The lines are right, but the header is missing or reads differently. The task asks for <code>Item</code> and <code>Qty</code>, in this order; they go into <code>header:</code> as an array."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+                "say": "This table is drawn by hand: with one more snack you would have to move every line. Give the data to a <code>TTY::Table</code>, and it works out the widths and the lines itself."
+              }
+            ]
           }
         ]
       },
@@ -40908,9 +41894,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "デモで<code>TTY::Table</code>が<code>header:</code>と<code>rows:</code>でどう作られているか見てみて。それをUnicodeスタイルで<code>render</code>して、<code>puts</code>で表示するんだよ。"
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) }",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code>をつくって、<code>.render(:unicode)</code>を<code>puts</code>してね。",
-            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)"
+            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
+            "feedback": [
+              {
+                "if": "![output, result.to_s].join.include?(\"┌\")",
+                "say": "まだUnicodeの線が出ていないよ。セルに出たのは%{shown}だね。<code>TTY::Table</code>だけだと線はなくて、<code>:ascii</code>だと<code>+</code>と<code>-</code>の線になるんだ。<code>render</code>にスタイル<code>:unicode</code>を渡そう。"
+              },
+              {
+                "if": "[output, result.to_s].join.match?(/Bacon\\s*│\\s*Pretzel/)",
+                "say": "<code>Bacon</code>と<code>Pretzel</code>が同じ行に並んでいるよ。<code>rows:</code>の中の配列は、1つが表の1行になるんだ。だから、品物とその数をひと組にして<code>[\"Bacon\", 3]</code>のように書こう。"
+              },
+              {
+                "if": "![output, result.to_s].join.match?(/Item\\s*│\\s*Qty/)",
+                "say": "線はうまく出ているよ。でも、見出しがないか、違う言葉になっているんだ。課題の見出しは<code>Item</code>、<code>Qty</code>の順だったね。配列にして<code>header:</code>に渡そう。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+                "say": "この表は手で描いたものだね。品物が1つ増えるたびに、線を全部引き直すことになってしまうよ。データを<code>TTY::Table</code>に渡せば、幅も線も計算してくれるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -40968,9 +41972,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regardez comment la démo construit une <code>TTY::Table</code> avec <code>header:</code> et <code>rows:</code>. Ensuite, dessinez-la avec <code>render</code> dans le style Unicode et affichez le résultat avec <code>puts</code>."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) }",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code> – puis affichez-le avec <code>puts</code> et <code>.render(:unicode)</code>.",
-            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)"
+            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
+            "feedback": [
+              {
+                "if": "![output, result.to_s].join.include?(\"┌\")",
+                "say": "La cellule n'affiche pas encore de traits Unicode : %{shown}. Une <code>TTY::Table</code> seule n'a pas de traits, et <code>:ascii</code> les dessine avec <code>+</code> et <code>-</code>. Demandez à <code>render</code> le style <code>:unicode</code>."
+              },
+              {
+                "if": "[output, result.to_s].join.match?(/Bacon\\s*│\\s*Pretzel/)",
+                "say": "<code>Bacon</code> et <code>Pretzel</code> sont côte à côte sur une même ligne. Chaque tableau à l'intérieur de <code>rows:</code> est une ligne ; un article et son nombre vont donc ensemble : <code>[\"Bacon\", 3]</code>."
+              },
+              {
+                "if": "![output, result.to_s].join.match?(/Item\\s*│\\s*Qty/)",
+                "say": "Les traits sont bons, mais l'en-tête manque ou s'écrit autrement. L'exercice demande <code>Item</code> et <code>Qty</code>, dans cet ordre ; ils vont dans <code>header:</code>, sous forme de tableau."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+                "say": "Ce tableau est dessiné à la main : avec un article de plus, il faudrait déplacer chaque trait. Donnez les données à une <code>TTY::Table</code>, elle calcule elle-même les largeurs et les traits."
+              }
+            ]
           }
         ]
       },
@@ -41028,9 +42050,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Guarda come la demo costruisce una <code>TTY::Table</code> con <code>header:</code> e <code>rows:</code>. Poi fai il <code>render</code> nello stile Unicode e stampa il risultato con <code>puts</code>."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) }",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code>, poi stampala con <code>puts</code> usando <code>.render(:unicode)</code>.",
-            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)"
+            "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
+            "feedback": [
+              {
+                "if": "![output, result.to_s].join.include?(\"┌\")",
+                "say": "La cella non mostra ancora linee Unicode: %{shown}. Una <code>TTY::Table</code> da sola non ha linee, e <code>:ascii</code> le disegna con <code>+</code> e <code>-</code>. Chiedi a <code>render</code> lo stile <code>:unicode</code>."
+              },
+              {
+                "if": "[output, result.to_s].join.match?(/Bacon\\s*│\\s*Pretzel/)",
+                "say": "<code>Bacon</code> e <code>Pretzel</code> stanno uno accanto all'altro nella stessa riga. Ogni array dentro <code>rows:</code> è una riga della tabella, quindi un articolo e il suo numero vanno insieme: <code>[\"Bacon\", 3]</code>."
+              },
+              {
+                "if": "![output, result.to_s].join.match?(/Item\\s*│\\s*Qty/)",
+                "say": "Le linee vanno bene, ma l'intestazione manca o è scritta in un altro modo. L'esercizio chiede <code>Item</code> e <code>Qty</code>, in quest'ordine; vanno in <code>header:</code>, come array."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+                "say": "Questa tabella è disegnata a mano: con un articolo in più dovresti spostare ogni linea. Passa i dati a una <code>TTY::Table</code>, che calcola da sola larghezze e linee."
+              }
+            ]
           }
         ]
       }
