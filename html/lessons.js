@@ -6803,7 +6803,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fürs Wochenende: Schau in die Zelle mit der Reihe oben; eine ihrer Zeilen holt „die letzten zwei“. Fürs Zählen: <code>angenehm</code> fängt bei 0 an. Im Block von <code>each</code> fragst du den Bereich <code>18..24</code> mit <code>include?</code> und zählst mit <code>+=</code> 1 dazu, aber nur, wenn (<code>if</code>) die Antwort Ja ist."
             ],
-            "check": "wochenende == [17, 26] && angenehm == 3 && code.gsub(/#(?!\\{).*/, \"\").match?(/18\\.\\.\\.?2[45]/) && code.gsub(/#(?!\\{).*/, \"\").match?(/temperaturen\\[[^\\]]*\\.\\./)",
+            "check": "wochenende == [17, 26] && angenehm == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/temperaturen\\[[^\\]]*\\.\\./)",
             "hint": "<code>wochenende = temperaturen[-2..]</code>, dann <code>angenehm = 0</code> und <code>temperaturen.each { |t| angenehm += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperaturen = [14, 19, 23, 31, 22, 17, 26]\n\nwochenende = temperaturen[-2..]\nangenehm = 0\ntemperaturen.each do |t|\n  angenehm += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -6937,7 +6937,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "For the weekend, look at the queue cell above: one of its lines takes “the last two”. For counting: <code>comfy</code> starts at 0. In the block of <code>each</code>, ask the range <code>18..24</code> with <code>include?</code> and add 1 with <code>+=</code>, but only <code>if</code> the answer is yes."
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/#(?!\\{).*/, \"\").match?(/18\\.\\.\\.?2[45]/) && code.gsub(/#(?!\\{).*/, \"\").match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>, then <code>comfy = 0</code> and <code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7071,7 +7071,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "週末は、上の、名前が並んだ配列のセルを見てみて。「最後の2人」を取り出している行があるよ。数えるほうは、<code>comfy</code>を0から始めよう。<code>each</code>のブロックの中で、範囲<code>18..24</code>に<code>include?</code>で聞いて、<code>+=</code>で1たすんだ。ただし、答えが「はい」のとき（<code>if</code>）だけだよ。"
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/#(?!\\{).*/, \"\").match?(/18\\.\\.\\.?2[45]/) && code.gsub(/#(?!\\{).*/, \"\").match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>、それから<code>comfy = 0</code>と<code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>だよ。",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7205,7 +7205,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Pour le week-end, regardez la cellule de la file d’attente plus haut : l’une de ses lignes prend « les deux derniers ». Pour compter : <code>comfy</code> part de 0. Dans le bloc de <code>each</code>, interrogez l’intervalle <code>18..24</code> avec <code>include?</code> et ajoutez 1 avec <code>+=</code>, mais seulement si (<code>if</code>) la réponse est oui."
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/#(?!\\{).*/, \"\").match?(/18\\.\\.\\.?2[45]/) && code.gsub(/#(?!\\{).*/, \"\").match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>, puis <code>comfy = 0</code> et <code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7339,7 +7339,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Per il fine settimana guarda la cella della fila qui sopra: una delle sue righe prende “gli ultimi due”. Per contare: <code>comfy</code> parte da 0. Nel blocco di <code>each</code> interroga l'intervallo <code>18..24</code> con <code>include?</code> e aggiungi 1 con <code>+=</code>, ma solo se (<code>if</code>) la risposta è sì."
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/#(?!\\{).*/, \"\").match?(/18\\.\\.\\.?2[45]/) && code.gsub(/#(?!\\{).*/, \"\").match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>, poi <code>comfy = 0</code> e <code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7451,7 +7451,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Ein Wurf mit zwei Würfeln ist <code>rand(1..6)</code> plus noch einmal <code>rand(1..6)</code>. Wiederhole das hundertmal mit <code>times.map</code> – und zähl danach mit <code>count</code>, wie oft 7 herauskam."
             ],
-            "check": "summen.is_a?(Array) && summen.length == 100 && summen.all? { |s| (2..12).include?(s) } && summen.max > 6 && siebener == summen.count(7) && code.gsub(/#(?!\\{).*/, \"\").include?(\"rand\")",
+            "check": "summen.is_a?(Array) && summen.length == 100 && summen.all? { |s| (2..12).include?(s) } && summen.max > 6 && siebener == summen.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"rand\")",
             "hint": "<code>summen = 100.times.map { rand(1..6) + rand(1..6) }</code> und danach <code>siebener = summen.count(7)</code>.",
             "solution": "summen = 100.times.map { rand(1..6) + rand(1..6) }\nsiebener = summen.count(7)",
             "feedback": [
@@ -7564,7 +7564,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "One throw with two dice is <code>rand(1..6)</code> plus another <code>rand(1..6)</code>. Repeat that a hundred times with <code>times.map</code> – then count with <code>count</code> how often 7 came out."
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/#(?!\\{).*/, \"\").include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code> and then <code>sevens = totals.count(7)</code>.",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -7677,7 +7677,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "サイコロ2つの1回分は、<code>rand(1..6)</code>にもう1つ<code>rand(1..6)</code>をたしたものだよ。それを<code>times.map</code>で100回くり返して、あとは<code>count</code>で7が何回出たか数えてみて。"
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/#(?!\\{).*/, \"\").include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code>、それから<code>sevens = totals.count(7)</code>だよ。",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -7790,7 +7790,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un lancer de deux dés, c’est <code>rand(1..6)</code> plus un autre <code>rand(1..6)</code>. Répétez cela cent fois avec <code>times.map</code> – puis comptez avec <code>count</code> combien de fois le 7 est sorti."
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/#(?!\\{).*/, \"\").include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code> puis <code>sevens = totals.count(7)</code>.",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -7903,7 +7903,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un lancio con due dadi è <code>rand(1..6)</code> più un altro <code>rand(1..6)</code>. Ripetilo cento volte con <code>times.map</code>, poi conta con <code>count</code> quante volte è uscito 7."
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/#(?!\\{).*/, \"\").include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code> e poi <code>sevens = totals.count(7)</code>.",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -8030,7 +8030,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lege <code>fuchs</code> mit geschweiften Klammern an, mit <code>name:</code> und <code>essen:</code> als Schlüsseln – und schreib darunter eine zweite Zeile, die <code>fuchs[:alter]</code> eine Zahl zuweist."
             ],
-            "check": "fuchs.is_a?(Hash) && fuchs[:name].to_s.length > 0 && fuchs[:essen].to_s.length > 0 && fuchs[:alter].is_a?(Integer) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bfuchs\\[:alter\\]\\s*[-+*|&]*=(?![=~])/)",
+            "check": "fuchs.is_a?(Hash) && fuchs[:name].to_s.length > 0 && fuchs[:essen].to_s.length > 0 && fuchs[:alter].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bfuchs\\[:alter\\]\\s*[-+*|&]*=(?![=~])/)",
             "hint": "Zum Beispiel: <code>fuchs = { name: \"Chunky\", essen: \"Speck\" }</code> und darunter <code>fuchs[:alter] = 3</code>.",
             "solution": "fuchs = { name: \"Chunky\", essen: \"Speck\" }\nfuchs[:alter] = 3\nfuchs",
             "feedback": [
@@ -8151,7 +8151,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Create <code>fox</code> with curly braces using <code>name:</code> and <code>food:</code> as keys – then add a second line that assigns a number to <code>fox[:age]</code>."
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
             "hint": "For example: <code>fox = { name: \"Chunky\", food: \"bacon\" }</code> and below it <code>fox[:age] = 3</code>.",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8272,7 +8272,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "波かっこで<code>fox</code>を作って、キーは<code>name:</code>と<code>food:</code>にしてみて。その下にもう1行、<code>fox[:age]</code>に数を入れる行を書くんだよ。"
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
             "hint": "たとえば<code>fox = { name: \"Chunky\", food: \"bacon\" }</code>と書いて、その下に<code>fox[:age] = 3</code>だよ。",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8393,7 +8393,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Créez <code>fox</code> avec des accolades en utilisant <code>name:</code> et <code>food:</code> comme clés – puis ajoutez une deuxième ligne qui affecte un nombre à <code>fox[:age]</code>."
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
             "hint": "Par exemple : <code>fox = { name: \"Chunky\", food: \"bacon\" }</code> et en dessous <code>fox[:age] = 3</code>.",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8514,7 +8514,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Crea <code>fox</code> con le parentesi graffe usando <code>name:</code> e <code>food:</code> come chiavi, poi aggiungi una seconda riga che assegna un numero a <code>fox[:age]</code>."
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bfox\\[:age\\]\\s*[-+*|&]*=(?![=~])/)",
             "hint": "Per esempio: <code>fox = { name: \"Chunky\", food: \"bacon\" }</code> e sotto <code>fox[:age] = 3</code>.",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8627,7 +8627,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Mach zuerst mit <code>to_set</code> aus beiden Listen Mengen. Dann ist es je ein Operator: <code>&amp;</code> für beide, <code>-</code> für „Chunky hat ihn, Kaz nicht“ und <code>|</code> mit <code>size</code> für alle zusammen."
             ],
-            "check": "beide.is_a?(Set) && beide == Set[\"Eule\", \"Frosch\"] && fuer_kaz.is_a?(Set) && fuer_kaz == Set[\"Fuchs\", \"Bär\"] && sorten == 6 && code.gsub(/#(?!\\{).*/, \"\").match?(/&|intersection/)",
+            "check": "beide.is_a?(Set) && beide == Set[\"Eule\", \"Frosch\"] && fuer_kaz.is_a?(Set) && fuer_kaz == Set[\"Fuchs\", \"Bär\"] && sorten == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/&|intersection/)",
             "hint": "<code>beide = chunky_sticker.to_set &amp; kaz_sticker.to_set</code>, <code>fuer_kaz = chunky_sticker.to_set - kaz_sticker.to_set</code> und <code>sorten = (chunky_sticker.to_set | kaz_sticker.to_set).size</code>.",
             "solution": "chunky_sticker = %w[Fuchs Eule Bär Fuchs Frosch Eule]\nkaz_sticker = %w[Eule Igel Frosch Frosch Reh]\n\nbeide = chunky_sticker.to_set & kaz_sticker.to_set\nfuer_kaz = chunky_sticker.to_set - kaz_sticker.to_set\nsorten = (chunky_sticker.to_set | kaz_sticker.to_set).size",
             "feedback": [
@@ -8736,7 +8736,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First turn both lists into sets with <code>to_set</code>. Then it is one operator each: <code>&amp;</code> for both, <code>-</code> for “Chunky has it, Kaz doesn't”, and <code>|</code> with <code>size</code> for all of them together."
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/#(?!\\{).*/, \"\").match?(/&|intersection/)",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>, <code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code> and <code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>.",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -8845,7 +8845,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず<code>to_set</code>で、2つのリストを集合にしよう。そうすれば、どれも演算子1つだよ。両方なら<code>&amp;</code>、「Chunkyは持っていてKazは持っていない」なら<code>-</code>、全部いっしょなら<code>|</code>と<code>size</code>だね。"
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/#(?!\\{).*/, \"\").match?(/&|intersection/)",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>、<code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code>、<code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>だよ。",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -8954,7 +8954,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Transformez d’abord les deux listes en ensembles avec <code>to_set</code>. Ensuite, c’est un opérateur à chaque fois : <code>&amp;</code> pour les deux, <code>-</code> pour « Chunky l’a, Kaz non », et <code>|</code> avec <code>size</code> pour tous ensemble."
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/#(?!\\{).*/, \"\").match?(/&|intersection/)",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>, <code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code> et <code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>.",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -9063,7 +9063,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima trasforma entrambi gli elenchi in insiemi con <code>to_set</code>. Poi basta un operatore per ciascuna: <code>&amp;</code> per entrambi, <code>-</code> per “Chunky ce l'ha, Kaz no”, e <code>|</code> con <code>size</code> per tutte insieme."
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/#(?!\\{).*/, \"\").match?(/&|intersection/)",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>, <code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code> e <code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>.",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -34454,7 +34454,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Jeden Preis als String mit <code>to_d</code> in eine BigDecimal verwandeln, dann mit der Menge malnehmen und alles zusammenzählen – wie in der Demo oben."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && %w[4.2 1.15 3.8].all? { |price| code.gsub(/#(?!\\{).*/, \"\").include?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – Strings mit <code>to_d</code> in BigDecimals verwandeln, dann ganz normal rechnen.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34544,7 +34544,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Turn each price, as a string, into a BigDecimal with <code>to_d</code>, multiply by the quantity and add everything up – like in the demo above."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && %w[4.2 1.15 3.8].all? { |price| code.gsub(/#(?!\\{).*/, \"\").include?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – turn the strings into BigDecimals with <code>to_d</code>, then calculate as usual.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34634,7 +34634,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "値段を文字列のまま<code>to_d</code>でBigDecimalにして、個数をかけて、全部たしてみて。上のデモと同じやり方だよ。"
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && %w[4.2 1.15 3.8].all? { |price| code.gsub(/#(?!\\{).*/, \"\").include?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "たとえばこう：<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code>。文字列を<code>to_d</code>でBigDecimalに変えたら、あとはいつもどおり計算するだけだよ。",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34724,7 +34724,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Transformez chaque prix, sous forme de chaîne, en BigDecimal avec <code>to_d</code>, multipliez par la quantité et additionnez le tout – comme dans la démo ci-dessus."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && %w[4.2 1.15 3.8].all? { |price| code.gsub(/#(?!\\{).*/, \"\").include?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – transformez les chaînes en BigDecimal avec <code>to_d</code>, puis calculez comme d'habitude.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34814,7 +34814,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trasforma ogni prezzo, scritto come stringa, in un BigDecimal con <code>to_d</code>, moltiplicalo per la quantità e somma tutto, come nella demo qui sopra."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && %w[4.2 1.15 3.8].all? { |price| code.gsub(/#(?!\\{).*/, \"\").include?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – trasforma le stringhe in BigDecimal con <code>to_d</code>, poi calcola come al solito.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [

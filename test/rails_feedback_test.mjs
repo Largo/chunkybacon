@@ -62,6 +62,13 @@ const WORDS = {
   de: { regulars: 'stammgaeste', visits: 'besuche', dish: 'gericht', form: 'formular', price: 'preis', specials: 'spezialitaeten', delivery: 'Lieferung' },
 };
 
+const chosen = (id, lang) => !only.length || only.some((o) => o === id || o === `${id}:${lang}`);
+const unknown = only.filter((o) => !Object.keys(WRONG).some((id) => ['en', 'de'].some((g) => o === id || o === `${id}:${g}`)));
+if (unknown.length) {
+  console.error(`no such lesson here: ${unknown.join(', ')} (there are ${Object.keys(WRONG).join(', ')}, each also with :en or :de)`);
+  process.exit(1);
+}
+
 const browser = await chromium.launch();
 let failures = 0;
 const check = (name, cond, detail = '') => {
@@ -118,8 +125,7 @@ const run = async (id, lang) => {
 // one page at a time per language: each boots Rails, which is one core's work
 await Promise.all(['en', 'de'].map(async (lang) => {
   for (const id of Object.keys(WRONG)) {
-    if (only.length && !only.some((o) => o === id || o === `${id}:${lang}`)) continue;
-    await run(id, lang);
+    if (chosen(id, lang)) await run(id, lang);
   }
 }));
 
