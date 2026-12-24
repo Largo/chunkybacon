@@ -1416,7 +1416,8 @@ ZUFALL_FEEDBACK = [
   [%(srand(42)\ntotals = 100.times.map { rand(6) + rand(6) }\nsevens = totals.count(7)), 4],
   [%(srand(42)\ntotals = 100.times.map { rand(1..12) }\nsevens = totals.count(7)), 4],
   [ZUFALL_TOTALS + %(sevens = totals.count), 5], [ZUFALL_TOTALS + %(sevens = totals.select { |t| t == 7 }), 5],
-  [%(totals = [7] * 100\nsevens = 100), 6], [%(totals = [7] * 100   # rand(1..6) + rand(1..6)\nsevens = 100), 6]
+  [%(totals = [7] * 100\nsevens = 100), 6], [%(totals = [7] * 100   # rand(1..6) + rand(1..6)\nsevens = 100), 6],
+  [%(totals = [7] * 100\nsevens = 100\n"rand"), 6]
 ].freeze
 ZUFALL_FEEDBACK_DE = IN_GERMAN.(ZUFALL_FEEDBACK, { totals: "summen", sevens: "siebener" })
 
@@ -1432,7 +1433,8 @@ HASHES_FEEDBACK = [
   [HASHES_FOX, 3], [HASHES_FOX + %(fox[:age] == 3), 3], [HASHES_FOX + %(fox["age"] = 3), 3],
   [HASHES_FOX + %(fox[:age] = "3"), 4], [HASHES_FOX + %(fox[:age] = 3.5), 4],
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }), 5],
-  [%(fox = { name: "Chunky", food: "bacon", age: 3 }   # fox[:age] = 3), 5], [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nfox[:age]), 5]
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }   # fox[:age] = 3), 5], [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nfox[:age]), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "fox[:age] = 3"), 5]
 ].freeze
 HASHES_FEEDBACK_DE = IN_GERMAN.(HASHES_FEEDBACK, { fox: "fuchs", food: "essen", age: "alter" })
 
@@ -1448,7 +1450,8 @@ MENGEN_FEEDBACK = [
   [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = a.size + b.size), 4], [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = a | b), 4],
   [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = chunky_stickers.size + kaz_stickers.size), 4],
   [MENGEN_START + %(both = a.select { |sticker| b.include?(sticker) }.to_set\nfor_kaz = a - b\nkinds = (a | b).size), 5],
-  [%(both = Set["owl", "frog"]   # a & b\nfor_kaz = Set["fox", "bear"]\nkinds = 6), 5]
+  [%(both = Set["owl", "frog"]   # a & b\nfor_kaz = Set["fox", "bear"]\nkinds = 6), 5],
+  [%(puts "a & b"\nboth = Set["owl", "frog"]\nfor_kaz = Set["fox", "bear"]\nkinds = 6), 5]
 ].freeze
 MENGEN_FEEDBACK_DE = IN_GERMAN.(MENGEN_FEEDBACK, { chunky_stickers: "chunky_sticker", kaz_stickers: "kaz_sticker", both: "beide", for_kaz: "fuer_kaz", kinds: "sorten",
                                                    fox: "Fuchs", owl: "Eule", bear: "Bär", frog: "Frosch", hedgehog: "Igel", deer: "Reh" })
@@ -5987,6 +5990,11 @@ MORE_SOLUTIONS = {
 "zufall" => {
   "en" => [%(totals = 100.times.map { |i| print "Roll #\#{i}: "; rand(1..6) + rand(1..6) }\nsevens = totals.count(7))],
   "de" => [%(summen = 100.times.map { |i| print "Wurf #\#{i}: "; rand(1..6) + rand(1..6) }\nsiebener = summen.count(7))]
+},
+# hashes: the age and the food set in one line
+"hashes" => {
+  "en" => [%(fox = { name: "Chunky", food: "bacon" }\nfox[:age], fox[:food] = 3, "bacon"\nfox)],
+  "de" => [%(fuchs = { name: "Chunky", essen: "Speck" }\nfuchs[:alter], fuchs[:essen] = 3, "Speck"\nfuchs)]
 },
 # bigdecimal: worked out in cents, prices with trailing zeroes
 "bigdecimal" => {
