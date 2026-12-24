@@ -205,6 +205,8 @@ require_relative "autorun"
 # The cells above a cell that have not run yet: ▶ runs them first.
 require_relative "earlier_cells"
 require_relative "exercise_feedback"
+# run_tests: a cell that runs again finds its tests again.
+require_relative "minitest_cells"
 # ⏯ beside ▶ (a lesson with "stepper": true): a run recorded line by line,
 # for the page's stepper (stepper.js). At boot: ~14 KB that evaluates in
 # about 6 ms.
@@ -2996,13 +2998,10 @@ module Kernel
   end
 
   # Runs all Minitest tests defined so far, prints the familiar report,
-  # then clears the registry so the next cell starts fresh. (On a real
-  # machine you'd use require "minitest/autorun" and just run the file.)
-  def run_tests
-    result = Minitest.run([])
-    Minitest::Runnable.runnables.clear
-    result
-  end
+  # then clears the registry so the next cell starts fresh
+  # (minitest_cells.rb). (On a real machine you'd use
+  # require "minitest/autorun" and just run the file.)
+  def run_tests = MinitestCells.run
 
   # The same for RSpec (install_gem "rspec-core" and "rspec-expectations"
   # first): runs the examples RSpec.describe defined so far, prints RSpec's

@@ -465,6 +465,7 @@ ruby shell/run.rb         # the page shell (PicoRuby code) under Minitest
 ruby autorun_test.rb      # live runs: what may run, the time limit
 ruby earlier_cells_test.rb # which cells above a cell run first
 ruby exercise_feedback_test.rb # what a failed check says about an attempt
+ruby minitest_cells_test.rb # run_tests when a cell runs a second time
 ruby ansi_test.rb         # terminal colours in a cell's output
 ruby object_graph_test.rb # show_objects: the walk, the SVG, the alt text
 ruby turtle_test.rb       # turtle graphics: the recorded path, the check helpers, the SVG

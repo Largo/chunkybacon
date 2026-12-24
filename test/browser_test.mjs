@@ -323,9 +323,10 @@ check('the status line reads the picture by its alt text', (await page.textConte
 await page.click('#lessonNav a[data-id="turtle"]');
 await page.waitForTimeout(300);
 check('turtle lesson renders', (await page.textContent('#lessonBody h2')).includes('Malen mit Chunky'));
+// (loaded is not laid out yet: until then an img is 0 wide)
 for (const idx of [1, 3, 5]) {
   await page.click(`.run-cell[data-idx="${idx}"]`);
-  await page.waitForFunction(i => { const imgs = [...document.querySelectorAll(`#cell-out-${i} img.cell-image`)]; return imgs.length > 0 && imgs.every(img => img.complete && img.naturalWidth > 0); }, idx, { timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(i => { const imgs = [...document.querySelectorAll(`#cell-out-${i} img.cell-image`)]; return imgs.length > 0 && imgs.every(img => img.complete && img.naturalWidth > 0 && img.clientWidth > 0); }, idx, { timeout: 15000 }).catch(() => {});
   const pictures = await page.$$eval(`#cell-out-${idx} img.cell-image`, els => els.map(img => ({ svg: img.src.startsWith('data:image/svg+xml;base64,'), width: img.naturalWidth, shown: img.clientWidth })));
   check(`turtle cell ${idx} draws ${pictures.length} SVG picture(s) at their own size`,
         pictures.length > 0 && pictures.every(p => p.svg && p.width > 160 && p.shown === p.width));

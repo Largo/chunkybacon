@@ -203,10 +203,7 @@ module Kernel
   end
 
   def run_tests
-    require "minitest"
-    result = Minitest.run([])
-    Minitest::Runnable.runnables.clear
-    result
+    MinitestCells.run
   end
 
   # main.rb's run_specs, but a failed example's line is not shown (no cell
@@ -223,6 +220,7 @@ module Kernel
 end
 
 require "minitest"
+require_relative "../html/minitest_cells"
 Minitest::Runnable.runnables.clear
 
 # Lacci display service for the harness: no DOM, it only records the Shoes
@@ -1438,7 +1436,8 @@ HASHES_FEEDBACK = [
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }   # fox[:age] = 3), 5], [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nfox[:age]), 5],
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "fox[:age] = 3"), 5],
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs 'fox[:age] = 3 \#{anything}'), 5],
-  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\#{fox[:name]}: fox[:age] = 3"), 5]
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\#{fox[:name]}: fox[:age] = 3"), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\\\#{fox[:age] = 3}"), 5]
 ].freeze
 HASHES_FEEDBACK_DE = IN_GERMAN.(HASHES_FEEDBACK, { fox: "fuchs", food: "essen", age: "alter" })
 
@@ -1792,7 +1791,11 @@ FEEDBACK_WRONG = {
   "brueche" => { "en" => BRUECHE_FEEDBACK, "de" => BRUECHE_FEEDBACK_DE },
   "zahlensysteme" => { "en" => ZAHLEN_FEEDBACK,
                        "de" => ZAHLEN_FEEDBACK.map { |c, k| [c.gsub("hex_to_rgb", "hex_zu_rgb").gsub("colour", "farbe"), k] } }
-}.freeze
+}
+# from lesson 65 (three) on, a file per group of lessons, each with its
+# samples and FEEDBACK_WRONG["<id>"] = { "en" => [...], "de" => [...] }
+Dir[File.expand_path("feedback_wrong/*.rb", __dir__)].sort.each { |file| require file }
+FEEDBACK_WRONG.freeze
 
 # The TruffleRuby lesson's solutions (the same code in de and en), and wrong
 # ones its check must refuse: a step too many, and the largest start
@@ -3491,7 +3494,17 @@ puts collatz(27))
   steps
 end
 
-puts collatz(27))
+puts collatz(27)),
+      %(def collatz(n)
+  steps = 0
+  until n == 1
+    n = n.even? ? n / 2 : 3 * n + 1
+    steps += 1
+  end
+  steps
+end
+
+puts collatz(20 + 7))
     ]
   },
   "qr-rechnung" => {

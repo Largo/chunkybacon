@@ -35,8 +35,9 @@ the side trips and the other parts (`three` to `mikro-gc`). Left in the
 lessons already done:
 
 - **Bonus exercises have no `feedback`**, except `dateien`'s: they do not
-  answer the likely wrong attempts in words. The main exercises of the
-  Basics (`hallo` to `bigdecimal`) do; from `three` (65th) on none has it.
+  answer the likely wrong attempts in words. The main exercises do, but for `pdf`, the Python lessons, `sequel`, `erb`, `picoruby`,
+  `ironruby`, `fluxpinel`, `jruby`, `ruboto`, `truffleruby` and the Pico part:
+  `check_harness.rb` cannot run their wrong answers on CRuby.
 - **Over the budget of 400 English words** (`show.js --stats`), the longest:
   `sortierverfahren` 522, `labyrinth` 467, `unicode` 466, `aehnlich` 458,
   `operatoren` 457, `backtracking` 456, `bundler` 455.
@@ -111,6 +112,16 @@ says that someone has done it.
   `nginx/default.conf` can pin the bridge map to the domain; it still has
   the general pattern. The course is at letsruby.com now, while HANDOVER §1
   and that comment name only chunkybacon.idogawa.com.
+
+## Checks that let too much through
+
+Found on 2026-12-24, small; each would need a stricter check that still
+takes every reasonable answer:
+
+- `three`: a tower without light passes.
+- `mikro-gc`: no case has a cycle without the target (without `marked` it
+  would loop forever, so a case needs a limit); `mikro-yjit`: a version
+  compiled anew on every pass passes.
 
 ## Open ends by feature
 
