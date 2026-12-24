@@ -2719,7 +2719,7 @@ class ChunkyApp
     # what the attempt looks like to the lesson (exercise_feedback.rb): the
     # shell says it in place of a hint (bridge.ran's last argument); its
     # conditions may call the learner's code too
-    @feedback = run_limited([EVAL_FILE]) { ExerciseFeedback.text(cell["feedback"], @bind, output, result) }
+    @feedback = run_limited(own_paths(EVAL_FILE)) { ExerciseFeedback.text(cell["feedback"], @bind, output, result) }
     false
   rescue AutoRun::TooLong
     @feedback = format(ui["checkTooLong"].to_s, AutoRun::RUN_LIMIT)
@@ -2750,7 +2750,7 @@ class ChunkyApp
     @bind.local_variable_set(:games, [])
     # a check calls the learner's methods: one that never ends is stopped
     # (the check fails, check_exercise says why)
-    return run_limited([EVAL_FILE]) { !!eval(cell["check"], @bind, "check.rb") } if (@run_games || []).empty?
+    return run_limited(own_paths(EVAL_FILE)) { !!eval(cell["check"], @bind, "check.rb") } if (@run_games || []).empty?
 
     # A check that plays a game runs the learner's ticks, here and at once:
     # an endless loop in one would freeze the page, so it gets a time limit

@@ -104,6 +104,18 @@ const codeCells = page => page.$$eval('.run-cell', list => list.map(b => b.getAt
   await ctx.close();
 }
 
+// Spinel's check runs the program again on CRuby (html/spinel.rb's oracle),
+// compiled under a file name of its own: the limit watches that one too
+{
+  const ctx = await browser.newContext({ locale: 'en-US' });
+  const page = await open(ctx, '#spinel');
+  const idx = await page.getAttribute('.cell.exercise .run-cell', 'data-idx');
+  const r = await run(page, idx, 'def collatz(n)\n  return 111 if n == 27\n\n  steps = 0\n  while n != 0\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)');
+  const said = r.out + await page.innerText('#chunkyText');
+  check("a check's second run of a Spinel program stops too", /check stopped your code after 10 seconds/.test(said), `${r.seconds}s ${said}`);
+  await ctx.close();
+}
+
 // a check that plays a game stops after the game's shorter limit
 // (html/main.rb GAME_TICK_LIMIT * 2) and says so
 {
