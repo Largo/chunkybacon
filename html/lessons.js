@@ -56054,9 +56054,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Erst <code>group_by</code> nach dem Projekt – das gibt dir pro Projekt eine Liste von Einträgen. Dann verwandelst du jede Liste mit <code>transform_values</code> in ihre Stundensumme."
             ],
-            "check": "stunden == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 }",
+            "check": "stunden == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\beintraege\\b(?!\\s*=)/)",
             "hint": "<code>stunden = eintraege.group_by { |e| e[:projekt] }.transform_values { |liste| liste.sum { |e| e[:stunden] } }</code>",
-            "solution": "eintraege = [{ projekt: \"ProjectX\", stunden: 3.5 }, { projekt: \"Intern\", stunden: 2.0 }, { projekt: \"ProjectX\", stunden: 3.0 }]\nstunden = eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }"
+            "solution": "eintraege = [{ projekt: \"ProjectX\", stunden: 3.5 }, { projekt: \"Intern\", stunden: 2.0 }, { projekt: \"ProjectX\", stunden: 3.0 }]\nstunden = eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bstunden\\s*(?:\\|\\|)?=(?!=)/)",
+                "say": "Die Variable <code>stunden</code> gibt es noch nicht. Ein Bericht, der nur gezeigt wird, ist nach der Zelle weg; schreib <code>stunden =</code> davor, dann behält er einen Namen."
+              },
+              {
+                "if": "stunden == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\beintraege\\b(?!\\s*=)/)",
+                "say": "Die Zahlen stimmen, sind aber eingetippt. Mit einem vierten Eintrag wäre der Bericht veraltet. Lass Ruby ihn aus <code>eintraege</code> bauen, zuerst mit <code>group_by</code>."
+              },
+              {
+                "if": "stunden.values.any?(Array)",
+                "say": "Die Projekte sind die Schlüssel, das klappt. Dahinter steht noch eine Liste statt einer Zahl. <code>transform_values</code> gibt dir jede Liste; mach mit <code>sum</code> ihre Summe daraus."
+              },
+              {
+                "if": "stunden.values == [2, 1]",
+                "say": "ProjectX hat <code>2</code> und Intern <code>1</code>: Das ist die Anzahl der Einträge, nicht die Stunden. <code>tally</code> und <code>count</code> zählen; hier soll <code>sum</code> zusammenrechnen, was unter <code>:stunden</code> steht."
+              },
+              {
+                "if": "[3.5, 3.0].include?(stunden[\"ProjectX\"])",
+                "say": "ProjectX hat zwei Einträge, 3.5 und 3.0 Stunden, aber nur einer davon ist im Ergebnis. Ein Schlüssel hält einen Wert, ein zweites <code>=</code> ersetzt also den ersten. Sammle die Einträge mit <code>group_by</code> und zähl sie dann zusammen."
+              }
+            ]
           }
         ]
       },
@@ -56098,9 +56120,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First <code>group_by</code> the project – that gives you a list of entries per project. Then turn each list into its sum of hours with <code>transform_values</code>."
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 }",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
-            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }"
+            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bhours\\s*(?:\\|\\|)?=(?!=)/)",
+                "say": "There is no variable <code>hours</code> yet. A report that is only shown is gone after the cell; put <code>hours =</code> in front of it so that it keeps a name."
+              },
+              {
+                "if": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+                "say": "The numbers are right, but they are typed in. With a fourth entry the report would be out of date. Let Ruby build it from <code>entries</code>, starting with <code>group_by</code>."
+              },
+              {
+                "if": "hours.values.any?(Array)",
+                "say": "The projects are the keys, that part works. Behind them there is still a list instead of one number. <code>transform_values</code> hands you each list; turn it into its total with <code>sum</code>."
+              },
+              {
+                "if": "hours.values == [2, 1]",
+                "say": "ProjectX has <code>2</code> and Intern <code>1</code>: that is the number of entries, not the hours. <code>tally</code> and <code>count</code> count; here <code>sum</code> has to add up what stands under <code>:hours</code>."
+              },
+              {
+                "if": "[3.5, 3.0].include?(hours[\"ProjectX\"])",
+                "say": "ProjectX has two entries, 3.5 and 3.0 hours, but only one of them is in the result. A key holds one value, so a second <code>=</code> replaces the first. Collect the entries with <code>group_by</code>, then add them up."
+              }
+            ]
           }
         ]
       },
@@ -56142,9 +56186,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まずプロジェクトで<code>group_by</code>してみて。プロジェクトごとにエントリのリストができるよ。それから<code>transform_values</code>で、それぞれのリストを時間の合計に変えるんだ。"
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 }",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "こう書けるよ：<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
-            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }"
+            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bhours\\s*(?:\\|\\|)?=(?!=)/)",
+                "say": "変数<code>hours</code>がまだないよ。表示しただけのレポートは、セルが終わると消えてしまうんだ。前に<code>hours =</code>を書いて、名前を付けておこう。"
+              },
+              {
+                "if": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+                "say": "数は合っているけれど、手で書いたものだね。エントリが4つに増えたら、このレポートは古くなってしまうよ。<code>entries</code>からRubyに作ってもらおう。最初は<code>group_by</code>だよ。"
+              },
+              {
+                "if": "hours.values.any?(Array)",
+                "say": "プロジェクトがキーになっていて、そこはできているよ。でも値が、1つの数ではなくまだリストなんだ。<code>transform_values</code>がリストを1つずつ渡してくれるから、<code>sum</code>で合計にしよう。"
+              },
+              {
+                "if": "hours.values == [2, 1]",
+                "say": "ProjectXが<code>2</code>、Internが<code>1</code>になっているね。これは時間ではなくエントリの数だよ。<code>tally</code>や<code>count</code>は数えるメソッドなんだ。ここでは<code>:hours</code>の値を<code>sum</code>でたそう。"
+              },
+              {
+                "if": "[3.5, 3.0].include?(hours[\"ProjectX\"])",
+                "say": "ProjectXには3.5時間と3.0時間の2つのエントリがあるのに、結果には片方しか入っていないよ。1つのキーが持てる値は1つだから、2回目の<code>=</code>は前の値を置きかえてしまうんだ。<code>group_by</code>で集めてから、たし算しよう。"
+              }
+            ]
           }
         ]
       },
@@ -56186,9 +56252,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Commencez par un <code>group_by</code> sur le projet – vous obtenez une liste de saisies par projet. Puis transformez chaque liste en sa somme d'heures avec <code>transform_values</code>."
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 }",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
-            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }"
+            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bhours\\s*(?:\\|\\|)?=(?!=)/)",
+                "say": "La variable <code>hours</code> n'existe pas encore. Un rapport seulement affiché disparaît après la cellule ; écrivez <code>hours =</code> devant pour lui donner un nom."
+              },
+              {
+                "if": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+                "say": "Les nombres sont justes, mais saisis à la main. Avec une quatrième saisie, le rapport ne serait plus à jour. Laissez Ruby le construire à partir de <code>entries</code>, en commençant par <code>group_by</code>."
+              },
+              {
+                "if": "hours.values.any?(Array)",
+                "say": "Les projets sont bien les clés. Mais derrière elles se trouve encore une liste au lieu d'un nombre. <code>transform_values</code> vous donne chaque liste ; faites-en un total avec <code>sum</code>."
+              },
+              {
+                "if": "hours.values == [2, 1]",
+                "say": "ProjectX a <code>2</code> et Intern <code>1</code> : c'est le nombre de saisies, pas les heures. <code>tally</code> et <code>count</code> comptent ; ici, <code>sum</code> doit additionner ce qui se trouve sous <code>:hours</code>."
+              },
+              {
+                "if": "[3.5, 3.0].include?(hours[\"ProjectX\"])",
+                "say": "ProjectX a deux saisies, 3.5 et 3.0 heures, mais une seule figure dans le résultat. Une clé garde une valeur : un deuxième <code>=</code> remplace la première. Rassemblez les saisies avec <code>group_by</code>, puis additionnez-les."
+              }
+            ]
           }
         ]
       },
@@ -56230,9 +56318,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima raggruppa per progetto con <code>group_by</code> – ottieni così una lista di voci per ogni progetto. Poi trasforma ogni lista nella sua somma di ore con <code>transform_values</code>."
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 }",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
-            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }"
+            "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bhours\\s*(?:\\|\\|)?=(?!=)/)",
+                "say": "La variabile <code>hours</code> non esiste ancora. Un report solo mostrato sparisce dopo la cella; scrivi <code>hours =</code> davanti, così conserva un nome."
+              },
+              {
+                "if": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+                "say": "I numeri sono giusti, ma scritti a mano. Con una quarta voce il report non sarebbe più aggiornato. Fallo costruire a Ruby partendo da <code>entries</code>, prima con <code>group_by</code>."
+              },
+              {
+                "if": "hours.values.any?(Array)",
+                "say": "I progetti sono le chiavi, e questo funziona. Come valore però c'è ancora una lista invece di un numero. <code>transform_values</code> ti dà ogni lista; ricavane il totale con <code>sum</code>."
+              },
+              {
+                "if": "hours.values == [2, 1]",
+                "say": "ProjectX ha <code>2</code> e Intern <code>1</code>: è il numero di voci, non le ore. <code>tally</code> e <code>count</code> contano; qui <code>sum</code> deve sommare quello che sta sotto <code>:hours</code>."
+              },
+              {
+                "if": "[3.5, 3.0].include?(hours[\"ProjectX\"])",
+                "say": "ProjectX ha due voci, 3.5 e 3.0 ore, ma nel risultato ce n'è una sola. Una chiave tiene un valore, quindi un secondo <code>=</code> sostituisce il primo. Raccogli le voci con <code>group_by</code>, poi sommale."
+              }
+            ]
           }
         ]
       }
@@ -56292,9 +56402,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Nimm das Muster aus der Demo-Zelle als Vorlage. Dann <code>match</code> auf die Zeile anwenden, bei <code>nil</code> sofort <code>nil</code> zurückgeben, und sonst die drei benannten Gruppen in einen Hash packen."
             ],
-            "check": "parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\") == { projekt: \"ProjectX\", von: \"08:30\", bis: \"12:00\" } && parse_zeile(\"Kaffeepause\").nil? && code.include?(\"(?<\")",
+            "check": "parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\") == { projekt: \"ProjectX\", von: \"08:30\", bis: \"12:00\" } && parse_zeile(\"Kaffeepause\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
             "hint": "Muster wie in der Demo. Danach: <code>treffer = zeile.match(muster)</code>, <code>return nil unless treffer</code>, dann <code>{ projekt: treffer[:projekt], von: treffer[:von], bis: treffer[:bis] }</code>.",
-            "solution": "def parse_zeile(zeile)\n  muster = /(?<datum>\\d{4}-\\d{2}-\\d{2}) (?<von>\\d{2}:\\d{2})-(?<bis>\\d{2}:\\d{2}) (?<projekt>\\S+)/\n  treffer = zeile.match(muster)\n  return nil unless treffer\n  { projekt: treffer[:projekt], von: treffer[:von], bis: treffer[:bis] }\nend"
+            "solution": "def parse_zeile(zeile)\n  muster = /(?<datum>\\d{4}-\\d{2}-\\d{2}) (?<von>\\d{2}:\\d{2})-(?<bis>\\d{2}:\\d{2}) (?<projekt>\\S+)/\n  treffer = zeile.match(muster)\n  return nil unless treffer\n  { projekt: treffer[:projekt], von: treffer[:von], bis: treffer[:bis] }\nend",
+            "feedback": [
+              {
+                "if": "parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\").nil?",
+                "say": "Für die Beispielzeile gibt <code>parse_zeile</code> <code>nil</code> zurück, obwohl sie ein gültiger Eintrag ist. Schau an zwei Stellen nach: Hat das Muster jedes Leerzeichen und das <code>-</code> zwischen den Uhrzeiten? Und ist der Hash die letzte Zeile der Methode?"
+              },
+              {
+                "if": "begin; parse_zeile(\"Kaffeepause\"); false; rescue NoMethodError; true; end",
+                "say": "Eine Zeile wie <code>Kaffeepause</code> bricht die Methode mit einem Fehler ab. <code>match</code> findet dort nichts und gibt <code>nil</code>, und <code>nil</code> hat keine Gruppen zum Auslesen. Gib <code>nil</code> zurück, bevor der Hash gebaut wird, sobald es keinen Treffer gibt."
+              },
+              {
+                "if": "!parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\").is_a?(Hash) || (parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\").keys - [:projekt, :von, :bis]).any?",
+                "say": "Die Zeile wird gelesen, aber zurück kommt noch nicht der Hash aus der Aufgabe. Er hat genau drei Schlüssel, alles Symbole: <code>projekt:</code>, <code>von:</code> und <code>bis:</code>, ohne das Datum. Schreib den Hash selbst hin und hol jeden Wert aus seiner Gruppe."
+              },
+              {
+                "if": "parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\")[:projekt] == \"ProjectX Meeting\"",
+                "say": "Als Projekt kommt <code>ProjectX Meeting</code> zurück, mit der Notiz dahinter. Das Muster dieser Gruppe nimmt auch Leerzeichen, darum läuft es bis zum Zeilenende. <code>\\S+</code> hört beim ersten Leerzeichen auf."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+                "say": "Die Methode hat noch keine benannten Gruppen, und um die geht es in dieser Aufgabe. Gib jedem Teil des Musters einen Namen, zum Beispiel <code>(?&lt;projekt&gt;\\S+)</code>. Dann liest du ihn mit <code>treffer[:projekt]</code> aus und musst keine Positionen zählen."
+              }
+            ]
           }
         ]
       },
@@ -56352,9 +56484,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Take the pattern from the demo cell as your template. Then apply <code>match</code> to the line, return <code>nil</code> at once when it is <code>nil</code>, and otherwise pack the three named groups into a hash."
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
             "hint": "Pattern like in the demo. Then: <code>hit = line.match(pattern)</code>, <code>return nil unless hit</code>, then <code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>.",
-            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend"
+            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
+            "feedback": [
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").nil?",
+                "say": "For the example line <code>parse_line</code> gives back <code>nil</code>, although the line is a valid entry. Two places to look at: does the pattern have every space and the <code>-</code> between the times? And is the hash the last line of the method?"
+              },
+              {
+                "if": "begin; parse_line(\"coffee break\"); false; rescue NoMethodError; true; end",
+                "say": "A line like <code>coffee break</code> stops the method with an error. <code>match</code> finds nothing there and gives <code>nil</code>, and <code>nil</code> has no groups to read. Return <code>nil</code> before the hash is built, as soon as there is no match."
+              },
+              {
+                "if": "!parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").is_a?(Hash) || (parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").keys - [:project, :from, :to]).any?",
+                "say": "The line is read, but what comes back is not yet the hash from the task. It has exactly three keys, all symbols: <code>project:</code>, <code>from:</code> and <code>to:</code>, without the date. Write the hash yourself and take each value from its group."
+              },
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\")[:project] == \"ProjectX meeting\"",
+                "say": "The project comes back as <code>ProjectX meeting</code>, with the note behind it. The pattern for this group also accepts spaces, so it runs to the end of the line. <code>\\S+</code> stops at the first space."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+                "say": "The method has no named groups yet, and they are the point of this task. Give each part of the pattern a name, for example <code>(?&lt;project&gt;\\S+)</code>. Then you read it with <code>hit[:project]</code>, and no position has to be counted."
+              }
+            ]
           }
         ]
       },
@@ -56412,9 +56566,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "デモのセルのパターンをひな形にしてね。行に<code>match</code>をかけて、<code>nil</code>ならすぐ<code>nil</code>を返す。そうでなければ、名前つきグループ3つをハッシュに詰めるんだ。"
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
             "hint": "パターンはデモと同じでいいよ。そのあとは<code>hit = line.match(pattern)</code>、<code>return nil unless hit</code>、そして<code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>を返そう。",
-            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend"
+            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
+            "feedback": [
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").nil?",
+                "say": "例の行は正しいエントリなのに、<code>parse_line</code>が<code>nil</code>を返しているよ。見るところは2つ。パターンに、空白が全部と、時刻の間の<code>-</code>が入っているかな？それから、メソッドの最後の行はハッシュになっているかな？"
+              },
+              {
+                "if": "begin; parse_line(\"coffee break\"); false; rescue NoMethodError; true; end",
+                "say": "<code>coffee break</code>のような行を渡すと、メソッドがエラーで止まるよ。<code>match</code>は何も見つけられずに<code>nil</code>を返すけれど、<code>nil</code>にはグループがないんだ。マッチしなかったら、ハッシュを作る前に<code>nil</code>を返そう。"
+              },
+              {
+                "if": "!parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").is_a?(Hash) || (parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").keys - [:project, :from, :to]).any?",
+                "say": "行は読めているけれど、返ってきたのは課題のハッシュとは違うものだよ。キーはちょうど3つ、どれもシンボルで<code>project:</code>、<code>from:</code>、<code>to:</code>。日付は入れないよ。ハッシュを自分で書いて、値をそれぞれのグループから取り出そう。"
+              },
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\")[:project] == \"ProjectX meeting\"",
+                "say": "プロジェクトが<code>ProjectX meeting</code>になって、うしろのメモまで入っているよ。このグループのパターンは空白にもマッチするから、行の終わりまで進んでしまうんだ。<code>\\S+</code>なら最初の空白で止まるよ。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+                "say": "名前付きグループがまだないよ。この課題で練習したいのはそこなんだ。<code>(?&lt;project&gt;\\S+)</code>のように、パターンの各部分に名前を付けよう。そうすれば<code>hit[:project]</code>で取り出せて、何番目かを数えなくていいよ。"
+              }
+            ]
           }
         ]
       },
@@ -56472,9 +56648,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prenez le motif de la cellule de démonstration comme modèle. Appliquez ensuite <code>match</code> à la ligne, renvoyez immédiatement <code>nil</code> si le résultat est <code>nil</code>, et sinon rangez les trois groupes nommés dans un hash."
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
             "hint": "Un motif comme dans la démo. Ensuite : <code>hit = line.match(pattern)</code>, <code>return nil unless hit</code>, puis <code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>.",
-            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend"
+            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
+            "feedback": [
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").nil?",
+                "say": "Pour la ligne d'exemple, <code>parse_line</code> renvoie <code>nil</code>, alors que c'est une saisie valide. Deux endroits à regarder : le motif contient-il chaque espace et le <code>-</code> entre les heures ? Et le hash est-il la dernière ligne de la méthode ?"
+              },
+              {
+                "if": "begin; parse_line(\"coffee break\"); false; rescue NoMethodError; true; end",
+                "say": "Une ligne comme <code>coffee break</code> arrête la méthode avec une erreur. <code>match</code> n'y trouve rien et donne <code>nil</code>, et <code>nil</code> n'a pas de groupes à lire. Renvoyez <code>nil</code> avant de construire le hash, dès qu'il n'y a pas de correspondance."
+              },
+              {
+                "if": "!parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").is_a?(Hash) || (parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").keys - [:project, :from, :to]).any?",
+                "say": "La ligne est lue, mais ce qui revient n'est pas encore le hash de l'exercice. Il a exactement trois clés, toutes des symboles : <code>project:</code>, <code>from:</code> et <code>to:</code>, sans la date. Écrivez le hash vous-même et prenez chaque valeur dans son groupe."
+              },
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\")[:project] == \"ProjectX meeting\"",
+                "say": "Le projet revient sous la forme <code>ProjectX meeting</code>, avec la note derrière. Le motif de ce groupe accepte aussi les espaces, il va donc jusqu'au bout de la ligne. <code>\\S+</code> s'arrête au premier espace."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+                "say": "La méthode n'a pas encore de groupes nommés, et c'est le sujet de cet exercice. Donnez un nom à chaque partie du motif, par exemple <code>(?&lt;project&gt;\\S+)</code>. Vous la lisez ensuite avec <code>hit[:project]</code>, sans compter les positions."
+              }
+            ]
           }
         ]
       },
@@ -56532,9 +56730,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prendi come modello lo schema della cella dimostrativa. Poi applica <code>match</code> alla riga, restituisci subito <code>nil</code> quando il risultato è <code>nil</code>, e altrimenti metti i tre gruppi con nome in un hash."
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
             "hint": "Schema come nella dimostrazione. Poi: <code>hit = line.match(pattern)</code>, <code>return nil unless hit</code>, quindi <code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>.",
-            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend"
+            "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
+            "feedback": [
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").nil?",
+                "say": "Per la riga di esempio <code>parse_line</code> restituisce <code>nil</code>, anche se è una voce valida. Guarda in due punti: lo schema contiene ogni spazio e il <code>-</code> tra gli orari? E l'hash è l'ultima riga del metodo?"
+              },
+              {
+                "if": "begin; parse_line(\"coffee break\"); false; rescue NoMethodError; true; end",
+                "say": "Una riga come <code>coffee break</code> ferma il metodo con un errore. <code>match</code> lì non trova niente e dà <code>nil</code>, e <code>nil</code> non ha gruppi da leggere. Restituisci <code>nil</code> prima di costruire l'hash, appena manca la corrispondenza."
+              },
+              {
+                "if": "!parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").is_a?(Hash) || (parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\").keys - [:project, :from, :to]).any?",
+                "say": "La riga viene letta, ma quello che torna non è ancora l'hash dell'esercizio. Ha esattamente tre chiavi, tutte simboli: <code>project:</code>, <code>from:</code> e <code>to:</code>, senza la data. Scrivi tu l'hash e prendi ogni valore dal suo gruppo."
+              },
+              {
+                "if": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\")[:project] == \"ProjectX meeting\"",
+                "say": "Il progetto torna come <code>ProjectX meeting</code>, con la nota in coda. Lo schema di questo gruppo accetta anche gli spazi, quindi arriva fino in fondo alla riga. <code>\\S+</code> si ferma al primo spazio."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+                "say": "Il metodo non ha ancora gruppi con nome, e sono il punto di questo esercizio. Dai un nome a ogni parte dello schema, per esempio <code>(?&lt;project&gt;\\S+)</code>. Poi la leggi con <code>hit[:project]</code>, senza contare le posizioni."
+              }
+            ]
           }
         ]
       }
@@ -56586,9 +56806,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> vor dem Methodengerüst. Die letzte Zeile der Methode ist ein Hash-Literal mit den fünf Schlüsseln aus der Aufgabe – <code>stunden</code> rechnest du mit <code>als_stunden</code> aus."
             ],
-            "check": "e = add_entry(projekt: \"X\", von: \"08:30\", bis: \"10:00\"); e[:stunden] == 1.5 && e[:projekt] == \"X\" && e[:notiz].nil? && add_entry(projekt: \"Y\", von: \"09:00\", bis: \"17:00\", notiz: \"Doku\")[:notiz] == \"Doku\" && code.include?(\"projekt:\")",
+            "check": "e = add_entry(projekt: \"X\", von: \"08:30\", bis: \"10:00\"); e[:stunden] == 1.5 && e[:projekt] == \"X\" && e[:notiz].nil? && add_entry(projekt: \"Y\", von: \"09:00\", bis: \"17:00\", notiz: \"Doku\")[:notiz] == \"Doku\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"projekt:\")",
             "hint": "<code>{ projekt: projekt, von: von, bis: bis, notiz: notiz, stunden: als_stunden(bis) - als_stunden(von) }</code> – als letzte Zeile der Methode.",
-            "solution": "def als_stunden(uhrzeit)\n  h, m = uhrzeit.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(projekt:, von:, bis:, notiz: nil)\n  { projekt: projekt, von: von, bis: bis, notiz: notiz, stunden: als_stunden(bis) - als_stunden(von) }\nend"
+            "solution": "def als_stunden(uhrzeit)\n  h, m = uhrzeit.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(projekt:, von:, bis:, notiz: nil)\n  { projekt: projekt, von: von, bis: bis, notiz: notiz, stunden: als_stunden(bis) - als_stunden(von) }\nend",
+            "feedback": [
+              {
+                "if": "!add_entry(projekt: \"X\", von: \"08:30\", bis: \"10:00\").is_a?(Hash)",
+                "say": "<code>add_entry</code> läuft, gibt aber keinen Hash zurück. Zurück kommt der Wert der letzten Zeile, und <code>puts</code> hinterlässt nur <code>nil</code>. Mach den Hash mit seinen fünf Schlüsseln zur letzten Zeile."
+              },
+              {
+                "if": "add_entry(projekt: \"X\", von: \"08:30\", bis: \"10:00\")[:stunden].nil?",
+                "say": "Der Hash ist da, aber unter <code>:stunden</code> steht nichts. Der Schlüssel ist ein Symbol, geschrieben <code>stunden:</code> und nicht als String. Sein Wert ist die Differenz der beiden Uhrzeiten, jede mit <code>als_stunden</code> umgerechnet."
+              },
+              {
+                "if": "add_entry(projekt: \"X\", von: \"08:30\", bis: \"10:00\")[:stunden] == -1.5",
+                "say": "Von 08:30 bis 10:00 zeigt der Hash <code>-1.5</code> Stunden: Die Subtraktion läuft verkehrt herum. Beginn mit der späteren Uhrzeit, <code>als_stunden(bis)</code>, und zieh die frühere davon ab."
+              },
+              {
+                "if": "add_entry(projekt: \"Y\", von: \"09:00\", bis: \"17:00\", notiz: \"Doku\")[:notiz] != \"Doku\"",
+                "say": "Eine Notiz geht verloren: Beim Aufruf mit <code>notiz: \"Doku\"</code> steht im Hash unter <code>:notiz</code> kein <code>\"Doku\"</code>. Im Kopf der Methode ist <code>nil</code> nur der Standardwert; im Hash bekommt <code>notiz:</code> die Variable <code>notiz</code>."
+              }
+            ]
           }
         ]
       },
@@ -56638,9 +56876,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> in front of the method skeleton. The method's last line is a hash literal with the five keys from the task – you work out <code>hours</code> with <code>as_hours</code>."
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
             "hint": "<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code> – as the method's last line.",
-            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend"
+            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
+            "feedback": [
+              {
+                "if": "!add_entry(project: \"X\", from: \"08:30\", to: \"10:00\").is_a?(Hash)",
+                "say": "<code>add_entry</code> runs, but gives back no hash. The value of the method's last line is what comes back, and <code>puts</code> only leaves <code>nil</code>. Let the hash with its five keys be the last line."
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours].nil?",
+                "say": "The hash is there, but under <code>:hours</code> it holds nothing. The key is a symbol, written <code>hours:</code> and not as a string. Its value is the difference of the two times, each converted with <code>as_hours</code>."
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours] == -1.5",
+                "say": "From 08:30 to 10:00 the hash shows <code>-1.5</code> hours: the subtraction runs the wrong way round. Start with the later time, <code>as_hours(to)</code>, and take the earlier one away from it."
+              },
+              {
+                "if": "add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] != \"docs\"",
+                "say": "A note gets lost: called with <code>note: \"docs\"</code>, the hash does not have <code>\"docs\"</code> under <code>:note</code>. In the method's head <code>nil</code> is only the default value; in the hash, <code>note:</code> takes the variable <code>note</code>."
+              }
+            ]
           }
         ]
       },
@@ -56690,9 +56946,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "メソッドの骨組みの<code>#</code>を外してね。メソッドの最後の行は、課題にある5つのキーを持つハッシュのリテラルだよ。<code>hours</code>は<code>as_hours</code>で計算するんだ。"
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
             "hint": "メソッドの最後の行に<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code>と書けばOKだよ。",
-            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend"
+            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
+            "feedback": [
+              {
+                "if": "!add_entry(project: \"X\", from: \"08:30\", to: \"10:00\").is_a?(Hash)",
+                "say": "<code>add_entry</code>は動くけれど、ハッシュを返していないよ。返るのはメソッドの最後の行の値で、<code>puts</code>だと<code>nil</code>になってしまうんだ。5つのキーを持つハッシュを最後の行にしよう。"
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours].nil?",
+                "say": "ハッシュはできているけれど、<code>:hours</code>には何も入っていないよ。キーは文字列ではなくシンボルで、<code>hours:</code>と書こう。値は、2つの時刻をそれぞれ<code>as_hours</code>で数にして、引き算したものだよ。"
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours] == -1.5",
+                "say": "08:30から10:00までなのに、ハッシュでは<code>-1.5</code>時間になっているよ。引き算の順番が逆なんだ。あとの時刻の<code>as_hours(to)</code>から、前の時刻を引こう。"
+              },
+              {
+                "if": "add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] != \"docs\"",
+                "say": "メモがなくなっているよ。<code>note: \"docs\"</code>を付けて呼んでも、ハッシュの<code>:note</code>に<code>\"docs\"</code>が入っていないんだ。メソッドの1行目の<code>nil</code>は、ただのデフォルト値だよ。ハッシュの<code>note:</code>には変数<code>note</code>を渡そう。"
+              }
+            ]
           }
         ]
       },
@@ -56742,9 +57016,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Supprimez le <code>#</code> devant le squelette de la méthode. La dernière ligne de la méthode est un hash littéral avec les cinq clés de l'exercice – vous calculez <code>hours</code> avec <code>as_hours</code>."
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
             "hint": "<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code> – comme dernière ligne de la méthode.",
-            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend"
+            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
+            "feedback": [
+              {
+                "if": "!add_entry(project: \"X\", from: \"08:30\", to: \"10:00\").is_a?(Hash)",
+                "say": "<code>add_entry</code> s'exécute, mais ne renvoie pas de hash. C'est la valeur de la dernière ligne qui est renvoyée, et <code>puts</code> ne laisse que <code>nil</code>. Faites du hash et de ses cinq clés la dernière ligne."
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours].nil?",
+                "say": "Le hash est là, mais il ne contient rien sous <code>:hours</code>. La clé est un symbole, écrit <code>hours:</code> et non comme une chaîne. Sa valeur est la différence des deux heures, chacune convertie avec <code>as_hours</code>."
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours] == -1.5",
+                "say": "De 08:30 à 10:00, le hash indique <code>-1.5</code> heure : la soustraction est faite à l'envers. Partez de l'heure la plus tardive, <code>as_hours(to)</code>, et retirez-en l'autre."
+              },
+              {
+                "if": "add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] != \"docs\"",
+                "say": "Une note se perd : avec l'appel <code>note: \"docs\"</code>, le hash ne contient pas <code>\"docs\"</code> sous <code>:note</code>. Dans l'en-tête de la méthode, <code>nil</code> n'est que la valeur par défaut ; dans le hash, <code>note:</code> reçoit la variable <code>note</code>."
+              }
+            ]
           }
         ]
       },
@@ -56794,9 +57086,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> davanti allo scheletro del metodo. L'ultima riga del metodo è un letterale hash con le cinque chiavi dell'esercizio – <code>hours</code> lo calcoli con <code>as_hours</code>."
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
             "hint": "<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code> – come ultima riga del metodo.",
-            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend"
+            "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
+            "feedback": [
+              {
+                "if": "!add_entry(project: \"X\", from: \"08:30\", to: \"10:00\").is_a?(Hash)",
+                "say": "<code>add_entry</code> gira, ma non restituisce un hash. Torna il valore dell'ultima riga del metodo, e <code>puts</code> lascia solo <code>nil</code>. Fai dell'hash con le sue cinque chiavi l'ultima riga."
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours].nil?",
+                "say": "L'hash c'è, ma sotto <code>:hours</code> non contiene niente. La chiave è un simbolo, scritto <code>hours:</code> e non come stringa. Il suo valore è la differenza dei due orari, ognuno convertito con <code>as_hours</code>."
+              },
+              {
+                "if": "add_entry(project: \"X\", from: \"08:30\", to: \"10:00\")[:hours] == -1.5",
+                "say": "Dalle 08:30 alle 10:00 l'hash segna <code>-1.5</code> ore: la sottrazione è al contrario. Parti dall'orario più tardo, <code>as_hours(to)</code>, e togli l'altro."
+              },
+              {
+                "if": "add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] != \"docs\"",
+                "say": "Una nota va persa: con la chiamata <code>note: \"docs\"</code>, l'hash non ha <code>\"docs\"</code> sotto <code>:note</code>. Nell'intestazione del metodo <code>nil</code> è solo il valore predefinito; nell'hash <code>note:</code> riceve la variabile <code>note</code>."
+              }
+            ]
           }
         ]
       }
@@ -56850,7 +57160,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "ts = Timesheet.new.add(Entry.new(projekt: \"A\", von: \"08:00\", bis: \"10:30\")).add(Entry.new(projekt: \"B\", von: \"10:30\", bis: \"11:30\")).add(Entry.new(projekt: \"A\", von: \"13:00\", bis: \"14:00\")); ts.total_for(\"A\") == 3.5 && ts.total_for(\"B\") == 1.0 && ts.total_for(\"C\") == 0",
             "hint": "<code>def total_for(projekt); @eintraege.select { |e| e.projekt == projekt }.sum(&:stunden); end</code> – und vorher die Entry-Zelle oben ausführen.",
-            "solution": "class Timesheet\n  def initialize\n    @eintraege = []\n  end\n\n  def add(entry)\n    @eintraege << entry\n    self\n  end\n\n  def total_for(projekt)\n    @eintraege.select { |e| e.projekt == projekt }.sum(&:stunden)\n  end\nend"
+            "solution": "class Timesheet\n  def initialize\n    @eintraege = []\n  end\n\n  def add(entry)\n    @eintraege << entry\n    self\n  end\n\n  def total_for(projekt)\n    @eintraege.select { |e| e.projekt == projekt }.sum(&:stunden)\n  end\nend",
+            "feedback": [
+              {
+                "if": "ts.total_for(\"A\").is_a?(Array)",
+                "say": "<code>total_for</code> gibt eine Liste zurück, keine Zahl. <code>select</code> wählt Einträge aus, und <code>each</code> gibt die Liste zurück, die es durchlaufen hat. Zähl die Stunden der ausgewählten Einträge mit <code>sum</code> zusammen, und lass diese Zahl den letzten Wert sein."
+              },
+              {
+                "if": "ts.total_for(\"A\").nil?",
+                "say": "<code>total_for</code> gibt <code>nil</code> zurück. Eine Methode liefert den Wert ihrer letzten Zeile, und <code>puts</code> zeigt zwar etwas, liefert aber <code>nil</code>. Lass die Summe selbst als letzte Zeile stehen."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 4.5",
+                "say": "Die Methode zählt die Stunden aller Projekte zusammen. In einem Test mit 3.5 Stunden für A und 1.0 für B antwortet sie für A mit <code>4.5</code>. Lass <code>select</code> zuerst nur die Einträge behalten, deren <code>projekt</code> das gesuchte ist."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 2",
+                "say": "In einem Test mit zwei Einträgen für A, 2.5 und 1.0 Stunden, antwortet die Methode mit <code>2</code>. Sie zählt die Einträge. Nimm <code>sum</code> mit <code>stunden</code> statt des Zählens, dann ist die Antwort 3.5."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 0",
+                "say": "Die Summe ist 0, auch für ein Projekt mit Einträgen; bis zur Summe kommt also keiner durch. Vergleich <code>e.projekt</code> mit dem Parameter <code>projekt</code>, ohne Anführungszeichen und ohne Doppelpunkt: In Anführungszeichen ist es nur das Wort."
+              }
+            ]
           }
         ]
       },
@@ -56902,7 +57234,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "ts = Timesheet.new.add(Entry.new(project: \"A\", from: \"08:00\", to: \"10:30\")).add(Entry.new(project: \"B\", from: \"10:30\", to: \"11:30\")).add(Entry.new(project: \"A\", from: \"13:00\", to: \"14:00\")); ts.total_for(\"A\") == 3.5 && ts.total_for(\"B\") == 1.0 && ts.total_for(\"C\") == 0",
             "hint": "<code>def total_for(project); @entries.select { |e| e.project == project }.sum(&:hours); end</code> – and run the Entry cell above first.",
-            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend"
+            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend",
+            "feedback": [
+              {
+                "if": "ts.total_for(\"A\").is_a?(Array)",
+                "say": "<code>total_for</code> gives back a list, not a number. <code>select</code> picks out entries, and <code>each</code> gives back the list it walked through. Add up the hours of the selected entries with <code>sum</code>, and let that number be the last value."
+              },
+              {
+                "if": "ts.total_for(\"A\").nil?",
+                "say": "<code>total_for</code> gives back <code>nil</code>. A method returns the value of its last line, and <code>puts</code> shows something but returns <code>nil</code>. Leave the total itself as the last line."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 4.5",
+                "say": "The method adds up the hours of all projects. In a test with 3.5 hours for A and 1.0 for B, it answers <code>4.5</code> for A. First let <code>select</code> keep only the entries whose <code>project</code> is the one asked for."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 2",
+                "say": "In a test with two entries for A, 2.5 and 1.0 hours, the method answers <code>2</code>. It counts the entries. Take <code>sum</code> with <code>hours</code> in place of the counting, and the answer is 3.5."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 0",
+                "say": "The total is 0 even for a project that has entries, so none of them gets through to the sum. Compare <code>e.project</code> with the parameter <code>project</code>, without quotes and without a colon: in quotes it is only the word."
+              }
+            ]
           }
         ]
       },
@@ -56954,7 +57308,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "ts = Timesheet.new.add(Entry.new(project: \"A\", from: \"08:00\", to: \"10:30\")).add(Entry.new(project: \"B\", from: \"10:30\", to: \"11:30\")).add(Entry.new(project: \"A\", from: \"13:00\", to: \"14:00\")); ts.total_for(\"A\") == 3.5 && ts.total_for(\"B\") == 1.0 && ts.total_for(\"C\") == 0",
             "hint": "こう書けるよ：<code>def total_for(project); @entries.select { |e| e.project == project }.sum(&:hours); end</code>。それと、上のEntryのセルを先に実行しておいてね。",
-            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend"
+            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend",
+            "feedback": [
+              {
+                "if": "ts.total_for(\"A\").is_a?(Array)",
+                "say": "<code>total_for</code>が返しているのは、数ではなくリストだよ。<code>select</code>はエントリを選び出すだけ、<code>each</code>はたどったリストをそのまま返すんだ。選んだエントリの時間を<code>sum</code>でたして、その数をメソッドの最後の値にしよう。"
+              },
+              {
+                "if": "ts.total_for(\"A\").nil?",
+                "say": "<code>total_for</code>が<code>nil</code>を返しているよ。メソッドが返すのは最後の行の値で、<code>puts</code>は表示はしても<code>nil</code>を返すんだ。合計そのものを最後の行に置こう。"
+              },
+              {
+                "if": "ts.total_for(\"A\") == 4.5",
+                "say": "全部のプロジェクトの時間をたしているよ。Aが3.5時間、Bが1.0時間のテストで、Aの答えが<code>4.5</code>になるんだ。まず<code>select</code>で、<code>project</code>が指定されたものと同じエントリだけを残そう。"
+              },
+              {
+                "if": "ts.total_for(\"A\") == 2",
+                "say": "Aのエントリが2.5時間と1.0時間の2つあるテストで、メソッドの答えは<code>2</code>だったよ。エントリの数を数えているんだね。数えるかわりに<code>sum</code>で<code>hours</code>をたせば、答えは3.5になるよ。"
+              },
+              {
+                "if": "ts.total_for(\"A\") == 0",
+                "say": "エントリのあるプロジェクトでも合計が0だよ。どのエントリも、たし算まで届いていないんだ。<code>e.project</code>と比べるのは引数の<code>project</code>。引用符もコロンも付けないでね。引用符で囲むと、ただの単語になってしまうよ。"
+              }
+            ]
           }
         ]
       },
@@ -57006,7 +57382,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "ts = Timesheet.new.add(Entry.new(project: \"A\", from: \"08:00\", to: \"10:30\")).add(Entry.new(project: \"B\", from: \"10:30\", to: \"11:30\")).add(Entry.new(project: \"A\", from: \"13:00\", to: \"14:00\")); ts.total_for(\"A\") == 3.5 && ts.total_for(\"B\") == 1.0 && ts.total_for(\"C\") == 0",
             "hint": "<code>def total_for(project); @entries.select { |e| e.project == project }.sum(&:hours); end</code> – et exécutez d'abord la cellule Entry ci-dessus.",
-            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend"
+            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend",
+            "feedback": [
+              {
+                "if": "ts.total_for(\"A\").is_a?(Array)",
+                "say": "<code>total_for</code> renvoie une liste, pas un nombre. <code>select</code> choisit des saisies, et <code>each</code> renvoie la liste parcourue. Additionnez les heures des saisies choisies avec <code>sum</code>, et faites de ce nombre la dernière valeur."
+              },
+              {
+                "if": "ts.total_for(\"A\").nil?",
+                "say": "<code>total_for</code> renvoie <code>nil</code>. Une méthode renvoie la valeur de sa dernière ligne, et <code>puts</code> affiche quelque chose mais renvoie <code>nil</code>. Laissez le total lui-même en dernière ligne."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 4.5",
+                "say": "La méthode additionne les heures de tous les projets. Dans un test avec 3.5 heures pour A et 1.0 pour B, elle répond <code>4.5</code> pour A. Que <code>select</code> ne garde d'abord que les saisies dont le <code>project</code> est celui demandé."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 2",
+                "say": "Dans un test avec deux saisies pour A, 2.5 et 1.0 heures, la méthode répond <code>2</code>. Elle compte les saisies. Prenez <code>sum</code> avec <code>hours</code> au lieu de compter, et la réponse sera 3.5."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 0",
+                "say": "Le total est 0 même pour un projet qui a des saisies : aucune n'arrive donc jusqu'à la somme. Comparez <code>e.project</code> au paramètre <code>project</code>, sans guillemets et sans deux-points : entre guillemets, ce n'est que le mot."
+              }
+            ]
           }
         ]
       },
@@ -57058,7 +57456,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "ts = Timesheet.new.add(Entry.new(project: \"A\", from: \"08:00\", to: \"10:30\")).add(Entry.new(project: \"B\", from: \"10:30\", to: \"11:30\")).add(Entry.new(project: \"A\", from: \"13:00\", to: \"14:00\")); ts.total_for(\"A\") == 3.5 && ts.total_for(\"B\") == 1.0 && ts.total_for(\"C\") == 0",
             "hint": "<code>def total_for(project); @entries.select { |e| e.project == project }.sum(&:hours); end</code> – e prima esegui la cella con Entry qui sopra.",
-            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend"
+            "solution": "class Timesheet\n  def initialize\n    @entries = []\n  end\n\n  def add(entry)\n    @entries << entry\n    self\n  end\n\n  def total_for(project)\n    @entries.select { |e| e.project == project }.sum(&:hours)\n  end\nend",
+            "feedback": [
+              {
+                "if": "ts.total_for(\"A\").is_a?(Array)",
+                "say": "<code>total_for</code> restituisce una lista, non un numero. <code>select</code> sceglie delle voci, e <code>each</code> restituisce la lista che ha percorso. Somma le ore delle voci scelte con <code>sum</code>, e fai di quel numero l'ultimo valore."
+              },
+              {
+                "if": "ts.total_for(\"A\").nil?",
+                "say": "<code>total_for</code> restituisce <code>nil</code>. Un metodo restituisce il valore della sua ultima riga, e <code>puts</code> mostra qualcosa ma restituisce <code>nil</code>. Lascia il totale stesso come ultima riga."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 4.5",
+                "say": "Il metodo somma le ore di tutti i progetti. In un test con 3.5 ore per A e 1.0 per B, per A risponde <code>4.5</code>. Prima fai tenere a <code>select</code> solo le voci il cui <code>project</code> è quello richiesto."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 2",
+                "say": "In un test con due voci per A, 2.5 e 1.0 ore, il metodo risponde <code>2</code>. Conta le voci. Usa <code>sum</code> con <code>hours</code> invece di contare, e la risposta sarà 3.5."
+              },
+              {
+                "if": "ts.total_for(\"A\") == 0",
+                "say": "Il totale è 0 anche per un progetto che ha delle voci: nessuna arriva quindi alla somma. Confronta <code>e.project</code> con il parametro <code>project</code>, senza virgolette e senza due punti: tra virgolette è solo la parola."
+              }
+            ]
           }
         ]
       }
@@ -57118,9 +57538,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Baue aus Datum und Uhrzeit einen String und lass <code>Time.strptime</code> mit dem passenden Format ein Time-Objekt daraus machen – für Anfang und Ende. Die Differenz zweier Zeiten sind Sekunden."
             ],
-            "check": "dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.include?(\"Time\")",
+            "check": "dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
             "hint": "<code>anfang = Time.strptime(\"#{datum} #{von}\", \"%Y-%m-%d %H:%M\")</code>, genauso <code>ende</code>. Dann <code>ende += 24 * 3600 if ende &lt; anfang</code> und zum Schluss <code>(ende - anfang) / 3600</code>.",
-            "solution": "require \"time\"\n\ndef dauer_in_stunden(datum, von, bis)\n  anfang = Time.strptime(\"#{datum} #{von}\", \"%Y-%m-%d %H:%M\")\n  ende = Time.strptime(\"#{datum} #{bis}\", \"%Y-%m-%d %H:%M\")\n  ende += 24 * 3600 if ende < anfang\n  (ende - anfang) / 3600\nend\n\ndauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\")"
+            "solution": "require \"time\"\n\ndef dauer_in_stunden(datum, von, bis)\n  anfang = Time.strptime(\"#{datum} #{von}\", \"%Y-%m-%d %H:%M\")\n  ende = Time.strptime(\"#{datum} #{bis}\", \"%Y-%m-%d %H:%M\")\n  ende += 24 * 3600 if ende < anfang\n  (ende - anfang) / 3600\nend\n\ndauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\")",
+            "feedback": [
+              {
+                "if": "!dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\").is_a?(Numeric)",
+                "say": "Von 08:30 bis 12:00 gibt die Methode keine Zahl zurück. Zurück kommt der Wert der letzten Zeile, und <code>puts</code> hinterlässt nur <code>nil</code>. Lass die letzte Zeile die Differenz in Stunden selbst sein."
+              },
+              {
+                "if": "[12600, 210].include?(dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\"))",
+                "say": "Die beiden Zeiten sind richtig gelesen, aber das Ergebnis steht noch nicht in Stunden. Zwei <code>Time</code>-Objekte voneinander abgezogen ergeben Sekunden. Eine Stunde hat 3600 davon, also teil die Differenz durch <code>3600</code>."
+              },
+              {
+                "if": "dauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\") < 0 || dauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\") == 20.5",
+                "say": "Tagsüber klappt es, aber von 22:00 bis 01:30 kommt nicht 3.5 heraus. Beide Zeiten bekommen dasselbe Datum, darum liegt 01:30 vor 22:00. Ist das Ende früher als der Anfang, zähl dort einen Tag dazu: <code>24 * 3600</code> Sekunden."
+              },
+              {
+                "if": "dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\") == 27.5",
+                "say": "Von 08:30 bis 12:00 ergibt <code>27.5</code> Stunden: Der zusätzliche Tag kommt jedes Mal dazu. Er gehört nur zu Einträgen über Mitternacht. Häng darum mit <code>if</code> eine Bedingung an: Das Ende liegt früher als der Anfang."
+              },
+              {
+                "if": "dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+                "say": "Die <code>3.5</code> Stunden stimmen. Die Aufgabe möchte sie aber aus zwei <code>Time</code>-Objekten: <code>Time.strptime</code> macht eines aus Datum, Uhrzeit und passendem Format, und dann rechnet Ruby die Differenz aus."
+              }
+            ]
           }
         ]
       },
@@ -57178,9 +57620,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Build a string from the date and the time of day and let <code>Time.strptime</code> with a matching format make a Time object of it – for the beginning and the end. The difference of two times is in seconds."
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>, the same for <code>ends</code>. Then <code>ends += 24 * 3600 if ends &lt; begins</code> and finally <code>(ends - begins) / 3600</code>.",
-            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")"
+            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
+            "feedback": [
+              {
+                "if": "!duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\").is_a?(Numeric)",
+                "say": "From 08:30 to 12:00 the method gives back no number. The value of its last line is what comes back, and <code>puts</code> only leaves <code>nil</code>. Let the last line be the difference in hours itself."
+              },
+              {
+                "if": "[12600, 210].include?(duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\"))",
+                "say": "The two times are read correctly, but the result is not in hours yet. Subtracting two <code>Time</code> objects gives seconds. An hour has 3600 of them, so divide the difference by <code>3600</code>."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") < 0 || duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 20.5",
+                "say": "During the day it works, but from 22:00 to 01:30 does not give 3.5. Both times get the same date, so 01:30 lies before 22:00. When the end is earlier than the beginning, add a day to it: <code>24 * 3600</code> seconds."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 27.5",
+                "say": "From 08:30 to 12:00 gives <code>27.5</code> hours: the extra day is added every time. It belongs only to entries that run past midnight, so put a condition behind it with <code>if</code>: the end is earlier than the beginning."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+                "say": "The <code>3.5</code> hours are right. The task wants them from two <code>Time</code> objects, though: <code>Time.strptime</code> makes one from the date, the time of day and a matching format, and then Ruby does the subtraction."
+              }
+            ]
           }
         ]
       },
@@ -57238,9 +57702,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "日付と時刻をつなげた文字列を作って、<code>Time.strptime</code>に合う書式を渡してTimeオブジェクトにしてみて。はじまりと終わりの両方だよ。2つの時刻の差は秒になるからね。"
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>、<code>ends</code>も同じように作ろう。それから<code>ends += 24 * 3600 if ends &lt; begins</code>、最後に<code>(ends - begins) / 3600</code>だよ。",
-            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")"
+            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
+            "feedback": [
+              {
+                "if": "!duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\").is_a?(Numeric)",
+                "say": "08:30から12:00までで試すと、メソッドが数を返さないよ。返るのは最後の行の値で、<code>puts</code>だと<code>nil</code>になってしまうんだ。最後の行は、時間に直した差そのものにしよう。"
+              },
+              {
+                "if": "[12600, 210].include?(duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\"))",
+                "say": "2つの時刻は正しく読めているけれど、結果がまだ時間の単位になっていないよ。<code>Time</code>オブジェクトどうしを引き算すると、秒数になるんだ。1時間は3600秒だから、差を<code>3600</code>でわろう。"
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") < 0 || duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 20.5",
+                "say": "昼間はうまくいくけれど、22:00から01:30までが3.5にならないよ。2つとも同じ日付だから、01:30が22:00より前になってしまうんだ。終わりが始まりより早いときは、終わりに1日分の<code>24 * 3600</code>秒をたそう。"
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 27.5",
+                "say": "08:30から12:00までが<code>27.5</code>時間になっているよ。1日分を毎回たしているんだ。たすのは、真夜中をまたぐ記録だけだよ。<code>if</code>を付けて、終わりが始まりより早いときだけにしよう。"
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+                "say": "<code>3.5</code>時間は合っているよ。ただ、課題では<code>Time</code>オブジェクトを2つ使ってほしいんだ。日付と時刻、それに合う書式を渡せば<code>Time.strptime</code>が作ってくれて、引き算はRubyにまかせられるよ。"
+              }
+            ]
           }
         ]
       },
@@ -57298,9 +57784,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Construisez une chaîne à partir de la date et de l'heure, et laissez <code>Time.strptime</code>, avec un format adapté, en faire un objet Time – pour le début et pour la fin. La différence entre deux instants est exprimée en secondes."
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>, de même pour <code>ends</code>. Puis <code>ends += 24 * 3600 if ends &lt; begins</code> et enfin <code>(ends - begins) / 3600</code>.",
-            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")"
+            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
+            "feedback": [
+              {
+                "if": "!duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\").is_a?(Numeric)",
+                "say": "De 08:30 à 12:00, la méthode ne renvoie pas de nombre. C'est la valeur de sa dernière ligne qui est renvoyée, et <code>puts</code> ne laisse que <code>nil</code>. Que la dernière ligne soit la différence en heures elle-même."
+              },
+              {
+                "if": "[12600, 210].include?(duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\"))",
+                "say": "Les deux heures sont bien lues, mais le résultat n'est pas encore en heures. Soustraire deux objets <code>Time</code> donne des secondes. Une heure en compte 3600 : divisez la différence par <code>3600</code>."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") < 0 || duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 20.5",
+                "say": "En journée, cela marche, mais de 22:00 à 01:30, on n'obtient pas 3.5. Les deux heures reçoivent la même date : 01:30 se trouve donc avant 22:00. Quand la fin est antérieure au début, ajoutez-lui un jour : <code>24 * 3600</code> secondes."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 27.5",
+                "say": "De 08:30 à 12:00, on obtient <code>27.5</code> heures : le jour supplémentaire est ajouté à chaque fois. Il ne concerne que les saisies qui dépassent minuit. Ajoutez donc une condition avec <code>if</code> : la fin est antérieure au début."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+                "say": "Les <code>3.5</code> heures sont justes. Mais l'exercice les demande à partir de deux objets <code>Time</code> : <code>Time.strptime</code> en crée un avec la date, l'heure et un format adapté, puis Ruby fait la soustraction."
+              }
+            ]
           }
         ]
       },
@@ -57358,9 +57866,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Componi una stringa con la data e l'ora e lascia che <code>Time.strptime</code>, con un formato adatto, ne faccia un oggetto Time – per l'inizio e per la fine. La differenza tra due istanti è in secondi."
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>, lo stesso per <code>ends</code>. Poi <code>ends += 24 * 3600 if ends &lt; begins</code> e infine <code>(ends - begins) / 3600</code>.",
-            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")"
+            "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
+            "feedback": [
+              {
+                "if": "!duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\").is_a?(Numeric)",
+                "say": "Dalle 08:30 alle 12:00 il metodo non restituisce un numero. Torna il valore della sua ultima riga, e <code>puts</code> lascia solo <code>nil</code>. Fai in modo che l'ultima riga sia proprio la differenza in ore."
+              },
+              {
+                "if": "[12600, 210].include?(duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\"))",
+                "say": "I due orari sono letti bene, ma il risultato non è ancora in ore. Sottraendo due oggetti <code>Time</code> si ottengono secondi. Un'ora ne ha 3600, quindi dividi la differenza per <code>3600</code>."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") < 0 || duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 20.5",
+                "say": "Di giorno funziona, ma dalle 22:00 alle 01:30 non viene 3.5. I due orari ricevono la stessa data, quindi 01:30 sta prima di 22:00. Quando la fine è prima dell'inizio, aggiungile un giorno: <code>24 * 3600</code> secondi."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 27.5",
+                "say": "Dalle 08:30 alle 12:00 vengono <code>27.5</code> ore: il giorno in più viene aggiunto ogni volta. Serve solo alle voci che superano la mezzanotte. Metti quindi una condizione con <code>if</code>: la fine è prima dell'inizio."
+              },
+              {
+                "if": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && !code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+                "say": "Le <code>3.5</code> ore sono giuste. L'esercizio però le vuole da due oggetti <code>Time</code>: <code>Time.strptime</code> ne crea uno da data, orario e un formato adatto, e poi la sottrazione la fa Ruby."
+              }
+            ]
           }
         ]
       }
@@ -57447,7 +57977,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "b = Stundenblatt.new.add(\"A\", 1.0); liste = b.eintraege; liste.frozen? && (begin; liste << 1; false; rescue FrozenError; true; end) && b.eintraege.length == 1 && b.add(\"B\", 2.0).eintraege.length == 2",
             "hint": "Zwei Methoden, eine Zeile: <code>@eintraege.dup.freeze</code> – erst kopieren, dann die Kopie einfrieren. Friere nicht <code>@eintraege</code> selbst ein, sonst klappt <code>add</code> nicht mehr.",
-            "solution": "class Stundenblatt\n  def initialize\n    @eintraege = []\n  end\n\n  def add(projekt, stunden)\n    @eintraege << { projekt: projekt, stunden: stunden }\n    self\n  end\n\n  def eintraege\n    @eintraege.dup.freeze\n  end\nend\n\nblatt = Stundenblatt.new.add(\"ProjectX\", 3.5)\nblatt.eintraege.frozen?"
+            "solution": "class Stundenblatt\n  def initialize\n    @eintraege = []\n  end\n\n  def add(projekt, stunden)\n    @eintraege << { projekt: projekt, stunden: stunden }\n    self\n  end\n\n  def eintraege\n    @eintraege.dup.freeze\n  end\nend\n\nblatt = Stundenblatt.new.add(\"ProjectX\", 3.5)\nblatt.eintraege.frozen?",
+            "feedback": [
+              {
+                "if": "!Stundenblatt.new.add(\"A\", 1.0).eintraege.is_a?(Array)",
+                "say": "<code>eintraege</code> gibt keine Liste mehr zurück. <code>frozen?</code> fragt nur und antwortet mit wahr oder falsch; <code>freeze</code> friert ein und gibt das Objekt zurück. Der letzte Wert der Methode soll die Kopie von <code>@eintraege</code> sein."
+              },
+              {
+                "if": "->(b) { b.eintraege; begin; b.add(\"B\", 1.0); false; rescue FrozenError; true; end }.(Stundenblatt.new.add(\"A\", 1.0))",
+                "say": "Nach einem Blick auf <code>eintraege</code> bricht <code>add</code> mit einem <code>FrozenError</code> ab: Jetzt ist die interne Liste selbst eingefroren. Mach zuerst mit <code>dup</code> die Kopie und frier dann diese Kopie ein. Die Reihenfolge zählt."
+              },
+              {
+                "if": "->(b) { b.eintraege << 1; b.eintraege.length == 2 }.(Stundenblatt.new.add(\"A\", 1.0))",
+                "say": "Das Leck ist noch offen: Wer der Liste aus <code>eintraege</code> etwas anhängt, hängt es auch dem Stundenblatt an. Die Reparatur gehört in die Methode <code>eintraege</code>. Dort macht <code>dup</code> eine Kopie, und <code>freeze</code> schützt sie."
+              },
+              {
+                "if": "!Stundenblatt.new.add(\"A\", 1.0).eintraege.frozen?",
+                "say": "Die Kopie klappt: Das Stundenblatt bleibt, wie es ist. Sie ist aber nicht eingefroren. Jemand könnte dort einen Eintrag anhängen und sich wundern, wo er bleibt. Ruf auf der Kopie <code>freeze</code> auf, dann meldet Ruby den Versuch sofort."
+              }
+            ]
           }
         ]
       },
@@ -57532,7 +58080,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "b = Logbook.new.add(\"A\", 1.0); list = b.entries; list.frozen? && (begin; list << 1; false; rescue FrozenError; true; end) && b.entries.length == 1 && b.add(\"B\", 2.0).entries.length == 2",
             "hint": "Two methods, one line: <code>@entries.dup.freeze</code> – copy first, then freeze the copy. Don't freeze <code>@entries</code> itself, or <code>add</code> stops working.",
-            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?"
+            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?",
+            "feedback": [
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.is_a?(Array)",
+                "say": "<code>entries</code> does not give back a list any more. <code>frozen?</code> only asks and answers with true or false; <code>freeze</code> freezes and gives back the object. The method's last value has to be the copy of <code>@entries</code>."
+              },
+              {
+                "if": "->(b) { b.entries; begin; b.add(\"B\", 1.0); false; rescue FrozenError; true; end }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "After one look at <code>entries</code>, <code>add</code> stops with a <code>FrozenError</code>: the internal list itself is frozen now. Make the copy first with <code>dup</code>, then freeze that copy. The order counts."
+              },
+              {
+                "if": "->(b) { b.entries << 1; b.entries.length == 2 }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "The leak is still open: whoever adds something to the list from <code>entries</code> adds it to the logbook too. The repair belongs inside the method <code>entries</code>. There, <code>dup</code> makes a copy and <code>freeze</code> protects it."
+              },
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.frozen?",
+                "say": "The copy works: the logbook stays as it is. But the copy is not frozen, so somebody can add an entry to it and wonder where it went. Call <code>freeze</code> on the copy, and Ruby reports the attempt at once."
+              }
+            ]
           }
         ]
       },
@@ -57617,7 +58183,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "b = Logbook.new.add(\"A\", 1.0); list = b.entries; list.frozen? && (begin; list << 1; false; rescue FrozenError; true; end) && b.entries.length == 1 && b.add(\"B\", 2.0).entries.length == 2",
             "hint": "メソッド2つで1行だよ：<code>@entries.dup.freeze</code>。まずコピーして、そのコピーを凍結するんだ。<code>@entries</code>そのものを凍結しちゃだめだよ。<code>add</code>が動かなくなるからね。",
-            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?"
+            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?",
+            "feedback": [
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.is_a?(Array)",
+                "say": "<code>entries</code>がリストを返さなくなったよ。<code>frozen?</code>はたずねるだけで、答えはtrueかfalseなんだ。凍結して、そのオブジェクトを返すのは<code>freeze</code>だよ。メソッドの最後の値は<code>@entries</code>のコピーにしよう。"
+              },
+              {
+                "if": "->(b) { b.entries; begin; b.add(\"B\", 1.0); false; rescue FrozenError; true; end }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "<code>entries</code>を一度呼ぶと、<code>add</code>が<code>FrozenError</code>で止まるよ。内部のリストそのものが凍結されてしまったんだ。まず<code>dup</code>でコピーを作って、そのコピーを凍結しよう。順番が大事だよ。"
+              },
+              {
+                "if": "->(b) { b.entries << 1; b.entries.length == 2 }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "漏れはまだふさがっていないよ。<code>entries</code>でもらったリストに何かを足すと、ログブックにも入ってしまうんだ。直す場所は<code>entries</code>メソッドの中。そこで<code>dup</code>でコピーを作って、<code>freeze</code>で守ろう。"
+              },
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.frozen?",
+                "say": "コピーはできていて、ログブックは変わらないよ。でもコピーが凍結されていないから、そこに記録を足した人は「どこに消えたの？」と困ってしまうね。コピーに<code>freeze</code>を呼べば、Rubyがその場で知らせてくれるよ。"
+              }
+            ]
           }
         ]
       },
@@ -57702,7 +58286,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "b = Logbook.new.add(\"A\", 1.0); list = b.entries; list.frozen? && (begin; list << 1; false; rescue FrozenError; true; end) && b.entries.length == 1 && b.add(\"B\", 2.0).entries.length == 2",
             "hint": "Deux méthodes, une ligne : <code>@entries.dup.freeze</code> – d'abord copier, puis geler la copie. Ne gelez pas <code>@entries</code> lui-même, sinon <code>add</code> ne fonctionne plus.",
-            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?"
+            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?",
+            "feedback": [
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.is_a?(Array)",
+                "say": "<code>entries</code> ne renvoie plus de liste. <code>frozen?</code> pose seulement la question et répond vrai ou faux ; <code>freeze</code> gèle l'objet et le renvoie. La dernière valeur de la méthode doit être la copie de <code>@entries</code>."
+              },
+              {
+                "if": "->(b) { b.entries; begin; b.add(\"B\", 1.0); false; rescue FrozenError; true; end }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "Après un seul appel de <code>entries</code>, <code>add</code> s'arrête avec une <code>FrozenError</code> : c'est la liste interne elle-même qui est gelée. Faites d'abord la copie avec <code>dup</code>, puis gelez cette copie. L'ordre compte."
+              },
+              {
+                "if": "->(b) { b.entries << 1; b.entries.length == 2 }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "La fuite est encore ouverte : ajouter quelque chose à la liste reçue de <code>entries</code>, c'est l'ajouter aussi au journal. La réparation se fait dans la méthode <code>entries</code>. Là, <code>dup</code> crée une copie et <code>freeze</code> la protège."
+              },
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.frozen?",
+                "say": "La copie fonctionne : le journal reste tel quel. Mais elle n'est pas gelée : on peut y ajouter une saisie et se demander où elle est passée. Appelez <code>freeze</code> sur la copie, et Ruby signalera la tentative aussitôt."
+              }
+            ]
           }
         ]
       },
@@ -57787,7 +58389,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "b = Logbook.new.add(\"A\", 1.0); list = b.entries; list.frozen? && (begin; list << 1; false; rescue FrozenError; true; end) && b.entries.length == 1 && b.add(\"B\", 2.0).entries.length == 2",
             "hint": "Due metodi, una riga: <code>@entries.dup.freeze</code> – prima copia, poi congela la copia. Non congelare <code>@entries</code> stesso, altrimenti <code>add</code> smette di funzionare.",
-            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?"
+            "solution": "class Logbook\n  def initialize\n    @entries = []\n  end\n\n  def add(project, hours)\n    @entries << { project: project, hours: hours }\n    self\n  end\n\n  def entries\n    @entries.dup.freeze\n  end\nend\n\nlog = Logbook.new.add(\"ProjectX\", 3.5)\nlog.entries.frozen?",
+            "feedback": [
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.is_a?(Array)",
+                "say": "<code>entries</code> non restituisce più una lista. <code>frozen?</code> chiede soltanto e risponde vero o falso; <code>freeze</code> congela l'oggetto e lo restituisce. L'ultimo valore del metodo deve essere la copia di <code>@entries</code>."
+              },
+              {
+                "if": "->(b) { b.entries; begin; b.add(\"B\", 1.0); false; rescue FrozenError; true; end }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "Dopo una sola chiamata a <code>entries</code>, <code>add</code> si ferma con un <code>FrozenError</code>: ora è congelata la lista interna stessa. Fai prima la copia con <code>dup</code>, poi congela quella copia. L'ordine conta."
+              },
+              {
+                "if": "->(b) { b.entries << 1; b.entries.length == 2 }.(Logbook.new.add(\"A\", 1.0))",
+                "say": "La falla è ancora aperta: chi aggiunge qualcosa alla lista ricevuta da <code>entries</code> lo aggiunge anche al registro. La riparazione va dentro il metodo <code>entries</code>. Lì <code>dup</code> fa una copia e <code>freeze</code> la protegge."
+              },
+              {
+                "if": "!Logbook.new.add(\"A\", 1.0).entries.frozen?",
+                "say": "La copia funziona: il registro resta com'è. Però non è congelata: qualcuno può aggiungerci una voce e chiedersi dove sia finita. Chiama <code>freeze</code> sulla copia, e Ruby segnala subito il tentativo."
+              }
+            ]
           }
         ]
       }
@@ -57823,9 +58443,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> vor dem Klassengerüst. Eine Testmethode heisst <code>test_…</code>; mit <code>assert</code> prüfst du, dass ein guter Eintrag gültig ist, mit <code>refute</code>, dass ein schlechter es nicht ist."
             ],
-            "check": "defined?(TestEintrag) && TestEintrag.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\")",
+            "check": "defined?(TestEintrag) && TestEintrag.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
             "hint": "Zum Beispiel: <code>def test_gueltig; assert Eintrag.new(\"X\", 2.0).gueltig?; end</code> und <code>def test_negative_stunden; refute Eintrag.new(\"X\", -1).gueltig?; end</code> – dann <code>run_tests</code>.",
-            "solution": "class Eintrag\n  attr_reader :projekt, :stunden\n  def initialize(projekt, stunden)\n    @projekt = projekt\n    @stunden = stunden\n  end\n  def gueltig?\n    stunden > 0 && !projekt.to_s.empty?\n  end\nend\n\nclass TestEintrag < Minitest::Test\n  def test_gueltig\n    assert Eintrag.new(\"X\", 2.0).gueltig?\n  end\n\n  def test_negative_stunden\n    refute Eintrag.new(\"X\", -1).gueltig?\n  end\nend\n\nrun_tests"
+            "solution": "class Eintrag\n  attr_reader :projekt, :stunden\n  def initialize(projekt, stunden)\n    @projekt = projekt\n    @stunden = stunden\n  end\n  def gueltig?\n    stunden > 0 && !projekt.to_s.empty?\n  end\nend\n\nclass TestEintrag < Minitest::Test\n  def test_gueltig\n    assert Eintrag.new(\"X\", 2.0).gueltig?\n  end\n\n  def test_negative_stunden\n    refute Eintrag.new(\"X\", -1).gueltig?\n  end\nend\n\nrun_tests",
+            "feedback": [
+              {
+                "if": "!output.include?(\"runs,\")",
+                "say": "Es gibt noch keinen Bericht, es ist also kein Test gelaufen. Eine Testklasse beschreibt die Tests nur. Entferne auch das <code>#</code> vor <code>run_tests</code>, und lass es als letzte Zeile stehen, nach dem <code>end</code> der Klasse."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures/)",
+                "say": "Der Bericht zählt ein <code>failure</code>: Ein Test hat etwas anderes erwartet, als kam. Er nennt den Test und die Zeile. <code>assert</code> will einen wahren Wert; bei einem ungültigen Eintrag gibt <code>gueltig?</code> falsch, und dafür ist <code>refute</code> da."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* errors/)",
+                "say": "Der Bericht zählt einen <code>error</code>: Ein Test brach ab, bevor er zu Ende prüfen konnte. Unter seinem Namen steht Rubys Meldung mit der Zeile. Oft passt der Aufruf nicht zur Klasse: <code>Eintrag.new</code> nimmt ein Projekt und die Stunden, und <code>gueltig?</code> rufst du auf diesem Eintrag auf."
+              },
+              {
+                "if": "!defined?(TestEintrag) || TestEintrag.instance_methods.grep(/\\Atest_/).length < 2",
+                "say": "Minitest findet weniger als zwei Tests in einer Klasse <code>TestEintrag</code>. Als Test zählt eine Methode nur, wenn ihr Name mit <code>test_</code> beginnt. Die Aufgabe möchte einen mit einem gültigen Eintrag und einen mit einem ungültigen Fall."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* runs, 0 assertions/)",
+                "say": "Im Bericht steht <code>0 assertions</code>: Die Tests laufen, prüfen aber nichts und könnten darum nie rot werden. <code>gueltig?</code> aufzurufen ist noch keine Prüfung. Schreib <code>assert</code> oder <code>refute</code> davor."
+              }
+            ]
           }
         ]
       },
@@ -57859,9 +58501,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> in front of the class skeleton. A test method is called <code>test_…</code>; with <code>assert</code> you check that a good entry is valid, with <code>refute</code> that a bad one is not."
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\")",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
             "hint": "For example: <code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code> and <code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code> – then <code>run_tests</code>.",
-            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests"
+            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
+            "feedback": [
+              {
+                "if": "!output.include?(\"runs,\")",
+                "say": "There is no report yet, so no test has run. A test class only describes the tests. Remove the <code>#</code> in front of <code>run_tests</code> as well, and keep it as the last line, after the class's <code>end</code>."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures/)",
+                "say": "The report counts a failure: a test expected something else than what came. It names the test and the line. <code>assert</code> wants a true value; for an invalid entry <code>valid?</code> gives false, and that is what <code>refute</code> is for."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* errors/)",
+                "say": "The report counts an error: a test broke off before it could check anything to the end. Below its name stands Ruby's message, with the line. Often the call does not fit the class: <code>Entry.new</code> takes a project and the hours, and <code>valid?</code> is called on that entry."
+              },
+              {
+                "if": "!defined?(TestEntry) || TestEntry.instance_methods.grep(/\\Atest_/).length < 2",
+                "say": "Minitest finds fewer than two tests in a class <code>TestEntry</code>. A method counts as a test only when its name begins with <code>test_</code>. The task asks for one with a valid entry and one with an invalid case."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* runs, 0 assertions/)",
+                "say": "The report says <code>0 assertions</code>: the tests run, but check nothing, so they could never turn red. Calling <code>valid?</code> is not a check yet. Put <code>assert</code> or <code>refute</code> in front of it."
+              }
+            ]
           }
         ]
       },
@@ -57895,9 +58559,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "クラスの骨組みの<code>#</code>を外してね。テストメソッドの名前は<code>test_…</code>で始めるよ。良いエントリが有効なことは<code>assert</code>で、悪いエントリが無効なことは<code>refute</code>で確かめるんだ。"
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\")",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
             "hint": "たとえば<code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code>と<code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code>を書いて、最後に<code>run_tests</code>を呼んでみて。",
-            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests"
+            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
+            "feedback": [
+              {
+                "if": "!output.include?(\"runs,\")",
+                "say": "レポートがまだ出ていないから、テストは1つも動いていないよ。テストのクラスは、テストの内容を書いただけなんだ。<code>run_tests</code>の前の<code>#</code>も外して、クラスの<code>end</code>よりあと、最後の行に置こう。"
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures/)",
+                "say": "レポートにfailureがあるよ。テストの予想と、実際の結果が違ったんだ。どのテストの何行目かも書いてあるよ。<code>assert</code>がほしいのは真の値。正しくないエントリの<code>valid?</code>はfalseを返すから、そこでは<code>refute</code>を使おう。"
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* errors/)",
+                "say": "レポートにerrorがあるよ。最後まで確かめる前に、テストが途中で止まったんだ。テストの名前の下に、Rubyのメッセージと行番号が出ているよ。よくあるのは、呼び方がクラスに合っていない場合。<code>Entry.new</code>にはプロジェクトと時間を渡して、できたエントリに<code>valid?</code>を呼ぼう。"
+              },
+              {
+                "if": "!defined?(TestEntry) || TestEntry.instance_methods.grep(/\\Atest_/).length < 2",
+                "say": "<code>TestEntry</code>クラスの中に、テストが2つ見つからないよ。Minitestがテストとして数えるのは、名前が<code>test_</code>で始まるメソッドだけなんだ。正しいエントリのテストと、正しくないケースのテストを1つずつ書こう。"
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* runs, 0 assertions/)",
+                "say": "レポートに<code>0 assertions</code>と出ているよ。テストは動いているけれど、何も確かめていないから、失敗することもないんだ。<code>valid?</code>を呼ぶだけではテストにならないよ。前に<code>assert</code>か<code>refute</code>を付けよう。"
+              }
+            ]
           }
         ]
       },
@@ -57931,9 +58617,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Supprimez le <code>#</code> devant le squelette de la classe. Une méthode de test s'appelle <code>test_…</code> ; avec <code>assert</code>, vous vérifiez qu'une bonne saisie est valide, avec <code>refute</code> qu'une mauvaise ne l'est pas."
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\")",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
             "hint": "Par exemple : <code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code> et <code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code> – puis <code>run_tests</code>.",
-            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests"
+            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
+            "feedback": [
+              {
+                "if": "!output.include?(\"runs,\")",
+                "say": "Il n'y a pas encore de rapport : aucun test n'a été exécuté. Une classe de test ne fait que décrire les tests. Retirez aussi le <code>#</code> devant <code>run_tests</code>, et gardez-le en dernière ligne, après le <code>end</code> de la classe."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures/)",
+                "say": "Le rapport compte un échec : un test attendait autre chose que ce qui est venu. Il nomme le test et la ligne. <code>assert</code> veut une valeur vraie ; pour une saisie invalide, <code>valid?</code> donne faux, et c'est le rôle de <code>refute</code>."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* errors/)",
+                "say": "Le rapport compte une erreur : un test s'est interrompu avant d'avoir tout vérifié. Sous son nom figure le message de Ruby, avec la ligne. Souvent, l'appel ne correspond pas à la classe : <code>Entry.new</code> prend un projet et les heures, et <code>valid?</code> s'appelle sur cette saisie."
+              },
+              {
+                "if": "!defined?(TestEntry) || TestEntry.instance_methods.grep(/\\Atest_/).length < 2",
+                "say": "Minitest trouve moins de deux tests dans une classe <code>TestEntry</code>. Une méthode ne compte comme test que si son nom commence par <code>test_</code>. L'exercice en demande un avec une saisie valide et un avec un cas invalide."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* runs, 0 assertions/)",
+                "say": "Le rapport indique <code>0 assertions</code> : les tests s'exécutent, mais ne vérifient rien et ne pourraient donc jamais échouer. Appeler <code>valid?</code> n'est pas encore une vérification. Mettez <code>assert</code> ou <code>refute</code> devant."
+              }
+            ]
           }
         ]
       },
@@ -57967,9 +58675,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> davanti allo scheletro della classe. Un metodo di test si chiama <code>test_…</code>; con <code>assert</code> verifichi che una voce corretta sia valida, con <code>refute</code> che una sbagliata non lo sia."
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\")",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
             "hint": "Per esempio: <code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code> e <code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code> – poi <code>run_tests</code>.",
-            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests"
+            "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
+            "feedback": [
+              {
+                "if": "!output.include?(\"runs,\")",
+                "say": "Non c'è ancora un report, quindi non è partito nessun test. Una classe di test descrive soltanto i test. Togli anche il <code>#</code> davanti a <code>run_tests</code>, e lascialo come ultima riga, dopo l'<code>end</code> della classe."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures/)",
+                "say": "Il report conta un fallimento: un test si aspettava qualcosa di diverso da ciò che è arrivato. Indica il test e la riga. <code>assert</code> vuole un valore vero; per una voce non valida <code>valid?</code> dà falso, e per questo c'è <code>refute</code>."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* errors/)",
+                "say": "Il report conta un errore: un test si è interrotto prima di verificare tutto. Sotto il suo nome c'è il messaggio di Ruby, con la riga. Spesso la chiamata non corrisponde alla classe: <code>Entry.new</code> prende un progetto e le ore, e <code>valid?</code> si chiama su quella voce."
+              },
+              {
+                "if": "!defined?(TestEntry) || TestEntry.instance_methods.grep(/\\Atest_/).length < 2",
+                "say": "Minitest trova meno di due test in una classe <code>TestEntry</code>. Un metodo conta come test solo se il suo nome inizia con <code>test_</code>. L'esercizio ne chiede uno con una voce valida e uno con un caso non valido."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* runs, 0 assertions/)",
+                "say": "Il report dice <code>0 assertions</code>: i test girano, ma non verificano niente e quindi non potrebbero mai fallire. Chiamare <code>valid?</code> non è ancora una verifica. Metti <code>assert</code> o <code>refute</code> davanti."
+              }
+            ]
           }
         ]
       }
@@ -58023,7 +58753,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "output[/(\\d+) examples?, 0 failures/, 1].to_i >= 2 && code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length >= 2",
             "hint": "Zum Beispiel: <code>it \"beginnt leer\" do expect(rapport).to be_leer end</code> und <code>it \"zählt die Stunden zusammen\" do rapport.erfasse(\"Website\", 2.5).erfasse(\"Shop\", 1.5); expect(rapport.total).to eq(4.0) end</code> – dann <code>run_specs</code>.",
-            "solution": "class Tagesrapport\n  def initialize\n    @stunden = Hash.new(0)\n  end\n\n  def erfasse(projekt, stunden)\n    raise ArgumentError, \"nicht positiv\" unless stunden.positive?\n\n    @stunden[projekt] += stunden\n    self\n  end\n\n  def total\n    @stunden.values.sum\n  end\n\n  def projekte\n    @stunden.keys\n  end\n\n  def leer?\n    @stunden.empty?\n  end\nend\n\nRSpec.describe Tagesrapport do\n  let(:rapport) { Tagesrapport.new }\n\n  it \"beginnt leer\" do\n    expect(rapport).to be_leer\n  end\n\n  it \"zählt die Stunden zusammen\" do\n    rapport.erfasse(\"Website\", 2.5).erfasse(\"Shop\", 1.5)\n    expect(rapport.total).to eq(4.0)\n    expect(rapport.projekte).to include(\"Shop\")\n  end\n\n  it \"lehnt null Stunden ab\" do\n    expect { rapport.erfasse(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs"
+            "solution": "class Tagesrapport\n  def initialize\n    @stunden = Hash.new(0)\n  end\n\n  def erfasse(projekt, stunden)\n    raise ArgumentError, \"nicht positiv\" unless stunden.positive?\n\n    @stunden[projekt] += stunden\n    self\n  end\n\n  def total\n    @stunden.values.sum\n  end\n\n  def projekte\n    @stunden.keys\n  end\n\n  def leer?\n    @stunden.empty?\n  end\nend\n\nRSpec.describe Tagesrapport do\n  let(:rapport) { Tagesrapport.new }\n\n  it \"beginnt leer\" do\n    expect(rapport).to be_leer\n  end\n\n  it \"zählt die Stunden zusammen\" do\n    rapport.erfasse(\"Website\", 2.5).erfasse(\"Shop\", 1.5)\n    expect(rapport.total).to eq(4.0)\n    expect(rapport.projekte).to include(\"Shop\")\n  end\n\n  it \"lehnt null Stunden ab\" do\n    expect { rapport.erfasse(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs",
+            "feedback": [
+              {
+                "if": "!output.match?(/\\d+ examples?,/)",
+                "say": "Es gibt noch keine Zusammenfassung, es ist also kein Beispiel gelaufen. <code>RSpec.describe</code> sammelt die Beispiele nur. Entferne auch das <code>#</code> vor <code>run_specs</code>, und lass es als letzte Zeile stehen."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/) && code.gsub(/#(?!\\{).*/, \"\").match?(/expect\\s*\\(.*\\)\\s*\\.\\s*to\\s+raise_error/)",
+                "say": "<code>raise_error</code> braucht einen Block. Mit runden Klammern führt Ruby den Code aus, bevor <code>expect</code> anfängt, und RSpec kann nichts mehr auffangen. Schreib <code>expect { ... }</code> mit geschweiften Klammern vor <code>.to raise_error</code>."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/)",
+                "say": "Mindestens ein Beispiel scheitert, und die Zusammenfassung muss <code>0 failures</code> melden. Der Bericht zeigt die Zeile und darunter <code>expected</code> und <code>got</code> oder Rubys Fehler. Vergleich das mit dem, was <code>Tagesrapport</code> tut. Und <code>let</code> gibt jedem Beispiel einen neuen, leeren Rapport."
+              },
+              {
+                "if": "output[/(\\d+) examples?,/, 1].to_i < 2",
+                "say": "Nichts scheitert, aber die Zusammenfassung zählt weniger als zwei Beispiele. Jedes <code>it \"...\" do</code> mit seinem <code>end</code> ist ein Beispiel. Schreib ein weiteres daneben, das etwas anderes an <code>Tagesrapport</code> prüft."
+              },
+              {
+                "if": "code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length < 2",
+                "say": "Die Beispiele laufen, aber nicht jedes hat ein <code>expect</code>. Ein Beispiel ohne lässt RSpec durchgehen, egal was der Code tut. Sag in jedem Beispiel, was herauskommen soll, etwa mit <code>.to eq(...)</code>."
+              }
+            ]
           }
         ]
       },
@@ -58075,7 +58827,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "output[/(\\d+) examples?, 0 failures/, 1].to_i >= 2 && code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length >= 2",
             "hint": "For example: <code>it \"starts empty\" do expect(log).to be_empty end</code> and <code>it \"adds up the hours\" do log.add(\"Website\", 2.5).add(\"Shop\", 1.5); expect(log.total).to eq(4.0) end</code> – then <code>run_specs</code>.",
-            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs"
+            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs",
+            "feedback": [
+              {
+                "if": "!output.match?(/\\d+ examples?,/)",
+                "say": "There is no summary yet, so no example has run. <code>RSpec.describe</code> only collects the examples. Remove the <code>#</code> in front of <code>run_specs</code> as well, and keep it as the last line."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/) && code.gsub(/#(?!\\{).*/, \"\").match?(/expect\\s*\\(.*\\)\\s*\\.\\s*to\\s+raise_error/)",
+                "say": "<code>raise_error</code> needs a block. With parentheses, Ruby runs the code before <code>expect</code> starts, and RSpec has nothing left to catch. Write <code>expect { ... }</code> with curly braces in front of <code>.to raise_error</code>."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/)",
+                "say": "At least one example fails, and the summary has to say <code>0 failures</code>. The report shows the line and, below it, <code>expected</code> and <code>got</code> or Ruby's error. Compare that with what <code>DayLog</code> does. And <code>let</code> gives every example a new, empty log."
+              },
+              {
+                "if": "output[/(\\d+) examples?,/, 1].to_i < 2",
+                "say": "Nothing fails, but the summary counts fewer than two examples. Each <code>it \"...\" do</code> with its <code>end</code> is one example. Write another one next to it that checks something else about <code>DayLog</code>."
+              },
+              {
+                "if": "code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length < 2",
+                "say": "The examples run, but not each of them has an <code>expect</code>. RSpec lets an example without one pass, whatever the code does. Say in every example what should come out, for instance with <code>.to eq(...)</code>."
+              }
+            ]
           }
         ]
       },
@@ -58127,7 +58901,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "output[/(\\d+) examples?, 0 failures/, 1].to_i >= 2 && code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length >= 2",
             "hint": "たとえば<code>it \"starts empty\" do expect(log).to be_empty end</code>と<code>it \"adds up the hours\" do log.add(\"Website\", 2.5).add(\"Shop\", 1.5); expect(log.total).to eq(4.0) end</code>を書いて、最後に<code>run_specs</code>を呼んでみて。",
-            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs"
+            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs",
+            "feedback": [
+              {
+                "if": "!output.match?(/\\d+ examples?,/)",
+                "say": "まとめがまだ出ていないから、例は1つも動いていないよ。<code>RSpec.describe</code>は例を集めるだけなんだ。<code>run_specs</code>の前の<code>#</code>も外して、最後の行に置こう。"
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/) && code.gsub(/#(?!\\{).*/, \"\").match?(/expect\\s*\\(.*\\)\\s*\\.\\s*to\\s+raise_error/)",
+                "say": "<code>raise_error</code>にはブロックが必要だよ。丸かっこだと、<code>expect</code>が始まる前にコードが動いてしまって、RSpecが捕まえるものがなくなるんだ。<code>.to raise_error</code>の前は、波かっこで<code>expect { ... }</code>と書こう。"
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/)",
+                "say": "失敗した例があるよ。まとめは<code>0 failures</code>にしたいんだ。レポートには失敗した行と、その下に<code>expected</code>と<code>got</code>、またはRubyのエラーが出ているよ。<code>DayLog</code>の動きと見くらべてみて。<code>let</code>は、どの例にも新しい空のログを渡すよ。"
+              },
+              {
+                "if": "output[/(\\d+) examples?,/, 1].to_i < 2",
+                "say": "失敗はないけれど、まとめに出ている例が2つに足りないよ。<code>it \"...\" do</code>から<code>end</code>までで1つの例なんだ。<code>DayLog</code>の別のことを確かめる例を、もう1つ並べて書こう。"
+              },
+              {
+                "if": "code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length < 2",
+                "say": "例は動いているけれど、確かめる行が足りない例があるよ。<code>expect</code>がないと、コードが何をしてもRSpecは成功にしてしまうんだ。どの例にも、<code>.to eq(...)</code>などで、どうなるはずかを書こう。"
+              }
+            ]
           }
         ]
       },
@@ -58179,7 +58975,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "output[/(\\d+) examples?, 0 failures/, 1].to_i >= 2 && code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length >= 2",
             "hint": "Par exemple : <code>it \"starts empty\" do expect(log).to be_empty end</code> et <code>it \"adds up the hours\" do log.add(\"Website\", 2.5).add(\"Shop\", 1.5); expect(log.total).to eq(4.0) end</code> – puis <code>run_specs</code>.",
-            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs"
+            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs",
+            "feedback": [
+              {
+                "if": "!output.match?(/\\d+ examples?,/)",
+                "say": "Il n'y a pas encore de résumé : aucun exemple n'a été exécuté. <code>RSpec.describe</code> ne fait que rassembler les exemples. Retirez aussi le <code>#</code> devant <code>run_specs</code>, et gardez-le en dernière ligne."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/) && code.gsub(/#(?!\\{).*/, \"\").match?(/expect\\s*\\(.*\\)\\s*\\.\\s*to\\s+raise_error/)",
+                "say": "<code>raise_error</code> a besoin d'un bloc. Avec des parenthèses, Ruby exécute le code avant que <code>expect</code> ne commence, et RSpec n'a plus rien à intercepter. Écrivez <code>expect { ... }</code> avec des accolades devant <code>.to raise_error</code>."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/)",
+                "say": "Au moins un exemple échoue, et le résumé doit indiquer <code>0 failures</code>. Le rapport montre la ligne et, dessous, <code>expected</code> et <code>got</code> ou l'erreur de Ruby. Comparez avec ce que fait <code>DayLog</code>. Et <code>let</code> donne à chaque exemple un journal neuf et vide."
+              },
+              {
+                "if": "output[/(\\d+) examples?,/, 1].to_i < 2",
+                "say": "Rien n'échoue, mais le résumé compte moins de deux exemples. Chaque <code>it \"...\" do</code> avec son <code>end</code> est un exemple. Écrivez-en un autre à côté, qui vérifie autre chose de <code>DayLog</code>."
+              },
+              {
+                "if": "code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length < 2",
+                "say": "Les exemples s'exécutent, mais ils n'ont pas tous un <code>expect</code>. Sans lui, RSpec laisse passer un exemple, quoi que fasse le code. Dites dans chacun ce qui doit en sortir, par exemple avec <code>.to eq(...)</code>."
+              }
+            ]
           }
         ]
       },
@@ -58231,7 +59049,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "output[/(\\d+) examples?, 0 failures/, 1].to_i >= 2 && code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length >= 2",
             "hint": "Per esempio: <code>it \"starts empty\" do expect(log).to be_empty end</code> e <code>it \"adds up the hours\" do log.add(\"Website\", 2.5).add(\"Shop\", 1.5); expect(log.total).to eq(4.0) end</code> – poi <code>run_specs</code>.",
-            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs"
+            "solution": "class DayLog\n  def initialize\n    @hours = Hash.new(0)\n  end\n\n  def add(project, hours)\n    raise ArgumentError, \"not positive\" unless hours.positive?\n\n    @hours[project] += hours\n    self\n  end\n\n  def total\n    @hours.values.sum\n  end\n\n  def projects\n    @hours.keys\n  end\n\n  def empty?\n    @hours.empty?\n  end\nend\n\nRSpec.describe DayLog do\n  let(:log) { DayLog.new }\n\n  it \"starts empty\" do\n    expect(log).to be_empty\n  end\n\n  it \"adds up the hours\" do\n    log.add(\"Website\", 2.5).add(\"Shop\", 1.5)\n    expect(log.total).to eq(4.0)\n    expect(log.projects).to include(\"Shop\")\n  end\n\n  it \"refuses zero hours\" do\n    expect { log.add(\"Website\", 0) }.to raise_error(ArgumentError)\n  end\nend\n\nrun_specs",
+            "feedback": [
+              {
+                "if": "!output.match?(/\\d+ examples?,/)",
+                "say": "Non c'è ancora un riepilogo, quindi non è partito nessun esempio. <code>RSpec.describe</code> raccoglie soltanto gli esempi. Togli anche il <code>#</code> davanti a <code>run_specs</code>, e lascialo come ultima riga."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/) && code.gsub(/#(?!\\{).*/, \"\").match?(/expect\\s*\\(.*\\)\\s*\\.\\s*to\\s+raise_error/)",
+                "say": "<code>raise_error</code> ha bisogno di un blocco. Con le parentesi tonde Ruby esegue il codice prima che <code>expect</code> cominci, e a RSpec non resta niente da catturare. Scrivi <code>expect { ... }</code> con le parentesi graffe davanti a <code>.to raise_error</code>."
+              },
+              {
+                "if": "output.match?(/[1-9]\\d* failures?/)",
+                "say": "Almeno un esempio fallisce, e il riepilogo deve dire <code>0 failures</code>. Il report mostra la riga e, sotto, <code>expected</code> e <code>got</code> oppure l'errore di Ruby. Confrontalo con quello che fa <code>DayLog</code>. E <code>let</code> dà a ogni esempio un registro nuovo e vuoto."
+              },
+              {
+                "if": "output[/(\\d+) examples?,/, 1].to_i < 2",
+                "say": "Non fallisce niente, ma il riepilogo conta meno di due esempi. Ogni <code>it \"...\" do</code> con il suo <code>end</code> è un esempio. Scrivine un altro accanto, che verifichi qualcos'altro di <code>DayLog</code>."
+              },
+              {
+                "if": "code.lines.grep_v(/\\A\\s*#/).join.scan(/\\bexpect\\b/).length < 2",
+                "say": "Gli esempi girano, ma non tutti hanno un <code>expect</code>. Senza, RSpec fa passare un esempio qualunque cosa faccia il codice. Di' in ognuno che cosa deve uscire, per esempio con <code>.to eq(...)</code>."
+              }
+            ]
           }
         ]
       }
@@ -58267,9 +59107,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei auskommentierte Stellen: <code>include Enumerable</code> oben in der Klasse und eine Methode <code>each</code>, die den Block einfach an <code>@eintraege.each</code> weitergibt."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:projekt] } == [\"A\", \"B\"] && ts.sum { |e| e[:stunden] } == 3.0 && code.include?(\"include Enumerable\") && code.include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:projekt] } == [\"A\", \"B\"] && ts.sum { |e| e[:stunden] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
             "hint": "<code>include Enumerable</code> in die Klasse, dazu <code>def each(&block); @eintraege.each(&block); end</code>.",
-            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(eintraege)\n    @eintraege = eintraege\n  end\n\n  def each(&block)\n    @eintraege.each(&block)\n  end\nend\n\nts = Timesheet.new([{ projekt: \"A\", stunden: 2.0 }, { projekt: \"B\", stunden: 1.0 }])\nts.sum { |e| e[:stunden] }"
+            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(eintraege)\n    @eintraege = eintraege\n  end\n\n  def each(&block)\n    @eintraege.each(&block)\n  end\nend\n\nts = Timesheet.new([{ projekt: \"A\", stunden: 2.0 }, { projekt: \"B\", stunden: 1.0 }])\nts.sum { |e| e[:stunden] }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/)",
+                "say": "<code>Timesheet</code> nimmt das Modul noch nicht auf. Ohne <code>include Enumerable</code> hat die Klasse weder <code>sum</code> noch <code>map</code>. Schreib die Zeile direkt in die Klasse, über <code>initialize</code>."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def each\\b/)",
+                "say": "Das Modul ist drin, aber die Klasse hat noch kein <code>each</code>. <code>sum</code>, <code>map</code> und alle anderen holen sich daraus ihre Elemente. Entferne die <code>#</code> vor den drei Zeilen und gib den Block an <code>@eintraege.each</code> weiter."
+              },
+              {
+                "if": "ts.map { |e| e } == []",
+                "say": "<code>each</code> wird aufgerufen, aber kein Eintrag erreicht den Block, darum bleibt die Summe 0. Die Methode bekommt den Block als <code>&amp;block</code> und muss ihn genauso weitergeben: in Klammern hinter <code>@eintraege.each</code>, mit dem <code>&amp;</code>."
+              }
+            ]
           }
         ]
       },
@@ -58303,9 +59157,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two commented spots: <code>include Enumerable</code> at the top of the class and an <code>each</code> method that simply passes the block on to <code>@entries.each</code>."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.include?(\"include Enumerable\") && code.include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
             "hint": "<code>include Enumerable</code> into the class, plus <code>def each(&block); @entries.each(&block); end</code>.",
-            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }"
+            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/)",
+                "say": "<code>Timesheet</code> does not take in the module yet. Without <code>include Enumerable</code>, the class has no <code>sum</code> and no <code>map</code> of its own. Write the line directly inside the class, above <code>initialize</code>."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def each\\b/)",
+                "say": "The module is in, but the class has no <code>each</code> yet. <code>sum</code>, <code>map</code> and all the others get their elements from it. Remove the <code>#</code> in front of the three lines and hand the block on to <code>@entries.each</code>."
+              },
+              {
+                "if": "ts.map { |e| e } == []",
+                "say": "<code>each</code> is called, but no entry reaches the block, so the sum stays 0. The method receives the block as <code>&amp;block</code> and has to pass it on in the same way: in parentheses behind <code>@entries.each</code>, with the <code>&amp;</code>."
+              }
+            ]
           }
         ]
       },
@@ -58339,9 +59207,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "コメントになっている2か所だよ。クラスの上のほうに<code>include Enumerable</code>、それとブロックをそのまま<code>@entries.each</code>に渡すだけの<code>each</code>メソッドだよ。"
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.include?(\"include Enumerable\") && code.include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
             "hint": "クラスの中に<code>include Enumerable</code>を書いて、<code>def each(&block); @entries.each(&block); end</code>も足してみて。",
-            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }"
+            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/)",
+                "say": "<code>Timesheet</code>が、まだモジュールを取り込んでいないよ。<code>include Enumerable</code>がないと、このクラスでは<code>sum</code>も<code>map</code>も使えないんだ。クラスのすぐ内側、<code>initialize</code>の上に書こう。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def each\\b/)",
+                "say": "モジュールは入ったけれど、クラスにまだ<code>each</code>がないよ。<code>sum</code>も<code>map</code>もほかのメソッドも、要素をそこから受け取るんだ。3行の<code>#</code>を外して、ブロックを<code>@entries.each</code>に渡そう。"
+              },
+              {
+                "if": "ts.map { |e| e } == []",
+                "say": "<code>each</code>は呼ばれたけれど、エントリが1つもブロックに届かないから、合計が0のままなんだ。メソッドはブロックを<code>&amp;block</code>として受け取るよ。渡すときも同じ形で、<code>@entries.each</code>のうしろのかっこに、<code>&amp;</code>を付けて書こう。"
+              }
+            ]
           }
         ]
       },
@@ -58375,9 +59257,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux endroits en commentaire : <code>include Enumerable</code> en haut de la classe et une méthode <code>each</code> qui se contente de transmettre le bloc à <code>@entries.each</code>."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.include?(\"include Enumerable\") && code.include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
             "hint": "<code>include Enumerable</code> dans la classe, plus <code>def each(&block); @entries.each(&block); end</code>.",
-            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }"
+            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/)",
+                "say": "<code>Timesheet</code> n'inclut pas encore le module. Sans <code>include Enumerable</code>, la classe n'a ni <code>sum</code> ni <code>map</code>. Écrivez cette ligne directement dans la classe, au-dessus de <code>initialize</code>."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def each\\b/)",
+                "say": "Le module est là, mais la classe n'a pas encore de <code>each</code>. <code>sum</code>, <code>map</code> et toutes les autres en tirent leurs éléments. Retirez les <code>#</code> devant les trois lignes et transmettez le bloc à <code>@entries.each</code>."
+              },
+              {
+                "if": "ts.map { |e| e } == []",
+                "say": "<code>each</code> est appelée, mais aucune saisie n'atteint le bloc : la somme reste donc à 0. La méthode reçoit le bloc sous la forme <code>&amp;block</code> et doit le transmettre de la même façon : entre parenthèses après <code>@entries.each</code>, avec le <code>&amp;</code>."
+              }
+            ]
           }
         ]
       },
@@ -58411,9 +59307,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due punti commentati: <code>include Enumerable</code> in cima alla classe e un metodo <code>each</code> che passa semplicemente il blocco a <code>@entries.each</code>."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.include?(\"include Enumerable\") && code.include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
             "hint": "<code>include Enumerable</code> nella classe, più <code>def each(&block); @entries.each(&block); end</code>.",
-            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }"
+            "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/)",
+                "say": "<code>Timesheet</code> non include ancora il modulo. Senza <code>include Enumerable</code> la classe non ha né <code>sum</code> né <code>map</code>. Scrivi la riga direttamente nella classe, sopra <code>initialize</code>."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def each\\b/)",
+                "say": "Il modulo c'è, ma la classe non ha ancora un <code>each</code>. <code>sum</code>, <code>map</code> e tutti gli altri prendono da lì i loro elementi. Togli i <code>#</code> davanti alle tre righe e inoltra il blocco a <code>@entries.each</code>."
+              },
+              {
+                "if": "ts.map { |e| e } == []",
+                "say": "<code>each</code> viene chiamato, ma nessuna voce arriva al blocco, quindi la somma resta 0. Il metodo riceve il blocco come <code>&amp;block</code> e deve inoltrarlo allo stesso modo: tra parentesi dopo <code>@entries.each</code>, con la <code>&amp;</code>."
+              }
+            ]
           }
         ]
       }
@@ -58457,9 +59367,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Gruppiere die Einträge mit <code>group_by</code> nach dem Projekt und geh die Gruppen mit <code>each</code> durch. Für jede rufst du <code>yield</code> mit Projekt und Liste auf."
             ],
-            "check": "gesammelt = []; each_projekt([{ projekt: \"A\", stunden: 1.0 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) { |p, liste| gesammelt << [p, liste.length] }; gesammelt == [[\"A\", 2], [\"B\", 1]] && code.include?(\"yield\")",
+            "check": "gesammelt = []; each_projekt([{ projekt: \"A\", stunden: 1.0 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) { |p, liste| gesammelt << [p, liste.length] }; gesammelt == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
             "hint": "<code>def each_projekt(eintraege); eintraege.group_by { |e| e[:projekt] }.each { |projekt, liste| yield(projekt, liste) }; end</code>",
-            "solution": "def each_projekt(eintraege)\n  eintraege.group_by { |e| e[:projekt] }.each { |projekt, liste| yield(projekt, liste) }\nend"
+            "solution": "def each_projekt(eintraege)\n  eintraege.group_by { |e| e[:projekt] }.each { |projekt, liste| yield(projekt, liste) }\nend",
+            "feedback": [
+              {
+                "if": "->(got) { each_projekt([{ projekt: \"A\", stunden: 1.0 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) { |p, liste| got << [p, liste] }; got }.([]).empty?",
+                "say": "Der Block hinter <code>each_projekt</code> wird kein einziges Mal aufgerufen. Gruppieren allein übergibt ihm nichts, und <code>puts</code> in der Methode auch nicht. Geh die Gruppen mit <code>each</code> durch und ruf für jede <code>yield</code> auf."
+              },
+              {
+                "if": "->(got) { each_projekt([{ projekt: \"A\", stunden: 1.0 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) { |p, liste| got << [p, liste] }; got }.([]).length == 3",
+                "say": "Bei drei Einträgen in zwei Projekten wird der Block dreimal aufgerufen: einmal pro Eintrag. Es soll einmal pro Projekt sein. Gruppiere zuerst mit <code>group_by</code>, und ruf <code>yield</code> auf, während du die Gruppen durchgehst."
+              },
+              {
+                "if": "->(got) { each_projekt([{ projekt: \"A\", stunden: 1.0 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) { |p, liste| got << [p, liste] }; got }.([]).any? { |_, liste| !liste.is_a?(Array) }",
+                "say": "Der Block wird aufgerufen, aber sein zweiter Wert ist keine Liste von Einträgen. Er soll jedes Mal zwei Dinge bekommen, in dieser Reihenfolge: den Namen des Projekts und die Liste seiner Einträge. Gib beides an <code>yield</code>, durch ein Komma getrennt."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\byield\\b/)",
+                "say": "Der Block bekommt seine Werte, nur auf einem anderen Weg als verlangt. Die Aufgabe übt <code>yield</code>: Es ruft den Block auf, der hinter der Methode steht, ohne einen Parameter wie <code>&amp;block</code>. Übergib Projekt und Liste damit."
+              }
+            ]
           }
         ]
       },
@@ -58501,9 +59429,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Group the entries by project with <code>group_by</code> and walk the groups with <code>each</code>. For each one, call <code>yield</code> with the project and its list."
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
             "hint": "<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
-            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend"
+            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
+            "feedback": [
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).empty?",
+                "say": "The block behind <code>each_project</code> is not called even once. Grouping alone gives nothing to it, and <code>puts</code> inside the method does not either. Walk through the groups with <code>each</code> and call <code>yield</code> for each one."
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).length == 3",
+                "say": "With three entries in two projects, the block is called three times: once per entry. It should be once per project. Group with <code>group_by</code> first, and call <code>yield</code> while walking through the groups."
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).any? { |_, list| !list.is_a?(Array) }",
+                "say": "The block is called, but its second value is not a list of entries. It should get two things each time, in this order: the project's name and the list of its entries. Give both to <code>yield</code>, separated by a comma."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\byield\\b/)",
+                "say": "The block gets its values, only in another way than the task asks for. The task practises <code>yield</code>: it calls the block that stands behind the method, without a parameter such as <code>&amp;block</code>. Hand over the project and the list with it."
+              }
+            ]
           }
         ]
       },
@@ -58545,9 +59491,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "エントリを<code>group_by</code>でプロジェクトごとにまとめて、そのグループを<code>each</code>でたどってね。グループごとに、プロジェクトとリストを渡して<code>yield</code>を呼ぶんだ。"
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
             "hint": "たとえばこう書けるよ：<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
-            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend"
+            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
+            "feedback": [
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).empty?",
+                "say": "<code>each_project</code>に付けたブロックが、一度も呼ばれていないよ。グループに分けるだけでも、メソッドの中で<code>puts</code>するだけでも、ブロックには何も渡らないんだ。グループを<code>each</code>でたどって、1つごとに<code>yield</code>を呼ぼう。"
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).length == 3",
+                "say": "2つのプロジェクトにエントリが3つあると、ブロックが3回呼ばれるよ。エントリごとになっているんだ。プロジェクトごとに1回にしたいね。先に<code>group_by</code>でまとめて、そのグループをたどりながら<code>yield</code>を呼ぼう。"
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).any? { |_, list| !list.is_a?(Array) }",
+                "say": "ブロックは呼ばれているけれど、2つ目の値がエントリのリストではないよ。毎回、プロジェクトの名前、そのエントリのリスト、の順に2つ渡したいんだ。<code>yield</code>に、カンマで区切って両方を渡そう。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\byield\\b/)",
+                "say": "ブロックに値は届いているけれど、課題とは別のやり方だね。ここで練習したいのは<code>yield</code>だよ。<code>&amp;block</code>のような引数がなくても、メソッドに付けたブロックを呼べるんだ。プロジェクトとリストを、それで渡そう。"
+              }
+            ]
           }
         ]
       },
@@ -58589,9 +59553,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regroupez les saisies par projet avec <code>group_by</code> et parcourez les groupes avec <code>each</code>. Pour chacun, appelez <code>yield</code> avec le projet et sa liste."
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
             "hint": "<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
-            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend"
+            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
+            "feedback": [
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).empty?",
+                "say": "Le bloc placé après <code>each_project</code> n'est pas appelé une seule fois. Regrouper ne lui transmet rien, et un <code>puts</code> dans la méthode non plus. Parcourez les groupes avec <code>each</code> et appelez <code>yield</code> pour chacun."
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).length == 3",
+                "say": "Avec trois saisies dans deux projets, le bloc est appelé trois fois : une fois par saisie. Il en faut une par projet. Regroupez d'abord avec <code>group_by</code>, et appelez <code>yield</code> en parcourant les groupes."
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).any? { |_, list| !list.is_a?(Array) }",
+                "say": "Le bloc est appelé, mais sa deuxième valeur n'est pas une liste de saisies. Il doit recevoir deux choses à chaque fois, dans cet ordre : le nom du projet et la liste de ses saisies. Donnez les deux à <code>yield</code>, séparées par une virgule."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\byield\\b/)",
+                "say": "Le bloc reçoit ses valeurs, mais par un autre chemin que celui demandé. L'exercice porte sur <code>yield</code> : il appelle le bloc placé après la méthode, sans paramètre comme <code>&amp;block</code>. Transmettez le projet et la liste avec lui."
+              }
+            ]
           }
         ]
       },
@@ -58633,9 +59615,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Raggruppa le voci per progetto con <code>group_by</code> e percorri i gruppi con <code>each</code>. Per ciascuno chiama <code>yield</code> con il progetto e la sua lista."
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
             "hint": "<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
-            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend"
+            "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
+            "feedback": [
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).empty?",
+                "say": "Il blocco dopo <code>each_project</code> non viene chiamato nemmeno una volta. Raggruppare da solo non gli passa niente, e nemmeno un <code>puts</code> dentro il metodo. Percorri i gruppi con <code>each</code> e chiama <code>yield</code> per ognuno."
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).length == 3",
+                "say": "Con tre voci in due progetti, il blocco viene chiamato tre volte: una per voce. Deve essere una volta per progetto. Prima raggruppa con <code>group_by</code>, e chiama <code>yield</code> mentre percorri i gruppi."
+              },
+              {
+                "if": "->(got) { each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| got << [p, list] }; got }.([]).any? { |_, list| !list.is_a?(Array) }",
+                "say": "Il blocco viene chiamato, ma il suo secondo valore non è una lista di voci. Ogni volta deve ricevere due cose, in quest'ordine: il nome del progetto e la lista delle sue voci. Passale tutte e due a <code>yield</code>, separate da una virgola."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\byield\\b/)",
+                "say": "Il blocco riceve i suoi valori, ma per una strada diversa da quella richiesta. L'esercizio allena <code>yield</code>: chiama il blocco che sta dopo il metodo, senza un parametro come <code>&amp;block</code>. Passa con quello il progetto e la lista."
+              }
+            ]
           }
         ]
       }
@@ -58671,9 +59671,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zähl im <code>begin</code>-Block die Versuche hoch, bevor du <code>dienst.call</code> aufrufst. Im <code>rescue</code> entscheidest du: unter <code>max</code> noch einmal <code>retry</code>, sonst den Fehler mit <code>raise</code> weiterwerfen."
             ],
-            "check": "z1 = 0; ok_dienst = lambda { z1 += 1; raise TimelogError, \"kaputt\" if z1 < 3; \"ok\" }; erg = sync_mit_retry(ok_dienst, max: 5); kaputt = begin; z2 = 0; immer_kaputt = lambda { z2 += 1; raise TimelogError, \"kaputt\" }; sync_mit_retry(immer_kaputt, max: 2); false; rescue TimelogError; z2 == 2; end; erg == \"ok\" && z1 == 3 && kaputt && code.include?(\"retry\")",
+            "check": "z1 = 0; ok_dienst = lambda { z1 += 1; raise TimelogError, \"kaputt\" if z1 < 3; \"ok\" }; erg = sync_mit_retry(ok_dienst, max: 5); kaputt = begin; z2 = 0; immer_kaputt = lambda { z2 += 1; raise NotImplementedError, \"ohne Ende\" if z2 > 50; raise TimelogError, \"kaputt\" }; sync_mit_retry(immer_kaputt, max: 2); false; rescue TimelogError; z2 == 2; end; erg == \"ok\" && z1 == 3 && kaputt && code.include?(\"retry\")",
             "hint": "<code>versuche += 1</code> im begin-Block vor <code>dienst.call</code>; im rescue: <code>retry if versuche < max</code>, sonst <code>raise</code>.",
-            "solution": "class TimelogError < StandardError; end\n\ndef sync_mit_retry(dienst, max:)\n  versuche = 0\n  begin\n    versuche += 1\n    dienst.call\n  rescue TimelogError\n    retry if versuche < max\n    raise\n  end\nend"
+            "solution": "class TimelogError < StandardError; end\n\ndef sync_mit_retry(dienst, max:)\n  versuche = 0\n  begin\n    versuche += 1\n    dienst.call\n  rescue TimelogError\n    retry if versuche < max\n    raise\n  end\nend",
+            "feedback": [
+              {
+                "if": "->(c) { begin; sync_mit_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 50",
+                "say": "Bei einem Dienst, der immer scheitert, hört die Methode nicht auf: Mit <code>max: 2</code> wurde er über 50-mal aufgerufen. <code>retry</code> braucht eine Bedingung mit <code>max</code>. Und der Zähler beginnt vor <code>begin</code> bei 0 und steigt vor <code>dienst.call</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_mit_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 2",
+                "say": "Mit <code>max: 2</code> wird der Dienst öfter als zweimal aufgerufen. <code>max</code> zählt jeden Versuch, auch den ersten. Nach dem zweiten Fehlschlag darf nichts mehr neu beginnen, also vergleich mit <code>&lt;</code>, nicht mit <code>&lt;=</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_mit_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) == 1",
+                "say": "Mit <code>max: 2</code> wird der Dienst nur einmal aufgerufen: Nach dem ersten <code>TimelogError</code> ist Schluss. Im <code>rescue</code> springt <code>retry</code> zurück zu <code>begin</code>. Nutz es, solange es weniger Versuche sind als <code>max</code>."
+              },
+              {
+                "if": "(sync_mit_retry(-> { raise TimelogError }, max: 2); true)",
+                "say": "Die Zahl der Versuche stimmt, aber nach dem letzten verschwindet der Fehler: Wer die Methode aufruft, erfährt nicht, dass der Dienst gescheitert ist. Was <code>rescue</code> fängt, ist weg, wenn du es nicht weitergibst. Schreib <code>raise</code> in die Zeile nach <code>retry</code>."
+              },
+              {
+                "if": "sync_mit_retry(-> { \"ok\" }, max: 5) != \"ok\"",
+                "say": "Die Wiederholungen klappen. Antwortet der Dienst aber mit <code>\"ok\"</code>, gibt die Methode das nicht zurück. Zurück kommt der letzte Wert vor <code>rescue</code>, also lass <code>dienst.call</code> dort die letzte Zeile sein, ohne <code>puts</code>."
+              }
+            ]
           }
         ]
       },
@@ -58707,9 +59729,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Count the attempts up in the <code>begin</code> block before calling <code>service.call</code>. In the <code>rescue</code> you decide: below <code>max</code>, <code>retry</code> once more, otherwise throw the error on with <code>raise</code>."
             ],
-            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
+            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise NotImplementedError, \"no end\" if c2 > 50; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
             "hint": "<code>attempts += 1</code> in the begin block before <code>service.call</code>; in the rescue: <code>retry if attempts < max</code>, otherwise <code>raise</code>.",
-            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend"
+            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend",
+            "feedback": [
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 50",
+                "say": "With a service that always fails, the method does not stop: with <code>max: 2</code> it was called more than 50 times. <code>retry</code> needs a condition with <code>max</code>. And the counter starts at 0 before <code>begin</code> and goes up before <code>service.call</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 2",
+                "say": "With <code>max: 2</code> the service is called more than twice. <code>max</code> counts every attempt, the first one included. After the second failure nothing may start again, so compare with <code>&lt;</code>, not with <code>&lt;=</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) == 1",
+                "say": "With <code>max: 2</code> the service is called only once: after the first <code>TimelogError</code> it is over. In the <code>rescue</code>, <code>retry</code> jumps back to <code>begin</code>. Use it as long as there are fewer attempts than <code>max</code>."
+              },
+              {
+                "if": "(sync_with_retry(-> { raise TimelogError }, max: 2); true)",
+                "say": "The number of attempts is right, but after the last one the error disappears: the caller never learns that the service failed. What <code>rescue</code> has caught is gone unless you pass it on. Write <code>raise</code> on the line after <code>retry</code>."
+              },
+              {
+                "if": "sync_with_retry(-> { \"ok\" }, max: 5) != \"ok\"",
+                "say": "The retries work. But when the service answers <code>\"ok\"</code>, the method does not give that back. The last value before <code>rescue</code> is what comes back, so let <code>service.call</code> be the last line there, without <code>puts</code>."
+              }
+            ]
           }
         ]
       },
@@ -58743,9 +59787,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>begin</code>ブロックの中で、<code>service.call</code>を呼ぶ前に試行回数を1ふやしてね。<code>rescue</code>では、<code>max</code>より少なければ<code>retry</code>、そうでなければ<code>raise</code>でエラーをそのまま投げるんだ。"
             ],
-            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
+            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise NotImplementedError, \"no end\" if c2 > 50; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
             "hint": "beginブロックの中で、<code>service.call</code>の前に<code>attempts += 1</code>しよう。rescueの中では<code>retry if attempts < max</code>、そうでなければ<code>raise</code>だよ。",
-            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend"
+            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend",
+            "feedback": [
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 50",
+                "say": "いつも失敗するサービスを渡すと、メソッドが止まらないよ。<code>max: 2</code>なのに、50回より多く呼ばれたんだ。<code>retry</code>には<code>max</code>を使った条件が必要だよ。カウンターは<code>begin</code>の前で0にして、<code>service.call</code>の前で1ふやそう。"
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 2",
+                "say": "<code>max: 2</code>なのに、サービスが2回より多く呼ばれているよ。<code>max</code>には最初の1回も入るんだ。2回目に失敗したら、もうやり直さないよ。比べるときは<code>&lt;=</code>ではなく<code>&lt;</code>を使おう。"
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) == 1",
+                "say": "<code>max: 2</code>なのに、サービスは1回しか呼ばれていないよ。最初の<code>TimelogError</code>で終わっているんだ。<code>rescue</code>の中で<code>retry</code>を使えば<code>begin</code>に戻れるよ。試した回数が<code>max</code>より少ない間、使おう。"
+              },
+              {
+                "if": "(sync_with_retry(-> { raise TimelogError }, max: 2); true)",
+                "say": "試す回数は合っているけれど、最後にエラーが消えてしまうよ。これでは、呼んだ側にサービスの失敗が伝わらないんだ。<code>rescue</code>で捕まえたエラーは、投げ直さないとそこで終わるよ。<code>retry</code>の次の行に<code>raise</code>を書こう。"
+              },
+              {
+                "if": "sync_with_retry(-> { \"ok\" }, max: 5) != \"ok\"",
+                "say": "やり直しはできているよ。でも、サービスが<code>\"ok\"</code>と答えても、メソッドがそれを返していないんだ。返るのは<code>rescue</code>の前の最後の値だよ。そこの最後の行を、<code>puts</code>を付けずに<code>service.call</code>にしよう。"
+              }
+            ]
           }
         ]
       },
@@ -58779,9 +59845,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Incrémentez le nombre de tentatives dans le bloc <code>begin</code> avant d'appeler <code>service.call</code>. Dans le <code>rescue</code>, vous décidez : en dessous de <code>max</code>, un <code>retry</code> de plus, sinon relancez l'erreur avec <code>raise</code>."
             ],
-            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
+            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise NotImplementedError, \"no end\" if c2 > 50; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
             "hint": "<code>attempts += 1</code> dans le bloc begin, avant <code>service.call</code> ; dans le rescue : <code>retry if attempts < max</code>, sinon <code>raise</code>.",
-            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend"
+            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend",
+            "feedback": [
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 50",
+                "say": "Avec un service qui échoue toujours, la méthode ne s'arrête pas : avec <code>max: 2</code>, il a été appelé plus de 50 fois. <code>retry</code> a besoin d'une condition avec <code>max</code>. Et le compteur part de 0 avant <code>begin</code> et augmente avant <code>service.call</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 2",
+                "say": "Avec <code>max: 2</code>, le service est appelé plus de deux fois. <code>max</code> compte chaque tentative, la première comprise. Après le deuxième échec, rien ne doit recommencer : comparez avec <code>&lt;</code>, pas avec <code>&lt;=</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) == 1",
+                "say": "Avec <code>max: 2</code>, le service n'est appelé qu'une fois : après la première <code>TimelogError</code>, c'est fini. Dans le <code>rescue</code>, <code>retry</code> revient à <code>begin</code>. Utilisez-le tant qu'il y a moins de tentatives que <code>max</code>."
+              },
+              {
+                "if": "(sync_with_retry(-> { raise TimelogError }, max: 2); true)",
+                "say": "Le nombre de tentatives est bon, mais après la dernière, l'erreur disparaît : l'appelant n'apprend jamais que le service a échoué. Ce que <code>rescue</code> intercepte est perdu si vous ne le relancez pas. Écrivez <code>raise</code> à la ligne après <code>retry</code>."
+              },
+              {
+                "if": "sync_with_retry(-> { \"ok\" }, max: 5) != \"ok\"",
+                "say": "Les nouvelles tentatives fonctionnent. Mais quand le service répond <code>\"ok\"</code>, la méthode ne le renvoie pas. C'est la dernière valeur avant <code>rescue</code> qui revient : que <code>service.call</code> y soit la dernière ligne, sans <code>puts</code>."
+              }
+            ]
           }
         ]
       },
@@ -58815,9 +59903,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Incrementa il numero di tentativi nel blocco <code>begin</code> prima di chiamare <code>service.call</code>. Nel <code>rescue</code> decidi tu: sotto <code>max</code>, ancora un <code>retry</code>, altrimenti rilancia l'errore con <code>raise</code>."
             ],
-            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
+            "check": "c1 = 0; ok_service = lambda { c1 += 1; raise TimelogError, \"broken\" if c1 < 3; \"ok\" }; res = sync_with_retry(ok_service, max: 5); broke = begin; c2 = 0; always_broken = lambda { c2 += 1; raise NotImplementedError, \"no end\" if c2 > 50; raise TimelogError, \"broken\" }; sync_with_retry(always_broken, max: 2); false; rescue TimelogError; c2 == 2; end; res == \"ok\" && c1 == 3 && broke && code.include?(\"retry\")",
             "hint": "<code>attempts += 1</code> nel blocco begin prima di <code>service.call</code>; nel rescue: <code>retry if attempts < max</code>, altrimenti <code>raise</code>.",
-            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend"
+            "solution": "class TimelogError < StandardError; end\n\ndef sync_with_retry(service, max:)\n  attempts = 0\n  begin\n    attempts += 1\n    service.call\n  rescue TimelogError\n    retry if attempts < max\n    raise\n  end\nend",
+            "feedback": [
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 50",
+                "say": "Con un servizio che fallisce sempre il metodo non si ferma: con <code>max: 2</code> è stato chiamato più di 50 volte. <code>retry</code> ha bisogno di una condizione con <code>max</code>. E il contatore parte da 0 prima di <code>begin</code> e sale prima di <code>service.call</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) > 2",
+                "say": "Con <code>max: 2</code> il servizio viene chiamato più di due volte. <code>max</code> conta ogni tentativo, anche il primo. Dopo il secondo fallimento non deve ripartire niente: confronta con <code>&lt;</code>, non con <code>&lt;=</code>."
+              },
+              {
+                "if": "->(c) { begin; sync_with_retry(-> { c += 1; raise NotImplementedError if c > 50; raise TimelogError }, max: 2); rescue TimelogError, NotImplementedError; end; c }.(0) == 1",
+                "say": "Con <code>max: 2</code> il servizio viene chiamato una volta sola: dopo il primo <code>TimelogError</code> è finita. Nel <code>rescue</code>, <code>retry</code> torna a <code>begin</code>. Usalo finché i tentativi sono meno di <code>max</code>."
+              },
+              {
+                "if": "(sync_with_retry(-> { raise TimelogError }, max: 2); true)",
+                "say": "Il numero di tentativi è giusto, ma dopo l'ultimo l'errore sparisce: chi chiama non viene a sapere che il servizio è fallito. Quello che <code>rescue</code> cattura è perso, se non lo rilanci. Scrivi <code>raise</code> nella riga dopo <code>retry</code>."
+              },
+              {
+                "if": "sync_with_retry(-> { \"ok\" }, max: 5) != \"ok\"",
+                "say": "I nuovi tentativi funzionano. Ma quando il servizio risponde <code>\"ok\"</code>, il metodo non lo restituisce. Torna l'ultimo valore prima di <code>rescue</code>: lì l'ultima riga deve essere <code>service.call</code>, senza <code>puts</code>."
+              }
+            ]
           }
         ]
       }
@@ -58879,7 +59989,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "File.exist?(\"eintraege.csv\") && aus_csv(File.read(\"eintraege.csv\")) == daten && nach_csv(daten).lines.first.strip == \"projekt,stunden\"",
             "hint": "<code>nach_csv</code>/<code>aus_csv</code> wie in den Demos, dann <code>File.write(\"eintraege.csv\", nach_csv(daten))</code> und als letzte Zeile <code>aus_csv(File.read(\"eintraege.csv\"))</code>.",
-            "solution": "require \"csv\"\n\ndef nach_csv(eintraege)\n  CSV.generate do |csv|\n    csv << [\"projekt\", \"stunden\"]\n    eintraege.each { |e| csv << [e[:projekt], e[:stunden]] }\n  end\nend\n\ndef aus_csv(text)\n  CSV.parse(text, headers: true).map { |z| { projekt: z[\"projekt\"], stunden: z[\"stunden\"].to_f } }\nend\n\ndaten = [{ projekt: \"A\", stunden: 1.5 }, { projekt: \"B\", stunden: 2.0 }]\nFile.write(\"eintraege.csv\", nach_csv(daten))\naus_csv(File.read(\"eintraege.csv\"))"
+            "solution": "require \"csv\"\n\ndef nach_csv(eintraege)\n  CSV.generate do |csv|\n    csv << [\"projekt\", \"stunden\"]\n    eintraege.each { |e| csv << [e[:projekt], e[:stunden]] }\n  end\nend\n\ndef aus_csv(text)\n  CSV.parse(text, headers: true).map { |z| { projekt: z[\"projekt\"], stunden: z[\"stunden\"].to_f } }\nend\n\ndaten = [{ projekt: \"A\", stunden: 1.5 }, { projekt: \"B\", stunden: 2.0 }]\nFile.write(\"eintraege.csv\", nach_csv(daten))\naus_csv(File.read(\"eintraege.csv\"))",
+            "feedback": [
+              {
+                "if": "!File.exist?(\"eintraege.csv\")",
+                "say": "Die Datei <code>eintraege.csv</code> gibt es noch nicht. Die beiden Methoden wandeln nur Text um; das Speichern ist ein eigener Schritt. <code>File.write</code> nimmt zuerst den Dateinamen, dann den Text aus <code>nach_csv(daten)</code>."
+              },
+              {
+                "if": "!nach_csv(daten).is_a?(String)",
+                "say": "<code>nach_csv</code> gibt keinen Text zurück. Eine Methode liefert ihren letzten Wert: Nach <code>each</code> ist das die Liste selbst. <code>CSV.generate</code> liefert den fertigen Text, also lass diesen Aufruf das Letzte in der Methode sein."
+              },
+              {
+                "if": "nach_csv(daten).lines.first.strip != \"projekt,stunden\"",
+                "say": "Die erste Zeile des CSV-Textes soll die Kopfzeile <code>projekt,stunden</code> sein, dort steht aber etwas anderes. Ohne sie hält <code>headers: true</code> den ersten Eintrag für die Spaltennamen. Schreib die beiden Namen als Array vor das <code>each</code>."
+              },
+              {
+                "if": "->(e) { !e.nil? && (!e.is_a?(Hash) || e.keys.any?(String)) }.(aus_csv(\"projekt,stunden\\nA,1.5\\n\").first)",
+                "say": "<code>aus_csv</code> liest die Zeilen, gibt aber keine Hashes mit Symbolen als Schlüsseln zurück. Eine CSV-Zeile kennt ihre Spalten als Strings, etwa <code>\"projekt\"</code>. Bau im <code>map</code> für jede Zeile einen neuen Hash mit <code>projekt:</code> und <code>stunden:</code>."
+              },
+              {
+                "if": "!aus_csv(\"projekt,stunden\\nA,1.5\\n\").first[:stunden].is_a?(Float)",
+                "say": "Die Stunden kommen nicht als <code>Float</code> zurück, darum weichen die Daten vom Original ab. Eine CSV-Datei enthält nur Text: Nach dem Lesen ist 1.5 der String <code>\"1.5\"</code>. Mach mit <code>to_f</code> eine Zahl daraus; <code>to_i</code> würde die halbe Stunde abschneiden."
+              }
+            ]
           }
         ]
       },
@@ -58939,7 +60071,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "File.exist?(\"entries.csv\") && from_csv(File.read(\"entries.csv\")) == data && to_csv(data).lines.first.strip == \"project,hours\"",
             "hint": "<code>to_csv</code>/<code>from_csv</code> like the demos, then <code>File.write(\"entries.csv\", to_csv(data))</code> and as the last line <code>from_csv(File.read(\"entries.csv\"))</code>.",
-            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))"
+            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))",
+            "feedback": [
+              {
+                "if": "!File.exist?(\"entries.csv\")",
+                "say": "There is no file <code>entries.csv</code> yet. The two methods only convert text; saving is a step of its own. <code>File.write</code> takes the file name first, then the text from <code>to_csv(data)</code>."
+              },
+              {
+                "if": "!to_csv(data).is_a?(String)",
+                "say": "<code>to_csv</code> gives back no text. A method returns its last value: after <code>each</code> that is the list itself. <code>CSV.generate</code> returns the finished text, so let that call be the last thing in the method."
+              },
+              {
+                "if": "to_csv(data).lines.first.strip != \"project,hours\"",
+                "say": "The first line of the CSV text has to be the header <code>project,hours</code>, and something else stands there. Without it <code>headers: true</code> takes the first entry for the column names. Write the two names as an array before the <code>each</code>."
+              },
+              {
+                "if": "->(e) { !e.nil? && (!e.is_a?(Hash) || e.keys.any?(String)) }.(from_csv(\"project,hours\\nA,1.5\\n\").first)",
+                "say": "<code>from_csv</code> reads the rows, but does not give back hashes with symbol keys. A CSV row knows its columns as strings, such as <code>\"project\"</code>. In the <code>map</code>, build a new hash for each row with <code>project:</code> and <code>hours:</code>."
+              },
+              {
+                "if": "!from_csv(\"project,hours\\nA,1.5\\n\").first[:hours].is_a?(Float)",
+                "say": "The hours do not come back as a <code>Float</code>, so the data differs from the original. A CSV file holds only text: after reading, 1.5 is the string <code>\"1.5\"</code>. Turn it into a number with <code>to_f</code>; <code>to_i</code> would cut off the half hour."
+              }
+            ]
           }
         ]
       },
@@ -58999,7 +60153,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "File.exist?(\"entries.csv\") && from_csv(File.read(\"entries.csv\")) == data && to_csv(data).lines.first.strip == \"project,hours\"",
             "hint": "<code>to_csv</code>と<code>from_csv</code>はデモと同じ要領で書けるよ。そのあと<code>File.write(\"entries.csv\", to_csv(data))</code>で保存して、最後の行を<code>from_csv(File.read(\"entries.csv\"))</code>にしてね。",
-            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))"
+            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))",
+            "feedback": [
+              {
+                "if": "!File.exist?(\"entries.csv\")",
+                "say": "<code>entries.csv</code>というファイルがまだないよ。2つのメソッドはテキストを変換するだけで、保存は別の作業なんだ。<code>File.write</code>に、まずファイル名、次に<code>to_csv(data)</code>のテキストを渡そう。"
+              },
+              {
+                "if": "!to_csv(data).is_a?(String)",
+                "say": "<code>to_csv</code>がテキストを返していないよ。メソッドが返すのは最後の値で、<code>each</code>のあとならリストそのものなんだ。できあがったテキストを返すのは<code>CSV.generate</code>。これをメソッドの最後にしよう。"
+              },
+              {
+                "if": "to_csv(data).lines.first.strip != \"project,hours\"",
+                "say": "CSVテキストの1行目はヘッダー行<code>project,hours</code>のはずだけど、別のものになっているよ。ヘッダーがないと、<code>headers: true</code>が最初のエントリを列の名前だと思ってしまうんだ。<code>each</code>の前に、2つの名前を配列で書き出そう。"
+              },
+              {
+                "if": "->(e) { !e.nil? && (!e.is_a?(Hash) || e.keys.any?(String)) }.(from_csv(\"project,hours\\nA,1.5\\n\").first)",
+                "say": "<code>from_csv</code>は行を読めているけれど、返しているのは、キーがシンボルのハッシュではないよ。CSVの行では、列の名前が<code>\"project\"</code>のような文字列なんだ。<code>map</code>の中で、行ごとに<code>project:</code>と<code>hours:</code>を持つ新しいハッシュを作ろう。"
+              },
+              {
+                "if": "!from_csv(\"project,hours\\nA,1.5\\n\").first[:hours].is_a?(Float)",
+                "say": "時間が<code>Float</code>で戻ってこないから、もとのデータと違ってしまうよ。CSVファイルの中身はただのテキストなので、読んだ直後の1.5は文字列<code>\"1.5\"</code>なんだ。<code>to_f</code>で数に変えよう。<code>to_i</code>だと、30分の分が切り捨てられてしまうよ。"
+              }
+            ]
           }
         ]
       },
@@ -59059,7 +60235,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "File.exist?(\"entries.csv\") && from_csv(File.read(\"entries.csv\")) == data && to_csv(data).lines.first.strip == \"project,hours\"",
             "hint": "<code>to_csv</code>/<code>from_csv</code> comme dans les démos, puis <code>File.write(\"entries.csv\", to_csv(data))</code> et en dernière ligne <code>from_csv(File.read(\"entries.csv\"))</code>.",
-            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))"
+            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))",
+            "feedback": [
+              {
+                "if": "!File.exist?(\"entries.csv\")",
+                "say": "Le fichier <code>entries.csv</code> n'existe pas encore. Les deux méthodes ne font que convertir du texte ; l'enregistrement est une étape à part. <code>File.write</code> prend d'abord le nom du fichier, puis le texte de <code>to_csv(data)</code>."
+              },
+              {
+                "if": "!to_csv(data).is_a?(String)",
+                "say": "<code>to_csv</code> ne renvoie pas de texte. Une méthode renvoie sa dernière valeur : après <code>each</code>, c'est la liste elle-même. <code>CSV.generate</code> renvoie le texte terminé : que cet appel soit le dernier de la méthode."
+              },
+              {
+                "if": "to_csv(data).lines.first.strip != \"project,hours\"",
+                "say": "La première ligne du texte CSV doit être l'en-tête <code>project,hours</code>, et il s'y trouve autre chose. Sans lui, <code>headers: true</code> prend la première saisie pour les noms de colonnes. Écrivez les deux noms sous forme d'array avant le <code>each</code>."
+              },
+              {
+                "if": "->(e) { !e.nil? && (!e.is_a?(Hash) || e.keys.any?(String)) }.(from_csv(\"project,hours\\nA,1.5\\n\").first)",
+                "say": "<code>from_csv</code> lit les lignes, mais ne renvoie pas de hashes avec des clés symboles. Une ligne CSV connaît ses colonnes comme des chaînes, par exemple <code>\"project\"</code>. Dans le <code>map</code>, construisez pour chaque ligne un nouveau hash avec <code>project:</code> et <code>hours:</code>."
+              },
+              {
+                "if": "!from_csv(\"project,hours\\nA,1.5\\n\").first[:hours].is_a?(Float)",
+                "say": "Les heures ne reviennent pas sous forme de <code>Float</code> : les données diffèrent donc de l'original. Un fichier CSV ne contient que du texte : après la lecture, 1.5 est la chaîne <code>\"1.5\"</code>. Faites-en un nombre avec <code>to_f</code> ; <code>to_i</code> couperait la demi-heure."
+              }
+            ]
           }
         ]
       },
@@ -59119,7 +60317,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "File.exist?(\"entries.csv\") && from_csv(File.read(\"entries.csv\")) == data && to_csv(data).lines.first.strip == \"project,hours\"",
             "hint": "<code>to_csv</code>/<code>from_csv</code> come nelle dimostrazioni, poi <code>File.write(\"entries.csv\", to_csv(data))</code> e come ultima riga <code>from_csv(File.read(\"entries.csv\"))</code>.",
-            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))"
+            "solution": "require \"csv\"\n\ndef to_csv(entries)\n  CSV.generate do |csv|\n    csv << [\"project\", \"hours\"]\n    entries.each { |e| csv << [e[:project], e[:hours]] }\n  end\nend\n\ndef from_csv(text)\n  CSV.parse(text, headers: true).map { |r| { project: r[\"project\"], hours: r[\"hours\"].to_f } }\nend\n\ndata = [{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }]\nFile.write(\"entries.csv\", to_csv(data))\nfrom_csv(File.read(\"entries.csv\"))",
+            "feedback": [
+              {
+                "if": "!File.exist?(\"entries.csv\")",
+                "say": "Il file <code>entries.csv</code> non c'è ancora. I due metodi convertono soltanto del testo; il salvataggio è un passo a parte. <code>File.write</code> prende prima il nome del file, poi il testo di <code>to_csv(data)</code>."
+              },
+              {
+                "if": "!to_csv(data).is_a?(String)",
+                "say": "<code>to_csv</code> non restituisce un testo. Un metodo restituisce il suo ultimo valore: dopo <code>each</code> è la lista stessa. <code>CSV.generate</code> restituisce il testo finito, quindi fai di quella chiamata l'ultima cosa del metodo."
+              },
+              {
+                "if": "to_csv(data).lines.first.strip != \"project,hours\"",
+                "say": "La prima riga del testo CSV deve essere l'intestazione <code>project,hours</code>, e lì c'è qualcos'altro. Senza, <code>headers: true</code> scambia la prima voce per i nomi delle colonne. Scrivi i due nomi come array prima dell'<code>each</code>."
+              },
+              {
+                "if": "->(e) { !e.nil? && (!e.is_a?(Hash) || e.keys.any?(String)) }.(from_csv(\"project,hours\\nA,1.5\\n\").first)",
+                "say": "<code>from_csv</code> legge le righe, ma non restituisce hash con chiavi simbolo. Una riga CSV conosce le sue colonne come stringhe, per esempio <code>\"project\"</code>. Nel <code>map</code> costruisci per ogni riga un nuovo hash con <code>project:</code> e <code>hours:</code>."
+              },
+              {
+                "if": "!from_csv(\"project,hours\\nA,1.5\\n\").first[:hours].is_a?(Float)",
+                "say": "Le ore non tornano come <code>Float</code>, quindi i dati sono diversi dall'originale. Un file CSV contiene solo testo: dopo la lettura, 1.5 è la stringa <code>\"1.5\"</code>. Trasformala in un numero con <code>to_f</code>; <code>to_i</code> taglierebbe la mezz'ora."
+              }
+            ]
           }
         ]
       }
