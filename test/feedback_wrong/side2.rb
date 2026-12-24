@@ -12,7 +12,8 @@ SIDE2_PROCESSING = [
   [SIDE2_PAINT.("draw do\n  line pmouseX, mouseX, pmouseY, mouseY if mousePressed\nend"), 3],
   [SIDE2_PAINT.("draw do\n  line 0, 0, mouseX, mouseY if mousePressed\nend"), 3],
   [SIDE2_PAINT.("draw do\n  circle mouseX, mouseY, 10 if mousePressed\nend"), 4],
-  [SIDE2_PAINT.("draw do\n  line pmouseX, pmouseY, mouseX, mouseY if keyPressed\nend"), 4]
+  [SIDE2_PAINT.("draw do\n  line pmouseX, pmouseY, mouseX, mouseY if keyPressed\nend"), 4],
+  [SIDE2_PAINT.("draw do\n  background 255\n  line pmouseX, pmouseY, mouseX, mouseY if mousePressed\nend"), 5]
 ].freeze
 FEEDBACK_WRONG["processing"] = { "en" => SIDE2_PROCESSING, "de" => SIDE2_PROCESSING }
 

@@ -262,6 +262,7 @@ lessons.js
 letter.js
 main.rb
 microscope.rb
+minitest_cells.rb
 numo_narray.rb
 object_graph.rb
 offline.js

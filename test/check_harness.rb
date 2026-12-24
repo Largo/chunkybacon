@@ -203,10 +203,7 @@ module Kernel
   end
 
   def run_tests
-    require "minitest"
-    result = Minitest.run([])
-    Minitest::Runnable.runnables.clear
-    result
+    MinitestCells.run
   end
 
   # main.rb's run_specs, but a failed example's line is not shown (no cell
@@ -223,6 +220,7 @@ module Kernel
 end
 
 require "minitest"
+require_relative "../html/minitest_cells"
 Minitest::Runnable.runnables.clear
 
 # Lacci display service for the harness: no DOM, it only records the Shoes

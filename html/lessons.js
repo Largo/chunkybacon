@@ -38744,7 +38744,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Gruppiere <code>snacks</code> nach <code>:snack</code> und lass die Gruppen summieren – wie in der Demo. Davon brauchst du nur die Spalte <code>:gramm</code>, als Hash."
             ],
-            "check": "pro_snack.is_a?(Hash) && pro_snack.transform_values(&:to_i) == { \"Beeren\" => 120, \"Ei\" => 60, \"Speck\" => 360 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "pro_snack.is_a?(Hash) && pro_snack.transform_values(&:to_i) == { \"Beeren\" => 120, \"Ei\" => 60, \"Speck\" => 360 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> zählt pro Snack zusammen. Davon nimmst du die Spalte <code>[:gramm]</code>, und <code>to_h</code> macht aus dem Vector einen Hash.",
             "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ tag: [\"Mo\", \"Mo\", \"Di\", \"Mi\", \"Mi\", \"Mi\"], snack: [\"Speck\", \"Beeren\", \"Speck\", \"Ei\", \"Speck\", \"Beeren\"], gramm: [120, 80, 150, 60, 90, 40] })\npro_snack = snacks.group_by(:snack).sum[:gramm].to_h",
             "feedback": [
@@ -38874,7 +38874,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Group <code>snacks</code> by <code>:snack</code> and let the groups sum up – as in the demo. Of that you only need the <code>:grams</code> column, as a hash."
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> adds up per snack. Take the column <code>[:grams]</code> from that, and <code>to_h</code> turns the Vector into a hash.",
             "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
             "feedback": [
@@ -39004,7 +39004,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>snacks</code>を<code>:snack</code>でグループにして、デモみたいに合計してみて。そこから必要なのは<code>:grams</code>の列だけ。それをハッシュにするんだよ。"
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code>でおやつごとに合計できるよ。そこから<code>[:grams]</code>の列を取って、<code>to_h</code>でVectorをハッシュにしてね。",
             "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
             "feedback": [
@@ -39134,7 +39134,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regroupez <code>snacks</code> par <code>:snack</code> et laissez les groupes faire la somme – comme dans la démo. De ce résultat, vous n'avez besoin que de la colonne <code>:grams</code>, sous forme de hash."
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> additionne par en-cas. Prenez-en la colonne <code>[:grams]</code>, et <code>to_h</code> transforme le Vector en hash.",
             "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
             "feedback": [
@@ -39264,7 +39264,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Raggruppa <code>snacks</code> per <code>:snack</code> e fai sommare i gruppi, come nella demo. Di questo ti serve solo la colonna <code>:grams</code>, come hash."
             ],
-            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "per_snack.is_a?(Hash) && per_snack.transform_values(&:to_i) == { \"bacon\" => 360, \"berries\" => 120, \"egg\" => 60 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>snacks.group_by(:snack).sum</code> somma per spuntino. Prendi da qui la colonna <code>[:grams]</code>, e <code>to_h</code> trasforma il Vector in un hash.",
             "solution": "install_gem \"daru\"\nrequire \"daru\"\nsnacks = Daru::DataFrame.new({ day: [\"Mon\", \"Mon\", \"Tue\", \"Wed\", \"Wed\", \"Wed\"], snack: [\"bacon\", \"berries\", \"bacon\", \"egg\", \"bacon\", \"berries\"], grams: [120, 80, 150, 60, 90, 40] })\nper_snack = snacks.group_by(:snack).sum[:grams].to_h",
             "feedback": [
@@ -39380,7 +39380,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Schau in der Demo, wie die Binomialverteilung mit <code>cdf</code> «höchstens so viele» rechnet. «Mindestens 5» ist 1 minus «höchstens 4» – und schreib die Wahrscheinlichkeit einer Sechs als Dezimalzahl."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Binomial\")",
             "hint": "«Mindestens 5» ist das Gegenteil von «höchstens 4», und «höchstens» rechnet <code>cdf</code>. Die Wahrscheinlichkeit für eine Sechs schreibst du <code>1 / 6.0</code> – mit <code>1 / 6</code> rechnet Ruby in ganzen Zahlen, und das gibt 0.",
             "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
             "feedback": [
@@ -39494,7 +39494,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "See how the demo uses the binomial distribution's <code>cdf</code> for \"at most this many\". \"At least 5\" is 1 minus \"at most 4\" – and write the probability of a six as a decimal."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Binomial\")",
             "hint": "\"At least 5\" is the opposite of \"at most 4\", and \"at most\" is what <code>cdf</code> works out. Write the probability of a six as <code>1 / 6.0</code> – with <code>1 / 6</code> Ruby computes in whole numbers, and that gives 0.",
             "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
             "feedback": [
@@ -39608,7 +39608,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "デモで二項分布の<code>cdf</code>が「多くてもこの回数」を計算しているのを見てみて。「少なくとも5回」は1引く「多くても4回」だよ。6が出る確率は小数で書いてね。"
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Binomial\")",
             "hint": "「少なくとも5回」は「多くても4回」の反対で、「多くても」を計算するのが<code>cdf</code>だよ。6が出る確率は<code>1 / 6.0</code>と書いてね。<code>1 / 6</code>だとRubyは整数で計算して、0になっちゃうんだ。",
             "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
             "feedback": [
@@ -39722,7 +39722,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regardez comment la démo utilise le <code>cdf</code> de la loi binomiale pour « au plus tant ». « Au moins 5 », c'est 1 moins « au plus 4 » – et écrivez la probabilité d'un six sous forme de nombre décimal."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Binomial\")",
             "hint": "« Au moins 5 » est le contraire de « au plus 4 », et « au plus » est ce que calcule <code>cdf</code>. Écrivez la probabilité d'un six sous la forme <code>1 / 6.0</code> – avec <code>1 / 6</code>, Ruby calcule en nombres entiers, et cela donne 0.",
             "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
             "feedback": [
@@ -39836,7 +39836,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Guarda come la demo usa la <code>cdf</code> della distribuzione binomiale per \"al massimo tanti\". \"Almeno 5\" è 1 meno \"al massimo 4\"; e scrivi la probabilità di un sei come numero decimale."
             ],
-            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Binomial\")",
+            "check": "chance.is_a?(Numeric) && (chance - 0.2313).abs < 0.003 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Binomial\")",
             "hint": "\"Almeno 5\" è il contrario di \"al massimo 4\", e \"al massimo\" è ciò che calcola <code>cdf</code>. Scrivi la probabilità di un sei come <code>1 / 6.0</code>: con <code>1 / 6</code> Ruby calcola con i numeri interi, e il risultato è 0.",
             "solution": "install_gem \"distribution\"\nrequire \"distribution\"\nchance = 1 - Distribution::Binomial.cdf(4, 20, 1 / 6.0)",
             "feedback": [
@@ -39936,7 +39936,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trag zuerst jeden Weg aus dem Kommentar mit <code>add_edge</code> und seinem <code>weight</code> in <code>wald</code> ein. Dann lass Dijkstra zweimal rechnen: einmal den Pfad, einmal seine Länge."
             ],
-            "check": "weg == [\"Fuchsbau\", \"Bach\", \"Lichtung\", \"Hühnerstall\"] && minuten == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+            "check": "weg == [\"Fuchsbau\", \"Bach\", \"Lichtung\", \"Hühnerstall\"] && minuten == 11 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"dijkstra\")",
             "hint": "Für jeden Weg ein <code>wald.add_edge(\"Fuchsbau\", \"Bach\", weight: 4)</code>. Dann <code>NetworkX.dijkstra_path(wald, \"Fuchsbau\", \"Hühnerstall\")</code> und dasselbe mit <code>dijkstra_path_length</code>. Der schnellste Weg hat nicht die wenigsten Stationen!",
             "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwald = NetworkX::Graph.new\n[[\"Fuchsbau\", \"Bach\", 4], [\"Fuchsbau\", \"Lichtung\", 7], [\"Bach\", \"Lichtung\", 2], [\"Bach\", \"Hühnerstall\", 9], [\"Lichtung\", \"Hühnerstall\", 5]].each { |a, b, m| wald.add_edge(a, b, weight: m) }\nweg = NetworkX.dijkstra_path(wald, \"Fuchsbau\", \"Hühnerstall\")\nminuten = NetworkX.dijkstra_path_length(wald, \"Fuchsbau\", \"Hühnerstall\")",
             "feedback": [
@@ -40034,7 +40034,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First add every path from the comment to <code>wood</code> with <code>add_edge</code> and its <code>weight</code>. Then let Dijkstra work twice: once for the path, once for its length."
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"dijkstra\")",
             "hint": "One <code>wood.add_edge(\"den\", \"stream\", weight: 4)</code> for every path. Then <code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>, and the same with <code>dijkstra_path_length</code>. The fastest way does not have the fewest stops!",
             "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
             "feedback": [
@@ -40132,7 +40132,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まずコメントにある道を1本ずつ<code>add_edge</code>と<code>weight</code>で<code>wood</code>に入れてね。それからダイクストラに2回計算してもらおう。1回は道、もう1回はその長さだよ。"
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"dijkstra\")",
             "hint": "道ごとに<code>wood.add_edge(\"den\", \"stream\", weight: 4)</code>を書くよ。それから<code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>、<code>dijkstra_path_length</code>でも同じようにね。いちばん速い道は、通る場所がいちばん少ない道とは限らないよ！",
             "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
             "feedback": [
@@ -40230,7 +40230,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Ajoutez d'abord à <code>wood</code> chaque sentier du commentaire avec <code>add_edge</code> et son <code>weight</code>. Puis faites travailler Dijkstra deux fois : une fois pour le chemin, une fois pour sa longueur."
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"dijkstra\")",
             "hint": "Un <code>wood.add_edge(\"den\", \"stream\", weight: 4)</code> pour chaque sentier. Puis <code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>, et la même chose avec <code>dijkstra_path_length</code>. Le chemin le plus rapide n'est pas celui qui compte le moins d'étapes !",
             "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
             "feedback": [
@@ -40328,7 +40328,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima aggiungi a <code>wood</code> ogni sentiero del commento con <code>add_edge</code> e il suo <code>weight</code>. Poi fai lavorare Dijkstra due volte: una per il percorso, una per la sua lunghezza."
             ],
-            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/#(?!\\{).*/, \"\").include?(\"dijkstra\")",
+            "check": "path == [\"den\", \"stream\", \"clearing\", \"henhouse\"] && minutes == 11 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"dijkstra\")",
             "hint": "Un <code>wood.add_edge(\"den\", \"stream\", weight: 4)</code> per ogni sentiero. Poi <code>NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")</code>, e lo stesso con <code>dijkstra_path_length</code>. Il percorso più veloce non è quello con meno fermate!",
             "solution": "install_gem \"networkx\"\nrequire \"networkx\"\nwood = NetworkX::Graph.new\n[[\"den\", \"stream\", 4], [\"den\", \"clearing\", 7], [\"stream\", \"clearing\", 2], [\"stream\", \"henhouse\", 9], [\"clearing\", \"henhouse\", 5]].each { |a, b, m| wood.add_edge(a, b, weight: m) }\npath = NetworkX.dijkstra_path(wood, \"den\", \"henhouse\")\nminutes = NetworkX.dijkstra_path_length(wood, \"den\", \"henhouse\")",
             "feedback": [
@@ -41738,7 +41738,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Schau in der Demo, wie eine <code>TTY::Table</code> mit <code>header:</code> und <code>rows:</code> gebaut wird. Dann <code>render</code> mit dem Unicode-Stil und das Ergebnis mit <code>puts</code> ausgeben."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Artikel\\s*│\\s*Menge/) && t.match?(/Speck\\s*│\\s*3/) && t.match?(/Brezel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Artikel\\s*│\\s*Menge/) && t.match?(/Speck\\s*│\\s*3/) && t.match?(/Brezel\\s*│\\s*2/) } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Artikel\", \"Menge\"], rows: [[\"Speck\", 3], [\"Brezel\", 2]])</code> – und dann <code>puts</code> mit <code>.render(:unicode)</code>.",
             "solution": "zettel = TTY::Table.new(header: [\"Artikel\", \"Menge\"], rows: [[\"Speck\", 3], [\"Brezel\", 2]])\nputs zettel.render(:unicode)",
             "feedback": [
@@ -41816,7 +41816,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "See how the demo builds a <code>TTY::Table</code> with <code>header:</code> and <code>rows:</code>. Then <code>render</code> it in the Unicode style and print the result with <code>puts</code>."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code> – then <code>puts</code> it with <code>.render(:unicode)</code>.",
             "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
             "feedback": [
@@ -41894,7 +41894,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "デモで<code>TTY::Table</code>が<code>header:</code>と<code>rows:</code>でどう作られているか見てみて。それをUnicodeスタイルで<code>render</code>して、<code>puts</code>で表示するんだよ。"
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code>をつくって、<code>.render(:unicode)</code>を<code>puts</code>してね。",
             "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
             "feedback": [
@@ -41972,7 +41972,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regardez comment la démo construit une <code>TTY::Table</code> avec <code>header:</code> et <code>rows:</code>. Ensuite, dessinez-la avec <code>render</code> dans le style Unicode et affichez le résultat avec <code>puts</code>."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code> – puis affichez-le avec <code>puts</code> et <code>.render(:unicode)</code>.",
             "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
             "feedback": [
@@ -42050,7 +42050,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Guarda come la demo costruisce una <code>TTY::Table</code> con <code>header:</code> e <code>rows:</code>. Poi fai il <code>render</code> nello stile Unicode e stampa il risultato con <code>puts</code>."
             ],
-            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/#(?!\\{).*/, \"\").include?(\"Table\")",
+            "check": "[output, result.to_s].join.then { |t| t.include?(\"┌\") && t.match?(/Item\\s*│\\s*Qty/) && t.match?(/Bacon\\s*│\\s*3/) && t.match?(/Pretzel\\s*│\\s*2/) } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Table\")",
             "hint": "<code>TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])</code>, poi stampala con <code>puts</code> usando <code>.render(:unicode)</code>.",
             "solution": "list = TTY::Table.new(header: [\"Item\", \"Qty\"], rows: [[\"Bacon\", 3], [\"Pretzel\", 2]])\nputs list.render(:unicode)",
             "feedback": [
@@ -42130,7 +42130,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Alles passiert in <code>draw</code>: eine Zeile, die mit <code>line</code> von der alten zur neuen Mausposition zeichnet – aber nur, wenn <code>mousePressed</code> wahr ist."
             ],
-            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
+            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) } && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) }",
             "hint": "In <code>draw</code>: <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
             "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  line pmouseX, pmouseY, mouseX, mouseY if mousePressed\nend",
             "feedback": [
@@ -42153,6 +42153,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
                 "say": "Bei gedrückter Maustaste erscheint im Fenster noch keine Linie. In <code>draw</code> braucht es zwei Dinge: die Frage, ob <code>mousePressed</code> wahr ist, und den Befehl <code>line</code> mit der alten und der neuen Mausposition."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) } && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| s[:op] == \"line\" && s[:args].map(&:round) == [120, 90, 200, 100] }",
+                "say": "Die Linie stimmt, aber <code>background</code> steht in <code>draw</code>: Es malt das Fenster für jedes Bild neu weiss, und nur das letzte kleine Stück bleibt sichtbar. In <code>setup</code> leert es das Fenster ein einziges Mal, und das Bild kann wachsen."
               }
             ]
           }
@@ -42212,7 +42216,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "It all happens in <code>draw</code>: one line that draws with <code>line</code> from the old to the new mouse position – but only while <code>mousePressed</code> is true."
             ],
-            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
+            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) } && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) }",
             "hint": "In <code>draw</code>: <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
             "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
             "feedback": [
@@ -42235,6 +42239,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
                 "say": "With the mouse button held down, no line appears in the window yet. <code>draw</code> needs two things: the question whether <code>mousePressed</code> is true, and the command <code>line</code> with the old and the new mouse position."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) } && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| s[:op] == \"line\" && s[:args].map(&:round) == [120, 90, 200, 100] }",
+                "say": "The line is right, but <code>background</code> stands in <code>draw</code>: it paints the window white again for every frame, and only the newest little piece stays visible. In <code>setup</code> it clears the window once, and the picture can grow."
               }
             ]
           }
@@ -42294,7 +42302,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "全部<code>draw</code>の中でやるよ。<code>line</code>で前のマウスの位置から今の位置まで線を引く1行だけ。ただし<code>mousePressed</code>が真のときだけね。"
             ],
-            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
+            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) } && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) }",
             "hint": "<code>draw</code>の中で：<code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
             "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
             "feedback": [
@@ -42317,6 +42325,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
                 "say": "マウスのボタンを押していても、ウィンドウにまだ線が出ないよ。<code>draw</code>に必要なものは2つ。<code>mousePressed</code>が真かどうかを確かめることと、前と今のマウスの場所を渡した<code>line</code>だよ。"
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) } && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| s[:op] == \"line\" && s[:args].map(&:round) == [120, 90, 200, 100] }",
+                "say": "線は合っているけれど、<code>background</code>が<code>draw</code>の中にあるよ。フレームごとにウィンドウを白く塗りなおすから、最後の短い線しか残らないんだ。<code>setup</code>に置けば消すのは最初の1回だけで、絵が育っていくよ。"
               }
             ]
           }
@@ -42376,7 +42388,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tout se passe dans <code>draw</code> : une seule ligne qui trace avec <code>line</code> de l'ancienne à la nouvelle position de la souris – mais seulement tant que <code>mousePressed</code> est vrai."
             ],
-            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
+            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) } && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) }",
             "hint": "Dans <code>draw</code> : <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
             "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
             "feedback": [
@@ -42399,6 +42411,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
                 "say": "Quand le bouton de la souris est enfoncé, aucune ligne n'apparaît encore dans la fenêtre. Il faut deux choses dans <code>draw</code> : la question de savoir si <code>mousePressed</code> est vrai, et la commande <code>line</code> avec l'ancienne et la nouvelle position de la souris."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) } && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| s[:op] == \"line\" && s[:args].map(&:round) == [120, 90, 200, 100] }",
+                "say": "La ligne est juste, mais <code>background</code> se trouve dans <code>draw</code> : il repeint la fenêtre en blanc à chaque image, et seul le dernier petit morceau reste visible. Dans <code>setup</code>, il vide la fenêtre une seule fois, et le dessin peut grandir."
               }
             ]
           }
@@ -42458,7 +42474,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Succede tutto in <code>draw</code>: una riga che con <code>line</code> disegna dalla vecchia alla nuova posizione del mouse, ma solo finché <code>mousePressed</code> è vero."
             ],
-            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
+            "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) } && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) }",
             "hint": "In <code>draw</code>: <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
             "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
             "feedback": [
@@ -42481,6 +42497,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
                 "say": "Con il pulsante del mouse premuto, nella finestra non compare ancora nessuna linea. In <code>draw</code> servono due cose: la domanda se <code>mousePressed</code> è vero, e il comando <code>line</code> con la vecchia e la nuova posizione del mouse."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| %w[background clear].include?(s[:op]) } && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).any? { |s| s[:op] == \"line\" && s[:args].map(&:round) == [120, 90, 200, 100] }",
+                "say": "La linea è giusta, ma <code>background</code> sta in <code>draw</code>: ridipinge la finestra di bianco a ogni fotogramma, e resta visibile solo l'ultimo pezzetto. In <code>setup</code> svuota la finestra una volta sola, e il disegno può crescere."
               }
             ]
           }
@@ -42542,7 +42562,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Schritte: Zuerst legst du Fakers Zufall fest, wie in der Demo gezeigt. Dann baust du mit <code>5.times.map</code> fünf Hashes, jeder mit einem Namen und einer E-Mail von Faker."
             ],
-            "check": "list = local_variables.include?(:kunden) ? kunden : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+            "check": "list = local_variables.include?(:kunden) ? kunden : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, dann <code>kunden = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
             "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\nkunden = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
             "feedback": [
@@ -42624,7 +42644,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two steps: first pin Faker's randomness, as the demo shows. Then build five hashes with <code>5.times.map</code>, each with a name and an email from Faker."
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, then <code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
             "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
             "feedback": [
@@ -42706,7 +42726,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "2ステップだよ。まずデモみたいにFakerの乱数を固定して、次に<code>5.times.map</code>でハッシュを5つ作ってね。それぞれにFakerの名前とメールアドレスを入れるんだ。"
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>のあと、<code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
             "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
             "feedback": [
@@ -42788,7 +42808,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux étapes : d'abord, figez le hasard de Faker, comme le montre la démo. Ensuite, construisez cinq hashes avec <code>5.times.map</code>, chacun avec un nom et un e-mail fournis par Faker."
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, puis <code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
             "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
             "feedback": [
@@ -42870,7 +42890,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due passaggi: prima fissa la casualità di Faker, come mostra la demo. Poi costruisci cinque hash con <code>5.times.map</code>, ognuno con un nome e un'email presi da Faker."
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, poi <code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
             "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
             "feedback": [
@@ -46676,7 +46696,7 @@ window.LESSONS_JSON = JSON.stringify({
         "cells": [
           {
             "t": "h",
-            "html": "<h2>Spinel: Ruby wird kompiliert</h2><p>Jede Zelle bisher lief auf <strong>CRuby</strong>, dem Ruby, das Matz 1993 begonnen hat. CRuby ist ein <em>Interpreter</em>: Er liest dein Programm, übersetzt es in Befehle für seine virtuelle Maschine und führt sie einen nach dem anderen aus. Weil er beim Ausführen immer da ist, darf sich ein Programm unterwegs selbst ändern – mit <code>eval</code>, <code>define_method</code> oder <code>method_missing</code>.</p><p>Seit 2024 schreibt Matz an etwas ganz anderem: <a href='https://github.com/matz/spinel'>Spinel</a>, einem <strong>Ahead-of-time-Compiler</strong> (die erste Version erschien im September 2026). Spinel liest das <em>ganze</em> Programm, bevor es läuft, findet für jeden Wert heraus, welchen Typ er hat, und schreibt daraus <strong>C</strong>. Ein C-Compiler macht daraus Maschinencode: ein Programm, in dem kein Ruby mehr steckt und das oft viel schneller läuft.</p><p>In dieser Lektion passiert das alles in deinem Browser, als WebAssembly:</p><ol><li><strong>spinel</strong> übersetzt Ruby in C,</li><li><strong>clang</strong>, ein C-Compiler, übersetzt das C in WebAssembly,</li><li>das fertige Programm läuft.</li></ol><p>Spinel und clang sind zusammen rund 31 MB groß und werden geladen, sobald du die Lektion öffnest. Darum laufen die Zellen hier nicht schon beim Tippen: Ein Compilerlauf dauert ein paar Sekunden. Drück ▶.</p>"
+            "html": "<h2>Spinel: Ruby wird kompiliert</h2><p>Jede Zelle bisher lief auf <strong>CRuby</strong>, dem Ruby, das Matz 1993 begonnen hat. CRuby ist ein <em>Interpreter</em>: Er liest dein Programm, übersetzt es in Befehle für seine virtuelle Maschine und führt sie einen nach dem anderen aus. Weil er beim Ausführen immer da ist, darf sich ein Programm unterwegs selbst ändern – mit <code>eval</code>, <code>define_method</code> oder <code>method_missing</code>.</p><p>Seit 2024 schreibt Matz an etwas ganz anderem: <a href='https://github.com/matz/spinel'>Spinel</a>, einem <strong>Ahead-of-time-Compiler</strong> (die erste Version erschien im September 2026). Spinel liest das <em>ganze</em> Programm, bevor es läuft, findet für jeden Wert heraus, welchen Typ er hat, und schreibt daraus <strong>C</strong>. Ein C-Compiler macht daraus Maschinencode: ein Programm, in dem kein Ruby mehr steckt und das oft viel schneller läuft.</p><p>In dieser Lektion passiert das alles in deinem Browser, als WebAssembly:</p><ol><li><strong>spinel</strong> übersetzt Ruby in C,</li><li><strong>clang</strong>, ein C-Compiler, übersetzt das C in WebAssembly,</li><li>das fertige Programm läuft.</li></ol><p>Spinel und clang sind zusammen rund 31 MB gross und werden geladen, sobald du die Lektion öffnest. Darum laufen die Zellen hier nicht schon beim Tippen: Ein Compilerlauf dauert ein paar Sekunden. Drück ▶.</p>"
           },
           {
             "t": "c",
@@ -46692,7 +46712,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Spinel hat herausgefunden, dass <code>@name</code> immer ein String und <code>@alter</code> immer ein Integer ist. Im C ist eine Katze darum ein <code>struct sp_Katze_s</code> mit genau diesen zwei Feldern. Das heißt <strong>Typinferenz</strong>: Du schreibst keine Typen hin, Spinel liest sie aus dem ganzen Programm ab.</p><p>Was man erst beim Ausführen wissen kann, lehnt Spinel ab: <code>eval</code> mit einem String (darin könnte ja alles stehen), <code>define_method</code> mit einem ausgerechneten Namen, <code>ObjectSpace</code>, <code>binding</code> als Objekt. Das sagt Spinel beim Übersetzen, mit der Zeile:</p>"
+            "html": "<p>Spinel hat herausgefunden, dass <code>@name</code> immer ein String und <code>@alter</code> immer ein Integer ist. Im C ist eine Katze darum ein <code>struct sp_Katze_s</code> mit genau diesen zwei Feldern. Das heisst <strong>Typinferenz</strong>: Du schreibst keine Typen hin, Spinel liest sie aus dem ganzen Programm ab.</p><p>Was man erst beim Ausführen wissen kann, lehnt Spinel ab: <code>eval</code> mit einem String (darin könnte ja alles stehen), <code>define_method</code> mit einem ausgerechneten Namen, <code>ObjectSpace</code>, <code>binding</code> als Objekt. Das sagt Spinel beim Übersetzen, mit der Zeile:</p>"
           },
           {
             "t": "c",
@@ -46700,7 +46720,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>CRuby rechnet <code>42</code> aus, Spinel weigert sich. Eine Besonderheit kommt von WebAssembly: Hier ist ein <code>Integer</code> nur 32 Bit groß, also höchstens 2 147 483 647. Darüber wirft Spinel einen <code>RangeError</code>, wo CRuby einfach zu einer großen Zahl wechselt; auf deinem Computer rechnet Spinel mit 64 Bit. Threads und Fibers gibt es in WebAssembly auch nicht.</p><p>Ein Ruby, das solchen Code trotzdem ausführt, auf Spinels eigener Laufzeit – Fluxpinel, ein Interpreter von HASUMI Hitoshi –, zeigt die nächste Lektion: Lektion {{nr:fluxpinel}}.</p><p>Und IRB? Aus Lektion {{nr:irb}} kennst du IRB: Es nimmt eine Zeile, führt sie aus, zeigt <code>=&gt;</code> und wartet auf die nächste. Das geht, weil CRuby beim Ausführen da ist. Ein kompiliertes Programm hat kein <code>eval</code> – ein IRB für Spinel gibt es also eigentlich nicht. Das IRB unten schummelt ehrlich: Jede Zeile wird <strong>zusammen mit allen vorigen</strong> zu einem neuen Programm übersetzt und von vorn ausgeführt, und gezeigt wird nur, was die neue Zeile ausgibt. Darum dauert jede Zeile ein paar Sekunden. Probier <code>x = 6 * 7</code>, dann <code>def doppelt(n) = n * 2</code>, dann <code>doppelt(x)</code>.</p>"
+            "html": "<p>CRuby rechnet <code>42</code> aus, Spinel weigert sich. Eine Besonderheit kommt von WebAssembly: Hier ist ein <code>Integer</code> nur 32 Bit gross, also höchstens 2 147 483 647. Darüber wirft Spinel einen <code>RangeError</code>, wo CRuby einfach zu einer grossen Zahl wechselt; auf deinem Computer rechnet Spinel mit 64 Bit. Threads und Fibers gibt es in WebAssembly auch nicht.</p><p>Ein Ruby, das solchen Code trotzdem ausführt, auf Spinels eigener Laufzeit – Fluxpinel, ein Interpreter von HASUMI Hitoshi –, zeigt die nächste Lektion: Lektion {{nr:fluxpinel}}.</p><p>Und IRB? Aus Lektion {{nr:irb}} kennst du IRB: Es nimmt eine Zeile, führt sie aus, zeigt <code>=&gt;</code> und wartet auf die nächste. Das geht, weil CRuby beim Ausführen da ist. Ein kompiliertes Programm hat kein <code>eval</code> – ein IRB für Spinel gibt es also eigentlich nicht. Das IRB unten schummelt ehrlich: Jede Zeile wird <strong>zusammen mit allen vorigen</strong> zu einem neuen Programm übersetzt und von vorn ausgeführt, und gezeigt wird nur, was die neue Zeile ausgibt. Darum dauert jede Zeile ein paar Sekunden. Probier <code>x = 6 * 7</code>, dann <code>def doppelt(n) = n * 2</code>, dann <code>doppelt(x)</code>.</p>"
           },
           {
             "t": "c",
@@ -46720,7 +46740,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<div class='offweb' data-title='Auf deinem Computer'><p>Spinel ist ein C-Programm: <code>git clone https://github.com/matz/spinel</code>, darin <code>make deps</code> und <code>make</code>. Danach übersetzt <code>./spinel app.rb</code> eine Datei in ein Programm <code>./app</code>, das ohne Ruby läuft. Für größere Projekte gibt es <code>spin</code>: <code>spin new meinprojekt</code>, <code>spin run</code> und <code>spin test</code>, das wie hier CRuby als Messlatte nimmt. Das <code>main.wasm</code> von oben läuft mit <a href='https://wasmtime.dev'>wasmtime</a>: <code>wasmtime run -W exceptions=y main.wasm</code>.</p></div><div class='task'><strong>Aufgabe:</strong> Die <em>Collatz-Folge</em>: Ist eine Zahl gerade, halbiere sie, sonst nimm sie mal 3 und zähl 1 dazu – so lange, bis 1 herauskommt. Schreib die Methode <code>collatz(n)</code>, die zählt, wie viele Schritte es bis zur 1 sind, und lass Spinel <code>collatz(27)</code> ausgeben. (Es sind 111 – und unterwegs wird die Zahl bis zu 9232 groß.)</div>"
+            "html": "<div class='offweb' data-title='Auf deinem Computer'><p>Spinel ist ein C-Programm: <code>git clone https://github.com/matz/spinel</code>, darin <code>make deps</code> und <code>make</code>. Danach übersetzt <code>./spinel app.rb</code> eine Datei in ein Programm <code>./app</code>, das ohne Ruby läuft. Für grössere Projekte gibt es <code>spin</code>: <code>spin new meinprojekt</code>, <code>spin run</code> und <code>spin test</code>, das wie hier CRuby als Messlatte nimmt. Das <code>main.wasm</code> von oben läuft mit <a href='https://wasmtime.dev'>wasmtime</a>: <code>wasmtime run -W exceptions=y main.wasm</code>.</p></div><div class='task'><strong>Aufgabe:</strong> Die <em>Collatz-Folge</em>: Ist eine Zahl gerade, halbiere sie, sonst nimm sie mal 3 und zähl 1 dazu – so lange, bis 1 herauskommt. Schreib die Methode <code>collatz(n)</code>, die zählt, wie viele Schritte es bis zur 1 sind, und lass Spinel <code>collatz(27)</code> ausgeben. (Es sind 111 – und unterwegs wird die Zahl bis zu 9232 gross.)</div>"
           },
           {
             "t": "x",
@@ -46728,7 +46748,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwischen <code>schritte = 0</code> und <code>schritte</code> fehlt eine Schleife, die läuft, solange <code>n</code> nicht 1 ist. In jeder Runde wird <code>n</code> nach der Regel aus dem Kommentar neu berechnet und ein Schritt gezählt."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "Eine Schleife: <code>while n != 1</code> … <code>end</code>. Darin <code>n = n.even? ? n / 2 : 3 * n + 1</code> und <code>schritte += 1</code>.",
             "solution": "def collatz(n)\n  schritte = 0\n  while n != 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    schritte += 1\n  end\n  schritte\nend\n\nputs collatz(27)",
             "feedback": [
@@ -46810,7 +46830,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Between <code>steps = 0</code> and <code>steps</code> a loop is missing that runs as long as <code>n</code> is not 1. Each round recomputes <code>n</code> by the rule in the comment and counts one step."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "A loop: <code>while n != 1</code> … <code>end</code>. Inside it <code>n = n.even? ? n / 2 : 3 * n + 1</code> and <code>steps += 1</code>.",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [
@@ -46892,7 +46912,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>steps = 0</code>と<code>steps</code>の間に、<code>n</code>が1でない間まわるループが足りないよ。1周ごとにコメントのルールで<code>n</code>を計算しなおして、ステップを1つ数えるんだ。"
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "ループを使おう。<code>while n != 1</code> … <code>end</code>の中で、<code>n = n.even? ? n / 2 : 3 * n + 1</code>と<code>steps += 1</code>。",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [
@@ -46974,7 +46994,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entre <code>steps = 0</code> et <code>steps</code>, il manque une boucle qui tourne tant que <code>n</code> ne vaut pas 1. Chaque tour recalcule <code>n</code> selon la règle du commentaire et compte une étape."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "Une boucle : <code>while n != 1</code> … <code>end</code>. À l'intérieur, <code>n = n.even? ? n / 2 : 3 * n + 1</code> et <code>steps += 1</code>.",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [
@@ -47056,7 +47076,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tra <code>steps = 0</code> e <code>steps</code> manca un ciclo che giri finché <code>n</code> non è 1. Ogni giro ricalcola <code>n</code> secondo la regola del commento e conta un passo."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "Un ciclo: <code>while n != 1</code> … <code>end</code>. Al suo interno <code>n = n.even? ? n / 2 : 3 * n + 1</code> e <code>steps += 1</code>.",
             "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
             "feedback": [
@@ -47098,7 +47118,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Fluxpinel nennt sich <code>\"spinel\"</code>: Sein README setzt <code>RUBY_ENGINE</code> darauf, damit eine Abfrage <code>RUBY_ENGINE == \"spinel\"</code> im Interpreter und im übersetzten Code gleich ausgeht. Darum gibt CRuby hier etwas anderes aus. Eine Integer-Zahl, die zu groß wird, wird eine große Zahl wie in CRuby – anders als die übersetzten Programme aus Lektion {{nr:spinel}}, die auf dieser Seite bei 32 Bit mit einem <code>RangeError</code> aufhören.</p><p>Jetzt zu den Teilen von Ruby, mit denen sich ein geschlossenes Programm schwertut. Zuerst <code>method_missing</code>: Eine Klasse beantwortet Aufrufe von Methoden, die sie gar nicht definiert. Das übersetzt das Spinel dieser Seite auch, wo seine Analyse den Empfänger kennt (<a href='https://github.com/matz/spinel/blob/ed262c0091b7e8e075fe81fa404194f46df0343f/docs/limitations.md?plain=1#L55' target='_blank'>limitations.md</a>); der Interpreter ruft es einfach auf, wie CRuby:</p>"
+            "html": "<p>Fluxpinel nennt sich <code>\"spinel\"</code>: Sein README setzt <code>RUBY_ENGINE</code> darauf, damit eine Abfrage <code>RUBY_ENGINE == \"spinel\"</code> im Interpreter und im übersetzten Code gleich ausgeht. Darum gibt CRuby hier etwas anderes aus. Eine Integer-Zahl, die zu gross wird, wird eine grosse Zahl wie in CRuby – anders als die übersetzten Programme aus Lektion {{nr:spinel}}, die auf dieser Seite bei 32 Bit mit einem <code>RangeError</code> aufhören.</p><p>Jetzt zu den Teilen von Ruby, mit denen sich ein geschlossenes Programm schwertut. Zuerst <code>method_missing</code>: Eine Klasse beantwortet Aufrufe von Methoden, die sie gar nicht definiert. Das übersetzt das Spinel dieser Seite auch, wo seine Analyse den Empfänger kennt (<a href='https://github.com/matz/spinel/blob/ed262c0091b7e8e075fe81fa404194f46df0343f/docs/limitations.md?plain=1#L55' target='_blank'>limitations.md</a>); der Interpreter ruft es einfach auf, wie CRuby:</p>"
           },
           {
             "t": "c",
@@ -47130,7 +47150,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<h2>Vom Interpreter zum nativen Code</h2><p>Die Idee von Fluxpinel: Ein Projekt <em>beginnt</em> im Interpreter und verschiebt seine heißen Teile Schritt für Schritt in übersetzten Code – ohne seinen Quelltext zu ändern. Das <a href='https://github.com/matz/spinel/blob/ed262c0091b7e8e075fe81fa404194f46df0343f/fluxpinel/README.md' target='_blank'>README</a> beschreibt fünf Schritte; jeder fügt Zeilen zur Einstellungsdatei <code>spin.toml</code> hinzu:</p><ul><li><strong>Schritt 0, keine Einstellungen</strong>: <code>ruby app.rb</code>. Der Interpreter führt alles aus, mit <code>eval</code>, <code>define_method</code> und <code>method_missing</code> – der beweglichste Schritt und der langsamste. (Das ist diese Lektion.)</li><li><strong>Schritt 1, Pakete</strong>: <code>[dependencies]</code> nennt Pakete von <code>spin</code>, Spinels Paketwerkzeug; Interpreter und nativer Code benutzen dasselbe Paket.</li><li><strong>Schritt 2, eine Datei nativer Code</strong>: <code>[fluxpinel]</code> <code>aot = \"lib/aot.rb\"</code>. Spinel übersetzt diese Datei und jede, die sie lädt; der Interpreter führt den Rest aus und ruft die übersetzten Klassen bei ihrem Namen.</li><li><strong>Schritt 3, mehr nativer Code und Typen</strong>: mehr <code>require</code>s in <code>lib/aot.rb</code>, und RBS-Signaturen, damit Spinel mehr Werte ohne Verpackung hält.</li><li><strong>Schritt 4, ein natives Programm</strong>: <code>main = \"App.main\"</code>. Das Programm beginnt im übersetzten Code; der Interpreter bleibt im Binary für das, was erst beim Laufen Ruby ist – ein Plugin, ein Skript eines Benutzers, eine Konsole.</li></ul><p><code>xpin check</code> zeigt, auf welchem Schritt ein Projekt steht und welche Zeilen Spinel noch nicht übersetzen kann; <code>xpin build</code> baut den nativen Teil; <code>xpin run</code> startet die schnellste Fassung, die bereit ist – ist der native Teil veraltet, startet es in der Grundeinstellung sofort im Interpreter und baut im Hintergrund. Mit <code>on_stale</code> in <code>[fluxpinel]</code> wartet es stattdessen auf den Bau, und ein Projekt mit einem Paket, das C enthält, wartet immer: Dem Interpreter allein fehlt dieses C.</p>"
+            "html": "<h2>Vom Interpreter zum nativen Code</h2><p>Die Idee von Fluxpinel: Ein Projekt <em>beginnt</em> im Interpreter und verschiebt seine heissen Teile Schritt für Schritt in übersetzten Code – ohne seinen Quelltext zu ändern. Das <a href='https://github.com/matz/spinel/blob/ed262c0091b7e8e075fe81fa404194f46df0343f/fluxpinel/README.md' target='_blank'>README</a> beschreibt fünf Schritte; jeder fügt Zeilen zur Einstellungsdatei <code>spin.toml</code> hinzu:</p><ul><li><strong>Schritt 0, keine Einstellungen</strong>: <code>ruby app.rb</code>. Der Interpreter führt alles aus, mit <code>eval</code>, <code>define_method</code> und <code>method_missing</code> – der beweglichste Schritt und der langsamste. (Das ist diese Lektion.)</li><li><strong>Schritt 1, Pakete</strong>: <code>[dependencies]</code> nennt Pakete von <code>spin</code>, Spinels Paketwerkzeug; Interpreter und nativer Code benutzen dasselbe Paket.</li><li><strong>Schritt 2, eine Datei nativer Code</strong>: <code>[fluxpinel]</code> <code>aot = \"lib/aot.rb\"</code>. Spinel übersetzt diese Datei und jede, die sie lädt; der Interpreter führt den Rest aus und ruft die übersetzten Klassen bei ihrem Namen.</li><li><strong>Schritt 3, mehr nativer Code und Typen</strong>: mehr <code>require</code>s in <code>lib/aot.rb</code>, und RBS-Signaturen, damit Spinel mehr Werte ohne Verpackung hält.</li><li><strong>Schritt 4, ein natives Programm</strong>: <code>main = \"App.main\"</code>. Das Programm beginnt im übersetzten Code; der Interpreter bleibt im Binary für das, was erst beim Laufen Ruby ist – ein Plugin, ein Skript eines Benutzers, eine Konsole.</li></ul><p><code>xpin check</code> zeigt, auf welchem Schritt ein Projekt steht und welche Zeilen Spinel noch nicht übersetzen kann; <code>xpin build</code> baut den nativen Teil; <code>xpin run</code> startet die schnellste Fassung, die bereit ist – ist der native Teil veraltet, startet es in der Grundeinstellung sofort im Interpreter und baut im Hintergrund. Mit <code>on_stale</code> in <code>[fluxpinel]</code> wartet es stattdessen auf den Bau, und ein Projekt mit einem Paket, das C enthält, wartet immer: Dem Interpreter allein fehlt dieses C.</p>"
           },
           {
             "t": "h",
@@ -47142,7 +47162,7 @@ window.LESSONS_JSON = JSON.stringify({
           },
           {
             "t": "h",
-            "html": "<p>Probier eine eigene Abfrage, zum Beispiel <code>report(\"GET 2xx\") { where_verb(\"GET\").where_status(200..299).size }</code> – <code>where_verb</code> gibt es schon, <code>method_missing</code> hat es beim ersten Aufruf angelegt.</p><p>Ist der Interpreter nicht langsam? Doch: Das README führt „so schnell laufen wie CRuby“ unter dem auf, was Fluxpinel noch nicht kann (mit dem NES-Emulator optcarrot hat es etwa 10 Bilder pro Sekunde gemessen, gegen etwa 55 bei CRuby 4.0.9). Darum kommt es auf die Grenze an. In logq ist jeder <em>Schritt</em> einer Abfrage ein Aufruf in übersetzten Code – <code>where_status(500..599).slower_than(1.0).top(5, by: :duration)</code> macht drei – und die Schleifen über eine Million Zeilen laufen dort; sogar der Range <code>500..599</code> wird als Wert übergeben, und die übersetzte Schleife prüft <code>cond === v</code> selbst. Die Arbeit des Interpreters wächst mit der Zahl der Schritte, nicht der Zeilen. Ein Block pro Zeile, <code>where { |row| row[\"path\"].start_with?(\"/api/\") &amp;&amp; row[\"status\"] &gt;= 400 }</code>, macht das Gegenteil: Eine Million Zeilen springen eine Million Mal in den Interpreter.</p><p><strong>Seine Messung</strong> in Teil 2 (1.000.000 Zeilen, Median von 7 Läufen, jeder auf einen Prozessorkern festgelegt, CRuby 4.0.9; dieselben <code>app.rb</code>, <code>dsl.rb</code> und Abfragen laufen auch unter CRuby, mit einer kleinen CRuby-Fassung von Fluxpinels Funktionen, und geben dasselbe aus):</p><table class='cheat'><thead><tr><th></th><th>CRuby</th><th>CRuby + YJIT</th><th>CRuby + ZJIT</th><th>Spinel + Fluxpinel</th></tr></thead><tbody><tr><td>nur das Log einlesen</td><td>1,56 s</td><td>1,50 s</td><td>1,53 s</td><td>0,56 s</td></tr><tr><td><code>errors.rb</code> (ganzer Lauf)</td><td>2,21 s</td><td>2,02 s</td><td>2,07 s</td><td>0,79 s</td></tr><tr><td><code>per_row_block.rb</code> (ganzer Lauf)</td><td>2,43 s</td><td>2,26 s</td><td>2,35 s</td><td>2,14 s</td></tr></tbody></table><p>Mit Abfragen aus Schritten ist der ganze Lauf etwa 2,8-mal so schnell wie CRubys Interpreter und etwa 2,6-mal so schnell wie CRuby mit YJIT oder ZJIT – mit <code>method_missing</code> und <code>define_method</code> im Einsatz. Mit einem Block pro Zeile unterscheidet er sich kaum von CRuby. Das README der Fassung, die diese Seite benutzt, nennt neuere Zahlen von ihm für <code>errors.rb</code>: etwa 1,0 s, gegen etwa 2,3 s bei CRuby 4.0.9 und etwa 2,2 s mit YJIT oder ZJIT.</p><p><strong>Unser eigener Lauf</strong> derselben Dateien auf dem Server dieses Kurses (<code>tools/bench/fluxpinel_logq.rb</code>, 8. Dezember 2026: Spinel und Fluxpinel bei ed262c0, CRuby 4.0.10, ein Intel Xeon E3-1275 v5, 1.000.000 Zeilen, Median von 7 Läufen auf einem Kern; jede Zeit ist ein ganzer neuer Prozess vom Start bis zum Ende, Start und Aufwärmen der JITs also inbegriffen): <code>errors.rb</code> brauchte 2,90 s auf CRuby, 2,70 s mit YJIT, 2,80 s mit ZJIT und 1,39 s auf Spinel + Fluxpinel – etwa doppelt so schnell wie CRuby, etwa 1,9-mal so schnell wie CRuby mit YJIT. Mit einem Block pro Zeile war Spinel + Fluxpinel das langsamste der vier: 3,47 s, gegen 3,10 s auf CRuby und 2,92 s mit YJIT.</p><p>Das alles sind native Programme auf einem Computer, nicht WebAssembly auf dieser Seite – vergleiche sie nicht mit den Zeiten in den Kästen oben. HASUMIs Fazit: Die Frage ist nicht „dynamisch oder schnell“, sondern wo man die Grenze zieht – die heißen Schleifen in übersetztem Code, und wo die Schritte zusammengesetzt werden, sind <code>method_missing</code> und <code>define_method</code> in Ordnung.</p>"
+            "html": "<p>Probier eine eigene Abfrage, zum Beispiel <code>report(\"GET 2xx\") { where_verb(\"GET\").where_status(200..299).size }</code> – <code>where_verb</code> gibt es schon, <code>method_missing</code> hat es beim ersten Aufruf angelegt.</p><p>Ist der Interpreter nicht langsam? Doch: Das README führt „so schnell laufen wie CRuby“ unter dem auf, was Fluxpinel noch nicht kann (mit dem NES-Emulator optcarrot hat es etwa 10 Bilder pro Sekunde gemessen, gegen etwa 55 bei CRuby 4.0.9). Darum kommt es auf die Grenze an. In logq ist jeder <em>Schritt</em> einer Abfrage ein Aufruf in übersetzten Code – <code>where_status(500..599).slower_than(1.0).top(5, by: :duration)</code> macht drei – und die Schleifen über eine Million Zeilen laufen dort; sogar der Range <code>500..599</code> wird als Wert übergeben, und die übersetzte Schleife prüft <code>cond === v</code> selbst. Die Arbeit des Interpreters wächst mit der Zahl der Schritte, nicht der Zeilen. Ein Block pro Zeile, <code>where { |row| row[\"path\"].start_with?(\"/api/\") &amp;&amp; row[\"status\"] &gt;= 400 }</code>, macht das Gegenteil: Eine Million Zeilen springen eine Million Mal in den Interpreter.</p><p><strong>Seine Messung</strong> in Teil 2 (1.000.000 Zeilen, Median von 7 Läufen, jeder auf einen Prozessorkern festgelegt, CRuby 4.0.9; dieselben <code>app.rb</code>, <code>dsl.rb</code> und Abfragen laufen auch unter CRuby, mit einer kleinen CRuby-Fassung von Fluxpinels Funktionen, und geben dasselbe aus):</p><table class='cheat'><thead><tr><th></th><th>CRuby</th><th>CRuby + YJIT</th><th>CRuby + ZJIT</th><th>Spinel + Fluxpinel</th></tr></thead><tbody><tr><td>nur das Log einlesen</td><td>1,56 s</td><td>1,50 s</td><td>1,53 s</td><td>0,56 s</td></tr><tr><td><code>errors.rb</code> (ganzer Lauf)</td><td>2,21 s</td><td>2,02 s</td><td>2,07 s</td><td>0,79 s</td></tr><tr><td><code>per_row_block.rb</code> (ganzer Lauf)</td><td>2,43 s</td><td>2,26 s</td><td>2,35 s</td><td>2,14 s</td></tr></tbody></table><p>Mit Abfragen aus Schritten ist der ganze Lauf etwa 2,8-mal so schnell wie CRubys Interpreter und etwa 2,6-mal so schnell wie CRuby mit YJIT oder ZJIT – mit <code>method_missing</code> und <code>define_method</code> im Einsatz. Mit einem Block pro Zeile unterscheidet er sich kaum von CRuby. Das README der Fassung, die diese Seite benutzt, nennt neuere Zahlen von ihm für <code>errors.rb</code>: etwa 1,0 s, gegen etwa 2,3 s bei CRuby 4.0.9 und etwa 2,2 s mit YJIT oder ZJIT.</p><p><strong>Unser eigener Lauf</strong> derselben Dateien auf dem Server dieses Kurses (<code>tools/bench/fluxpinel_logq.rb</code>, 8. Dezember 2026: Spinel und Fluxpinel bei ed262c0, CRuby 4.0.10, ein Intel Xeon E3-1275 v5, 1.000.000 Zeilen, Median von 7 Läufen auf einem Kern; jede Zeit ist ein ganzer neuer Prozess vom Start bis zum Ende, Start und Aufwärmen der JITs also inbegriffen): <code>errors.rb</code> brauchte 2,90 s auf CRuby, 2,70 s mit YJIT, 2,80 s mit ZJIT und 1,39 s auf Spinel + Fluxpinel – etwa doppelt so schnell wie CRuby, etwa 1,9-mal so schnell wie CRuby mit YJIT. Mit einem Block pro Zeile war Spinel + Fluxpinel das langsamste der vier: 3,47 s, gegen 3,10 s auf CRuby und 2,92 s mit YJIT.</p><p>Das alles sind native Programme auf einem Computer, nicht WebAssembly auf dieser Seite – vergleiche sie nicht mit den Zeiten in den Kästen oben. HASUMIs Fazit: Die Frage ist nicht „dynamisch oder schnell“, sondern wo man die Grenze zieht – die heissen Schleifen in übersetztem Code, und wo die Schritte zusammengesetzt werden, sind <code>method_missing</code> und <code>define_method</code> in Ordnung.</p>"
           },
           {
             "t": "h",
@@ -56054,7 +56074,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Erst <code>group_by</code> nach dem Projekt – das gibt dir pro Projekt eine Liste von Einträgen. Dann verwandelst du jede Liste mit <code>transform_values</code> in ihre Stundensumme."
             ],
-            "check": "stunden == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\beintraege\\b(?!\\s*=)/)",
+            "check": "stunden == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\beintraege\\b(?!\\s*=)/)",
             "hint": "<code>stunden = eintraege.group_by { |e| e[:projekt] }.transform_values { |liste| liste.sum { |e| e[:stunden] } }</code>",
             "solution": "eintraege = [{ projekt: \"ProjectX\", stunden: 3.5 }, { projekt: \"Intern\", stunden: 2.0 }, { projekt: \"ProjectX\", stunden: 3.0 }]\nstunden = eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }",
             "feedback": [
@@ -56120,7 +56140,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First <code>group_by</code> the project – that gives you a list of entries per project. Then turn each list into its sum of hours with <code>transform_values</code>."
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
             "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
             "feedback": [
@@ -56186,7 +56206,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まずプロジェクトで<code>group_by</code>してみて。プロジェクトごとにエントリのリストができるよ。それから<code>transform_values</code>で、それぞれのリストを時間の合計に変えるんだ。"
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "こう書けるよ：<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
             "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
             "feedback": [
@@ -56252,7 +56272,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Commencez par un <code>group_by</code> sur le projet – vous obtenez une liste de saisies par projet. Puis transformez chaque liste en sa somme d'heures avec <code>transform_values</code>."
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
             "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
             "feedback": [
@@ -56318,7 +56338,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima raggruppa per progetto con <code>group_by</code> – ottieni così una lista di voci per ogni progetto. Poi trasforma ogni lista nella sua somma di ore con <code>transform_values</code>."
             ],
-            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bentries\\b(?!\\s*=)/)",
+            "check": "hours == { \"ProjectX\" => 6.5, \"Intern\" => 2.0 } && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bentries\\b(?!\\s*=)/)",
             "hint": "<code>hours = entries.group_by { |e| e[:project] }.transform_values { |list| list.sum { |e| e[:hours] } }</code>",
             "solution": "entries = [{ project: \"ProjectX\", hours: 3.5 }, { project: \"Intern\", hours: 2.0 }, { project: \"ProjectX\", hours: 3.0 }]\nhours = entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }",
             "feedback": [
@@ -56402,7 +56422,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Nimm das Muster aus der Demo-Zelle als Vorlage. Dann <code>match</code> auf die Zeile anwenden, bei <code>nil</code> sofort <code>nil</code> zurückgeben, und sonst die drei benannten Gruppen in einen Hash packen."
             ],
-            "check": "parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\") == { projekt: \"ProjectX\", von: \"08:30\", bis: \"12:00\" } && parse_zeile(\"Kaffeepause\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+            "check": "parse_zeile(\"2026-09-15 08:30-12:00 ProjectX Meeting\") == { projekt: \"ProjectX\", von: \"08:30\", bis: \"12:00\" } && parse_zeile(\"Kaffeepause\").nil? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"(?<\")",
             "hint": "Muster wie in der Demo. Danach: <code>treffer = zeile.match(muster)</code>, <code>return nil unless treffer</code>, dann <code>{ projekt: treffer[:projekt], von: treffer[:von], bis: treffer[:bis] }</code>.",
             "solution": "def parse_zeile(zeile)\n  muster = /(?<datum>\\d{4}-\\d{2}-\\d{2}) (?<von>\\d{2}:\\d{2})-(?<bis>\\d{2}:\\d{2}) (?<projekt>\\S+)/\n  treffer = zeile.match(muster)\n  return nil unless treffer\n  { projekt: treffer[:projekt], von: treffer[:von], bis: treffer[:bis] }\nend",
             "feedback": [
@@ -56484,7 +56504,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Take the pattern from the demo cell as your template. Then apply <code>match</code> to the line, return <code>nil</code> at once when it is <code>nil</code>, and otherwise pack the three named groups into a hash."
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"(?<\")",
             "hint": "Pattern like in the demo. Then: <code>hit = line.match(pattern)</code>, <code>return nil unless hit</code>, then <code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>.",
             "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
             "feedback": [
@@ -56566,7 +56586,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "デモのセルのパターンをひな形にしてね。行に<code>match</code>をかけて、<code>nil</code>ならすぐ<code>nil</code>を返す。そうでなければ、名前つきグループ3つをハッシュに詰めるんだ。"
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"(?<\")",
             "hint": "パターンはデモと同じでいいよ。そのあとは<code>hit = line.match(pattern)</code>、<code>return nil unless hit</code>、そして<code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>を返そう。",
             "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
             "feedback": [
@@ -56648,7 +56668,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prenez le motif de la cellule de démonstration comme modèle. Appliquez ensuite <code>match</code> à la ligne, renvoyez immédiatement <code>nil</code> si le résultat est <code>nil</code>, et sinon rangez les trois groupes nommés dans un hash."
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"(?<\")",
             "hint": "Un motif comme dans la démo. Ensuite : <code>hit = line.match(pattern)</code>, <code>return nil unless hit</code>, puis <code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>.",
             "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
             "feedback": [
@@ -56730,7 +56750,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prendi come modello lo schema della cella dimostrativa. Poi applica <code>match</code> alla riga, restituisci subito <code>nil</code> quando il risultato è <code>nil</code>, e altrimenti metti i tre gruppi con nome in un hash."
             ],
-            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"(?<\")",
+            "check": "parse_line(\"2026-09-15 08:30-12:00 ProjectX meeting\") == { project: \"ProjectX\", from: \"08:30\", to: \"12:00\" } && parse_line(\"coffee break\").nil? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"(?<\")",
             "hint": "Schema come nella dimostrazione. Poi: <code>hit = line.match(pattern)</code>, <code>return nil unless hit</code>, quindi <code>{ project: hit[:project], from: hit[:from], to: hit[:to] }</code>.",
             "solution": "def parse_line(line)\n  pattern = /(?<date>\\d{4}-\\d{2}-\\d{2}) (?<from>\\d{2}:\\d{2})-(?<to>\\d{2}:\\d{2}) (?<project>\\S+)/\n  hit = line.match(pattern)\n  return nil unless hit\n  { project: hit[:project], from: hit[:from], to: hit[:to] }\nend",
             "feedback": [
@@ -56806,7 +56826,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> vor dem Methodengerüst. Die letzte Zeile der Methode ist ein Hash-Literal mit den fünf Schlüsseln aus der Aufgabe – <code>stunden</code> rechnest du mit <code>als_stunden</code> aus."
             ],
-            "check": "e = add_entry(projekt: \"X\", von: \"08:30\", bis: \"10:00\"); e[:stunden] == 1.5 && e[:projekt] == \"X\" && e[:notiz].nil? && add_entry(projekt: \"Y\", von: \"09:00\", bis: \"17:00\", notiz: \"Doku\")[:notiz] == \"Doku\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"projekt:\")",
+            "check": "e = add_entry(projekt: \"X\", von: \"08:30\", bis: \"10:00\"); e[:stunden] == 1.5 && e[:projekt] == \"X\" && e[:notiz].nil? && add_entry(projekt: \"Y\", von: \"09:00\", bis: \"17:00\", notiz: \"Doku\")[:notiz] == \"Doku\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"projekt:\")",
             "hint": "<code>{ projekt: projekt, von: von, bis: bis, notiz: notiz, stunden: als_stunden(bis) - als_stunden(von) }</code> – als letzte Zeile der Methode.",
             "solution": "def als_stunden(uhrzeit)\n  h, m = uhrzeit.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(projekt:, von:, bis:, notiz: nil)\n  { projekt: projekt, von: von, bis: bis, notiz: notiz, stunden: als_stunden(bis) - als_stunden(von) }\nend",
             "feedback": [
@@ -56876,7 +56896,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> in front of the method skeleton. The method's last line is a hash literal with the five keys from the task – you work out <code>hours</code> with <code>as_hours</code>."
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"project:\")",
             "hint": "<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code> – as the method's last line.",
             "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
             "feedback": [
@@ -56946,7 +56966,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "メソッドの骨組みの<code>#</code>を外してね。メソッドの最後の行は、課題にある5つのキーを持つハッシュのリテラルだよ。<code>hours</code>は<code>as_hours</code>で計算するんだ。"
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"project:\")",
             "hint": "メソッドの最後の行に<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code>と書けばOKだよ。",
             "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
             "feedback": [
@@ -57016,7 +57036,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Supprimez le <code>#</code> devant le squelette de la méthode. La dernière ligne de la méthode est un hash littéral avec les cinq clés de l'exercice – vous calculez <code>hours</code> avec <code>as_hours</code>."
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"project:\")",
             "hint": "<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code> – comme dernière ligne de la méthode.",
             "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
             "feedback": [
@@ -57086,7 +57106,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> davanti allo scheletro del metodo. L'ultima riga del metodo è un letterale hash con le cinque chiavi dell'esercizio – <code>hours</code> lo calcoli con <code>as_hours</code>."
             ],
-            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"project:\")",
+            "check": "e = add_entry(project: \"X\", from: \"08:30\", to: \"10:00\"); e[:hours] == 1.5 && e[:project] == \"X\" && e[:note].nil? && add_entry(project: \"Y\", from: \"09:00\", to: \"17:00\", note: \"docs\")[:note] == \"docs\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"project:\")",
             "hint": "<code>{ project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }</code> – come ultima riga del metodo.",
             "solution": "def as_hours(time)\n  h, m = time.split(\":\").map(&:to_i)\n  h + m / 60.0\nend\n\ndef add_entry(project:, from:, to:, note: nil)\n  { project: project, from: from, to: to, note: note, hours: as_hours(to) - as_hours(from) }\nend",
             "feedback": [
@@ -57538,7 +57558,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Baue aus Datum und Uhrzeit einen String und lass <code>Time.strptime</code> mit dem passenden Format ein Time-Objekt daraus machen – für Anfang und Ende. Die Differenz zweier Zeiten sind Sekunden."
             ],
-            "check": "dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+            "check": "dauer_in_stunden(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && dauer_in_stunden(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Time\")",
             "hint": "<code>anfang = Time.strptime(\"#{datum} #{von}\", \"%Y-%m-%d %H:%M\")</code>, genauso <code>ende</code>. Dann <code>ende += 24 * 3600 if ende &lt; anfang</code> und zum Schluss <code>(ende - anfang) / 3600</code>.",
             "solution": "require \"time\"\n\ndef dauer_in_stunden(datum, von, bis)\n  anfang = Time.strptime(\"#{datum} #{von}\", \"%Y-%m-%d %H:%M\")\n  ende = Time.strptime(\"#{datum} #{bis}\", \"%Y-%m-%d %H:%M\")\n  ende += 24 * 3600 if ende < anfang\n  (ende - anfang) / 3600\nend\n\ndauer_in_stunden(\"2026-09-15\", \"22:00\", \"01:30\")",
             "feedback": [
@@ -57620,7 +57640,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Build a string from the date and the time of day and let <code>Time.strptime</code> with a matching format make a Time object of it – for the beginning and the end. The difference of two times is in seconds."
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>, the same for <code>ends</code>. Then <code>ends += 24 * 3600 if ends &lt; begins</code> and finally <code>(ends - begins) / 3600</code>.",
             "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
             "feedback": [
@@ -57702,7 +57722,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "日付と時刻をつなげた文字列を作って、<code>Time.strptime</code>に合う書式を渡してTimeオブジェクトにしてみて。はじまりと終わりの両方だよ。2つの時刻の差は秒になるからね。"
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>、<code>ends</code>も同じように作ろう。それから<code>ends += 24 * 3600 if ends &lt; begins</code>、最後に<code>(ends - begins) / 3600</code>だよ。",
             "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
             "feedback": [
@@ -57784,7 +57804,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Construisez une chaîne à partir de la date et de l'heure, et laissez <code>Time.strptime</code>, avec un format adapté, en faire un objet Time – pour le début et pour la fin. La différence entre deux instants est exprimée en secondes."
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>, de même pour <code>ends</code>. Puis <code>ends += 24 * 3600 if ends &lt; begins</code> et enfin <code>(ends - begins) / 3600</code>.",
             "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
             "feedback": [
@@ -57866,7 +57886,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Componi una stringa con la data e l'ora e lascia che <code>Time.strptime</code>, con un formato adatto, ne faccia un oggetto Time – per l'inizio e per la fine. La differenza tra due istanti è in secondi."
             ],
-            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/#(?!\\{).*/, \"\").include?(\"Time\")",
+            "check": "duration_in_hours(\"2026-09-15\", \"08:30\", \"12:00\") == 3.5 && duration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\") == 3.5 && duration_in_hours(\"2026-09-15\", \"09:15\", \"10:00\") == 0.75 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"Time\")",
             "hint": "<code>begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")</code>, lo stesso per <code>ends</code>. Poi <code>ends += 24 * 3600 if ends &lt; begins</code> e infine <code>(ends - begins) / 3600</code>.",
             "solution": "require \"time\"\n\ndef duration_in_hours(date, from, to)\n  begins = Time.strptime(\"#{date} #{from}\", \"%Y-%m-%d %H:%M\")\n  ends = Time.strptime(\"#{date} #{to}\", \"%Y-%m-%d %H:%M\")\n  ends += 24 * 3600 if ends < begins\n  (ends - begins) / 3600\nend\n\nduration_in_hours(\"2026-09-15\", \"22:00\", \"01:30\")",
             "feedback": [
@@ -58443,7 +58463,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> vor dem Klassengerüst. Eine Testmethode heisst <code>test_…</code>; mit <code>assert</code> prüfst du, dass ein guter Eintrag gültig ist, mit <code>refute</code>, dass ein schlechter es nicht ist."
             ],
-            "check": "defined?(TestEintrag) && TestEintrag.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
+            "check": "defined?(TestEintrag) && TestEintrag.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/) && !output.match?(/(?<!\\d)0 runs,/)",
             "hint": "Zum Beispiel: <code>def test_gueltig; assert Eintrag.new(\"X\", 2.0).gueltig?; end</code> und <code>def test_negative_stunden; refute Eintrag.new(\"X\", -1).gueltig?; end</code> – dann <code>run_tests</code>.",
             "solution": "class Eintrag\n  attr_reader :projekt, :stunden\n  def initialize(projekt, stunden)\n    @projekt = projekt\n    @stunden = stunden\n  end\n  def gueltig?\n    stunden > 0 && !projekt.to_s.empty?\n  end\nend\n\nclass TestEintrag < Minitest::Test\n  def test_gueltig\n    assert Eintrag.new(\"X\", 2.0).gueltig?\n  end\n\n  def test_negative_stunden\n    refute Eintrag.new(\"X\", -1).gueltig?\n  end\nend\n\nrun_tests",
             "feedback": [
@@ -58501,7 +58521,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> in front of the class skeleton. A test method is called <code>test_…</code>; with <code>assert</code> you check that a good entry is valid, with <code>refute</code> that a bad one is not."
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/) && !output.match?(/(?<!\\d)0 runs,/)",
             "hint": "For example: <code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code> and <code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code> – then <code>run_tests</code>.",
             "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
             "feedback": [
@@ -58559,7 +58579,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "クラスの骨組みの<code>#</code>を外してね。テストメソッドの名前は<code>test_…</code>で始めるよ。良いエントリが有効なことは<code>assert</code>で、悪いエントリが無効なことは<code>refute</code>で確かめるんだ。"
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/) && !output.match?(/(?<!\\d)0 runs,/)",
             "hint": "たとえば<code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code>と<code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code>を書いて、最後に<code>run_tests</code>を呼んでみて。",
             "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
             "feedback": [
@@ -58617,7 +58637,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Supprimez le <code>#</code> devant le squelette de la classe. Une méthode de test s'appelle <code>test_…</code> ; avec <code>assert</code>, vous vérifiez qu'une bonne saisie est valide, avec <code>refute</code> qu'une mauvaise ne l'est pas."
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/) && !output.match?(/(?<!\\d)0 runs,/)",
             "hint": "Par exemple : <code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code> et <code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code> – puis <code>run_tests</code>.",
             "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
             "feedback": [
@@ -58675,7 +58695,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> davanti allo scheletro della classe. Un metodo di test si chiama <code>test_…</code>; con <code>assert</code> verifichi che una voce corretta sia valida, con <code>refute</code> che una sbagliata non lo sia."
             ],
-            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/)",
+            "check": "defined?(TestEntry) && TestEntry.instance_methods.grep(/\\Atest_/).length >= 2 && output.include?(\"0 failures\") && output.include?(\"0 errors\") && output.include?(\"runs,\") && !output.match?(/[1-9]\\d* runs, 0 assertions/) && !output.match?(/(?<!\\d)0 runs,/)",
             "hint": "Per esempio: <code>def test_valid; assert Entry.new(\"X\", 2.0).valid?; end</code> e <code>def test_negative_hours; refute Entry.new(\"X\", -1).valid?; end</code> – poi <code>run_tests</code>.",
             "solution": "class Entry\n  attr_reader :project, :hours\n  def initialize(project, hours)\n    @project = project\n    @hours = hours\n  end\n  def valid?\n    hours > 0 && !project.to_s.empty?\n  end\nend\n\nclass TestEntry < Minitest::Test\n  def test_valid\n    assert Entry.new(\"X\", 2.0).valid?\n  end\n\n  def test_negative_hours\n    refute Entry.new(\"X\", -1).valid?\n  end\nend\n\nrun_tests",
             "feedback": [
@@ -59107,7 +59127,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei auskommentierte Stellen: <code>include Enumerable</code> oben in der Klasse und eine Methode <code>each</code>, die den Block einfach an <code>@eintraege.each</code> weitergibt."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:projekt] } == [\"A\", \"B\"] && ts.sum { |e| e[:stunden] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:projekt] } == [\"A\", \"B\"] && ts.sum { |e| e[:stunden] } == 3.0 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/include[ (]+Enumerable/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def each\")",
             "hint": "<code>include Enumerable</code> in die Klasse, dazu <code>def each(&block); @eintraege.each(&block); end</code>.",
             "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(eintraege)\n    @eintraege = eintraege\n  end\n\n  def each(&block)\n    @eintraege.each(&block)\n  end\nend\n\nts = Timesheet.new([{ projekt: \"A\", stunden: 2.0 }, { projekt: \"B\", stunden: 1.0 }])\nts.sum { |e| e[:stunden] }",
             "feedback": [
@@ -59157,7 +59177,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two commented spots: <code>include Enumerable</code> at the top of the class and an <code>each</code> method that simply passes the block on to <code>@entries.each</code>."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/include[ (]+Enumerable/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def each\")",
             "hint": "<code>include Enumerable</code> into the class, plus <code>def each(&block); @entries.each(&block); end</code>.",
             "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
             "feedback": [
@@ -59207,7 +59227,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "コメントになっている2か所だよ。クラスの上のほうに<code>include Enumerable</code>、それとブロックをそのまま<code>@entries.each</code>に渡すだけの<code>each</code>メソッドだよ。"
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/include[ (]+Enumerable/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def each\")",
             "hint": "クラスの中に<code>include Enumerable</code>を書いて、<code>def each(&block); @entries.each(&block); end</code>も足してみて。",
             "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
             "feedback": [
@@ -59257,7 +59277,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux endroits en commentaire : <code>include Enumerable</code> en haut de la classe et une méthode <code>each</code> qui se contente de transmettre le bloc à <code>@entries.each</code>."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/include[ (]+Enumerable/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def each\")",
             "hint": "<code>include Enumerable</code> dans la classe, plus <code>def each(&block); @entries.each(&block); end</code>.",
             "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
             "feedback": [
@@ -59307,7 +59327,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due punti commentati: <code>include Enumerable</code> in cima alla classe e un metodo <code>each</code> che passa semplicemente il blocco a <code>@entries.each</code>."
             ],
-            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/#(?!\\{).*/, \"\").match?(/include[ (]+Enumerable/) && code.gsub(/#(?!\\{).*/, \"\").include?(\"def each\")",
+            "check": "Timesheet.include?(Enumerable) && ts.map { |e| e[:project] } == [\"A\", \"B\"] && ts.sum { |e| e[:hours] } == 3.0 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/include[ (]+Enumerable/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"def each\")",
             "hint": "<code>include Enumerable</code> nella classe, più <code>def each(&block); @entries.each(&block); end</code>.",
             "solution": "class Timesheet\n  include Enumerable\n\n  def initialize(entries)\n    @entries = entries\n  end\n\n  def each(&block)\n    @entries.each(&block)\n  end\nend\n\nts = Timesheet.new([{ project: \"A\", hours: 2.0 }, { project: \"B\", hours: 1.0 }])\nts.sum { |e| e[:hours] }",
             "feedback": [
@@ -59367,7 +59387,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Gruppiere die Einträge mit <code>group_by</code> nach dem Projekt und geh die Gruppen mit <code>each</code> durch. Für jede rufst du <code>yield</code> mit Projekt und Liste auf."
             ],
-            "check": "gesammelt = []; each_projekt([{ projekt: \"A\", stunden: 1.0 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) { |p, liste| gesammelt << [p, liste.length] }; gesammelt == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
+            "check": "gesammelt = []; each_projekt([{ projekt: \"A\", stunden: 1.0 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) { |p, liste| gesammelt << [p, liste.length] }; gesammelt == [[\"A\", 2], [\"B\", 1]] && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"yield\")",
             "hint": "<code>def each_projekt(eintraege); eintraege.group_by { |e| e[:projekt] }.each { |projekt, liste| yield(projekt, liste) }; end</code>",
             "solution": "def each_projekt(eintraege)\n  eintraege.group_by { |e| e[:projekt] }.each { |projekt, liste| yield(projekt, liste) }\nend",
             "feedback": [
@@ -59429,7 +59449,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Group the entries by project with <code>group_by</code> and walk the groups with <code>each</code>. For each one, call <code>yield</code> with the project and its list."
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"yield\")",
             "hint": "<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
             "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
             "feedback": [
@@ -59491,7 +59511,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "エントリを<code>group_by</code>でプロジェクトごとにまとめて、そのグループを<code>each</code>でたどってね。グループごとに、プロジェクトとリストを渡して<code>yield</code>を呼ぶんだ。"
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"yield\")",
             "hint": "たとえばこう書けるよ：<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
             "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
             "feedback": [
@@ -59553,7 +59573,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regroupez les saisies par projet avec <code>group_by</code> et parcourez les groupes avec <code>each</code>. Pour chacun, appelez <code>yield</code> avec le projet et sa liste."
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"yield\")",
             "hint": "<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
             "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
             "feedback": [
@@ -59615,7 +59635,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Raggruppa le voci per progetto con <code>group_by</code> e percorri i gruppi con <code>each</code>. Per ciascuno chiama <code>yield</code> con il progetto e la sua lista."
             ],
-            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/#(?!\\{).*/, \"\").include?(\"yield\")",
+            "check": "collected = []; each_project([{ project: \"A\", hours: 1.0 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) { |p, list| collected << [p, list.length] }; collected == [[\"A\", 2], [\"B\", 1]] && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"yield\")",
             "hint": "<code>def each_project(entries); entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }; end</code>",
             "solution": "def each_project(entries)\n  entries.group_by { |e| e[:project] }.each { |project, list| yield(project, list) }\nend",
             "feedback": [
@@ -60700,7 +60720,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Ein <code>case befehl</code> mit vier Zweigen: drei <code>in</code>-Muster für Arrays – die Variablen darin fängst du gleich im Muster ein – und ein <code>else</code> für alles andere."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Eintrag: X (2.5h)\" && dispatch([\"report\"]) == \"Bericht\" && dispatch([\"export\", \"csv\"]) == \"Export als csv\" && dispatch([\"tanzen\"]) == \"Unbekanntes Kommando\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Eintrag: X (2.5h)\" && dispatch([\"report\"]) == \"Bericht\" && dispatch([\"export\", \"csv\"]) == \"Export als csv\" && dispatch([\"tanzen\"]) == \"Unbekanntes Kommando\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Vier Zweige: <code>in [\"add\", projekt, stunden]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
             "solution": "def dispatch(befehl)\n  case befehl\n  in [\"add\", projekt, stunden]\n    \"Eintrag: #{projekt} (#{stunden}h)\"\n  in [\"report\"]\n    \"Bericht\"\n  in [\"export\", format]\n    \"Export als #{format}\"\n  else\n    \"Unbekanntes Kommando\"\n  end\nend",
             "feedback": [
@@ -60791,7 +60811,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A <code>case command</code> with four branches: three <code>in</code> patterns for arrays – you capture the variables right inside the pattern – and an <code>else</code> for everything else."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Four branches: <code>in [\"add\", project, hours]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
             "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
             "feedback": [
@@ -60882,7 +60902,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>case command</code>に4つの分岐だよ。配列の<code>in</code>パターンが3つで、変数はパターンの中でそのまま受け取れるよ。あとは<code>else</code>でそれ以外を受けるんだ。"
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "分岐は4つだよ：<code>in [\"add\", project, hours]</code>、<code>in [\"report\"]</code>、<code>in [\"export\", format]</code>、そして<code>else</code>。",
             "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
             "feedback": [
@@ -60973,7 +60993,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un <code>case command</code> avec quatre branches : trois motifs <code>in</code> pour des arrays – vous capturez les variables directement dans le motif – et un <code>else</code> pour tout le reste."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Quatre branches : <code>in [\"add\", project, hours]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
             "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
             "feedback": [
@@ -61064,7 +61084,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un <code>case command</code> con quattro rami: tre schemi <code>in</code> per gli array – le variabili le catturi direttamente nello schema – e un <code>else</code> per tutto il resto."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Quattro rami: <code>in [\"add\", project, hours]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
             "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
             "feedback": [
@@ -61132,7 +61152,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> in <code>Modell</code> und <code>Buchung</code>. Im <code>define_method</code>-Block prüfst du mit <code>all?</code> jedes Feld – seinen Wert holst du mit <code>send</code>."
             ],
-            "check": "b = Buchung.new; b.projekt = \"X\"; b2 = Buchung.new; b2.projekt = \"\"; b3 = Buchung.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+            "check": "b = Buchung.new; b.projekt = \"X\"; b2 = Buchung.new; b2.projekt = \"\"; b3 = Buchung.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"define_method\") && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>felder.all? { |f| wert = send(f); !wert.nil? && wert != \"\" }</code> – im define_method-Block. Danach in <code>Buchung</code> die Zeile <code>validates_presence_of :projekt</code> aktivieren.",
             "solution": "class Modell\n  def self.validates_presence_of(*felder)\n    define_method(:valid?) do\n      felder.all? { |f| wert = send(f); !wert.nil? && wert != \"\" }\n    end\n  end\nend\n\nclass Buchung < Modell\n  attr_accessor :projekt, :stunden\n  validates_presence_of :projekt\nend",
             "feedback": [
@@ -61198,7 +61218,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> in <code>BaseModel</code> and <code>Booking</code>. Inside the <code>define_method</code> block, check every field with <code>all?</code> – fetch its value with <code>send</code>."
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"define_method\") && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code> – inside the define_method block. Then activate the line <code>validates_presence_of :project</code> in <code>Booking</code>.",
             "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
             "feedback": [
@@ -61264,7 +61284,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>BaseModel</code>と<code>Booking</code>の<code>#</code>を外してね。<code>define_method</code>のブロックの中では、<code>all?</code>で各フィールドを確かめるよ。値は<code>send</code>で取り出すんだ。"
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"define_method\") && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "define_methodのブロックの中で<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code>を使ってみて。それから<code>Booking</code>の中の<code>validates_presence_of :project</code>の行を有効にしよう（先頭の#を消すだけだよ）。",
             "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
             "feedback": [
@@ -61330,7 +61350,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Supprimez les <code>#</code> dans <code>BaseModel</code> et <code>Booking</code>. Dans le bloc de <code>define_method</code>, vérifiez chaque champ avec <code>all?</code> – récupérez sa valeur avec <code>send</code>."
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"define_method\") && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code> – dans le bloc de define_method. Activez ensuite la ligne <code>validates_presence_of :project</code> dans <code>Booking</code>.",
             "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
             "feedback": [
@@ -61396,7 +61416,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> in <code>BaseModel</code> e in <code>Booking</code>. Dentro il blocco di <code>define_method</code> verifica ogni campo con <code>all?</code> – il suo valore lo ottieni con <code>send</code>."
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"define_method\") && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code> – dentro il blocco di define_method. Poi attiva la riga <code>validates_presence_of :project</code> in <code>Booking</code>.",
             "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
             "feedback": [
@@ -61860,7 +61880,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Drei Teile: die beiden DSL-Methoden in <code>Konfiguration</code> schreiben nur in <code>@projekte</code> und <code>@raster</code>; <code>Timelog.configure</code> legt eine neue Konfiguration an und führt den Block mit <code>instance_eval</code> darauf aus; <code>Timelog.config</code> gibt sie zurück."
             ],
-            "check": "Timelog.configure { projekt \"A\", satz: 100\n runde_auf 30 }; Timelog.config.projekte[\"A\"] == 100 && Timelog.config.raster == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+            "check": "Timelog.configure { projekt \"A\", satz: 100\n runde_auf 30 }; Timelog.config.projekte[\"A\"] == 100 && Timelog.config.raster == 30 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Konfiguration.new; @config.instance_eval(&block); @config; end</code> und <code>def self.config; @config; end</code>. Die DSL-Methoden schreiben einfach in <code>@projekte</code> bzw. <code>@raster</code>.",
             "solution": "module Timelog\n  class Konfiguration\n    attr_reader :projekte, :raster\n\n    def initialize\n      @projekte = {}\n      @raster = 60\n    end\n\n    def projekt(name, satz:)\n      @projekte[name] = satz\n    end\n\n    def runde_auf(minuten)\n      @raster = minuten\n    end\n  end\n\n  def self.configure(&block)\n    @config = Konfiguration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
             "feedback": [
@@ -61906,7 +61926,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Three parts: the two DSL methods in <code>Configuration</code> just write into <code>@projects</code> and <code>@grid</code>; <code>Timelog.configure</code> creates a new configuration and runs the block on it with <code>instance_eval</code>; <code>Timelog.config</code> returns it."
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code> and <code>def self.config; @config; end</code>. The DSL methods simply write into <code>@projects</code> / <code>@grid</code>.",
             "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
             "feedback": [
@@ -61952,7 +61972,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "3つのパーツだよ。<code>Configuration</code>の2つのDSLメソッドは<code>@projects</code>と<code>@grid</code>に書き込むだけ。<code>Timelog.configure</code>は新しい設定を作って、<code>instance_eval</code>でその上でブロックを実行する。<code>Timelog.config</code>はそれを返すんだ。"
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code>と<code>def self.config; @config; end</code>だよ。DSLのメソッドは、<code>@projects</code>や<code>@grid</code>に書き込むだけでいいんだ。",
             "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
             "feedback": [
@@ -61998,7 +62018,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trois parties : les deux méthodes du DSL dans <code>Configuration</code> écrivent simplement dans <code>@projects</code> et <code>@grid</code> ; <code>Timelog.configure</code> crée une nouvelle configuration et y exécute le bloc avec <code>instance_eval</code> ; <code>Timelog.config</code> la renvoie."
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code> et <code>def self.config; @config; end</code>. Les méthodes du DSL se contentent d'écrire dans <code>@projects</code> / <code>@grid</code>.",
             "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
             "feedback": [
@@ -62044,7 +62064,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tre parti: i due metodi DSL in <code>Configuration</code> scrivono semplicemente in <code>@projects</code> e <code>@grid</code>; <code>Timelog.configure</code> crea una nuova configurazione ed esegue su di essa il blocco con <code>instance_eval</code>; <code>Timelog.config</code> la restituisce."
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code> e <code>def self.config; @config; end</code>. I metodi DSL scrivono semplicemente in <code>@projects</code> / <code>@grid</code>.",
             "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
             "feedback": [
@@ -62760,7 +62780,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>schneller_bericht</code> braucht nur einen Durchlauf: <code>group_by</code> nach dem Projekt und dann <code>transform_values</code> für die Stundensummen – wie in der Collections-Lektion. Vergleich beide danach mit <code>Benchmark</code>."
             ],
-            "check": "schneller_bericht(eintraege) == langsamer_bericht(eintraege) && ->(few) { schneller_bericht(few) == langsamer_bericht(few) }.([{ projekt: \"A\", stunden: 1.5 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "schneller_bericht(eintraege) == langsamer_bericht(eintraege) && ->(few) { schneller_bericht(few) == langsamer_bericht(few) }.([{ projekt: \"A\", stunden: 1.5 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }</code> – ein Durchlauf statt einer pro Projekt.",
             "solution": "eintraege = 500.times.map { |i| { projekt: \"P#{i % 5}\", stunden: 1.0 } }\n\ndef langsamer_bericht(eintraege)\n  eintraege.map { |e| e[:projekt] }.uniq.to_h do |p|\n    [p, eintraege.select { |e| e[:projekt] == p }.sum { |e| e[:stunden] }]\n  end\nend\n\ndef schneller_bericht(eintraege)\n  eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }\nend",
             "feedback": [
@@ -62830,7 +62850,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code> needs a single pass: <code>group_by</code> the project, then <code>transform_values</code> for the sums of hours – as in the collections lesson. Afterwards compare both with <code>Benchmark</code>."
             ],
-            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code> – one pass instead of one per project.",
             "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
             "feedback": [
@@ -62900,7 +62920,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code>は1回たどるだけでいいよ。プロジェクトで<code>group_by</code>して、<code>transform_values</code>で時間の合計にするんだ。コレクションのレッスンと同じだね。そのあと<code>Benchmark</code>で両方を比べてみて。"
             ],
-            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code>を使ってみて。プロジェクトごとに1回ずつじゃなくて、全体を1回たどるだけで済むよ。",
             "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
             "feedback": [
@@ -62970,7 +62990,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code> n'a besoin que d'un seul passage : <code>group_by</code> sur le projet, puis <code>transform_values</code> pour les sommes d'heures – comme dans la leçon sur les collections. Comparez ensuite les deux avec <code>Benchmark</code>."
             ],
-            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code> – un seul passage au lieu d'un par projet.",
             "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
             "feedback": [
@@ -63040,7 +63060,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code> ha bisogno di un solo passaggio: <code>group_by</code> per progetto, poi <code>transform_values</code> per le somme delle ore – come nella lezione sulle collezioni. Dopo confronta i due con <code>Benchmark</code>."
             ],
-            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code> – un solo passaggio invece di uno per progetto.",
             "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
             "feedback": [
@@ -63112,7 +63132,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Leg den Mutex einmal an, in <code>initialize</code>: <code>@schloss = Mutex.new</code>. Ein Mutex, den <code>buchen</code> selbst erzeugt, wäre bei jedem Aufruf ein neues Schloss – niemand müsste je darauf warten."
             ],
-            "check": "->(buch) { 4.times.map { Thread.new { 5.times { buch.buchen(2) } } }.each(&:join); buch.summe == 40 }.(Stundenbuch.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+            "check": "->(buch) { 4.times.map { Thread.new { 5.times { buch.buchen(2) } } }.each(&:join); buch.summe == 40 }.(Stundenbuch.new) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"synchronize\")",
             "hint": "<code>@schloss.synchronize do … end</code> um die drei Zeilen von <code>buchen</code>: lesen, <code>sleep</code>, schreiben – alles am Stück.",
             "solution": "class Stundenbuch\n  attr_reader :summe\n\n  def initialize\n    @summe = 0\n    @schloss = Mutex.new\n  end\n\n  def buchen(stunden)\n    @schloss.synchronize do\n      vorher = @summe\n      sleep 0.01\n      @summe = vorher + stunden\n    end\n  end\nend\n\nbuch = Stundenbuch.new\n4.times.map { Thread.new { 5.times { buch.buchen(2) } } }.each(&:join)\nbuch.summe",
             "feedback": [
@@ -63182,7 +63202,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Make the Mutex once, in <code>initialize</code>: <code>@lock = Mutex.new</code>. A Mutex that <code>book</code> makes itself would be a new lock on every call – nobody would ever have to wait for it."
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"synchronize\")",
             "hint": "<code>@lock.synchronize do … end</code> around the three lines of <code>book</code>: read, <code>sleep</code>, write – all in one piece.",
             "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
             "feedback": [
@@ -63252,7 +63272,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Mutexは<code>initialize</code>で1回だけ作ってね：<code>@lock = Mutex.new</code>。<code>book</code>の中で作ったら、呼ぶたびに新しい鍵になっちゃう。それじゃ誰も待たないよ。"
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"synchronize\")",
             "hint": "<code>book</code>の3行を<code>@lock.synchronize do … end</code>で囲もう。読む、<code>sleep</code>、書く、ぜんぶひとまとまりでね。",
             "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
             "feedback": [
@@ -63322,7 +63342,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Créez le Mutex une seule fois, dans <code>initialize</code> : <code>@lock = Mutex.new</code>. Un Mutex que <code>book</code> créerait lui-même serait un nouveau verrou à chaque appel – personne n'aurait jamais à l'attendre."
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"synchronize\")",
             "hint": "<code>@lock.synchronize do … end</code> autour des trois lignes de <code>book</code> : lire, <code>sleep</code>, écrire – le tout d'un seul tenant.",
             "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
             "feedback": [
@@ -63392,7 +63412,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Crea il Mutex una volta sola, in <code>initialize</code>: <code>@lock = Mutex.new</code>. Un Mutex creato da <code>book</code> stesso sarebbe un lucchetto nuovo a ogni chiamata – nessuno dovrebbe mai aspettarlo."
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.include?(\"synchronize\")",
             "hint": "<code>@lock.synchronize do … end</code> intorno alle tre righe di <code>book</code>: leggere, <code>sleep</code>, scrivere – tutto d'un pezzo.",
             "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
             "feedback": [
@@ -63464,7 +63484,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Schleifen: eine äussere, die weiterläuft, solange irgendein Fiber noch <code>alive?</code> ist, und eine innere, die einmal durch alle Fibers geht. Frag vor jedem <code>resume</code> nach <code>alive?</code> – einen beendeten Fiber darf man nicht fortsetzen."
             ],
-            "check": "->(macher) { abwechselnd(macher.(\"a\", 3), macher.(\"b\", 1), macher.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b fertig\", \"c2\", \"a3\", \"c fertig\", \"a fertig\"] && abwechselnd(macher.(\"x\", 0)) == [\"x fertig\"] && abwechselnd == [] }.(->(name, mal) { Fiber.new { 1.upto(mal) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} fertig\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
+            "check": "->(macher) { abwechselnd(macher.(\"a\", 3), macher.(\"b\", 1), macher.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b fertig\", \"c2\", \"a3\", \"c fertig\", \"a fertig\"] && abwechselnd(macher.(\"x\", 0)) == [\"x fertig\"] && abwechselnd == [] }.(->(name, mal) { Fiber.new { 1.upto(mal) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} fertig\" } }) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, darin <code>fibers.each do |fiber|</code> mit <code>ergebnisse &lt;&lt; fiber.resume if fiber.alive?</code>, dann zweimal <code>end</code> und <code>ergebnisse</code>.",
             "solution": "def abwechselnd(*fibers)\n  ergebnisse = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      ergebnisse << fiber.resume if fiber.alive?\n    end\n  end\n  ergebnisse\nend\n\nspeck = Fiber.new do\n  Fiber.yield \"Speck: brutzeln\"\n  Fiber.yield \"Speck: wenden\"\n  \"Speck: knusprig\"\nend\nkaffee = Fiber.new do\n  Fiber.yield \"Kaffee: mahlen\"\n  \"Kaffee: bereit\"\nend\n\nabwechselnd(speck, kaffee)",
             "feedback": [
@@ -63538,7 +63558,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two loops: an outer one that goes on while any fiber is still <code>alive?</code>, and an inner one that goes once through all the fibers. Before every <code>resume</code> ask <code>alive?</code> – a terminated fiber must not be resumed."
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, inside it <code>fibers.each do |fiber|</code> with <code>results &lt;&lt; fiber.resume if fiber.alive?</code>, then <code>end</code> twice and <code>results</code>.",
             "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
             "feedback": [
@@ -63612,7 +63632,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ループは2つだよ。外側は、どれかのFiberがまだ<code>alive?</code>なあいだ回り続けて、内側はすべてのFiberを1回ずつ回るんだ。<code>resume</code>の前には毎回<code>alive?</code>を確かめてね。終わったFiberは再開しちゃだめだよ。"
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>の中に<code>fibers.each do |fiber|</code>を書いて、<code>results &lt;&lt; fiber.resume if fiber.alive?</code>。それから<code>end</code>を2つと<code>results</code>だよ。",
             "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
             "feedback": [
@@ -63686,7 +63706,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux boucles : une extérieure, qui continue tant qu'une fibre est encore <code>alive?</code>, et une intérieure, qui passe une fois par toutes les fibres. Avant chaque <code>resume</code>, demandez <code>alive?</code> – une fibre terminée ne doit pas être reprise."
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, à l'intérieur <code>fibers.each do |fiber|</code> avec <code>results &lt;&lt; fiber.resume if fiber.alive?</code>, puis deux fois <code>end</code> et <code>results</code>.",
             "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
             "feedback": [
@@ -63760,7 +63780,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due cicli: uno esterno, che continua finché una fiber è ancora <code>alive?</code>, e uno interno, che passa una volta per tutte le fiber. Prima di ogni <code>resume</code> chiedi <code>alive?</code> – una fiber terminata non va ripresa."
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, dentro <code>fibers.each do |fiber|</code> con <code>results &lt;&lt; fiber.resume if fiber.alive?</code>, poi due volte <code>end</code> e <code>results</code>.",
             "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
             "feedback": [
@@ -65491,7 +65511,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Eine Schleife, die <code>n</code> hochzählt, solange der nächstlängere String noch passt: <code>while</code> mit <code>eingebettet?(\"a\" * (n + 1))</code> als Bedingung."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while eingebettet?(\"a\" * (n + 1))</code>. Hier bekommst du 367: der 384-Byte-Slot, minus Kopf des Objekts, Länge und abschliessendes NUL-Byte.",
             "solution": "require \"json\"\nrequire \"objspace\"\n\ndef eingebettet?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef laengster_eingebetteter\n  n = 0\n  n += 1 while eingebettet?(\"a\" * (n + 1))\n  n\nend\n\nlaengster_eingebetteter",
             "feedback": [
@@ -65569,7 +65589,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A loop that counts <code>n</code> up as long as the next longer string still fits: <code>while</code> with <code>embedded?(\"a\" * (n + 1))</code> as its condition."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>. Here you will get 367: the 384-byte slot, minus the object's header, the length and the closing NUL byte.",
             "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
             "feedback": [
@@ -65647,7 +65667,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "次に長い文字列がまだ収まるあいだ、<code>n</code>を増やすループだよ：条件に<code>embedded?(\"a\" * (n + 1))</code>を使った<code>while</code>。"
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>。ここでは367になるよ：384バイトのスロットから、オブジェクトのヘッダーと長さと終わりのNULバイトを引いた分だね。",
             "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
             "feedback": [
@@ -65725,7 +65745,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Une boucle qui augmente <code>n</code> tant que la chaîne suivante, plus longue d'un caractère, tient encore : <code>while</code> avec <code>embedded?(\"a\" * (n + 1))</code> comme condition."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>. Ici, vous obtiendrez 367 : le slot de 384 octets, moins l'en-tête de l'objet, la longueur et l'octet NUL final.",
             "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
             "feedback": [
@@ -65803,7 +65823,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un ciclo che fa crescere <code>n</code> finché la stringa più lunga di uno ci sta ancora: <code>while</code> con <code>embedded?(\"a\" * (n + 1))</code> come condizione."
             ],
-            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/#(?!\\{).*/, \"\").match?(/(?<![\\w.])#{result}(?!\\w)/)",
+            "check": "result == (0..5000).find { |n| !JSON.parse(ObjectSpace.dump(\"a\" * n))[\"embedded\"] } - 1 && result > 100 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/(?<![\\w.])#{result}(?!\\w)/)",
             "hint": "<code>n += 1 while embedded?(\"a\" * (n + 1))</code>. Qui ottieni 367: lo slot da 384 byte, meno l’intestazione dell’oggetto, la lunghezza e il byte NUL finale.",
             "solution": "require \"json\"\nrequire \"objspace\"\n\ndef embedded?(string)\n  JSON.parse(ObjectSpace.dump(string))[\"embedded\"] == true\nend\n\ndef longest_embedded\n  n = 0\n  n += 1 while embedded?(\"a\" * (n + 1))\n  n\nend\n\nlongest_embedded",
             "feedback": [

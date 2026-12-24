@@ -157,6 +157,8 @@ html/
                         ▶ runs first (§6p)
   exercise_feedback.rb  what a failed check says about the attempt: an
                         exercise's "feedback" (§6v)
+  minitest_cells.rb     run_tests: a test class that a second ▶ only reopens
+                        is registered again, without its old tests
   lesson_refs.rb        lesson numbers filled in from the place: "lesson
                         {{nr:id}}" (§3); for the server, the linter and the
                         shell tests - the page has its twin in shell/bridge.js
@@ -248,6 +250,8 @@ test/autorun_test.rb       live runs under CRuby: runnable?, the time limit; ▶
 test/earlier_cells_test.rb which cells above ▶ runs first (§6p)
 test/exercise_feedback_test.rb  an exercise's "feedback": the first entry that
                            holds, the attempt quoted and escaped (§6v)
+test/minitest_cells_test.rb  run_tests in a cell that runs again: its tests run, a
+                           renamed or deleted one does not
 test/ansi_test.rb          ANSI colours to HTML under CRuby
 test/object_graph_test.rb  show_objects under CRuby: walk, SVG, alt text, the gem's copy
 test/turtle_test.rb        turtle graphics under CRuby: path, check helpers, SVG, texts, the gem's copy
@@ -559,7 +563,7 @@ check plays `games`, in `game.rb`, §6),
 `fluxpinel(code)` (Fluxpinel, §6n2; `"fluxpinel": true`, `Course#fluxpinel?`),
 `download_file(data, name)`, `show_pdf(pdf)` (a file
 name, PDF bytes, a Prawn or HexaPDF document), `show_audio(sound, rate:)`
-(WAV bytes, a file name or an Array of samples, §6), `run_tests` (Minitest), `run_specs` (RSpec: after `install_gem "rspec-core"` and `"rspec-expectations"`, runs the `RSpec.describe` groups defined so far, prints RSpec's report and `RSpec.reset`s, so a second ▶ starts fresh; options as for the rspec command, `run_specs "--format", "documentation"`);
+(WAV bytes, a file name or an Array of samples, §6), `run_tests` (Minitest; `minitest_cells.rb` lets a second ▶ run the cell's tests again), `run_specs` (RSpec: after `install_gem "rspec-core"` and `"rspec-expectations"`, runs the `RSpec.describe` groups defined so far, prints RSpec's report and `RSpec.reset`s, so a second ▶ starts fresh; options as for the rspec command, `run_specs "--format", "documentation"`);
 in `pycall.rb`: `show_plot(fig)` (a matplotlib figure, §6d).
 
 ## 3a. The cheat sheet and the documentation
@@ -4296,7 +4300,10 @@ the answer at once (`App#reveal_hint`, `View.hint_html`, lessons.js
     (`App#say_at_cell`, `.cell-said`; not the nudge, which the cell's hint
     panel shows; the next run writes the output anew, and the spoken
     announcement leaves it out, the verdict says it). The main
-    exercises of lessons `hallo` to `bigdecimal` carry `feedback` (2026-12-24).
+    exercises that `check_harness.rb` can run on CRuby carry `feedback`
+    (2026-12-24); the Python lessons, `sequel`, `erb`, `pdf`, the other Rubies'
+    (`picoruby`, `ironruby`, `jruby`, `ruboto`, `truffleruby`, `fluxpinel`)
+    and the Pico part have none yet.
     An exercise without `hints` shows
     nothing by itself - its `hint` is nearly the solution. With every
     hint out, Chunky points at "Lösung zeigen"; a failed check never
