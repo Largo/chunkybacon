@@ -5988,10 +5988,12 @@ MORE_SOLUTIONS = {
   "en" => [%(totals = 100.times.map { |i| print "Roll #\#{i}: "; rand(1..6) + rand(1..6) }\nsevens = totals.count(7))],
   "de" => [%(summen = 100.times.map { |i| print "Wurf #\#{i}: "; rand(1..6) + rand(1..6) }\nsiebener = summen.count(7))]
 },
-# bigdecimal: worked out in cents
+# bigdecimal: worked out in cents, prices with trailing zeroes
 "bigdecimal" => {
-  "en" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal)],
-  "de" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal)]
+  "en" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal),
+           %(require "bigdecimal/util"\ntotal = "4.200".to_d * 3 + "1.150".to_d * 2 + "3.800".to_d\ntotal)],
+  "de" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal),
+           %(require "bigdecimal/util"\ntotal = "4.200".to_d * 3 + "1.150".to_d * 2 + "3.800".to_d\ntotal)]
 },
 # bundler: sort_by and last, Gem::Version objects turned back into strings,
 # a loop with each and an ArgumentError, the requirements passed as an array
