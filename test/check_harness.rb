@@ -1787,7 +1787,11 @@ FEEDBACK_WRONG = {
   "brueche" => { "en" => BRUECHE_FEEDBACK, "de" => BRUECHE_FEEDBACK_DE },
   "zahlensysteme" => { "en" => ZAHLEN_FEEDBACK,
                        "de" => ZAHLEN_FEEDBACK.map { |c, k| [c.gsub("hex_to_rgb", "hex_zu_rgb").gsub("colour", "farbe"), k] } }
-}.freeze
+}
+# from lesson 65 (three) on, a file per group of lessons, each with its
+# samples and FEEDBACK_WRONG["<id>"] = { "en" => [...], "de" => [...] }
+Dir[File.expand_path("feedback_wrong/*.rb", __dir__)].sort.each { |file| require file }
+FEEDBACK_WRONG.freeze
 
 # The TruffleRuby lesson's solutions (the same code in de and en), and wrong
 # ones its check must refuse: a step too many, and the largest start
