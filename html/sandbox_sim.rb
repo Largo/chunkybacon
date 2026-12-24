@@ -233,6 +233,14 @@ class File
       filewatch_orig_open(path, *args, **kw, &block)
     end
 
+    # File.new goes past open, too; File.open calls initialize, not this
+    alias_method :filewatch_orig_new, :new
+
+    def new(path, *args, **kw)
+      FileWatch.note_open(path, kw.fetch(:mode) { args.first || "r" })
+      filewatch_orig_new(path, *args, **kw)
+    end
+
     # binwrite does not go through open (PureJPEG's write: the same bytes
     # on every run of a cell, still a download every time)
     alias_method :filewatch_orig_binwrite, :binwrite

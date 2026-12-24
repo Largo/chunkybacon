@@ -174,7 +174,7 @@ Learn Ruby in your browser — an interactive, notebook-style course in
   file (download, load again, merged key by key) or - in Chrome and Edge over
   https - into a connected folder, where workshop files are real files.
 - **Offline, if you like**: one click keeps the whole course on your device
-  (about 104 MB, or 52 MB with Python left out - a checkbox), and it opens
+  (about 117 MB, or 65 MB with Python left out - a checkbox), and it opens
   and runs without a connection - lessons, cells, the bundled gems, Python.
   Online it always loads the current version, and the copy updates itself.
 - **Python next to Ruby**: the PyCall lessons run real pandas, SymPy, NumPy,
@@ -466,6 +466,7 @@ ruby autorun_test.rb      # live runs: what may run, the time limit
 ruby earlier_cells_test.rb # which cells above a cell run first
 ruby exercise_feedback_test.rb # what a failed check says about an attempt
 ruby minitest_cells_test.rb # run_tests when a cell runs a second time
+ruby chunky_llm_test.rb    # which sentences give Chunky Mini a name
 ruby ansi_test.rb         # terminal colours in a cell's output
 ruby object_graph_test.rb # show_objects: the walk, the SVG, the alt text
 ruby turtle_test.rb       # turtle graphics: the recorded path, the check helpers, the SVG

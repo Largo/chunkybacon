@@ -250,6 +250,7 @@ test/autorun_test.rb       live runs under CRuby: runnable?, the time limit; ▶
 test/earlier_cells_test.rb which cells above ▶ runs first (§6p)
 test/exercise_feedback_test.rb  an exercise's "feedback": the first entry that
                            holds, the attempt quoted and escaped (§6v)
+test/chunky_llm_test.rb      the sentences that give Chunky Mini a name
 test/minitest_cells_test.rb  run_tests in a cell that runs again: its tests run, a
                            renamed or deleted one does not
 test/ansi_test.rb          ANSI colours to HTML under CRuby
@@ -1437,7 +1438,7 @@ in the code each of them changes. Added 2026-12-23 to `strings`, `wenn`,
 ## 6c. Offline mode
 
 The progress dialog's *Offline lernen* keeps the whole course on the device
-(~104 MB stored, up to ~70 MB to download; Pyodide is 52 / 45 of it): the course then opens and runs
+(~117 MB stored, up to ~77 MB to download; Pyodide is 52 / 45 of it): the course then opens and runs
 without a connection. **Off until the learner turns it on** - before that
 no service worker is registered and nothing changes. The choice is
 `chunkyui_offline` (a view setting, not synced).

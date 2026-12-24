@@ -331,6 +331,8 @@ for (const idx of [1, 3, 5]) {
   check(`turtle cell ${idx} draws ${pictures.length} SVG picture(s) at their own size`,
         pictures.length > 0 && pictures.every(p => p.svg && p.width > 160 && p.shown === p.width));
 }
+// cell 5 is a playground: its live run's still picture is there before ▶'s
+await page.waitForFunction(() => { const img = document.querySelector('#cell-out-5 img.cell-image'); return img && atob(img.src.split(',')[1]).includes('animateMotion'); }, null, { timeout: 5000 }).catch(() => {});
 check('the turtle picture is animated', (await page.$eval('#cell-out-5 img.cell-image', img => atob(img.src.split(',')[1]))).includes('animateMotion'));
 check('the square says what Chunky drew', (await page.getAttribute('#cell-out-1 img.cell-image', 'alt')) === 'Chunky hat 4 Striche gezeichnet');
 await page.click('.run-cell[data-idx="1"]');

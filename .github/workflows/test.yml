@@ -90,7 +90,7 @@ jobs:
         timeout-minutes: 10
         run: |
           status=0
-          for name in ansi autorun dev_server earlier_cells exercise_feedback funicular game knobs lesson_slugs \
+          for name in ansi autorun chunky_llm dev_server earlier_cells exercise_feedback funicular game knobs lesson_slugs \
                       microscope_rb minitest_cells object_graph pico_laptop pico_sim ruby2d sandbox_sim sim_thread \
                       spinel_build spinel_rb step_recorder turtle; do
             echo "::group::test/${name}_test.rb"

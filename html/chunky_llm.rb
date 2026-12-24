@@ -213,7 +213,9 @@ module ChunkyLLM
     }
   }.freeze
 
-  NAME_GIVEN = /\b(?:my name is|i am called|i'm called|call me|ich heisse|ich heiße|mein name ist|nenn mich)\s+([[:alpha:]][[:alpha:]-]*)/i
+  # "I'm Kaz" only with a capital and nothing but the name: "I'm hungry",
+  # "I'm Swiss" and "I'm Kaz's friend" give none
+  NAME_GIVEN = /(?:\b(?:my name(?:['’]s| is)|i am called|i['’]m called|call me|ich heisse|ich heiße|mein name ist|nenn mich)\s+|(?-i:\bI(?:['’]m| am)\s+(?=[[:upper:]][[:alpha:]-]*(?:\s*[.,!?]|\s*\z|\s+and\b))(?!(?:German|English|Swiss|French|Italian|Japanese|American|British|Austrian)\b)))([[:alpha:]][[:alpha:]-]*)/i
   NAME_ASKED = /\b(?:what(?:'s| is) my name|who am i|wie heisse ich|wie heiße ich|wer bin ich|wie ist mein name|weisst du,? wie ich heisse)\b/i
 
   def self.reply_language(text, instructions)

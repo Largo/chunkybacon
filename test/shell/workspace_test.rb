@@ -130,7 +130,7 @@ class WorkspaceTest < Minitest::Test
   def test_offline_is_off_until_asked_for
     open_dialog
     assert_includes offline_text, "Offline lernen"
-    assert_includes offline_text, "101 MB Speicherplatz (ohne Python 23 und 49 MB)"
+    assert_includes offline_text, "117 MB Speicherplatz (ohne Python 32 und 65 MB)"
     click(button_labelled("Auf diesem Gerät speichern", dialog))
     assert_equal [["enable"]], offline.calls
   end
