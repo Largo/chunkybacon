@@ -25110,7 +25110,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fair) { fair.({\"Chunky\"=>7, \"Kaz\"=>3, \"Isi\"=>5, \"Bo\"=>8, \"Mo\"=>2, \"Lu\"=>4}, 1) && fair.({\"Chunky\"=>1, \"Kaz\"=>2, \"Isi\"=>3, \"Bo\"=>10}, 6) && fair.({\"Chunky\"=>12, \"Kaz\"=>7, \"Isi\"=>3, \"Bo\"=>9, \"Mo\"=>1, \"Lu\"=>6, \"Fe\"=>4, \"Ru\"=>15}, 1) }.(->(s, d) { ->(t) { t.is_a?(Array) && t.size == 2 && t.all? { |x| x.is_a?(Array) && x.size == s.size / 2 } && (t[0] + t[1]).sort == s.keys.sort && (t[0].sum { |n| s[n] } - t[1].sum { |n| s[n] }).abs == d }.(faire_teams(s)) })",
             "hint": "<code>paare = namen.combination(namen.size / 2).map { |team| [team, namen - team] }</code>, dann <code>paare.min_by { |eins, zwei| (eins.sum { |n| staerken[n] } - zwei.sum { |n| staerken[n] }).abs }</code>.",
-            "solution": "staerken = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n             \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef faire_teams(staerken)\n  namen = staerken.keys\n  paare = namen.combination(namen.size / 2).map { |team| [team, namen - team] }\n  paare.min_by do |eins, zwei|\n    (eins.sum { |n| staerken[n] } - zwei.sum { |n| staerken[n] }).abs\n  end\nend\n\nfaire_teams(staerken)"
+            "solution": "staerken = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n             \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef faire_teams(staerken)\n  namen = staerken.keys\n  paare = namen.combination(namen.size / 2).map { |team| [team, namen - team] }\n  paare.min_by do |eins, zwei|\n    (eins.sum { |n| staerken[n] } - zwei.sum { |n| staerken[n] }).abs\n  end\nend\n\nfaire_teams(staerken)",
+            "feedback": [
+              {
+                "if": "(faire_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).first.is_a?(String) rescue false)",
+                "say": "<code>faire_teams</code> gibt eine einzige Liste mit Namen zurück. Die Aufgabe möchte beide Teams, <code>[team1, team2]</code>: Stell zu jeder Auswahl die Übrigen, <code>[team, namen - team]</code>, bevor du das fairste Paar suchst."
+              },
+              {
+                "if": "(faire_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).then { |t| t[0][0].is_a?(Array) && t[0][0].all?(String) } rescue false)",
+                "say": "<code>faire_teams</code> gibt eine Liste von Paaren zurück. Die Aufgabe möchte ein einziges Paar, das fairste: <code>min_by</code> gibt dir das Paar, dessen Blockwert am kleinsten ist."
+              },
+              {
+                "if": "(faire_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:size).sort == [1, 3] rescue false)",
+                "say": "Bei vier Füchsen haben deine Teams 3 Spieler und 1. Wie viele die Hälfte sind, hängt davon ab, wie viele mitspielen: Wähl <code>namen.size / 2</code> aus, nicht immer 3."
+              },
+              {
+                "if": "(faire_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:sort) == [[\"Isi\", \"Kaz\"], [\"Bo\", \"Chunky\"]] rescue false)",
+                "say": "Bei den Stärken 3, 1, 2 und 10 kommt 1 + 2 gegen 3 + 10 heraus, das unfairste Paar. Hat der Unterschied sein Minuszeichen behalten? Dann gilt -10 als kleiner als -6. <code>abs</code> lässt das Vorzeichen weg, und es zählt nur noch, wie gross der Unterschied ist."
+              }
+            ]
           }
         ]
       },
@@ -25227,7 +25245,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fair) { fair.({\"Chunky\"=>7, \"Kaz\"=>3, \"Isi\"=>5, \"Bo\"=>8, \"Mo\"=>2, \"Lu\"=>4}, 1) && fair.({\"Chunky\"=>1, \"Kaz\"=>2, \"Isi\"=>3, \"Bo\"=>10}, 6) && fair.({\"Chunky\"=>12, \"Kaz\"=>7, \"Isi\"=>3, \"Bo\"=>9, \"Mo\"=>1, \"Lu\"=>6, \"Fe\"=>4, \"Ru\"=>15}, 1) }.(->(s, d) { ->(t) { t.is_a?(Array) && t.size == 2 && t.all? { |x| x.is_a?(Array) && x.size == s.size / 2 } && (t[0] + t[1]).sort == s.keys.sort && (t[0].sum { |n| s[n] } - t[1].sum { |n| s[n] }).abs == d }.(fair_teams(s)) })",
             "hint": "<code>pairs = names.combination(names.size / 2).map { |team| [team, names - team] }</code>, then <code>pairs.min_by { |one, two| (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs }</code>.",
-            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)"
+            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)",
+            "feedback": [
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).first.is_a?(String) rescue false)",
+                "say": "<code>fair_teams</code> returns one list of names. The task wants both teams, <code>[team1, team2]</code>: put each choice together with the rest, <code>[team, names - team]</code>, before you look for the fairest pair."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).then { |t| t[0][0].is_a?(Array) && t[0][0].all?(String) } rescue false)",
+                "say": "<code>fair_teams</code> returns a list of pairs. The task wants one pair, the fairest: <code>min_by</code> gives you the pair whose block value is smallest."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:size).sort == [1, 3] rescue false)",
+                "say": "With four foxes your teams have 3 players and 1. Half of the players depends on how many there are: choose <code>names.size / 2</code> of them, not always 3."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:sort) == [[\"Isi\", \"Kaz\"], [\"Bo\", \"Chunky\"]] rescue false)",
+                "say": "For the strengths 3, 1, 2 and 10 you get the teams 1 + 2 against 3 + 10, the least fair pair. Did the difference keep its minus sign? Then -10 counts as smaller than -6. <code>abs</code> drops the sign, so that only the size of the gap counts."
+              }
+            ]
           }
         ]
       },
@@ -25344,7 +25380,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fair) { fair.({\"Chunky\"=>7, \"Kaz\"=>3, \"Isi\"=>5, \"Bo\"=>8, \"Mo\"=>2, \"Lu\"=>4}, 1) && fair.({\"Chunky\"=>1, \"Kaz\"=>2, \"Isi\"=>3, \"Bo\"=>10}, 6) && fair.({\"Chunky\"=>12, \"Kaz\"=>7, \"Isi\"=>3, \"Bo\"=>9, \"Mo\"=>1, \"Lu\"=>6, \"Fe\"=>4, \"Ru\"=>15}, 1) }.(->(s, d) { ->(t) { t.is_a?(Array) && t.size == 2 && t.all? { |x| x.is_a?(Array) && x.size == s.size / 2 } && (t[0] + t[1]).sort == s.keys.sort && (t[0].sum { |n| s[n] } - t[1].sum { |n| s[n] }).abs == d }.(fair_teams(s)) })",
             "hint": "<code>pairs = names.combination(names.size / 2).map { |team| [team, names - team] }</code>、それから<code>pairs.min_by { |one, two| (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs }</code>だよ。",
-            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)"
+            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)",
+            "feedback": [
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).first.is_a?(String) rescue false)",
+                "say": "<code>fair_teams</code>が名前のリストを1つだけ返しているよ。課題がほしいのは両方のチーム、<code>[team1, team2]</code>なんだ。いちばん公平な組を探す前に、選んだチームと残りを<code>[team, names - team]</code>と組にしておこう。"
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).then { |t| t[0][0].is_a?(Array) && t[0][0].all?(String) } rescue false)",
+                "say": "<code>fair_teams</code>が組のリストを返しているよ。課題がほしいのは1組だけ、いちばん公平な組なんだ。<code>min_by</code>なら、ブロックの値がいちばん小さい組をくれるよ。"
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:size).sort == [1, 3] rescue false)",
+                "say": "キツネが4匹のとき、チームが3匹と1匹になっているよ。半分が何匹かは、全部で何匹いるかで変わるんだ。いつも3匹じゃなくて、<code>names.size / 2</code>匹を選ぼう。"
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:sort) == [[\"Isi\", \"Kaz\"], [\"Bo\", \"Chunky\"]] rescue false)",
+                "say": "強さが3、1、2、10のとき、1 + 2対3 + 10という、いちばん不公平な組になっているよ。差にマイナスがついたままになっていないかな？ それだと-10が-6より小さいことになるんだ。<code>abs</code>で符号をとれば、差の大きさだけで比べられるよ。"
+              }
+            ]
           }
         ]
       },
@@ -25461,7 +25515,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fair) { fair.({\"Chunky\"=>7, \"Kaz\"=>3, \"Isi\"=>5, \"Bo\"=>8, \"Mo\"=>2, \"Lu\"=>4}, 1) && fair.({\"Chunky\"=>1, \"Kaz\"=>2, \"Isi\"=>3, \"Bo\"=>10}, 6) && fair.({\"Chunky\"=>12, \"Kaz\"=>7, \"Isi\"=>3, \"Bo\"=>9, \"Mo\"=>1, \"Lu\"=>6, \"Fe\"=>4, \"Ru\"=>15}, 1) }.(->(s, d) { ->(t) { t.is_a?(Array) && t.size == 2 && t.all? { |x| x.is_a?(Array) && x.size == s.size / 2 } && (t[0] + t[1]).sort == s.keys.sort && (t[0].sum { |n| s[n] } - t[1].sum { |n| s[n] }).abs == d }.(fair_teams(s)) })",
             "hint": "<code>pairs = names.combination(names.size / 2).map { |team| [team, names - team] }</code>, puis <code>pairs.min_by { |one, two| (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs }</code>.",
-            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)"
+            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)",
+            "feedback": [
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).first.is_a?(String) rescue false)",
+                "say": "<code>fair_teams</code> renvoie une seule liste de noms. L’exercice demande les deux équipes, <code>[team1, team2]</code> : associez à chaque choix le reste, <code>[team, names - team]</code>, avant de chercher la paire la plus équitable."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).then { |t| t[0][0].is_a?(Array) && t[0][0].all?(String) } rescue false)",
+                "say": "<code>fair_teams</code> renvoie une liste de paires. L’exercice demande une seule paire, la plus équitable : <code>min_by</code> vous donne la paire dont la valeur du bloc est la plus petite."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:size).sort == [1, 3] rescue false)",
+                "say": "Avec quatre renards, vos équipes comptent 3 joueurs et 1. La moitié dépend du nombre de joueurs : choisissez-en <code>names.size / 2</code>, et non toujours 3."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:sort) == [[\"Isi\", \"Kaz\"], [\"Bo\", \"Chunky\"]] rescue false)",
+                "say": "Pour les forces 3, 1, 2 et 10, vous obtenez 1 + 2 contre 3 + 10, la paire la moins équitable. L’écart a-t-il gardé son signe moins ? Alors -10 passe pour plus petit que -6. <code>abs</code> retire le signe : seule compte alors la taille de l’écart."
+              }
+            ]
           }
         ]
       },
@@ -25578,7 +25650,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(fair) { fair.({\"Chunky\"=>7, \"Kaz\"=>3, \"Isi\"=>5, \"Bo\"=>8, \"Mo\"=>2, \"Lu\"=>4}, 1) && fair.({\"Chunky\"=>1, \"Kaz\"=>2, \"Isi\"=>3, \"Bo\"=>10}, 6) && fair.({\"Chunky\"=>12, \"Kaz\"=>7, \"Isi\"=>3, \"Bo\"=>9, \"Mo\"=>1, \"Lu\"=>6, \"Fe\"=>4, \"Ru\"=>15}, 1) }.(->(s, d) { ->(t) { t.is_a?(Array) && t.size == 2 && t.all? { |x| x.is_a?(Array) && x.size == s.size / 2 } && (t[0] + t[1]).sort == s.keys.sort && (t[0].sum { |n| s[n] } - t[1].sum { |n| s[n] }).abs == d }.(fair_teams(s)) })",
             "hint": "<code>pairs = names.combination(names.size / 2).map { |team| [team, names - team] }</code>, poi <code>pairs.min_by { |one, two| (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs }</code>.",
-            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)"
+            "solution": "strengths = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n              \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef fair_teams(strengths)\n  names = strengths.keys\n  pairs = names.combination(names.size / 2).map { |team| [team, names - team] }\n  pairs.min_by do |one, two|\n    (one.sum { |n| strengths[n] } - two.sum { |n| strengths[n] }).abs\n  end\nend\n\nfair_teams(strengths)",
+            "feedback": [
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).first.is_a?(String) rescue false)",
+                "say": "<code>fair_teams</code> restituisce un solo elenco di nomi. L'esercizio vuole tutte e due le squadre, <code>[team1, team2]</code>: metti accanto a ogni scelta il resto, <code>[team, names - team]</code>, prima di cercare la coppia più equa."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).then { |t| t[0][0].is_a?(Array) && t[0][0].all?(String) } rescue false)",
+                "say": "<code>fair_teams</code> restituisce un elenco di coppie. L'esercizio vuole una coppia sola, la più equa: <code>min_by</code> ti dà la coppia con il valore del blocco più piccolo."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:size).sort == [1, 3] rescue false)",
+                "say": "Con quattro volpi le tue squadre hanno 3 giocatori e 1. Quanti sono la metà dipende da quanti giocano: scegline <code>names.size / 2</code>, non sempre 3."
+              },
+              {
+                "if": "(fair_teams({\"Chunky\" => 3, \"Kaz\" => 1, \"Isi\" => 2, \"Bo\" => 10}).map(&:sort) == [[\"Isi\", \"Kaz\"], [\"Bo\", \"Chunky\"]] rescue false)",
+                "say": "Per le forze 3, 1, 2 e 10 ottieni 1 + 2 contro 3 + 10, la coppia meno equa. La differenza ha tenuto il segno meno? Allora -10 vale come più piccolo di -6. <code>abs</code> toglie il segno, così conta solo quanto è grande la differenza."
+              }
+            ]
           }
         ]
       }
@@ -25682,7 +25772,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) && ok.([[0, 2, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0], [0, 0, 4, 0]]) && ok.([[1, 0, 0, 0], [0, 0, 3, 0], [0, 4, 0, 0], [0, 0, 0, 2]]) && sudoku_loesen([[0, 2, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [4, 0, 0, 0]]).nil? }.(->(pz) { ->(g) { g.is_a?(Array) && g.size == 4 && g.all? { |z| z.is_a?(Array) && z.sort == [1, 2, 3, 4] } && g.transpose.all? { |z| z.sort == [1, 2, 3, 4] } && [0, 2].product([0, 2]).all? { |a, b| [g[a][b], g[a][b + 1], g[a + 1][b], g[a + 1][b + 1]].sort == [1, 2, 3, 4] } && (0..3).all? { |a| (0..3).all? { |b| pz[a][b] == 0 || g[a][b] == pz[a][b] } } }.(sudoku_loesen(pz.map(&:dup))) })",
             "hint": "<code>return gitter unless z</code> gleich nach dem Suchen. In der Schleife: <code>gitter[z][s] = zahl</code>, <code>return gitter if sudoku_loesen(gitter)</code>, <code>gitter[z][s] = 0</code>. Nach der Schleife: <code>nil</code>.",
-            "solution": "raetsel = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef erlaubt?(gitter, z, s, zahl)\n  return false if gitter[z].include?(zahl)                  # die Zeile\n  return false if gitter.any? { |zeile| zeile[s] == zahl }  # die Spalte\n  z0 = z / 2 * 2                                            # das Kästchen\n  s0 = s / 2 * 2\n  kaestchen = [gitter[z0][s0], gitter[z0][s0 + 1],\n               gitter[z0 + 1][s0], gitter[z0 + 1][s0 + 1]]\n  !kaestchen.include?(zahl)\nend\n\ndef sudoku_loesen(gitter)\n  z = gitter.index { |zeile| zeile.include?(0) }\n  return gitter unless z\n  s = gitter[z].index(0)\n  (1..4).each do |zahl|\n    next unless erlaubt?(gitter, z, s, zahl)\n    gitter[z][s] = zahl\n    return gitter if sudoku_loesen(gitter)\n    gitter[z][s] = 0\n  end\n  nil\nend\n\nsudoku_loesen(raetsel)"
+            "solution": "raetsel = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef erlaubt?(gitter, z, s, zahl)\n  return false if gitter[z].include?(zahl)                  # die Zeile\n  return false if gitter.any? { |zeile| zeile[s] == zahl }  # die Spalte\n  z0 = z / 2 * 2                                            # das Kästchen\n  s0 = s / 2 * 2\n  kaestchen = [gitter[z0][s0], gitter[z0][s0 + 1],\n               gitter[z0 + 1][s0], gitter[z0 + 1][s0 + 1]]\n  !kaestchen.include?(zahl)\nend\n\ndef sudoku_loesen(gitter)\n  z = gitter.index { |zeile| zeile.include?(0) }\n  return gitter unless z\n  s = gitter[z].index(0)\n  (1..4).each do |zahl|\n    next unless erlaubt?(gitter, z, s, zahl)\n    gitter[z][s] = zahl\n    return gitter if sudoku_loesen(gitter)\n    gitter[z][s] = 0\n  end\n  nil\nend\n\nsudoku_loesen(raetsel)",
+            "feedback": [
+              {
+                "if": "(sudoku_loesen([[1, 2, 3, 0], [0, 0, 0, 4], [0, 0, 0, 0], [0, 0, 0, 0]]).is_a?(Range) rescue false)",
+                "say": "Passt keine Zahl, gibt <code>sudoku_loesen</code> den Bereich <code>1..4</code> zurück: Den liefert <code>each</code>, wenn es durch ist. Ein Bereich zählt als wahr, also hält der Schritt davor die Sackgasse für eine Lösung. Schreib <code>nil</code> in die Zeile nach der Schleife."
+              },
+              {
+                "if": "(sudoku_loesen([[1, 2, 3, 4], [3, 4, 1, 2], [2, 1, 4, 3], [4, 3, 2, 1]]) == true rescue false)",
+                "say": "Bei einem gelösten Sudoku antwortet deine Methode mit <code>true</code>. Die Aufgabe möchte das Gitter mit allen Zahlen: Gib <code>gitter</code> zurück, wenn kein leeres Feld mehr da ist, und auch, wenn die Suche weiter unten klappt."
+              },
+              {
+                "if": "->(g) { sudoku_loesen(g).nil? && g[0] != [0, 0, 3, 4] }.([[0, 0, 3, 4], [0, 0, 0, 0], [0, 1, 0, 0], [0, 2, 0, 0]])",
+                "say": "Nach einer Sackgasse bleibt eine Zahl im Gitter stehen, und die Suche geht mit einem falschen Gitter weiter. Klappt das Weiterlösen nicht, nimm die Zahl zurück: Setz das Feld wieder auf 0, bevor die nächste Zahl drankommt."
+              },
+              {
+                "if": "(sudoku_loesen([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) rescue 0).nil?",
+                "say": "<code>sudoku_loesen(raetsel)</code> ergibt <code>nil</code>, obwohl dieses Rätsel eine Lösung hat. Schau an zwei Stellen: Die Schleife muss alle vier Zahlen probieren, <code>(1..4)</code>, und findet die Suche weiter unten die Lösung, muss die Methode sie mit <code>return</code> weitergeben. Sonst geht sie auf dem Rückweg verloren."
+              }
+            ]
           }
         ]
       },
@@ -25783,7 +25891,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) && ok.([[0, 2, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0], [0, 0, 4, 0]]) && ok.([[1, 0, 0, 0], [0, 0, 3, 0], [0, 4, 0, 0], [0, 0, 0, 2]]) && solve_sudoku([[0, 2, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [4, 0, 0, 0]]).nil? }.(->(pz) { ->(g) { g.is_a?(Array) && g.size == 4 && g.all? { |z| z.is_a?(Array) && z.sort == [1, 2, 3, 4] } && g.transpose.all? { |z| z.sort == [1, 2, 3, 4] } && [0, 2].product([0, 2]).all? { |a, b| [g[a][b], g[a][b + 1], g[a + 1][b], g[a + 1][b + 1]].sort == [1, 2, 3, 4] } && (0..3).all? { |a| (0..3).all? { |b| pz[a][b] == 0 || g[a][b] == pz[a][b] } } }.(solve_sudoku(pz.map(&:dup))) })",
             "hint": "<code>return grid unless r</code> right after the search. In the loop: <code>grid[r][c] = n</code>, <code>return grid if solve_sudoku(grid)</code>, <code>grid[r][c] = 0</code>. After the loop: <code>nil</code>.",
-            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)"
+            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)",
+            "feedback": [
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 0], [0, 0, 0, 4], [0, 0, 0, 0], [0, 0, 0, 0]]).is_a?(Range) rescue false)",
+                "say": "When no number fits, <code>solve_sudoku</code> gives the range <code>1..4</code>: that is what <code>each</code> returns when it is through. A range counts as true, so the step before takes the dead end for a solution. Put <code>nil</code> on the line after the loop."
+              },
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 4], [3, 4, 1, 2], [2, 1, 4, 3], [4, 3, 2, 1]]) == true rescue false)",
+                "say": "For a solved sudoku your method answers <code>true</code>. The task wants the grid with all its numbers: return <code>grid</code>, both when no empty square is left and when the search below succeeds."
+              },
+              {
+                "if": "->(g) { solve_sudoku(g).nil? && g[0] != [0, 0, 3, 4] }.([[0, 0, 3, 4], [0, 0, 0, 0], [0, 1, 0, 0], [0, 2, 0, 0]])",
+                "say": "After a dead end a number stays in the grid, and the search goes on from there with a wrong grid. When solving on doesn't work, take the number back: set the square to 0 again before the next number gets its turn."
+              },
+              {
+                "if": "(solve_sudoku([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) rescue 0).nil?",
+                "say": "<code>solve_sudoku(puzzle)</code> gives <code>nil</code>, though this puzzle has a solution. Two places to look: the loop must try all four numbers, <code>(1..4)</code>, and when the search below finds the solution, the method must hand it on with <code>return</code>. Otherwise it gets lost on the way up."
+              }
+            ]
           }
         ]
       },
@@ -25884,7 +26010,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) && ok.([[0, 2, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0], [0, 0, 4, 0]]) && ok.([[1, 0, 0, 0], [0, 0, 3, 0], [0, 4, 0, 0], [0, 0, 0, 2]]) && solve_sudoku([[0, 2, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [4, 0, 0, 0]]).nil? }.(->(pz) { ->(g) { g.is_a?(Array) && g.size == 4 && g.all? { |z| z.is_a?(Array) && z.sort == [1, 2, 3, 4] } && g.transpose.all? { |z| z.sort == [1, 2, 3, 4] } && [0, 2].product([0, 2]).all? { |a, b| [g[a][b], g[a][b + 1], g[a + 1][b], g[a + 1][b + 1]].sort == [1, 2, 3, 4] } && (0..3).all? { |a| (0..3).all? { |b| pz[a][b] == 0 || g[a][b] == pz[a][b] } } }.(solve_sudoku(pz.map(&:dup))) })",
             "hint": "探したらすぐに<code>return grid unless r</code>。ループの中は<code>grid[r][c] = n</code>、<code>return grid if solve_sudoku(grid)</code>、<code>grid[r][c] = 0</code>。ループのあとは<code>nil</code>だよ。",
-            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)"
+            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)",
+            "feedback": [
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 0], [0, 0, 0, 4], [0, 0, 0, 0], [0, 0, 0, 0]]).is_a?(Range) rescue false)",
+                "say": "どの数も入らないとき、<code>solve_sudoku</code>が範囲<code>1..4</code>を返しているよ。<code>each</code>は、終わると範囲そのものを返すんだ。範囲は真として扱われるから、1つ前のステップは行き止まりを解けたと思ってしまうよ。ループの次の行に<code>nil</code>を書こう。"
+              },
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 4], [3, 4, 1, 2], [2, 1, 4, 3], [4, 3, 2, 1]]) == true rescue false)",
+                "say": "解けた数独に、メソッドが<code>true</code>と答えているよ。課題がほしいのは、数が全部入った盤なんだ。空のマスがもうないときも、その先の探索がうまくいったときも、<code>grid</code>を返そう。"
+              },
+              {
+                "if": "->(g) { solve_sudoku(g).nil? && g[0] != [0, 0, 3, 4] }.([[0, 0, 3, 4], [0, 0, 0, 0], [0, 1, 0, 0], [0, 2, 0, 0]])",
+                "say": "行き止まりのあと、数が盤に残っているよ。それだと、まちがった盤のまま探索が続いてしまうんだ。続きが解けなかったら、数を取り消そう。次の数を試す前に、マスを0に戻すんだよ。"
+              },
+              {
+                "if": "(solve_sudoku([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) rescue 0).nil?",
+                "say": "このパズルには答えがあるのに、<code>solve_sudoku(puzzle)</code>が<code>nil</code>になっているよ。見るところは2つ。ループは4つの数を全部試すこと、<code>(1..4)</code>だね。そして、その先の探索が答えを見つけたら、メソッドが<code>return</code>で渡すこと。そうしないと、戻る途中で消えてしまうんだ。"
+              }
+            ]
           }
         ]
       },
@@ -25985,7 +26129,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) && ok.([[0, 2, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0], [0, 0, 4, 0]]) && ok.([[1, 0, 0, 0], [0, 0, 3, 0], [0, 4, 0, 0], [0, 0, 0, 2]]) && solve_sudoku([[0, 2, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [4, 0, 0, 0]]).nil? }.(->(pz) { ->(g) { g.is_a?(Array) && g.size == 4 && g.all? { |z| z.is_a?(Array) && z.sort == [1, 2, 3, 4] } && g.transpose.all? { |z| z.sort == [1, 2, 3, 4] } && [0, 2].product([0, 2]).all? { |a, b| [g[a][b], g[a][b + 1], g[a + 1][b], g[a + 1][b + 1]].sort == [1, 2, 3, 4] } && (0..3).all? { |a| (0..3).all? { |b| pz[a][b] == 0 || g[a][b] == pz[a][b] } } }.(solve_sudoku(pz.map(&:dup))) })",
             "hint": "<code>return grid unless r</code> juste après la recherche. Dans la boucle : <code>grid[r][c] = n</code>, <code>return grid if solve_sudoku(grid)</code>, <code>grid[r][c] = 0</code>. Après la boucle : <code>nil</code>.",
-            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)"
+            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)",
+            "feedback": [
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 0], [0, 0, 0, 4], [0, 0, 0, 0], [0, 0, 0, 0]]).is_a?(Range) rescue false)",
+                "say": "Quand aucun nombre ne convient, <code>solve_sudoku</code> donne l’intervalle <code>1..4</code> : c’est ce que <code>each</code> renvoie une fois terminé. Un intervalle compte comme vrai, et l’étape précédente prend donc l’impasse pour une solution. Mettez <code>nil</code> sur la ligne après la boucle."
+              },
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 4], [3, 4, 1, 2], [2, 1, 4, 3], [4, 3, 2, 1]]) == true rescue false)",
+                "say": "Pour un sudoku résolu, votre méthode répond <code>true</code>. L’exercice demande la grille avec tous ses nombres : renvoyez <code>grid</code>, quand il ne reste aucune case vide et aussi quand la recherche plus loin réussit."
+              },
+              {
+                "if": "->(g) { solve_sudoku(g).nil? && g[0] != [0, 0, 3, 4] }.([[0, 0, 3, 4], [0, 0, 0, 0], [0, 1, 0, 0], [0, 2, 0, 0]])",
+                "say": "Après une impasse, un nombre reste dans la grille, et la recherche continue avec une grille fausse. Quand la suite ne marche pas, reprenez le nombre : remettez la case à 0 avant de passer au nombre suivant."
+              },
+              {
+                "if": "(solve_sudoku([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) rescue 0).nil?",
+                "say": "<code>solve_sudoku(puzzle)</code> donne <code>nil</code>, alors que ce sudoku a une solution. Deux endroits à regarder : la boucle doit essayer les quatre nombres, <code>(1..4)</code>, et quand la recherche plus loin trouve la solution, la méthode doit la transmettre avec <code>return</code>. Sinon, elle se perd au retour."
+              }
+            ]
           }
         ]
       },
@@ -26086,7 +26248,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) && ok.([[0, 2, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0], [0, 0, 4, 0]]) && ok.([[1, 0, 0, 0], [0, 0, 3, 0], [0, 4, 0, 0], [0, 0, 0, 2]]) && solve_sudoku([[0, 2, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [4, 0, 0, 0]]).nil? }.(->(pz) { ->(g) { g.is_a?(Array) && g.size == 4 && g.all? { |z| z.is_a?(Array) && z.sort == [1, 2, 3, 4] } && g.transpose.all? { |z| z.sort == [1, 2, 3, 4] } && [0, 2].product([0, 2]).all? { |a, b| [g[a][b], g[a][b + 1], g[a + 1][b], g[a + 1][b + 1]].sort == [1, 2, 3, 4] } && (0..3).all? { |a| (0..3).all? { |b| pz[a][b] == 0 || g[a][b] == pz[a][b] } } }.(solve_sudoku(pz.map(&:dup))) })",
             "hint": "<code>return grid unless r</code> subito dopo la ricerca. Nel ciclo: <code>grid[r][c] = n</code>, <code>return grid if solve_sudoku(grid)</code>, <code>grid[r][c] = 0</code>. Dopo il ciclo: <code>nil</code>.",
-            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)"
+            "solution": "puzzle = [\n  [0, 0, 0, 3],\n  [0, 4, 0, 0],\n  [0, 0, 3, 0],\n  [2, 0, 0, 0]\n]\n\ndef allowed?(grid, r, c, n)\n  return false if grid[r].include?(n)                # the row\n  return false if grid.any? { |row| row[c] == n }    # the column\n  r0 = r / 2 * 2                                     # the 2×2 box\n  c0 = c / 2 * 2\n  box = [grid[r0][c0], grid[r0][c0 + 1],\n         grid[r0 + 1][c0], grid[r0 + 1][c0 + 1]]\n  !box.include?(n)\nend\n\ndef solve_sudoku(grid)\n  r = grid.index { |row| row.include?(0) }\n  return grid unless r\n  c = grid[r].index(0)\n  (1..4).each do |n|\n    next unless allowed?(grid, r, c, n)\n    grid[r][c] = n\n    return grid if solve_sudoku(grid)\n    grid[r][c] = 0\n  end\n  nil\nend\n\nsolve_sudoku(puzzle)",
+            "feedback": [
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 0], [0, 0, 0, 4], [0, 0, 0, 0], [0, 0, 0, 0]]).is_a?(Range) rescue false)",
+                "say": "Quando nessun numero va bene, <code>solve_sudoku</code> dà l'intervallo <code>1..4</code>: è quello che <code>each</code> restituisce quando ha finito. Un intervallo vale come vero, così il passo prima scambia il vicolo cieco per una soluzione. Metti <code>nil</code> nella riga dopo il ciclo."
+              },
+              {
+                "if": "(solve_sudoku([[1, 2, 3, 4], [3, 4, 1, 2], [2, 1, 4, 3], [4, 3, 2, 1]]) == true rescue false)",
+                "say": "Per un sudoku risolto il tuo metodo risponde <code>true</code>. L'esercizio vuole la griglia con tutti i numeri: restituisci <code>grid</code>, sia quando non resta nessuna casella vuota, sia quando la ricerca più avanti riesce."
+              },
+              {
+                "if": "->(g) { solve_sudoku(g).nil? && g[0] != [0, 0, 3, 4] }.([[0, 0, 3, 4], [0, 0, 0, 0], [0, 1, 0, 0], [0, 2, 0, 0]])",
+                "say": "Dopo un vicolo cieco un numero resta nella griglia, e la ricerca continua con una griglia sbagliata. Quando la continuazione non funziona, riprenditi il numero: rimetti la casella a 0 prima di passare al numero successivo."
+              },
+              {
+                "if": "(solve_sudoku([[0, 0, 0, 3], [0, 4, 0, 0], [0, 0, 3, 0], [2, 0, 0, 0]]) rescue 0).nil?",
+                "say": "<code>solve_sudoku(puzzle)</code> dà <code>nil</code>, eppure questo sudoku ha una soluzione. Guarda in due punti: il ciclo deve provare tutti e quattro i numeri, <code>(1..4)</code>, e quando la ricerca più avanti trova la soluzione, il metodo deve passarla con <code>return</code>. Altrimenti si perde sulla via del ritorno."
+              }
+            ]
           }
         ]
       }
@@ -26202,7 +26382,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "upn(\"3 4 + 2 *\") == 14 && upn(\"5 1 2 + 4 * + 3 -\") == 14 && upn(\"10 4 -\") == 6 && upn(\"12 3 /\") == 4 && upn(\"2 3 4 * -\") == -10 && upn(\"7\") == 7 && upn(\"1 2 3 4 + + +\") == 10 && upn(\"6 2 / 5 *\") == 15 && upn(\"100 7 5 - /\") == 50",
             "hint": "Im Block: <code>if %w[+ - * /].include?(teil)</code>, dann <code>rechts = stapel.pop</code>, <code>links = stapel.pop</code> und <code>stapel.push(case teil when \"+\" then links + rechts … end)</code>; sonst <code>stapel.push(teil.to_i)</code>.",
-            "solution": "def upn(text)\n  stapel = []\n  text.split.each do |teil|\n    if %w[+ - * /].include?(teil)\n      rechts = stapel.pop\n      links = stapel.pop\n      stapel.push(case teil\n                  when \"+\" then links + rechts\n                  when \"-\" then links - rechts\n                  when \"*\" then links * rechts\n                  else links / rechts\n                  end)\n    else\n      stapel.push(teil.to_i)\n    end\n  end\n  stapel.last\nend\n\nupn(\"3 4 + 2 *\")"
+            "solution": "def upn(text)\n  stapel = []\n  text.split.each do |teil|\n    if %w[+ - * /].include?(teil)\n      rechts = stapel.pop\n      links = stapel.pop\n      stapel.push(case teil\n                  when \"+\" then links + rechts\n                  when \"-\" then links - rechts\n                  when \"*\" then links * rechts\n                  else links / rechts\n                  end)\n    else\n      stapel.push(teil.to_i)\n    end\n  end\n  stapel.last\nend\n\nupn(\"3 4 + 2 *\")",
+            "feedback": [
+              {
+                "if": "(upn(\"2 3 4 *\") rescue nil) == 6",
+                "say": "In <code>2 3 4 *</code> gehört das <code>*</code> zu 3 und 4, aber deine Methode multipliziert 2 und 3. Sie nimmt die Zahlen unten vom Stapel. <code>pop</code> nimmt die oberste, <code>shift</code> die älteste."
+              },
+              {
+                "if": "(upn(\"10 4 -\") rescue nil) == -6",
+                "say": "<code>upn(\"10 4 -\")</code> ergibt -6 statt 6: Links und rechts sind vertauscht. Die 4 liegt oben, also holt das erste <code>pop</code> die rechte Zahl und das zweite die linke. Bei <code>+</code> und <code>*</code> fällt das nicht auf."
+              },
+              {
+                "if": "(upn(\"3 4 + 2 *\") rescue nil) == 14 && [(upn(\"10 4 -\") rescue 0), (upn(\"12 3 /\") rescue 0)].any? { |n| n.nil? || n == 0 } && (upn(\"3 12 /\") rescue 0) != 4",
+                "say": "<code>+</code> und <code>*</code> funktionieren, aber <code>upn(\"10 4 -\")</code> oder <code>upn(\"12 3 /\")</code> liefert noch kein Ergebnis. Die Aufgabe möchte alle vier Rechenzeichen: Jedes braucht seine eigene Rechnung, auch <code>-</code> und <code>/</code>."
+              }
+            ]
           }
         ]
       },
@@ -26315,7 +26509,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "rpn(\"3 4 + 2 *\") == 14 && rpn(\"5 1 2 + 4 * + 3 -\") == 14 && rpn(\"10 4 -\") == 6 && rpn(\"12 3 /\") == 4 && rpn(\"2 3 4 * -\") == -10 && rpn(\"7\") == 7 && rpn(\"1 2 3 4 + + +\") == 10 && rpn(\"6 2 / 5 *\") == 15 && rpn(\"100 7 5 - /\") == 50",
             "hint": "In the block: <code>if %w[+ - * /].include?(part)</code>, then <code>right = stack.pop</code>, <code>left = stack.pop</code> and <code>stack.push(case part when \"+\" then left + right … end)</code>; otherwise <code>stack.push(part.to_i)</code>.",
-            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")"
+            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")",
+            "feedback": [
+              {
+                "if": "(rpn(\"2 3 4 *\") rescue nil) == 6",
+                "say": "In <code>2 3 4 *</code> the <code>*</code> belongs to 3 and 4, but your method multiplies 2 and 3. It takes the numbers from the bottom of the stack. <code>pop</code> takes the top one, <code>shift</code> the oldest."
+              },
+              {
+                "if": "(rpn(\"10 4 -\") rescue nil) == -6",
+                "say": "<code>rpn(\"10 4 -\")</code> gives -6 where 6 should come out: left and right are swapped. The 4 lies on top, so the first <code>pop</code> brings the right number and the second one the left. With <code>+</code> and <code>*</code> you don't notice."
+              },
+              {
+                "if": "(rpn(\"3 4 + 2 *\") rescue nil) == 14 && [(rpn(\"10 4 -\") rescue 0), (rpn(\"12 3 /\") rescue 0)].any? { |n| n.nil? || n == 0 } && (rpn(\"3 12 /\") rescue 0) != 4",
+                "say": "<code>+</code> and <code>*</code> work, but <code>rpn(\"10 4 -\")</code> or <code>rpn(\"12 3 /\")</code> gives no result yet. The task wants all four operators: each one needs its own calculation, <code>-</code> and <code>/</code> too."
+              }
+            ]
           }
         ]
       },
@@ -26428,7 +26636,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "rpn(\"3 4 + 2 *\") == 14 && rpn(\"5 1 2 + 4 * + 3 -\") == 14 && rpn(\"10 4 -\") == 6 && rpn(\"12 3 /\") == 4 && rpn(\"2 3 4 * -\") == -10 && rpn(\"7\") == 7 && rpn(\"1 2 3 4 + + +\") == 10 && rpn(\"6 2 / 5 *\") == 15 && rpn(\"100 7 5 - /\") == 50",
             "hint": "ブロックの中で<code>if %w[+ - * /].include?(part)</code>なら、<code>right = stack.pop</code>、<code>left = stack.pop</code>、そして<code>stack.push(case part when \"+\" then left + right … end)</code>。そうでなければ<code>stack.push(part.to_i)</code>だよ。",
-            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")"
+            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")",
+            "feedback": [
+              {
+                "if": "(rpn(\"2 3 4 *\") rescue nil) == 6",
+                "say": "<code>2 3 4 *</code>の<code>*</code>は3と4のものなのに、2と3をかけているよ。スタックの下から数を取っているんだ。いちばん上を取るのは<code>pop</code>、いちばん古いものを取るのが<code>shift</code>だよ。"
+              },
+              {
+                "if": "(rpn(\"10 4 -\") rescue nil) == -6",
+                "say": "<code>rpn(\"10 4 -\")</code>が6じゃなくて-6になっているよ。左と右が入れかわっているんだ。いちばん上にあるのは4だから、1回目の<code>pop</code>で出てくるのが右の数、2回目が左の数だよ。<code>+</code>と<code>*</code>では気づかないんだ。"
+              },
+              {
+                "if": "(rpn(\"3 4 + 2 *\") rescue nil) == 14 && [(rpn(\"10 4 -\") rescue 0), (rpn(\"12 3 /\") rescue 0)].any? { |n| n.nil? || n == 0 } && (rpn(\"3 12 /\") rescue 0) != 4",
+                "say": "<code>+</code>と<code>*</code>は動いているけど、<code>rpn(\"10 4 -\")</code>か<code>rpn(\"12 3 /\")</code>の答えがまだ出ないよ。課題の演算子は4つ。<code>-</code>と<code>/</code>にも、それぞれの計算を書こう。"
+              }
+            ]
           }
         ]
       },
@@ -26541,7 +26763,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "rpn(\"3 4 + 2 *\") == 14 && rpn(\"5 1 2 + 4 * + 3 -\") == 14 && rpn(\"10 4 -\") == 6 && rpn(\"12 3 /\") == 4 && rpn(\"2 3 4 * -\") == -10 && rpn(\"7\") == 7 && rpn(\"1 2 3 4 + + +\") == 10 && rpn(\"6 2 / 5 *\") == 15 && rpn(\"100 7 5 - /\") == 50",
             "hint": "Dans le bloc : <code>if %w[+ - * /].include?(part)</code>, puis <code>right = stack.pop</code>, <code>left = stack.pop</code> et <code>stack.push(case part when \"+\" then left + right … end)</code> ; sinon <code>stack.push(part.to_i)</code>.",
-            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")"
+            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")",
+            "feedback": [
+              {
+                "if": "(rpn(\"2 3 4 *\") rescue nil) == 6",
+                "say": "Dans <code>2 3 4 *</code>, le <code>*</code> se rapporte à 3 et 4, mais votre méthode multiplie 2 et 3. Elle prend les nombres en bas de la pile. <code>pop</code> prend celui du dessus, <code>shift</code> le plus ancien."
+              },
+              {
+                "if": "(rpn(\"10 4 -\") rescue nil) == -6",
+                "say": "<code>rpn(\"10 4 -\")</code> donne -6 au lieu de 6 : la gauche et la droite sont inversées. Le 4 est au-dessus de la pile, donc le premier <code>pop</code> apporte le nombre de droite et le second celui de gauche. Avec <code>+</code> et <code>*</code>, cela ne se voit pas."
+              },
+              {
+                "if": "(rpn(\"3 4 + 2 *\") rescue nil) == 14 && [(rpn(\"10 4 -\") rescue 0), (rpn(\"12 3 /\") rescue 0)].any? { |n| n.nil? || n == 0 } && (rpn(\"3 12 /\") rescue 0) != 4",
+                "say": "<code>+</code> et <code>*</code> fonctionnent, mais <code>rpn(\"10 4 -\")</code> ou <code>rpn(\"12 3 /\")</code> ne donne pas encore de résultat. L’exercice demande les quatre opérateurs : chacun a besoin de son propre calcul, <code>-</code> et <code>/</code> aussi."
+              }
+            ]
           }
         ]
       },
@@ -26654,7 +26890,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "rpn(\"3 4 + 2 *\") == 14 && rpn(\"5 1 2 + 4 * + 3 -\") == 14 && rpn(\"10 4 -\") == 6 && rpn(\"12 3 /\") == 4 && rpn(\"2 3 4 * -\") == -10 && rpn(\"7\") == 7 && rpn(\"1 2 3 4 + + +\") == 10 && rpn(\"6 2 / 5 *\") == 15 && rpn(\"100 7 5 - /\") == 50",
             "hint": "Nel blocco: <code>if %w[+ - * /].include?(part)</code>, poi <code>right = stack.pop</code>, <code>left = stack.pop</code> e <code>stack.push(case part when \"+\" then left + right … end)</code>; altrimenti <code>stack.push(part.to_i)</code>.",
-            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")"
+            "solution": "def rpn(text)\n  stack = []\n  text.split.each do |part|\n    if %w[+ - * /].include?(part)\n      right = stack.pop\n      left = stack.pop\n      stack.push(case part\n                 when \"+\" then left + right\n                 when \"-\" then left - right\n                 when \"*\" then left * right\n                 else left / right\n                 end)\n    else\n      stack.push(part.to_i)\n    end\n  end\n  stack.last\nend\n\nrpn(\"3 4 + 2 *\")",
+            "feedback": [
+              {
+                "if": "(rpn(\"2 3 4 *\") rescue nil) == 6",
+                "say": "In <code>2 3 4 *</code> il <code>*</code> si riferisce a 3 e 4, ma il tuo metodo moltiplica 2 e 3. Prende i numeri dal fondo della pila. <code>pop</code> prende quello in cima, <code>shift</code> il più vecchio."
+              },
+              {
+                "if": "(rpn(\"10 4 -\") rescue nil) == -6",
+                "say": "<code>rpn(\"10 4 -\")</code> dà -6 invece di 6: sinistra e destra sono scambiate. Il 4 sta in cima, quindi il primo <code>pop</code> porta il numero di destra e il secondo quello di sinistra. Con <code>+</code> e <code>*</code> non si nota."
+              },
+              {
+                "if": "(rpn(\"3 4 + 2 *\") rescue nil) == 14 && [(rpn(\"10 4 -\") rescue 0), (rpn(\"12 3 /\") rescue 0)].any? { |n| n.nil? || n == 0 } && (rpn(\"3 12 /\") rescue 0) != 4",
+                "say": "<code>+</code> e <code>*</code> funzionano, ma <code>rpn(\"10 4 -\")</code> o <code>rpn(\"12 3 /\")</code> non dà ancora un risultato. L'esercizio vuole tutti e quattro gli operatori: ognuno ha bisogno del suo calcolo, anche <code>-</code> e <code>/</code>."
+              }
+            ]
           }
         ]
       }
@@ -26774,7 +27024,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#Z# ###...##.# #...#....# ##########], 15) && ok.(%w[S.Z], 2) && ok.(%w[SZ], 1) && ok.(%w[S... .... ...Z], 5) && ok.(%w[S.... .###. .#Z#. .#.#. .....], 8) && speckspur(%w[S#Z]).nil? && speckspur(%w[S.#.Z]).nil? }.(->(m, len) { ->(orig, t) { m == orig && t.is_a?(Array) && t.map { |row| row.tr(\"*\", \".\") } == m && t.join.count(\"*\") == len - 1 && t.each_index.all? { |r| t[r].length.times.all? { |c| !\"*SZ\".include?(t[r][c]) || [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].count { |y, x| y >= 0 && x >= 0 && y < t.length && x < t[y].length && \"*SZ\".include?(t[y][x]) } == (t[r][c] == \"*\" ? 2 : 1) } } }.(m.map(&:dup), speckspur(m)) })",
             "hint": "Nach der Suche: <code>zelle = finde(labyrinth, \"Z\")</code> und <code>return nil unless abstand[zelle]</code>; dann <code>bild = labyrinth.map(&amp;:dup)</code> und <code>while abstand[zelle] &gt; 0</code>: mit <code>find</code> einen Schritt zurück wie oben, <code>z, s = zelle</code>, <code>bild[z][s] = \"*\" if bild[z][s] == \".\"</code>. Am Ende <code>bild</code> zurückgeben.",
-            "solution": "def speckspur(labyrinth)\n  start = finde(labyrinth, \"S\")\n  abstand = { start => 0 }\n  schlange = [start]\n  until schlange.empty?\n    zelle = schlange.shift\n    freie_nachbarn(labyrinth, zelle).each do |n|\n      next if abstand.key?(n)\n      abstand[n] = abstand[zelle] + 1\n      schlange.push(n)\n    end\n  end\n  zelle = finde(labyrinth, \"Z\")\n  return nil unless abstand[zelle]\n  bild = labyrinth.map(&:dup)\n  while abstand[zelle] > 0\n    ring = abstand[zelle] - 1\n    zelle = freie_nachbarn(labyrinth, zelle).find { |n| abstand[n] == ring }\n    z, s = zelle\n    bild[z][s] = \"*\" if bild[z][s] == \".\"\n  end\n  bild\nend\n\nputs speckspur(labyrinth)"
+            "solution": "def speckspur(labyrinth)\n  start = finde(labyrinth, \"S\")\n  abstand = { start => 0 }\n  schlange = [start]\n  until schlange.empty?\n    zelle = schlange.shift\n    freie_nachbarn(labyrinth, zelle).each do |n|\n      next if abstand.key?(n)\n      abstand[n] = abstand[zelle] + 1\n      schlange.push(n)\n    end\n  end\n  zelle = finde(labyrinth, \"Z\")\n  return nil unless abstand[zelle]\n  bild = labyrinth.map(&:dup)\n  while abstand[zelle] > 0\n    ring = abstand[zelle] - 1\n    zelle = freie_nachbarn(labyrinth, zelle).find { |n| abstand[n] == ring }\n    z, s = zelle\n    bild[z][s] = \"*\" if bild[z][s] == \".\"\n  end\n  bild\nend\n\nputs speckspur(labyrinth)",
+            "feedback": [
+              {
+                "if": "(speckspur(%w[S.Z]) rescue 0).nil?",
+                "say": "<code>speckspur([\"S.Z\"])</code> ergibt <code>nil</code>, obwohl es einen Weg gibt. Die <code>while</code>-Schleife malt das Bild, aber ihr eigener Wert ist <code>nil</code>. Nenn das fertige Bild noch einmal in der letzten Zeile der Methode, und gib es ausserhalb der Methode aus."
+              },
+              {
+                "if": "->(m) { speckspur(m); m != %w[S.Z] }.(%w[S.Z].map(&:dup))",
+                "say": "Nach <code>speckspur(labyrinth)</code> ist das übergebene Labyrinth verändert: Die <code>*</code> stehen in seinen eigenen Strings. <code>labyrinth.dup</code> kopiert nur das Array, und beide Arrays enthalten dann dieselben Strings. <code>labyrinth.map(&amp;:dup)</code> kopiert jede Zeile."
+              },
+              {
+                "if": "(speckspur(%w[S.Z]).join.count(\"SZ\") < 2 rescue false)",
+                "say": "In deinem Bild steht ein <code>*</code>, wo <code>S</code> oder <code>Z</code> war. Der Rückweg kommt an beiden vorbei, gemalt werden aber nur die Zellen dazwischen: Schreib ein <code>*</code> nur dort, wo in der Zelle ein <code>.</code> steht."
+              },
+              {
+                "if": "!(speckspur(%w[S#Z]) rescue 0).nil?",
+                "say": "In <code>[\"S#Z\"]</code> gibt es keinen Weg, und <code>speckspur</code> soll dort <code>nil</code> geben. Die Suche ist nie bei <code>Z</code> angekommen, also hat <code>abstand</code> dafür keinen Eintrag. Prüf das, bevor du zurückgehst."
+              }
+            ]
           }
         ]
       },
@@ -26891,7 +27159,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########], 15) && ok.(%w[S.G], 2) && ok.(%w[SG], 1) && ok.(%w[S... .... ...G], 5) && ok.(%w[S.... .###. .#G#. .#.#. .....], 8) && bacon_trail(%w[S#G]).nil? && bacon_trail(%w[S.#.G]).nil? }.(->(m, len) { ->(orig, t) { m == orig && t.is_a?(Array) && t.map { |row| row.tr(\"*\", \".\") } == m && t.join.count(\"*\") == len - 1 && t.each_index.all? { |r| t[r].length.times.all? { |c| !\"*SG\".include?(t[r][c]) || [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].count { |y, x| y >= 0 && x >= 0 && y < t.length && x < t[y].length && \"*SG\".include?(t[y][x]) } == (t[r][c] == \"*\" ? 2 : 1) } } }.(m.map(&:dup), bacon_trail(m)) })",
             "hint": "After the search: <code>cell = locate(maze, \"G\")</code> and <code>return nil unless dist[cell]</code>; then <code>picture = maze.map(&amp;:dup)</code> and <code>while dist[cell] &gt; 0</code>: step back with <code>find</code> as above, <code>r, c = cell</code>, <code>picture[r][c] = \"*\" if picture[r][c] == \".\"</code>. At the end return <code>picture</code>.",
-            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)"
+            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)",
+            "feedback": [
+              {
+                "if": "(bacon_trail(%w[S.G]) rescue 0).nil?",
+                "say": "<code>bacon_trail([\"S.G\"])</code> gives <code>nil</code>, though there is a way. The <code>while</code> loop paints the picture, but its own value is <code>nil</code>. Name the finished picture once more on the method's last line, and print it outside the method."
+              },
+              {
+                "if": "->(m) { bacon_trail(m); m != %w[S.G] }.(%w[S.G].map(&:dup))",
+                "say": "After <code>bacon_trail(maze)</code> the maze you passed in has changed: the <code>*</code> are painted into its own strings. <code>maze.dup</code> copies only the array, and both arrays then hold the same strings. <code>maze.map(&amp;:dup)</code> copies every row."
+              },
+              {
+                "if": "(bacon_trail(%w[S.G]).join.count(\"SG\") < 2 rescue false)",
+                "say": "In your picture a <code>*</code> stands where <code>S</code> or <code>G</code> was. The walk back passes over both of them, but only the cells in between get painted: write a <code>*</code> only where the cell holds a <code>.</code>"
+              },
+              {
+                "if": "!(bacon_trail(%w[S#G]) rescue 0).nil?",
+                "say": "In <code>[\"S#G\"]</code> there is no way, and <code>bacon_trail</code> should give <code>nil</code> there. The search never reached <code>G</code>, so <code>dist</code> has no entry for it. Check that before you start to walk back."
+              }
+            ]
           }
         ]
       },
@@ -27008,7 +27294,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########], 15) && ok.(%w[S.G], 2) && ok.(%w[SG], 1) && ok.(%w[S... .... ...G], 5) && ok.(%w[S.... .###. .#G#. .#.#. .....], 8) && bacon_trail(%w[S#G]).nil? && bacon_trail(%w[S.#.G]).nil? }.(->(m, len) { ->(orig, t) { m == orig && t.is_a?(Array) && t.map { |row| row.tr(\"*\", \".\") } == m && t.join.count(\"*\") == len - 1 && t.each_index.all? { |r| t[r].length.times.all? { |c| !\"*SG\".include?(t[r][c]) || [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].count { |y, x| y >= 0 && x >= 0 && y < t.length && x < t[y].length && \"*SG\".include?(t[y][x]) } == (t[r][c] == \"*\" ? 2 : 1) } } }.(m.map(&:dup), bacon_trail(m)) })",
             "hint": "探索のあとで<code>cell = locate(maze, \"G\")</code>と<code>return nil unless dist[cell]</code>。それから<code>picture = maze.map(&amp;:dup)</code>、そして<code>while dist[cell] &gt; 0</code>の中で、上と同じように<code>find</code>で1歩戻って、<code>r, c = cell</code>、<code>picture[r][c] = \"*\" if picture[r][c] == \".\"</code>。最後に<code>picture</code>を返すんだ。",
-            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)"
+            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)",
+            "feedback": [
+              {
+                "if": "(bacon_trail(%w[S.G]) rescue 0).nil?",
+                "say": "道があるのに、<code>bacon_trail([\"S.G\"])</code>が<code>nil</code>になっているよ。<code>while</code>ループは絵を描いてくれるけど、ループ自身の値は<code>nil</code>なんだ。メソッドの最後の行に、できあがった絵をもう一度書こう。表示はメソッドの外でね。"
+              },
+              {
+                "if": "->(m) { bacon_trail(m); m != %w[S.G] }.(%w[S.G].map(&:dup))",
+                "say": "<code>bacon_trail(maze)</code>のあと、渡した迷路が変わっているよ。<code>*</code>が元の文字列に描かれているんだ。<code>maze.dup</code>がコピーするのは配列だけで、中の文字列は同じもののままだよ。<code>maze.map(&amp;:dup)</code>なら、どの行もコピーできるよ。"
+              },
+              {
+                "if": "(bacon_trail(%w[S.G]).join.count(\"SG\") < 2 rescue false)",
+                "say": "絵の中で、<code>S</code>か<code>G</code>だったところに<code>*</code>があるよ。戻る道はどちらも通るけど、描くのはその間のセルだけなんだ。<code>*</code>を書くのは、セルが<code>.</code>のときだけにしよう。"
+              },
+              {
+                "if": "!(bacon_trail(%w[S#G]) rescue 0).nil?",
+                "say": "<code>[\"S#G\"]</code>には道がないから、<code>bacon_trail</code>は<code>nil</code>を返すはずだよ。探索が<code>G</code>に届かなかったので、<code>dist</code>には何も入っていないんだ。戻りはじめる前に、それを確かめよう。"
+              }
+            ]
           }
         ]
       },
@@ -27125,7 +27429,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########], 15) && ok.(%w[S.G], 2) && ok.(%w[SG], 1) && ok.(%w[S... .... ...G], 5) && ok.(%w[S.... .###. .#G#. .#.#. .....], 8) && bacon_trail(%w[S#G]).nil? && bacon_trail(%w[S.#.G]).nil? }.(->(m, len) { ->(orig, t) { m == orig && t.is_a?(Array) && t.map { |row| row.tr(\"*\", \".\") } == m && t.join.count(\"*\") == len - 1 && t.each_index.all? { |r| t[r].length.times.all? { |c| !\"*SG\".include?(t[r][c]) || [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].count { |y, x| y >= 0 && x >= 0 && y < t.length && x < t[y].length && \"*SG\".include?(t[y][x]) } == (t[r][c] == \"*\" ? 2 : 1) } } }.(m.map(&:dup), bacon_trail(m)) })",
             "hint": "Après la recherche : <code>cell = locate(maze, \"G\")</code> et <code>return nil unless dist[cell]</code> ; puis <code>picture = maze.map(&amp;:dup)</code> et <code>while dist[cell] &gt; 0</code> : reculez d’un pas avec <code>find</code> comme plus haut, <code>r, c = cell</code>, <code>picture[r][c] = \"*\" if picture[r][c] == \".\"</code>. À la fin, renvoyez <code>picture</code>.",
-            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)"
+            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)",
+            "feedback": [
+              {
+                "if": "(bacon_trail(%w[S.G]) rescue 0).nil?",
+                "say": "<code>bacon_trail([\"S.G\"])</code> donne <code>nil</code>, alors qu’il y a un chemin. La boucle <code>while</code> peint l’image, mais sa propre valeur est <code>nil</code>. Nommez encore une fois l’image terminée sur la dernière ligne de la méthode, et affichez-la en dehors."
+              },
+              {
+                "if": "->(m) { bacon_trail(m); m != %w[S.G] }.(%w[S.G].map(&:dup))",
+                "say": "Après <code>bacon_trail(maze)</code>, le labyrinthe passé en argument a changé : les <code>*</code> sont peints dans ses propres chaînes. <code>maze.dup</code> ne copie que l’array, et les deux arrays contiennent alors les mêmes chaînes. <code>maze.map(&amp;:dup)</code> copie chaque ligne."
+              },
+              {
+                "if": "(bacon_trail(%w[S.G]).join.count(\"SG\") < 2 rescue false)",
+                "say": "Dans votre image, un <code>*</code> a pris la place de <code>S</code> ou de <code>G</code>. Le chemin du retour passe par les deux, mais seules les cellules entre eux sont à peindre : n’écrivez un <code>*</code> que là où la cellule contient un <code>.</code>"
+              },
+              {
+                "if": "!(bacon_trail(%w[S#G]) rescue 0).nil?",
+                "say": "Dans <code>[\"S#G\"]</code>, il n’y a aucun chemin, et <code>bacon_trail</code> doit alors donner <code>nil</code>. La recherche n’a jamais atteint <code>G</code>, donc <code>dist</code> n’a rien pour cette cellule. Vérifiez-le avant de commencer à revenir."
+              }
+            ]
           }
         ]
       },
@@ -27242,7 +27564,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(ok) { ok.(%w[########## #S...#...# #.##.#.#.# #.#..#.#.# #.#.##.#.# #...#..#G# ###...##.# #...#....# ##########], 15) && ok.(%w[S.G], 2) && ok.(%w[SG], 1) && ok.(%w[S... .... ...G], 5) && ok.(%w[S.... .###. .#G#. .#.#. .....], 8) && bacon_trail(%w[S#G]).nil? && bacon_trail(%w[S.#.G]).nil? }.(->(m, len) { ->(orig, t) { m == orig && t.is_a?(Array) && t.map { |row| row.tr(\"*\", \".\") } == m && t.join.count(\"*\") == len - 1 && t.each_index.all? { |r| t[r].length.times.all? { |c| !\"*SG\".include?(t[r][c]) || [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].count { |y, x| y >= 0 && x >= 0 && y < t.length && x < t[y].length && \"*SG\".include?(t[y][x]) } == (t[r][c] == \"*\" ? 2 : 1) } } }.(m.map(&:dup), bacon_trail(m)) })",
             "hint": "Dopo la ricerca: <code>cell = locate(maze, \"G\")</code> e <code>return nil unless dist[cell]</code>; poi <code>picture = maze.map(&amp;:dup)</code> e <code>while dist[cell] &gt; 0</code>: fai un passo indietro con <code>find</code> come sopra, <code>r, c = cell</code>, <code>picture[r][c] = \"*\" if picture[r][c] == \".\"</code>. Alla fine restituisci <code>picture</code>.",
-            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)"
+            "solution": "def bacon_trail(maze)\n  start = locate(maze, \"S\")\n  dist = { start => 0 }\n  queue = [start]\n  until queue.empty?\n    cell = queue.shift\n    open_neighbours(maze, cell).each do |n|\n      next if dist.key?(n)\n      dist[n] = dist[cell] + 1\n      queue.push(n)\n    end\n  end\n  cell = locate(maze, \"G\")\n  return nil unless dist[cell]\n  picture = maze.map(&:dup)\n  while dist[cell] > 0\n    ring = dist[cell] - 1\n    cell = open_neighbours(maze, cell).find { |n| dist[n] == ring }\n    r, c = cell\n    picture[r][c] = \"*\" if picture[r][c] == \".\"\n  end\n  picture\nend\n\nputs bacon_trail(maze)",
+            "feedback": [
+              {
+                "if": "(bacon_trail(%w[S.G]) rescue 0).nil?",
+                "say": "<code>bacon_trail([\"S.G\"])</code> dà <code>nil</code>, eppure una strada c'è. Il ciclo <code>while</code> dipinge il disegno, ma il suo valore è <code>nil</code>. Scrivi ancora una volta il disegno finito nell'ultima riga del metodo, e stampalo fuori dal metodo."
+              },
+              {
+                "if": "->(m) { bacon_trail(m); m != %w[S.G] }.(%w[S.G].map(&:dup))",
+                "say": "Dopo <code>bacon_trail(maze)</code> il labirinto che hai passato è cambiato: i <code>*</code> sono dipinti nelle sue stringhe. <code>maze.dup</code> copia solo l'array, e i due array contengono allora le stesse stringhe. <code>maze.map(&amp;:dup)</code> copia ogni riga."
+              },
+              {
+                "if": "(bacon_trail(%w[S.G]).join.count(\"SG\") < 2 rescue false)",
+                "say": "Nel tuo disegno c'è un <code>*</code> al posto di <code>S</code> o di <code>G</code>. La via del ritorno passa da tutte e due, ma si dipingono solo le celle in mezzo: scrivi un <code>*</code> solo dove la cella contiene un <code>.</code>"
+              },
+              {
+                "if": "!(bacon_trail(%w[S#G]) rescue 0).nil?",
+                "say": "In <code>[\"S#G\"]</code> non c'è nessuna strada, e lì <code>bacon_trail</code> deve dare <code>nil</code>. La ricerca non ha mai raggiunto <code>G</code>, quindi <code>dist</code> non ha niente per quella cella. Controllalo prima di cominciare a tornare indietro."
+              }
+            ]
           }
         ]
       }
@@ -27373,9 +27713,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Pack die Tabellen-Zelle in eine Methode. Das Vertauschen ist ein weiterer Kandidat fürs <code>min</code>: Wenn <code>a[i - 1] == b[j - 2]</code> und <code>a[i - 2] == b[j - 1]</code>, sind die letzten zwei Buchstaben vertauscht, und <code>tabelle[i - 2][j - 2] + 1</code> ist auch möglich – aber erst ab <code>i &gt; 1</code> und <code>j &gt; 1</code>."
             ],
-            "check": "tippfehler_abstand(\"Sepck\", \"Speck\") == 1 && tippfehler_abstand(\"Fcuhs\", \"Fuchs\") == 1 && tippfehler_abstand(\"ab\", \"ba\") == 1 && tippfehler_abstand(\"Toast\", \"oTsat\") == 2 && tippfehler_abstand(\"Chunky\", \"Funky\") == 2 && tippfehler_abstand(\"abcd\", \"badc\") == 2 && tippfehler_abstand(\"\", \"Ei\") == 2 && tippfehler_abstand(\"Ei\", \"\") == 2 && tippfehler_abstand(\"Speck\", \"Speck\") == 0 && [[\"Speck\", \"Specht\"], [\"Fuchs\", \"Fuechse\"], [\"Pfannkuchen\", \"Speck\"], [\"Katze\", \"Tatze\"]].all? { |x, y| tippfehler_abstand(x, y) == levenshtein_memo(x, y) }",
+            "check": "tippfehler_abstand(\"Sepck\", \"Speck\") == 1 && tippfehler_abstand(\"Fcuhs\", \"Fuchs\") == 1 && tippfehler_abstand(\"ab\", \"ba\") == 1 && tippfehler_abstand(\"Toast\", \"oTsat\") == 2 && tippfehler_abstand(\"Chunky\", \"Funky\") == 2 && tippfehler_abstand(\"abcd\", \"badc\") == 2 && tippfehler_abstand(\"\", \"Ei\") == 2 && tippfehler_abstand(\"Ei\", \"\") == 2 && tippfehler_abstand(\"Speck\", \"Speck\") == 0 && [[\"Speck\", \"Specht\"], [\"Fuchs\", \"Fuechse\"], [\"Pfannkuchen\", \"Speck\"], [\"Katze\", \"Tatze\"], [\"ab\", \"bc\"], [\"ab\", \"ca\"]].all? { |x, y| tippfehler_abstand(x, y) == levenshtein_memo(x, y) }",
             "hint": "In der inneren Schleife, nach <code>bestes = [oben, links, schraeg].min</code>: <code>tausch = i &gt; 1 &amp;&amp; j &gt; 1 &amp;&amp; a[i - 1] == b[j - 2] &amp;&amp; a[i - 2] == b[j - 1]</code> und <code>bestes = [bestes, tabelle[i - 2][j - 2] + 1].min if tausch</code>, dann <code>zeile &lt;&lt; bestes</code>. Am Ende <code>tabelle.last.last</code>.",
-            "solution": "def tippfehler_abstand(a, b)\n  tabelle = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    zeile = [i]\n    1.upto(b.length) do |j|\n      kosten = a[i - 1] == b[j - 1] ? 0 : 1\n      oben = tabelle[i - 1][j] + 1\n      links = zeile[j - 1] + 1\n      schraeg = tabelle[i - 1][j - 1] + kosten\n      bestes = [oben, links, schraeg].min\n      tausch = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      bestes = [bestes, tabelle[i - 2][j - 2] + 1].min if tausch\n      zeile << bestes\n    end\n    tabelle << zeile\n  end\n  tabelle.last.last\nend\n\ntippfehler_abstand(\"Sepck\", \"Speck\")"
+            "solution": "def tippfehler_abstand(a, b)\n  tabelle = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    zeile = [i]\n    1.upto(b.length) do |j|\n      kosten = a[i - 1] == b[j - 1] ? 0 : 1\n      oben = tabelle[i - 1][j] + 1\n      links = zeile[j - 1] + 1\n      schraeg = tabelle[i - 1][j - 1] + kosten\n      bestes = [oben, links, schraeg].min\n      tausch = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      bestes = [bestes, tabelle[i - 2][j - 2] + 1].min if tausch\n      zeile << bestes\n    end\n    tabelle << zeile\n  end\n  tabelle.last.last\nend\n\ntippfehler_abstand(\"Sepck\", \"Speck\")",
+            "feedback": [
+              {
+                "if": "(tippfehler_abstand(\"Speck\", \"Speck\") rescue nil) == 1 && (tippfehler_abstand(\"\", \"Ei\") rescue nil) == 1",
+                "say": "<code>tippfehler_abstand</code> ergibt auch für <code>(\"Speck\", \"Speck\")</code> 1, wo 0 herauskommen sollte. Endet die Methode mit der äusseren Schleife? <code>1.upto</code> gibt die Zahl zurück, bei der es angefangen hat, nicht deine Tabelle. Frag nach der Schleife nach der letzten Zelle: <code>tabelle.last.last</code>."
+              },
+              {
+                "if": "(tippfehler_abstand(\"ab\", \"ba\") rescue nil).is_a?(Array)",
+                "say": "<code>tippfehler_abstand(\"ab\", \"ba\")</code> ergibt ein Array, aber der Abstand ist eine einzige Zahl. Sie steht in der letzten Zelle der letzten Zeile: <code>tabelle.last</code> ist die Zeile, ein zweites <code>last</code> die Zelle."
+              },
+              {
+                "if": "(tippfehler_abstand(\"ab\", \"bc\") rescue nil) == 1 || (tippfehler_abstand(\"ab\", \"ca\") rescue nil) == 1",
+                "say": "Manche Wörter kommen sich zu nahe: <code>\"ab\"</code> und <code>\"bc\"</code>, oder <code>\"ab\"</code> und <code>\"ca\"</code>, sind 2 Änderungen auseinander, nicht 1. Dort ist nur ein Buchstabe gewandert. Vertauscht heisst: Beide haben den Platz gewechselt. Verbinde die zwei Vergleiche mit <code>&amp;&amp;</code>."
+              },
+              {
+                "if": "(tippfehler_abstand(\"ab\", \"ba\") rescue nil) == 2",
+                "say": "<code>tippfehler_abstand(\"ab\", \"ba\")</code> ergibt noch 2, wie bei Levenshtein: Das Vertauschen kommt noch nicht ins <code>min</code>. Es verbraucht auf beiden Seiten zwei Buchstaben. Sein Kandidat baut darum auf der Zelle zwei Zeilen höher und zwei Spalten weiter links auf, plus 1."
+              }
+            ]
           }
         ]
       },
@@ -27503,9 +27861,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Put the table cell into a method. The swap is one more candidate for the <code>min</code>: when <code>a[i - 1] == b[j - 2]</code> and <code>a[i - 2] == b[j - 1]</code>, the last two letters are swapped, and <code>table[i - 2][j - 2] + 1</code> is possible too – but only from <code>i &gt; 1</code> and <code>j &gt; 1</code> on."
             ],
-            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
+            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"], [\"ab\", \"bc\"], [\"ab\", \"ca\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
             "hint": "In the inner loop, after <code>best = [above, left, diagonal].min</code>: <code>swap = i &gt; 1 &amp;&amp; j &gt; 1 &amp;&amp; a[i - 1] == b[j - 2] &amp;&amp; a[i - 2] == b[j - 1]</code> and <code>best = [best, table[i - 2][j - 2] + 1].min if swap</code>, then <code>row &lt;&lt; best</code>. At the end, <code>table.last.last</code>.",
-            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")"
+            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")",
+            "feedback": [
+              {
+                "if": "(typo_distance(\"bacon\", \"bacon\") rescue nil) == 1 && (typo_distance(\"\", \"egg\") rescue nil) == 1",
+                "say": "<code>typo_distance</code> gives 1 even for <code>(\"bacon\", \"bacon\")</code>, where 0 should come out. Does the method end with the outer loop? <code>1.upto</code> returns the number it started from, not your table. After the loop, ask for the last cell: <code>table.last.last</code>."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil).is_a?(Array)",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code> gives an array, but the distance is one number. It stands in the last cell of the table's last row: <code>table.last</code> is the row, a second <code>last</code> the cell."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"bc\") rescue nil) == 1 || (typo_distance(\"ab\", \"ca\") rescue nil) == 1",
+                "say": "Some words come out too close: <code>\"ab\"</code> and <code>\"bc\"</code>, or <code>\"ab\"</code> and <code>\"ca\"</code>, are 2 edits apart, not 1. Only one letter moved there. It is a swap when both letters have changed places, so join the two comparisons with <code>&amp;&amp;</code>."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil) == 2",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code> still gives 2, as with Levenshtein: the swap doesn't get into the <code>min</code> yet. A swap uses up two letters on each side. So its candidate builds on the cell two rows up and two columns to the left, plus 1."
+              }
+            ]
           }
         ]
       },
@@ -27633,9 +28009,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "表のセルをメソッドに入れよう。入れかえは<code>min</code>の候補がもう1つ増えるだけだよ。<code>a[i - 1] == b[j - 2]</code>で<code>a[i - 2] == b[j - 1]</code>なら、最後の2文字が入れかわっているから、<code>table[i - 2][j - 2] + 1</code>も選べるんだ。ただし<code>i &gt; 1</code>で<code>j &gt; 1</code>のときからね。"
             ],
-            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
+            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"], [\"ab\", \"bc\"], [\"ab\", \"ca\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
             "hint": "内側のループで、<code>best = [above, left, diagonal].min</code>のあとに<code>swap = i &gt; 1 &amp;&amp; j &gt; 1 &amp;&amp; a[i - 1] == b[j - 2] &amp;&amp; a[i - 2] == b[j - 1]</code>と<code>best = [best, table[i - 2][j - 2] + 1].min if swap</code>、それから<code>row &lt;&lt; best</code>。最後に<code>table.last.last</code>だよ。",
-            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")"
+            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")",
+            "feedback": [
+              {
+                "if": "(typo_distance(\"bacon\", \"bacon\") rescue nil) == 1 && (typo_distance(\"\", \"egg\") rescue nil) == 1",
+                "say": "0になるはずの<code>(\"bacon\", \"bacon\")</code>でも、<code>typo_distance</code>が1になっているよ。メソッドが外側のループで終わっていないかな？ <code>1.upto</code>が返すのは表じゃなくて、始まりの数なんだ。ループのあとで、最後のセル<code>table.last.last</code>を返そう。"
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil).is_a?(Array)",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code>が配列を返しているよ。でも距離は1つの数なんだ。表の最後の行の、最後のセルにあるよ。<code>table.last</code>が行で、もう1つ<code>last</code>をつけるとセルだね。"
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"bc\") rescue nil) == 1 || (typo_distance(\"ab\", \"ca\") rescue nil) == 1",
+                "say": "距離が小さすぎる単語があるよ。<code>\"ab\"</code>と<code>\"bc\"</code>や、<code>\"ab\"</code>と<code>\"ca\"</code>は、編集1回じゃなくて2回なんだ。動いた文字は1つだけだからね。入れかえは、2文字とも場所が変わったときだよ。2つの比較を<code>&amp;&amp;</code>でつなごう。"
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil) == 2",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code>が、レーベンシュタインと同じ2のままだよ。入れかえがまだ<code>min</code>に入っていないんだ。入れかえは、両方の単語で2文字ずつ使うよ。だから候補は、2行上で2列左のセルに1を足したものだね。"
+              }
+            ]
           }
         ]
       },
@@ -27763,9 +28157,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Mettez la cellule du tableau dans une méthode. L’échange est un candidat de plus pour le <code>min</code> : quand <code>a[i - 1] == b[j - 2]</code> et <code>a[i - 2] == b[j - 1]</code>, les deux dernières lettres sont inversées, et <code>table[i - 2][j - 2] + 1</code> est possible aussi – mais seulement à partir de <code>i &gt; 1</code> et <code>j &gt; 1</code>."
             ],
-            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
+            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"], [\"ab\", \"bc\"], [\"ab\", \"ca\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
             "hint": "Dans la boucle intérieure, après <code>best = [above, left, diagonal].min</code> : <code>swap = i &gt; 1 &amp;&amp; j &gt; 1 &amp;&amp; a[i - 1] == b[j - 2] &amp;&amp; a[i - 2] == b[j - 1]</code> et <code>best = [best, table[i - 2][j - 2] + 1].min if swap</code>, puis <code>row &lt;&lt; best</code>. À la fin, <code>table.last.last</code>.",
-            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")"
+            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")",
+            "feedback": [
+              {
+                "if": "(typo_distance(\"bacon\", \"bacon\") rescue nil) == 1 && (typo_distance(\"\", \"egg\") rescue nil) == 1",
+                "say": "<code>typo_distance</code> donne 1 même pour <code>(\"bacon\", \"bacon\")</code>, où l’on attend 0. La méthode se termine-t-elle par la boucle extérieure ? <code>1.upto</code> renvoie le nombre d’où elle est partie, pas votre tableau. Après la boucle, demandez la dernière cellule : <code>table.last.last</code>."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil).is_a?(Array)",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code> donne un array, mais la distance est un seul nombre. Il se trouve dans la dernière cellule de la dernière ligne : <code>table.last</code> est la ligne, un second <code>last</code> la cellule."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"bc\") rescue nil) == 1 || (typo_distance(\"ab\", \"ca\") rescue nil) == 1",
+                "say": "Certains mots sortent trop proches : <code>\"ab\"</code> et <code>\"bc\"</code>, ou <code>\"ab\"</code> et <code>\"ca\"</code>, sont à 2 modifications, pas à 1. Une seule lettre s’y est déplacée. Il y a échange quand les deux lettres ont changé de place : reliez les deux comparaisons avec <code>&amp;&amp;</code>."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil) == 2",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code> donne encore 2, comme avec Levenshtein : l’échange n’entre pas encore dans le <code>min</code>. Un échange consomme deux lettres de chaque côté. Son candidat part donc de la cellule deux lignes plus haut et deux colonnes à gauche, plus 1."
+              }
+            ]
           }
         ]
       },
@@ -27893,9 +28305,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Metti la cella della tabella in un metodo. Lo scambio è un candidato in più per il <code>min</code>: quando <code>a[i - 1] == b[j - 2]</code> e <code>a[i - 2] == b[j - 1]</code>, le ultime due lettere sono scambiate, ed è possibile anche <code>table[i - 2][j - 2] + 1</code>, ma solo da <code>i &gt; 1</code> e <code>j &gt; 1</code> in poi."
             ],
-            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
+            "check": "typo_distance(\"bcaon\", \"bacon\") == 1 && typo_distance(\"chunky\", \"chnuky\") == 1 && typo_distance(\"ab\", \"ba\") == 1 && typo_distance(\"toast\", \"otsat\") == 2 && typo_distance(\"chunky\", \"funky\") == 2 && typo_distance(\"abcd\", \"badc\") == 2 && typo_distance(\"\", \"egg\") == 3 && typo_distance(\"egg\", \"\") == 3 && typo_distance(\"bacon\", \"bacon\") == 0 && [[\"bacon\", \"beacon\"], [\"fox\", \"foxes\"], [\"pancake\", \"bacon\"], [\"kitten\", \"sitting\"], [\"ab\", \"bc\"], [\"ab\", \"ca\"]].all? { |x, y| typo_distance(x, y) == levenshtein_memo(x, y) }",
             "hint": "Nel ciclo interno, dopo <code>best = [above, left, diagonal].min</code>: <code>swap = i &gt; 1 &amp;&amp; j &gt; 1 &amp;&amp; a[i - 1] == b[j - 2] &amp;&amp; a[i - 2] == b[j - 1]</code> e <code>best = [best, table[i - 2][j - 2] + 1].min if swap</code>, poi <code>row &lt;&lt; best</code>. Alla fine, <code>table.last.last</code>.",
-            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")"
+            "solution": "def typo_distance(a, b)\n  table = [(0..b.length).to_a]\n  1.upto(a.length) do |i|\n    row = [i]\n    1.upto(b.length) do |j|\n      cost = a[i - 1] == b[j - 1] ? 0 : 1\n      above = table[i - 1][j] + 1\n      left = row[j - 1] + 1\n      diagonal = table[i - 1][j - 1] + cost\n      best = [above, left, diagonal].min\n      swap = i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]\n      best = [best, table[i - 2][j - 2] + 1].min if swap\n      row << best\n    end\n    table << row\n  end\n  table.last.last\nend\n\ntypo_distance(\"bcaon\", \"bacon\")",
+            "feedback": [
+              {
+                "if": "(typo_distance(\"bacon\", \"bacon\") rescue nil) == 1 && (typo_distance(\"\", \"egg\") rescue nil) == 1",
+                "say": "<code>typo_distance</code> dà 1 anche per <code>(\"bacon\", \"bacon\")</code>, dove dovrebbe uscire 0. Il metodo finisce con il ciclo esterno? <code>1.upto</code> restituisce il numero da cui è partito, non la tua tabella. Dopo il ciclo chiedi l'ultima cella: <code>table.last.last</code>."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil).is_a?(Array)",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code> dà un array, ma la distanza è un numero solo. Sta nell'ultima cella dell'ultima riga: <code>table.last</code> è la riga, un secondo <code>last</code> la cella."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"bc\") rescue nil) == 1 || (typo_distance(\"ab\", \"ca\") rescue nil) == 1",
+                "say": "Alcune parole risultano troppo vicine: <code>\"ab\"</code> e <code>\"bc\"</code>, oppure <code>\"ab\"</code> e <code>\"ca\"</code>, sono a 2 modifiche, non a 1. Lì si è spostata una lettera sola. È uno scambio quando tutte e due hanno cambiato posto: unisci i due confronti con <code>&amp;&amp;</code>."
+              },
+              {
+                "if": "(typo_distance(\"ab\", \"ba\") rescue nil) == 2",
+                "say": "<code>typo_distance(\"ab\", \"ba\")</code> dà ancora 2, come con Levenshtein: lo scambio non entra ancora nel <code>min</code>. Uno scambio consuma due lettere da ogni parte. Il suo candidato parte quindi dalla cella due righe più su e due colonne a sinistra, più 1."
+              }
+            ]
           }
         ]
       }
@@ -27997,9 +28427,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zähl die Nachbarn diesmal selbst, ohne <code>lebende_nachbarn</code>: Mit <code>zeilen</code> und <code>spalten</code> für die Grösse des Bretts liegt der Nachbar von <code>z, s</code> bei <code>(z + dz) % zeilen</code> und <code>(s + ds) % spalten</code> – immer auf dem Brett, es gibt also nichts zu prüfen."
             ],
-            "check": "->(g) { 20.times { g = naechste_generation_rund(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && naechste_generation_rund(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && naechste_generation_rund(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && naechste_generation_rund(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && naechste_generation_rund(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && ->(g) { naechste_generation_rund(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
+            "check": "->(g) { 20.times { g = naechste_generation_rund(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && naechste_generation_rund(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && naechste_generation_rund(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && naechste_generation_rund(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && naechste_generation_rund(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && naechste_generation_rund(%w[...... ...... ##...# ...... ......]) == %w[...... #..... #..... #..... ......] && ->(g) { naechste_generation_rund(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
             "hint": "Wie in der Aufgabe, aber gezählt wird mit <code>versatz.count { |dz, ds| gitter[(z + dz) % zeilen][(s + ds) % spalten] == \"#\" }</code>, mit <code>versatz = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]</code>, <code>zeilen = gitter.length</code> und <code>spalten = gitter[0].length</code>.",
-            "solution": "def naechste_generation_rund(gitter)\n  zeilen = gitter.length\n  spalten = gitter[0].length\n  versatz = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  zeilen.times.map do |z|\n    spalten.times.map do |s|\n      n = versatz.count do |dz, ds|\n        gitter[(z + dz) % zeilen][(s + ds) % spalten] == \"#\"\n      end\n      lebt = gitter[z][s] == \"#\"\n      n == 3 || (lebt && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs naechste_generation_rund(%w[....# ....# ....# ..... .....])"
+            "solution": "def naechste_generation_rund(gitter)\n  zeilen = gitter.length\n  spalten = gitter[0].length\n  versatz = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  zeilen.times.map do |z|\n    spalten.times.map do |s|\n      n = versatz.count do |dz, ds|\n        gitter[(z + dz) % zeilen][(s + ds) % spalten] == \"#\"\n      end\n      lebt = gitter[z][s] == \"#\"\n      n == 3 || (lebt && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs naechste_generation_rund(%w[....# ....# ....# ..... .....])",
+            "feedback": [
+              {
+                "if": "(naechste_generation_rund(%w[..... ..... .##.. ..... .....]) rescue nil) == %w[..... ..... .##.. ..... .....]",
+                "say": "Zwei lebende Zellen nebeneinander sollten sterben, denn jede hat nur eine Nachbarin. Auf deinem Brett leben sie weiter: Die Zelle selbst wird mitgezählt. Lass den Schritt <code>[0, 0]</code> weg, der nirgendwohin führt."
+              },
+              {
+                "if": "(naechste_generation_rund(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... ...## ..... .....]",
+                "say": "Der Blinker am rechten Rand verliert eine Zelle: Die dritte sollte links auftauchen. Gezählt wird noch bis zum Rand, wie bei <code>lebende_nachbarn</code>. Rechne den Platz der Nachbarin mit <code>%</code> aus, dann liegt keine mehr draussen."
+              },
+              {
+                "if": "(naechste_generation_rund(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... #..## ..... .....] && (naechste_generation_rund(%w[...... ...... ##...# ...... ......]) rescue nil) != %w[...... #..... #..... #..... ......]",
+                "say": "Auf einem 5 × 5-Brett kommt der Blinker richtig heraus, aber ein Brett mit 5 Zeilen und 6 Spalten geht schief. Die Zeile braucht <code>% zeilen</code>, die Spalte <code>% spalten</code>, beide am Gitter gemessen: <code>gitter.length</code> und <code>gitter[0].length</code>."
+              }
+            ]
           }
         ]
       },
@@ -28098,9 +28542,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Count the neighbours yourself this time, without <code>live_neighbours</code>: with <code>rows</code> and <code>cols</code> for the size of the board, the neighbour of <code>r, c</code> lies at <code>(r + dr) % rows</code> and <code>(c + dc) % cols</code> – always inside the board, so there is nothing to check."
             ],
-            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
+            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && next_generation_wrapped(%w[...... ...... ##...# ...... ......]) == %w[...... #..... #..... #..... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
             "hint": "As in the task, but the count is <code>offsets.count { |dr, dc| grid[(r + dr) % rows][(c + dc) % cols] == \"#\" }</code>, with <code>offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]</code>, <code>rows = grid.length</code> and <code>cols = grid[0].length</code>.",
-            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])"
+            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])",
+            "feedback": [
+              {
+                "if": "(next_generation_wrapped(%w[..... ..... .##.. ..... .....]) rescue nil) == %w[..... ..... .##.. ..... .....]",
+                "say": "Two living cells side by side should die, for each has only one neighbour. On your board they live on: the count includes the cell itself. Leave out the step <code>[0, 0]</code>, which goes nowhere."
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... ...## ..... .....]",
+                "say": "The blinker at the right edge loses a cell: its third one should come up on the left. Your count still stops at the edge, as <code>live_neighbours</code> does. Compute the neighbour's place with <code>%</code>, and no neighbour lies outside."
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... #..## ..... .....] && (next_generation_wrapped(%w[...... ...... ##...# ...... ......]) rescue nil) != %w[...... #..... #..... #..... ......]",
+                "say": "On a 5 × 5 board the blinker comes out right, but a board with 5 rows and 6 columns goes wrong. The row needs <code>% rows</code>, the column <code>% cols</code>, both measured on the grid: <code>grid.length</code> and <code>grid[0].length</code>."
+              }
+            ]
           }
         ]
       },
@@ -28199,9 +28657,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "今度は<code>live_neighbours</code>を使わずに、自分でとなりを数えよう。盤の大きさを<code>rows</code>と<code>cols</code>とすると、<code>r, c</code>のとなりは<code>(r + dr) % rows</code>と<code>(c + dc) % cols</code>にある。いつも盤の内側だから、確かめることは何もないんだ。"
             ],
-            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
+            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && next_generation_wrapped(%w[...... ...... ##...# ...... ......]) == %w[...... #..... #..... #..... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
             "hint": "課題と同じだけど、数えるのは<code>offsets.count { |dr, dc| grid[(r + dr) % rows][(c + dc) % cols] == \"#\" }</code>で、<code>offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]</code>、<code>rows = grid.length</code>、<code>cols = grid[0].length</code>だよ。",
-            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])"
+            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])",
+            "feedback": [
+              {
+                "if": "(next_generation_wrapped(%w[..... ..... .##.. ..... .....]) rescue nil) == %w[..... ..... .##.. ..... .....]",
+                "say": "2つ並んだ生きたセルは、となりが1つずつしかないから死ぬはずだよ。でもこの盤では生き残るんだ。セル自身も数えているからだね。どこにも動かない<code>[0, 0]</code>は外そう。"
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... ...## ..... .....]",
+                "say": "右のふちにあるブリンカーが、セルを1つなくしているよ。3つ目は左側に出てくるはずなんだ。数えるのが、<code>live_neighbours</code>と同じようにふちで止まっているよ。となりの場所を<code>%</code>で計算すれば、盤の外に出るとなりはなくなるんだ。"
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... #..## ..... .....] && (next_generation_wrapped(%w[...... ...... ##...# ...... ......]) rescue nil) != %w[...... #..... #..... #..... ......]",
+                "say": "5 × 5の盤ではブリンカーが正しく出るけど、5行6列の盤ではうまくいかないよ。行には<code>% rows</code>、列には<code>% cols</code>が必要なんだ。どちらの大きさも格子から求めよう。<code>grid.length</code>と<code>grid[0].length</code>だね。"
+              }
+            ]
           }
         ]
       },
@@ -28300,9 +28772,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Cette fois, comptez les voisines vous-même, sans <code>live_neighbours</code> : avec <code>rows</code> et <code>cols</code> pour la taille du plateau, la voisine de <code>r, c</code> se trouve en <code>(r + dr) % rows</code> et <code>(c + dc) % cols</code> – toujours dans le plateau, il n’y a donc rien à vérifier."
             ],
-            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
+            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && next_generation_wrapped(%w[...... ...... ##...# ...... ......]) == %w[...... #..... #..... #..... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
             "hint": "Comme dans l’exercice, mais le comptage est <code>offsets.count { |dr, dc| grid[(r + dr) % rows][(c + dc) % cols] == \"#\" }</code>, avec <code>offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]</code>, <code>rows = grid.length</code> et <code>cols = grid[0].length</code>.",
-            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])"
+            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])",
+            "feedback": [
+              {
+                "if": "(next_generation_wrapped(%w[..... ..... .##.. ..... .....]) rescue nil) == %w[..... ..... .##.. ..... .....]",
+                "say": "Deux cellules vivantes côte à côte devraient mourir, car chacune n’a qu’une voisine. Sur votre plateau, elles survivent : la cellule se compte elle-même. Retirez le pas <code>[0, 0]</code>, qui ne mène nulle part."
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... ...## ..... .....]",
+                "say": "Le clignotant au bord droit perd une cellule : la troisième devrait apparaître à gauche. Le comptage s’arrête encore au bord, comme dans <code>live_neighbours</code>. Calculez la place de la voisine avec <code>%</code>, et plus aucune ne tombe dehors."
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... #..## ..... .....] && (next_generation_wrapped(%w[...... ...... ##...# ...... ......]) rescue nil) != %w[...... #..... #..... #..... ......]",
+                "say": "Sur un plateau de 5 × 5, le clignotant sort juste, mais un plateau de 5 lignes et 6 colonnes tourne mal. La ligne a besoin de <code>% rows</code>, la colonne de <code>% cols</code>, tous deux mesurés sur la grille : <code>grid.length</code> et <code>grid[0].length</code>."
+              }
+            ]
           }
         ]
       },
@@ -28401,9 +28887,23 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Questa volta conta le vicine da solo, senza <code>live_neighbours</code>: con <code>rows</code> e <code>cols</code> per le dimensioni del tabellone, la vicina di <code>r, c</code> sta in <code>(r + dr) % rows</code> e <code>(c + dc) % cols</code>, sempre dentro il tabellone, quindi non c'è niente da controllare."
             ],
-            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
+            "check": "->(g) { 20.times { g = next_generation_wrapped(g) }; g }.(%w[.#... ..#.. ###.. ..... .....]) == %w[.#... ..#.. ###.. ..... .....] && next_generation_wrapped(%w[.#... ..#.. ###.. ..... .....]) == %w[..... #.#.. .##.. .#... .....] && next_generation_wrapped(%w[..... ....# ....# ....# .....]) == %w[..... ..... #..## ..... .....] && next_generation_wrapped(%w[#...# ..... ..... ..... #...#]) == %w[#...# ..... ..... ..... #...#] && next_generation_wrapped(%w[...... ...... .###.. ...... ...... ......]) == %w[...... ..#... ..#... ..#... ...... ......] && next_generation_wrapped(%w[...... ...... ##...# ...... ......]) == %w[...... #..... #..... #..... ......] && ->(g) { next_generation_wrapped(g); g == %w[..... ..... .###. ..... .....] }.(%w[..... ..... .###. ..... .....])",
             "hint": "Come nell'esercizio, ma il conteggio è <code>offsets.count { |dr, dc| grid[(r + dr) % rows][(c + dc) % cols] == \"#\" }</code>, con <code>offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]</code>, <code>rows = grid.length</code> e <code>cols = grid[0].length</code>.",
-            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])"
+            "solution": "def next_generation_wrapped(grid)\n  rows = grid.length\n  cols = grid[0].length\n  offsets = [-1, 0, 1].product([-1, 0, 1]) - [[0, 0]]\n  rows.times.map do |r|\n    cols.times.map do |c|\n      n = offsets.count do |dr, dc|\n        grid[(r + dr) % rows][(c + dc) % cols] == \"#\"\n      end\n      alive = grid[r][c] == \"#\"\n      n == 3 || (alive && n == 2) ? \"#\" : \".\"\n    end.join\n  end\nend\n\nputs next_generation_wrapped(%w[....# ....# ....# ..... .....])",
+            "feedback": [
+              {
+                "if": "(next_generation_wrapped(%w[..... ..... .##.. ..... .....]) rescue nil) == %w[..... ..... .##.. ..... .....]",
+                "say": "Due cellule vive una accanto all'altra dovrebbero morire, perché ognuna ha una sola vicina. Sul tuo tabellone sopravvivono: il conteggio comprende la cella stessa. Togli il passo <code>[0, 0]</code>, che non porta da nessuna parte."
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... ...## ..... .....]",
+                "say": "Il lampeggiatore sul bordo destro perde una cella: la terza dovrebbe spuntare a sinistra. Il conteggio si ferma ancora al bordo, come in <code>live_neighbours</code>. Calcola il posto della vicina con <code>%</code>, e nessuna cade più fuori."
+              },
+              {
+                "if": "(next_generation_wrapped(%w[..... ....# ....# ....# .....]) rescue nil) == %w[..... ..... #..## ..... .....] && (next_generation_wrapped(%w[...... ...... ##...# ...... ......]) rescue nil) != %w[...... #..... #..... #..... ......]",
+                "say": "Su un tabellone 5 × 5 il lampeggiatore viene giusto, ma con 5 righe e 6 colonne qualcosa va storto. Alla riga serve <code>% rows</code>, alla colonna <code>% cols</code>, tutti e due misurati sulla griglia: <code>grid.length</code> e <code>grid[0].length</code>."
+              }
+            ]
           }
         ]
       }
@@ -28515,7 +29015,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(t) { (1..20).all? { |s| plappern(t, \"der\", 8, Random.new(s)) == plappern(t, \"der\", 8, Random.new(s)) } && (1..20).map { |s| plappern(t, \"der\", 8, Random.new(s)) }.uniq.size > 2 && (1..20).all? { |s| plappern(t, \"der\", 8, Random.new(s)).split.then { |w| w.first == \"der\" && w.size <= 8 && w.each_cons(2).all? { |a, b| t.fetch(a, []).include?(b) } && (w.size == 8 || t.fetch(w.last, []).empty?) } } && plappern(t, \"mond\", 5, Random.new(1)) == \"mond\" && plappern(t, \"der\", 1, Random.new(1)) == \"der\" && plappern({ \"knuspriger\" => [\"speck\"], \"speck\" => [\"knuspriger\"] }, \"knuspriger\", 5, Random.new(3)) == \"knuspriger speck knuspriger speck knuspriger\" }.({ \"der\" => [\"fuchs\", \"fuchs\", \"kater\", \"mond\"], \"fuchs\" => [\"frisst\", \"singt\"], \"frisst\" => [\"speck\", \"toast\"], \"singt\" => [\"mit\"], \"mit\" => [\"der\"], \"kater\" => [\"frisst\"], \"speck\" => [], \"toast\" => [\"singt\"] })",
             "hint": "<code>while woerter.length &lt; n</code>, darin <code>nachfolger = tabelle.fetch(woerter.last, [])</code>, <code>break if nachfolger.empty?</code> und <code>woerter &lt;&lt; nachfolger.sample(random: wuerfel)</code>; nach der Schleife <code>woerter.join(\" \")</code>.",
-            "solution": "def plappern(tabelle, start, n, wuerfel)\n  woerter = [start]\n  while woerter.length < n\n    nachfolger = tabelle.fetch(woerter.last, [])\n    break if nachfolger.empty?\n    woerter << nachfolger.sample(random: wuerfel)\n  end\n  woerter.join(\" \")\nend\n\nplappern(tabelle, \"der\", 12, Random.new(24))"
+            "solution": "def plappern(tabelle, start, n, wuerfel)\n  woerter = [start]\n  while woerter.length < n\n    nachfolger = tabelle.fetch(woerter.last, [])\n    break if nachfolger.empty?\n    woerter << nachfolger.sample(random: wuerfel)\n  end\n  woerter.join(\" \")\nend\n\nplappern(tabelle, \"der\", 12, Random.new(24))",
+            "feedback": [
+              {
+                "if": "(plappern({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil).is_a?(Array)",
+                "say": "<code>plappern</code> gibt die Wörter als Array zurück. Die Aufgabe möchte einen Text, einen einzigen String: <code>join(\" \")</code> setzt die Wörter mit Leerzeichen dazwischen zusammen."
+              },
+              {
+                "if": "(plappern({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a a\"",
+                "say": "Bei <code>n</code> = 3 hat dein Text 4 Wörter. Das Startwort zählt mit: Danach dürfen nur noch <code>n - 1</code> weitere folgen. Eine Schleife, solange <code>woerter.length &lt; n</code> gilt, zählt es für dich mit."
+              },
+              {
+                "if": "->(t) { plappern(t, \"a\", 60, Random.new(7)) != plappern(t, \"a\", 60, Random.new(7)) }.({ \"a\" => [\"a\", \"b\"], \"b\" => [\"a\", \"b\"] })",
+                "say": "Derselbe Startwert ergibt jedes Mal einen anderen Text. Die Methode zieht mit eigenen Zufallszahlen, nicht mit dem <code>wuerfel</code>, den du übergibst. Gib ihn bei jedem Ziehen weiter: <code>sample(random: wuerfel)</code>."
+              },
+              {
+                "if": "(plappern({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a\" && [{ \"a\" => [\"b\"] }, { \"a\" => [\"b\"], \"b\" => [] }].any? { |t| (plappern(t, \"a\", 5, Random.new(1)) rescue nil) != \"a b\" }",
+                "say": "Der Text soll bei einem Wort ohne Nachfolger enden. Steht ein Wort nicht in der Tabelle, gibt <code>tabelle[wort]</code> <code>nil</code>, und <code>sample</code> auf einer leeren Liste gibt auch <code>nil</code>. <code>tabelle.fetch(wort, [])</code> macht aus dem ersten Fall eine leere Liste; ist die Liste leer, verlass die Schleife mit <code>break</code>."
+              }
+            ]
           }
         ]
       },
@@ -28624,7 +29142,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(t) { (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)) == babble(t, \"the\", 8, Random.new(s)) } && (1..20).map { |s| babble(t, \"the\", 8, Random.new(s)) }.uniq.size > 2 && (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)).split.then { |w| w.first == \"the\" && w.size <= 8 && w.each_cons(2).all? { |a, b| t.fetch(a, []).include?(b) } && (w.size == 8 || t.fetch(w.last, []).empty?) } } && babble(t, \"moon\", 5, Random.new(1)) == \"moon\" && babble(t, \"the\", 1, Random.new(1)) == \"the\" && babble({ \"chunky\" => [\"bacon\"], \"bacon\" => [\"chunky\"] }, \"chunky\", 5, Random.new(3)) == \"chunky bacon chunky bacon chunky\" }.({ \"the\" => [\"fox\", \"fox\", \"cat\", \"moon\"], \"fox\" => [\"eats\", \"sings\"], \"eats\" => [\"bacon\", \"toast\"], \"sings\" => [\"to\"], \"to\" => [\"the\"], \"cat\" => [\"eats\"], \"bacon\" => [], \"toast\" => [\"sings\"] })",
             "hint": "<code>while words.length &lt; n</code>, inside <code>followers = table.fetch(words.last, [])</code>, <code>break if followers.empty?</code> and <code>words &lt;&lt; followers.sample(random: random)</code>; after the loop <code>words.join(\" \")</code>.",
-            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))"
+            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))",
+            "feedback": [
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil).is_a?(Array)",
+                "say": "<code>babble</code> returns the words as an array. The task wants a text, one string: <code>join(\" \")</code> puts the words together with spaces in between."
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a a\"",
+                "say": "With <code>n</code> = 3 your text has 4 words. The start word counts too: after it only <code>n - 1</code> more may follow. Looping while <code>words.length &lt; n</code> counts it for you."
+              },
+              {
+                "if": "->(t) { babble(t, \"a\", 60, Random.new(7)) != babble(t, \"a\", 60, Random.new(7)) }.({ \"a\" => [\"a\", \"b\"], \"b\" => [\"a\", \"b\"] })",
+                "say": "The same seed gives a different text each time. The method draws with random numbers of its own, not from the <code>random</code> you pass in. Hand it on at every draw: <code>sample(random: random)</code>."
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a\" && [{ \"a\" => [\"b\"] }, { \"a\" => [\"b\"], \"b\" => [] }].any? { |t| (babble(t, \"a\", 5, Random.new(1)) rescue nil) != \"a b\" }",
+                "say": "The text should end at a word without followers. For a word that isn't in the table <code>table[word]</code> gives <code>nil</code>, and <code>sample</code> on an empty list gives <code>nil</code> too. <code>table.fetch(word, [])</code> makes the first case an empty list; when the list is empty, leave the loop with <code>break</code>."
+              }
+            ]
           }
         ]
       },
@@ -28733,7 +29269,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(t) { (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)) == babble(t, \"the\", 8, Random.new(s)) } && (1..20).map { |s| babble(t, \"the\", 8, Random.new(s)) }.uniq.size > 2 && (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)).split.then { |w| w.first == \"the\" && w.size <= 8 && w.each_cons(2).all? { |a, b| t.fetch(a, []).include?(b) } && (w.size == 8 || t.fetch(w.last, []).empty?) } } && babble(t, \"moon\", 5, Random.new(1)) == \"moon\" && babble(t, \"the\", 1, Random.new(1)) == \"the\" && babble({ \"chunky\" => [\"bacon\"], \"bacon\" => [\"chunky\"] }, \"chunky\", 5, Random.new(3)) == \"chunky bacon chunky bacon chunky\" }.({ \"the\" => [\"fox\", \"fox\", \"cat\", \"moon\"], \"fox\" => [\"eats\", \"sings\"], \"eats\" => [\"bacon\", \"toast\"], \"sings\" => [\"to\"], \"to\" => [\"the\"], \"cat\" => [\"eats\"], \"bacon\" => [], \"toast\" => [\"sings\"] })",
             "hint": "<code>while words.length &lt; n</code>、中に<code>followers = table.fetch(words.last, [])</code>、<code>break if followers.empty?</code>、<code>words &lt;&lt; followers.sample(random: random)</code>。ループのあとで<code>words.join(\" \")</code>だよ。",
-            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))"
+            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))",
+            "feedback": [
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil).is_a?(Array)",
+                "say": "<code>babble</code>が単語を配列で返しているよ。課題がほしいのは文章、つまり1つの文字列なんだ。<code>join(\" \")</code>で、間にスペースを入れてつなごう。"
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a a\"",
+                "say": "<code>n</code>が3のとき、4語の文になっているよ。最初の単語も数に入るから、そのあとに続けられるのは<code>n - 1</code>語までなんだ。<code>words.length &lt; n</code>のあいだ繰り返せば、最初の単語も数えてくれるよ。"
+              },
+              {
+                "if": "->(t) { babble(t, \"a\", 60, Random.new(7)) != babble(t, \"a\", 60, Random.new(7)) }.({ \"a\" => [\"a\", \"b\"], \"b\" => [\"a\", \"b\"] })",
+                "say": "同じ種なのに、毎回ちがう文になるよ。渡した<code>random</code>じゃなくて、別の乱数で選んでいるんだ。選ぶたびに<code>sample(random: random)</code>と渡そう。"
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a\" && [{ \"a\" => [\"b\"] }, { \"a\" => [\"b\"], \"b\" => [] }].any? { |t| (babble(t, \"a\", 5, Random.new(1)) rescue nil) != \"a b\" }",
+                "say": "あとに来る単語がないところで、文は終わるはずだよ。表にない単語だと<code>table[word]</code>は<code>nil</code>、空のリストだと<code>sample</code>も<code>nil</code>になるんだ。<code>table.fetch(word, [])</code>なら、表にない単語でも空のリストになるよ。リストが空なら<code>break</code>でループをぬけよう。"
+              }
+            ]
           }
         ]
       },
@@ -28842,7 +29396,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(t) { (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)) == babble(t, \"the\", 8, Random.new(s)) } && (1..20).map { |s| babble(t, \"the\", 8, Random.new(s)) }.uniq.size > 2 && (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)).split.then { |w| w.first == \"the\" && w.size <= 8 && w.each_cons(2).all? { |a, b| t.fetch(a, []).include?(b) } && (w.size == 8 || t.fetch(w.last, []).empty?) } } && babble(t, \"moon\", 5, Random.new(1)) == \"moon\" && babble(t, \"the\", 1, Random.new(1)) == \"the\" && babble({ \"chunky\" => [\"bacon\"], \"bacon\" => [\"chunky\"] }, \"chunky\", 5, Random.new(3)) == \"chunky bacon chunky bacon chunky\" }.({ \"the\" => [\"fox\", \"fox\", \"cat\", \"moon\"], \"fox\" => [\"eats\", \"sings\"], \"eats\" => [\"bacon\", \"toast\"], \"sings\" => [\"to\"], \"to\" => [\"the\"], \"cat\" => [\"eats\"], \"bacon\" => [], \"toast\" => [\"sings\"] })",
             "hint": "<code>while words.length &lt; n</code>, à l’intérieur <code>followers = table.fetch(words.last, [])</code>, <code>break if followers.empty?</code> et <code>words &lt;&lt; followers.sample(random: random)</code> ; après la boucle, <code>words.join(\" \")</code>.",
-            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))"
+            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))",
+            "feedback": [
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil).is_a?(Array)",
+                "say": "<code>babble</code> renvoie les mots dans un array. L’exercice demande un texte, une seule chaîne : <code>join(\" \")</code> assemble les mots avec des espaces entre eux."
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a a\"",
+                "say": "Avec <code>n</code> = 3, votre texte compte 4 mots. Le mot de départ compte aussi : après lui, il n’en faut plus que <code>n - 1</code>. Une boucle tant que <code>words.length &lt; n</code> le compte pour vous."
+              },
+              {
+                "if": "->(t) { babble(t, \"a\", 60, Random.new(7)) != babble(t, \"a\", 60, Random.new(7)) }.({ \"a\" => [\"a\", \"b\"], \"b\" => [\"a\", \"b\"] })",
+                "say": "La même graine donne chaque fois un autre texte. La méthode tire avec d’autres nombres aléatoires, et non avec le <code>random</code> que vous passez. Transmettez-le à chaque tirage : <code>sample(random: random)</code>."
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a\" && [{ \"a\" => [\"b\"] }, { \"a\" => [\"b\"], \"b\" => [] }].any? { |t| (babble(t, \"a\", 5, Random.new(1)) rescue nil) != \"a b\" }",
+                "say": "Le texte doit s’arrêter à un mot sans successeur. Pour un mot absent de la table, <code>table[word]</code> donne <code>nil</code>, et <code>sample</code> sur une liste vide donne <code>nil</code> aussi. <code>table.fetch(word, [])</code> fait du premier cas une liste vide ; quand la liste est vide, quittez la boucle avec <code>break</code>."
+              }
+            ]
           }
         ]
       },
@@ -28951,7 +29523,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(t) { (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)) == babble(t, \"the\", 8, Random.new(s)) } && (1..20).map { |s| babble(t, \"the\", 8, Random.new(s)) }.uniq.size > 2 && (1..20).all? { |s| babble(t, \"the\", 8, Random.new(s)).split.then { |w| w.first == \"the\" && w.size <= 8 && w.each_cons(2).all? { |a, b| t.fetch(a, []).include?(b) } && (w.size == 8 || t.fetch(w.last, []).empty?) } } && babble(t, \"moon\", 5, Random.new(1)) == \"moon\" && babble(t, \"the\", 1, Random.new(1)) == \"the\" && babble({ \"chunky\" => [\"bacon\"], \"bacon\" => [\"chunky\"] }, \"chunky\", 5, Random.new(3)) == \"chunky bacon chunky bacon chunky\" }.({ \"the\" => [\"fox\", \"fox\", \"cat\", \"moon\"], \"fox\" => [\"eats\", \"sings\"], \"eats\" => [\"bacon\", \"toast\"], \"sings\" => [\"to\"], \"to\" => [\"the\"], \"cat\" => [\"eats\"], \"bacon\" => [], \"toast\" => [\"sings\"] })",
             "hint": "<code>while words.length &lt; n</code>, dentro <code>followers = table.fetch(words.last, [])</code>, <code>break if followers.empty?</code> e <code>words &lt;&lt; followers.sample(random: random)</code>; dopo il ciclo <code>words.join(\" \")</code>.",
-            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))"
+            "solution": "def babble(table, start, n, random)\n  words = [start]\n  while words.length < n\n    followers = table.fetch(words.last, [])\n    break if followers.empty?\n    words << followers.sample(random: random)\n  end\n  words.join(\" \")\nend\n\nbabble(table, \"the\", 12, Random.new(24))",
+            "feedback": [
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil).is_a?(Array)",
+                "say": "<code>babble</code> restituisce le parole in un array. L'esercizio vuole un testo, una stringa sola: <code>join(\" \")</code> unisce le parole con degli spazi in mezzo."
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a a\"",
+                "say": "Con <code>n</code> = 3 il tuo testo ha 4 parole. Conta anche la parola iniziale: dopo ne possono seguire solo altre <code>n - 1</code>. Un ciclo che gira finché <code>words.length &lt; n</code> la conta per te."
+              },
+              {
+                "if": "->(t) { babble(t, \"a\", 60, Random.new(7)) != babble(t, \"a\", 60, Random.new(7)) }.({ \"a\" => [\"a\", \"b\"], \"b\" => [\"a\", \"b\"] })",
+                "say": "Lo stesso seme dà ogni volta un testo diverso. Il metodo estrae con altri numeri casuali, non con il <code>random</code> che gli passi. Passalo a ogni estrazione: <code>sample(random: random)</code>."
+              },
+              {
+                "if": "(babble({ \"a\" => [\"a\"] }, \"a\", 3, Random.new(1)) rescue nil) == \"a a a\" && [{ \"a\" => [\"b\"] }, { \"a\" => [\"b\"], \"b\" => [] }].any? { |t| (babble(t, \"a\", 5, Random.new(1)) rescue nil) != \"a b\" }",
+                "say": "Il testo deve finire a una parola senza successori. Per una parola che non è nella tabella <code>table[word]</code> dà <code>nil</code>, e anche <code>sample</code> su un elenco vuoto dà <code>nil</code>. <code>table.fetch(word, [])</code> trasforma il primo caso in un elenco vuoto; quando l'elenco è vuoto, esci dal ciclo con <code>break</code>."
+              }
+            ]
           }
         ]
       }
@@ -29045,9 +29635,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>Data.define(:grad) do … end</code> funktioniert wie <code>Struct.new</code>. Für <code>waermer</code> macht <code>with(grad: …)</code> die Kopie – <code>grad</code> selbst änderst du nie."
             ],
-            "check": "Temperatur < Data && Temperatur.new(grad: 20).then { |t| t.fahrenheit == 68.0 && t.waermer(5).grad == 25 && t.waermer(5).is_a?(Temperatur) && t.grad == 20 && !t.respond_to?(:grad=) }",
+            "check": "Temperatur < Data && Temperatur.new(grad: 20).then { |t| t.fahrenheit == 68.0 && t.waermer(5).grad == 25 && t.waermer(5).is_a?(Temperatur) && t.grad == 20 && !t.respond_to?(:grad=) } && Temperatur.new(grad: 21).then { |t| (t.fahrenheit - 69.8).abs < 0.05 && t.waermer(-3).grad == 18 }",
             "hint": "<code>def fahrenheit</code> → <code>grad * 9 / 5.0 + 32</code>, und <code>def waermer(um)</code> → <code>with(grad: grad + um)</code>.",
-            "solution": "Temperatur = Data.define(:grad) do\n  def fahrenheit\n    grad * 9 / 5.0 + 32\n  end\n\n  def waermer(um)\n    with(grad: grad + um)\n  end\nend\n\nTemperatur.new(grad: 20).waermer(5)"
+            "solution": "Temperatur = Data.define(:grad) do\n  def fahrenheit\n    grad * 9 / 5.0 + 32\n  end\n\n  def waermer(um)\n    with(grad: grad + um)\n  end\nend\n\nTemperatur.new(grad: 20).waermer(5)",
+            "feedback": [
+              {
+                "if": "(Temperatur < Struct rescue false)",
+                "say": "<code>Temperatur</code> ist hier ein Struct, und dessen Felder lassen sich später ändern. Die Aufgabe möchte <code>Data.define(:grad)</code>: Seine Objekte bleiben, wie sie sind, und <code>with</code> macht eine geänderte Kopie."
+              },
+              {
+                "if": "(Temperatur.new(grad: 21).fahrenheit == 69 rescue false)",
+                "say": "21 °C sind 69,8 °F, aber <code>fahrenheit</code> ergibt 69. Teilst du zwei ganze Zahlen, lässt Ruby den Rest weg. Teil durch <code>5.0</code>, dann bleiben die Nachkommastellen."
+              },
+              {
+                "if": "(Temperatur.new(grad: 20).waermer(5).is_a?(Numeric) rescue false)",
+                "say": "<code>waermer(5)</code> gibt eine blosse Zahl zurück. Die Aufgabe möchte eine neue <code>Temperatur</code>: <code>with(grad: …)</code> kopiert das Objekt und setzt deine Zahl in die Kopie ein."
+              },
+              {
+                "if": "(Temperatur.new(grad: 20).waermer(5).grad == 5 rescue false)",
+                "say": "20 °C, um 5 Grad wärmer, sollten 25 sein, aber in der Kopie steht 5. <code>with</code> setzt genau den Wert ein, den du angibst. Zähl also vorher zusammen: <code>grad + um</code>."
+              }
+            ]
           }
         ]
       },
@@ -29138,9 +29746,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>Data.define(:degrees) do … end</code> works like <code>Struct.new</code>. For <code>warmer</code>, <code>with(degrees: …)</code> makes the copy – you never change <code>degrees</code> itself."
             ],
-            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) }",
+            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) } && Temperature.new(degrees: 21).then { |t| (t.fahrenheit - 69.8).abs < 0.05 && t.warmer(-3).degrees == 18 }",
             "hint": "<code>def fahrenheit</code> → <code>degrees * 9 / 5.0 + 32</code>, and <code>def warmer(by)</code> → <code>with(degrees: degrees + by)</code>.",
-            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)"
+            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)",
+            "feedback": [
+              {
+                "if": "(Temperature < Struct rescue false)",
+                "say": "<code>Temperature</code> is a Struct here, and the fields of a Struct can be changed later. The task wants <code>Data.define(:degrees)</code>: its objects stay as they are, and <code>with</code> makes a changed copy."
+              },
+              {
+                "if": "(Temperature.new(degrees: 21).fahrenheit == 69 rescue false)",
+                "say": "21 °C are 69.8 °F, but <code>fahrenheit</code> gives 69. When you divide two whole numbers, Ruby drops the rest. Divide by <code>5.0</code>, and the decimals stay."
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).is_a?(Numeric) rescue false)",
+                "say": "<code>warmer(5)</code> returns a bare number. The task wants a new <code>Temperature</code>: <code>with(degrees: …)</code> copies the object and puts your number into the copy."
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).degrees == 5 rescue false)",
+                "say": "20 °C, 5 degrees warmer, should be 25, but the copy holds 5. <code>with</code> puts in exactly the value you give it, so add first: <code>degrees + by</code>."
+              }
+            ]
           }
         ]
       },
@@ -29231,9 +29857,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>Data.define(:degrees) do … end</code>は<code>Struct.new</code>と同じように使えるよ。<code>warmer</code>では<code>with(degrees: …)</code>がコピーを作るんだ。<code>degrees</code>そのものは変えないよ。"
             ],
-            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) }",
+            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) } && Temperature.new(degrees: 21).then { |t| (t.fahrenheit - 69.8).abs < 0.05 && t.warmer(-3).degrees == 18 }",
             "hint": "<code>def fahrenheit</code> → <code>degrees * 9 / 5.0 + 32</code>、<code>def warmer(by)</code> → <code>with(degrees: degrees + by)</code>だよ。",
-            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)"
+            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)",
+            "feedback": [
+              {
+                "if": "(Temperature < Struct rescue false)",
+                "say": "ここの<code>Temperature</code>はStructだね。Structのフィールドは、あとから変えられるんだ。課題で使うのは<code>Data.define(:degrees)</code>。オブジェクトは変わらないままで、変えたコピーは<code>with</code>が作ってくれるよ。"
+              },
+              {
+                "if": "(Temperature.new(degrees: 21).fahrenheit == 69 rescue false)",
+                "say": "21 °Cは69.8 °Fなのに、<code>fahrenheit</code>が69になっているよ。整数を整数で割ると、Rubyは小数の部分を切り捨てるんだ。<code>5.0</code>で割れば、小数が残るよ。"
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).is_a?(Numeric) rescue false)",
+                "say": "<code>warmer(5)</code>がただの数を返しているよ。課題がほしいのは新しい<code>Temperature</code>なんだ。<code>with(degrees: …)</code>なら、オブジェクトをコピーして、その中に数を入れてくれるよ。"
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).degrees == 5 rescue false)",
+                "say": "20 °Cより5度暖かいと25のはずなのに、コピーには5が入っているよ。<code>with</code>は、渡した値をそのまま入れるんだ。だから、先に<code>degrees + by</code>と足しておこう。"
+              }
+            ]
           }
         ]
       },
@@ -29324,9 +29968,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>Data.define(:degrees) do … end</code> fonctionne comme <code>Struct.new</code>. Pour <code>warmer</code>, <code>with(degrees: …)</code> crée la copie : vous ne modifiez jamais <code>degrees</code> lui-même."
             ],
-            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) }",
+            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) } && Temperature.new(degrees: 21).then { |t| (t.fahrenheit - 69.8).abs < 0.05 && t.warmer(-3).degrees == 18 }",
             "hint": "<code>def fahrenheit</code> → <code>degrees * 9 / 5.0 + 32</code>, et <code>def warmer(by)</code> → <code>with(degrees: degrees + by)</code>.",
-            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)"
+            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)",
+            "feedback": [
+              {
+                "if": "(Temperature < Struct rescue false)",
+                "say": "<code>Temperature</code> est ici un Struct, dont les champs peuvent changer après coup. L'exercice demande <code>Data.define(:degrees)</code> : ses objets restent tels quels, et <code>with</code> crée une copie modifiée."
+              },
+              {
+                "if": "(Temperature.new(degrees: 21).fahrenheit == 69 rescue false)",
+                "say": "21 °C font 69,8 °F, mais <code>fahrenheit</code> donne 69. Quand vous divisez deux nombres entiers, Ruby laisse tomber le reste. Divisez par <code>5.0</code>, et les décimales restent."
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).is_a?(Numeric) rescue false)",
+                "say": "<code>warmer(5)</code> renvoie un simple nombre. L'exercice demande une nouvelle <code>Temperature</code> : <code>with(degrees: …)</code> copie l'objet et place votre nombre dans la copie."
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).degrees == 5 rescue false)",
+                "say": "20 °C, plus chaud de 5 degrés, cela devrait faire 25, mais la copie contient 5. <code>with</code> place exactement la valeur que vous lui donnez : faites donc d'abord l'addition, <code>degrees + by</code>."
+              }
+            ]
           }
         ]
       },
@@ -29417,9 +30079,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>Data.define(:degrees) do … end</code> funziona come <code>Struct.new</code>. Per <code>warmer</code> la copia la crea <code>with(degrees: …)</code>: non modifichi mai <code>degrees</code> stesso."
             ],
-            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) }",
+            "check": "Temperature < Data && Temperature.new(degrees: 20).then { |t| t.fahrenheit == 68.0 && t.warmer(5).degrees == 25 && t.warmer(5).is_a?(Temperature) && t.degrees == 20 && !t.respond_to?(:degrees=) } && Temperature.new(degrees: 21).then { |t| (t.fahrenheit - 69.8).abs < 0.05 && t.warmer(-3).degrees == 18 }",
             "hint": "<code>def fahrenheit</code> → <code>degrees * 9 / 5.0 + 32</code>, e <code>def warmer(by)</code> → <code>with(degrees: degrees + by)</code>.",
-            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)"
+            "solution": "Temperature = Data.define(:degrees) do\n  def fahrenheit\n    degrees * 9 / 5.0 + 32\n  end\n\n  def warmer(by)\n    with(degrees: degrees + by)\n  end\nend\n\nTemperature.new(degrees: 20).warmer(5)",
+            "feedback": [
+              {
+                "if": "(Temperature < Struct rescue false)",
+                "say": "Qui <code>Temperature</code> è uno Struct, e i suoi campi si possono cambiare anche dopo. L'esercizio vuole <code>Data.define(:degrees)</code>: i suoi oggetti restano come sono, e <code>with</code> crea una copia modificata."
+              },
+              {
+                "if": "(Temperature.new(degrees: 21).fahrenheit == 69 rescue false)",
+                "say": "21 °C sono 69,8 °F, ma <code>fahrenheit</code> dà 69. Quando dividi due numeri interi, Ruby lascia cadere il resto. Dividi per <code>5.0</code>, e i decimali restano."
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).is_a?(Numeric) rescue false)",
+                "say": "<code>warmer(5)</code> restituisce un numero e basta. L'esercizio vuole una nuova <code>Temperature</code>: <code>with(degrees: …)</code> copia l'oggetto e mette il tuo numero nella copia."
+              },
+              {
+                "if": "(Temperature.new(degrees: 20).warmer(5).degrees == 5 rescue false)",
+                "say": "20 °C, più caldi di 5 gradi, dovrebbero fare 25, ma la copia contiene 5. <code>with</code> mette esattamente il valore che gli dai, quindi prima somma: <code>degrees + by</code>."
+              }
+            ]
           }
         ]
       }
@@ -29530,7 +30210,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Sparschwein.is_a?(Class) && Sparschwein.new.stand == 0 && ->(a, b) { a.einwerfen(50); a.einwerfen(20); b.einwerfen(5); a.stand == 70 && b.stand == 5 }.call(Sparschwein.new, Sparschwein.new)",
             "hint": "<code>def initialize; @rappen = 0; end</code>, <code>def einwerfen(rappen); @rappen += rappen; end</code> und <code>def stand; @rappen; end</code> – dann die vier Zeilen unten einkommentieren.",
-            "solution": "class Sparschwein\n  def initialize\n    @rappen = 0\n  end\n\n  def einwerfen(rappen)\n    @rappen += rappen\n  end\n\n  def stand\n    @rappen\n  end\nend\n\nschwein = Sparschwein.new\nschwein.einwerfen(50)\nschwein.einwerfen(20)\nschwein.stand"
+            "solution": "class Sparschwein\n  def initialize\n    @rappen = 0\n  end\n\n  def einwerfen(rappen)\n    @rappen += rappen\n  end\n\n  def stand\n    @rappen\n  end\nend\n\nschwein = Sparschwein.new\nschwein.einwerfen(50)\nschwein.einwerfen(20)\nschwein.stand",
+            "feedback": [
+              {
+                "if": "->(b) { b.einwerfen(50); b.stand.nil? }.(Sparschwein.new)",
+                "say": "Nach <code>einwerfen(50)</code> ergibt <code>stand</code> <code>nil</code>. Steht <code>puts</code> darin, zeigt <code>stand</code> den Betrag und gibt <code>nil</code> zurück. Schreib die Instanzvariable allein in die letzte Zeile, dann kommt der Betrag zurück."
+              },
+              {
+                "if": "(Sparschwein.new.stand.nil? rescue false)",
+                "say": "Ein neues, leeres Sparschwein ergibt bei <code>stand</code> <code>nil</code>, und es sollte 0 sein. Die Instanzvariable hat vor der ersten Münze keinen Wert. Gib ihr einen in <code>initialize</code>, und schreib sie mit dem <code>@</code>: Ohne das ist die 0 weg, sobald <code>initialize</code> endet."
+              },
+              {
+                "if": "->(b) { b.einwerfen(50); b.einwerfen(20); b.stand == 20 }.(Sparschwein.new)",
+                "say": "Nach <code>einwerfen(50)</code> und <code>einwerfen(20)</code> ergibt <code>stand</code> 20: Die neuen Münzen ersetzen die alten. <code>=</code> speichert einen neuen Wert, <code>+=</code> zählt zu dem dazu, was schon da ist."
+              },
+              {
+                "if": "->(a, b) { before = b.stand; a.einwerfen(50); b.stand == before + 50 }.(Sparschwein.new, Sparschwein.new)",
+                "say": "Zwei Sparschweine teilen sich die Münzen: 50 im ersten tauchen auch im zweiten auf. <code>@@</code> und <code>$</code> machen eine einzige Variable für alle. Eine Instanzvariable, mit einem <code>@</code>, gehört einem Sparschwein allein."
+              }
+            ]
           }
         ]
       },
@@ -29639,7 +30337,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>, <code>def add(cents); @cents += cents; end</code> and <code>def total; @cents; end</code> – then uncomment the four lines below.",
-            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
+            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total",
+            "feedback": [
+              {
+                "if": "->(b) { b.add(50); b.total.nil? }.(PiggyBank.new)",
+                "say": "After <code>add(50)</code>, <code>total</code> gives <code>nil</code>. With <code>puts</code> inside, <code>total</code> shows the amount and returns <code>nil</code>. Put the instance variable alone on its last line, so that the amount comes back."
+              },
+              {
+                "if": "(PiggyBank.new.total.nil? rescue false)",
+                "say": "A new, empty piggy bank gives <code>nil</code> for <code>total</code>, and it should be 0. The instance variable has no value before the first coin. Give it one in <code>initialize</code>, and write it with the <code>@</code>: without it, the 0 is gone when <code>initialize</code> ends."
+              },
+              {
+                "if": "->(b) { b.add(50); b.add(20); b.total == 20 }.(PiggyBank.new)",
+                "say": "After <code>add(50)</code> and <code>add(20)</code>, <code>total</code> gives 20: the new coins replace the old ones. <code>=</code> stores a new value, <code>+=</code> adds to what is already there."
+              },
+              {
+                "if": "->(a, b) { before = b.total; a.add(50); b.total == before + 50 }.(PiggyBank.new, PiggyBank.new)",
+                "say": "Two piggy banks share their coins: 50 put into the first turns up in the second. <code>@@</code> and <code>$</code> make one variable for all of them. An instance variable, with one <code>@</code>, belongs to one piggy bank alone."
+              }
+            ]
           }
         ]
       },
@@ -29748,7 +30464,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>、<code>def add(cents); @cents += cents; end</code>、<code>def total; @cents; end</code>。それから下の4行のコメントを外してね。",
-            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
+            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total",
+            "feedback": [
+              {
+                "if": "->(b) { b.add(50); b.total.nil? }.(PiggyBank.new)",
+                "say": "<code>add(50)</code>のあとの<code>total</code>が<code>nil</code>になっているよ。中に<code>puts</code>があると、<code>total</code>は金額を表示して<code>nil</code>を返すんだ。最後の行をインスタンス変数だけにすれば、金額が返ってくるよ。"
+              },
+              {
+                "if": "(PiggyBank.new.total.nil? rescue false)",
+                "say": "新しい空の貯金箱の<code>total</code>が、0じゃなくて<code>nil</code>になっているよ。最初の硬貨を入れるまで、インスタンス変数に値がないんだ。<code>initialize</code>の中で値を入れよう。変数には<code>@</code>をつけてね。つけないと、<code>initialize</code>が終わったときに0も消えてしまうよ。"
+              },
+              {
+                "if": "->(b) { b.add(50); b.add(20); b.total == 20 }.(PiggyBank.new)",
+                "say": "<code>add(50)</code>と<code>add(20)</code>のあと、<code>total</code>が20になっているよ。新しい硬貨が、前の硬貨と置きかわっているんだ。<code>=</code>は新しい値を入れるだけ、<code>+=</code>は今ある分に足してくれるよ。"
+              },
+              {
+                "if": "->(a, b) { before = b.total; a.add(50); b.total == before + 50 }.(PiggyBank.new, PiggyBank.new)",
+                "say": "2つの貯金箱が中身を共有しているよ。1つ目に入れた50が、2つ目にも出てくるんだ。<code>@@</code>や<code>$</code>は、全部で1つの変数になるよ。<code>@</code>が1つのインスタンス変数なら、それぞれの貯金箱だけのものだよ。"
+              }
+            ]
           }
         ]
       },
@@ -29857,7 +30591,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>, <code>def add(cents); @cents += cents; end</code> et <code>def total; @cents; end</code>, puis décommentez les quatre lignes du dessous.",
-            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
+            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total",
+            "feedback": [
+              {
+                "if": "->(b) { b.add(50); b.total.nil? }.(PiggyBank.new)",
+                "say": "Après <code>add(50)</code>, <code>total</code> donne <code>nil</code>. Avec <code>puts</code> à l'intérieur, <code>total</code> affiche le montant et renvoie <code>nil</code>. Mettez la variable d'instance seule sur sa dernière ligne : le montant sera alors renvoyé."
+              },
+              {
+                "if": "(PiggyBank.new.total.nil? rescue false)",
+                "say": "Une tirelire neuve et vide donne <code>nil</code> pour <code>total</code>, alors qu'il faudrait 0. La variable d'instance n'a pas de valeur avant la première pièce. Donnez-lui-en une dans <code>initialize</code>, et écrivez-la avec le <code>@</code> : sans lui, le 0 disparaît à la fin de <code>initialize</code>."
+              },
+              {
+                "if": "->(b) { b.add(50); b.add(20); b.total == 20 }.(PiggyBank.new)",
+                "say": "Après <code>add(50)</code> et <code>add(20)</code>, <code>total</code> donne 20 : les nouvelles pièces remplacent les anciennes. <code>=</code> enregistre une nouvelle valeur, <code>+=</code> ajoute à ce qui est déjà là."
+              },
+              {
+                "if": "->(a, b) { before = b.total; a.add(50); b.total == before + 50 }.(PiggyBank.new, PiggyBank.new)",
+                "say": "Deux tirelires partagent leurs pièces : les 50 mis dans la première apparaissent aussi dans la seconde. <code>@@</code> et <code>$</code> créent une seule variable pour toutes. Une variable d'instance, avec un seul <code>@</code>, appartient à une seule tirelire."
+              }
+            ]
           }
         ]
       },
@@ -29966,7 +30718,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "PiggyBank.is_a?(Class) && PiggyBank.new.total == 0 && ->(a, b) { a.add(50); a.add(20); b.add(5); a.total == 70 && b.total == 5 }.call(PiggyBank.new, PiggyBank.new)",
             "hint": "<code>def initialize; @cents = 0; end</code>, <code>def add(cents); @cents += cents; end</code> e <code>def total; @cents; end</code>, poi togli il commento dalle quattro righe qui sotto.",
-            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total"
+            "solution": "class PiggyBank\n  def initialize\n    @cents = 0\n  end\n\n  def add(cents)\n    @cents += cents\n  end\n\n  def total\n    @cents\n  end\nend\n\nbank = PiggyBank.new\nbank.add(50)\nbank.add(20)\nbank.total",
+            "feedback": [
+              {
+                "if": "->(b) { b.add(50); b.total.nil? }.(PiggyBank.new)",
+                "say": "Dopo <code>add(50)</code>, <code>total</code> dà <code>nil</code>. Con <code>puts</code> dentro, <code>total</code> mostra l'importo e restituisce <code>nil</code>. Metti la variabile d'istanza da sola nell'ultima riga, così l'importo viene restituito."
+              },
+              {
+                "if": "(PiggyBank.new.total.nil? rescue false)",
+                "say": "Un salvadanaio nuovo e vuoto dà <code>nil</code> per <code>total</code>, e dovrebbe essere 0. La variabile d'istanza non ha un valore prima della prima moneta. Daglielo in <code>initialize</code>, e scrivila con la <code>@</code>: senza, lo 0 sparisce quando <code>initialize</code> finisce."
+              },
+              {
+                "if": "->(b) { b.add(50); b.add(20); b.total == 20 }.(PiggyBank.new)",
+                "say": "Dopo <code>add(50)</code> e <code>add(20)</code>, <code>total</code> dà 20: le monete nuove sostituiscono le vecchie. <code>=</code> salva un valore nuovo, <code>+=</code> aggiunge a quello che c'è già."
+              },
+              {
+                "if": "->(a, b) { before = b.total; a.add(50); b.total == before + 50 }.(PiggyBank.new, PiggyBank.new)",
+                "say": "Due salvadanai si dividono le monete: i 50 messi nel primo spuntano anche nel secondo. <code>@@</code> e <code>$</code> creano una variabile sola per tutti. Una variabile d'istanza, con una sola <code>@</code>, appartiene a un salvadanaio solo."
+              }
+            ]
           }
         ]
       },
@@ -30048,9 +30818,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Methoden in <code>Huhn</code>: <code>laut</code> gibt den neuen Ton zurück. <code>vorstellen</code> ruft mit <code>super</code> die Fassung von <code>Nutztier</code> auf und hängt mit <code>+</code> den Zusatz an."
             ],
-            "check": "Huhn.superclass == Nutztier && %w[Berta Ida].all? { |n| Huhn.new(n).vorstellen == \"Ich bin #{n} und sage Gack! – und ich lege Eier\" } && Huhn.instance_methods(false).include?(:vorstellen) && code.include?(\"super\")",
+            "check": "Huhn.superclass == Nutztier && %w[Berta Ida].all? { |n| Huhn.new(n).vorstellen == \"Ich bin #{n} und sage Gack! – und ich lege Eier\" } && Huhn.instance_methods(false).include?(:vorstellen) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.match?(/\\bsuper\\b/)",
             "hint": "<code>class Huhn &lt; Nutztier</code> mit <code>def laut; \"Gack!\"; end</code> und <code>def vorstellen; super + \" – und ich lege Eier\"; end</code>.",
-            "solution": "class Nutztier\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def laut\n    \"...\"\n  end\n\n  def vorstellen\n    \"Ich bin #{name} und sage #{laut}\"\n  end\nend\n\nclass Huhn < Nutztier\n  def laut\n    \"Gack!\"\n  end\n\n  def vorstellen\n    super + \" – und ich lege Eier\"\n  end\nend\n\nHuhn.new(\"Berta\").vorstellen"
+            "solution": "class Nutztier\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def laut\n    \"...\"\n  end\n\n  def vorstellen\n    \"Ich bin #{name} und sage #{laut}\"\n  end\nend\n\nclass Huhn < Nutztier\n  def laut\n    \"Gack!\"\n  end\n\n  def vorstellen\n    super + \" – und ich lege Eier\"\n  end\nend\n\nHuhn.new(\"Berta\").vorstellen",
+            "feedback": [
+              {
+                "if": "(Huhn.new(\"Berta\").vorstellen == \" – und ich lege Eier\" rescue false)",
+                "say": "<code>vorstellen</code> gibt nur die zweite Hälfte zurück. Eine Methode gibt allein ihren letzten Wert zurück, und der Satz, den <code>super</code> von der Elternklasse holt, fehlt darin. Verbinde beide mit <code>+</code>: <code>super</code>, dann der Zusatz."
+              },
+              {
+                "if": "(Huhn.new(\"Berta\").vorstellen == \"Ich bin Berta und sage ... – und ich lege Eier\" rescue false)",
+                "say": "Der Zusatz ist da, aber dein Huhn sagt noch <code>...</code>, den Laut der Elternklasse. Gib <code>Huhn</code> ein eigenes <code>laut</code>, das <code>\"Gack!\"</code> zurückgibt. <code>super</code> nimmt es dann von selbst."
+              },
+              {
+                "if": "(Huhn.new(\"Berta\").vorstellen.then { |s| s.include?(\"lege Eier\") && s != \"Ich bin Berta und sage Gack! – und ich lege Eier\" } rescue false)",
+                "say": "Fast, aber der Satz weicht von dem in der Aufgabe ab. Vergleich Zeichen für Zeichen: <code>Ich bin Berta und sage Gack! – und ich lege Eier</code>. Der Zusatz beginnt mit einem Leerzeichen, und der Strich ist der lange Gedankenstrich. Kopier ihn am besten aus der Aufgabe."
+              },
+              {
+                "if": "(Huhn.new(\"Berta\").vorstellen == \"Ich bin Berta und sage Gack! – und ich lege Eier\" rescue false) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bsuper\\b/)",
+                "say": "Der Satz stimmt, aber <code>Huhn</code> schreibt den Teil der Elternklasse noch einmal ab. Die Aufgabe möchte ihn von <code>super</code>. Bekommt <code>Nutztier</code> eines Tages einen anderen Satz, sagt ihn dein Huhn dann auch."
+              }
+            ]
           }
         ]
       },
@@ -30129,9 +30917,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two methods in <code>Hen</code>: <code>sound</code> returns the new noise. <code>introduce</code> calls <code>FarmAnimal</code>'s version with <code>super</code> and appends the extra with <code>+</code>."
             ],
-            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.match?(/\\bsuper\\b/)",
             "hint": "<code>class Hen &lt; FarmAnimal</code> with <code>def sound; \"Cluck!\"; end</code> and <code>def introduce; super + \" - and I lay eggs\"; end</code>.",
-            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
+            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce",
+            "feedback": [
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \" - and I lay eggs\" rescue false)",
+                "say": "<code>introduce</code> returns only the second half. A method returns its last value alone, and the parent's sentence, which <code>super</code> brings, isn't in it. Join the two with <code>+</code>: <code>super</code>, then the extra."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say ... - and I lay eggs\" rescue false)",
+                "say": "The extra is there, but your hen still says <code>...</code>, the parent's sound. Give <code>Hen</code> its own <code>sound</code> that returns <code>\"Cluck!\"</code>. <code>super</code> then uses it by itself."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce.then { |s| s.include?(\"lay eggs\") && s != \"I am Berta and I say Cluck! - and I lay eggs\" } rescue false)",
+                "say": "Close, but the sentence differs from the one in the task. Compare character by character: <code>I am Berta and I say Cluck! - and I lay eggs</code>. The extra begins with a space, before the dash."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" rescue false) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bsuper\\b/)",
+                "say": "The sentence is right, but <code>Hen</code> writes the parent's part out once more. The task wants it from <code>super</code>. If <code>FarmAnimal</code> gets another sentence one day, your hen then says it too."
+              }
+            ]
           }
         ]
       },
@@ -30210,9 +31016,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>Hen</code>にメソッドを2つ。<code>sound</code>は新しい鳴き声を返すだけ。<code>introduce</code>は<code>super</code>で<code>FarmAnimal</code>のほうを呼んで、<code>+</code>で言葉を足すんだ。"
             ],
-            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.match?(/\\bsuper\\b/)",
             "hint": "<code>class Hen &lt; FarmAnimal</code>の中に<code>def sound; \"Cluck!\"; end</code>と<code>def introduce; super + \" - and I lay eggs\"; end</code>だよ。",
-            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
+            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce",
+            "feedback": [
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \" - and I lay eggs\" rescue false)",
+                "say": "<code>introduce</code>が後ろ半分だけを返しているよ。メソッドが返すのは最後の値だけで、<code>super</code>がくれる親の文がそこに入っていないんだ。<code>super</code>と付け足す言葉を<code>+</code>でつなごう。"
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say ... - and I lay eggs\" rescue false)",
+                "say": "付け足しはできているけど、めんどりの鳴き声がまだ親の<code>...</code>だよ。<code>Hen</code>に、<code>\"Cluck!\"</code>を返す自分の<code>sound</code>を書こう。そうすれば<code>super</code>がひとりでにそっちを使うんだ。"
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce.then { |s| s.include?(\"lay eggs\") && s != \"I am Berta and I say Cluck! - and I lay eggs\" } rescue false)",
+                "say": "もう少し！ 課題の文と少しちがうよ。1文字ずつ比べてみよう：<code>I am Berta and I say Cluck! - and I lay eggs</code>。付け足す言葉は、ハイフンの前のスペースから始まるんだ。"
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" rescue false) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bsuper\\b/)",
+                "say": "文は合っているけど、<code>Hen</code>が親の部分をもう一度書いているよ。課題では、そこを<code>super</code>からもらうんだ。そうすれば、いつか<code>FarmAnimal</code>の文が変わっても、めんどりも同じように変わるよ。"
+              }
+            ]
           }
         ]
       },
@@ -30291,9 +31115,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux méthodes dans <code>Hen</code> : <code>sound</code> renvoie le nouveau cri. <code>introduce</code> appelle la version de <code>FarmAnimal</code> avec <code>super</code> et ajoute le supplément avec <code>+</code>."
             ],
-            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.match?(/\\bsuper\\b/)",
             "hint": "<code>class Hen &lt; FarmAnimal</code> avec <code>def sound; \"Cluck!\"; end</code> et <code>def introduce; super + \" - and I lay eggs\"; end</code>.",
-            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
+            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce",
+            "feedback": [
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \" - and I lay eggs\" rescue false)",
+                "say": "<code>introduce</code> ne renvoie que la seconde moitié. Une méthode renvoie uniquement sa dernière valeur, et la phrase du parent, que donne <code>super</code>, n'y est pas. Reliez les deux avec <code>+</code> : <code>super</code>, puis le supplément."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say ... - and I lay eggs\" rescue false)",
+                "say": "Le supplément est là, mais votre poule dit encore <code>...</code>, le cri du parent. Donnez à <code>Hen</code> son propre <code>sound</code>, qui renvoie <code>\"Cluck!\"</code>. <code>super</code> l'utilisera alors de lui-même."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce.then { |s| s.include?(\"lay eggs\") && s != \"I am Berta and I say Cluck! - and I lay eggs\" } rescue false)",
+                "say": "Presque, mais la phrase diffère de celle de l'exercice. Comparez caractère par caractère : <code>I am Berta and I say Cluck! - and I lay eggs</code>. Le supplément commence par une espace, avant le tiret."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" rescue false) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bsuper\\b/)",
+                "say": "La phrase est juste, mais <code>Hen</code> réécrit la partie du parent. L'exercice veut qu'elle vienne de <code>super</code>. Si <code>FarmAnimal</code> change un jour de phrase, votre poule la dira alors aussi."
+              }
+            ]
           }
         ]
       },
@@ -30372,9 +31214,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due metodi in <code>Hen</code>: <code>sound</code> restituisce il nuovo verso. <code>introduce</code> chiama la versione di <code>FarmAnimal</code> con <code>super</code> e aggiunge il resto con <code>+</code>."
             ],
-            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.include?(\"super\")",
+            "check": "Hen.superclass == FarmAnimal && %w[Berta Ida].all? { |n| Hen.new(n).introduce == \"I am #{n} and I say Cluck! - and I lay eggs\" } && Hen.instance_methods(false).include?(:introduce) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.match?(/\\bsuper\\b/)",
             "hint": "<code>class Hen &lt; FarmAnimal</code> con <code>def sound; \"Cluck!\"; end</code> e <code>def introduce; super + \" - and I lay eggs\"; end</code>.",
-            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce"
+            "solution": "class FarmAnimal\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\n\n  def sound\n    \"...\"\n  end\n\n  def introduce\n    \"I am #{name} and I say #{sound}\"\n  end\nend\n\nclass Hen < FarmAnimal\n  def sound\n    \"Cluck!\"\n  end\n\n  def introduce\n    super + \" - and I lay eggs\"\n  end\nend\n\nHen.new(\"Berta\").introduce",
+            "feedback": [
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \" - and I lay eggs\" rescue false)",
+                "say": "<code>introduce</code> restituisce solo la seconda metà. Un metodo restituisce soltanto il suo ultimo valore, e lì manca la frase del genitore, quella che dà <code>super</code>. Unisci le due parti con <code>+</code>: <code>super</code>, poi l'aggiunta."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say ... - and I lay eggs\" rescue false)",
+                "say": "L'aggiunta c'è, ma la tua gallina dice ancora <code>...</code>, il verso del genitore. Dai a <code>Hen</code> un <code>sound</code> suo che restituisca <code>\"Cluck!\"</code>. <code>super</code> lo userà da solo."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce.then { |s| s.include?(\"lay eggs\") && s != \"I am Berta and I say Cluck! - and I lay eggs\" } rescue false)",
+                "say": "Ci sei quasi, ma la frase è diversa da quella dell'esercizio. Confronta carattere per carattere: <code>I am Berta and I say Cluck! - and I lay eggs</code>. L'aggiunta comincia con uno spazio, prima del trattino."
+              },
+              {
+                "if": "(Hen.new(\"Berta\").introduce == \"I am Berta and I say Cluck! - and I lay eggs\" rescue false) && !code.gsub(/#(?!\\{).*/, \"\").match?(/\\bsuper\\b/)",
+                "say": "La frase è giusta, ma <code>Hen</code> riscrive la parte del genitore. L'esercizio vuole che arrivi da <code>super</code>. Se un giorno <code>FarmAnimal</code> avrà un'altra frase, la dirà anche la tua gallina."
+              }
+            ]
           }
         ]
       }
@@ -30479,9 +31339,19 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Das Paket oben ist die Vorlage: <code>Comparable</code> einmischen und <code>&lt;=&gt;</code> schreiben, das das eigene <code>gewicht</code> mit <code>anderer.gewicht</code> vergleicht – alles andere (<code>&lt;</code>, <code>min</code>, <code>between?</code>) bekommst du geschenkt."
             ],
-            "check": "Rucksack.include?(Comparable) && Rucksack.new(3) < Rucksack.new(5) && [Rucksack.new(7), Rucksack.new(3), Rucksack.new(5)].min.gewicht == 3 && Rucksack.new(4).between?(Rucksack.new(3), Rucksack.new(5)) && code.include?(\"<=>\")",
+            "check": "Rucksack.include?(Comparable) && Rucksack.new(3) < Rucksack.new(5) && [Rucksack.new(7), Rucksack.new(3), Rucksack.new(5)].min.gewicht == 3 && Rucksack.new(4).between?(Rucksack.new(3), Rucksack.new(5)) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\")",
             "hint": "<code>include Comparable</code>, <code>attr_reader :gewicht</code>, <code>def initialize(gewicht); @gewicht = gewicht; end</code> und <code>def &lt;=&gt;(anderer); gewicht &lt;=&gt; anderer.gewicht; end</code>.",
-            "solution": "class Rucksack\n  include Comparable\n  attr_reader :gewicht\n\n  def initialize(gewicht)\n    @gewicht = gewicht\n  end\n\n  def <=>(anderer)\n    gewicht <=> anderer.gewicht\n  end\nend\n\n[Rucksack.new(7), Rucksack.new(3), Rucksack.new(5)].min.gewicht"
+            "solution": "class Rucksack\n  include Comparable\n  attr_reader :gewicht\n\n  def initialize(gewicht)\n    @gewicht = gewicht\n  end\n\n  def <=>(anderer)\n    gewicht <=> anderer.gewicht\n  end\nend\n\n[Rucksack.new(7), Rucksack.new(3), Rucksack.new(5)].min.gewicht",
+            "feedback": [
+              {
+                "if": "(!Rucksack.include?(Comparable) rescue false)",
+                "say": "<code>Rucksack</code> hat <code>Comparable</code> noch nicht eingemischt. <code>min</code> kommt ohne aus, aber <code>&lt;</code> und <code>between?</code> stammen aus dem Modul. Schreib <code>include Comparable</code> in die Klasse."
+              },
+              {
+                "if": "(Rucksack.new(3) > Rucksack.new(5) rescue false)",
+                "say": "Deine Rucksäcke vergleichen sich verkehrt herum: 3 gilt als schwerer als 5, und <code>min</code> findet den schwersten. Bei <code>&lt;=&gt;</code> steht das eigene <code>gewicht</code> links und <code>anderer.gewicht</code> rechts."
+              }
+            ]
           }
         ]
       },
@@ -30584,9 +31454,19 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The parcel above is the template: mix in <code>Comparable</code> and write <code>&lt;=&gt;</code>, which compares your own <code>weight</code> with <code>other.weight</code> – everything else (<code>&lt;</code>, <code>min</code>, <code>between?</code>) comes for free."
             ],
-            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.include?(\"<=>\")",
+            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\")",
             "hint": "<code>include Comparable</code>, <code>attr_reader :weight</code>, <code>def initialize(weight); @weight = weight; end</code> and <code>def &lt;=&gt;(other); weight &lt;=&gt; other.weight; end</code>.",
-            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight"
+            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight",
+            "feedback": [
+              {
+                "if": "(!Backpack.include?(Comparable) rescue false)",
+                "say": "<code>Backpack</code> doesn't include <code>Comparable</code> yet. <code>min</code> can manage without it, but <code>&lt;</code> and <code>between?</code> come from the module. Write <code>include Comparable</code> inside the class."
+              },
+              {
+                "if": "(Backpack.new(3) > Backpack.new(5) rescue false)",
+                "say": "Your backpacks compare the wrong way round: 3 counts as heavier than 5, and <code>min</code> finds the heaviest. In <code>&lt;=&gt;</code> your own <code>weight</code> stands on the left, <code>other.weight</code> on the right."
+              }
+            ]
           }
         ]
       },
@@ -30689,9 +31569,19 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上の小包がお手本だよ。<code>Comparable</code>をincludeして、自分の<code>weight</code>と<code>other.weight</code>を比べる<code>&lt;=&gt;</code>を書くだけ。あとの<code>&lt;</code>や<code>min</code>や<code>between?</code>はおまけでついてくるよ。"
             ],
-            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.include?(\"<=>\")",
+            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\")",
             "hint": "<code>include Comparable</code>、<code>attr_reader :weight</code>、<code>def initialize(weight); @weight = weight; end</code>、<code>def &lt;=&gt;(other); weight &lt;=&gt; other.weight; end</code>だよ。",
-            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight"
+            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight",
+            "feedback": [
+              {
+                "if": "(!Backpack.include?(Comparable) rescue false)",
+                "say": "<code>Backpack</code>には、まだ<code>Comparable</code>が混ざっていないよ。<code>min</code>はなくても動くけど、<code>&lt;</code>と<code>between?</code>はこのモジュールから来るんだ。クラスの中に<code>include Comparable</code>と書こう。"
+              },
+              {
+                "if": "(Backpack.new(3) > Backpack.new(5) rescue false)",
+                "say": "リュックの比べ方が逆になっているよ。3のほうが5より重いことになって、<code>min</code>がいちばん重いものを見つけてしまうんだ。<code>&lt;=&gt;</code>の左には自分の<code>weight</code>、右には<code>other.weight</code>を書こう。"
+              }
+            ]
           }
         ]
       },
@@ -30794,9 +31684,19 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Le colis plus haut sert de modèle : incorporez <code>Comparable</code> et écrivez <code>&lt;=&gt;</code>, qui compare votre propre <code>weight</code> avec <code>other.weight</code> ; tout le reste (<code>&lt;</code>, <code>min</code>, <code>between?</code>) vient gratuitement."
             ],
-            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.include?(\"<=>\")",
+            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\")",
             "hint": "<code>include Comparable</code>, <code>attr_reader :weight</code>, <code>def initialize(weight); @weight = weight; end</code> et <code>def &lt;=&gt;(other); weight &lt;=&gt; other.weight; end</code>.",
-            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight"
+            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight",
+            "feedback": [
+              {
+                "if": "(!Backpack.include?(Comparable) rescue false)",
+                "say": "<code>Backpack</code> n'incorpore pas encore <code>Comparable</code>. <code>min</code> peut s'en passer, mais <code>&lt;</code> et <code>between?</code> viennent du module. Écrivez <code>include Comparable</code> dans la classe."
+              },
+              {
+                "if": "(Backpack.new(3) > Backpack.new(5) rescue false)",
+                "say": "Vos sacs à dos se comparent à l'envers : 3 passe pour plus lourd que 5, et <code>min</code> trouve le plus lourd. Avec <code>&lt;=&gt;</code>, votre propre <code>weight</code> se place à gauche et <code>other.weight</code> à droite."
+              }
+            ]
           }
         ]
       },
@@ -30899,9 +31799,19 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Il pacco qui sopra è il modello: includi <code>Comparable</code> e scrivi <code>&lt;=&gt;</code>, che confronta il tuo <code>weight</code> con <code>other.weight</code>; tutto il resto (<code>&lt;</code>, <code>min</code>, <code>between?</code>) arriva gratis."
             ],
-            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.include?(\"<=>\")",
+            "check": "Backpack.include?(Comparable) && Backpack.new(3) < Backpack.new(5) && [Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight == 3 && Backpack.new(4).between?(Backpack.new(3), Backpack.new(5)) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\")",
             "hint": "<code>include Comparable</code>, <code>attr_reader :weight</code>, <code>def initialize(weight); @weight = weight; end</code> e <code>def &lt;=&gt;(other); weight &lt;=&gt; other.weight; end</code>.",
-            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight"
+            "solution": "class Backpack\n  include Comparable\n  attr_reader :weight\n\n  def initialize(weight)\n    @weight = weight\n  end\n\n  def <=>(other)\n    weight <=> other.weight\n  end\nend\n\n[Backpack.new(7), Backpack.new(3), Backpack.new(5)].min.weight",
+            "feedback": [
+              {
+                "if": "(!Backpack.include?(Comparable) rescue false)",
+                "say": "<code>Backpack</code> non include ancora <code>Comparable</code>. <code>min</code> può farne a meno, ma <code>&lt;</code> e <code>between?</code> arrivano dal modulo. Scrivi <code>include Comparable</code> dentro la classe."
+              },
+              {
+                "if": "(Backpack.new(3) > Backpack.new(5) rescue false)",
+                "say": "I tuoi zaini si confrontano al contrario: 3 vale come più pesante di 5, e <code>min</code> trova il più pesante. Con <code>&lt;=&gt;</code> il tuo <code>weight</code> sta a sinistra e <code>other.weight</code> a destra."
+              }
+            ]
           }
         ]
       },
@@ -31021,9 +31931,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>text.split(\".\").map(&amp;:to_i)</code> macht aus <code>\"1.10.0\"</code> das Array <code>[1, 10, 0]</code>. Und Arrays vergleichen sich mit <code>&lt;=&gt;</code> Element für Element: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> ist 1. Dein <code>&lt;=&gt;</code> vergleicht also die Teile beider Versionen."
             ],
-            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { Versionsnummer.new(t) }) && Versionsnummer.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class Versionsnummer\\b/)",
+            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { Versionsnummer.new(t) }) && Versionsnummer.include?(Comparable) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\") && code.match?(/^\\s*class Versionsnummer\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def teile</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> und <code>def &lt;=&gt;(other)</code> → <code>teile &lt;=&gt; other.teile</code>.",
-            "solution": "class Versionsnummer\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def teile\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    teile <=> other.teile\n  end\nend\n\nVersionsnummer.new(\"1.10.0\") > Versionsnummer.new(\"1.9.2\")"
+            "solution": "class Versionsnummer\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def teile\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    teile <=> other.teile\n  end\nend\n\nVersionsnummer.new(\"1.10.0\") > Versionsnummer.new(\"1.9.2\")",
+            "feedback": [
+              {
+                "if": "(Versionsnummer.new(\"1.0.0\") > Versionsnummer.new(\"2.0.0\") rescue false)",
+                "say": "Version 1.0.0 gilt hier als neuer als 2.0.0: <code>&lt;=&gt;</code> vergleicht verkehrt herum. Die eigenen Teile stehen links, die von <code>other</code> rechts."
+              },
+              {
+                "if": "(Versionsnummer.new(\"2.0.0\") < Versionsnummer.new(\"1.99.99\") rescue false)",
+                "say": "<code>\"2.0.0\"</code> gilt als älter als <code>\"1.99.99\"</code>: Die Teile sind zu einer einzigen Zahl verschmolzen, und 19999 ist mehr als 200. Lass sie als Array getrennt. <code>&lt;=&gt;</code> vergleicht dann zuerst die ersten Teile und nur bei Gleichstand die nächsten."
+              },
+              {
+                "if": "(Versionsnummer.new(\"1.10.0\") < Versionsnummer.new(\"1.9.2\") rescue false)",
+                "say": "<code>\"1.10.0\"</code> gilt noch als älter als <code>\"1.9.2\"</code>. In der Mitte soll die Zahl 10 auf die Zahl 9 treffen. Zerleg den Text mit <code>split(\".\")</code>, und mach aus jedem Teil mit <code>map(&amp;:to_i)</code> eine Zahl: Ohne das kommt <code>\"10\"</code> vor <code>\"9\"</code>."
+              },
+              {
+                "if": "(Versionsnummer.new(\"4.0.1\").to_s != \"4.0.1\" rescue false)",
+                "say": "<code>Versionsnummer.new(\"4.0.1\").to_s</code> ergibt noch nicht <code>\"4.0.1\"</code>. <code>puts</code> und <code>#{}</code> fragen ein Objekt nach seinem <code>to_s</code>. Lass deines den Text zurückgeben, den du dir in <code>initialize</code> gemerkt hast."
+              }
+            ]
           }
         ]
       },
@@ -31139,9 +32067,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>text.split(\".\").map(&amp;:to_i)</code> turns <code>\"1.10.0\"</code> into the array <code>[1, 10, 0]</code>. And arrays compare with <code>&lt;=&gt;</code> element by element: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> is 1. So your <code>&lt;=&gt;</code> compares the parts of both versions."
             ],
-            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
+            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def parts</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> and <code>def &lt;=&gt;(other)</code> → <code>parts &lt;=&gt; other.parts</code>.",
-            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")"
+            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")",
+            "feedback": [
+              {
+                "if": "(VersionNumber.new(\"1.0.0\") > VersionNumber.new(\"2.0.0\") rescue false)",
+                "say": "Version 1.0.0 counts as newer than 2.0.0 here: <code>&lt;=&gt;</code> compares the wrong way round. Your own parts stand on the left, those of <code>other</code> on the right."
+              },
+              {
+                "if": "(VersionNumber.new(\"2.0.0\") < VersionNumber.new(\"1.99.99\") rescue false)",
+                "say": "<code>\"2.0.0\"</code> counts as older than <code>\"1.99.99\"</code>: the parts were merged into one number, and 19999 is more than 200. Keep them apart as an array. <code>&lt;=&gt;</code> then compares the first parts first, and only when they are equal the next ones."
+              },
+              {
+                "if": "(VersionNumber.new(\"1.10.0\") < VersionNumber.new(\"1.9.2\") rescue false)",
+                "say": "<code>\"1.10.0\"</code> still counts as older than <code>\"1.9.2\"</code>. In the middle, the number 10 should meet the number 9. Cut the text with <code>split(\".\")</code>, and turn each part into a number with <code>map(&amp;:to_i)</code>: without that, <code>\"10\"</code> comes before <code>\"9\"</code>."
+              },
+              {
+                "if": "(VersionNumber.new(\"4.0.1\").to_s != \"4.0.1\" rescue false)",
+                "say": "<code>VersionNumber.new(\"4.0.1\").to_s</code> doesn't give <code>\"4.0.1\"</code> yet. <code>puts</code> and <code>#{}</code> ask an object for its <code>to_s</code>. Let yours return the text you remembered in <code>initialize</code>."
+              }
+            ]
           }
         ]
       },
@@ -31257,9 +32203,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>text.split(\".\").map(&amp;:to_i)</code>で、<code>\"1.10.0\"</code>は配列<code>[1, 10, 0]</code>になるよ。そして配列どうしは<code>&lt;=&gt;</code>で要素を1つずつ比べるんだ。<code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code>は1。だから<code>&lt;=&gt;</code>は、2つのバージョンの各部分を比べるだけでいいんだよ。"
             ],
-            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
+            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>、<code>def to_s</code> → <code>@text</code>、<code>def parts</code> → <code>@text.split(\".\").map(&amp;:to_i)</code>、そして<code>def &lt;=&gt;(other)</code> →<code>parts &lt;=&gt; other.parts</code>だよ。",
-            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")"
+            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")",
+            "feedback": [
+              {
+                "if": "(VersionNumber.new(\"1.0.0\") > VersionNumber.new(\"2.0.0\") rescue false)",
+                "say": "ここではバージョン1.0.0が2.0.0より新しいことになっているよ。<code>&lt;=&gt;</code>の向きが逆なんだ。左に自分の部分、右に<code>other</code>の部分を書こう。"
+              },
+              {
+                "if": "(VersionNumber.new(\"2.0.0\") < VersionNumber.new(\"1.99.99\") rescue false)",
+                "say": "<code>\"2.0.0\"</code>が<code>\"1.99.99\"</code>より古いことになっているよ。部分がまとめて1つの数になっていて、19999は200より大きいからね。配列にして、別々のままにしておこう。そうすれば<code>&lt;=&gt;</code>は最初の部分から比べて、同じときだけ次へ進むんだ。"
+              },
+              {
+                "if": "(VersionNumber.new(\"1.10.0\") < VersionNumber.new(\"1.9.2\") rescue false)",
+                "say": "<code>\"1.10.0\"</code>がまだ<code>\"1.9.2\"</code>より古いことになっているよ。まん中では、数の10と数の9を比べたいんだ。<code>split(\".\")</code>で分けて、<code>map(&amp;:to_i)</code>でどの部分も数にしよう。文字列のままだと、<code>\"10\"</code>は<code>\"9\"</code>より前に来るからね。"
+              },
+              {
+                "if": "(VersionNumber.new(\"4.0.1\").to_s != \"4.0.1\" rescue false)",
+                "say": "<code>VersionNumber.new(\"4.0.1\").to_s</code>が、まだ<code>\"4.0.1\"</code>になっていないよ。<code>puts</code>や<code>#{}</code>は、オブジェクトに<code>to_s</code>を聞くんだ。<code>initialize</code>でおぼえておいた文字列を返すようにしよう。"
+              }
+            ]
           }
         ]
       },
@@ -31375,9 +32339,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>text.split(\".\").map(&amp;:to_i)</code> transforme <code>\"1.10.0\"</code> en l’array <code>[1, 10, 0]</code>. Et les arrays se comparent avec <code>&lt;=&gt;</code> élément par élément : <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> vaut 1. Votre <code>&lt;=&gt;</code> compare donc les parties des deux versions."
             ],
-            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
+            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def parts</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> et <code>def &lt;=&gt;(other)</code> → <code>parts &lt;=&gt; other.parts</code>.",
-            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")"
+            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")",
+            "feedback": [
+              {
+                "if": "(VersionNumber.new(\"1.0.0\") > VersionNumber.new(\"2.0.0\") rescue false)",
+                "say": "Ici, la version 1.0.0 passe pour plus récente que 2.0.0 : <code>&lt;=&gt;</code> compare à l'envers. Vos propres parties se placent à gauche, celles de <code>other</code> à droite."
+              },
+              {
+                "if": "(VersionNumber.new(\"2.0.0\") < VersionNumber.new(\"1.99.99\") rescue false)",
+                "say": "<code>\"2.0.0\"</code> passe pour plus ancienne que <code>\"1.99.99\"</code> : les parties ont été fondues en un seul nombre, et 19999 dépasse 200. Gardez-les séparées dans un array. <code>&lt;=&gt;</code> compare alors d'abord les premières parties, et les suivantes seulement en cas d'égalité."
+              },
+              {
+                "if": "(VersionNumber.new(\"1.10.0\") < VersionNumber.new(\"1.9.2\") rescue false)",
+                "say": "<code>\"1.10.0\"</code> passe encore pour plus ancienne que <code>\"1.9.2\"</code>. Au milieu, c'est le nombre 10 qui doit rencontrer le nombre 9. Découpez le texte avec <code>split(\".\")</code>, et faites de chaque partie un nombre avec <code>map(&amp;:to_i)</code> : sans cela, <code>\"10\"</code> vient avant <code>\"9\"</code>."
+              },
+              {
+                "if": "(VersionNumber.new(\"4.0.1\").to_s != \"4.0.1\" rescue false)",
+                "say": "<code>VersionNumber.new(\"4.0.1\").to_s</code> ne donne pas encore <code>\"4.0.1\"</code>. <code>puts</code> et <code>#{}</code> demandent à un objet son <code>to_s</code>. Faites en sorte que le vôtre renvoie le texte retenu dans <code>initialize</code>."
+              }
+            ]
           }
         ]
       },
@@ -31493,9 +32475,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>text.split(\".\").map(&amp;:to_i)</code> trasforma <code>\"1.10.0\"</code> nell'array <code>[1, 10, 0]</code>. E gli array si confrontano con <code>&lt;=&gt;</code> elemento per elemento: <code>[1, 10, 0] &lt;=&gt; [1, 9, 2]</code> è 1. Quindi il tuo <code>&lt;=&gt;</code> confronta le parti delle due versioni."
             ],
-            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
+            "check": "->(v) { v.(\"1.10.0\") > v.(\"1.9.2\") && v.(\"2.0.0\") > v.(\"1.99.99\") && v.(\"1.2.3\") == v.(\"1.2.3\") && v.(\"0.9.1\") < v.(\"0.10.0\") && [v.(\"1.10.0\"), v.(\"1.2.0\"), v.(\"1.9.2\")].sort.map(&:to_s) == [\"1.2.0\", \"1.9.2\", \"1.10.0\"] && [v.(\"3.4.1\"), v.(\"3.10.0\"), v.(\"3.3.9\")].max.to_s == \"3.10.0\" && v.(\"1.5.0\").between?(v.(\"1.2.0\"), v.(\"1.10.0\")) && \"#{v.(\"4.0.1\")}\" == \"4.0.1\" }.(->(t) { VersionNumber.new(t) }) && VersionNumber.include?(Comparable) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#(?!\\{).*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"<=>\") && code.match?(/^\\s*class VersionNumber\\b/)",
             "hint": "<code>def initialize(text)</code> → <code>@text = text</code>, <code>def to_s</code> → <code>@text</code>, <code>def parts</code> → <code>@text.split(\".\").map(&amp;:to_i)</code> e <code>def &lt;=&gt;(other)</code> → <code>parts &lt;=&gt; other.parts</code>.",
-            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")"
+            "solution": "class VersionNumber\n  include Comparable\n\n  def initialize(text)\n    @text = text\n  end\n\n  def to_s\n    @text\n  end\n\n  def parts\n    @text.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    parts <=> other.parts\n  end\nend\n\nVersionNumber.new(\"1.10.0\") > VersionNumber.new(\"1.9.2\")",
+            "feedback": [
+              {
+                "if": "(VersionNumber.new(\"1.0.0\") > VersionNumber.new(\"2.0.0\") rescue false)",
+                "say": "Qui la versione 1.0.0 vale come più nuova della 2.0.0: <code>&lt;=&gt;</code> confronta al contrario. Le tue parti stanno a sinistra, quelle di <code>other</code> a destra."
+              },
+              {
+                "if": "(VersionNumber.new(\"2.0.0\") < VersionNumber.new(\"1.99.99\") rescue false)",
+                "say": "<code>\"2.0.0\"</code> vale come più vecchia di <code>\"1.99.99\"</code>: le parti sono state fuse in un numero solo, e 19999 è più di 200. Tienile separate in un array. <code>&lt;=&gt;</code> confronta allora prima le prime parti, e le successive solo a parità."
+              },
+              {
+                "if": "(VersionNumber.new(\"1.10.0\") < VersionNumber.new(\"1.9.2\") rescue false)",
+                "say": "<code>\"1.10.0\"</code> vale ancora come più vecchia di <code>\"1.9.2\"</code>. In mezzo, il numero 10 deve incontrare il numero 9. Dividi il testo con <code>split(\".\")</code> e trasforma ogni parte in un numero con <code>map(&amp;:to_i)</code>: senza, <code>\"10\"</code> viene prima di <code>\"9\"</code>."
+              },
+              {
+                "if": "(VersionNumber.new(\"4.0.1\").to_s != \"4.0.1\" rescue false)",
+                "say": "<code>VersionNumber.new(\"4.0.1\").to_s</code> non dà ancora <code>\"4.0.1\"</code>. <code>puts</code> e <code>#{}</code> chiedono a un oggetto il suo <code>to_s</code>. Fai in modo che il tuo restituisca il testo che hai conservato in <code>initialize</code>."
+              }
+            ]
           }
         ]
       }
