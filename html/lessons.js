@@ -34454,7 +34454,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Jeden Preis als String mit <code>to_d</code> in eine BigDecimal verwandeln, dann mit der Menge malnehmen und alles zusammenzählen – wie in der Demo oben."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – Strings mit <code>to_d</code> in BigDecimals verwandeln, dann ganz normal rechnen.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34544,7 +34544,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Turn each price, as a string, into a BigDecimal with <code>to_d</code>, multiply by the quantity and add everything up – like in the demo above."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – turn the strings into BigDecimals with <code>to_d</code>, then calculate as usual.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34634,7 +34634,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "値段を文字列のまま<code>to_d</code>でBigDecimalにして、個数をかけて、全部たしてみて。上のデモと同じやり方だよ。"
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "たとえばこう：<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code>。文字列を<code>to_d</code>でBigDecimalに変えたら、あとはいつもどおり計算するだけだよ。",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34724,7 +34724,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Transformez chaque prix, sous forme de chaîne, en BigDecimal avec <code>to_d</code>, multipliez par la quantité et additionnez le tout – comme dans la démo ci-dessus."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – transformez les chaînes en BigDecimal avec <code>to_d</code>, puis calculez comme d'habitude.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
@@ -34814,7 +34814,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trasforma ogni prezzo, scritto come stringa, in un BigDecimal con <code>to_d</code>, moltiplicalo per la quantità e somma tutto, come nella demo qui sopra."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20?\\b|\\b420\\b/, /\\b1\\.15\\b|\\b115\\b/, /3\\.80?\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – trasforma le stringhe in BigDecimal con <code>to_d</code>, poi calcola come al solito.",
             "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
             "feedback": [
