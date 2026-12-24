@@ -90,7 +90,7 @@ class CheatsheetTest < Minitest::Test
     assert_includes tables.first.html, "puts &quot;Hallo!&quot;"
     refute_includes tables.first.html, "MAX = 10"
     assert_includes tables.last.html, "MAX = 10"
-    assert_empty find_all("#cheat-regexp caption"), "one lesson: one plain table"
+    assert_empty find_all("#cheat-patterns caption"), "one lesson: one plain table"
     assert_equal "Ausserdem", find_all("#cheat-hashes caption").last.text, "rows no lesson introduces come last"
     assert_empty JS.console_errors
   end
