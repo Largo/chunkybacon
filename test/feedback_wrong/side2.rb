@@ -28,7 +28,8 @@ SIDE2_FAKER = [
   ["#{SIDE2_FAKER_SEED}customers = { name: Faker::Name.name, email: Faker::Internet.email }", 2],
   [%(#{SIDE2_FAKER_SEED}customers = 5.times.map { { "name" => Faker::Name.name, "email" => Faker::Internet.email } }), 3],
   ["#{SIDE2_FAKER_SEED}customers = 5.times.map { [Faker::Name.name, Faker::Internet.email] }", 3],
-  [%(#{SIDE2_FAKER_SEED}# Faker::Name.name\ncustomers = %w[Ada Bo Cy Di Eve].map { |n| { name: n, email: "\#{n}@example.com" } }), 4]
+  [%(#{SIDE2_FAKER_SEED}# Faker::Name.name\ncustomers = %w[Ada Bo Cy Di Eve].map { |n| { name: n, email: "\#{n}@example.com" } }), 4],
+  ["#{SIDE2_FAKER_TOP}customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }\nFaker::Config.random = Random.new(2024)\ncustomers", 5]
 ].freeze
 FEEDBACK_WRONG["faker"] = { "en" => SIDE2_FAKER, "de" => IN_GERMAN.(SIDE2_FAKER, { customers: "kunden" }) }
 

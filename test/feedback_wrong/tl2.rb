@@ -33,7 +33,8 @@ TL2_CLI_SAMPLES = [
   [TL2_CLI.(TL2_CLI_START, TL2_CLI_WEEK, "--format", TL2_CLI_HASH), 2],
   [TL2_CLI.("{}", TL2_CLI_WEEK, "--format FORMAT", TL2_CLI_HASH), 3],
   [TL2_CLI.(TL2_CLI_START, "", "--format FORMAT", TL2_CLI_HASH), 4],
-  [TL2_CLI.(TL2_CLI_START, TL2_CLI_WEEK, "--format FORMAT", %({ command: rest.first, week: options[:week], format: "text" })), 4]
+  [TL2_CLI.(TL2_CLI_START, TL2_CLI_WEEK, "--format FORMAT", %({ command: rest.first, week: options[:week], format: "text" })), 4],
+  [TL2_CLI.(TL2_CLI_START, TL2_CLI_WEEK, "--format FORMAT", "{ command: argv.first, week: options[:week], format: options[:format] }"), 5]
 ].freeze
 FEEDBACK_WRONG["tl-cli"] = { "en" => TL2_CLI_SAMPLES, "de" => IN_GERMAN.(TL2_CLI_SAMPLES, { command: "befehl", options: "optionen" })
   .map { |c, k| [c.gsub("week:", "woche:").gsub(":week", ":woche"), k] } }
@@ -167,7 +168,8 @@ TL2_DSL_SAMPLES = [
   [TL2_DSL.(config: "Configuration.new"), 1], [TL2_DSL.(config: "puts @config"), 1],
   [TL2_DSL.(project: "@projects[name] = { rate: rate }"), 2], [TL2_DSL.(project: "{ name => rate }"), 2],
   [TL2_DSL.(run: "@config.instance_eval { block }"), 2],
-  [TL2_DSL.(grid: "grid = minutes"), 3]
+  [TL2_DSL.(grid: "grid = minutes"), 3],
+  [TL2_DSL.(run: "@config.instance_eval(&block)").sub("@config = ", "@config ||= "), 4]
 ].freeze
 FEEDBACK_WRONG["tl-dsl"] = { "en" => TL2_DSL_SAMPLES,
                              "de" => IN_GERMAN.(TL2_DSL_SAMPLES, { Configuration: "Konfiguration", projects: "projekte", grid: "raster", project: "projekt", rate: "satz",
