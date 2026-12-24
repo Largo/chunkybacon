@@ -60377,7 +60377,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "a = parse_argv([\"report\", \"--week\"]); b = parse_argv([\"export\", \"--format\", \"csv\"]); c2 = parse_argv([\"add\"]); a == { befehl: \"report\", woche: true, format: \"text\" } && b == { befehl: \"export\", woche: false, format: \"csv\" } && c2 == { befehl: \"add\", woche: false, format: \"text\" }",
             "hint": "Wie in der Demo – am Ende: <code>rest = parser.parse(argv); { befehl: rest.first, woche: optionen[:woche], format: optionen[:format] }</code>",
-            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  optionen = { woche: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { optionen[:woche] = true }\n    p.on(\"--format FORMAT\") { |f| optionen[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { befehl: rest.first, woche: optionen[:woche], format: optionen[:format] }\nend"
+            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  optionen = { woche: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { optionen[:woche] = true }\n    p.on(\"--format FORMAT\") { |f| optionen[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { befehl: rest.first, woche: optionen[:woche], format: optionen[:format] }\nend",
+            "feedback": [
+              {
+                "if": "->(h) { !h.is_a?(Hash) || ![:befehl, :woche, :format].all? { |k| h.key?(k) } }.(parse_argv([\"add\"]))",
+                "say": "<code>parse_argv</code> gibt noch nicht den fertigen Hash zurück. Zurück kommt, was in der letzten Zeile der Methode steht; bau dort einen Hash mit den drei Schlüsseln <code>befehl:</code>, <code>woche:</code> und <code>format:</code>."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:befehl].is_a?(Array)",
+                "say": "Der Befehl kommt als Array an. <code>parse</code> gibt alle übrigen Argumente zurück, auch wenn es nur eines ist; der Befehl ist das erste davon, und <code>first</code> holt es heraus."
+              },
+              {
+                "if": "parse_argv([\"export\", \"--format\", \"csv\"])[:format] == true",
+                "say": "<code>--format csv</code> ergibt <code>true</code> statt <code>\"csv\"</code>. Ohne Platzhalter hinter dem Namen ist eine Option nur ein Schalter, an oder aus. Schreib <code>\"--format FORMAT\"</code>, dann bekommt der Block das Wort, das folgt."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:woche].nil? || parse_argv([\"add\"])[:format].nil?",
+                "say": "Fehlt eine Option auf der Kommandozeile, ist ihr Wert <code>nil</code>, denn der Block ihres <code>on</code> läuft dann nie. Leg die Standardwerte in den Hash, bevor du parst: <code>false</code> für die Woche, <code>\"text\"</code> für das Format."
+              },
+              {
+                "if": "parse_argv([\"report\", \"--week\"])[:woche] != true || parse_argv([\"export\", \"--format\", \"csv\"])[:format] != \"csv\"",
+                "say": "Der Hash richtet sich noch nicht nach den Optionen: <code>--week</code> soll <code>true</code> ergeben, <code>--format csv</code> soll <code>\"csv\"</code> ergeben. Jedes <code>on</code> braucht einen Block, der seinen Wert in <code>optionen</code> schreibt."
+              }
+            ]
           }
         ]
       },
@@ -60413,7 +60435,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "a = parse_argv([\"report\", \"--week\"]); b = parse_argv([\"export\", \"--format\", \"csv\"]); c2 = parse_argv([\"add\"]); a == { command: \"report\", week: true, format: \"text\" } && b == { command: \"export\", week: false, format: \"csv\" } && c2 == { command: \"add\", week: false, format: \"text\" }",
             "hint": "Like the demo – at the end: <code>rest = parser.parse(argv); { command: rest.first, week: options[:week], format: options[:format] }</code>",
-            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend"
+            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend",
+            "feedback": [
+              {
+                "if": "->(h) { !h.is_a?(Hash) || ![:command, :week, :format].all? { |k| h.key?(k) } }.(parse_argv([\"add\"]))",
+                "say": "<code>parse_argv</code> does not return the finished hash yet. The last line of the method is what comes back; there, build a hash with the three keys <code>command:</code>, <code>week:</code> and <code>format:</code>."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:command].is_a?(Array)",
+                "say": "The command arrives as an array. <code>parse</code> returns every remaining argument, even when there is only one; the command is the first of them, which <code>first</code> takes out."
+              },
+              {
+                "if": "parse_argv([\"export\", \"--format\", \"csv\"])[:format] == true",
+                "say": "<code>--format csv</code> gives <code>true</code> instead of <code>\"csv\"</code>. Without a placeholder behind its name, an option is only a switch, on or off. Write <code>\"--format FORMAT\"</code>, and the block receives the word that follows."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:week].nil? || parse_argv([\"add\"])[:format].nil?",
+                "say": "When an option is missing on the command line, its value is <code>nil</code>, because the block of its <code>on</code> never runs. Put the defaults into the hash before you parse: <code>false</code> for the week, <code>\"text\"</code> for the format."
+              },
+              {
+                "if": "parse_argv([\"report\", \"--week\"])[:week] != true || parse_argv([\"export\", \"--format\", \"csv\"])[:format] != \"csv\"",
+                "say": "The hash does not follow the options yet: <code>--week</code> should lead to <code>true</code>, <code>--format csv</code> to <code>\"csv\"</code>. Each <code>on</code> needs a block that writes its value into <code>options</code>."
+              }
+            ]
           }
         ]
       },
@@ -60449,7 +60493,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "a = parse_argv([\"report\", \"--week\"]); b = parse_argv([\"export\", \"--format\", \"csv\"]); c2 = parse_argv([\"add\"]); a == { command: \"report\", week: true, format: \"text\" } && b == { command: \"export\", week: false, format: \"csv\" } && c2 == { command: \"add\", week: false, format: \"text\" }",
             "hint": "デモと同じやり方でいいよ。最後はこうしよう：<code>rest = parser.parse(argv); { command: rest.first, week: options[:week], format: options[:format] }</code>",
-            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend"
+            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend",
+            "feedback": [
+              {
+                "if": "->(h) { !h.is_a?(Hash) || ![:command, :week, :format].all? { |k| h.key?(k) } }.(parse_argv([\"add\"]))",
+                "say": "<code>parse_argv</code>は、まだ完成したハッシュを返していないよ。メソッドの最後の行が戻り値になるんだ。そこで<code>command:</code>、<code>week:</code>、<code>format:</code>の3つのキーを持つハッシュを作ろう。"
+              },
+              {
+                "if": "parse_argv([\"add\"])[:command].is_a?(Array)",
+                "say": "コマンドが配列のまま入っているよ。<code>parse</code>は、残りが1つだけでも、残った引数を全部まとめて返すんだ。コマンドはその最初のものだから、<code>first</code>で取り出そう。"
+              },
+              {
+                "if": "parse_argv([\"export\", \"--format\", \"csv\"])[:format] == true",
+                "say": "<code>--format csv</code>が、<code>\"csv\"</code>ではなく<code>true</code>になっているよ。名前のうしろに値の場所がないオプションは、オンかオフだけのスイッチなんだ。<code>\"--format FORMAT\"</code>と書けば、続く言葉がブロックに渡されるよ。"
+              },
+              {
+                "if": "parse_argv([\"add\"])[:week].nil? || parse_argv([\"add\"])[:format].nil?",
+                "say": "コマンドラインにオプションがないと、値が<code>nil</code>になるよ。その<code>on</code>のブロックが動かないからなんだ。解析する前に、デフォルトの値をハッシュに入れておこう。週は<code>false</code>、形式は<code>\"text\"</code>だね。"
+              },
+              {
+                "if": "parse_argv([\"report\", \"--week\"])[:week] != true || parse_argv([\"export\", \"--format\", \"csv\"])[:format] != \"csv\"",
+                "say": "ハッシュが、まだオプションのとおりに変わっていないよ。<code>--week</code>なら<code>true</code>、<code>--format csv</code>なら<code>\"csv\"</code>になるはずだね。どの<code>on</code>にも、値を<code>options</code>に書き込むブロックを付けよう。"
+              }
+            ]
           }
         ]
       },
@@ -60485,7 +60551,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "a = parse_argv([\"report\", \"--week\"]); b = parse_argv([\"export\", \"--format\", \"csv\"]); c2 = parse_argv([\"add\"]); a == { command: \"report\", week: true, format: \"text\" } && b == { command: \"export\", week: false, format: \"csv\" } && c2 == { command: \"add\", week: false, format: \"text\" }",
             "hint": "Comme dans la démo – à la fin : <code>rest = parser.parse(argv); { command: rest.first, week: options[:week], format: options[:format] }</code>",
-            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend"
+            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend",
+            "feedback": [
+              {
+                "if": "->(h) { !h.is_a?(Hash) || ![:command, :week, :format].all? { |k| h.key?(k) } }.(parse_argv([\"add\"]))",
+                "say": "<code>parse_argv</code> ne renvoie pas encore le hash complet. C'est la dernière ligne de la méthode qui est renvoyée ; construisez-y un hash avec les trois clés <code>command:</code>, <code>week:</code> et <code>format:</code>."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:command].is_a?(Array)",
+                "say": "La commande arrive sous forme d'array. <code>parse</code> renvoie tous les arguments restants, même quand il n'y en a qu'un ; la commande est le premier d'entre eux, et <code>first</code> l'en extrait."
+              },
+              {
+                "if": "parse_argv([\"export\", \"--format\", \"csv\"])[:format] == true",
+                "say": "<code>--format csv</code> donne <code>true</code> au lieu de <code>\"csv\"</code>. Sans emplacement de valeur après son nom, une option n'est qu'un interrupteur, activé ou non. Écrivez <code>\"--format FORMAT\"</code>, et le bloc reçoit le mot qui suit."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:week].nil? || parse_argv([\"add\"])[:format].nil?",
+                "say": "Quand une option manque sur la ligne de commande, sa valeur est <code>nil</code>, car le bloc de son <code>on</code> ne s'exécute jamais. Mettez les valeurs par défaut dans le hash avant l'analyse : <code>false</code> pour la semaine, <code>\"text\"</code> pour le format."
+              },
+              {
+                "if": "parse_argv([\"report\", \"--week\"])[:week] != true || parse_argv([\"export\", \"--format\", \"csv\"])[:format] != \"csv\"",
+                "say": "Le hash ne suit pas encore les options : <code>--week</code> doit donner <code>true</code>, <code>--format csv</code> doit donner <code>\"csv\"</code>. Chaque <code>on</code> a besoin d'un bloc qui écrit sa valeur dans <code>options</code>."
+              }
+            ]
           }
         ]
       },
@@ -60521,7 +60609,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "a = parse_argv([\"report\", \"--week\"]); b = parse_argv([\"export\", \"--format\", \"csv\"]); c2 = parse_argv([\"add\"]); a == { command: \"report\", week: true, format: \"text\" } && b == { command: \"export\", week: false, format: \"csv\" } && c2 == { command: \"add\", week: false, format: \"text\" }",
             "hint": "Come nella dimostrazione – alla fine: <code>rest = parser.parse(argv); { command: rest.first, week: options[:week], format: options[:format] }</code>",
-            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend"
+            "solution": "require \"optparse\"\n\ndef parse_argv(argv)\n  options = { week: false, format: \"text\" }\n  parser = OptionParser.new do |p|\n    p.on(\"--week\") { options[:week] = true }\n    p.on(\"--format FORMAT\") { |f| options[:format] = f }\n  end\n  rest = parser.parse(argv)\n  { command: rest.first, week: options[:week], format: options[:format] }\nend",
+            "feedback": [
+              {
+                "if": "->(h) { !h.is_a?(Hash) || ![:command, :week, :format].all? { |k| h.key?(k) } }.(parse_argv([\"add\"]))",
+                "say": "<code>parse_argv</code> non restituisce ancora l'hash completo. Il metodo restituisce la sua ultima riga: costruisci lì un hash con le tre chiavi <code>command:</code>, <code>week:</code> e <code>format:</code>."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:command].is_a?(Array)",
+                "say": "Il comando arriva come array. <code>parse</code> restituisce tutti gli argomenti rimasti, anche quando è uno solo; il comando è il primo, e <code>first</code> lo tira fuori."
+              },
+              {
+                "if": "parse_argv([\"export\", \"--format\", \"csv\"])[:format] == true",
+                "say": "<code>--format csv</code> dà <code>true</code> invece di <code>\"csv\"</code>. Senza un segnaposto dopo il nome, un'opzione è solo un interruttore, acceso o spento. Scrivi <code>\"--format FORMAT\"</code>, e il blocco riceve la parola che segue."
+              },
+              {
+                "if": "parse_argv([\"add\"])[:week].nil? || parse_argv([\"add\"])[:format].nil?",
+                "say": "Quando un'opzione manca sulla riga di comando, il suo valore è <code>nil</code>, perché il blocco del suo <code>on</code> non viene mai eseguito. Metti i valori predefiniti nell'hash prima dell'analisi: <code>false</code> per la settimana, <code>\"text\"</code> per il formato."
+              },
+              {
+                "if": "parse_argv([\"report\", \"--week\"])[:week] != true || parse_argv([\"export\", \"--format\", \"csv\"])[:format] != \"csv\"",
+                "say": "L'hash non segue ancora le opzioni: <code>--week</code> deve dare <code>true</code>, <code>--format csv</code> deve dare <code>\"csv\"</code>. A ogni <code>on</code> serve un blocco che scriva il suo valore in <code>options</code>."
+              }
+            ]
           }
         ]
       }
@@ -60590,9 +60700,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Ein <code>case befehl</code> mit vier Zweigen: drei <code>in</code>-Muster für Arrays – die Variablen darin fängst du gleich im Muster ein – und ein <code>else</code> für alles andere."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Eintrag: X (2.5h)\" && dispatch([\"report\"]) == \"Bericht\" && dispatch([\"export\", \"csv\"]) == \"Export als csv\" && dispatch([\"tanzen\"]) == \"Unbekanntes Kommando\" && code.include?(\"in [\")",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Eintrag: X (2.5h)\" && dispatch([\"report\"]) == \"Bericht\" && dispatch([\"export\", \"csv\"]) == \"Export als csv\" && dispatch([\"tanzen\"]) == \"Unbekanntes Kommando\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Vier Zweige: <code>in [\"add\", projekt, stunden]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
-            "solution": "def dispatch(befehl)\n  case befehl\n  in [\"add\", projekt, stunden]\n    \"Eintrag: #{projekt} (#{stunden}h)\"\n  in [\"report\"]\n    \"Bericht\"\n  in [\"export\", format]\n    \"Export als #{format}\"\n  else\n    \"Unbekanntes Kommando\"\n  end\nend"
+            "solution": "def dispatch(befehl)\n  case befehl\n  in [\"add\", projekt, stunden]\n    \"Eintrag: #{projekt} (#{stunden}h)\"\n  in [\"report\"]\n    \"Bericht\"\n  in [\"export\", format]\n    \"Export als #{format}\"\n  else\n    \"Unbekanntes Kommando\"\n  end\nend",
+            "feedback": [
+              {
+                "if": "(dispatch([\"tanzen\"]) rescue $!).is_a?(NoMatchingPatternError)",
+                "say": "Bei einem Kommando, das niemand kennt, etwa <code>[\"tanzen\"]</code>, wirft Ruby einen <code>NoMatchingPatternError</code>: Keines der Muster passt. Ein <code>else</code> als letzter Zweig fängt alles auf, was übrig bleibt."
+              },
+              {
+                "if": "dispatch([\"report\"]).nil? && code.gsub(/#(?!\\{).*/, \"\").match?(/\\b(?:puts|print)\\b/)",
+                "say": "<code>dispatch</code> soll den Text zurückgeben, aber <code>puts</code> gibt ihn nur aus und liefert <code>nil</code>. Lass in jedem Zweig den String selbst am Schluss stehen, ohne <code>puts</code>."
+              },
+              {
+                "if": "dispatch([\"report\"]) == \"Unbekanntes Kommando\"",
+                "say": "<code>[\"report\"]</code> rutscht an deinen Mustern vorbei und landet im <code>else</code>. Das Kommando ist ein Array, auch mit nur einem Wort darin, also braucht auch das Muster die eckigen Klammern: <code>in [\"report\"]</code>."
+              },
+              {
+                "if": "dispatch([\"add\", \"X\", 2.5]) != \"Eintrag: X (2.5h)\"",
+                "say": "Bei <code>[\"add\", \"X\", 2.5]</code> soll der Text genau <code>Eintrag: X (2.5h)</code> lauten, ohne Leerzeichen vor dem <code>h</code>. Die beiden Werte kommen mit <code>#{projekt}</code> und <code>#{stunden}</code> in den String, zwischen doppelten Anführungszeichen."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+                "say": "In dieser Aufgabe geht es um <code>case</code> mit <code>in</code>, und im Code steht noch kein Array-Muster. Hinter <code>in</code> schreibst du die Form des Kommandos, und Ruby legt dir Projekt, Stunden oder Format gleich in Variablen."
+              }
+            ]
           }
         ]
       },
@@ -60659,9 +60791,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "A <code>case command</code> with four branches: three <code>in</code> patterns for arrays – you capture the variables right inside the pattern – and an <code>else</code> for everything else."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.include?(\"in [\")",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Four branches: <code>in [\"add\", project, hours]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
-            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend"
+            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
+            "feedback": [
+              {
+                "if": "(dispatch([\"dance\"]) rescue $!).is_a?(NoMatchingPatternError)",
+                "say": "For a command that nobody knows, such as <code>[\"dance\"]</code>, Ruby raises a <code>NoMatchingPatternError</code>: none of the patterns fits. An <code>else</code> as the last branch catches everything that is left."
+              },
+              {
+                "if": "dispatch([\"report\"]).nil? && code.gsub(/#(?!\\{).*/, \"\").match?(/\\b(?:puts|print)\\b/)",
+                "say": "<code>dispatch</code> should give the text back, but <code>puts</code> only prints it and gives back <code>nil</code>. Let the string itself be the last thing in each branch, without <code>puts</code>."
+              },
+              {
+                "if": "dispatch([\"report\"]) == \"Unknown command\"",
+                "say": "<code>[\"report\"]</code> slips past your patterns and ends up in the <code>else</code>. The command is an array, even with a single word in it, so the pattern needs the square brackets too: <code>in [\"report\"]</code>."
+              },
+              {
+                "if": "dispatch([\"add\", \"X\", 2.5]) != \"Entry: X (2.5h)\"",
+                "say": "For <code>[\"add\", \"X\", 2.5]</code> the text should be exactly <code>Entry: X (2.5h)</code>, with no space before the <code>h</code>. The two values get into the string with <code>#{project}</code> and <code>#{hours}</code>, between double quotes."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+                "say": "This exercise is about <code>case</code> with <code>in</code>, and there is no array pattern in the code yet. After <code>in</code> you write the shape of the command, and Ruby puts the project, the hours or the format into variables for you."
+              }
+            ]
           }
         ]
       },
@@ -60728,9 +60882,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>case command</code>に4つの分岐だよ。配列の<code>in</code>パターンが3つで、変数はパターンの中でそのまま受け取れるよ。あとは<code>else</code>でそれ以外を受けるんだ。"
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.include?(\"in [\")",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "分岐は4つだよ：<code>in [\"add\", project, hours]</code>、<code>in [\"report\"]</code>、<code>in [\"export\", format]</code>、そして<code>else</code>。",
-            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend"
+            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
+            "feedback": [
+              {
+                "if": "(dispatch([\"dance\"]) rescue $!).is_a?(NoMatchingPatternError)",
+                "say": "<code>[\"dance\"]</code>のような知らないコマンドだと、どのパターンにも合わなくて、Rubyが<code>NoMatchingPatternError</code>を出すよ。最後の分岐に<code>else</code>を置いて、残りを全部受け止めよう。"
+              },
+              {
+                "if": "dispatch([\"report\"]).nil? && code.gsub(/#(?!\\{).*/, \"\").match?(/\\b(?:puts|print)\\b/)",
+                "say": "<code>dispatch</code>は文字列を返すメソッドだよ。でも<code>puts</code>は表示するだけで、<code>nil</code>を返すんだ。どの分岐でも、<code>puts</code>を付けずに文字列そのものを最後に置こう。"
+              },
+              {
+                "if": "dispatch([\"report\"]) == \"Unknown command\"",
+                "say": "<code>[\"report\"]</code>がパターンを通りぬけて、<code>else</code>まで行ってしまうよ。言葉が1つだけでも、コマンドは配列なんだ。だからパターンにも角かっこを付けて、<code>in [\"report\"]</code>と書こう。"
+              },
+              {
+                "if": "dispatch([\"add\", \"X\", 2.5]) != \"Entry: X (2.5h)\"",
+                "say": "<code>[\"add\", \"X\", 2.5]</code>なら、文字列はぴったり<code>Entry: X (2.5h)</code>になるはずだよ。<code>h</code>の前にスペースは入らないんだ。2つの値は、ダブルクォートの中に<code>#{project}</code>と<code>#{hours}</code>で埋め込もう。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+                "say": "この課題のテーマは<code>case</code>と<code>in</code>だけれど、コードにまだ配列のパターンがないよ。<code>in</code>のあとにコマンドの形を書くと、プロジェクトや時間や形式をRubyが変数に入れてくれるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -60797,9 +60973,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un <code>case command</code> avec quatre branches : trois motifs <code>in</code> pour des arrays – vous capturez les variables directement dans le motif – et un <code>else</code> pour tout le reste."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.include?(\"in [\")",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Quatre branches : <code>in [\"add\", project, hours]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
-            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend"
+            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
+            "feedback": [
+              {
+                "if": "(dispatch([\"dance\"]) rescue $!).is_a?(NoMatchingPatternError)",
+                "say": "Pour une commande que personne ne connaît, comme <code>[\"dance\"]</code>, Ruby lève une <code>NoMatchingPatternError</code> : aucun des motifs ne convient. Un <code>else</code> en dernière branche récupère tout ce qui reste."
+              },
+              {
+                "if": "dispatch([\"report\"]).nil? && code.gsub(/#(?!\\{).*/, \"\").match?(/\\b(?:puts|print)\\b/)",
+                "say": "<code>dispatch</code> doit renvoyer le texte, mais <code>puts</code> ne fait que l'afficher et renvoie <code>nil</code>. Laissez la chaîne elle-même à la fin de chaque branche, sans <code>puts</code>."
+              },
+              {
+                "if": "dispatch([\"report\"]) == \"Unknown command\"",
+                "say": "<code>[\"report\"]</code> échappe à vos motifs et finit dans le <code>else</code>. La commande est un array, même avec un seul mot dedans ; le motif a donc besoin des crochets lui aussi : <code>in [\"report\"]</code>."
+              },
+              {
+                "if": "dispatch([\"add\", \"X\", 2.5]) != \"Entry: X (2.5h)\"",
+                "say": "Pour <code>[\"add\", \"X\", 2.5]</code>, le texte doit être exactement <code>Entry: X (2.5h)</code>, sans espace avant le <code>h</code>. Les deux valeurs entrent dans la chaîne avec <code>#{project}</code> et <code>#{hours}</code>, entre guillemets doubles."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+                "say": "Cet exercice porte sur <code>case</code> avec <code>in</code>, et le code ne contient pas encore de motif d'array. Après <code>in</code>, vous écrivez la forme de la commande, et Ruby range pour vous le projet, les heures ou le format dans des variables."
+              }
+            ]
           }
         ]
       },
@@ -60866,9 +61064,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un <code>case command</code> con quattro rami: tre schemi <code>in</code> per gli array – le variabili le catturi direttamente nello schema – e un <code>else</code> per tutto il resto."
             ],
-            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.include?(\"in [\")",
+            "check": "dispatch([\"add\", \"X\", 2.5]) == \"Entry: X (2.5h)\" && dispatch([\"report\"]) == \"Report\" && dispatch([\"export\", \"csv\"]) == \"Export as csv\" && dispatch([\"dance\"]) == \"Unknown command\" && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
             "hint": "Quattro rami: <code>in [\"add\", project, hours]</code>, <code>in [\"report\"]</code>, <code>in [\"export\", format]</code>, <code>else</code>.",
-            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend"
+            "solution": "def dispatch(command)\n  case command\n  in [\"add\", project, hours]\n    \"Entry: #{project} (#{hours}h)\"\n  in [\"report\"]\n    \"Report\"\n  in [\"export\", format]\n    \"Export as #{format}\"\n  else\n    \"Unknown command\"\n  end\nend",
+            "feedback": [
+              {
+                "if": "(dispatch([\"dance\"]) rescue $!).is_a?(NoMatchingPatternError)",
+                "say": "Per un comando che nessuno conosce, come <code>[\"dance\"]</code>, Ruby solleva un <code>NoMatchingPatternError</code>: nessuno degli schemi va bene. Un <code>else</code> come ultimo ramo raccoglie tutto quello che resta."
+              },
+              {
+                "if": "dispatch([\"report\"]).nil? && code.gsub(/#(?!\\{).*/, \"\").match?(/\\b(?:puts|print)\\b/)",
+                "say": "<code>dispatch</code> deve restituire il testo, ma <code>puts</code> lo stampa soltanto e restituisce <code>nil</code>. In ogni ramo lascia come ultima cosa la stringa stessa, senza <code>puts</code>."
+              },
+              {
+                "if": "dispatch([\"report\"]) == \"Unknown command\"",
+                "say": "<code>[\"report\"]</code> sfugge ai tuoi schemi e finisce nell'<code>else</code>. Il comando è un array, anche con una sola parola dentro, quindi anche allo schema servono le parentesi quadre: <code>in [\"report\"]</code>."
+              },
+              {
+                "if": "dispatch([\"add\", \"X\", 2.5]) != \"Entry: X (2.5h)\"",
+                "say": "Per <code>[\"add\", \"X\", 2.5]</code> il testo deve essere esattamente <code>Entry: X (2.5h)</code>, senza spazio prima della <code>h</code>. I due valori entrano nella stringa con <code>#{project}</code> e <code>#{hours}</code>, tra virgolette doppie."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/\\bin\\s*[\\[\"'%]/)",
+                "say": "Questo esercizio riguarda <code>case</code> con <code>in</code>, e nel codice non c'è ancora uno schema per array. Dopo <code>in</code> scrivi la forma del comando, e Ruby mette per te progetto, ore o formato in variabili."
+              }
+            ]
           }
         ]
       }
@@ -60912,9 +61132,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> in <code>Modell</code> und <code>Buchung</code>. Im <code>define_method</code>-Block prüfst du mit <code>all?</code> jedes Feld – seinen Wert holst du mit <code>send</code>."
             ],
-            "check": "b = Buchung.new; b.projekt = \"X\"; b2 = Buchung.new; b2.projekt = \"\"; b3 = Buchung.new; b.valid? && !b2.valid? && !b3.valid? && code.include?(\"define_method\")",
+            "check": "b = Buchung.new; b.projekt = \"X\"; b2 = Buchung.new; b2.projekt = \"\"; b3 = Buchung.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>felder.all? { |f| wert = send(f); !wert.nil? && wert != \"\" }</code> – im define_method-Block. Danach in <code>Buchung</code> die Zeile <code>validates_presence_of :projekt</code> aktivieren.",
-            "solution": "class Modell\n  def self.validates_presence_of(*felder)\n    define_method(:valid?) do\n      felder.all? { |f| wert = send(f); !wert.nil? && wert != \"\" }\n    end\n  end\nend\n\nclass Buchung < Modell\n  attr_accessor :projekt, :stunden\n  validates_presence_of :projekt\nend"
+            "solution": "class Modell\n  def self.validates_presence_of(*felder)\n    define_method(:valid?) do\n      felder.all? { |f| wert = send(f); !wert.nil? && wert != \"\" }\n    end\n  end\nend\n\nclass Buchung < Modell\n  attr_accessor :projekt, :stunden\n  validates_presence_of :projekt\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\")",
+                "say": "Im Code steht noch kein <code>define_method</code>, das Werkzeug, um das es in dieser Aufgabe geht. Ein von Hand geschriebenes <code>valid?</code> hilft einer Klasse; das Makro in <code>Modell</code> baut es für jede Klasse, die ihre Felder nennt."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+                "say": "<code>Buchung</code> ruft das Makro noch nicht auf, also bestellt niemand ein <code>valid?</code>. Entferne das <code>#</code> vor <code>validates_presence_of :projekt</code>; diese Zeile führt das Makro aus, während Ruby die Klasse liest."
+              },
+              {
+                "if": "->(b) { b.projekt = \"X\"; !b.valid? }.(Buchung.new)",
+                "say": "Eine Buchung mit dem Projekt <code>\"X\"</code> soll gültig sein, aber <code>valid?</code> sagt nicht <code>true</code>. Der Block von <code>all?</code> beschreibt einen guten Wert, einen, der weder <code>nil</code> noch <code>\"\"</code> ist; und <code>Buchung</code> verlangt nur ihr <code>projekt</code>."
+              },
+              {
+                "if": "(Buchung.new.valid? rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Bei einer Buchung ohne Projekt wirft <code>valid?</code> einen <code>NoMethodError</code>: Der Wert ist <code>nil</code>, und <code>nil</code> kennt die Methode nicht, die du darauf aufrufst. Frag zuerst <code>nil?</code>; hinter <code>&amp;&amp;</code> folgt der Vergleich mit <code>\"\"</code>."
+              },
+              {
+                "if": "Buchung.new.valid? || ->(b) { b.projekt = \"\"; b.valid? }.(Buchung.new)",
+                "say": "Eine Buchung mit leerem Projekt gilt noch als gültig. Der Wert muss zwei Fragen bestehen: nicht <code>nil</code> und nicht <code>\"\"</code>. Und der Block bekommt nur den Namen des Feldes, etwa <code>:projekt</code>; den Wert dahinter holt <code>send</code>."
+              }
+            ]
           }
         ]
       },
@@ -60956,9 +61198,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> in <code>BaseModel</code> and <code>Booking</code>. Inside the <code>define_method</code> block, check every field with <code>all?</code> – fetch its value with <code>send</code>."
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.include?(\"define_method\")",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code> – inside the define_method block. Then activate the line <code>validates_presence_of :project</code> in <code>Booking</code>.",
-            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend"
+            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\")",
+                "say": "There is no <code>define_method</code> in the code yet, the tool this task is about. A <code>valid?</code> written by hand helps one class; the macro in <code>BaseModel</code> builds it for every class that names its fields."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+                "say": "<code>Booking</code> does not call the macro yet, so nobody asks for a <code>valid?</code>. Remove the <code>#</code> in front of <code>validates_presence_of :project</code>; this line runs the macro while Ruby reads the class."
+              },
+              {
+                "if": "->(b) { b.project = \"X\"; !b.valid? }.(Booking.new)",
+                "say": "A booking with the project <code>\"X\"</code> should be valid, but <code>valid?</code> does not say <code>true</code>. The block of <code>all?</code> describes a good value, one that is neither <code>nil</code> nor <code>\"\"</code>; and <code>Booking</code> requires only its <code>project</code>."
+              },
+              {
+                "if": "(Booking.new.valid? rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "For a booking without a project, <code>valid?</code> raises a <code>NoMethodError</code>: the value is <code>nil</code>, and <code>nil</code> does not know the method you call on it. Ask <code>nil?</code> first; behind <code>&amp;&amp;</code> comes the comparison with <code>\"\"</code>."
+              },
+              {
+                "if": "Booking.new.valid? || ->(b) { b.project = \"\"; b.valid? }.(Booking.new)",
+                "say": "A booking with an empty project still counts as valid. The value has to pass two questions: not <code>nil</code> and not <code>\"\"</code>. And the block gets only the field's name, such as <code>:project</code>; <code>send</code> fetches the value behind it."
+              }
+            ]
           }
         ]
       },
@@ -61000,9 +61264,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>BaseModel</code>と<code>Booking</code>の<code>#</code>を外してね。<code>define_method</code>のブロックの中では、<code>all?</code>で各フィールドを確かめるよ。値は<code>send</code>で取り出すんだ。"
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.include?(\"define_method\")",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "define_methodのブロックの中で<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code>を使ってみて。それから<code>Booking</code>の中の<code>validates_presence_of :project</code>の行を有効にしよう（先頭の#を消すだけだよ）。",
-            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend"
+            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\")",
+                "say": "この課題の道具、<code>define_method</code>がまだコードにないよ。手で書いた<code>valid?</code>が役に立つのは1つのクラスだけ。<code>BaseModel</code>のマクロなら、フィールドを指定したどのクラスにも作ってくれるよ。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+                "say": "<code>Booking</code>がまだマクロを呼んでいないから、だれも<code>valid?</code>を頼んでいないんだ。<code>validates_presence_of :project</code>の前の<code>#</code>を外そう。Rubyがクラスを読むときに、この行がマクロを実行するよ。"
+              },
+              {
+                "if": "->(b) { b.project = \"X\"; !b.valid? }.(Booking.new)",
+                "say": "プロジェクトが<code>\"X\"</code>の予約は有効なはずなのに、<code>valid?</code>が<code>true</code>にならないよ。<code>all?</code>のブロックには「よい値」の条件を書こう。<code>nil</code>でも<code>\"\"</code>でもない値だね。<code>Booking</code>で必要なのは<code>project</code>だけだよ。"
+              },
+              {
+                "if": "(Booking.new.valid? rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "プロジェクトのない予約だと、<code>valid?</code>が<code>NoMethodError</code>になるよ。値が<code>nil</code>で、呼び出したメソッドを<code>nil</code>は知らないんだ。先に<code>nil?</code>を確かめて、<code>&amp;&amp;</code>のあとで<code>\"\"</code>と比べよう。"
+              },
+              {
+                "if": "Booking.new.valid? || ->(b) { b.project = \"\"; b.valid? }.(Booking.new)",
+                "say": "プロジェクトが空の予約が、まだ有効になっているよ。値について確かめることは2つ。<code>nil</code>でないことと、<code>\"\"</code>でないことだね。それに、ブロックに届くのは<code>:project</code>のようなフィールドの名前だけ。中の値は<code>send</code>で取り出そう。"
+              }
+            ]
           }
         ]
       },
@@ -61044,9 +61330,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Supprimez les <code>#</code> dans <code>BaseModel</code> et <code>Booking</code>. Dans le bloc de <code>define_method</code>, vérifiez chaque champ avec <code>all?</code> – récupérez sa valeur avec <code>send</code>."
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.include?(\"define_method\")",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code> – dans le bloc de define_method. Activez ensuite la ligne <code>validates_presence_of :project</code> dans <code>Booking</code>.",
-            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend"
+            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\")",
+                "say": "Le code ne contient pas encore <code>define_method</code>, l'outil dont il est question dans cet exercice. Un <code>valid?</code> écrit à la main sert à une seule classe ; la macro de <code>BaseModel</code> le construit pour chaque classe qui nomme ses champs."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+                "say": "<code>Booking</code> n'appelle pas encore la macro, donc personne ne demande de <code>valid?</code>. Retirez le <code>#</code> devant <code>validates_presence_of :project</code> ; cette ligne exécute la macro pendant que Ruby lit la classe."
+              },
+              {
+                "if": "->(b) { b.project = \"X\"; !b.valid? }.(Booking.new)",
+                "say": "Une réservation avec le projet <code>\"X\"</code> devrait être valide, mais <code>valid?</code> ne répond pas <code>true</code>. Le bloc de <code>all?</code> décrit une bonne valeur, qui n'est ni <code>nil</code> ni <code>\"\"</code> ; et <code>Booking</code> n'exige que son <code>project</code>."
+              },
+              {
+                "if": "(Booking.new.valid? rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Pour une réservation sans projet, <code>valid?</code> lève une <code>NoMethodError</code> : la valeur est <code>nil</code>, et <code>nil</code> ne connaît pas la méthode que vous appelez dessus. Demandez d'abord <code>nil?</code> ; derrière <code>&amp;&amp;</code> vient la comparaison avec <code>\"\"</code>."
+              },
+              {
+                "if": "Booking.new.valid? || ->(b) { b.project = \"\"; b.valid? }.(Booking.new)",
+                "say": "Une réservation au projet vide passe encore pour valide. La valeur doit répondre à deux questions : pas <code>nil</code> et pas <code>\"\"</code>. Et le bloc ne reçoit que le nom du champ, comme <code>:project</code> ; <code>send</code> va chercher la valeur derrière ce nom."
+              }
+            ]
           }
         ]
       },
@@ -61088,9 +61396,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> in <code>BaseModel</code> e in <code>Booking</code>. Dentro il blocco di <code>define_method</code> verifica ogni campo con <code>all?</code> – il suo valore lo ottieni con <code>send</code>."
             ],
-            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.include?(\"define_method\")",
+            "check": "b = Booking.new; b.project = \"X\"; b2 = Booking.new; b2.project = \"\"; b3 = Booking.new; b.valid? && !b2.valid? && !b3.valid? && code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\") && code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
             "hint": "<code>fields.all? { |f| value = send(f); !value.nil? && value != \"\" }</code> – dentro il blocco di define_method. Poi attiva la riga <code>validates_presence_of :project</code> in <code>Booking</code>.",
-            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend"
+            "solution": "class BaseModel\n  def self.validates_presence_of(*fields)\n    define_method(:valid?) do\n      fields.all? { |f| value = send(f); !value.nil? && value != \"\" }\n    end\n  end\nend\n\nclass Booking < BaseModel\n  attr_accessor :project, :hours\n  validates_presence_of :project\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"define_method\")",
+                "say": "Nel codice non c'è ancora <code>define_method</code>, lo strumento di questo esercizio. Un <code>valid?</code> scritto a mano serve a una sola classe; la macro in <code>BaseModel</code> lo costruisce per ogni classe che nomina i suoi campi."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/(?<!self\\.|def )validates_presence_of/)",
+                "say": "<code>Booking</code> non chiama ancora la macro, quindi nessuno chiede un <code>valid?</code>. Togli il <code>#</code> davanti a <code>validates_presence_of :project</code>: questa riga esegue la macro mentre Ruby legge la classe."
+              },
+              {
+                "if": "->(b) { b.project = \"X\"; !b.valid? }.(Booking.new)",
+                "say": "Una prenotazione con il progetto <code>\"X\"</code> dovrebbe essere valida, ma <code>valid?</code> non risponde <code>true</code>. Il blocco di <code>all?</code> descrive un valore buono, che non è né <code>nil</code> né <code>\"\"</code>; e <code>Booking</code> richiede solo il suo <code>project</code>."
+              },
+              {
+                "if": "(Booking.new.valid? rescue $!).then { |e| e.is_a?(NoMethodError) && e.receiver.nil? }",
+                "say": "Per una prenotazione senza progetto, <code>valid?</code> solleva un <code>NoMethodError</code>: il valore è <code>nil</code>, e <code>nil</code> non conosce il metodo che ci chiami sopra. Chiedi prima <code>nil?</code>; dopo <code>&amp;&amp;</code> viene il confronto con <code>\"\"</code>."
+              },
+              {
+                "if": "Booking.new.valid? || ->(b) { b.project = \"\"; b.valid? }.(Booking.new)",
+                "say": "Una prenotazione con il progetto vuoto risulta ancora valida. Il valore deve superare due domande: non <code>nil</code> e non <code>\"\"</code>. E il blocco riceve solo il nome del campo, come <code>:project</code>; il valore lo recupera <code>send</code>."
+              }
+            ]
           }
         ]
       }
@@ -61152,7 +61482,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "(->(einheiten, einsatz) { einheiten.refinements.any? && [Integer, Float].none? { |k| %i[stunden minuten].any? { |m| k.method_defined?(m) || k.private_method_defined?(m) } } && 2.stunden == 120 && 1.5.stunden == 90 && 45.minuten == 45 && einsatz.protected_method_defined?(:dauer) && einsatz.new(\"a\", 1.5.stunden).laenger_als?(einsatz.new(\"b\", 80.minuten)) && !einsatz.new(\"b\", 80.minuten).laenger_als?(einsatz.new(\"a\", 1.5.stunden)) && !einsatz.new(\"c\", 1.stunden).laenger_als?(einsatz.new(\"d\", 60.minuten)) }.(Zeiteinheiten, Einsatz) rescue false)",
             "hint": "Im Block <code>refine Numeric do</code>: <code>def stunden = (self * 60).round</code> und <code>def minuten = self</code>; danach <code>using Zeiteinheiten</code> unter dem Modul. In <code>Einsatz</code>: <code>def laenger_als?(anderer) = dauer &gt; anderer.dauer</code>, und am Schluss <code>protected</code>, gefolgt von <code>attr_reader :dauer</code>.",
-            "solution": "module Zeiteinheiten\n  refine Numeric do\n    def stunden = (self * 60).round\n    def minuten = self\n  end\nend\n\nusing Zeiteinheiten\n\nclass Einsatz\n  attr_reader :aufgabe\n\n  def initialize(aufgabe, dauer)\n    @aufgabe = aufgabe\n    @dauer = dauer\n  end\n\n  def laenger_als?(anderer)\n    dauer > anderer.dauer\n  end\n\n  protected\n\n  attr_reader :dauer\nend\n\nreview = Einsatz.new(\"Code-Review\", 1.5.stunden)\nstandup = Einsatz.new(\"Standup\", 20.minuten)\n[review.laenger_als?(standup), Integer.method_defined?(:stunden)]"
+            "solution": "module Zeiteinheiten\n  refine Numeric do\n    def stunden = (self * 60).round\n    def minuten = self\n  end\nend\n\nusing Zeiteinheiten\n\nclass Einsatz\n  attr_reader :aufgabe\n\n  def initialize(aufgabe, dauer)\n    @aufgabe = aufgabe\n    @dauer = dauer\n  end\n\n  def laenger_als?(anderer)\n    dauer > anderer.dauer\n  end\n\n  protected\n\n  attr_reader :dauer\nend\n\nreview = Einsatz.new(\"Code-Review\", 1.5.stunden)\nstandup = Einsatz.new(\"Standup\", 20.minuten)\n[review.laenger_als?(standup), Integer.method_defined?(:stunden)]",
+            "feedback": [
+              {
+                "if": "[Integer, Float].any? { |k| k.method_defined?(:stunden) || k.method_defined?(:minuten) }",
+                "say": "Jetzt liegen deine Methoden auf den Zahlen des ganzen Programms: Das ist ein Monkey Patch. Nimm ihn mit <code>remove_method</code> zurück, zum Beispiel <code>Numeric.remove_method(:stunden)</code>, und schreib die Methoden im Modul in <code>refine Numeric do</code>."
+              },
+              {
+                "if": "Zeiteinheiten.refinements.any? && !code.gsub(/#(?!\\{).*/, \"\").match?(/^using\\b/) && (1.stunden rescue $!).is_a?(NoMethodError)",
+                "say": "Das Refinement gibt es, aber es ist nicht für die ganze Zelle eingeschaltet: Zahlen draussen kennen <code>stunden</code> nicht. Schreib <code>using Zeiteinheiten</code> in eine eigene Zeile unter das Modul, nicht in eine Klasse; ab dort gilt es."
+              },
+              {
+                "if": "1.5.stunden != 90 || 2.stunden != 120 || 45.minuten != 45",
+                "say": "Die Einheiten sind eingeschaltet, aber eine Zahl weicht ab: <code>1.5.stunden</code> soll 90 ergeben, und <code>45.minuten</code> bleibt 45. Die Zahl selbst ist <code>self</code>; bei den Stunden rechnest du zuerst mal 60 und rundest erst das Ergebnis."
+              },
+              {
+                "if": "!Einsatz.protected_method_defined?(:dauer)",
+                "say": "<code>dauer</code> ist noch kein protected Leser. Ist er public, kann ihn jeder lesen; ist er private, geht nicht einmal <code>anderer.dauer</code>. Setz <code>attr_reader :dauer</code> unter eine Zeile mit <code>protected</code>."
+              },
+              {
+                "if": "!Einsatz.new(\"a\", 90).laenger_als?(Einsatz.new(\"b\", 80)) || Einsatz.new(\"b\", 80).laenger_als?(Einsatz.new(\"a\", 90)) || Einsatz.new(\"c\", 60).laenger_als?(Einsatz.new(\"d\", 60))",
+                "say": "Die Einheiten und <code>protected</code> stimmen; <code>laenger_als?</code> antwortet noch nicht wie verlangt. Es soll nur dann <code>true</code> zurückgeben, wenn die eigene Dauer grösser ist als die von <code>anderer</code>. Zwei Einsätze zu 60 Minuten: Keiner ist länger."
+              }
+            ]
           }
         ]
       },
@@ -61212,7 +61564,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "(->(units, stint) { units.refinements.any? && [Integer, Float].none? { |k| %i[hrs mins].any? { |m| k.method_defined?(m) || k.private_method_defined?(m) } } && 2.hrs == 120 && 1.5.hrs == 90 && 45.mins == 45 && stint.protected_method_defined?(:minutes) && stint.new(\"a\", 1.5.hrs).longer_than?(stint.new(\"b\", 80.mins)) && !stint.new(\"b\", 80.mins).longer_than?(stint.new(\"a\", 1.5.hrs)) && !stint.new(\"c\", 1.hrs).longer_than?(stint.new(\"d\", 60.mins)) }.(TimeUnits, Stint) rescue false)",
             "hint": "In the <code>refine Numeric do</code> block: <code>def hrs = (self * 60).round</code> and <code>def mins = self</code>; then <code>using TimeUnits</code> after the module. In <code>Stint</code>: <code>def longer_than?(other) = minutes &gt; other.minutes</code>, and at the end <code>protected</code> followed by <code>attr_reader :minutes</code>.",
-            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]"
+            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]",
+            "feedback": [
+              {
+                "if": "[Integer, Float].any? { |k| k.method_defined?(:hrs) || k.method_defined?(:mins) }",
+                "say": "Now your methods sit on the numbers of the whole program: that is a monkey patch. Take it back with <code>remove_method</code>, for instance <code>Numeric.remove_method(:hrs)</code>, and write the methods inside <code>refine Numeric do</code> in the module."
+              },
+              {
+                "if": "TimeUnits.refinements.any? && !code.gsub(/#(?!\\{).*/, \"\").match?(/^using\\b/) && (1.hrs rescue $!).is_a?(NoMethodError)",
+                "say": "The refinement exists, but it is not switched on for the whole cell: numbers outside do not know <code>hrs</code>. Write <code>using TimeUnits</code> on a line of its own below the module, not inside a class; it holds from there on."
+              },
+              {
+                "if": "1.5.hrs != 90 || 2.hrs != 120 || 45.mins != 45",
+                "say": "The units are on, but a number comes out differently: <code>1.5.hrs</code> should be 90 and <code>45.mins</code> stays 45. The number itself is <code>self</code>; for the hours, multiply by 60 first and round only the result."
+              },
+              {
+                "if": "!Stint.protected_method_defined?(:minutes)",
+                "say": "<code>minutes</code> is not a protected reader yet. If it is public, everybody can read it; if it is private, not even <code>other.minutes</code> is allowed. Put <code>attr_reader :minutes</code> below a line with <code>protected</code>."
+              },
+              {
+                "if": "!Stint.new(\"a\", 90).longer_than?(Stint.new(\"b\", 80)) || Stint.new(\"b\", 80).longer_than?(Stint.new(\"a\", 90)) || Stint.new(\"c\", 60).longer_than?(Stint.new(\"d\", 60))",
+                "say": "The units and <code>protected</code> are fine; <code>longer_than?</code> does not answer as asked yet. It should give back <code>true</code> only if its own minutes are greater than those of <code>other</code>. Two stints of 60 minutes: neither is longer."
+              }
+            ]
           }
         ]
       },
@@ -61272,7 +61646,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "(->(units, stint) { units.refinements.any? && [Integer, Float].none? { |k| %i[hrs mins].any? { |m| k.method_defined?(m) || k.private_method_defined?(m) } } && 2.hrs == 120 && 1.5.hrs == 90 && 45.mins == 45 && stint.protected_method_defined?(:minutes) && stint.new(\"a\", 1.5.hrs).longer_than?(stint.new(\"b\", 80.mins)) && !stint.new(\"b\", 80.mins).longer_than?(stint.new(\"a\", 1.5.hrs)) && !stint.new(\"c\", 1.hrs).longer_than?(stint.new(\"d\", 60.mins)) }.(TimeUnits, Stint) rescue false)",
             "hint": "<code>refine Numeric do</code>のブロックに<code>def hrs = (self * 60).round</code>と<code>def mins = self</code>を書いて、モジュールのあとに<code>using TimeUnits</code>。<code>Stint</code>には<code>def longer_than?(other) = minutes &gt; other.minutes</code>、最後に<code>protected</code>と<code>attr_reader :minutes</code>だよ。",
-            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]"
+            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]",
+            "feedback": [
+              {
+                "if": "[Integer, Float].any? { |k| k.method_defined?(:hrs) || k.method_defined?(:mins) }",
+                "say": "プログラム全体の数に、書いたメソッドが付いてしまったよ。これがモンキーパッチだね。<code>remove_method</code>で元に戻して（たとえば<code>Numeric.remove_method(:hrs)</code>）、メソッドはモジュールの<code>refine Numeric do</code>の中に書こう。"
+              },
+              {
+                "if": "TimeUnits.refinements.any? && !code.gsub(/#(?!\\{).*/, \"\").match?(/^using\\b/) && (1.hrs rescue $!).is_a?(NoMethodError)",
+                "say": "refinementはできているけれど、セル全体ではまだ有効になっていないよ。外側の数は<code>hrs</code>を知らないんだ。クラスの中ではなく、モジュールの下の独立した行に<code>using TimeUnits</code>と書こう。そこから先で使えるようになるよ。"
+              },
+              {
+                "if": "1.5.hrs != 90 || 2.hrs != 120 || 45.mins != 45",
+                "say": "単位は有効になっているけれど、違う数が出ているよ。<code>1.5.hrs</code>は90、<code>45.mins</code>は45のままのはずだね。その数自身は<code>self</code>だよ。時間のほうは、先に60をかけて、そのあとで結果を丸めよう。"
+              },
+              {
+                "if": "!Stint.protected_method_defined?(:minutes)",
+                "say": "<code>minutes</code>が、まだprotectedな読み取りメソッドになっていないよ。publicだとだれでも読めるし、privateだと<code>other.minutes</code>も呼べないんだ。<code>protected</code>と書いた行の下に<code>attr_reader :minutes</code>を置こう。"
+              },
+              {
+                "if": "!Stint.new(\"a\", 90).longer_than?(Stint.new(\"b\", 80)) || Stint.new(\"b\", 80).longer_than?(Stint.new(\"a\", 90)) || Stint.new(\"c\", 60).longer_than?(Stint.new(\"d\", 60))",
+                "say": "単位と<code>protected</code>はできているよ。<code>longer_than?</code>の答えだけ、まだ課題と違うんだ。自分の分数が<code>other</code>より大きいときだけ<code>true</code>を返そう。60分どうしなら、どちらも長くないよね。"
+              }
+            ]
           }
         ]
       },
@@ -61332,7 +61728,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "(->(units, stint) { units.refinements.any? && [Integer, Float].none? { |k| %i[hrs mins].any? { |m| k.method_defined?(m) || k.private_method_defined?(m) } } && 2.hrs == 120 && 1.5.hrs == 90 && 45.mins == 45 && stint.protected_method_defined?(:minutes) && stint.new(\"a\", 1.5.hrs).longer_than?(stint.new(\"b\", 80.mins)) && !stint.new(\"b\", 80.mins).longer_than?(stint.new(\"a\", 1.5.hrs)) && !stint.new(\"c\", 1.hrs).longer_than?(stint.new(\"d\", 60.mins)) }.(TimeUnits, Stint) rescue false)",
             "hint": "Dans le bloc <code>refine Numeric do</code> : <code>def hrs = (self * 60).round</code> et <code>def mins = self</code> ; puis <code>using TimeUnits</code> après le module. Dans <code>Stint</code> : <code>def longer_than?(other) = minutes &gt; other.minutes</code>, et à la fin <code>protected</code> suivi de <code>attr_reader :minutes</code>.",
-            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]"
+            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]",
+            "feedback": [
+              {
+                "if": "[Integer, Float].any? { |k| k.method_defined?(:hrs) || k.method_defined?(:mins) }",
+                "say": "Maintenant, vos méthodes sont sur les nombres du programme entier : c'est un monkey patch. Retirez-le avec <code>remove_method</code>, par exemple <code>Numeric.remove_method(:hrs)</code>, et écrivez les méthodes dans <code>refine Numeric do</code>, à l'intérieur du module."
+              },
+              {
+                "if": "TimeUnits.refinements.any? && !code.gsub(/#(?!\\{).*/, \"\").match?(/^using\\b/) && (1.hrs rescue $!).is_a?(NoMethodError)",
+                "say": "Le refinement existe, mais il n'est pas activé pour toute la cellule : au dehors, les nombres ne connaissent pas <code>hrs</code>. Écrivez <code>using TimeUnits</code> sur sa propre ligne, sous le module et non dans une classe ; il vaut à partir de là."
+              },
+              {
+                "if": "1.5.hrs != 90 || 2.hrs != 120 || 45.mins != 45",
+                "say": "Les unités sont actives, mais un nombre diffère : <code>1.5.hrs</code> doit donner 90, et <code>45.mins</code> reste 45. Le nombre lui-même est <code>self</code> ; pour les heures, multipliez d'abord par 60 et n'arrondissez que le résultat."
+              },
+              {
+                "if": "!Stint.protected_method_defined?(:minutes)",
+                "say": "<code>minutes</code> n'est pas encore un lecteur protected. S'il est public, tout le monde peut le lire ; s'il est private, même <code>other.minutes</code> est interdit. Placez <code>attr_reader :minutes</code> sous une ligne <code>protected</code>."
+              },
+              {
+                "if": "!Stint.new(\"a\", 90).longer_than?(Stint.new(\"b\", 80)) || Stint.new(\"b\", 80).longer_than?(Stint.new(\"a\", 90)) || Stint.new(\"c\", 60).longer_than?(Stint.new(\"d\", 60))",
+                "say": "Les unités et <code>protected</code> sont en place ; <code>longer_than?</code> ne répond pas encore comme demandé. Elle doit renvoyer <code>true</code> seulement si ses propres minutes dépassent celles de <code>other</code>. Deux durées de 60 minutes : aucune n'est plus longue."
+              }
+            ]
           }
         ]
       },
@@ -61392,7 +61810,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "(->(units, stint) { units.refinements.any? && [Integer, Float].none? { |k| %i[hrs mins].any? { |m| k.method_defined?(m) || k.private_method_defined?(m) } } && 2.hrs == 120 && 1.5.hrs == 90 && 45.mins == 45 && stint.protected_method_defined?(:minutes) && stint.new(\"a\", 1.5.hrs).longer_than?(stint.new(\"b\", 80.mins)) && !stint.new(\"b\", 80.mins).longer_than?(stint.new(\"a\", 1.5.hrs)) && !stint.new(\"c\", 1.hrs).longer_than?(stint.new(\"d\", 60.mins)) }.(TimeUnits, Stint) rescue false)",
             "hint": "Nel blocco <code>refine Numeric do</code>: <code>def hrs = (self * 60).round</code> e <code>def mins = self</code>; poi <code>using TimeUnits</code> dopo il modulo. In <code>Stint</code>: <code>def longer_than?(other) = minutes &gt; other.minutes</code>, e alla fine <code>protected</code> seguito da <code>attr_reader :minutes</code>.",
-            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]"
+            "solution": "module TimeUnits\n  refine Numeric do\n    def hrs = (self * 60).round\n    def mins = self\n  end\nend\n\nusing TimeUnits\n\nclass Stint\n  attr_reader :task\n\n  def initialize(task, minutes)\n    @task = task\n    @minutes = minutes\n  end\n\n  def longer_than?(other)\n    minutes > other.minutes\n  end\n\n  protected\n\n  attr_reader :minutes\nend\n\nreview = Stint.new(\"Code review\", 1.5.hrs)\nstandup = Stint.new(\"Standup\", 20.mins)\n[review.longer_than?(standup), Integer.method_defined?(:hrs)]",
+            "feedback": [
+              {
+                "if": "[Integer, Float].any? { |k| k.method_defined?(:hrs) || k.method_defined?(:mins) }",
+                "say": "Adesso i tuoi metodi stanno sui numeri di tutto il programma: è un monkey patch. Toglilo con <code>remove_method</code>, per esempio <code>Numeric.remove_method(:hrs)</code>, e scrivi i metodi dentro <code>refine Numeric do</code>, nel modulo."
+              },
+              {
+                "if": "TimeUnits.refinements.any? && !code.gsub(/#(?!\\{).*/, \"\").match?(/^using\\b/) && (1.hrs rescue $!).is_a?(NoMethodError)",
+                "say": "Il refinement c'è, ma non è attivo per tutta la cella: fuori, i numeri non conoscono <code>hrs</code>. Scrivi <code>using TimeUnits</code> su una riga tutta sua, sotto il modulo e non dentro una classe; da lì in poi vale."
+              },
+              {
+                "if": "1.5.hrs != 90 || 2.hrs != 120 || 45.mins != 45",
+                "say": "Le unità sono attive, ma un numero non torna: <code>1.5.hrs</code> deve dare 90, e <code>45.mins</code> resta 45. Il numero stesso è <code>self</code>; per le ore moltiplica prima per 60 e arrotonda solo il risultato."
+              },
+              {
+                "if": "!Stint.protected_method_defined?(:minutes)",
+                "say": "<code>minutes</code> non è ancora un lettore protected. Se è public, lo può leggere chiunque; se è private, non è permesso nemmeno <code>other.minutes</code>. Metti <code>attr_reader :minutes</code> sotto una riga con <code>protected</code>."
+              },
+              {
+                "if": "!Stint.new(\"a\", 90).longer_than?(Stint.new(\"b\", 80)) || Stint.new(\"b\", 80).longer_than?(Stint.new(\"a\", 90)) || Stint.new(\"c\", 60).longer_than?(Stint.new(\"d\", 60))",
+                "say": "Le unità e <code>protected</code> vanno bene; <code>longer_than?</code> non risponde ancora come richiesto. Deve restituire <code>true</code> solo se i propri minuti sono più di quelli di <code>other</code>. Due turni da 60 minuti: nessuno è più lungo."
+              }
+            ]
           }
         ]
       }
@@ -61420,9 +61860,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Drei Teile: die beiden DSL-Methoden in <code>Konfiguration</code> schreiben nur in <code>@projekte</code> und <code>@raster</code>; <code>Timelog.configure</code> legt eine neue Konfiguration an und führt den Block mit <code>instance_eval</code> darauf aus; <code>Timelog.config</code> gibt sie zurück."
             ],
-            "check": "Timelog.configure { projekt \"A\", satz: 100\n runde_auf 30 }; Timelog.config.projekte[\"A\"] == 100 && Timelog.config.raster == 30 && code.include?(\"instance_eval\")",
+            "check": "Timelog.configure { projekt \"A\", satz: 100\n runde_auf 30 }; Timelog.config.projekte[\"A\"] == 100 && Timelog.config.raster == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Konfiguration.new; @config.instance_eval(&block); @config; end</code> und <code>def self.config; @config; end</code>. Die DSL-Methoden schreiben einfach in <code>@projekte</code> bzw. <code>@raster</code>.",
-            "solution": "module Timelog\n  class Konfiguration\n    attr_reader :projekte, :raster\n\n    def initialize\n      @projekte = {}\n      @raster = 60\n    end\n\n    def projekt(name, satz:)\n      @projekte[name] = satz\n    end\n\n    def runde_auf(minuten)\n      @raster = minuten\n    end\n  end\n\n  def self.configure(&block)\n    @config = Konfiguration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend"
+            "solution": "module Timelog\n  class Konfiguration\n    attr_reader :projekte, :raster\n\n    def initialize\n      @projekte = {}\n      @raster = 60\n    end\n\n    def projekt(name, satz:)\n      @projekte[name] = satz\n    end\n\n    def runde_auf(minuten)\n      @raster = minuten\n    end\n  end\n\n  def self.configure(&block)\n    @config = Konfiguration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+                "say": "<code>Timelog.configure</code> soll seinen Block mit <code>instance_eval</code> ausführen, aufgerufen auf der neuen Konfiguration. Damit wird die Konfiguration im Block zu <code>self</code>, und Ruby findet dort <code>projekt</code>. Mit <code>yield</code> oder <code>block.call</code> bleibt <code>self</code> draussen."
+              },
+              {
+                "if": "Timelog.config.nil? || !Timelog.config.equal?(Timelog.config)",
+                "say": "<code>Timelog.config</code> gibt nicht die Konfiguration heraus, auf der dein Block lief. Beide Methoden brauchen dasselbe Objekt: Leg es in <code>configure</code> in <code>@config</code> ab, und lass <code>config</code> dieses <code>@config</code> zurückgeben."
+              },
+              {
+                "if": "Timelog.config.projekte[\"A\"] != 100",
+                "say": "Nach <code>projekt \"A\", satz: 100</code> soll <code>projekte[\"A\"]</code> in der Konfiguration 100 ergeben. Schreib in <code>projekt</code> in den Hash <code>@projekte</code>: den Namen als Schlüssel, den Satz selbst als Wert."
+              },
+              {
+                "if": "Timelog.config.raster == 60",
+                "say": "Die Projekte kommen an, aber nach <code>runde_auf 30</code> steht das Raster noch auf 60. <code>runde_auf</code> muss in <code>@raster</code> schreiben; ohne das <code>@</code> legt Ruby eine lokale Variable an, die am Ende der Methode weg ist."
+              }
+            ]
           }
         ]
       },
@@ -61448,9 +61906,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Three parts: the two DSL methods in <code>Configuration</code> just write into <code>@projects</code> and <code>@grid</code>; <code>Timelog.configure</code> creates a new configuration and runs the block on it with <code>instance_eval</code>; <code>Timelog.config</code> returns it."
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code> and <code>def self.config; @config; end</code>. The DSL methods simply write into <code>@projects</code> / <code>@grid</code>.",
-            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend"
+            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+                "say": "<code>Timelog.configure</code> should run its block with <code>instance_eval</code>, called on the new configuration. That makes the configuration <code>self</code> inside the block, so Ruby finds <code>project</code> there. With <code>yield</code> or <code>block.call</code>, <code>self</code> stays outside."
+              },
+              {
+                "if": "Timelog.config.nil? || !Timelog.config.equal?(Timelog.config)",
+                "say": "<code>Timelog.config</code> does not hand out the configuration your block ran on. Both methods need the same object: keep it in <code>@config</code> in <code>configure</code>, and let <code>config</code> return <code>@config</code>."
+              },
+              {
+                "if": "Timelog.config.projects[\"A\"] != 100",
+                "say": "After <code>project \"A\", rate: 100</code>, asking the configuration for <code>projects[\"A\"]</code> should give 100. In <code>project</code>, write into the hash <code>@projects</code>: the name as the key, the rate itself as the value."
+              },
+              {
+                "if": "Timelog.config.grid == 60",
+                "say": "The projects arrive, but after <code>round_to 30</code> the grid is still 60. <code>round_to</code> has to write into <code>@grid</code>; without the <code>@</code>, Ruby makes a local variable that is gone at the end of the method."
+              }
+            ]
           }
         ]
       },
@@ -61476,9 +61952,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "3つのパーツだよ。<code>Configuration</code>の2つのDSLメソッドは<code>@projects</code>と<code>@grid</code>に書き込むだけ。<code>Timelog.configure</code>は新しい設定を作って、<code>instance_eval</code>でその上でブロックを実行する。<code>Timelog.config</code>はそれを返すんだ。"
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code>と<code>def self.config; @config; end</code>だよ。DSLのメソッドは、<code>@projects</code>や<code>@grid</code>に書き込むだけでいいんだ。",
-            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend"
+            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+                "say": "<code>Timelog.configure</code>では、新しい設定に対して<code>instance_eval</code>を呼んで、ブロックを実行しよう。そうするとブロックの中の<code>self</code>が設定になって、Rubyが<code>project</code>を見つけられるんだ。<code>yield</code>や<code>block.call</code>だと、<code>self</code>は外側のままだよ。"
+              },
+              {
+                "if": "Timelog.config.nil? || !Timelog.config.equal?(Timelog.config)",
+                "say": "<code>Timelog.config</code>が返しているのは、ブロックを実行した設定ではないよ。2つのメソッドには同じオブジェクトが必要なんだ。<code>configure</code>で<code>@config</code>にしまって、<code>config</code>はその<code>@config</code>を返そう。"
+              },
+              {
+                "if": "Timelog.config.projects[\"A\"] != 100",
+                "say": "<code>project \"A\", rate: 100</code>のあとは、設定の<code>projects[\"A\"]</code>が100になるはずだよ。<code>project</code>の中で、ハッシュ<code>@projects</code>に書き込もう。キーは名前、値はrateそのものだよ。"
+              },
+              {
+                "if": "Timelog.config.grid == 60",
+                "say": "プロジェクトは入ったけれど、<code>round_to 30</code>のあとも刻みが60のままだよ。<code>round_to</code>では<code>@grid</code>に書き込もう。<code>@</code>がないとローカル変数になって、メソッドが終わると消えてしまうんだ。"
+              }
+            ]
           }
         ]
       },
@@ -61504,9 +61998,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trois parties : les deux méthodes du DSL dans <code>Configuration</code> écrivent simplement dans <code>@projects</code> et <code>@grid</code> ; <code>Timelog.configure</code> crée une nouvelle configuration et y exécute le bloc avec <code>instance_eval</code> ; <code>Timelog.config</code> la renvoie."
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code> et <code>def self.config; @config; end</code>. Les méthodes du DSL se contentent d'écrire dans <code>@projects</code> / <code>@grid</code>.",
-            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend"
+            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+                "say": "<code>Timelog.configure</code> doit exécuter son bloc avec <code>instance_eval</code>, appelé sur la nouvelle configuration. Celle-ci devient alors <code>self</code> dans le bloc, et Ruby y trouve <code>project</code>. Avec <code>yield</code> ou <code>block.call</code>, <code>self</code> reste au dehors."
+              },
+              {
+                "if": "Timelog.config.nil? || !Timelog.config.equal?(Timelog.config)",
+                "say": "<code>Timelog.config</code> ne renvoie pas la configuration sur laquelle votre bloc a tourné. Les deux méthodes ont besoin du même objet : gardez-le dans <code>@config</code> depuis <code>configure</code>, et faites renvoyer <code>@config</code> par <code>config</code>."
+              },
+              {
+                "if": "Timelog.config.projects[\"A\"] != 100",
+                "say": "Après <code>project \"A\", rate: 100</code>, la configuration doit donner 100 pour <code>projects[\"A\"]</code>. Dans <code>project</code>, écrivez dans le hash <code>@projects</code> : le nom comme clé, le tarif lui-même comme valeur."
+              },
+              {
+                "if": "Timelog.config.grid == 60",
+                "say": "Les projets arrivent, mais après <code>round_to 30</code> la graduation vaut encore 60. <code>round_to</code> doit écrire dans <code>@grid</code> ; sans le <code>@</code>, Ruby crée une variable locale qui disparaît à la fin de la méthode."
+              }
+            ]
           }
         ]
       },
@@ -61532,9 +62044,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tre parti: i due metodi DSL in <code>Configuration</code> scrivono semplicemente in <code>@projects</code> e <code>@grid</code>; <code>Timelog.configure</code> crea una nuova configurazione ed esegue su di essa il blocco con <code>instance_eval</code>; <code>Timelog.config</code> la restituisce."
             ],
-            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.include?(\"instance_eval\")",
+            "check": "Timelog.configure { project \"A\", rate: 100\n round_to 30 }; Timelog.config.projects[\"A\"] == 100 && Timelog.config.grid == 30 && code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
             "hint": "<code>def self.configure(&block); @config = Configuration.new; @config.instance_eval(&block); @config; end</code> e <code>def self.config; @config; end</code>. I metodi DSL scrivono semplicemente in <code>@projects</code> / <code>@grid</code>.",
-            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend"
+            "solution": "module Timelog\n  class Configuration\n    attr_reader :projects, :grid\n\n    def initialize\n      @projects = {}\n      @grid = 60\n    end\n\n    def project(name, rate:)\n      @projects[name] = rate\n    end\n\n    def round_to(minutes)\n      @grid = minutes\n    end\n  end\n\n  def self.configure(&block)\n    @config = Configuration.new\n    @config.instance_eval(&block)\n    @config\n  end\n\n  def self.config\n    @config\n  end\nend",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"instance_eval\")",
+                "say": "<code>Timelog.configure</code> deve eseguire il blocco con <code>instance_eval</code>, chiamato sulla nuova configurazione. Così nel blocco la configurazione diventa <code>self</code>, e Ruby ci trova <code>project</code>. Con <code>yield</code> o <code>block.call</code>, <code>self</code> resta fuori."
+              },
+              {
+                "if": "Timelog.config.nil? || !Timelog.config.equal?(Timelog.config)",
+                "say": "<code>Timelog.config</code> non restituisce la configurazione su cui è girato il tuo blocco. Ai due metodi serve lo stesso oggetto: conservalo in <code>@config</code> dentro <code>configure</code>, e fai restituire <code>@config</code> da <code>config</code>."
+              },
+              {
+                "if": "Timelog.config.projects[\"A\"] != 100",
+                "say": "Dopo <code>project \"A\", rate: 100</code>, la configurazione deve dare 100 per <code>projects[\"A\"]</code>. In <code>project</code> scrivi nell'hash <code>@projects</code>: il nome come chiave, la tariffa stessa come valore."
+              },
+              {
+                "if": "Timelog.config.grid == 60",
+                "say": "I progetti arrivano, ma dopo <code>round_to 30</code> la griglia vale ancora 60. <code>round_to</code> deve scrivere in <code>@grid</code>; senza la <code>@</code>, Ruby crea una variabile locale che sparisce alla fine del metodo."
+              }
+            ]
           }
         ]
       }
@@ -61572,7 +62102,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "runde(38, 15) == 45 && runde(8, 15) == 15 && runde(7, 15) == 0 && runde(22, 15) == 15 && runde(60, 60) == 60",
             "hint": "<code>38 / 15</code> ist Ganzzahl-Division (ergibt 2, Rest weg!). Erst zu Float machen, dann runden: <code>(minuten.to_f / raster).round * raster</code>.",
-            "solution": "def runde(minuten, raster)\n  (minuten.to_f / raster).round * raster\nend"
+            "solution": "def runde(minuten, raster)\n  (minuten.to_f / raster).round * raster\nend",
+            "feedback": [
+              {
+                "if": "runde(38, 15) == 30",
+                "say": "<code>runde(38, 15)</code> ergibt noch 30: Der Rest geht verloren, bevor etwas gerundet werden kann. Zwischen ganzen Zahlen ist <code>38 / 15</code> schon 2, und auch <code>to_i</code> oder <code>floor</code> schneiden ab. Teile mit einer Kommazahl, und nimm dann <code>round</code>."
+              },
+              {
+                "if": "runde(7, 15) == 15",
+                "say": "38 stimmt, aber jetzt geht die Methode immer nach oben: <code>runde(7, 15)</code> ergibt 15, obwohl 7 näher bei 0 liegt. <code>ceil</code> oder ein zusätzlicher Rasterschritt dreht den Bug nur um; <code>round</code> nimmt die Seite, die näher ist."
+              },
+              {
+                "if": "runde(38, 15).round == 38",
+                "say": "Die 38 kommt heraus, wie sie hineinging: Teilen durch das Raster und Malnehmen heben sich auf. Das Runden gehört dazwischen, auf die Anzahl der Rasterschritte: <code>38.0 / 15</code> ist etwa 2,53, und <code>round</code> macht daraus 3."
+              },
+              {
+                "if": "runde(38, 15) == 3",
+                "say": "3 ist die richtige Anzahl Rasterschritte, das Runden klappt also. Es fehlt der Weg zurück zu den Minuten: Drei Schritte zu 15 sind 45, also nimm die gerundete Zahl mal <code>raster</code>."
+              },
+              {
+                "if": "runde(38, 15).nil?",
+                "say": "<code>runde</code> gibt <code>nil</code> zurück, keine Zahl. Das passiert, wenn in der letzten Zeile <code>puts</code> steht: Es gibt aus und liefert nichts zurück. Lass die Rechnung die letzte Zeile sein; zum Nachschauen gibt <code>p</code> seinen Wert weiter."
+              }
+            ]
           }
         ]
       },
@@ -61608,7 +62160,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "round_to(38, 15) == 45 && round_to(8, 15) == 15 && round_to(7, 15) == 0 && round_to(22, 15) == 15 && round_to(60, 60) == 60",
             "hint": "<code>38 / 15</code> is integer division (gives 2, remainder gone!). Convert to Float first, then round: <code>(minutes.to_f / grid).round * grid</code>.",
-            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend"
+            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend",
+            "feedback": [
+              {
+                "if": "round_to(38, 15) == 30",
+                "say": "<code>round_to(38, 15)</code> still gives 30: the remainder is lost before anything can be rounded. Between whole numbers, <code>38 / 15</code> is already 2, and <code>to_i</code> or <code>floor</code> cut too. Divide with a decimal number, then use <code>round</code>."
+              },
+              {
+                "if": "round_to(7, 15) == 15",
+                "say": "38 comes out right, but now the method always goes up: <code>round_to(7, 15)</code> gives 15, although 7 is closer to 0. <code>ceil</code> or adding one grid step only turns the bug around; <code>round</code> takes whichever side is nearer."
+              },
+              {
+                "if": "round_to(38, 15).round == 38",
+                "say": "The 38 comes back as it went in: dividing by the grid and multiplying by it cancel each other out. The rounding belongs between the two, on the number of grid steps: <code>38.0 / 15</code> is about 2.53, and <code>round</code> makes it 3."
+              },
+              {
+                "if": "round_to(38, 15) == 3",
+                "say": "3 is the right number of grid steps, and the rounding works. What is missing is the way back to minutes: three steps of 15 are 45, so multiply the rounded number by <code>grid</code>."
+              },
+              {
+                "if": "round_to(38, 15).nil?",
+                "say": "<code>round_to</code> gives back <code>nil</code>, not a number. That happens when <code>puts</code> stands in the last line: it prints and returns nothing. Let the calculation be the last line; for looking inside, <code>p</code> returns its value."
+              }
+            ]
           }
         ]
       },
@@ -61644,7 +62218,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "round_to(38, 15) == 45 && round_to(8, 15) == 15 && round_to(7, 15) == 0 && round_to(22, 15) == 15 && round_to(60, 60) == 60",
             "hint": "<code>38 / 15</code>は整数どうしの割り算だよ（答えは2で、余りは消えちゃう！）。先にFloatに変換してから丸めよう：<code>(minutes.to_f / grid).round * grid</code>",
-            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend"
+            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend",
+            "feedback": [
+              {
+                "if": "round_to(38, 15) == 30",
+                "say": "<code>round_to(38, 15)</code>がまだ30になるよ。丸める前に、余りが消えているんだ。整数どうしだと<code>38 / 15</code>はもう2だし、<code>to_i</code>や<code>floor</code>も切り捨てるよ。小数で割ってから、<code>round</code>を使おう。"
+              },
+              {
+                "if": "round_to(7, 15) == 15",
+                "say": "38は合っているけれど、今度はいつも切り上げになっているよ。7は0のほうが近いのに、<code>round_to(7, 15)</code>が15になるんだ。<code>ceil</code>や刻みを1つ足す方法では、バグの向きが変わるだけ。<code>round</code>なら近いほうを選んでくれるよ。"
+              },
+              {
+                "if": "round_to(38, 15).round == 38",
+                "say": "38が、入れたときのまま返ってくるよ。グリッドで割ってまた掛けると、打ち消し合うんだ。丸めるのはその間、刻みの数に対してだよ。<code>38.0 / 15</code>は約2.53で、<code>round</code>で3になるね。"
+              },
+              {
+                "if": "round_to(38, 15) == 3",
+                "say": "3は刻みの数として正しいよ。丸めはうまくいっているんだ。足りないのは、分に戻すところ。15分の刻みが3つで45だから、丸めた数に<code>grid</code>を掛けよう。"
+              },
+              {
+                "if": "round_to(38, 15).nil?",
+                "say": "<code>round_to</code>が、数ではなく<code>nil</code>を返しているよ。最後の行が<code>puts</code>だと、表示するだけで値は返ってこないんだ。計算を最後の行にしよう。途中をのぞくなら、値をそのまま返す<code>p</code>が使えるよ。"
+              }
+            ]
           }
         ]
       },
@@ -61680,7 +62276,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "round_to(38, 15) == 45 && round_to(8, 15) == 15 && round_to(7, 15) == 0 && round_to(22, 15) == 15 && round_to(60, 60) == 60",
             "hint": "<code>38 / 15</code> est une division entière (elle donne 2, le reste disparaît !). Convertissez d'abord en Float, puis arrondissez : <code>(minutes.to_f / grid).round * grid</code>.",
-            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend"
+            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend",
+            "feedback": [
+              {
+                "if": "round_to(38, 15) == 30",
+                "say": "<code>round_to(38, 15)</code> donne encore 30 : le reste est perdu avant tout arrondi. Entre nombres entiers, <code>38 / 15</code> vaut déjà 2, et <code>to_i</code> ou <code>floor</code> tronquent aussi. Divisez avec un nombre décimal, puis utilisez <code>round</code>."
+              },
+              {
+                "if": "round_to(7, 15) == 15",
+                "say": "38 est juste, mais la méthode va maintenant toujours vers le haut : <code>round_to(7, 15)</code> donne 15, alors que 7 est plus proche de 0. <code>ceil</code> ou un pas de plus ne fait que retourner le bug ; <code>round</code> prend le côté le plus proche."
+              },
+              {
+                "if": "round_to(38, 15).round == 38",
+                "say": "Le 38 ressort comme il est entré : diviser par la graduation puis multiplier par elle s'annulent. L'arrondi se place entre les deux, sur le nombre de pas : <code>38.0 / 15</code> vaut environ 2,53, et <code>round</code> en fait 3."
+              },
+              {
+                "if": "round_to(38, 15) == 3",
+                "say": "3 est le bon nombre de pas, l'arrondi fonctionne donc. Il manque le retour aux minutes : trois pas de 15 font 45 ; multipliez le nombre arrondi par <code>grid</code>."
+              },
+              {
+                "if": "round_to(38, 15).nil?",
+                "say": "<code>round_to</code> renvoie <code>nil</code>, pas un nombre. Cela arrive quand la dernière ligne contient <code>puts</code> : il affiche et ne renvoie rien. Faites du calcul la dernière ligne ; pour observer, <code>p</code> renvoie sa valeur."
+              }
+            ]
           }
         ]
       },
@@ -61716,7 +62334,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "round_to(38, 15) == 45 && round_to(8, 15) == 15 && round_to(7, 15) == 0 && round_to(22, 15) == 15 && round_to(60, 60) == 60",
             "hint": "<code>38 / 15</code> è una divisione intera (dà 2, il resto sparisce!). Prima converti in Float, poi arrotonda: <code>(minutes.to_f / grid).round * grid</code>.",
-            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend"
+            "solution": "def round_to(minutes, grid)\n  (minutes.to_f / grid).round * grid\nend",
+            "feedback": [
+              {
+                "if": "round_to(38, 15) == 30",
+                "say": "<code>round_to(38, 15)</code> dà ancora 30: il resto si perde prima che si possa arrotondare. Tra numeri interi <code>38 / 15</code> fa già 2, e anche <code>to_i</code> o <code>floor</code> troncano. Dividi con un numero decimale, poi usa <code>round</code>."
+              },
+              {
+                "if": "round_to(7, 15) == 15",
+                "say": "38 è giusto, ma ora il metodo va sempre verso l'alto: <code>round_to(7, 15)</code> dà 15, anche se 7 è più vicino a 0. <code>ceil</code> o un passo di griglia in più rovescia soltanto il bug; <code>round</code> prende il lato più vicino."
+              },
+              {
+                "if": "round_to(38, 15).round == 38",
+                "say": "Il 38 esce come è entrato: dividere per la griglia e moltiplicare per la griglia si annullano. L'arrotondamento va in mezzo, sul numero di passi: <code>38.0 / 15</code> è circa 2,53, e <code>round</code> ne fa 3."
+              },
+              {
+                "if": "round_to(38, 15) == 3",
+                "say": "3 è il numero giusto di passi, quindi l'arrotondamento funziona. Manca il ritorno ai minuti: tre passi da 15 fanno 45, perciò moltiplica il numero arrotondato per <code>grid</code>."
+              },
+              {
+                "if": "round_to(38, 15).nil?",
+                "say": "<code>round_to</code> restituisce <code>nil</code>, non un numero. Succede quando nell'ultima riga c'è <code>puts</code>: stampa e non restituisce niente. Fai del calcolo l'ultima riga; per guardare dentro, <code>p</code> restituisce il suo valore."
+              }
+            ]
           }
         ]
       }
@@ -61770,7 +62410,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, k) { c.(1.5, \"Float\") && !c.(2, \"Float\") && c.(2, \"Float | Integer\") && !c.(\"2\", \"Float | Integer\") && c.(nil, \"String?\") && c.(\"x\", \"String?\") && !c.(3, \"String?\") && c.(nil, \"Integer | String?\") && c.(false, \"bool?\") && erzwinge(k, \"def abrechnen: (Float, Float?) -> Float | nil\", pruefe: c) && k.new.abrechnen(2.0, nil) == 2.0 && k.new.abrechnen(2.0, 0.5) == 1.0 && (begin; k.new.abrechnen(2.0, 1); false; rescue SignaturFehler; true; end) }.(method(:passt?), Class.new { def abrechnen(h, d) = d ? h * d : h }) rescue false",
             "hint": "<code>teile = typ.split(\"|\").map(&amp;:strip)</code>, und bei mehr als einem Teil <code>return teile.any? { |teil| passt?(wert, teil) }</code>. Für <code>T?</code>: <code>return wert.nil? || passt?(wert, typ.chomp(\"?\")) if typ.end_with?(\"?\")</code>. Danach das alte <code>case</code>.",
-            "solution": "def passt?(wert, typ)\n  teile = typ.split(\"|\").map(&:strip)\n  return teile.any? { |teil| passt?(wert, teil) } if teile.size > 1\n  return wert.nil? || passt?(wert, typ.chomp(\"?\")) if typ.end_with?(\"?\")\n\n  case typ\n  when \"untyped\" then true\n  when \"bool\" then wert == true || wert == false\n  when \"nil\" then wert.nil?\n  else Object.const_get(typ) === wert\n  end\nend"
+            "solution": "def passt?(wert, typ)\n  teile = typ.split(\"|\").map(&:strip)\n  return teile.any? { |teil| passt?(wert, teil) } if teile.size > 1\n  return wert.nil? || passt?(wert, typ.chomp(\"?\")) if typ.end_with?(\"?\")\n\n  case typ\n  when \"untyped\" then true\n  when \"bool\" then wert == true || wert == false\n  when \"nil\" then wert.nil?\n  else Object.const_get(typ) === wert\n  end\nend",
+            "feedback": [
+              {
+                "if": "(passt?(2, \"Float | Integer\") rescue $!).then { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "Die Union endet noch in einem <code>NameError</code>: Bei <code>\"Float | Integer\"</code> sucht Ruby eine Klasse, deren Name ein <code>|</code> oder ein Leerzeichen enthält. Zerleg den Text am <code>|</code>, nimm mit <code>strip</code> die Leerzeichen weg, und frag nach jedem Teil."
+              },
+              {
+                "if": "passt?(3, \"String?\") || !passt?(\"x\", \"String?\") || !passt?(nil, \"String?\")",
+                "say": "<code>\"String?\"</code> sortiert die Werte noch nicht richtig. Zweierlei passt dazu: <code>nil</code>, und alles, was zu <code>String</code> passt. Also kommt <code>\"x\"</code> durch und <code>3</code> nicht. Das Fragezeichen nimmt <code>chomp(\"?\")</code> weg."
+              },
+              {
+                "if": "!passt?(2, \"Float | Integer\") || !passt?(2.5, \"Float | Integer\") || passt?(\"2\", \"Float | Integer\")",
+                "say": "Die Union entscheidet noch nicht richtig. Bei <code>\"Float | Integer\"</code> genügt ein passender Teil, also kommen <code>2</code> und <code>2.5</code> durch; der Text <code>\"2\"</code> passt zu keinem. Genau das fragt <code>any?</code>, während <code>all?</code> verlangt, dass jeder Teil passt."
+              },
+              {
+                "if": "[(passt?(nil, \"Integer | String?\") rescue $!), (passt?(false, \"bool?\") rescue $!)].any? { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "<code>passt?</code> versteht noch nicht jede Mischung: Ein Teil kann mehr sein als ein Klassenname, wie <code>String?</code> in <code>\"Integer | String?\"</code> oder <code>bool</code> in <code>\"bool?\"</code>. Lass die Methode sich selbst nach dem Teil fragen; sie kennt alle Formen."
+              }
+            ]
           }
         ]
       },
@@ -61822,7 +62480,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, k) { c.(1.5, \"Float\") && !c.(2, \"Float\") && c.(2, \"Float | Integer\") && !c.(\"2\", \"Float | Integer\") && c.(nil, \"String?\") && c.(\"x\", \"String?\") && !c.(3, \"String?\") && c.(nil, \"Integer | String?\") && c.(false, \"bool?\") && enforce(k, \"def bill: (Float, Float?) -> Float | nil\", check: c) && k.new.bill(2.0, nil) == 2.0 && k.new.bill(2.0, 0.5) == 1.0 && (begin; k.new.bill(2.0, 1); false; rescue SignatureError; true; end) }.(method(:conforms?), Class.new { def bill(h, d) = d ? h * d : h }) rescue false",
             "hint": "<code>parts = type.split(\"|\").map(&amp;:strip)</code>, and with more than one part <code>return parts.any? { |part| conforms?(value, part) }</code>. For <code>T?</code>: <code>return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")</code>. After that, the old <code>case</code>.",
-            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend"
+            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend",
+            "feedback": [
+              {
+                "if": "(conforms?(2, \"Float | Integer\") rescue $!).then { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "The union still ends in a <code>NameError</code>: for <code>\"Float | Integer\"</code> Ruby looks for a class whose name has a <code>|</code> or a space in it. Split the text at the <code>|</code>, take the spaces off with <code>strip</code>, and ask about each part."
+              },
+              {
+                "if": "conforms?(3, \"String?\") || !conforms?(\"x\", \"String?\") || !conforms?(nil, \"String?\")",
+                "say": "<code>\"String?\"</code> does not sort its values correctly yet. Two things conform to it: <code>nil</code>, and everything that conforms to <code>String</code>. So <code>\"x\"</code> passes and <code>3</code> does not. The question mark goes off with <code>chomp(\"?\")</code>."
+              },
+              {
+                "if": "!conforms?(2, \"Float | Integer\") || !conforms?(2.5, \"Float | Integer\") || conforms?(\"2\", \"Float | Integer\")",
+                "say": "The union does not decide correctly yet. For <code>\"Float | Integer\"</code> one fitting part is enough, so <code>2</code> and <code>2.5</code> pass; the text <code>\"2\"</code> fits neither. <code>any?</code> asks exactly this, while <code>all?</code> wants every part to fit."
+              },
+              {
+                "if": "[(conforms?(nil, \"Integer | String?\") rescue $!), (conforms?(false, \"bool?\") rescue $!)].any? { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "<code>conforms?</code> does not understand every mix yet: a part may be more than a class name, like <code>String?</code> in <code>\"Integer | String?\"</code> or <code>bool</code> in <code>\"bool?\"</code>. Let the method ask itself about the part; it knows all the forms."
+              }
+            ]
           }
         ]
       },
@@ -61874,7 +62550,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, k) { c.(1.5, \"Float\") && !c.(2, \"Float\") && c.(2, \"Float | Integer\") && !c.(\"2\", \"Float | Integer\") && c.(nil, \"String?\") && c.(\"x\", \"String?\") && !c.(3, \"String?\") && c.(nil, \"Integer | String?\") && c.(false, \"bool?\") && enforce(k, \"def bill: (Float, Float?) -> Float | nil\", check: c) && k.new.bill(2.0, nil) == 2.0 && k.new.bill(2.0, 0.5) == 1.0 && (begin; k.new.bill(2.0, 1); false; rescue SignatureError; true; end) }.(method(:conforms?), Class.new { def bill(h, d) = d ? h * d : h }) rescue false",
             "hint": "<code>parts = type.split(\"|\").map(&amp;:strip)</code>にして、部分が2つ以上なら<code>return parts.any? { |part| conforms?(value, part) }</code>。<code>T?</code>には<code>return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")</code>。そのあとは、もとの<code>case</code>のままでいいよ。",
-            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend"
+            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend",
+            "feedback": [
+              {
+                "if": "(conforms?(2, \"Float | Integer\") rescue $!).then { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "ユニオン型が、まだ<code>NameError</code>になるよ。<code>\"Float | Integer\"</code>のとき、Rubyは名前に<code>|</code>やスペースが入ったクラスを探しているんだ。<code>|</code>で分けて、<code>strip</code>でスペースを取ってから、部分ごとに確かめよう。"
+              },
+              {
+                "if": "conforms?(3, \"String?\") || !conforms?(\"x\", \"String?\") || !conforms?(nil, \"String?\")",
+                "say": "<code>\"String?\"</code>の判定が、まだ合っていないよ。これに合うものは2種類。<code>nil</code>と、<code>String</code>に合うものだね。だから<code>\"x\"</code>は通って、<code>3</code>は通らないんだ。最後の「?」は<code>chomp(\"?\")</code>で取れるよ。"
+              },
+              {
+                "if": "!conforms?(2, \"Float | Integer\") || !conforms?(2.5, \"Float | Integer\") || conforms?(\"2\", \"Float | Integer\")",
+                "say": "ユニオン型の判定が、まだ合っていないよ。<code>\"Float | Integer\"</code>は、どれか1つの部分に合えば十分なんだ。だから<code>2</code>も<code>2.5</code>も通って、文字列の<code>\"2\"</code>はどちらにも合わない。それを確かめるのが<code>any?</code>だよ。<code>all?</code>だと、全部の部分に合う必要があるんだ。"
+              },
+              {
+                "if": "[(conforms?(nil, \"Integer | String?\") rescue $!), (conforms?(false, \"bool?\") rescue $!)].any? { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "<code>conforms?</code>は、まだ全部の組み合わせがわかるわけではないよ。<code>\"Integer | String?\"</code>の<code>String?</code>や、<code>\"bool?\"</code>の<code>bool</code>のように、部分がクラス名とは限らないんだ。部分については、メソッドが自分自身にもう一度聞けばいいよ。全部の形を知っているからね。"
+              }
+            ]
           }
         ]
       },
@@ -61926,7 +62620,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, k) { c.(1.5, \"Float\") && !c.(2, \"Float\") && c.(2, \"Float | Integer\") && !c.(\"2\", \"Float | Integer\") && c.(nil, \"String?\") && c.(\"x\", \"String?\") && !c.(3, \"String?\") && c.(nil, \"Integer | String?\") && c.(false, \"bool?\") && enforce(k, \"def bill: (Float, Float?) -> Float | nil\", check: c) && k.new.bill(2.0, nil) == 2.0 && k.new.bill(2.0, 0.5) == 1.0 && (begin; k.new.bill(2.0, 1); false; rescue SignatureError; true; end) }.(method(:conforms?), Class.new { def bill(h, d) = d ? h * d : h }) rescue false",
             "hint": "<code>parts = type.split(\"|\").map(&amp;:strip)</code>, et avec plus d'une partie <code>return parts.any? { |part| conforms?(value, part) }</code>. Pour <code>T?</code> : <code>return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")</code>. Ensuite, l'ancien <code>case</code>.",
-            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend"
+            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend",
+            "feedback": [
+              {
+                "if": "(conforms?(2, \"Float | Integer\") rescue $!).then { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "L'union finit encore en <code>NameError</code> : pour <code>\"Float | Integer\"</code>, Ruby cherche une classe dont le nom contient un <code>|</code> ou une espace. Découpez le texte au <code>|</code>, ôtez les espaces avec <code>strip</code>, et interrogez chaque partie."
+              },
+              {
+                "if": "conforms?(3, \"String?\") || !conforms?(\"x\", \"String?\") || !conforms?(nil, \"String?\")",
+                "say": "<code>\"String?\"</code> ne trie pas encore bien les valeurs. Deux choses lui conviennent : <code>nil</code>, et tout ce qui convient à <code>String</code>. Donc <code>\"x\"</code> passe et <code>3</code> ne passe pas. Le point d'interrogation s'enlève avec <code>chomp(\"?\")</code>."
+              },
+              {
+                "if": "!conforms?(2, \"Float | Integer\") || !conforms?(2.5, \"Float | Integer\") || conforms?(\"2\", \"Float | Integer\")",
+                "say": "L'union ne décide pas encore correctement. Pour <code>\"Float | Integer\"</code>, une seule partie qui convient suffit, donc <code>2</code> et <code>2.5</code> passent ; le texte <code>\"2\"</code> ne convient à aucune. C'est ce que demande <code>any?</code>, alors que <code>all?</code> exige que chaque partie convienne."
+              },
+              {
+                "if": "[(conforms?(nil, \"Integer | String?\") rescue $!), (conforms?(false, \"bool?\") rescue $!)].any? { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "<code>conforms?</code> ne comprend pas encore tous les mélanges : une partie peut être plus qu'un nom de classe, comme <code>String?</code> dans <code>\"Integer | String?\"</code> ou <code>bool</code> dans <code>\"bool?\"</code>. Laissez la méthode s'interroger elle-même sur la partie ; elle connaît toutes les formes."
+              }
+            ]
           }
         ]
       },
@@ -61978,7 +62690,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, k) { c.(1.5, \"Float\") && !c.(2, \"Float\") && c.(2, \"Float | Integer\") && !c.(\"2\", \"Float | Integer\") && c.(nil, \"String?\") && c.(\"x\", \"String?\") && !c.(3, \"String?\") && c.(nil, \"Integer | String?\") && c.(false, \"bool?\") && enforce(k, \"def bill: (Float, Float?) -> Float | nil\", check: c) && k.new.bill(2.0, nil) == 2.0 && k.new.bill(2.0, 0.5) == 1.0 && (begin; k.new.bill(2.0, 1); false; rescue SignatureError; true; end) }.(method(:conforms?), Class.new { def bill(h, d) = d ? h * d : h }) rescue false",
             "hint": "<code>parts = type.split(\"|\").map(&amp;:strip)</code>, e con più di una parte <code>return parts.any? { |part| conforms?(value, part) }</code>. Per <code>T?</code>: <code>return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")</code>. Dopo, il vecchio <code>case</code>.",
-            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend"
+            "solution": "def conforms?(value, type)\n  parts = type.split(\"|\").map(&:strip)\n  return parts.any? { |part| conforms?(value, part) } if parts.size > 1\n  return value.nil? || conforms?(value, type.chomp(\"?\")) if type.end_with?(\"?\")\n\n  case type\n  when \"untyped\" then true\n  when \"bool\" then value == true || value == false\n  when \"nil\" then value.nil?\n  else Object.const_get(type) === value\n  end\nend",
+            "feedback": [
+              {
+                "if": "(conforms?(2, \"Float | Integer\") rescue $!).then { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "L'unione finisce ancora in un <code>NameError</code>: per <code>\"Float | Integer\"</code> Ruby cerca una classe che ha nel nome un <code>|</code> o uno spazio. Dividi il testo al <code>|</code>, togli gli spazi con <code>strip</code>, e chiedi per ogni parte."
+              },
+              {
+                "if": "conforms?(3, \"String?\") || !conforms?(\"x\", \"String?\") || !conforms?(nil, \"String?\")",
+                "say": "<code>\"String?\"</code> non distingue ancora bene i valori. Due cose vanno bene: <code>nil</code>, e tutto ciò che va bene per <code>String</code>. Quindi <code>\"x\"</code> passa e <code>3</code> no. Il punto interrogativo si toglie con <code>chomp(\"?\")</code>."
+              },
+              {
+                "if": "!conforms?(2, \"Float | Integer\") || !conforms?(2.5, \"Float | Integer\") || conforms?(\"2\", \"Float | Integer\")",
+                "say": "L'unione non decide ancora bene. Per <code>\"Float | Integer\"</code> basta una parte che va bene, quindi <code>2</code> e <code>2.5</code> passano; il testo <code>\"2\"</code> non va bene per nessuna. È quello che chiede <code>any?</code>, mentre <code>all?</code> vuole che vadano bene tutte le parti."
+              },
+              {
+                "if": "[(conforms?(nil, \"Integer | String?\") rescue $!), (conforms?(false, \"bool?\") rescue $!)].any? { |e| e.is_a?(NameError) && e.message.include?(\"constant\") }",
+                "say": "<code>conforms?</code> non capisce ancora tutte le combinazioni: una parte può essere più di un nome di classe, come <code>String?</code> in <code>\"Integer | String?\"</code> o <code>bool</code> in <code>\"bool?\"</code>. Lascia che il metodo chieda a sé stesso della parte: conosce tutte le forme."
+              }
+            ]
           }
         ]
       }
@@ -62030,9 +62760,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>schneller_bericht</code> braucht nur einen Durchlauf: <code>group_by</code> nach dem Projekt und dann <code>transform_values</code> für die Stundensummen – wie in der Collections-Lektion. Vergleich beide danach mit <code>Benchmark</code>."
             ],
-            "check": "schneller_bericht(eintraege) == langsamer_bericht(eintraege) && code.include?(\"group_by\")",
+            "check": "schneller_bericht(eintraege) == langsamer_bericht(eintraege) && ->(few) { schneller_bericht(few) == langsamer_bericht(few) }.([{ projekt: \"A\", stunden: 1.5 }, { projekt: \"B\", stunden: 2.0 }, { projekt: \"A\", stunden: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }</code> – ein Durchlauf statt einer pro Projekt.",
-            "solution": "eintraege = 500.times.map { |i| { projekt: \"P#{i % 5}\", stunden: 1.0 } }\n\ndef langsamer_bericht(eintraege)\n  eintraege.map { |e| e[:projekt] }.uniq.to_h do |p|\n    [p, eintraege.select { |e| e[:projekt] == p }.sum { |e| e[:stunden] }]\n  end\nend\n\ndef schneller_bericht(eintraege)\n  eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }\nend"
+            "solution": "eintraege = 500.times.map { |i| { projekt: \"P#{i % 5}\", stunden: 1.0 } }\n\ndef langsamer_bericht(eintraege)\n  eintraege.map { |e| e[:projekt] }.uniq.to_h do |p|\n    [p, eintraege.select { |e| e[:projekt] == p }.sum { |e| e[:stunden] }]\n  end\nend\n\ndef schneller_bericht(eintraege)\n  eintraege.group_by { |e| e[:projekt] }.transform_values { |l| l.sum { |e| e[:stunden] } }\nend",
+            "feedback": [
+              {
+                "if": "!schneller_bericht(eintraege).is_a?(Hash)",
+                "say": "<code>langsamer_bericht</code> gibt einen Hash von Projekt zu Stunden zurück; <code>schneller_bericht</code> gibt etwas anderes zurück. Nach <code>group_by</code> hast du einen Hash, aber <code>map</code> macht ein Array daraus. <code>transform_values</code> behält die Schlüssel und ändert nur die Werte."
+              },
+              {
+                "if": "schneller_bericht(eintraege).values.first.is_a?(Array)",
+                "say": "Das Gruppieren klappt: Jedes Projekt hat seine Liste. Der Bericht braucht aber pro Projekt eine Zahl, die Summe der Stunden. Mach mit <code>transform_values</code> aus jeder Liste ihre <code>sum</code> über <code>e[:stunden]</code>."
+              },
+              {
+                "if": "schneller_bericht([{ projekt: \"A\", stunden: 2.5 }]) == { \"A\" => 1 }",
+                "say": "Dein Bericht zählt die Einträge, statt ihre Stunden zu addieren. In <code>eintraege</code> hat jeder Eintrag genau <code>1.0</code> Stunden, darum fällt es dort nicht auf; ein Eintrag mit <code>2.5</code> Stunden ergäbe 1. Nimm die <code>sum</code> über <code>e[:stunden]</code>."
+              },
+              {
+                "if": "schneller_bericht(eintraege) == langsamer_bericht(eintraege) && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "Das Ergebnis stimmt, aber der Code benutzt noch kein <code>group_by</code>, und genau darum bittet die Aufgabe. Es geht einmal durch die Einträge und sortiert sie dabei nach Projekt; danach bleiben nur noch die Summen."
+              }
+            ]
           }
         ]
       },
@@ -62082,9 +62830,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code> needs a single pass: <code>group_by</code> the project, then <code>transform_values</code> for the sums of hours – as in the collections lesson. Afterwards compare both with <code>Benchmark</code>."
             ],
-            "check": "fast_report(entries) == slow_report(entries) && code.include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code> – one pass instead of one per project.",
-            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend"
+            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
+            "feedback": [
+              {
+                "if": "!fast_report(entries).is_a?(Hash)",
+                "say": "<code>slow_report</code> returns a hash from project to hours; <code>fast_report</code> returns something else. After <code>group_by</code> you have a hash, but <code>map</code> turns it into an array. <code>transform_values</code> keeps the keys and changes only the values."
+              },
+              {
+                "if": "fast_report(entries).values.first.is_a?(Array)",
+                "say": "The grouping works: each project has its list. But the report needs one number per project, the sum of the hours. Use <code>transform_values</code> to turn each list into its <code>sum</code> of <code>e[:hours]</code>."
+              },
+              {
+                "if": "fast_report([{ project: \"A\", hours: 2.5 }]) == { \"A\" => 1 }",
+                "say": "Your report counts the entries instead of adding up their hours. In <code>entries</code> every entry has exactly <code>1.0</code> hours, so it does not show there; one entry of <code>2.5</code> hours would come out as 1. Take the <code>sum</code> of <code>e[:hours]</code>."
+              },
+              {
+                "if": "fast_report(entries) == slow_report(entries) && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "The result matches, but the code does not use <code>group_by</code> yet, and that is what the task asks for. It walks through the entries once and sorts them by project on the way; after that, only the sums are left to do."
+              }
+            ]
           }
         ]
       },
@@ -62134,9 +62900,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code>は1回たどるだけでいいよ。プロジェクトで<code>group_by</code>して、<code>transform_values</code>で時間の合計にするんだ。コレクションのレッスンと同じだね。そのあと<code>Benchmark</code>で両方を比べてみて。"
             ],
-            "check": "fast_report(entries) == slow_report(entries) && code.include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code>を使ってみて。プロジェクトごとに1回ずつじゃなくて、全体を1回たどるだけで済むよ。",
-            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend"
+            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
+            "feedback": [
+              {
+                "if": "!fast_report(entries).is_a?(Hash)",
+                "say": "<code>slow_report</code>が返すのは、プロジェクトから時間へのハッシュだよ。<code>fast_report</code>は別のものを返しているんだ。<code>group_by</code>のあとはハッシュだけれど、<code>map</code>を使うと配列になるよ。<code>transform_values</code>なら、キーはそのままで値だけ変わるんだ。"
+              },
+              {
+                "if": "fast_report(entries).values.first.is_a?(Array)",
+                "say": "グループ分けはできていて、プロジェクトごとにリストがあるよ。でもレポートに必要なのは、プロジェクトごとに1つの数、つまり時間の合計なんだ。<code>transform_values</code>で、それぞれのリストを<code>e[:hours]</code>の<code>sum</code>に変えよう。"
+              },
+              {
+                "if": "fast_report([{ project: \"A\", hours: 2.5 }]) == { \"A\" => 1 }",
+                "say": "このレポートは、時間を足さずにエントリの数を数えているよ。<code>entries</code>はどれもちょうど<code>1.0</code>時間だから、そこでは違いが見えないんだ。<code>2.5</code>時間のエントリが1つだけでも、答えは1になってしまう。<code>e[:hours]</code>の<code>sum</code>を使おう。"
+              },
+              {
+                "if": "fast_report(entries) == slow_report(entries) && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "結果は同じになっているよ。でも、課題にある<code>group_by</code>がまだコードにないんだ。このメソッドなら、エントリを1回たどるだけでプロジェクトごとに分けられるよ。あとは合計を出すだけだね。"
+              }
+            ]
           }
         ]
       },
@@ -62186,9 +62970,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code> n'a besoin que d'un seul passage : <code>group_by</code> sur le projet, puis <code>transform_values</code> pour les sommes d'heures – comme dans la leçon sur les collections. Comparez ensuite les deux avec <code>Benchmark</code>."
             ],
-            "check": "fast_report(entries) == slow_report(entries) && code.include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code> – un seul passage au lieu d'un par projet.",
-            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend"
+            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
+            "feedback": [
+              {
+                "if": "!fast_report(entries).is_a?(Hash)",
+                "say": "<code>slow_report</code> renvoie un hash qui va du projet aux heures ; <code>fast_report</code> renvoie autre chose. Après <code>group_by</code>, vous avez un hash, mais <code>map</code> en fait un array. <code>transform_values</code> garde les clés et ne change que les valeurs."
+              },
+              {
+                "if": "fast_report(entries).values.first.is_a?(Array)",
+                "say": "Le regroupement fonctionne : chaque projet a sa liste. Mais le rapport a besoin d'un seul nombre par projet, la somme des heures. Avec <code>transform_values</code>, remplacez chaque liste par la <code>sum</code> de ses <code>e[:hours]</code>."
+              },
+              {
+                "if": "fast_report([{ project: \"A\", hours: 2.5 }]) == { \"A\" => 1 }",
+                "say": "Votre rapport compte les saisies au lieu d'additionner leurs heures. Dans <code>entries</code>, chaque saisie dure exactement <code>1.0</code> heure, donc cela ne se voit pas ; une seule saisie de <code>2.5</code> heures donnerait 1. Prenez la <code>sum</code> des <code>e[:hours]</code>."
+              },
+              {
+                "if": "fast_report(entries) == slow_report(entries) && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "Le résultat est le même, mais le code n'utilise pas encore <code>group_by</code>, que demande l'exercice. Cette méthode parcourt les saisies une seule fois et les range par projet au passage ; il ne reste ensuite que les sommes."
+              }
+            ]
           }
         ]
       },
@@ -62238,9 +63040,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>fast_report</code> ha bisogno di un solo passaggio: <code>group_by</code> per progetto, poi <code>transform_values</code> per le somme delle ore – come nella lezione sulle collezioni. Dopo confronta i due con <code>Benchmark</code>."
             ],
-            "check": "fast_report(entries) == slow_report(entries) && code.include?(\"group_by\")",
+            "check": "fast_report(entries) == slow_report(entries) && ->(few) { fast_report(few) == slow_report(few) }.([{ project: \"A\", hours: 1.5 }, { project: \"B\", hours: 2.0 }, { project: \"A\", hours: 0.5 }]) && code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
             "hint": "<code>entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }</code> – un solo passaggio invece di uno per progetto.",
-            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend"
+            "solution": "entries = 500.times.map { |i| { project: \"P#{i % 5}\", hours: 1.0 } }\n\ndef slow_report(entries)\n  entries.map { |e| e[:project] }.uniq.to_h do |p|\n    [p, entries.select { |e| e[:project] == p }.sum { |e| e[:hours] }]\n  end\nend\n\ndef fast_report(entries)\n  entries.group_by { |e| e[:project] }.transform_values { |l| l.sum { |e| e[:hours] } }\nend",
+            "feedback": [
+              {
+                "if": "!fast_report(entries).is_a?(Hash)",
+                "say": "<code>slow_report</code> restituisce un hash dal progetto alle ore; <code>fast_report</code> restituisce qualcos'altro. Dopo <code>group_by</code> hai un hash, ma <code>map</code> ne fa un array. <code>transform_values</code> tiene le chiavi e cambia solo i valori."
+              },
+              {
+                "if": "fast_report(entries).values.first.is_a?(Array)",
+                "say": "Il raggruppamento funziona: ogni progetto ha la sua lista. Al rapporto però serve un solo numero per progetto, la somma delle ore. Con <code>transform_values</code> trasforma ogni lista nella <code>sum</code> dei suoi <code>e[:hours]</code>."
+              },
+              {
+                "if": "fast_report([{ project: \"A\", hours: 2.5 }]) == { \"A\" => 1 }",
+                "say": "Il tuo rapporto conta le voci invece di sommarne le ore. In <code>entries</code> ogni voce ha esattamente <code>1.0</code> ore, quindi lì non si nota; una sola voce da <code>2.5</code> ore darebbe 1. Prendi la <code>sum</code> degli <code>e[:hours]</code>."
+              },
+              {
+                "if": "fast_report(entries) == slow_report(entries) && !code.gsub(/#(?!\\{).*/, \"\").include?(\"group_by\")",
+                "say": "Il risultato è lo stesso, ma il codice non usa ancora <code>group_by</code>, ed è quello che chiede l'esercizio. Scorre le voci una volta sola e intanto le divide per progetto; dopo restano solo le somme."
+              }
+            ]
           }
         ]
       }
@@ -62292,9 +63112,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Leg den Mutex einmal an, in <code>initialize</code>: <code>@schloss = Mutex.new</code>. Ein Mutex, den <code>buchen</code> selbst erzeugt, wäre bei jedem Aufruf ein neues Schloss – niemand müsste je darauf warten."
             ],
-            "check": "->(buch) { 4.times.map { Thread.new { 5.times { buch.buchen(2) } } }.each(&:join); buch.summe == 40 }.(Stundenbuch.new) && code.include?(\"synchronize\")",
+            "check": "->(buch) { 4.times.map { Thread.new { 5.times { buch.buchen(2) } } }.each(&:join); buch.summe == 40 }.(Stundenbuch.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
             "hint": "<code>@schloss.synchronize do … end</code> um die drei Zeilen von <code>buchen</code>: lesen, <code>sleep</code>, schreiben – alles am Stück.",
-            "solution": "class Stundenbuch\n  attr_reader :summe\n\n  def initialize\n    @summe = 0\n    @schloss = Mutex.new\n  end\n\n  def buchen(stunden)\n    @schloss.synchronize do\n      vorher = @summe\n      sleep 0.01\n      @summe = vorher + stunden\n    end\n  end\nend\n\nbuch = Stundenbuch.new\n4.times.map { Thread.new { 5.times { buch.buchen(2) } } }.each(&:join)\nbuch.summe"
+            "solution": "class Stundenbuch\n  attr_reader :summe\n\n  def initialize\n    @summe = 0\n    @schloss = Mutex.new\n  end\n\n  def buchen(stunden)\n    @schloss.synchronize do\n      vorher = @summe\n      sleep 0.01\n      @summe = vorher + stunden\n    end\n  end\nend\n\nbuch = Stundenbuch.new\n4.times.map { Thread.new { 5.times { buch.buchen(2) } } }.each(&:join)\nbuch.summe",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+                "say": "Der Code ruft <code>synchronize</code> noch nicht auf. Das ist die Methode des <code>Mutex</code>, die immer nur einen Thread in ihren Block lässt; Lesen, <code>sleep</code> und Schreiben gehören alle dort hinein. Das <code>sleep</code> zu löschen, würde die Lücke nur verstecken."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def buchen\\b(?:(?!\\bdef\\b|\\bStundenbuch\\b).)*synchronize/m)",
+                "say": "<code>synchronize</code> steht ausserhalb von <code>buchen</code>, also ist <code>buchen</code> selbst noch ungeschützt: Jeder andere Thread, der es aufruft, verliert wieder Stunden. Das Buch soll selbst auf sich aufpassen; verschieb das Schloss in die Methode."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def buchen\\b(?:(?!\\bdef\\b|\\bStundenbuch\\b).)*(?<!\\|\\|= |\\|\\|= Thread::)\\bMutex\\.new/m)",
+                "say": "<code>buchen</code> legt bei jedem Aufruf einen neuen <code>Mutex</code> an. Jeder Thread hält dann sein eigenes Schloss, und niemand muss auf jemanden warten. Leg pro Buch ein Schloss an, in <code>initialize</code>, und behalt es in einer Instanzvariable wie <code>@schloss</code>."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def buchen\\b(?:(?!\\bdef\\b|\\bStundenbuch\\b).)*=\\s*@summe\\b(?:(?!\\bdef\\b).)*synchronize/m)",
+                "say": "Das Schloss geht zu spät zu: <code>@summe</code> wird vor <code>synchronize</code> gelesen. Mehrere Threads lesen noch dieselbe alte Summe und schreiben dann nacheinander, jeder über den letzten. Auch das Lesen gehört in den Block."
+              }
+            ]
           }
         ]
       },
@@ -62344,9 +63182,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Make the Mutex once, in <code>initialize</code>: <code>@lock = Mutex.new</code>. A Mutex that <code>book</code> makes itself would be a new lock on every call – nobody would ever have to wait for it."
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
             "hint": "<code>@lock.synchronize do … end</code> around the three lines of <code>book</code>: read, <code>sleep</code>, write – all in one piece.",
-            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total"
+            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+                "say": "The code does not call <code>synchronize</code> yet. That is the method of the <code>Mutex</code> that lets only one thread at a time into its block; reading, <code>sleep</code> and writing all belong in there. Taking the <code>sleep</code> out would only hide the gap."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*synchronize/m)",
+                "say": "<code>synchronize</code> stands outside <code>book</code>, so <code>book</code> itself is still unprotected: any other thread that calls it loses hours again. The ledger should look after itself; move the lock into the method."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*(?<!\\|\\|= |\\|\\|= Thread::)\\bMutex\\.new/m)",
+                "say": "<code>book</code> makes a new <code>Mutex</code> on every call. Each thread then holds a lock of its own, and nobody has to wait for anybody. Make one lock per ledger, in <code>initialize</code>, and keep it in an instance variable such as <code>@lock</code>."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*=\\s*@total\\b(?:(?!\\bdef\\b).)*synchronize/m)",
+                "say": "The lock closes too late: <code>@total</code> is read before <code>synchronize</code>. Several threads still read the same old total and then write one after the other, each over the last. Reading belongs inside the block as well."
+              }
+            ]
           }
         ]
       },
@@ -62396,9 +63252,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Mutexは<code>initialize</code>で1回だけ作ってね：<code>@lock = Mutex.new</code>。<code>book</code>の中で作ったら、呼ぶたびに新しい鍵になっちゃう。それじゃ誰も待たないよ。"
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
             "hint": "<code>book</code>の3行を<code>@lock.synchronize do … end</code>で囲もう。読む、<code>sleep</code>、書く、ぜんぶひとまとまりでね。",
-            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total"
+            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+                "say": "コードがまだ<code>synchronize</code>を呼んでいないよ。ブロックの中にスレッドを1つずつしか入れない、<code>Mutex</code>のメソッドだね。読む、<code>sleep</code>、書く、の3つともその中に入れよう。<code>sleep</code>を消しても、すき間が見えなくなるだけなんだ。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*synchronize/m)",
+                "say": "<code>synchronize</code>が<code>book</code>の外にあるから、<code>book</code>自身はまだ守られていないよ。ほかのスレッドがそのまま呼ぶと、また時間が消えてしまうんだ。台帳が自分で自分を守れるように、鍵をメソッドの中に移そう。"
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*(?<!\\|\\|= |\\|\\|= Thread::)\\bMutex\\.new/m)",
+                "say": "<code>book</code>が呼ばれるたびに、新しい<code>Mutex</code>ができているよ。それだとスレッドがそれぞれ自分の鍵を持つから、だれもだれかを待たないんだ。鍵は台帳ごとに1つ、<code>initialize</code>で作って、<code>@lock</code>のようなインスタンス変数に入れておこう。"
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*=\\s*@total\\b(?:(?!\\bdef\\b).)*synchronize/m)",
+                "say": "鍵をかけるのが少し遅いよ。<code>synchronize</code>の前に<code>@total</code>を読んでいるんだ。だから何本かのスレッドが同じ古い合計を読んで、順番に上書きしてしまう。読むところもブロックの中に入れよう。"
+              }
+            ]
           }
         ]
       },
@@ -62448,9 +63322,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Créez le Mutex une seule fois, dans <code>initialize</code> : <code>@lock = Mutex.new</code>. Un Mutex que <code>book</code> créerait lui-même serait un nouveau verrou à chaque appel – personne n'aurait jamais à l'attendre."
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
             "hint": "<code>@lock.synchronize do … end</code> autour des trois lignes de <code>book</code> : lire, <code>sleep</code>, écrire – le tout d'un seul tenant.",
-            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total"
+            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+                "say": "Le code n'appelle pas encore <code>synchronize</code>. C'est la méthode du <code>Mutex</code> qui ne laisse entrer qu'un thread à la fois dans son bloc ; lecture, <code>sleep</code> et écriture y ont toutes leur place. Supprimer le <code>sleep</code> ne ferait que cacher le trou."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*synchronize/m)",
+                "say": "<code>synchronize</code> se trouve hors de <code>book</code>, donc <code>book</code> elle-même n'est pas protégée : tout autre thread qui l'appelle perd de nouveau des heures. Le registre doit veiller sur lui-même ; déplacez le verrou dans la méthode."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*(?<!\\|\\|= |\\|\\|= Thread::)\\bMutex\\.new/m)",
+                "say": "<code>book</code> crée un nouveau <code>Mutex</code> à chaque appel. Chaque thread tient alors son propre verrou, et personne n'attend personne. Créez un verrou par registre, dans <code>initialize</code>, et gardez-le dans une variable d'instance comme <code>@lock</code>."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*=\\s*@total\\b(?:(?!\\bdef\\b).)*synchronize/m)",
+                "say": "Le verrou se ferme trop tard : <code>@total</code> est lu avant <code>synchronize</code>. Plusieurs threads lisent encore le même ancien total, puis écrivent l'un après l'autre, chacun par-dessus le précédent. La lecture a aussi sa place dans le bloc."
+              }
+            ]
           }
         ]
       },
@@ -62500,9 +63392,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Crea il Mutex una volta sola, in <code>initialize</code>: <code>@lock = Mutex.new</code>. Un Mutex creato da <code>book</code> stesso sarebbe un lucchetto nuovo a ogni chiamata – nessuno dovrebbe mai aspettarlo."
             ],
-            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.include?(\"synchronize\")",
+            "check": "->(ledger) { 4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join); ledger.total == 40 }.(TimeLedger.new) && code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
             "hint": "<code>@lock.synchronize do … end</code> intorno alle tre righe di <code>book</code>: leggere, <code>sleep</code>, scrivere – tutto d'un pezzo.",
-            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total"
+            "solution": "class TimeLedger\n  attr_reader :total\n\n  def initialize\n    @total = 0\n    @lock = Mutex.new\n  end\n\n  def book(hours)\n    @lock.synchronize do\n      before = @total\n      sleep 0.01\n      @total = before + hours\n    end\n  end\nend\n\nledger = TimeLedger.new\n4.times.map { Thread.new { 5.times { ledger.book(2) } } }.each(&:join)\nledger.total",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").include?(\"synchronize\")",
+                "say": "Il codice non chiama ancora <code>synchronize</code>. È il metodo del <code>Mutex</code> che lascia entrare nel suo blocco un solo thread alla volta; lettura, <code>sleep</code> e scrittura vanno tutte lì dentro. Togliere lo <code>sleep</code> nasconderebbe soltanto la falla."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*synchronize/m)",
+                "say": "<code>synchronize</code> sta fuori da <code>book</code>, quindi <code>book</code> stesso non è ancora protetto: ogni altro thread che lo chiama perde di nuovo delle ore. Il registro deve badare a sé stesso; sposta il lucchetto dentro il metodo."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*(?<!\\|\\|= |\\|\\|= Thread::)\\bMutex\\.new/m)",
+                "say": "<code>book</code> crea un nuovo <code>Mutex</code> a ogni chiamata. Così ogni thread ha un lucchetto tutto suo, e nessuno aspetta nessuno. Crea un lucchetto per registro, in <code>initialize</code>, e tienilo in una variabile d'istanza come <code>@lock</code>."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/def book\\b(?:(?!\\bdef\\b|\\bTimeLedger\\b).)*=\\s*@total\\b(?:(?!\\bdef\\b).)*synchronize/m)",
+                "say": "Il lucchetto si chiude troppo tardi: <code>@total</code> viene letto prima di <code>synchronize</code>. Più thread leggono ancora lo stesso vecchio totale e poi scrivono uno dopo l'altro, ognuno sopra il precedente. Anche la lettura va dentro il blocco."
+              }
+            ]
           }
         ]
       }
@@ -62554,9 +63464,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Schleifen: eine äussere, die weiterläuft, solange irgendein Fiber noch <code>alive?</code> ist, und eine innere, die einmal durch alle Fibers geht. Frag vor jedem <code>resume</code> nach <code>alive?</code> – einen beendeten Fiber darf man nicht fortsetzen."
             ],
-            "check": "->(macher) { abwechselnd(macher.(\"a\", 3), macher.(\"b\", 1), macher.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b fertig\", \"c2\", \"a3\", \"c fertig\", \"a fertig\"] && abwechselnd(macher.(\"x\", 0)) == [\"x fertig\"] && abwechselnd == [] }.(->(name, mal) { Fiber.new { 1.upto(mal) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} fertig\" } }) && code.include?(\".resume\")",
+            "check": "->(macher) { abwechselnd(macher.(\"a\", 3), macher.(\"b\", 1), macher.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b fertig\", \"c2\", \"a3\", \"c fertig\", \"a fertig\"] && abwechselnd(macher.(\"x\", 0)) == [\"x fertig\"] && abwechselnd == [] }.(->(name, mal) { Fiber.new { 1.upto(mal) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} fertig\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, darin <code>fibers.each do |fiber|</code> mit <code>ergebnisse &lt;&lt; fiber.resume if fiber.alive?</code>, dann zweimal <code>end</code> und <code>ergebnisse</code>.",
-            "solution": "def abwechselnd(*fibers)\n  ergebnisse = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      ergebnisse << fiber.resume if fiber.alive?\n    end\n  end\n  ergebnisse\nend\n\nspeck = Fiber.new do\n  Fiber.yield \"Speck: brutzeln\"\n  Fiber.yield \"Speck: wenden\"\n  \"Speck: knusprig\"\nend\nkaffee = Fiber.new do\n  Fiber.yield \"Kaffee: mahlen\"\n  \"Kaffee: bereit\"\nend\n\nabwechselnd(speck, kaffee)"
+            "solution": "def abwechselnd(*fibers)\n  ergebnisse = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      ergebnisse << fiber.resume if fiber.alive?\n    end\n  end\n  ergebnisse\nend\n\nspeck = Fiber.new do\n  Fiber.yield \"Speck: brutzeln\"\n  Fiber.yield \"Speck: wenden\"\n  \"Speck: knusprig\"\nend\nkaffee = Fiber.new do\n  Fiber.yield \"Kaffee: mahlen\"\n  \"Kaffee: bereit\"\nend\n\nabwechselnd(speck, kaffee)",
+            "feedback": [
+              {
+                "if": "->(*n) { abwechselnd(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(1).then { |list| !list.is_a?(Array) || list.first.is_a?(Fiber) }",
+                "say": "<code>abwechselnd</code> gibt die gesammelten Werte nicht zurück. Eine Methode liefert ihre letzte Zeile, und eine <code>while</code>-Schleife ergibt <code>nil</code>, ein <code>each</code> die Fibers selbst. Setz die Liste mit den Werten in die letzte Zeile der Methode."
+              },
+              {
+                "if": "->(*n) { abwechselnd(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2) == [1]",
+                "say": "Jeder Fiber kommt nur einmal dran. Ein <code>resume</code> lässt einen Fiber bis zu seinem nächsten <code>Fiber.yield</code> laufen, nicht bis zum Ende. Geh noch einmal reihum: eine zweite Schleife um die erste, solange irgendein Fiber <code>alive?</code> ist."
+              },
+              {
+                "if": "->(*n) { abwechselnd(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2, 2) == [1, 2, 1, 2]",
+                "say": "Alle Werte sind da, aber die Fibers wechseln sich nicht ab: Der erste läuft bis zum Ende, bevor der zweite anfängt. Tausch die beiden Schleifen: aussen die, die nach <code>alive?</code> fragt, innen die, die einmal durch alle Fibers geht."
+              },
+              {
+                "if": "(->(*n) { abwechselnd(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) rescue $!).is_a?(FiberError)",
+                "say": "Ist ein Fiber früher fertig als ein anderer, folgt ein <code>FiberError</code>: Ein beendeter Fiber wurde noch einmal fortgesetzt. Die äussere Schleife weiss nur, dass irgendeiner lebt; frag darum jeden direkt vor seinem <code>resume</code> nach <code>alive?</code>."
+              },
+              {
+                "if": "->(*n) { abwechselnd(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) == [1, 1]",
+                "say": "Die Schleife hört zu früh auf: Sobald ein Fiber fertig ist, bleiben die anderen mittendrin stehen. Das passiert zum Beispiel mit <code>all?</code>. Geh weiter reihum, solange mit <code>any?</code> noch irgendein lebender Fiber zu finden ist, und lass die fertigen aus."
+              }
+            ]
           }
         ]
       },
@@ -62606,9 +63538,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two loops: an outer one that goes on while any fiber is still <code>alive?</code>, and an inner one that goes once through all the fibers. Before every <code>resume</code> ask <code>alive?</code> – a terminated fiber must not be resumed."
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.include?(\".resume\")",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, inside it <code>fibers.each do |fiber|</code> with <code>results &lt;&lt; fiber.resume if fiber.alive?</code>, then <code>end</code> twice and <code>results</code>.",
-            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)"
+            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
+            "feedback": [
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(1).then { |list| !list.is_a?(Array) || list.first.is_a?(Fiber) }",
+                "say": "<code>take_turns</code> does not return the collected values. A method gives back its last line, and a <code>while</code> loop gives <code>nil</code>, an <code>each</code> the fibers themselves. Put the list with the values on the last line of the method."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2) == [1]",
+                "say": "Every fiber gets only one turn. One <code>resume</code> runs a fiber as far as its next <code>Fiber.yield</code>, not to its end. Go round again: a second loop around the first one, for as long as any fiber is <code>alive?</code>."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2, 2) == [1, 2, 1, 2]",
+                "say": "All the values are there, but the fibers do not take turns: the first runs to its end before the second starts. Swap the two loops: outside the one that asks <code>alive?</code>, inside the one that goes once through all the fibers."
+              },
+              {
+                "if": "(->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) rescue $!).is_a?(FiberError)",
+                "say": "When one fiber finishes earlier than another, a <code>FiberError</code> follows: a terminated fiber was resumed once more. The outer loop only knows that some fiber is alive, so ask each one for <code>alive?</code> right before its <code>resume</code>."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) == [1, 1]",
+                "say": "The loop stops too soon: once one fiber has finished, the others are left standing in the middle. That is what <code>all?</code> does, for example. Keep going round while there is <code>any?</code> fiber alive, and skip the ones that are done."
+              }
+            ]
           }
         ]
       },
@@ -62658,9 +63612,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ループは2つだよ。外側は、どれかのFiberがまだ<code>alive?</code>なあいだ回り続けて、内側はすべてのFiberを1回ずつ回るんだ。<code>resume</code>の前には毎回<code>alive?</code>を確かめてね。終わったFiberは再開しちゃだめだよ。"
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.include?(\".resume\")",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>の中に<code>fibers.each do |fiber|</code>を書いて、<code>results &lt;&lt; fiber.resume if fiber.alive?</code>。それから<code>end</code>を2つと<code>results</code>だよ。",
-            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)"
+            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
+            "feedback": [
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(1).then { |list| !list.is_a?(Array) || list.first.is_a?(Fiber) }",
+                "say": "<code>take_turns</code>が、集めた値を返していないよ。メソッドが返すのは最後の行なんだ。<code>while</code>ループなら<code>nil</code>、<code>each</code>ならFiberそのものになる。値を集めたリストをメソッドの最後の行に置こう。"
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2) == [1]",
+                "say": "どのFiberにも、順番が1回しか回ってこないよ。<code>resume</code>1回で進むのは次の<code>Fiber.yield</code>までで、終わりまでは行かないんだ。ループの外側にもう1つループを置いて、<code>alive?</code>なFiberがあるあいだ、何周も回ろう。"
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2, 2) == [1, 2, 1, 2]",
+                "say": "値は全部そろっているけれど、交代になっていないよ。1つ目のFiberが終わってから、2つ目が始まっているんだ。2つのループを入れかえよう。外側が<code>alive?</code>を確かめるループ、内側がすべてのFiberを1回ずつ回るループだよ。"
+              },
+              {
+                "if": "(->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) rescue $!).is_a?(FiberError)",
+                "say": "先に終わるFiberがあると、<code>FiberError</code>になるよ。終わったFiberをもう一度再開しているんだ。外側のループにわかるのは、どれかがまだ生きていることだけ。だから<code>resume</code>の直前に、1つずつ<code>alive?</code>を確かめよう。"
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) == [1, 1]",
+                "say": "ループが早く止まりすぎているよ。Fiberが1つ終わると、ほかのFiberが途中で置いていかれるんだ。たとえば<code>all?</code>を使うとこうなるよ。<code>any?</code>で、生きているFiberが1つでもあるあいだ回り続けて、終わったものは飛ばそう。"
+              }
+            ]
           }
         ]
       },
@@ -62710,9 +63686,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux boucles : une extérieure, qui continue tant qu'une fibre est encore <code>alive?</code>, et une intérieure, qui passe une fois par toutes les fibres. Avant chaque <code>resume</code>, demandez <code>alive?</code> – une fibre terminée ne doit pas être reprise."
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.include?(\".resume\")",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, à l'intérieur <code>fibers.each do |fiber|</code> avec <code>results &lt;&lt; fiber.resume if fiber.alive?</code>, puis deux fois <code>end</code> et <code>results</code>.",
-            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)"
+            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
+            "feedback": [
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(1).then { |list| !list.is_a?(Array) || list.first.is_a?(Fiber) }",
+                "say": "<code>take_turns</code> ne renvoie pas les valeurs collectées. Une méthode renvoie sa dernière ligne ; une boucle <code>while</code> donne <code>nil</code>, un <code>each</code> les fibres elles-mêmes. Placez la liste des valeurs sur la dernière ligne de la méthode."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2) == [1]",
+                "say": "Chaque fibre n'a qu'un seul tour. Un <code>resume</code> fait avancer une fibre jusqu'à son prochain <code>Fiber.yield</code>, pas jusqu'à la fin. Refaites le tour : une seconde boucle autour de la première, tant qu'une fibre est <code>alive?</code>."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2, 2) == [1, 2, 1, 2]",
+                "say": "Toutes les valeurs sont là, mais les fibres ne se relaient pas : la première va jusqu'au bout avant que la deuxième commence. Échangez les deux boucles : à l'extérieur celle qui demande <code>alive?</code>, à l'intérieur celle qui passe une fois par toutes les fibres."
+              },
+              {
+                "if": "(->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) rescue $!).is_a?(FiberError)",
+                "say": "Quand une fibre finit avant une autre, une <code>FiberError</code> survient : une fibre terminée a été reprise encore une fois. La boucle extérieure sait seulement qu'une fibre est vivante ; demandez donc <code>alive?</code> à chacune juste avant son <code>resume</code>."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) == [1, 1]",
+                "say": "La boucle s'arrête trop tôt : dès qu'une fibre a fini, les autres restent en plan. C'est ce que fait <code>all?</code>, par exemple. Continuez à tourner tant que <code>any?</code> trouve une fibre vivante, et sautez celles qui ont terminé."
+              }
+            ]
           }
         ]
       },
@@ -62762,9 +63760,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due cicli: uno esterno, che continua finché una fiber è ancora <code>alive?</code>, e uno interno, che passa una volta per tutte le fiber. Prima di ogni <code>resume</code> chiedi <code>alive?</code> – una fiber terminata non va ripresa."
             ],
-            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.include?(\".resume\")",
+            "check": "->(cook) { take_turns(cook.(\"a\", 3), cook.(\"b\", 1), cook.(\"c\", 2)) == [\"a1\", \"b1\", \"c1\", \"a2\", \"b done\", \"c2\", \"a3\", \"c done\", \"a done\"] && take_turns(cook.(\"x\", 0)) == [\"x done\"] && take_turns == [] }.(->(name, times) { Fiber.new { 1.upto(times) { |i| Fiber.yield \"#{name}#{i}\" }; \"#{name} done\" } }) && code.gsub(/#(?!\\{).*/, \"\").match?(/\\bresume\\b/)",
             "hint": "<code>while fibers.any?(&amp;:alive?)</code>, dentro <code>fibers.each do |fiber|</code> con <code>results &lt;&lt; fiber.resume if fiber.alive?</code>, poi due volte <code>end</code> e <code>results</code>.",
-            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)"
+            "solution": "def take_turns(*fibers)\n  results = []\n  while fibers.any?(&:alive?)\n    fibers.each do |fiber|\n      results << fiber.resume if fiber.alive?\n    end\n  end\n  results\nend\n\nbacon = Fiber.new do\n  Fiber.yield \"bacon: sizzle\"\n  Fiber.yield \"bacon: flip\"\n  \"bacon: crispy\"\nend\ncoffee = Fiber.new do\n  Fiber.yield \"coffee: grind\"\n  \"coffee: ready\"\nend\n\ntake_turns(bacon, coffee)",
+            "feedback": [
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(1).then { |list| !list.is_a?(Array) || list.first.is_a?(Fiber) }",
+                "say": "<code>take_turns</code> non restituisce i valori raccolti. Un metodo restituisce la sua ultima riga, e un ciclo <code>while</code> dà <code>nil</code>, un <code>each</code> le fiber stesse. Metti la lista con i valori nell'ultima riga del metodo."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2) == [1]",
+                "say": "Ogni fiber ha un solo turno. Un <code>resume</code> fa avanzare una fiber fino al suo prossimo <code>Fiber.yield</code>, non fino alla fine. Rifai il giro: un secondo ciclo intorno al primo, finché una fiber è <code>alive?</code>."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(2, 2) == [1, 2, 1, 2]",
+                "say": "I valori ci sono tutti, ma le fiber non si danno il cambio: la prima arriva alla fine prima che la seconda cominci. Scambia i due cicli: fuori quello che chiede <code>alive?</code>, dentro quello che passa una volta per tutte le fiber."
+              },
+              {
+                "if": "(->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) rescue $!).is_a?(FiberError)",
+                "say": "Quando una fiber finisce prima di un'altra, arriva un <code>FiberError</code>: una fiber terminata è stata ripresa ancora una volta. Il ciclo esterno sa solo che qualcuna è viva; perciò chiedi <code>alive?</code> a ognuna subito prima del suo <code>resume</code>."
+              },
+              {
+                "if": "->(*n) { take_turns(*n.map { |k| Fiber.new { (1...k).each { |i| Fiber.yield i }; k } }) }.(3, 1) == [1, 1]",
+                "say": "Il ciclo si ferma troppo presto: appena una fiber ha finito, le altre restano a metà. È quello che succede con <code>all?</code>, per esempio. Continua a girare finché <code>any?</code> trova una fiber viva, e salta quelle che hanno finito."
+              }
+            ]
           }
         ]
       }
@@ -62792,9 +63812,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Die neue Route kommt in den <code>route</code>-Block neben <code>r.root</code>. Darin wählst du mit <code>select</code> die Einträge des Projekts aus <code>EINTRAEGE</code> und baust aus Überschrift und Stunden einen HTML-String."
             ],
-            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/projekt/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/quatsch\"); s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && s3 == 404",
+            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/projekt/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/quatsch\"); b4 = mock_get(TimelogWeb, \"/projekt/Intern\")[1]; s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && b2.match?(/(?<![\\d.])3(?!\\.5|\\d)/) && b4.include?(\"Intern\") && !b4.include?(\"3.5\") && s3 == 404",
             "hint": "<code>r.get \"projekt\", String do |name|; passende = EINTRAEGE.select { |e| e[:projekt] == name }; \"&lt;h2&gt;#{name}&lt;/h2&gt;\" + passende.map { |e| \"#{e[:stunden]}h\" }.join(\", \"); end</code>",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nEINTRAEGE = [\n  { projekt: \"ProjectX\", stunden: 3.5 },\n  { projekt: \"Intern\",   stunden: 2.0 },\n  { projekt: \"ProjectX\", stunden: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/projekt/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"projekt\", String do |name|\n      passende = EINTRAEGE.select { |e| e[:projekt] == name }\n      \"<h2>#{name}</h2>\" + passende.map { |e| \"#{e[:stunden]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nEINTRAEGE = [\n  { projekt: \"ProjectX\", stunden: 3.5 },\n  { projekt: \"Intern\",   stunden: 2.0 },\n  { projekt: \"ProjectX\", stunden: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/projekt/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"projekt\", String do |name|\n      passende = EINTRAEGE.select { |e| e[:projekt] == name }\n      \"<h2>#{name}</h2>\" + passende.map { |e| \"#{e[:stunden]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(TimelogWeb, \"/projekt/ProjectX\")[0] == 404",
+                "say": "<code>/projekt/ProjectX</code> ist noch ein 404. Entweder passt keine Route: Sie braucht <code>\"projekt\"</code> und <code>String</code>, und kein <code>#</code> vor ihren Zeilen. Oder ihr Block gibt nichts zurück. Die Seite ist der letzte Wert des Blocks, also ende mit dem String selbst, ohne <code>puts</code>."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/projekt/ProjectX\")[1].include?('#{')",
+                "say": "Die Seite zeigt <code>#{…}</code> als blossen Text statt eines Werts. Ruby setzt Werte nur zwischen doppelten Anführungszeichen ein; zwischen einfachen bleibt jedes Zeichen, wie es getippt ist."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/projekt/Intern\")[1].include?(\"3.5\")",
+                "say": "Auch die Seite von <code>Intern</code> zeigt <code>3.5</code> Stunden, und die gehören zu ProjectX. Die Seite muss sich nach <code>name</code> richten: Wähl mit <code>select</code> nur die Einträge, deren <code>e[:projekt]</code> damit übereinstimmt."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/projekt/ProjectX\")[1].include?(\"3.5\") || !mock_get(TimelogWeb, \"/projekt/ProjectX\")[1].match?(/(?<![\\d.])3(?!\\.5|\\d)/)",
+                "say": "ProjectX hat zwei Einträge, <code>3.5</code> und <code>3.0</code> Stunden, und die Seite soll beide zeigen. Ein <code>find</code> hört beim ersten auf, eine <code>sum</code> verschmilzt sie zu einer Zahl. <code>select</code> nimmt beide, dann machen <code>map</code> und <code>join</code> daraus einen Text."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/projekt/ProjectX\")[1].include?(\"ProjectX\") || !mock_get(TimelogWeb, \"/projekt/Intern\")[1].include?(\"Intern\")",
+                "say": "Die Stunden sind da, aber nicht jede Seite nennt ihr eigenes Projekt. Stell den Stunden den Namen des Projekts als Überschrift voran: <code>name</code> zwischen <code>&lt;h2&gt;</code> und <code>&lt;/h2&gt;</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -62824,9 +63866,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The new route goes into the <code>route</code> block next to <code>r.root</code>. Inside it, pick the project's entries from <code>ENTRIES</code> with <code>select</code> and build an HTML string from the heading and the hours."
             ],
-            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && s3 == 404",
+            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); b4 = mock_get(TimelogWeb, \"/project/Intern\")[1]; s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && b2.match?(/(?<![\\d.])3(?!\\.5|\\d)/) && b4.include?(\"Intern\") && !b4.include?(\"3.5\") && s3 == 404",
             "hint": "<code>r.get \"project\", String do |name|; matching = ENTRIES.select { |e| e[:project] == name }; \"&lt;h2&gt;#{name}&lt;/h2&gt;\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \"); end</code>",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[0] == 404",
+                "say": "<code>/project/ProjectX</code> is still a 404. Either no route fits: it needs <code>\"project\"</code> and <code>String</code>, and no <code>#</code> in front of its lines. Or its block gives nothing back. The page is the block's last value, so end with the string itself, without <code>puts</code>."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?('#{')",
+                "say": "The page shows <code>#{…}</code> as plain text instead of a value. Ruby fills in values only between double quotes; in single quotes every character stays as it is typed."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"3.5\")",
+                "say": "The page for <code>Intern</code> shows <code>3.5</code> hours too, and those belong to ProjectX. The page has to depend on <code>name</code>: pick with <code>select</code> only the entries whose <code>e[:project]</code> is equal to it."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"3.5\") || !mock_get(TimelogWeb, \"/project/ProjectX\")[1].match?(/(?<![\\d.])3(?!\\.5|\\d)/)",
+                "say": "ProjectX has two entries, <code>3.5</code> and <code>3.0</code> hours, and the page should show both. A <code>find</code> stops at the first one, a <code>sum</code> melts them into one number. <code>select</code> takes both, then <code>map</code> and <code>join</code> make a text of them."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"ProjectX\") || !mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"Intern\")",
+                "say": "The hours are there, but not every page names its own project. Put the project's name in front of the hours as the heading: <code>name</code> between <code>&lt;h2&gt;</code> and <code>&lt;/h2&gt;</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -62856,9 +63920,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "新しいルートは<code>route</code>ブロックの中、<code>r.root</code>のとなりに書くよ。その中で<code>ENTRIES</code>からそのプロジェクトのエントリを<code>select</code>で選んで、見出しと時間からHTMLの文字列を組み立てるんだ。"
             ],
-            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && s3 == 404",
+            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); b4 = mock_get(TimelogWeb, \"/project/Intern\")[1]; s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && b2.match?(/(?<![\\d.])3(?!\\.5|\\d)/) && b4.include?(\"Intern\") && !b4.include?(\"3.5\") && s3 == 404",
             "hint": "たとえばこう書けるよ：<code>r.get \"project\", String do |name|; matching = ENTRIES.select { |e| e[:project] == name }; \"&lt;h2&gt;#{name}&lt;/h2&gt;\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \"); end</code>",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[0] == 404",
+                "say": "<code>/project/ProjectX</code>がまだ404だよ。合うルートがないのかもしれない。<code>\"project\"</code>と<code>String</code>が必要で、行の先頭の<code>#</code>は外しておこう。ルートが合っているなら、ブロックが何も返していないんだ。ブロックの最後の値がページになるから、<code>puts</code>を付けずに文字列で終わらせよう。"
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?('#{')",
+                "say": "ページに、値ではなく<code>#{…}</code>という文字がそのまま出ているよ。Rubyが値を埋め込むのは、ダブルクォートの中だけなんだ。シングルクォートだと、書いた文字がそのまま残るよ。"
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"3.5\")",
+                "say": "<code>Intern</code>のページにも、ProjectXのものである<code>3.5</code>時間が出ているよ。ページは<code>name</code>によって変わらないといけないんだ。<code>select</code>で、<code>e[:project]</code>がそれと同じエントリだけを選ぼう。"
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"3.5\") || !mock_get(TimelogWeb, \"/project/ProjectX\")[1].match?(/(?<![\\d.])3(?!\\.5|\\d)/)",
+                "say": "ProjectXには<code>3.5</code>時間と<code>3.0</code>時間の2つのエントリがあって、ページには両方を出したいんだ。<code>find</code>は最初の1つで止まるし、<code>sum</code>だと1つの数にまとまってしまうよ。<code>select</code>で両方を選んで、<code>map</code>と<code>join</code>で文字列にしよう。"
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"ProjectX\") || !mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"Intern\")",
+                "say": "時間は出ているけれど、自分のプロジェクト名が出ていないページがあるよ。時間の前に、プロジェクト名の見出しを付けよう。<code>&lt;h2&gt;</code>と<code>&lt;/h2&gt;</code>の間に<code>name</code>を入れるんだ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -62888,9 +63974,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La nouvelle route va dans le bloc <code>route</code>, à côté de <code>r.root</code>. À l'intérieur, sélectionnez les saisies du projet dans <code>ENTRIES</code> avec <code>select</code> et construisez une chaîne HTML à partir du titre et des heures."
             ],
-            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && s3 == 404",
+            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); b4 = mock_get(TimelogWeb, \"/project/Intern\")[1]; s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && b2.match?(/(?<![\\d.])3(?!\\.5|\\d)/) && b4.include?(\"Intern\") && !b4.include?(\"3.5\") && s3 == 404",
             "hint": "<code>r.get \"project\", String do |name|; matching = ENTRIES.select { |e| e[:project] == name }; \"&lt;h2&gt;#{name}&lt;/h2&gt;\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \"); end</code>",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[0] == 404",
+                "say": "<code>/project/ProjectX</code> donne encore une 404. Soit aucune route ne correspond : il lui faut <code>\"project\"</code> et <code>String</code>, et pas de <code>#</code> devant ses lignes. Soit son bloc ne renvoie rien. La page est la dernière valeur du bloc : terminez par la chaîne elle-même, sans <code>puts</code>."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?('#{')",
+                "say": "La page affiche <code>#{…}</code> comme simple texte au lieu d'une valeur. Ruby n'insère les valeurs qu'entre guillemets doubles ; entre apostrophes, chaque caractère reste tel quel."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"3.5\")",
+                "say": "La page d'<code>Intern</code> affiche aussi <code>3.5</code> heures, qui appartiennent à ProjectX. La page doit dépendre de <code>name</code> : avec <code>select</code>, ne gardez que les saisies dont <code>e[:project]</code> lui est égal."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"3.5\") || !mock_get(TimelogWeb, \"/project/ProjectX\")[1].match?(/(?<![\\d.])3(?!\\.5|\\d)/)",
+                "say": "ProjectX a deux saisies, <code>3.5</code> et <code>3.0</code> heures, et la page doit montrer les deux. Un <code>find</code> s'arrête à la première, une <code>sum</code> les fond en un seul nombre. <code>select</code> prend les deux, puis <code>map</code> et <code>join</code> en font un texte."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"ProjectX\") || !mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"Intern\")",
+                "say": "Les heures sont là, mais certaines pages ne nomment pas leur propre projet. Placez le nom du projet devant les heures, en titre : <code>name</code> entre <code>&lt;h2&gt;</code> et <code>&lt;/h2&gt;</code>."
+              }
+            ]
           },
           {
             "t": "h",
@@ -62920,9 +64028,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "La nuova route va nel blocco <code>route</code>, accanto a <code>r.root</code>. Lì dentro scegli da <code>ENTRIES</code> con <code>select</code> le voci del progetto e costruisci una stringa HTML con il titolo e le ore."
             ],
-            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && s3 == 404",
+            "check": "s1, b1 = mock_get(TimelogWeb, \"/\"); s2, b2 = mock_get(TimelogWeb, \"/project/ProjectX\"); s3, _ = mock_get(TimelogWeb, \"/nonsense\"); b4 = mock_get(TimelogWeb, \"/project/Intern\")[1]; s1 == 200 && b1.include?(\"ProjectX\") && s2 == 200 && b2.include?(\"ProjectX\") && b2.include?(\"3.5\") && b2.match?(/(?<![\\d.])3(?!\\.5|\\d)/) && b4.include?(\"Intern\") && !b4.include?(\"3.5\") && s3 == 404",
             "hint": "<code>r.get \"project\", String do |name|; matching = ENTRIES.select { |e| e[:project] == name }; \"&lt;h2&gt;#{name}&lt;/h2&gt;\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \"); end</code>",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nrequire \"erb\"\n\nENTRIES = [\n  { project: \"ProjectX\", hours: 3.5 },\n  { project: \"Intern\",   hours: 2.0 },\n  { project: \"ProjectX\", hours: 3.0 }\n]\n\nclass TimelogWeb < Roda\n  route do |r|\n    r.root do\n      \"<h1>timelog</h1><a href='/project/ProjectX'>ProjectX</a>\"\n    end\n\n    r.get \"project\", String do |name|\n      matching = ENTRIES.select { |e| e[:project] == name }\n      \"<h2>#{name}</h2>\" + matching.map { |e| \"#{e[:hours]}h\" }.join(\", \")\n    end\n  end\nend\n\nshow_browser TimelogWeb, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[0] == 404",
+                "say": "<code>/project/ProjectX</code> è ancora un 404. O nessuna route corrisponde: le servono <code>\"project\"</code> e <code>String</code>, e nessun <code>#</code> davanti alle righe. O il suo blocco non restituisce niente. La pagina è l'ultimo valore del blocco: finisci con la stringa stessa, senza <code>puts</code>."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?('#{')",
+                "say": "La pagina mostra <code>#{…}</code> come semplice testo invece di un valore. Ruby inserisce i valori solo tra virgolette doppie; tra virgolette singole ogni carattere resta com'è scritto."
+              },
+              {
+                "if": "mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"3.5\")",
+                "say": "Anche la pagina di <code>Intern</code> mostra <code>3.5</code> ore, e quelle sono di ProjectX. La pagina deve dipendere da <code>name</code>: con <code>select</code> scegli solo le voci il cui <code>e[:project]</code> è uguale."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"3.5\") || !mock_get(TimelogWeb, \"/project/ProjectX\")[1].match?(/(?<![\\d.])3(?!\\.5|\\d)/)",
+                "say": "ProjectX ha due voci, <code>3.5</code> e <code>3.0</code> ore, e la pagina deve mostrarle tutte e due. Un <code>find</code> si ferma alla prima, una <code>sum</code> le fonde in un numero solo. <code>select</code> le prende tutte e due, poi <code>map</code> e <code>join</code> ne fanno un testo."
+              },
+              {
+                "if": "!mock_get(TimelogWeb, \"/project/ProjectX\")[1].include?(\"ProjectX\") || !mock_get(TimelogWeb, \"/project/Intern\")[1].include?(\"Intern\")",
+                "say": "Le ore ci sono, ma non tutte le pagine nominano il proprio progetto. Metti davanti alle ore il nome del progetto come titolo: <code>name</code> tra <code>&lt;h2&gt;</code> e <code>&lt;/h2&gt;</code>."
+              }
+            ]
           },
           {
             "t": "h",
