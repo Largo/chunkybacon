@@ -42132,7 +42132,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
             "hint": "In <code>draw</code>: <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
-            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  line pmouseX, pmouseY, mouseX, mouseY if mousePressed\nend"
+            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  line pmouseX, pmouseY, mouseX, mouseY if mousePressed\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\bmousePressed\\s*(?:do|\\{)/) && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([120, 90, 200, 100])",
+                "say": "Der Block <code>mousePressed do … end</code> läuft nur einmal pro Klick, darum folgt keine Linie der Maus. Verschieb das Zeichnen nach <code>draw</code>, das für jedes Bild neu läuft, und frag dort: <code>if mousePressed</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"move\", 120, 90]]).any? { |s| s[:op] == \"line\" }",
+                "say": "Es entstehen Linien, auch wenn niemand die Maustaste drückt. <code>mousePressed</code> ist nur wahr, solange die Taste gedrückt ist: Lass die Linie mit <code>if</code> davon abhängen."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([200, 100, 120, 90])",
+                "say": "Auf dem Bildschirm stimmt das Bild schon. Die Linie läuft nur andersherum: Die Aufgabe beginnt sie am alten Ort, also steht <code>pmouseX, pmouseY</code> zuerst und <code>mouseX, mouseY</code> danach."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.then { |lines| lines.any? && !lines.include?([120, 90, 200, 100]) }",
+                "say": "Es erscheinen Linien, aber sie laufen nicht von der alten Mausposition zur neuen. <code>line</code> nimmt seine vier Zahlen paarweise: x und y des Anfangs (<code>pmouseX</code>, <code>pmouseY</code>), dann x und y des Endes (<code>mouseX</code>, <code>mouseY</code>)."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
+                "say": "Bei gedrückter Maustaste erscheint im Fenster noch keine Linie. In <code>draw</code> braucht es zwei Dinge: die Frage, ob <code>mousePressed</code> wahr ist, und den Befehl <code>line</code> mit der alten und der neuen Mausposition."
+              }
+            ]
           }
         ]
       },
@@ -42192,7 +42214,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
             "hint": "In <code>draw</code>: <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
-            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend"
+            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\bmousePressed\\s*(?:do|\\{)/) && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([120, 90, 200, 100])",
+                "say": "The block <code>mousePressed do … end</code> runs only once per click, so no line follows the mouse. Move the drawing into <code>draw</code>, which runs again for every frame, and ask there: <code>if mousePressed</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"move\", 120, 90]]).any? { |s| s[:op] == \"line\" }",
+                "say": "Lines appear even when nobody holds the mouse button down. <code>mousePressed</code> is true only while the button is held: let the line depend on it with <code>if</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([200, 100, 120, 90])",
+                "say": "On the screen this already paints the right picture. The line only runs the other way round: the task starts it at the old position, so <code>pmouseX, pmouseY</code> comes first and <code>mouseX, mouseY</code> after it."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.then { |lines| lines.any? && !lines.include?([120, 90, 200, 100]) }",
+                "say": "Lines appear, but they do not run from the old mouse position to the new one. <code>line</code> takes its four numbers in pairs: x and y of the start (<code>pmouseX</code>, <code>pmouseY</code>), then x and y of the end (<code>mouseX</code>, <code>mouseY</code>)."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
+                "say": "With the mouse button held down, no line appears in the window yet. <code>draw</code> needs two things: the question whether <code>mousePressed</code> is true, and the command <code>line</code> with the old and the new mouse position."
+              }
+            ]
           }
         ]
       },
@@ -42252,7 +42296,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
             "hint": "<code>draw</code>の中で：<code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
-            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend"
+            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\bmousePressed\\s*(?:do|\\{)/) && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([120, 90, 200, 100])",
+                "say": "<code>mousePressed do … end</code>のブロックは、クリック1回につき1度しか動かないんだ。だから線がマウスについてこないよ。描くところを、コマごとに動く<code>draw</code>の中に移して、そこで<code>if mousePressed</code>と確かめよう。"
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"move\", 120, 90]]).any? { |s| s[:op] == \"line\" }",
+                "say": "マウスのボタンを押していないときにも線が出ているよ。<code>mousePressed</code>が真になるのは、ボタンを押している間だけなんだ。<code>if</code>を使って、そのときだけ線を引こう。"
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([200, 100, 120, 90])",
+                "say": "画面の絵はもう合っているよ。線の向きだけが逆なんだ。課題では前の場所から始めるから、先に<code>pmouseX, pmouseY</code>、そのあとに<code>mouseX, mouseY</code>を書こう。"
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.then { |lines| lines.any? && !lines.include?([120, 90, 200, 100]) }",
+                "say": "線は出ているけれど、前のマウスの場所から今の場所へつながっていないよ。<code>line</code>の4つの数は2つずつの組なんだ。まず始まりのxとy（<code>pmouseX</code>、<code>pmouseY</code>）、次に終わりのxとy（<code>mouseX</code>、<code>mouseY</code>）だよ。"
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
+                "say": "マウスのボタンを押していても、ウィンドウにまだ線が出ないよ。<code>draw</code>に必要なものは2つ。<code>mousePressed</code>が真かどうかを確かめることと、前と今のマウスの場所を渡した<code>line</code>だよ。"
+              }
+            ]
           }
         ]
       },
@@ -42312,7 +42378,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
             "hint": "Dans <code>draw</code> : <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
-            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend"
+            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\bmousePressed\\s*(?:do|\\{)/) && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([120, 90, 200, 100])",
+                "say": "Le bloc <code>mousePressed do … end</code> ne s'exécute qu'une fois par clic : aucune ligne ne suit donc la souris. Déplacez le dessin dans <code>draw</code>, qui s'exécute à chaque image, et posez-y la question : <code>if mousePressed</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"move\", 120, 90]]).any? { |s| s[:op] == \"line\" }",
+                "say": "Des lignes apparaissent même quand personne n'appuie sur le bouton de la souris. <code>mousePressed</code> n'est vrai que tant que le bouton est enfoncé : faites-en dépendre la ligne avec <code>if</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([200, 100, 120, 90])",
+                "say": "À l'écran, le dessin est déjà le bon. La ligne va seulement dans l'autre sens : l'exercice la fait partir de l'ancienne position, donc <code>pmouseX, pmouseY</code> vient d'abord, puis <code>mouseX, mouseY</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.then { |lines| lines.any? && !lines.include?([120, 90, 200, 100]) }",
+                "say": "Des lignes apparaissent, mais elles ne vont pas de l'ancienne position de la souris à la nouvelle. <code>line</code> prend ses quatre nombres par paires : x et y du départ (<code>pmouseX</code>, <code>pmouseY</code>), puis x et y de l'arrivée (<code>mouseX</code>, <code>mouseY</code>)."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
+                "say": "Quand le bouton de la souris est enfoncé, aucune ligne n'apparaît encore dans la fenêtre. Il faut deux choses dans <code>draw</code> : la question de savoir si <code>mousePressed</code> est vrai, et la commande <code>line</code> avec l'ancienne et la nouvelle position de la souris."
+              }
+            ]
           }
         ]
       },
@@ -42372,7 +42460,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sketch && sketch.width == 400 && sketch.height == 300 && sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" && s[:stroke] }.map { |s| s[:args].map(&:round) }.then { |lines| !lines.include?([10, 10, 50, 60]) && lines.include?([50, 60, 120, 90]) && lines.include?([120, 90, 200, 100]) }",
             "hint": "In <code>draw</code>: <code>line pmouseX, pmouseY, mouseX, mouseY if mousePressed</code>",
-            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend"
+            "solution": "require \"processing\"\nusing Processing\nsetup do\n  size 400, 300\n  background 255\nend\ndraw do\n  if mousePressed\n    line pmouseX, pmouseY, mouseX, mouseY\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\bmousePressed\\s*(?:do|\\{)/) && !sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([120, 90, 200, 100])",
+                "say": "Il blocco <code>mousePressed do … end</code> viene eseguito solo una volta per clic, quindi nessuna linea segue il mouse. Sposta il disegno in <code>draw</code>, che gira a ogni fotogramma, e chiedi lì: <code>if mousePressed</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"move\", 120, 90]]).any? { |s| s[:op] == \"line\" }",
+                "say": "Compaiono linee anche quando nessuno preme il pulsante del mouse. <code>mousePressed</code> è vero solo finché il pulsante è premuto: fai dipendere la linea da lui con <code>if</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.include?([200, 100, 120, 90])",
+                "say": "Sullo schermo il disegno è già quello giusto. La linea va solo nel verso opposto: l'esercizio la fa partire dalla vecchia posizione, quindi prima viene <code>pmouseX, pmouseY</code> e poi <code>mouseX, mouseY</code>."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.then { |lines| lines.any? && !lines.include?([120, 90, 200, 100]) }",
+                "say": "Le linee compaiono, ma non vanno dalla vecchia posizione del mouse alla nuova. <code>line</code> prende i suoi quattro numeri a coppie: x e y dell'inizio (<code>pmouseX</code>, <code>pmouseY</code>), poi x e y della fine (<code>mouseX</code>, <code>mouseY</code>)."
+              },
+              {
+                "if": "sketch.simulate__([[\"move\", 10, 10], [\"move\", 50, 60], [\"down\", 50, 60], [\"move\", 120, 90], [\"move\", 200, 100]]).select { |s| s[:op] == \"line\" }.map { |s| s[:args].map(&:round) }.none?",
+                "say": "Con il pulsante del mouse premuto, nella finestra non compare ancora nessuna linea. In <code>draw</code> servono due cose: la domanda se <code>mousePressed</code> è vero, e il comando <code>line</code> con la vecchia e la nuova posizione del mouse."
+              }
+            ]
           }
         ]
       }
@@ -42432,9 +42542,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwei Schritte: Zuerst legst du Fakers Zufall fest, wie in der Demo gezeigt. Dann baust du mit <code>5.times.map</code> fünf Hashes, jeder mit einem Namen und einer E-Mail von Faker."
             ],
-            "check": "list = local_variables.include?(:kunden) ? kunden : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") }",
+            "check": "list = local_variables.include?(:kunden) ? kunden : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, dann <code>kunden = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
-            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\nkunden = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }"
+            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\nkunden = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
+            "feedback": [
+              {
+                "if": "!(Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024)",
+                "say": "Faker benutzt den Startwert 2024 noch nicht, seine Daten folgen also einem anderen Zufall. Gib ihn vor dem ersten Namen mit: <code>Random.new(2024)</code> gehört in <code>Faker::Config.random</code>, gesetzt mit <code>=</code>."
+              },
+              {
+                "if": "kunden == 5",
+                "say": "<code>kunden</code> ist nur die Zahl 5: <code>5.times</code> führt den Block fünfmal aus, wirft die Hashes aber weg und gibt die 5 zurück. <code>5.times.map</code> sammelt sie in einem Array."
+              },
+              {
+                "if": "kunden.is_a?(Hash)",
+                "say": "<code>kunden</code> ist ein einzelner Hash, also gibt es einen Kunden. Die Aufgabe möchte fünf davon in einem Array: Lass <code>5.times.map</code> in seinem Block jedes Mal so einen Hash bauen."
+              },
+              {
+                "if": "kunden.is_a?(Array) && kunden.any? { |c| !c.is_a?(Hash) || !c.key?(:name) || !c.key?(:email) }",
+                "say": "Nicht jeder Eintrag in <code>kunden</code> ist ein Hash mit den Symbolen <code>:name</code> und <code>:email</code> als Schlüssel. Als <code>{ name: …, email: … }</code> geschrieben werden es Symbole; <code>\"name\" =&gt; …</code> wäre ein String, und das ist ein anderer Schlüssel."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+                "say": "Der Startwert ist gesetzt, aber niemand fragt Faker nach Daten: Die Kunden kommen nicht von ihm. Lass <code>Faker::Name</code> die Namen machen und <code>Faker::Internet</code> die E-Mail-Adressen."
+              }
+            ]
           }
         ]
       },
@@ -42492,9 +42624,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two steps: first pin Faker's randomness, as the demo shows. Then build five hashes with <code>5.times.map</code>, each with a name and an email from Faker."
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") }",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, then <code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
-            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }"
+            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
+            "feedback": [
+              {
+                "if": "!(Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024)",
+                "say": "Faker does not use the seed 2024 yet, so its data follow another generator. Hand it over in the first line, before the first name is made: <code>Random.new(2024)</code> belongs to <code>Faker::Config.random</code>, set with <code>=</code>."
+              },
+              {
+                "if": "customers == 5",
+                "say": "<code>customers</code> is only the number 5: <code>5.times</code> runs the block five times, but throws the hashes away and gives back the 5. <code>5.times.map</code> collects them in an array."
+              },
+              {
+                "if": "customers.is_a?(Hash)",
+                "say": "<code>customers</code> is a single hash, so there is one customer. The task asks for five of them in an array: let <code>5.times.map</code> build such a hash in its block every time."
+              },
+              {
+                "if": "customers.is_a?(Array) && customers.any? { |c| !c.is_a?(Hash) || !c.key?(:name) || !c.key?(:email) }",
+                "say": "Not every entry in <code>customers</code> is a hash with the symbols <code>:name</code> and <code>:email</code> as keys. Written as <code>{ name: …, email: … }</code> they become symbols; <code>\"name\" =&gt; …</code> would be a string, which is another key."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+                "say": "The seed is set, but nobody asks Faker for data: the customers do not come from it. Let <code>Faker::Name</code> make the names and <code>Faker::Internet</code> the email addresses."
+              }
+            ]
           }
         ]
       },
@@ -42552,9 +42706,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "2ステップだよ。まずデモみたいにFakerの乱数を固定して、次に<code>5.times.map</code>でハッシュを5つ作ってね。それぞれにFakerの名前とメールアドレスを入れるんだ。"
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") }",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>のあと、<code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
-            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }"
+            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
+            "feedback": [
+              {
+                "if": "!(Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024)",
+                "say": "Fakerはまだシード2024を使っていないから、データが別の乱数で決まっているよ。最初の名前を作る前に渡そう。<code>Random.new(2024)</code>を、<code>Faker::Config.random</code>に<code>=</code>で代入するんだ。"
+              },
+              {
+                "if": "customers == 5",
+                "say": "<code>customers</code>が、ただの数5になっているよ。<code>5.times</code>はブロックを5回実行するけれど、ハッシュは捨てて5を返すんだ。<code>5.times.map</code>なら、ハッシュを配列に集めてくれるよ。"
+              },
+              {
+                "if": "customers.is_a?(Hash)",
+                "say": "<code>customers</code>はハッシュ1つだけ、つまりお客さんは1人だよ。課題では、5人分のハッシュを配列に入れるんだ。<code>5.times.map</code>のブロックの中で、毎回そういうハッシュを作ろう。"
+              },
+              {
+                "if": "customers.is_a?(Array) && customers.any? { |c| !c.is_a?(Hash) || !c.key?(:name) || !c.key?(:email) }",
+                "say": "<code>customers</code>の中に、シンボルの<code>:name</code>と<code>:email</code>をキーに持つハッシュになっていないものがあるよ。<code>{ name: …, email: … }</code>と書けばシンボルになるんだ。<code>\"name\" =&gt; …</code>だと文字列で、別のキーになってしまうよ。"
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+                "say": "シードは決まったけれど、お客さんのデータをFakerに作ってもらっていないよ。名前は<code>Faker::Name</code>に、メールアドレスは<code>Faker::Internet</code>に作ってもらおう。"
+              }
+            ]
           }
         ]
       },
@@ -42612,9 +42788,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Deux étapes : d'abord, figez le hasard de Faker, comme le montre la démo. Ensuite, construisez cinq hashes avec <code>5.times.map</code>, chacun avec un nom et un e-mail fournis par Faker."
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") }",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, puis <code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
-            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }"
+            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
+            "feedback": [
+              {
+                "if": "!(Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024)",
+                "say": "Faker n'utilise pas encore la graine 2024 : ses données suivent donc un autre hasard. Donnez-la-lui avant le premier nom : <code>Random.new(2024)</code> se range dans <code>Faker::Config.random</code>, avec <code>=</code>."
+              },
+              {
+                "if": "customers == 5",
+                "say": "<code>customers</code> n'est que le nombre 5 : <code>5.times</code> exécute le bloc cinq fois, mais jette les hashes et renvoie 5. <code>5.times.map</code> les rassemble dans un array."
+              },
+              {
+                "if": "customers.is_a?(Hash)",
+                "say": "<code>customers</code> est un seul hash : il n'y a donc qu'un client. L'exercice en demande cinq dans un array : laissez <code>5.times.map</code> construire un tel hash à chaque passage dans son bloc."
+              },
+              {
+                "if": "customers.is_a?(Array) && customers.any? { |c| !c.is_a?(Hash) || !c.key?(:name) || !c.key?(:email) }",
+                "say": "Les éléments de <code>customers</code> ne sont pas tous des hashes avec les symboles <code>:name</code> et <code>:email</code> comme clés. Écrites <code>{ name: …, email: … }</code>, ce sont des symboles ; <code>\"name\" =&gt; …</code> serait une chaîne, donc une autre clé."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+                "say": "La graine est fixée, mais personne ne demande de données à Faker : les clients ne viennent pas de lui. Laissez <code>Faker::Name</code> créer les noms et <code>Faker::Internet</code> les adresses e-mail."
+              }
+            ]
           }
         ]
       },
@@ -42672,9 +42870,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Due passaggi: prima fissa la casualità di Faker, come mostra la demo. Poi costruisci cinque hash con <code>5.times.map</code>, ognuno con un nome e un'email presi da Faker."
             ],
-            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") }",
+            "check": "list = local_variables.include?(:customers) ? customers : result\ndefined?(Faker::Config) && Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024 &&\n  list.is_a?(Array) && list.size == 5 &&\n  list.all? { |c| c.is_a?(Hash) && c[:name].is_a?(String) && !c[:name].strip.empty? && c[:email].to_s.include?(\"@\") } &&\n  code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
             "hint": "<code>Faker::Config.random = Random.new(2024)</code>, poi <code>customers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }</code>",
-            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }"
+            "solution": "install_gem \"faker\"\nrequire \"faker\"\nFaker::Config.random = Random.new(2024)\ncustomers = 5.times.map { { name: Faker::Name.name, email: Faker::Internet.email } }",
+            "feedback": [
+              {
+                "if": "!(Faker::Config.random.respond_to?(:seed) && Faker::Config.random.seed == 2024)",
+                "say": "Faker non usa ancora il seme 2024, quindi i suoi dati seguono un'altra casualità. Daglielo prima di creare il primo nome: <code>Random.new(2024)</code> va in <code>Faker::Config.random</code>, assegnato con <code>=</code>."
+              },
+              {
+                "if": "customers == 5",
+                "say": "<code>customers</code> è solo il numero 5: <code>5.times</code> esegue il blocco cinque volte, ma butta via gli hash e restituisce 5. <code>5.times.map</code> li raccoglie in un array."
+              },
+              {
+                "if": "customers.is_a?(Hash)",
+                "say": "<code>customers</code> è un solo hash, quindi c'è un cliente soltanto. L'esercizio ne chiede cinque in un array: lascia che <code>5.times.map</code> costruisca un hash così ogni volta nel suo blocco."
+              },
+              {
+                "if": "customers.is_a?(Array) && customers.any? { |c| !c.is_a?(Hash) || !c.key?(:name) || !c.key?(:email) }",
+                "say": "Non tutti gli elementi di <code>customers</code> sono hash con i simboli <code>:name</code> e <code>:email</code> come chiavi. Scritte così, <code>{ name: …, email: … }</code>, sono simboli; <code>\"name\" =&gt; …</code> sarebbe una stringa, cioè un'altra chiave."
+              },
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/Faker::(?!Config\\b)|include\\s+Faker\\b/)",
+                "say": "Il seme è impostato, ma nessuno chiede dati a Faker: i clienti non vengono da lui. Lascia che <code>Faker::Name</code> crei i nomi e <code>Faker::Internet</code> gli indirizzi e-mail."
+              }
+            ]
           }
         ]
       }
@@ -43134,7 +43354,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "eingaben([\"x = 1\", \"def doppelt(n)\", \"  n * 2\", \"end\", \"doppelt(x)\"]) == [\"x = 1\", \"def doppelt(n)\\n  n * 2\\nend\", \"doppelt(x)\"] && eingaben([\"[1,\", \"2]\", \"\\\"Speck\", \"\\\"\", \"puts 3\"]) == [\"[1,\\n2]\", \"\\\"Speck\\n\\\"\", \"puts 3\"]",
             "hint": "Ein Puffer für die Zeilen der aktuellen Eingabe: jede Zeile anhängen, <code>puffer.join(\"\\n\")</code> parsen – und wenn das klappt, den Code ins Ergebnis legen und den Puffer leeren.",
-            "solution": "require \"prism\"\ndef eingaben(zeilen)\n  fertig = []\n  puffer = []\n  zeilen.each do |zeile|\n    puffer << zeile\n    code = puffer.join(\"\n\")\n    if Prism.parse(code).success?\n      fertig << code\n      puffer = []\n    end\n  end\n  fertig\nend"
+            "solution": "require \"prism\"\ndef eingaben(zeilen)\n  fertig = []\n  puffer = []\n  zeilen.each do |zeile|\n    puffer << zeile\n    code = puffer.join(\"\n\")\n    if Prism.parse(code).success?\n      fertig << code\n      puffer = []\n    end\n  end\n  fertig\nend",
+            "feedback": [
+              {
+                "if": "!eingaben([\"x = 1\"]).is_a?(Array) || eingaben([\"[1,\", \"2]\"]) == [\"[1,\", \"2]\"]",
+                "say": "<code>eingaben</code> gibt noch nicht die fertigen Eingaben zurück. Schau auf die letzte Zeile: Ihren Wert gibt die Methode zurück. Nach <code>each</code> sind das die Zeilen, wie sie hereinkamen, nach <code>puts</code> ist es <code>nil</code>. Dorthin gehört das Array mit den fertigen Eingaben."
+              },
+              {
+                "if": "eingaben([\"x = 1\"]).first.is_a?(Array)",
+                "say": "Im Ergebnis liegen Arrays statt Strings: Der Puffer selbst ist hineingewandert. Leg den verbundenen Code hinein, denselben String, den <code>Prism.parse</code> von <code>join</code> bekommen hat."
+              },
+              {
+                "if": "eingaben([\"x = 1\", \"y = 2\"]) == [\"x = 1\", \"x = 1\\ny = 2\"]",
+                "say": "Die zweite Eingabe schleppt die erste noch mit: <code>x = 1</code> und <code>y = 2</code> ergeben <code>[\"x = 1\", \"x = 1\\ny = 2\"]</code>. Sobald eine Eingabe fertig und abgelegt ist, muss der Puffer wieder leer anfangen."
+              },
+              {
+                "if": "[\"[1,2]\", \"[1, 2]\"].include?(eingaben([\"[1,\", \"2]\"]).first)",
+                "say": "Die Zeilen einer Eingabe landen nebeneinander: Aus <code>[1,</code> und <code>2]</code> wird eine einzige Zeile. IRB behält die Zeilenumbrüche, also verbinde den Puffer mit <code>\"\\n\"</code> – dann klappt auch ein <code>def</code> über mehrere Zeilen."
+              },
+              {
+                "if": "eingaben([\"x = 1\", \"[1,\", \"2]\"]) == [\"x = 1\"]",
+                "say": "Zeilen, die nur zusammen einen Sinn ergeben, gehen verloren: Von <code>[1,</code> und <code>2]</code> bleibt nichts übrig. Frag Prism nicht nach der einzelnen Zeile, sondern nach dem ganzen Puffer, und behalte den Puffer, bis die Antwort Ja ist."
+              }
+            ]
           }
         ]
       },
@@ -43210,7 +43452,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "inputs([\"x = 1\", \"def double(n)\", \"  n * 2\", \"end\", \"double(x)\"]) == [\"x = 1\", \"def double(n)\\n  n * 2\\nend\", \"double(x)\"] && inputs([\"[1,\", \"2]\", \"\\\"bacon\", \"\\\"\", \"puts 3\"]) == [\"[1,\\n2]\", \"\\\"bacon\\n\\\"\", \"puts 3\"]",
             "hint": "A buffer for the lines of the current input: append each line, parse <code>buffer.join(\"\\n\")</code> – and when that works, put the code into the result and empty the buffer.",
-            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend"
+            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend",
+            "feedback": [
+              {
+                "if": "!inputs([\"x = 1\"]).is_a?(Array) || inputs([\"[1,\", \"2]\"]) == [\"[1,\", \"2]\"]",
+                "say": "<code>inputs</code> does not give back the finished inputs yet. Look at its last line: a method returns that line's value. After <code>each</code> that is the lines as they came in, after <code>puts</code> it is <code>nil</code>. Put the array with the finished inputs there."
+              },
+              {
+                "if": "inputs([\"x = 1\"]).first.is_a?(Array)",
+                "say": "The result holds arrays instead of strings: the buffer itself went into it. Put in the joined code, the same string that <code>Prism.parse</code> got from <code>join</code>."
+              },
+              {
+                "if": "inputs([\"x = 1\", \"y = 2\"]) == [\"x = 1\", \"x = 1\\ny = 2\"]",
+                "say": "The second input still carries the first one along: <code>x = 1</code> and <code>y = 2</code> give <code>[\"x = 1\", \"x = 1\\ny = 2\"]</code>. As soon as an input is finished and stored, the buffer has to start empty again."
+              },
+              {
+                "if": "[\"[1,2]\", \"[1, 2]\"].include?(inputs([\"[1,\", \"2]\"]).first)",
+                "say": "The lines of one input end up side by side: <code>[1,</code> and <code>2]</code> become one line. IRB keeps the line breaks, so join the buffer with <code>\"\\n\"</code> – then a <code>def</code> over several lines works as well."
+              },
+              {
+                "if": "inputs([\"x = 1\", \"[1,\", \"2]\"]) == [\"x = 1\"]",
+                "say": "Lines that make sense only together get lost: of <code>[1,</code> and <code>2]</code> nothing is left. Do not ask Prism about the single line, but about the whole buffer, and keep the buffer until the answer is yes."
+              }
+            ]
           }
         ]
       },
@@ -43286,7 +43550,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "inputs([\"x = 1\", \"def double(n)\", \"  n * 2\", \"end\", \"double(x)\"]) == [\"x = 1\", \"def double(n)\\n  n * 2\\nend\", \"double(x)\"] && inputs([\"[1,\", \"2]\", \"\\\"bacon\", \"\\\"\", \"puts 3\"]) == [\"[1,\\n2]\", \"\\\"bacon\\n\\\"\", \"puts 3\"]",
             "hint": "今の入力の行をためるバッファを用意して、1行ずつ追加し、<code>buffer.join(\"\\n\")</code>をパースしてみて。うまくいったら、そのコードを結果に入れてバッファを空にするんだよ。",
-            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend"
+            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend",
+            "feedback": [
+              {
+                "if": "!inputs([\"x = 1\"]).is_a?(Array) || inputs([\"[1,\", \"2]\"]) == [\"[1,\", \"2]\"]",
+                "say": "<code>inputs</code>が、まだ完成した入力を返していないよ。最後の行を見てみて。メソッドはその行の値を返すんだ。<code>each</code>なら受け取った行がそのまま、<code>puts</code>なら<code>nil</code>になるよ。最後の行には、完成した入力の配列を書こう。"
+              },
+              {
+                "if": "inputs([\"x = 1\"]).first.is_a?(Array)",
+                "say": "結果の中身が、文字列ではなく配列になっているよ。バッファがそのまま入ってしまったんだ。<code>join</code>でつなげて<code>Prism.parse</code>に渡した、あの文字列のほうを入れよう。"
+              },
+              {
+                "if": "inputs([\"x = 1\", \"y = 2\"]) == [\"x = 1\", \"x = 1\\ny = 2\"]",
+                "say": "2つ目の入力に、1つ目がまだくっついているよ。<code>x = 1</code>と<code>y = 2</code>を渡すと<code>[\"x = 1\", \"x = 1\\ny = 2\"]</code>になるんだ。入力が1つ完成して結果に入れたら、バッファを空に戻そう。"
+              },
+              {
+                "if": "[\"[1,2]\", \"[1, 2]\"].include?(inputs([\"[1,\", \"2]\"]).first)",
+                "say": "1つの入力の行が、横にくっついてしまっているよ。<code>[1,</code>と<code>2]</code>が1行になるんだ。IRBは改行を残すから、バッファは<code>\"\\n\"</code>でつなごう。そうすれば、何行にもわたる<code>def</code>もうまくいくよ。"
+              },
+              {
+                "if": "inputs([\"x = 1\", \"[1,\", \"2]\"]) == [\"x = 1\"]",
+                "say": "いっしょでないと意味をなさない行が、消えてしまっているよ。<code>[1,</code>と<code>2]</code>が何も残らないんだ。1行だけではなく、バッファ全体をPrismに聞いてみよう。「完成」と返ってくるまで、バッファは取っておいてね。"
+              }
+            ]
           }
         ]
       },
@@ -43362,7 +43648,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "inputs([\"x = 1\", \"def double(n)\", \"  n * 2\", \"end\", \"double(x)\"]) == [\"x = 1\", \"def double(n)\\n  n * 2\\nend\", \"double(x)\"] && inputs([\"[1,\", \"2]\", \"\\\"bacon\", \"\\\"\", \"puts 3\"]) == [\"[1,\\n2]\", \"\\\"bacon\\n\\\"\", \"puts 3\"]",
             "hint": "Un tampon pour les lignes de la saisie en cours : ajoutez-y chaque ligne, analysez <code>buffer.join(\"\\n\")</code> – et quand cela fonctionne, placez le code dans le résultat et videz le tampon.",
-            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend"
+            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend",
+            "feedback": [
+              {
+                "if": "!inputs([\"x = 1\"]).is_a?(Array) || inputs([\"[1,\", \"2]\"]) == [\"[1,\", \"2]\"]",
+                "say": "<code>inputs</code> ne renvoie pas encore les saisies terminées. Regardez sa dernière ligne : la méthode en renvoie la valeur. Après <code>each</code>, ce sont les lignes telles qu'elles sont arrivées ; après <code>puts</code>, c'est <code>nil</code>. Mettez-y l'array des saisies terminées."
+              },
+              {
+                "if": "inputs([\"x = 1\"]).first.is_a?(Array)",
+                "say": "Le résultat contient des arrays au lieu de chaînes : c'est le tampon lui-même qui y est entré. Mettez-y le code réuni, la même chaîne que <code>Prism.parse</code> a reçue de <code>join</code>."
+              },
+              {
+                "if": "inputs([\"x = 1\", \"y = 2\"]) == [\"x = 1\", \"x = 1\\ny = 2\"]",
+                "say": "La deuxième saisie traîne encore la première : <code>x = 1</code> et <code>y = 2</code> donnent <code>[\"x = 1\", \"x = 1\\ny = 2\"]</code>. Dès qu'une saisie est terminée et rangée, le tampon doit repartir vide."
+              },
+              {
+                "if": "[\"[1,2]\", \"[1, 2]\"].include?(inputs([\"[1,\", \"2]\"]).first)",
+                "say": "Les lignes d'une même saisie se retrouvent côte à côte : <code>[1,</code> et <code>2]</code> ne font plus qu'une ligne. IRB garde les retours à la ligne ; réunissez donc le tampon avec <code>\"\\n\"</code> – un <code>def</code> sur plusieurs lignes passera alors aussi."
+              },
+              {
+                "if": "inputs([\"x = 1\", \"[1,\", \"2]\"]) == [\"x = 1\"]",
+                "say": "Les lignes qui n'ont de sens qu'ensemble se perdent : de <code>[1,</code> et <code>2]</code>, il ne reste rien. N'interrogez pas Prism sur la ligne seule, mais sur tout le tampon, et gardez le tampon jusqu'à ce que la réponse soit oui."
+              }
+            ]
           }
         ]
       },
@@ -43438,7 +43746,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "inputs([\"x = 1\", \"def double(n)\", \"  n * 2\", \"end\", \"double(x)\"]) == [\"x = 1\", \"def double(n)\\n  n * 2\\nend\", \"double(x)\"] && inputs([\"[1,\", \"2]\", \"\\\"bacon\", \"\\\"\", \"puts 3\"]) == [\"[1,\\n2]\", \"\\\"bacon\\n\\\"\", \"puts 3\"]",
             "hint": "Un buffer per le righe dell'input attuale: aggiungi ogni riga, analizza <code>buffer.join(\"\\n\")</code> e, quando funziona, metti il codice nel risultato e svuota il buffer.",
-            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend"
+            "solution": "require \"prism\"\ndef inputs(lines)\n  done = []\n  buffer = []\n  lines.each do |line|\n    buffer << line\n    code = buffer.join(\"\n\")\n    if Prism.parse(code).success?\n      done << code\n      buffer = []\n    end\n  end\n  done\nend",
+            "feedback": [
+              {
+                "if": "!inputs([\"x = 1\"]).is_a?(Array) || inputs([\"[1,\", \"2]\"]) == [\"[1,\", \"2]\"]",
+                "say": "<code>inputs</code> non restituisce ancora gli input completi. Guarda la sua ultima riga: il metodo ne restituisce il valore. Dopo <code>each</code> sono le righe così come sono arrivate, dopo <code>puts</code> è <code>nil</code>. Lì va l'array con gli input completi."
+              },
+              {
+                "if": "inputs([\"x = 1\"]).first.is_a?(Array)",
+                "say": "Nel risultato ci sono array al posto di stringhe: ci è finito il buffer stesso. Mettici il codice unito, la stessa stringa che <code>Prism.parse</code> ha ricevuto da <code>join</code>."
+              },
+              {
+                "if": "inputs([\"x = 1\", \"y = 2\"]) == [\"x = 1\", \"x = 1\\ny = 2\"]",
+                "say": "Il secondo input si porta ancora dietro il primo: <code>x = 1</code> e <code>y = 2</code> danno <code>[\"x = 1\", \"x = 1\\ny = 2\"]</code>. Appena un input è completo e messo da parte, il buffer deve ripartire vuoto."
+              },
+              {
+                "if": "[\"[1,2]\", \"[1, 2]\"].include?(inputs([\"[1,\", \"2]\"]).first)",
+                "say": "Le righe di uno stesso input finiscono una accanto all'altra: <code>[1,</code> e <code>2]</code> diventano una riga sola. IRB conserva gli a capo, quindi unisci il buffer con <code>\"\\n\"</code>: così funziona anche un <code>def</code> su più righe."
+              },
+              {
+                "if": "inputs([\"x = 1\", \"[1,\", \"2]\"]) == [\"x = 1\"]",
+                "say": "Le righe che hanno senso solo insieme vanno perse: di <code>[1,</code> e <code>2]</code> non resta niente. Non chiedere a Prism della singola riga, ma di tutto il buffer, e tieni il buffer finché la risposta non è sì."
+              }
+            ]
           }
         ]
       }
@@ -43509,7 +43839,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"tusch.wav\") && File.read(\"tusch.wav\", mode: \"rb\").b.then { |bytes| head = bytes.unpack(\"a4Va4a4VvvVVvva4V\"); s = bytes.byteslice(44..).unpack(\"s<*\"); amp = ->(from, f) { part = s[(from * 22050).round, 2205] || []; re = im = 0.0; part.each_with_index { |x, n| w = 2 * Math::PI * f * n / 22050; re += x * Math.cos(w); im += x * Math.sin(w) }; Math.hypot(re, im) * 2 / [part.size, 1].max }; c4, e4, g4, c5 = 261.63, 329.63, 392.0, 523.25; arpeggio = [[0.07, c4, [e4, g4]], [0.32, e4, [c4, g4, c5]], [0.57, g4, [c4, e4, c5]], [0.82, c5, [c4, e4, g4]]]; head.values_at(0, 2, 6, 7, 10) == [\"RIFF\", \"WAVE\", 1, 22050, 16] && (1.9..2.1).cover?(s.size / 22050.0) && arpeggio.all? { |t, f, others| (a = amp.(t, f)) > 1000 && others.all? { |o| amp.(t, o) < a / 4 } } && [[1.3, c4], [1.3, e4], [1.3, g4], [1.3, c5]].all? { |t, f| amp.(t, f) > 1000 } }",
             "hint": "<code>noten(\"C4 E4 G4 C5\")</code> gibt dir die vier Töne. Für den Akkord <code>zusammen(*%w[C4 E4 G4 C5].map { |name| huelle(ton(frequenz(name), 1.0, :sinus, 0.2)) })</code> – beides mit <code>+</code> hintereinanderhängen und <code>File.binwrite(\"tusch.wav\", wav(…))</code>.",
-            "solution": "akkord = zusammen(*%w[C4 E4 G4 C5].map { |name| huelle(ton(frequenz(name), 1.0, :sinus, 0.2)) })\nFile.binwrite(\"tusch.wav\", wav(noten(\"C4 E4 G4 C5\") + akkord))"
+            "solution": "akkord = zusammen(*%w[C4 E4 G4 C5].map { |name| huelle(ton(frequenz(name), 1.0, :sinus, 0.2)) })\nFile.binwrite(\"tusch.wav\", wav(noten(\"C4 E4 G4 C5\") + akkord))",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"tusch.wav\")",
+                "say": "Dieser Lauf hat keine Datei <code>tusch.wav</code> geschrieben. <code>show_audio</code> spielt den Klang nur ab; <code>File.binwrite</code> schreibt ihn, zuerst mit dem Dateinamen und dann mit den Bytes von <code>wav</code>."
+              },
+              {
+                "if": "!File.binread(\"tusch.wav\").start_with?(\"RIFF\")",
+                "say": "<code>tusch.wav</code> ist da, ist aber keine WAV-Datei: Sie beginnt nicht mit <code>RIFF</code>, also versteht sie kein Player. Die Methode <code>wav</code> setzt den Kopf vor die Samples; schick sie vor dem Schreiben dort hindurch."
+              },
+              {
+                "if": "(File.binread(\"tusch.wav\").bytesize - 44) / 44_100.0 < 1.9",
+                "say": "Die Datei ist kürzer als 2 Sekunden. Die vier Töne nacheinander dauern 1 Sekunde, und der Akkord danach noch eine. <code>+</code> hängt beides hintereinander; <code>zusammen</code> würde es übereinanderlegen."
+              },
+              {
+                "if": "(File.binread(\"tusch.wav\").bytesize - 44) / 44_100.0 > 2.1",
+                "say": "Die Datei ist länger als 2 Sekunden. Töne nacheinander zählen zusammen: Vier zu 0.25 Sekunden ergeben 1 Sekunde. Für den Akkord dauert jeder Ton 1.0 Sekunden, und <code>zusammen</code> legt alle vier übereinander, darum brauchen sie gemeinsam auch nur 1."
+              },
+              {
+                "if": "->(part) { [261.63, 329.63, 392.0, 523.25].any? { |f| w = 2 * Math::PI * f / 22_050; Math.hypot(part.each_with_index.sum { |x, n| x * Math.cos(w * n) }, part.each_with_index.sum { |x, n| x * Math.sin(w * n) }) * 2 / part.size <= 1000 } }.(File.binread(\"tusch.wav\").byteslice(44..).unpack(\"s<*\")[28_665, 2205])",
+                "say": "Die Länge stimmt, aber in der zweiten Hälfte klingen C4, E4, G4 und C5 nicht alle gemeinsam. Mach vier Töne zu je 1.0 Sekunden und leg sie mit <code>zusammen</code> übereinander; das <code>*</code> vor dem Array übergibt sie einzeln."
+              }
+            ]
           }
         ]
       },
@@ -43577,7 +43929,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"fanfare.wav\") && File.read(\"fanfare.wav\", mode: \"rb\").b.then { |bytes| head = bytes.unpack(\"a4Va4a4VvvVVvva4V\"); s = bytes.byteslice(44..).unpack(\"s<*\"); amp = ->(from, f) { part = s[(from * 22050).round, 2205] || []; re = im = 0.0; part.each_with_index { |x, n| w = 2 * Math::PI * f * n / 22050; re += x * Math.cos(w); im += x * Math.sin(w) }; Math.hypot(re, im) * 2 / [part.size, 1].max }; c4, e4, g4, c5 = 261.63, 329.63, 392.0, 523.25; arpeggio = [[0.07, c4, [e4, g4]], [0.32, e4, [c4, g4, c5]], [0.57, g4, [c4, e4, c5]], [0.82, c5, [c4, e4, g4]]]; head.values_at(0, 2, 6, 7, 10) == [\"RIFF\", \"WAVE\", 1, 22050, 16] && (1.9..2.1).cover?(s.size / 22050.0) && arpeggio.all? { |t, f, others| (a = amp.(t, f)) > 1000 && others.all? { |o| amp.(t, o) < a / 4 } } && [[1.3, c4], [1.3, e4], [1.3, g4], [1.3, c5]].all? { |t, f| amp.(t, f) > 1000 } }",
             "hint": "<code>notes(\"C4 E4 G4 C5\")</code> gives you the four tones. For the chord, <code>mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })</code> – join both with <code>+</code> and <code>File.binwrite(\"fanfare.wav\", wav(…))</code>.",
-            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))"
+            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"fanfare.wav\")",
+                "say": "This run wrote no file called <code>fanfare.wav</code>. <code>show_audio</code> only plays the sound; <code>File.binwrite</code> writes it, with the file's name first and then the bytes from <code>wav</code>."
+              },
+              {
+                "if": "!File.binread(\"fanfare.wav\").start_with?(\"RIFF\")",
+                "say": "<code>fanfare.wav</code> is there, but it is not a WAV file: it does not begin with <code>RIFF</code>, so no player understands it. The method <code>wav</code> puts the header in front of the samples; send them through it before you write."
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 < 1.9",
+                "say": "The file is shorter than 2 seconds. The four notes in a row take 1 second, and the chord adds another one after them. <code>+</code> joins the two end to end; <code>mix</code> would lay them on top of each other."
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 > 2.1",
+                "say": "The file is longer than 2 seconds. Tones in a row add up: four of 0.25 seconds make 1 second. For the chord every tone lasts 1.0 seconds, and <code>mix</code> lays all four on top of each other, so together they still take only 1."
+              },
+              {
+                "if": "->(part) { [261.63, 329.63, 392.0, 523.25].any? { |f| w = 2 * Math::PI * f / 22_050; Math.hypot(part.each_with_index.sum { |x, n| x * Math.cos(w * n) }, part.each_with_index.sum { |x, n| x * Math.sin(w * n) }) * 2 / part.size <= 1000 } }.(File.binread(\"fanfare.wav\").byteslice(44..).unpack(\"s<*\")[28_665, 2205])",
+                "say": "The length is right, but in the second half C4, E4, G4 and C5 do not all sound together. Make four tones of 1.0 seconds each and lay them on top of each other with <code>mix</code>; the <code>*</code> in front of the array hands them over one by one."
+              }
+            ]
           }
         ]
       },
@@ -43645,7 +44019,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"fanfare.wav\") && File.read(\"fanfare.wav\", mode: \"rb\").b.then { |bytes| head = bytes.unpack(\"a4Va4a4VvvVVvva4V\"); s = bytes.byteslice(44..).unpack(\"s<*\"); amp = ->(from, f) { part = s[(from * 22050).round, 2205] || []; re = im = 0.0; part.each_with_index { |x, n| w = 2 * Math::PI * f * n / 22050; re += x * Math.cos(w); im += x * Math.sin(w) }; Math.hypot(re, im) * 2 / [part.size, 1].max }; c4, e4, g4, c5 = 261.63, 329.63, 392.0, 523.25; arpeggio = [[0.07, c4, [e4, g4]], [0.32, e4, [c4, g4, c5]], [0.57, g4, [c4, e4, c5]], [0.82, c5, [c4, e4, g4]]]; head.values_at(0, 2, 6, 7, 10) == [\"RIFF\", \"WAVE\", 1, 22050, 16] && (1.9..2.1).cover?(s.size / 22050.0) && arpeggio.all? { |t, f, others| (a = amp.(t, f)) > 1000 && others.all? { |o| amp.(t, o) < a / 4 } } && [[1.3, c4], [1.3, e4], [1.3, g4], [1.3, c5]].all? { |t, f| amp.(t, f) > 1000 } }",
             "hint": "<code>notes(\"C4 E4 G4 C5\")</code>で4つの音ができるよ。和音は<code>mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })</code>。2つを<code>+</code>でつないで、<code>File.binwrite(\"fanfare.wav\", wav(…))</code>で保存しよう。",
-            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))"
+            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"fanfare.wav\")",
+                "say": "この実行では、<code>fanfare.wav</code>というファイルができていないよ。<code>show_audio</code>は音を鳴らすだけなんだ。書き出すのは<code>File.binwrite</code>。先にファイル名、次に<code>wav</code>が作ったバイトを渡そう。"
+              },
+              {
+                "if": "!File.binread(\"fanfare.wav\").start_with?(\"RIFF\")",
+                "say": "<code>fanfare.wav</code>はできたけれど、WAVファイルになっていないよ。先頭が<code>RIFF</code>ではないから、プレーヤーが読めないんだ。<code>wav</code>メソッドがサンプルの前にヘッダーを付けてくれるよ。書き出す前に通そう。"
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 < 1.9",
+                "say": "ファイルが2秒より短いよ。4つの音を順に鳴らすと1秒、そのあとの和音でもう1秒だね。<code>+</code>なら2つが前後につながるよ。<code>mix</code>だと重なってしまうんだ。"
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 > 2.1",
+                "say": "ファイルが2秒より長いよ。順に鳴らす音の長さは足し算になるんだ。0.25秒が4つで1秒だね。和音は1つの音が1.0秒で、<code>mix</code>が4つを重ねるから、いっしょに鳴らしても1秒のままだよ。"
+              },
+              {
+                "if": "->(part) { [261.63, 329.63, 392.0, 523.25].any? { |f| w = 2 * Math::PI * f / 22_050; Math.hypot(part.each_with_index.sum { |x, n| x * Math.cos(w * n) }, part.each_with_index.sum { |x, n| x * Math.sin(w * n) }) * 2 / part.size <= 1000 } }.(File.binread(\"fanfare.wav\").byteslice(44..).unpack(\"s<*\")[28_665, 2205])",
+                "say": "長さは合っているけれど、後半でC4、E4、G4、C5の4つが全部いっしょには鳴っていないよ。1.0秒の音を4つ作って、<code>mix</code>で重ねよう。配列の前の<code>*</code>が、音を1つずつ渡してくれるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -43713,7 +44109,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"fanfare.wav\") && File.read(\"fanfare.wav\", mode: \"rb\").b.then { |bytes| head = bytes.unpack(\"a4Va4a4VvvVVvva4V\"); s = bytes.byteslice(44..).unpack(\"s<*\"); amp = ->(from, f) { part = s[(from * 22050).round, 2205] || []; re = im = 0.0; part.each_with_index { |x, n| w = 2 * Math::PI * f * n / 22050; re += x * Math.cos(w); im += x * Math.sin(w) }; Math.hypot(re, im) * 2 / [part.size, 1].max }; c4, e4, g4, c5 = 261.63, 329.63, 392.0, 523.25; arpeggio = [[0.07, c4, [e4, g4]], [0.32, e4, [c4, g4, c5]], [0.57, g4, [c4, e4, c5]], [0.82, c5, [c4, e4, g4]]]; head.values_at(0, 2, 6, 7, 10) == [\"RIFF\", \"WAVE\", 1, 22050, 16] && (1.9..2.1).cover?(s.size / 22050.0) && arpeggio.all? { |t, f, others| (a = amp.(t, f)) > 1000 && others.all? { |o| amp.(t, o) < a / 4 } } && [[1.3, c4], [1.3, e4], [1.3, g4], [1.3, c5]].all? { |t, f| amp.(t, f) > 1000 } }",
             "hint": "<code>notes(\"C4 E4 G4 C5\")</code> vous donne les quatre sons. Pour l'accord, <code>mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })</code> – réunissez les deux avec <code>+</code> et <code>File.binwrite(\"fanfare.wav\", wav(…))</code>.",
-            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))"
+            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"fanfare.wav\")",
+                "say": "Cette exécution n'a écrit aucun fichier <code>fanfare.wav</code>. <code>show_audio</code> ne fait que jouer le son ; c'est <code>File.binwrite</code> qui l'écrit, avec d'abord le nom du fichier, puis les octets venus de <code>wav</code>."
+              },
+              {
+                "if": "!File.binread(\"fanfare.wav\").start_with?(\"RIFF\")",
+                "say": "<code>fanfare.wav</code> est là, mais ce n'est pas un fichier WAV : il ne commence pas par <code>RIFF</code>, donc aucun lecteur ne le comprend. La méthode <code>wav</code> place l'en-tête devant les échantillons ; faites-les passer par elle avant d'écrire."
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 < 1.9",
+                "say": "Le fichier dure moins de 2 secondes. Les quatre notes à la suite prennent 1 seconde, et l'accord en ajoute une autre après elles. <code>+</code> met les deux bout à bout ; <code>mix</code> les superposerait."
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 > 2.1",
+                "say": "Le fichier dure plus de 2 secondes. Les durées des notes à la suite s'additionnent : quatre fois 0,25 seconde font 1 seconde. Pour l'accord, chaque son dure 1,0 seconde, et <code>mix</code> superpose les quatre : ensemble, ils ne prennent donc toujours que 1 seconde."
+              },
+              {
+                "if": "->(part) { [261.63, 329.63, 392.0, 523.25].any? { |f| w = 2 * Math::PI * f / 22_050; Math.hypot(part.each_with_index.sum { |x, n| x * Math.cos(w * n) }, part.each_with_index.sum { |x, n| x * Math.sin(w * n) }) * 2 / part.size <= 1000 } }.(File.binread(\"fanfare.wav\").byteslice(44..).unpack(\"s<*\")[28_665, 2205])",
+                "say": "La durée est bonne, mais dans la seconde moitié, C4, E4, G4 et C5 ne sonnent pas tous ensemble. Créez quatre sons de 1,0 seconde chacun et superposez-les avec <code>mix</code> ; le <code>*</code> devant l'array les transmet un par un."
+              }
+            ]
           }
         ]
       },
@@ -43781,7 +44199,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "downloads.include?(\"fanfare.wav\") && File.read(\"fanfare.wav\", mode: \"rb\").b.then { |bytes| head = bytes.unpack(\"a4Va4a4VvvVVvva4V\"); s = bytes.byteslice(44..).unpack(\"s<*\"); amp = ->(from, f) { part = s[(from * 22050).round, 2205] || []; re = im = 0.0; part.each_with_index { |x, n| w = 2 * Math::PI * f * n / 22050; re += x * Math.cos(w); im += x * Math.sin(w) }; Math.hypot(re, im) * 2 / [part.size, 1].max }; c4, e4, g4, c5 = 261.63, 329.63, 392.0, 523.25; arpeggio = [[0.07, c4, [e4, g4]], [0.32, e4, [c4, g4, c5]], [0.57, g4, [c4, e4, c5]], [0.82, c5, [c4, e4, g4]]]; head.values_at(0, 2, 6, 7, 10) == [\"RIFF\", \"WAVE\", 1, 22050, 16] && (1.9..2.1).cover?(s.size / 22050.0) && arpeggio.all? { |t, f, others| (a = amp.(t, f)) > 1000 && others.all? { |o| amp.(t, o) < a / 4 } } && [[1.3, c4], [1.3, e4], [1.3, g4], [1.3, c5]].all? { |t, f| amp.(t, f) > 1000 } }",
             "hint": "<code>notes(\"C4 E4 G4 C5\")</code> ti dà i quattro toni. Per l'accordo, <code>mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })</code>: unisci entrambi con <code>+</code> e <code>File.binwrite(\"fanfare.wav\", wav(…))</code>.",
-            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))"
+            "solution": "chord = mix(*%w[C4 E4 G4 C5].map { |name| envelope(tone(frequency(name), 1.0, :sine, 0.2)) })\nFile.binwrite(\"fanfare.wav\", wav(notes(\"C4 E4 G4 C5\") + chord))",
+            "feedback": [
+              {
+                "if": "!downloads.include?(\"fanfare.wav\")",
+                "say": "Questa esecuzione non ha scritto nessun file <code>fanfare.wav</code>. <code>show_audio</code> riproduce soltanto il suono; a scriverlo è <code>File.binwrite</code>, prima con il nome del file e poi con i byte che dà <code>wav</code>."
+              },
+              {
+                "if": "!File.binread(\"fanfare.wav\").start_with?(\"RIFF\")",
+                "say": "<code>fanfare.wav</code> c'è, ma non è un file WAV: non comincia con <code>RIFF</code>, quindi nessun player lo capisce. Il metodo <code>wav</code> mette l'intestazione davanti ai campioni; falli passare da lì prima di scrivere."
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 < 1.9",
+                "say": "Il file dura meno di 2 secondi. Le quattro note in fila durano 1 secondo, e l'accordo ne aggiunge un altro dopo. <code>+</code> le mette una dopo l'altro; <code>mix</code> li sovrapporrebbe."
+              },
+              {
+                "if": "(File.binread(\"fanfare.wav\").bytesize - 44) / 44_100.0 > 2.1",
+                "say": "Il file dura più di 2 secondi. Le durate delle note in fila si sommano: quattro da 0,25 secondi fanno 1 secondo. Per l'accordo ogni nota dura 1,0 secondi, e <code>mix</code> le sovrappone tutte e quattro, quindi insieme durano sempre 1 secondo."
+              },
+              {
+                "if": "->(part) { [261.63, 329.63, 392.0, 523.25].any? { |f| w = 2 * Math::PI * f / 22_050; Math.hypot(part.each_with_index.sum { |x, n| x * Math.cos(w * n) }, part.each_with_index.sum { |x, n| x * Math.sin(w * n) }) * 2 / part.size <= 1000 } }.(File.binread(\"fanfare.wav\").byteslice(44..).unpack(\"s<*\")[28_665, 2205])",
+                "say": "La durata è giusta, ma nella seconda metà C4, E4, G4 e C5 non suonano tutte insieme. Crea quattro suoni da 1,0 secondi ciascuno e sovrapponili con <code>mix</code>; l'<code>*</code> davanti all'array li passa uno per uno."
+              }
+            ]
           }
         ]
       }
@@ -43843,7 +44283,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(game, x = nil, y = nil, tick = nil) { tick = ->(t = game.ticks) { 100.times { break if game.ticks > t || game.over?; game.advance(0.05) } }; tick.(); x, y = (0...game.width).to_a.product((0...game.height).to_a).find { |a, b| game.cell(a, b) == :chunky }; x && game.width.times.all? { |k| tick.(); !game.over? && game.cell((x + k + 1) % game.width, y) == :chunky } && (game.press(:up); game.height.times.all? { |k| tick.(); !game.over? && game.cell(x, (y - k - 1) % game.height) == :chunky }) }.(games.last)",
             "hint": "Rechne den Kopf gleich mit <code>%</code> aus: <code>kopf = [(x + kurs[0]) % 16, (y + kurs[1]) % 12]</code>. <code>16 % 16</code> ist 0, und <code>-1 % 16</code> ist in Ruby 15 – genau das andere Ende. Dann braucht die Bedingung nur noch <code>fuchs.include?(kopf)</code>.",
-            "solution": "show_game(width: 16, height: 12) do |g|\n  fuchs = [[4, 6], [3, 6], [2, 6]]\n  kurs = [1, 0]\n  futter = [10, 6]\n  gefressen = 0\n  g.on_key(:left)  { kurs = [-1, 0] unless kurs == [1, 0] }\n  g.on_key(:right) { kurs = [1, 0]  unless kurs == [-1, 0] }\n  g.on_key(:up)    { kurs = [0, -1] unless kurs == [0, 1] }\n  g.on_key(:down)  { kurs = [0, 1]  unless kurs == [0, -1] }\n  g.cell(*futter, :bacon)\n  fuchs.each { |teil| g.cell(*teil, :body) }\n  g.every(0.15) do\n    x, y = fuchs.first\n    kopf = [(x + kurs[0]) % 16, (y + kurs[1]) % 12]\n    if fuchs.include?(kopf)\n      g.game_over(\"Autsch! #{gefressen} Speck.\")\n      next\n    end\n    fuchs.unshift(kopf)\n    if kopf == futter\n      gefressen += 1\n      futter = g.free_cells.sample\n    else\n      fuchs.pop\n    end\n    g.clear\n    g.cell(*futter, :bacon)\n    fuchs.each { |teil| g.cell(*teil, :body) }\n    g.cell(*kopf, :chunky)\n    g.status(\"Speck: #{gefressen}\")\n  end\nend"
+            "solution": "show_game(width: 16, height: 12) do |g|\n  fuchs = [[4, 6], [3, 6], [2, 6]]\n  kurs = [1, 0]\n  futter = [10, 6]\n  gefressen = 0\n  g.on_key(:left)  { kurs = [-1, 0] unless kurs == [1, 0] }\n  g.on_key(:right) { kurs = [1, 0]  unless kurs == [-1, 0] }\n  g.on_key(:up)    { kurs = [0, -1] unless kurs == [0, 1] }\n  g.on_key(:down)  { kurs = [0, 1]  unless kurs == [0, -1] }\n  g.cell(*futter, :bacon)\n  fuchs.each { |teil| g.cell(*teil, :body) }\n  g.every(0.15) do\n    x, y = fuchs.first\n    kopf = [(x + kurs[0]) % 16, (y + kurs[1]) % 12]\n    if fuchs.include?(kopf)\n      g.game_over(\"Autsch! #{gefressen} Speck.\")\n      next\n    end\n    fuchs.unshift(kopf)\n    if kopf == futter\n      gefressen += 1\n      futter = g.free_cells.sample\n    else\n      fuchs.pop\n    end\n    g.clear\n    g.cell(*futter, :bacon)\n    fuchs.each { |teil| g.cell(*teil, :body) }\n    g.cell(*kopf, :chunky)\n    g.status(\"Speck: #{gefressen}\")\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\b[xy]\\s*\\+\\s*kurs\\[[01]\\]\\s*%/)",
+                "say": "<code>%</code> wird vor <code>+</code> gerechnet, wie eine Multiplikation: In <code>x + kurs[0] % 16</code> bekommt nur <code>kurs[0]</code> den Rest, und <code>x</code> wächst über den Rand hinaus. Setz Klammern um die Summe, dahinter das <code>%</code>."
+              },
+              {
+                "if": "->(g) { 400.times { break if g.over? || g.ticks > 12; g.advance(0.05) }; g.over? }.(games.last.fresh)",
+                "say": "Läuft Chunky immer nach rechts, endet das Spiel noch. Zwei Stellen gehören zusammen: <code>kopf</code> wird mit <code>%</code> berechnet, damit er nie draussen liegt, und das <code>if</code> darunter fragt nur noch nach dem eigenen Schwanz."
+              },
+              {
+                "if": "->(g, gone = false) { 400.times { break if gone || g.over? || g.ticks > 12; g.advance(0.05); gone = g.ticks > 1 && (0...g.width).none? { |a| g.cell(a, 6) == :chunky } }; gone }.(games.last.fresh)",
+                "say": "Die Wand hält Chunky nicht mehr auf, aber am rechten Rand verlässt er das Feld, statt sofort links zu erscheinen. Die Spalten gehen von 0 bis 15; der Rest beim Teilen durch 16 macht aus der 16 eine 0. Berechne so das <code>x</code> von <code>kopf</code>."
+              },
+              {
+                "if": "->(g) { g.press(:up); 400.times { break if g.over? || g.ticks > 7; g.advance(0.05) }; g.over? || (0...g.height).none? { |b| g.cell(4, b) == :chunky } }.(games.last.fresh)",
+                "say": "Oben kommt Chunky noch nicht unten wieder herein. <code>y</code> braucht dieselbe Rechnung wie <code>x</code>, aber mit der Höhe des Feldes: Es hat 12 Zeilen, nicht 16."
+              }
+            ]
           }
         ]
       },
@@ -43903,7 +44361,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(game, x = nil, y = nil, tick = nil) { tick = ->(t = game.ticks) { 100.times { break if game.ticks > t || game.over?; game.advance(0.05) } }; tick.(); x, y = (0...game.width).to_a.product((0...game.height).to_a).find { |a, b| game.cell(a, b) == :chunky }; x && game.width.times.all? { |k| tick.(); !game.over? && game.cell((x + k + 1) % game.width, y) == :chunky } && (game.press(:up); game.height.times.all? { |k| tick.(); !game.over? && game.cell(x, (y - k - 1) % game.height) == :chunky }) }.(games.last)",
             "hint": "Compute the head with <code>%</code> straight away: <code>head = [(x + heading[0]) % 16, (y + heading[1]) % 12]</code>. <code>16 % 16</code> is 0, and in Ruby <code>-1 % 16</code> is 15 – just the other end. Then the condition only needs <code>fox.include?(head)</code>.",
-            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend"
+            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\b[xy]\\s*\\+\\s*heading\\[[01]\\]\\s*%/)",
+                "say": "<code>%</code> is computed before <code>+</code>, like a multiplication: in <code>x + heading[0] % 16</code> only <code>heading[0]</code> gets the remainder, and <code>x</code> grows on past the edge. Put parentheses around the sum, then the <code>%</code>."
+              },
+              {
+                "if": "->(g) { 400.times { break if g.over? || g.ticks > 12; g.advance(0.05) }; g.over? }.(games.last.fresh)",
+                "say": "When Chunky runs straight on to the right, the game still ends. Two places work together: <code>head</code> is computed with <code>%</code>, so that it never lies outside, and the <code>if</code> below it asks only about his own tail."
+              },
+              {
+                "if": "->(g, gone = false) { 400.times { break if gone || g.over? || g.ticks > 12; g.advance(0.05); gone = g.ticks > 1 && (0...g.width).none? { |a| g.cell(a, 6) == :chunky } }; gone }.(games.last.fresh)",
+                "say": "The wall no longer stops Chunky, but at the right edge he leaves the field instead of appearing on the left at once. The columns run from 0 to 15; the remainder of a division by 16 turns the 16 into a 0. Compute the <code>x</code> of <code>head</code> that way."
+              },
+              {
+                "if": "->(g) { g.press(:up); 400.times { break if g.over? || g.ticks > 7; g.advance(0.05) }; g.over? || (0...g.height).none? { |b| g.cell(4, b) == :chunky } }.(games.last.fresh)",
+                "say": "At the top Chunky does not come back in at the bottom yet. <code>y</code> needs the same calculation as <code>x</code>, but with the height of the field: it has 12 rows, not 16."
+              }
+            ]
           }
         ]
       },
@@ -43963,7 +44439,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(game, x = nil, y = nil, tick = nil) { tick = ->(t = game.ticks) { 100.times { break if game.ticks > t || game.over?; game.advance(0.05) } }; tick.(); x, y = (0...game.width).to_a.product((0...game.height).to_a).find { |a, b| game.cell(a, b) == :chunky }; x && game.width.times.all? { |k| tick.(); !game.over? && game.cell((x + k + 1) % game.width, y) == :chunky } && (game.press(:up); game.height.times.all? { |k| tick.(); !game.over? && game.cell(x, (y - k - 1) % game.height) == :chunky }) }.(games.last)",
             "hint": "頭を計算するときに、すぐ<code>%</code>を使おう：<code>head = [(x + heading[0]) % 16, (y + heading[1]) % 12]</code>。<code>16 % 16</code>は0で、Rubyでは<code>-1 % 16</code>は15。ちょうど反対の端だよ。そうすれば、条件は<code>fox.include?(head)</code>だけでいいんだ！",
-            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend"
+            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\b[xy]\\s*\\+\\s*heading\\[[01]\\]\\s*%/)",
+                "say": "<code>%</code>は、かけ算と同じで<code>+</code>より先に計算されるんだ。<code>x + heading[0] % 16</code>だと、余りになるのは<code>heading[0]</code>だけで、<code>x</code>は端をこえて増えていくよ。足し算をかっこで囲んで、そのうしろに<code>%</code>を付けよう。"
+              },
+              {
+                "if": "->(g) { 400.times { break if g.over? || g.ticks > 12; g.advance(0.05) }; g.over? }.(games.last.fresh)",
+                "say": "Chunkyがずっと右へ走ると、まだゲームが終わってしまうよ。関係する場所は2つ。<code>head</code>は<code>%</code>で計算して、外に出ないようにする。その下の<code>if</code>では、自分のしっぽのことだけを調べよう。"
+              },
+              {
+                "if": "->(g, gone = false) { 400.times { break if gone || g.over? || g.ticks > 12; g.advance(0.05); gone = g.ticks > 1 && (0...g.width).none? { |a| g.cell(a, 6) == :chunky } }; gone }.(games.last.fresh)",
+                "say": "壁では止まらなくなったけれど、右の端でフィールドの外に出てしまって、すぐ左に現れないよ。列は0から15まで。16で割った余りなら、16が0になるんだ。<code>head</code>の<code>x</code>をそうやって計算しよう。"
+              },
+              {
+                "if": "->(g) { g.press(:up); 400.times { break if g.over? || g.ticks > 7; g.advance(0.05) }; g.over? || (0...g.height).none? { |b| g.cell(4, b) == :chunky } }.(games.last.fresh)",
+                "say": "上から出たとき、まだ下から戻ってこないよ。<code>y</code>にも<code>x</code>と同じ計算がいるんだ。ただし使うのはフィールドの高さ。行は16ではなく12だよ。"
+              }
+            ]
           }
         ]
       },
@@ -44023,7 +44517,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(game, x = nil, y = nil, tick = nil) { tick = ->(t = game.ticks) { 100.times { break if game.ticks > t || game.over?; game.advance(0.05) } }; tick.(); x, y = (0...game.width).to_a.product((0...game.height).to_a).find { |a, b| game.cell(a, b) == :chunky }; x && game.width.times.all? { |k| tick.(); !game.over? && game.cell((x + k + 1) % game.width, y) == :chunky } && (game.press(:up); game.height.times.all? { |k| tick.(); !game.over? && game.cell(x, (y - k - 1) % game.height) == :chunky }) }.(games.last)",
             "hint": "Calculez directement la tête avec <code>%</code> : <code>head = [(x + heading[0]) % 16, (y + heading[1]) % 12]</code>. <code>16 % 16</code> vaut 0, et en Ruby <code>-1 % 16</code> vaut 15 – justement l'autre extrémité. La condition n'a alors plus besoin que de <code>fox.include?(head)</code>.",
-            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend"
+            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\b[xy]\\s*\\+\\s*heading\\[[01]\\]\\s*%/)",
+                "say": "<code>%</code> est calculé avant <code>+</code>, comme une multiplication : dans <code>x + heading[0] % 16</code>, seul <code>heading[0]</code> passe par le reste, et <code>x</code> continue de grandir au-delà du bord. Mettez la somme entre parenthèses, puis le <code>%</code>."
+              },
+              {
+                "if": "->(g) { 400.times { break if g.over? || g.ticks > 12; g.advance(0.05) }; g.over? }.(games.last.fresh)",
+                "say": "Quand Chunky court tout droit vers la droite, la partie se termine encore. Deux endroits vont ensemble : <code>head</code> se calcule avec <code>%</code>, pour ne jamais se trouver dehors, et le <code>if</code> en dessous ne s'intéresse plus qu'à sa propre queue."
+              },
+              {
+                "if": "->(g, gone = false) { 400.times { break if gone || g.over? || g.ticks > 12; g.advance(0.05); gone = g.ticks > 1 && (0...g.width).none? { |a| g.cell(a, 6) == :chunky } }; gone }.(games.last.fresh)",
+                "say": "Le mur n'arrête plus Chunky, mais au bord droit il quitte le terrain au lieu d'apparaître aussitôt à gauche. Les colonnes vont de 0 à 15 ; le reste de la division par 16 transforme le 16 en 0. Calculez ainsi le <code>x</code> de <code>head</code>."
+              },
+              {
+                "if": "->(g) { g.press(:up); 400.times { break if g.over? || g.ticks > 7; g.advance(0.05) }; g.over? || (0...g.height).none? { |b| g.cell(4, b) == :chunky } }.(games.last.fresh)",
+                "say": "En haut, Chunky ne revient pas encore par le bas. <code>y</code> a besoin du même calcul que <code>x</code>, mais avec la hauteur du terrain : il a 12 lignes, pas 16."
+              }
+            ]
           }
         ]
       },
@@ -44083,7 +44595,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(game, x = nil, y = nil, tick = nil) { tick = ->(t = game.ticks) { 100.times { break if game.ticks > t || game.over?; game.advance(0.05) } }; tick.(); x, y = (0...game.width).to_a.product((0...game.height).to_a).find { |a, b| game.cell(a, b) == :chunky }; x && game.width.times.all? { |k| tick.(); !game.over? && game.cell((x + k + 1) % game.width, y) == :chunky } && (game.press(:up); game.height.times.all? { |k| tick.(); !game.over? && game.cell(x, (y - k - 1) % game.height) == :chunky }) }.(games.last)",
             "hint": "Calcola subito la testa con <code>%</code>: <code>head = [(x + heading[0]) % 16, (y + heading[1]) % 12]</code>. <code>16 % 16</code> è 0, e in Ruby <code>-1 % 16</code> è 15: proprio l'altro capo. Poi alla condizione basta <code>fox.include?(head)</code>.",
-            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend"
+            "solution": "show_game(width: 16, height: 12) do |g|\n  fox = [[4, 6], [3, 6], [2, 6]]\n  heading = [1, 0]\n  food = [10, 6]\n  eaten = 0\n  g.on_key(:left)  { heading = [-1, 0] unless heading == [1, 0] }\n  g.on_key(:right) { heading = [1, 0]  unless heading == [-1, 0] }\n  g.on_key(:up)    { heading = [0, -1] unless heading == [0, 1] }\n  g.on_key(:down)  { heading = [0, 1]  unless heading == [0, -1] }\n  g.cell(*food, :bacon)\n  fox.each { |part| g.cell(*part, :body) }\n  g.every(0.15) do\n    x, y = fox.first\n    head = [(x + heading[0]) % g.width, (y + heading[1]) % g.height]\n    if fox.include?(head)\n      g.game_over(\"Ouch! #{eaten} bacon.\")\n      next\n    end\n    fox.unshift(head)\n    if head == food\n      eaten += 1\n      food = g.free_cells.sample\n    else\n      fox.pop\n    end\n    g.clear\n    g.cell(*food, :bacon)\n    fox.each { |part| g.cell(*part, :body) }\n    g.cell(*head, :chunky)\n    g.status(\"Bacon: #{eaten}\")\n  end\nend",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\b[xy]\\s*\\+\\s*heading\\[[01]\\]\\s*%/)",
+                "say": "<code>%</code> viene calcolato prima di <code>+</code>, come una moltiplicazione: in <code>x + heading[0] % 16</code> il resto riguarda solo <code>heading[0]</code>, e <code>x</code> cresce oltre il bordo. Metti la somma tra parentesi, poi il <code>%</code>."
+              },
+              {
+                "if": "->(g) { 400.times { break if g.over? || g.ticks > 12; g.advance(0.05) }; g.over? }.(games.last.fresh)",
+                "say": "Se Chunky corre sempre dritto verso destra, il gioco finisce ancora. Due punti lavorano insieme: <code>head</code> si calcola con <code>%</code>, così non è mai fuori, e l'<code>if</code> lì sotto chiede solo della sua coda."
+              },
+              {
+                "if": "->(g, gone = false) { 400.times { break if gone || g.over? || g.ticks > 12; g.advance(0.05); gone = g.ticks > 1 && (0...g.width).none? { |a| g.cell(a, 6) == :chunky } }; gone }.(games.last.fresh)",
+                "say": "Il muro non ferma più Chunky, ma al bordo destro esce dal campo invece di comparire subito a sinistra. Le colonne vanno da 0 a 15; il resto della divisione per 16 trasforma il 16 in 0. Calcola così la <code>x</code> di <code>head</code>."
+              },
+              {
+                "if": "->(g) { g.press(:up); 400.times { break if g.over? || g.ticks > 7; g.advance(0.05) }; g.over? || (0...g.height).none? { |b| g.cell(4, b) == :chunky } }.(games.last.fresh)",
+                "say": "In alto Chunky non rientra ancora dal basso. A <code>y</code> serve lo stesso calcolo di <code>x</code>, ma con l'altezza del campo: ha 12 righe, non 16."
+              }
+            ]
           }
         ]
       }
@@ -44153,7 +44683,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(w, before = nil, mover = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); mover = w.objects.zip(before).find { |o, x0| o.x > x0 }&.first; !mover.nil? && (w.press(:right, frames: 200); mover.x + mover.width <= w.width && mover.x + mover.width > w.width - 8) && (w.press(:left, frames: 300); mover.x >= 0 && mover.x < 8) }.(games.last)",
             "hint": "Seine rechte Seite liegt bei <code>fuchs.x + fuchs.width</code>, also darf sein <code>x</code> von 0 bis <code>Window.width - fuchs.width</code> gehen. Nach dem Bewegen setzt du ihn zwischen diese Grenzen zurück: <code>fuchs.x = fuchs.x.clamp(0, Window.width - fuchs.width)</code> – im <code>on :key_held</code>-Block, unter den zwei Zeilen, die ihn bewegen.",
-            "solution": "require \"ruby2d\"\nset title: \"Chunky bleibt da\", width: 400, height: 300\nfuchs = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fuchs.x -= 5 if event.key?(:left)\n  fuchs.x += 5 if event.key?(:right)\n  fuchs.x = fuchs.x.clamp(0, Window.width - fuchs.width)\nend\nshow"
+            "solution": "require \"ruby2d\"\nset title: \"Chunky bleibt da\", width: 400, height: 300\nfuchs = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fuchs.x -= 5 if event.key?(:left)\n  fuchs.x += 5 if event.key?(:right)\n  fuchs.x = fuchs.x.clamp(0, Window.width - fuchs.width)\nend\nshow",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*\\w+\\.x\\.clamp\\b/) && ->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "<code>clamp</code> rechnet, aber niemand behält das Ergebnis: Es gibt eine neue Zahl zurück und lässt <code>fuchs.x</code>, wie es war. Speichere die Antwort: Davor gehört <code>fuchs.x =</code>."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "Rechts läuft Chunky noch aus dem Fenster hinaus. Die Grenze muss nach jedem Schritt gelten, also gehört sie in den <code>on :key_held</code>-Block, unter die zwei Zeilen, die ihn bewegen. Unter dem Block liefe sie nur ein einziges Mal, bevor er sich bewegt."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width + 8 }.(games.last.fresh)",
+                "say": "Rechts bleibt Chunky zu spät stehen und ragt über den Rand hinaus. Sein <code>x</code> ist seine linke Seite, und er ist <code>fuchs.width</code> breit: Das grösste erlaubte <code>x</code> ist <code>Window.width</code> minus seine eigene Breite."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width }.(games.last.fresh)",
+                "say": "Fast: Rechts ragt Chunky noch ein paar Pixel hinaus. Die Reihenfolge entscheidet: zuerst die zwei Zeilen, die ihn bewegen, dann die Grenze. Umgekehrt kommt der letzte Schritt erst nach der Grenze."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); w.press(:left, frames: 300); m.x < 0 }.(games.last.fresh)",
+                "say": "Der rechte Rand hält. Links läuft Chunky noch hinaus, denn sein <code>x</code> wird negativ. <code>clamp</code> nimmt beide Grenzen auf einmal, und die untere ist 0."
+              }
+            ]
           }
         ]
       },
@@ -44221,7 +44773,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(w, before = nil, mover = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); mover = w.objects.zip(before).find { |o, x0| o.x > x0 }&.first; !mover.nil? && (w.press(:right, frames: 200); mover.x + mover.width <= w.width && mover.x + mover.width > w.width - 8) && (w.press(:left, frames: 300); mover.x >= 0 && mover.x < 8) }.(games.last)",
             "hint": "His right side is at <code>fox.x + fox.width</code>, so his <code>x</code> may go from 0 up to <code>Window.width - fox.width</code>. After moving, put him back between those limits: <code>fox.x = fox.x.clamp(0, Window.width - fox.width)</code> – in the <code>on :key_held</code> block, below the two lines that move him.",
-            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow"
+            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*\\w+\\.x\\.clamp\\b/) && ->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "<code>clamp</code> computes the right number, but nobody keeps it: it gives back a new number and leaves <code>fox.x</code> as it was. Store the answer: <code>fox.x =</code> belongs in front of it."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "On the right Chunky still walks out of the window. The limit has to be applied after every step, so it belongs inside the <code>on :key_held</code> block, below the two lines that move him. Written below the block, it would run only once, before he moves."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width + 8 }.(games.last.fresh)",
+                "say": "On the right Chunky stops too late and stands outside the edge. His <code>x</code> is his left side, and he is <code>fox.width</code> wide: the largest allowed <code>x</code> is <code>Window.width</code> minus his own width."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width }.(games.last.fresh)",
+                "say": "Almost: on the right Chunky still sticks out by a few pixels. The order decides: first the two lines that move him, then the limit. The other way round, the last step comes after the limit."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); w.press(:left, frames: 300); m.x < 0 }.(games.last.fresh)",
+                "say": "The right edge holds. On the left Chunky still walks out, because his <code>x</code> becomes negative. <code>clamp</code> takes both limits at once, and the lower one is 0."
+              }
+            ]
           }
         ]
       },
@@ -44289,7 +44863,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(w, before = nil, mover = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); mover = w.objects.zip(before).find { |o, x0| o.x > x0 }&.first; !mover.nil? && (w.press(:right, frames: 200); mover.x + mover.width <= w.width && mover.x + mover.width > w.width - 8) && (w.press(:left, frames: 300); mover.x >= 0 && mover.x < 8) }.(games.last)",
             "hint": "右側は<code>fox.x + fox.width</code>だから、<code>x</code>は0から<code>Window.width - fox.width</code>までならいいんだ。動かしたあとで、その範囲に戻そう：<code>fox.x = fox.x.clamp(0, Window.width - fox.width)</code>。<code>on :key_held</code>のブロックの中、動かす2行の下に書けばいいよ！",
-            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow"
+            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*\\w+\\.x\\.clamp\\b/) && ->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "<code>clamp</code>は計算しているけれど、答えを使う人がいないよ。新しい数を返すだけで、<code>fox.x</code>はそのままなんだ。前に<code>fox.x =</code>を付けて、答えをしまおう。"
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "右側では、まだウィンドウの外に出ていってしまうよ。1歩動くたびに範囲に戻したいから、書く場所は<code>on :key_held</code>のブロックの中、動かす2行の下だよ。ブロックの下に書くと、動く前に1回実行されるだけなんだ。"
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width + 8 }.(games.last.fresh)",
+                "say": "右で止まるのが遅くて、端からはみ出しているよ。<code>x</code>はChunkyの左側の位置で、幅は<code>fox.width</code>なんだ。だから、いちばん大きい<code>x</code>は、<code>Window.width</code>から自分の幅を引いた数だよ。"
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width }.(games.last.fresh)",
+                "say": "もう少し！右側で、まだ何ピクセルかはみ出しているよ。大事なのは順番なんだ。先に動かす2行、そのあとで範囲に戻す行だよ。逆だと、最後の1歩が範囲に戻したあとになってしまうんだ。"
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); w.press(:left, frames: 300); m.x < 0 }.(games.last.fresh)",
+                "say": "右の端ではちゃんと止まるよ。左では、<code>x</code>がマイナスになって、まだ外に出てしまうんだ。<code>clamp</code>には2つの限界をいっぺんに渡せるよ。小さいほうは0だね。"
+              }
+            ]
           }
         ]
       },
@@ -44357,7 +44953,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(w, before = nil, mover = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); mover = w.objects.zip(before).find { |o, x0| o.x > x0 }&.first; !mover.nil? && (w.press(:right, frames: 200); mover.x + mover.width <= w.width && mover.x + mover.width > w.width - 8) && (w.press(:left, frames: 300); mover.x >= 0 && mover.x < 8) }.(games.last)",
             "hint": "Son côté droit se trouve à <code>fox.x + fox.width</code>, donc son <code>x</code> peut aller de 0 jusqu'à <code>Window.width - fox.width</code>. Après le déplacement, ramenez-le entre ces limites : <code>fox.x = fox.x.clamp(0, Window.width - fox.width)</code> – dans le bloc <code>on :key_held</code>, sous les deux lignes qui le déplacent.",
-            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow"
+            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*\\w+\\.x\\.clamp\\b/) && ->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "<code>clamp</code> calcule, mais personne ne garde le résultat : il renvoie un nouveau nombre et laisse <code>fox.x</code> comme il était. Enregistrez la réponse : <code>fox.x =</code> se place devant."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "À droite, Chunky sort encore de la fenêtre. La limite doit s'appliquer après chaque pas ; elle se place donc dans le bloc <code>on :key_held</code>, sous les deux lignes qui le déplacent. Écrite sous le bloc, elle ne s'exécuterait qu'une fois, avant qu'il ne bouge."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width + 8 }.(games.last.fresh)",
+                "say": "À droite, Chunky s'arrête trop tard et dépasse du bord. Son <code>x</code> est son côté gauche, et il a <code>fox.width</code> de large : le plus grand <code>x</code> permis est <code>Window.width</code> moins sa propre largeur."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width }.(games.last.fresh)",
+                "say": "Presque : à droite, Chunky dépasse encore de quelques pixels. C'est l'ordre qui compte : d'abord les deux lignes qui le déplacent, puis la limite. Dans l'autre sens, le dernier pas vient après la limite."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); w.press(:left, frames: 300); m.x < 0 }.(games.last.fresh)",
+                "say": "Le bord droit tient bon. À gauche, Chunky sort encore, car son <code>x</code> devient négatif. <code>clamp</code> prend les deux limites à la fois, et la plus basse est 0."
+              }
+            ]
           }
         ]
       },
@@ -44425,7 +45043,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "games.last && ->(w, before = nil, mover = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); mover = w.objects.zip(before).find { |o, x0| o.x > x0 }&.first; !mover.nil? && (w.press(:right, frames: 200); mover.x + mover.width <= w.width && mover.x + mover.width > w.width - 8) && (w.press(:left, frames: 300); mover.x >= 0 && mover.x < 8) }.(games.last)",
             "hint": "Il suo lato destro è a <code>fox.x + fox.width</code>, quindi la sua <code>x</code> può andare da 0 fino a <code>Window.width - fox.width</code>. Dopo lo spostamento, riportalo tra questi limiti: <code>fox.x = fox.x.clamp(0, Window.width - fox.width)</code>, nel blocco <code>on :key_held</code>, sotto le due righe che lo spostano.",
-            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow"
+            "solution": "require \"ruby2d\"\nset title: \"Chunky stays\", width: 400, height: 300\nfox = Rectangle.new(x: 170, y: 240, width: 60, height: 40, color: \"orange\")\non :key_held do |event|\n  fox.x -= 5 if event.key?(:left)\n  fox.x += 5 if event.key?(:right)\n  fox.x = fox.x.clamp(0, Window.width - fox.width)\nend\nshow",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*\\w+\\.x\\.clamp\\b/) && ->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "<code>clamp</code> calcola, ma nessuno tiene il risultato: restituisce un nuovo numero e lascia <code>fox.x</code> com'era. Salva la risposta: davanti ci va <code>fox.x =</code>."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x > w.width }.(games.last.fresh)",
+                "say": "A destra Chunky esce ancora dalla finestra. Il limite deve valere dopo ogni passo, quindi va dentro il blocco <code>on :key_held</code>, sotto le due righe che lo spostano. Scritto sotto il blocco, verrebbe eseguito una volta sola, prima che si muova."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width + 8 }.(games.last.fresh)",
+                "say": "A destra Chunky si ferma troppo tardi e sporge oltre il bordo. La sua <code>x</code> è il suo lato sinistro, ed è largo <code>fox.width</code>: la <code>x</code> più grande permessa è <code>Window.width</code> meno la sua larghezza."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); m.x + m.width > w.width }.(games.last.fresh)",
+                "say": "Ci sei quasi: a destra Chunky sporge ancora di qualche pixel. Conta l'ordine: prima le due righe che lo spostano, poi il limite. Al contrario, l'ultimo passo arriva dopo il limite."
+              },
+              {
+                "if": "->(w, before = nil, m = nil) { w.tick; before = w.objects.map(&:x); w.press(:right, frames: 2); m = w.objects.zip(before).find { |o, x0| o.x > x0 }.first; w.press(:right, frames: 200); w.press(:left, frames: 300); m.x < 0 }.(games.last.fresh)",
+                "say": "Il bordo destro tiene. A sinistra Chunky esce ancora, perché la sua <code>x</code> diventa negativa. <code>clamp</code> prende tutti e due i limiti insieme, e quello inferiore è 0."
+              }
+            ]
           }
         ]
       }
@@ -44479,7 +45119,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "welches_ruby(\"ruby\") == \"CRuby\" && welches_ruby(\"jruby\") == \"JRuby\" && welches_ruby(\"truffleruby\") == \"TruffleRuby\" && welches_ruby(\"mruby\") == \"mruby\" && welches_ruby(\"opal\") == \"opal\"",
             "hint": "<code>case engine</code> mit einem <code>when</code> pro Name und <code>else engine</code> am Schluss – oder ein Hash: <code>{ \"ruby\" => \"CRuby\", … }.fetch(engine, engine)</code>.",
-            "solution": "def welches_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwelches_ruby(RUBY_ENGINE)"
+            "solution": "def welches_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwelches_ruby(RUBY_ENGINE)",
+            "feedback": [
+              {
+                "if": "welches_ruby(\"ruby\").nil?",
+                "say": "<code>welches_ruby(\"ruby\")</code> gibt <code>nil</code> zurück, also nichts. <code>puts</code> zeigt einen Namen nur an; damit er zurückkommt, steht er allein am Ende seines Zweigs, und das <code>case</code> ist das Letzte in der Methode."
+              },
+              {
+                "if": "welches_ruby(\"jruby\") == \"CRuby\"",
+                "say": "Die Methode antwortet auch bei <code>\"jruby\"</code> mit <code>\"CRuby\"</code>. Jeder Vergleich muss den Parameter <code>engine</code> ansehen: <code>RUBY_ENGINE</code> ist immer das Ruby dieser Seite, und in <code>engine == \"ruby\" || \"jruby\"</code> gilt der zweite String schon für sich allein als wahr."
+              },
+              {
+                "if": "{ \"ruby\" => \"CRuby\", \"jruby\" => \"JRuby\", \"truffleruby\" => \"TruffleRuby\", \"mruby\" => \"mruby\" }.any? { |key, name| welches_ruby(key) != name && name.casecmp?(welches_ruby(key).to_s) }",
+                "say": "Die Buchstaben stimmen, die Gross- und Kleinschreibung noch nicht. Die Namen schreiben sich <code>\"CRuby\"</code>, <code>\"JRuby\"</code>, <code>\"TruffleRuby\"</code> und <code>\"mruby\"</code>. <code>capitalize</code> kann das nicht wissen: Es macht nur den ersten Buchstaben gross. Schreib darum jeden Namen in seinem Zweig aus."
+              },
+              {
+                "if": "welches_ruby(\"opal\") != \"opal\"",
+                "say": "Ein Name, den die Methode nicht kennt, soll unverändert zurückkommen, aber <code>welches_ruby(\"opal\")</code> ist nicht <code>\"opal\"</code>. Dafür ist <code>else</code> da: Sein Wert ist <code>engine</code> selbst. Ohne <code>else</code> ergibt <code>case</code> dort <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -44531,7 +45189,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "which_ruby(\"ruby\") == \"CRuby\" && which_ruby(\"jruby\") == \"JRuby\" && which_ruby(\"truffleruby\") == \"TruffleRuby\" && which_ruby(\"mruby\") == \"mruby\" && which_ruby(\"opal\") == \"opal\"",
             "hint": "<code>case engine</code> with a <code>when</code> for each name and <code>else engine</code> at the end – or a hash: <code>{ \"ruby\" => \"CRuby\", … }.fetch(engine, engine)</code>.",
-            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)"
+            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)",
+            "feedback": [
+              {
+                "if": "which_ruby(\"ruby\").nil?",
+                "say": "<code>which_ruby(\"ruby\")</code> gives back <code>nil</code>, that is, nothing. <code>puts</code> only shows a name; to return it, the name stands alone at the end of its branch, and the <code>case</code> is the last thing in the method."
+              },
+              {
+                "if": "which_ruby(\"jruby\") == \"CRuby\"",
+                "say": "The method answers <code>\"CRuby\"</code> for <code>\"jruby\"</code> too. Every comparison has to look at the parameter <code>engine</code>: <code>RUBY_ENGINE</code> is always the Ruby on this page, and in <code>engine == \"ruby\" || \"jruby\"</code> the second string counts as true by itself."
+              },
+              {
+                "if": "{ \"ruby\" => \"CRuby\", \"jruby\" => \"JRuby\", \"truffleruby\" => \"TruffleRuby\", \"mruby\" => \"mruby\" }.any? { |key, name| which_ruby(key) != name && name.casecmp?(which_ruby(key).to_s) }",
+                "say": "The letters are right, the capitals are not yet. The names are written <code>\"CRuby\"</code>, <code>\"JRuby\"</code>, <code>\"TruffleRuby\"</code> and <code>\"mruby\"</code>. <code>capitalize</code> cannot know that: it makes only the first letter large, so write each name out in its branch."
+              },
+              {
+                "if": "which_ruby(\"opal\") != \"opal\"",
+                "say": "A name the method does not know should come back as it is, but <code>which_ruby(\"opal\")</code> is not <code>\"opal\"</code>. That is the job of <code>else</code>: its value is <code>engine</code> itself. Without an <code>else</code>, <code>case</code> gives <code>nil</code> there."
+              }
+            ]
           }
         ]
       },
@@ -44583,7 +45259,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "which_ruby(\"ruby\") == \"CRuby\" && which_ruby(\"jruby\") == \"JRuby\" && which_ruby(\"truffleruby\") == \"TruffleRuby\" && which_ruby(\"mruby\") == \"mruby\" && which_ruby(\"opal\") == \"opal\"",
             "hint": "名前ごとに <code>when</code> を書いた <code>case engine</code> に、最後は <code>else engine</code>。ハッシュでもいけるよ：<code>{ \"ruby\" => \"CRuby\", … }.fetch(engine, engine)</code>。",
-            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)"
+            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)",
+            "feedback": [
+              {
+                "if": "which_ruby(\"ruby\").nil?",
+                "say": "<code>which_ruby(\"ruby\")</code>が<code>nil</code>、つまり「何もない」を返しているよ。<code>puts</code>は名前を表示するだけなんだ。返すには、それぞれの分岐の最後に名前だけを書いて、<code>case</code>をメソッドのいちばん最後に置こう。"
+              },
+              {
+                "if": "which_ruby(\"jruby\") == \"CRuby\"",
+                "say": "<code>\"jruby\"</code>を渡しても<code>\"CRuby\"</code>と答えているよ。くらべるときは、いつも引数の<code>engine</code>を見よう。<code>RUBY_ENGINE</code>はいつもこのページのRubyだし、<code>engine == \"ruby\" || \"jruby\"</code>では2つ目の文字列がそれだけで真になってしまうんだ。"
+              },
+              {
+                "if": "{ \"ruby\" => \"CRuby\", \"jruby\" => \"JRuby\", \"truffleruby\" => \"TruffleRuby\", \"mruby\" => \"mruby\" }.any? { |key, name| which_ruby(key) != name && name.casecmp?(which_ruby(key).to_s) }",
+                "say": "文字は合っているけれど、大文字と小文字がまだ違うよ。正しい名前は<code>\"CRuby\"</code>、<code>\"JRuby\"</code>、<code>\"TruffleRuby\"</code>、<code>\"mruby\"</code>。<code>capitalize</code>は最初の文字を大文字にするだけだから、分岐ごとに名前をそのまま書こう。"
+              },
+              {
+                "if": "which_ruby(\"opal\") != \"opal\"",
+                "say": "知らない名前はそのまま返したいけれど、<code>which_ruby(\"opal\")</code>が<code>\"opal\"</code>になっていないよ。ここは<code>else</code>の出番。値は<code>engine</code>そのものだよ。<code>else</code>がないと、<code>case</code>は<code>nil</code>になるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -44635,7 +45329,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "which_ruby(\"ruby\") == \"CRuby\" && which_ruby(\"jruby\") == \"JRuby\" && which_ruby(\"truffleruby\") == \"TruffleRuby\" && which_ruby(\"mruby\") == \"mruby\" && which_ruby(\"opal\") == \"opal\"",
             "hint": "<code>case engine</code> avec un <code>when</code> pour chaque nom et <code>else engine</code> à la fin – ou un hash : <code>{ \"ruby\" => \"CRuby\", … }.fetch(engine, engine)</code>.",
-            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)"
+            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)",
+            "feedback": [
+              {
+                "if": "which_ruby(\"ruby\").nil?",
+                "say": "<code>which_ruby(\"ruby\")</code> renvoie <code>nil</code>, c'est-à-dire rien. <code>puts</code> ne fait qu'afficher un nom ; pour le renvoyer, il faut le nom seul à la fin de sa branche, et le <code>case</code> en dernier dans la méthode."
+              },
+              {
+                "if": "which_ruby(\"jruby\") == \"CRuby\"",
+                "say": "La méthode répond <code>\"CRuby\"</code> pour <code>\"jruby\"</code> aussi. Chaque comparaison doit regarder le paramètre <code>engine</code> : <code>RUBY_ENGINE</code> est toujours le Ruby de cette page, et dans <code>engine == \"ruby\" || \"jruby\"</code>, la seconde chaîne compte déjà à elle seule comme vraie."
+              },
+              {
+                "if": "{ \"ruby\" => \"CRuby\", \"jruby\" => \"JRuby\", \"truffleruby\" => \"TruffleRuby\", \"mruby\" => \"mruby\" }.any? { |key, name| which_ruby(key) != name && name.casecmp?(which_ruby(key).to_s) }",
+                "say": "Les lettres sont bonnes, les majuscules pas encore. Les noms s'écrivent <code>\"CRuby\"</code>, <code>\"JRuby\"</code>, <code>\"TruffleRuby\"</code> et <code>\"mruby\"</code>. <code>capitalize</code> ne peut pas le savoir : il ne met en majuscule que la première lettre. Écrivez donc chaque nom en entier dans sa branche."
+              },
+              {
+                "if": "which_ruby(\"opal\") != \"opal\"",
+                "say": "Un nom que la méthode ne connaît pas doit revenir tel quel, mais <code>which_ruby(\"opal\")</code> n'est pas <code>\"opal\"</code>. C'est le rôle de <code>else</code> : sa valeur est <code>engine</code> lui-même. Sans <code>else</code>, <code>case</code> y donne <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -44687,7 +45399,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "which_ruby(\"ruby\") == \"CRuby\" && which_ruby(\"jruby\") == \"JRuby\" && which_ruby(\"truffleruby\") == \"TruffleRuby\" && which_ruby(\"mruby\") == \"mruby\" && which_ruby(\"opal\") == \"opal\"",
             "hint": "<code>case engine</code> con un <code>when</code> per ogni nome e <code>else engine</code> alla fine – oppure un hash: <code>{ \"ruby\" => \"CRuby\", … }.fetch(engine, engine)</code>.",
-            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)"
+            "solution": "def which_ruby(engine)\n  case engine\n  when \"ruby\" then \"CRuby\"\n  when \"jruby\" then \"JRuby\"\n  when \"truffleruby\" then \"TruffleRuby\"\n  else engine\n  end\nend\n\nwhich_ruby(RUBY_ENGINE)",
+            "feedback": [
+              {
+                "if": "which_ruby(\"ruby\").nil?",
+                "say": "<code>which_ruby(\"ruby\")</code> restituisce <code>nil</code>, cioè niente. <code>puts</code> mostra soltanto un nome; per restituirlo, il nome sta da solo alla fine del suo ramo, e il <code>case</code> è l'ultima cosa nel metodo."
+              },
+              {
+                "if": "which_ruby(\"jruby\") == \"CRuby\"",
+                "say": "Il metodo risponde <code>\"CRuby\"</code> anche per <code>\"jruby\"</code>. Ogni confronto deve guardare il parametro <code>engine</code>: <code>RUBY_ENGINE</code> è sempre il Ruby di questa pagina, e in <code>engine == \"ruby\" || \"jruby\"</code> la seconda stringa vale già vero da sola."
+              },
+              {
+                "if": "{ \"ruby\" => \"CRuby\", \"jruby\" => \"JRuby\", \"truffleruby\" => \"TruffleRuby\", \"mruby\" => \"mruby\" }.any? { |key, name| which_ruby(key) != name && name.casecmp?(which_ruby(key).to_s) }",
+                "say": "Le lettere sono giuste, le maiuscole non ancora. I nomi si scrivono <code>\"CRuby\"</code>, <code>\"JRuby\"</code>, <code>\"TruffleRuby\"</code> e <code>\"mruby\"</code>. <code>capitalize</code> non può saperlo: rende maiuscola solo la prima lettera. Scrivi quindi ogni nome per esteso nel suo ramo."
+              },
+              {
+                "if": "which_ruby(\"opal\") != \"opal\"",
+                "say": "Un nome che il metodo non conosce deve tornare così com'è, ma <code>which_ruby(\"opal\")</code> non è <code>\"opal\"</code>. È il compito di <code>else</code>: il suo valore è <code>engine</code> stesso. Senza <code>else</code>, lì <code>case</code> dà <code>nil</code>."
+              }
+            ]
           }
         ]
       }
@@ -45153,7 +45883,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result.is_a?(ChunkyFunicular::App) && result.component.to_s == \"Ampel\" && ->(app) { gesehen = [app.text[/Ampel: (\\S+)/, 1]]; 3.times { app.click(\"Weiter\"); gesehen << app.text[/Ampel: (\\S+)/, 1] }; gesehen == %w[rot grün gelb rot] }.(result.mount)",
             "hint": "Ein Hash kann sagen, was als Nächstes kommt: <code>NAECHSTE = { \"rot\" => \"grün\", \"grün\" => \"gelb\", \"gelb\" => \"rot\" }</code>, und die Methode ist <code>patch(licht: NAECHSTE[state[:licht]])</code>. Der Knopf: <code>button(onclick: :weiter) { \"Weiter\" }</code>.",
-            "solution": "class Ampel < Funicular::Component\n  FARBEN = { \"rot\" => \"#e53935\", \"gelb\" => \"#fdd835\", \"grün\" => \"#43a047\" }\n  NAECHSTE = { \"rot\" => \"grün\", \"grün\" => \"gelb\", \"gelb\" => \"rot\" }\n\n  def initialize_state\n    { licht: \"rot\" }\n  end\n\n  def weiter(event)\n    patch(licht: NAECHSTE[state[:licht]])\n  end\n\n  def lampe(farbe)\n    an = state[:licht] == farbe\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{an ? FARBEN[farbe] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lampe(\"rot\")\n        lampe(\"gelb\")\n        lampe(\"grün\")\n      end\n      p { \"Ampel: #{state[:licht]}\" }\n      button(onclick: :weiter) { \"Weiter\" }\n    end\n  end\nend\n\nFunicular.start(Ampel, container: \"app\")"
+            "solution": "class Ampel < Funicular::Component\n  FARBEN = { \"rot\" => \"#e53935\", \"gelb\" => \"#fdd835\", \"grün\" => \"#43a047\" }\n  NAECHSTE = { \"rot\" => \"grün\", \"grün\" => \"gelb\", \"gelb\" => \"rot\" }\n\n  def initialize_state\n    { licht: \"rot\" }\n  end\n\n  def weiter(event)\n    patch(licht: NAECHSTE[state[:licht]])\n  end\n\n  def lampe(farbe)\n    an = state[:licht] == farbe\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{an ? FARBEN[farbe] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lampe(\"rot\")\n        lampe(\"gelb\")\n        lampe(\"grün\")\n      end\n      p { \"Ampel: #{state[:licht]}\" }\n      button(onclick: :weiter) { \"Weiter\" }\n    end\n  end\nend\n\nFunicular.start(Ampel, container: \"app\")",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/onclick/)",
+                "say": "Der Knopf weiss noch nicht, was er bei einem Klick tun soll. Gib ihm <code>onclick: :weiter</code> in Klammern mit, vor dem Block mit der Beschriftung."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/state\\[:licht\\]\\s*=(?!=)/) || ->(app) { Array.new(1) { app.click(\"Weiter\"); app.text[/Ampel: (\\S+)/, 1] } }.(result.mount) == [\"rot\"]",
+                "say": "Der Klick kommt an, aber die Ampel bleibt rot. Nur <code>patch(licht: …)</code> speichert einen neuen Zustand und zeichnet die Komponente neu; die Farbe auszurechnen oder von Hand in <code>state</code> zu schreiben zeichnet nichts neu."
+              },
+              {
+                "if": "->(app) { Array.new(1) { app.click(\"Weiter\"); app.text[/Ampel: (\\S+)/, 1] } }.(result.mount) != [\"grün\"]",
+                "say": "Die Ampel schaltet, aber nach <code>\"rot\"</code> soll <code>\"grün\"</code> kommen. Die Lampen hängen in einer anderen Reihenfolge, als sie leuchten: rot, dann grün, dann gelb."
+              },
+              {
+                "if": "->(app) { Array.new(3) { app.click(\"Weiter\"); app.text[/Ampel: (\\S+)/, 1] } }.(result.mount) != [\"grün\", \"gelb\", \"rot\"]",
+                "say": "Von Rot nach Grün klappt es; bei den Klicks danach stimmt die Reihenfolge nicht mehr. Jede Farbe braucht ihre Nachfolgerin, auch die letzte: Grün → Gelb, Gelb → Rot. Ein Hash kann alle drei Paare halten."
+              }
+            ]
           },
           {
             "t": "h",
@@ -45217,7 +45965,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result.is_a?(ChunkyFunicular::App) && result.component.to_s == \"TrafficLight\" && ->(app) { seen = [app.text[/Light: (\\w+)/, 1]]; 3.times { app.click(\"Next\"); seen << app.text[/Light: (\\w+)/, 1] }; seen == %w[red green yellow red] }.(result.mount)",
             "hint": "A Hash can say what comes next: <code>NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }</code>, and the method is <code>patch(light: NEXT[state[:light]])</code>. The button: <code>button(onclick: :next_light) { \"Next\" }</code>.",
-            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")"
+            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/onclick/)",
+                "say": "The button does not know yet what to do on a click. Give it <code>onclick: :next_light</code> in parentheses, before its block with the label."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/state\\[:light\\]\\s*=(?!=)/) || ->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) == [\"red\"]",
+                "say": "The click arrives, but the light stays red. Only <code>patch(light: …)</code> stores a new state and draws the component again; working out the colour or writing into <code>state</code> by hand does not redraw anything."
+              },
+              {
+                "if": "->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\"]",
+                "say": "The light changes, but after <code>\"red\"</code> the task wants <code>\"green\"</code>. The lamps hang in another order than they light up: red, then green, then yellow."
+              },
+              {
+                "if": "->(app) { Array.new(3) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\", \"yellow\", \"red\"]",
+                "say": "From red to green it works; on the clicks after that the order breaks off. Every colour needs its follower, the last one too: green → yellow, yellow → red. A hash can hold all three pairs."
+              }
+            ]
           },
           {
             "t": "h",
@@ -45281,7 +46047,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result.is_a?(ChunkyFunicular::App) && result.component.to_s == \"TrafficLight\" && ->(app) { seen = [app.text[/Light: (\\w+)/, 1]]; 3.times { app.click(\"Next\"); seen << app.text[/Light: (\\w+)/, 1] }; seen == %w[red green yellow red] }.(result.mount)",
             "hint": "次の色はハッシュで決められるよ：<code>NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }</code>。メソッドの中身は<code>patch(light: NEXT[state[:light]])</code>。ボタンは<code>button(onclick: :next_light) { \"Next\" }</code>だよ。",
-            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")"
+            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/onclick/)",
+                "say": "ボタンは、クリックされたとき何をすればいいのか、まだ知らないよ。ラベルのブロックの前に、かっこを付けて<code>onclick: :next_light</code>を渡そう。"
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/state\\[:light\\]\\s*=(?!=)/) || ->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) == [\"red\"]",
+                "say": "クリックは届いているけれど、信号は赤のままだよ。新しい状態をしまって、コンポーネントを描きなおすのは<code>patch(light: …)</code>だけなんだ。色を計算するだけ、または<code>state</code>に直接書くだけでは、描きなおされないよ。"
+              },
+              {
+                "if": "->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\"]",
+                "say": "信号は切り替わるけれど、課題では<code>\"red\"</code>の次は<code>\"green\"</code>だよ。ランプの並び順と、光る順番は違うんだ。赤、青（green）、黄の順だね。"
+              },
+              {
+                "if": "->(app) { Array.new(3) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\", \"yellow\", \"red\"]",
+                "say": "赤から青（green）まではうまくいっているよ。そのあとのクリックで順番がくずれるんだ。どの色にも「次の色」が必要だよ。最後の色も忘れずに。青→黄、黄→赤だね。ハッシュなら3組をまとめておけるよ。"
+              }
+            ]
           },
           {
             "t": "h",
@@ -45345,7 +46129,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result.is_a?(ChunkyFunicular::App) && result.component.to_s == \"TrafficLight\" && ->(app) { seen = [app.text[/Light: (\\w+)/, 1]]; 3.times { app.click(\"Next\"); seen << app.text[/Light: (\\w+)/, 1] }; seen == %w[red green yellow red] }.(result.mount)",
             "hint": "Un Hash peut dire ce qui vient ensuite : <code>NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }</code>, et la méthode est <code>patch(light: NEXT[state[:light]])</code>. Le bouton : <code>button(onclick: :next_light) { \"Next\" }</code>.",
-            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")"
+            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/onclick/)",
+                "say": "Le bouton ne sait pas encore quoi faire lors d'un clic. Donnez-lui <code>onclick: :next_light</code> entre parenthèses, avant le bloc qui contient son texte."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/state\\[:light\\]\\s*=(?!=)/) || ->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) == [\"red\"]",
+                "say": "Le clic arrive, mais le feu reste rouge. Seul <code>patch(light: …)</code> enregistre un nouvel état et redessine le composant ; calculer la couleur ou écrire à la main dans <code>state</code> ne redessine rien."
+              },
+              {
+                "if": "->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\"]",
+                "say": "Le feu change, mais après <code>\"red\"</code>, l'exercice veut <code>\"green\"</code>. Les lampes ne s'allument pas dans l'ordre où elles sont placées : rouge, puis vert, puis jaune."
+              },
+              {
+                "if": "->(app) { Array.new(3) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\", \"yellow\", \"red\"]",
+                "say": "Du rouge au vert, cela marche ; aux clics suivants, l'ordre n'est plus respecté. Chaque couleur a besoin de celle qui la suit, la dernière aussi : vert → jaune, jaune → rouge. Un hash peut contenir les trois paires."
+              }
+            ]
           },
           {
             "t": "h",
@@ -45409,7 +46211,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "result.is_a?(ChunkyFunicular::App) && result.component.to_s == \"TrafficLight\" && ->(app) { seen = [app.text[/Light: (\\w+)/, 1]]; 3.times { app.click(\"Next\"); seen << app.text[/Light: (\\w+)/, 1] }; seen == %w[red green yellow red] }.(result.mount)",
             "hint": "Un Hash può dire che cosa viene dopo: <code>NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }</code>, e il metodo è <code>patch(light: NEXT[state[:light]])</code>. Il pulsante: <code>button(onclick: :next_light) { \"Next\" }</code>.",
-            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")"
+            "solution": "class TrafficLight < Funicular::Component\n  COLORS = { \"red\" => \"#e53935\", \"yellow\" => \"#fdd835\", \"green\" => \"#43a047\" }\n  NEXT = { \"red\" => \"green\", \"green\" => \"yellow\", \"yellow\" => \"red\" }\n\n  def initialize_state\n    { light: \"red\" }\n  end\n\n  def next_light(event)\n    patch(light: NEXT[state[:light]])\n  end\n\n  def lamp(color)\n    lit = state[:light] == color\n    div(style: \"width: 46px; height: 46px; margin: 6px; border-radius: 50%; \" \\\n               \"background: #{lit ? COLORS[color] : \"#444\"}\")\n  end\n\n  def render\n    div do\n      div(style: \"display: inline-block; padding: 4px; background: #222; border-radius: 12px\") do\n        lamp(\"red\")\n        lamp(\"yellow\")\n        lamp(\"green\")\n      end\n      p { \"Light: #{state[:light]}\" }\n      button(onclick: :next_light) { \"Next\" }\n    end\n  end\nend\n\nFunicular.start(TrafficLight, container: \"app\")",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#(?!\\{).*/, \"\").match?(/onclick/)",
+                "say": "Il pulsante non sa ancora che cosa fare quando ci si clicca. Dagli <code>onclick: :next_light</code> tra parentesi, prima del blocco con la scritta."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/state\\[:light\\]\\s*=(?!=)/) || ->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) == [\"red\"]",
+                "say": "Il clic arriva, ma il semaforo resta rosso. Solo <code>patch(light: …)</code> salva un nuovo stato e ridisegna il componente; calcolare il colore o scrivere a mano in <code>state</code> non ridisegna niente."
+              },
+              {
+                "if": "->(app) { Array.new(1) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\"]",
+                "say": "Il semaforo cambia, ma dopo <code>\"red\"</code> l'esercizio vuole <code>\"green\"</code>. Le luci non si accendono nell'ordine in cui sono messe: rosso, poi verde, poi giallo."
+              },
+              {
+                "if": "->(app) { Array.new(3) { app.click(\"Next\"); app.text[/Light: (\\S+)/, 1] } }.(result.mount) != [\"green\", \"yellow\", \"red\"]",
+                "say": "Dal rosso al verde funziona; con i clic successivi l'ordine si perde. Ogni colore ha bisogno di quello che lo segue, anche l'ultimo: verde → giallo, giallo → rosso. Un hash può contenere tutte e tre le coppie."
+              }
+            ]
           },
           {
             "t": "h",
@@ -45908,9 +46728,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Zwischen <code>schritte = 0</code> und <code>schritte</code> fehlt eine Schleife, die läuft, solange <code>n</code> nicht 1 ist. In jeder Runde wird <code>n</code> nach der Regel aus dem Kommentar neu berechnet und ein Schritt gezählt."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.include?(\"def collatz\")",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "Eine Schleife: <code>while n != 1</code> … <code>end</code>. Darin <code>n = n.even? ? n / 2 : 3 * n + 1</code> und <code>schritte += 1</code>.",
-            "solution": "def collatz(n)\n  schritte = 0\n  while n != 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    schritte += 1\n  end\n  schritte\nend\n\nputs collatz(27)"
+            "solution": "def collatz(n)\n  schritte = 0\n  while n != 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    schritte += 1\n  end\n  schritte\nend\n\nputs collatz(27)",
+            "feedback": [
+              {
+                "if": "result.ok? && result.output.strip.empty?",
+                "say": "Das Programm läuft, gibt aber nichts Sichtbares aus. Schau auf zwei Stellen: Vor den Aufruf gehört <code>puts</code>, und die Methode braucht den Zähler als letzte Zeile, unter der Schleife. Ein <code>while</code> allein gibt <code>nil</code> zurück."
+              },
+              {
+                "if": "result.output.split.last == \"112\"",
+                "say": "112 ist einer zu viel. Es zählen nur die Schritte, nicht die Zahl am Anfang: Der Zähler beginnt bei 0 und wächst um eins, jedes Mal wenn ein neues <code>n</code> berechnet wird."
+              },
+              {
+                "if": "result.output.split.last == \"1\"",
+                "say": "Das Programm gibt 1 aus. Das hat einen von zwei Gründen: Die Methode hört nach einer einzigen Runde auf, weil statt der Schleife ein <code>if</code> dasteht oder die letzte Zeile in der Schleife liegt – oder sie gibt <code>n</code> zurück, das am Ende immer 1 ist, und nicht den Zähler."
+              },
+              {
+                "if": "result.output.split.last == \"111\"",
+                "say": "111 stimmt für die 27. Die Prüfung lässt das Programm auch mit 6 laufen, das sind 8 Schritte, und die kommen nicht heraus. Die Methode <code>collatz(n)</code> muss selbst zählen, mit einer Schleife, die für jedes <code>n</code> funktioniert."
+              }
+            ]
           }
         ]
       },
@@ -45972,9 +46810,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Between <code>steps = 0</code> and <code>steps</code> a loop is missing that runs as long as <code>n</code> is not 1. Each round recomputes <code>n</code> by the rule in the comment and counts one step."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.include?(\"def collatz\")",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "A loop: <code>while n != 1</code> … <code>end</code>. Inside it <code>n = n.even? ? n / 2 : 3 * n + 1</code> and <code>steps += 1</code>.",
-            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)"
+            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
+            "feedback": [
+              {
+                "if": "result.ok? && result.output.strip.empty?",
+                "say": "The program runs, but prints nothing you can see. Look at two places: the call needs <code>puts</code> in front of it, and the method needs the counter as its last line, below the loop. A <code>while</code> alone gives back <code>nil</code>."
+              },
+              {
+                "if": "result.output.split.last == \"112\"",
+                "say": "112 is one too many. Only the steps count, not the number you start with: the counter begins at 0 and grows by one each time a new <code>n</code> is computed."
+              },
+              {
+                "if": "result.output.split.last == \"1\"",
+                "say": "The program prints 1. That comes from one of two things: the method stops after a single round, because of an <code>if</code> in place of the loop or a last line inside it – or it gives back <code>n</code>, which always ends at 1, and not the counter."
+              },
+              {
+                "if": "result.output.split.last == \"111\"",
+                "say": "111 is right for 27. The check also runs the program with 6, which takes 8 steps, and that does not come out. The method <code>collatz(n)</code> has to count for itself, with a loop that works for any <code>n</code>."
+              }
+            ]
           }
         ]
       },
@@ -46036,9 +46892,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>steps = 0</code>と<code>steps</code>の間に、<code>n</code>が1でない間まわるループが足りないよ。1周ごとにコメントのルールで<code>n</code>を計算しなおして、ステップを1つ数えるんだ。"
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.include?(\"def collatz\")",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "ループを使おう。<code>while n != 1</code> … <code>end</code>の中で、<code>n = n.even? ? n / 2 : 3 * n + 1</code>と<code>steps += 1</code>。",
-            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)"
+            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
+            "feedback": [
+              {
+                "if": "result.ok? && result.output.strip.empty?",
+                "say": "プログラムは動いたけれど、目に見えるものが何も出ていないよ。見る場所は2つ。呼び出しの前に<code>puts</code>があるか、そしてメソッドの最後の行、ループの下に、数えた変数があるか。<code>while</code>だけだと<code>nil</code>が返るんだ。"
+              },
+              {
+                "if": "result.output.split.last == \"112\"",
+                "say": "112だと1つ多いよ。数えるのはステップだけで、最初の数は入れないんだ。0から始めて、新しい<code>n</code>を計算するたびに1つ増やそう。"
+              },
+              {
+                "if": "result.output.split.last == \"1\"",
+                "say": "プログラムが1を出しているよ。理由は2つのどちらかだね。ループの代わりに<code>if</code>を使ったり、最後の行をループの中に書いたりして、1周で終わっている。または、カウンターではなく、最後に必ず1になる<code>n</code>を返しているんだ。"
+              },
+              {
+                "if": "result.output.split.last == \"111\"",
+                "say": "27の答えは111で合っているよ。でもチェックでは6でも動かすんだ。6なら8ステップになるはずが、そうならないよ。メソッド<code>collatz(n)</code>が、どんな<code>n</code>でも自分で数えられるように、ループを書こう。"
+              }
+            ]
           }
         ]
       },
@@ -46100,9 +46974,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entre <code>steps = 0</code> et <code>steps</code>, il manque une boucle qui tourne tant que <code>n</code> ne vaut pas 1. Chaque tour recalcule <code>n</code> selon la règle du commentaire et compte une étape."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.include?(\"def collatz\")",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "Une boucle : <code>while n != 1</code> … <code>end</code>. À l'intérieur, <code>n = n.even? ? n / 2 : 3 * n + 1</code> et <code>steps += 1</code>.",
-            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)"
+            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
+            "feedback": [
+              {
+                "if": "result.ok? && result.output.strip.empty?",
+                "say": "Le programme s'exécute, mais n'affiche rien de visible. Regardez deux endroits : l'appel a besoin de <code>puts</code> devant lui, et la méthode a besoin du compteur comme dernière ligne, sous la boucle. Un <code>while</code> seul renvoie <code>nil</code>."
+              },
+              {
+                "if": "result.output.split.last == \"112\"",
+                "say": "112, c'est un de trop. Seules les étapes comptent, pas le nombre de départ : le compteur commence à 0 et augmente de un chaque fois qu'un nouveau <code>n</code> est calculé."
+              },
+              {
+                "if": "result.output.split.last == \"1\"",
+                "say": "Le programme affiche 1. Il y a deux raisons possibles : la méthode s'arrête après un seul tour, à cause d'un <code>if</code> à la place de la boucle ou d'une dernière ligne placée dedans – ou bien elle renvoie <code>n</code>, qui finit toujours à 1, et non le compteur."
+              },
+              {
+                "if": "result.output.split.last == \"111\"",
+                "say": "111 est juste pour 27. La vérification lance aussi le programme avec 6, qui demande 8 étapes, et ce résultat ne sort pas. La méthode <code>collatz(n)</code> doit compter elle-même, avec une boucle qui marche pour n'importe quel <code>n</code>."
+              }
+            ]
           }
         ]
       },
@@ -46164,9 +47056,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tra <code>steps = 0</code> e <code>steps</code> manca un ciclo che giri finché <code>n</code> non è 1. Ogni giro ricalcola <code>n</code> secondo la regola del commento e conta un passo."
             ],
-            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.include?(\"def collatz\")",
+            "check": "result.is_a?(ChunkySpinel::Program) && result.ok? && result.output.split.last == \"111\" && code.gsub(/#(?!\\{).*/, \"\").include?(\"def collatz\") && ChunkySpinel.oracle(result.source.gsub(/\\b27\\b/, \"6\")).output.split.last == \"8\"",
             "hint": "Un ciclo: <code>while n != 1</code> … <code>end</code>. Al suo interno <code>n = n.even? ? n / 2 : 3 * n + 1</code> e <code>steps += 1</code>.",
-            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)"
+            "solution": "def collatz(n)\n  steps = 0\n  until n == 1\n    n = n.even? ? n / 2 : 3 * n + 1\n    steps += 1\n  end\n  steps\nend\n\nputs collatz(27)",
+            "feedback": [
+              {
+                "if": "result.ok? && result.output.strip.empty?",
+                "say": "Il programma gira, ma non stampa niente di visibile. Guarda due punti: davanti alla chiamata serve <code>puts</code>, e al metodo serve il contatore come ultima riga, sotto il ciclo. Un <code>while</code> da solo restituisce <code>nil</code>."
+              },
+              {
+                "if": "result.output.split.last == \"112\"",
+                "say": "112 è uno di troppo. Contano solo i passi, non il numero di partenza: il contatore parte da 0 e cresce di uno ogni volta che si calcola un nuovo <code>n</code>."
+              },
+              {
+                "if": "result.output.split.last == \"1\"",
+                "say": "Il programma stampa 1. I motivi possibili sono due: il metodo si ferma dopo un solo giro, per un <code>if</code> al posto del ciclo o per l'ultima riga messa dentro il ciclo – oppure restituisce <code>n</code>, che alla fine è sempre 1, e non il contatore."
+              },
+              {
+                "if": "result.output.split.last == \"111\"",
+                "say": "111 è giusto per il 27. Il controllo esegue il programma anche con il 6, che richiede 8 passi, e quel risultato non esce. Il metodo <code>collatz(n)</code> deve contare da sé, con un ciclo che funzioni per qualsiasi <code>n</code>."
+              }
+            ]
           }
         ]
       }
@@ -53331,7 +54241,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, antwort) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Du heisst\") &&\n    (antwort.include?(\"Du heisst\") || output.include?(\"Du heisst\"))\n}.(local_variables.include?(:helfer) ? helfer : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
             "hint": "<code>helfer = RubyLLM.chat.with_instructions(\"Antworte kurz.\")</code>, <code>helfer.ask \"Ich heisse Chunky.\"</code> und als letzte Zeile <code>helfer.ask(\"Wie heisse ich?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nhelfer = RubyLLM.chat.with_instructions(\"Antworte kurz.\")\nhelfer.ask \"Ich heisse Chunky.\"\nhelfer.ask(\"Wie heisse ich?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nhelfer = RubyLLM.chat.with_instructions(\"Antworte kurz.\")\nhelfer.ask \"Ich heisse Chunky.\"\nhelfer.ask(\"Wie heisse ich?\").content",
+            "feedback": [
+              {
+                "if": "((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"weiss deinen Namen noch nicht\")",
+                "say": "Chunky Mini findet keine frühere Nachricht mit deinem Namen. Ein Modell weiss nur, was im selben Chat steht: Ruf beide <code>ask</code> auf <code>helfer</code> auf, und stell dich mit <code>Ich heisse …</code> vor, bevor du fragst."
+              },
+              {
+                "if": "helfer.messages.first.role != :system",
+                "say": "Der Chat hat noch keine Anweisungen. Gib sie ihm beim Anlegen mit: <code>with_instructions</code> kommt direkt hinter <code>RubyLLM.chat</code>, mit einem Satz, dass er kurz antworten soll."
+              },
+              {
+                "if": "helfer.messages.last.content.to_s.include?(\"Freut mich\")",
+                "say": "Chunky Mini hat deinen Namen gerade erfahren, und da hört der Chat auf. Jetzt fehlt die Frage: ein zweites <code>ask</code> auf <code>helfer</code>, nach dem ersten, mit <code>Wie heisse ich?</code>"
+              },
+              {
+                "if": "!helfer.messages.last.content.to_s.downcase.include?(\"du heisst\")",
+                "say": "Die letzte Antwort nennt deinen Namen nicht. Chunky Mini ist ein sehr kleines Modell und versteht nur wenige Fragen; <code>Wie heisse ich?</code> gehört dazu."
+              },
+              {
+                "if": "helfer.messages.last.content.to_s.downcase.include?(\"du heisst\")",
+                "say": "Der Chat kennt deinen Namen, aber die Zelle zeigt am Ende etwas anderes. Mach die Frage mit <code>ask</code> zur letzten Zeile, dann ist ihre Antwort das Ergebnis der Zelle."
+              }
+            ]
           }
         ]
       },
@@ -53415,7 +54347,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
             "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>, <code>helper.ask \"My name is Chunky.\"</code> and as the last line <code>helper.ask(\"What's my name?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content",
+            "feedback": [
+              {
+                "if": "((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"don't know your name yet\")",
+                "say": "Chunky Mini finds no earlier message with your name. A model remembers only what stands in the same chat: call both <code>ask</code>s on <code>helper</code>, and introduce yourself with <code>My name is …</code> before you ask."
+              },
+              {
+                "if": "helper.messages.first.role != :system",
+                "say": "The chat has no instructions yet. Give it some when you make it: <code>with_instructions</code> goes right behind <code>RubyLLM.chat</code>, with a sentence saying that it should answer briefly."
+              },
+              {
+                "if": "helper.messages.last.content.to_s.include?(\"Nice to meet you\")",
+                "say": "Chunky Mini has just learned your name, and that is where the chat ends. Now the question is missing: a second <code>ask</code> on <code>helper</code>, after the first, with <code>What's my name?</code>"
+              },
+              {
+                "if": "!helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "The last reply does not tell you your name. Chunky Mini is a very small model and understands only a few questions; <code>What's my name?</code> is one of them."
+              },
+              {
+                "if": "helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "The chat knows your name, but the cell shows something else at the end. Make the question with <code>ask</code> the last line, then its reply is the result of the cell."
+              }
+            ]
           }
         ]
       },
@@ -53499,7 +54453,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
             "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>、<code>helper.ask \"My name is Chunky.\"</code>、そして最後の行に<code>helper.ask(\"What's my name?\").content</code>だよ。",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content",
+            "feedback": [
+              {
+                "if": "((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"don't know your name yet\")",
+                "say": "Chunky Miniが、名前の書かれた前のメッセージを見つけられないよ。モデルが覚えているのは、同じチャットの中のことだけなんだ。<code>ask</code>は2回とも<code>helper</code>に対して呼び出して、質問の前に<code>My name is …</code>と名乗っておこう。"
+              },
+              {
+                "if": "helper.messages.first.role != :system",
+                "say": "チャットに、まだ指示がないよ。作るときに渡そう。<code>with_instructions</code>を<code>RubyLLM.chat</code>のすぐうしろに付けて、短く答えてほしいという文を書くんだ。"
+              },
+              {
+                "if": "helper.messages.last.content.to_s.include?(\"Nice to meet you\")",
+                "say": "Chunky Miniは名前を聞いたところで、チャットがそこで終わっているよ。足りないのは質問だね。1回目のあとに、<code>helper</code>にもう1回<code>ask</code>して、<code>What's my name?</code>と聞こう。"
+              },
+              {
+                "if": "!helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "最後の返事に、名前が出てこないよ。Chunky Miniはとても小さなモデルで、わかる質問が少ないんだ。<code>What's my name?</code>なら通じるよ。"
+              },
+              {
+                "if": "helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "チャットは名前を答えているけれど、セルの最後には別のものが出ているよ。質問の<code>ask</code>を最後の行にすれば、その返事がセルの結果になるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -53583,7 +54559,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
             "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>, <code>helper.ask \"My name is Chunky.\"</code> et en dernière ligne <code>helper.ask(\"What's my name?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content",
+            "feedback": [
+              {
+                "if": "((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"don't know your name yet\")",
+                "say": "Chunky Mini ne trouve aucun message précédent avec votre nom. Un modèle ne connaît que ce qui se trouve dans le même chat : appelez les deux <code>ask</code> sur <code>helper</code>, et présentez-vous avec <code>My name is …</code> avant de poser la question."
+              },
+              {
+                "if": "helper.messages.first.role != :system",
+                "say": "Le chat n'a pas encore d'instructions. Donnez-les-lui à sa création : <code>with_instructions</code> vient juste après <code>RubyLLM.chat</code>, avec une phrase qui lui dit de répondre brièvement."
+              },
+              {
+                "if": "helper.messages.last.content.to_s.include?(\"Nice to meet you\")",
+                "say": "Chunky Mini vient d'apprendre votre nom, et le chat s'arrête là. Il manque maintenant la question : un second <code>ask</code> sur <code>helper</code>, après le premier, avec <code>What's my name?</code>"
+              },
+              {
+                "if": "!helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "La dernière réponse ne vous dit pas votre nom. Chunky Mini est un très petit modèle et ne comprend que quelques questions ; <code>What's my name?</code> en fait partie."
+              },
+              {
+                "if": "helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "Le chat connaît votre nom, mais la cellule montre autre chose à la fin. Faites de la question avec <code>ask</code> la dernière ligne : sa réponse sera alors le résultat de la cellule."
+              }
+            ]
           }
         ]
       },
@@ -53667,7 +54665,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(c, reply) {\n  c.is_a?(RubyLLM::Chat) && c.messages.first&.role == :system &&\n    c.messages.count { |m| m.role == :user } >= 2 &&\n    c.messages.last.content.to_s.include?(\"Your name is\") &&\n    (reply.include?(\"Your name is\") || output.include?(\"Your name is\"))\n}.(local_variables.include?(:helper) ? helper : nil, result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s)",
             "hint": "<code>helper = RubyLLM.chat.with_instructions(\"Answer briefly.\")</code>, <code>helper.ask \"My name is Chunky.\"</code> e come ultima riga <code>helper.ask(\"What's my name?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nhelper = RubyLLM.chat.with_instructions(\"Answer briefly.\")\nhelper.ask \"My name is Chunky.\"\nhelper.ask(\"What's my name?\").content",
+            "feedback": [
+              {
+                "if": "((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"don't know your name yet\")",
+                "say": "Chunky Mini non trova nessun messaggio precedente con il tuo nome. Un modello sa solo quello che sta nella stessa chat: chiama tutti e due gli <code>ask</code> su <code>helper</code>, e presentati con <code>My name is …</code> prima di chiedere."
+              },
+              {
+                "if": "helper.messages.first.role != :system",
+                "say": "La chat non ha ancora istruzioni. Dagliele quando la crei: <code>with_instructions</code> va subito dopo <code>RubyLLM.chat</code>, con una frase che dice di rispondere in breve."
+              },
+              {
+                "if": "helper.messages.last.content.to_s.include?(\"Nice to meet you\")",
+                "say": "Chunky Mini ha appena saputo il tuo nome, e la chat finisce lì. Ora manca la domanda: un secondo <code>ask</code> su <code>helper</code>, dopo il primo, con <code>What's my name?</code>"
+              },
+              {
+                "if": "!helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "L'ultima risposta non dice il tuo nome. Chunky Mini è un modello molto piccolo e capisce solo poche domande; <code>What's my name?</code> è una di queste."
+              },
+              {
+                "if": "helper.messages.last.content.to_s.downcase.include?(\"your name is\")",
+                "say": "La chat conosce il tuo nome, ma alla fine la cella mostra qualcos'altro. Fai della domanda con <code>ask</code> l'ultima riga: così la sua risposta è il risultato della cella."
+              }
+            ]
           }
         ]
       }
@@ -53745,7 +54765,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(antwort) {\n  defined?(Versand) && Versand < RubyLLM::Tool && Versand.new.execute(kilo: 2).to_s.include?(\"11\") &&\n    antwort.include?(\"versand\") && antwort.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
             "hint": "<code>def execute(kilo:) = 7 + 2 * kilo</code> in der Klasse, dann als letzte Zeile <code>RubyLLM.chat.with_tools(Versand).ask(\"Was kostet der Versand eines Pakets mit 3 kg?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nclass Versand < RubyLLM::Tool\n  description \"Berechnet die Versandkosten für ein Paket nach seinem Gewicht\"\n  parameter :kilo, type: :number, description: \"Gewicht des Pakets in Kilogramm\"\n\n  def execute(kilo:)\n    7 + 2 * kilo\n  end\nend\nRubyLLM.chat.with_tools(Versand).ask(\"Was kostet der Versand eines Pakets mit 3 kg?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nclass Versand < RubyLLM::Tool\n  description \"Berechnet die Versandkosten für ein Paket nach seinem Gewicht\"\n  parameter :kilo, type: :number, description: \"Gewicht des Pakets in Kilogramm\"\n\n  def execute(kilo:)\n    7 + 2 * kilo\n  end\nend\nRubyLLM.chat.with_tools(Versand).ask(\"Was kostet der Versand eines Pakets mit 3 kg?\").content",
+            "feedback": [
+              {
+                "if": "Versand.new.execute(kilo: 2).nil?",
+                "say": "<code>execute</code> gibt <code>nil</code> zurück, das Modell erfährt also nichts vom Werkzeug. <code>puts</code> würde den Preis nur auf der Seite anzeigen; das Modell bekommt den Wert der letzten Zeile der Methode. Dort soll die Rechnung allein stehen."
+              },
+              {
+                "if": "!Versand.new.execute(kilo: 2).to_s.include?(\"11\")",
+                "say": "Das Werkzeug berechnet einen anderen Preis. Ein Paket mit 2 kg kostet 11 Franken: einmal 7 Franken, plus 2 Franken für jedes der zwei Kilos. Nur die 2 wird mit <code>kilo</code> multipliziert, die 7 nicht."
+              },
+              {
+                "if": "Versand.new.execute(kilo: 2).to_s.include?(\"11\") && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_tools?\\b|^\\s*tools\\b/)",
+                "say": "Das Werkzeug rechnet richtig, aber noch kennt es kein Chat. Ein Modell kann nur Werkzeuge aufrufen, die es bekommt: <code>with_tools(Versand)</code> kommt hinter <code>RubyLLM.chat</code>, und danach die Frage mit <code>ask</code>."
+              },
+              {
+                "if": "Versand.new.execute(kilo: 2).to_s.include?(\"11\") && !((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"13\")",
+                "say": "Das Werkzeug rechnet richtig, aber die Zelle zeigt keine Antwort mit 13, dem Preis für 3 kg. Stell dem Chat die Frage aus der Aufgabe, <code>Was kostet der Versand eines Pakets mit 3 kg?</code>, und mach das zur letzten Zeile."
+              }
+            ]
           }
         ]
       },
@@ -53821,7 +54859,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
             "hint": "<code>def execute(kilos:) = 7 + 2 * kilos</code> in the class, then as the last line <code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content",
+            "feedback": [
+              {
+                "if": "Shipping.new.execute(kilos: 2).nil?",
+                "say": "<code>execute</code> gives back <code>nil</code>, so the model hears nothing from the tool. <code>puts</code> would only show the price on the page; what the model gets is the value of the method's last line. Let the calculation stand there alone."
+              },
+              {
+                "if": "!Shipping.new.execute(kilos: 2).to_s.include?(\"11\")",
+                "say": "The tool computes another price. A parcel of 2 kg costs 11 francs: 7 francs once, plus 2 francs for each of the two kilos. Only the 2 is multiplied by <code>kilos</code>, the 7 is not."
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_tools?\\b|^\\s*tools\\b/)",
+                "say": "The tool computes correctly, but no chat knows it yet. A model can call only the tools it is given: <code>with_tools(Shipping)</code> goes behind <code>RubyLLM.chat</code>, and after it comes the question with <code>ask</code>."
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"13\")",
+                "say": "The tool computes correctly, but the cell shows no reply with 13 in it, the price for 3 kg. Ask the chat the task's question, <code>What does shipping a 3 kg parcel cost?</code>, and make that the last line."
+              }
+            ]
           }
         ]
       },
@@ -53897,7 +54953,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
             "hint": "クラスの中に<code>def execute(kilos:) = 7 + 2 * kilos</code>、それから最後の行に<code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>だよ。",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content",
+            "feedback": [
+              {
+                "if": "Shipping.new.execute(kilos: 2).nil?",
+                "say": "<code>execute</code>が<code>nil</code>を返しているから、モデルはツールから何も受け取れないよ。<code>puts</code>は送料をページに出すだけなんだ。モデルに届くのは、メソッドの最後の行の値。そこに計算だけを書こう。"
+              },
+              {
+                "if": "!Shipping.new.execute(kilos: 2).to_s.include?(\"11\")",
+                "say": "ツールの計算が違う額になっているよ。2キロの小包は11フラン。7フランは1回だけで、そこに1キロごとの2フランを2キロ分足すんだ。<code>kilos</code>をかけるのは2だけ、7にはかけないよ。"
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_tools?\\b|^\\s*tools\\b/)",
+                "say": "ツールの計算は合っているけれど、それを知っているチャットがまだないよ。モデルが呼び出せるのは、渡されたツールだけなんだ。<code>RubyLLM.chat</code>のうしろに<code>with_tools(Shipping)</code>を付けて、そのあと<code>ask</code>で質問しよう。"
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"13\")",
+                "say": "ツールの計算は合っているけれど、セルの結果に、3キロの送料の13が入った返事が出ていないよ。課題の質問<code>What does shipping a 3 kg parcel cost?</code>をチャットに聞いて、それを最後の行にしよう。"
+              }
+            ]
           }
         ]
       },
@@ -53973,7 +55047,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
             "hint": "<code>def execute(kilos:) = 7 + 2 * kilos</code> dans la classe, puis en dernière ligne <code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content",
+            "feedback": [
+              {
+                "if": "Shipping.new.execute(kilos: 2).nil?",
+                "say": "<code>execute</code> renvoie <code>nil</code> : le modèle n'apprend donc rien de l'outil. <code>puts</code> ne ferait qu'afficher le prix sur la page ; le modèle reçoit la valeur de la dernière ligne de la méthode. Laissez-y le calcul seul."
+              },
+              {
+                "if": "!Shipping.new.execute(kilos: 2).to_s.include?(\"11\")",
+                "say": "L'outil calcule un autre prix. Un colis de 2 kg coûte 11 francs : 7 francs une seule fois, plus 2 francs pour chacun des deux kilos. Seul le 2 est multiplié par <code>kilos</code>, pas le 7."
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_tools?\\b|^\\s*tools\\b/)",
+                "say": "L'outil calcule juste, mais aucun chat ne le connaît encore. Un modèle ne peut appeler que les outils qu'on lui donne : <code>with_tools(Shipping)</code> vient après <code>RubyLLM.chat</code>, puis la question avec <code>ask</code>."
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"13\")",
+                "say": "L'outil calcule juste, mais la cellule ne montre aucune réponse avec 13, le prix pour 3 kg. Posez au chat la question de l'exercice, <code>What does shipping a 3 kg parcel cost?</code>, et faites-en la dernière ligne."
+              }
+            ]
           }
         ]
       },
@@ -54049,7 +55141,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(reply) {\n  defined?(Shipping) && Shipping < RubyLLM::Tool && Shipping.new.execute(kilos: 2).to_s.include?(\"11\") &&\n    reply.include?(\"shipping\") && reply.include?(\"13\")\n}.((result.is_a?(RubyLLM::Message) ? result.content.to_s : result.to_s) + output)",
             "hint": "<code>def execute(kilos:) = 7 + 2 * kilos</code> nella classe, poi come ultima riga <code>RubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass Shipping < RubyLLM::Tool\n  description \"Calculates the shipping cost of a parcel from its weight\"\n  parameter :kilos, type: :number, description: \"Weight of the parcel in kilograms\"\n\n  def execute(kilos:)\n    7 + 2 * kilos\n  end\nend\nRubyLLM.chat.with_tools(Shipping).ask(\"What does shipping a 3 kg parcel cost?\").content",
+            "feedback": [
+              {
+                "if": "Shipping.new.execute(kilos: 2).nil?",
+                "say": "<code>execute</code> restituisce <code>nil</code>, quindi il modello non viene a sapere niente dal tool. <code>puts</code> mostrerebbe il prezzo solo sulla pagina; al modello arriva il valore dell'ultima riga del metodo. Lascia lì il calcolo da solo."
+              },
+              {
+                "if": "!Shipping.new.execute(kilos: 2).to_s.include?(\"11\")",
+                "say": "Il tool calcola un altro prezzo. Un pacco da 2 kg costa 11 franchi: 7 franchi una volta sola, più 2 franchi per ognuno dei due chili. Solo il 2 si moltiplica per <code>kilos</code>, il 7 no."
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_tools?\\b|^\\s*tools\\b/)",
+                "say": "Il tool calcola giusto, ma nessuna chat lo conosce ancora. Un modello può chiamare solo i tool che riceve: <code>with_tools(Shipping)</code> va dopo <code>RubyLLM.chat</code>, e poi viene la domanda con <code>ask</code>."
+              },
+              {
+                "if": "Shipping.new.execute(kilos: 2).to_s.include?(\"11\") && !((result.is_a?(RubyLLM::Message) ? result.content : result).to_s + output).include?(\"13\")",
+                "say": "Il tool calcola giusto, ma la cella non mostra nessuna risposta con 13, il prezzo per 3 kg. Fai alla chat la domanda dell'esercizio, <code>What does shipping a 3 kg parcel cost?</code>, e mettila come ultima riga."
+              }
+            ]
           }
         ]
       }
@@ -54111,7 +55221,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(bestellung) {\n  defined?(Snackbestellung) && Snackbestellung < Schematist::Schema &&\n    Snackbestellung.new.to_json_schema.to_s.include?(\"beeren\") &&\n    bestellung.is_a?(Hash) && bestellung[\"snack\"] == \"eier\" && bestellung[\"anzahl\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
             "hint": "<code>class Snackbestellung < Schematist::Schema</code> mit <code>string :snack, enum: %w[speck beeren eier]</code> und <code>integer :anzahl</code>, dann <code>RubyLLM.chat.with_schema(Snackbestellung).ask(\"Chunky möchte bitte 3 Eier.\").parsed</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nclass Snackbestellung < Schematist::Schema\n  string :snack, enum: %w[speck beeren eier]\n  integer :anzahl\nend\nRubyLLM.chat.with_schema(Snackbestellung).ask(\"Chunky möchte bitte 3 Eier.\").parsed"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\nclass Snackbestellung < Schematist::Schema\n  string :snack, enum: %w[speck beeren eier]\n  integer :anzahl\nend\nRubyLLM.chat.with_schema(Snackbestellung).ask(\"Chunky möchte bitte 3 Eier.\").parsed",
+            "feedback": [
+              {
+                "if": "Snackbestellung < Schematist::Schema && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_schema\\b|^\\s*schema\\b/)",
+                "say": "Die Klasse <code>Snackbestellung</code> ist da, aber noch benutzt sie kein Chat. Gib sie mit <code>with_schema(Snackbestellung)</code> hinter <code>RubyLLM.chat</code> mit, stell dann die Frage und lies die Antwort mit <code>parsed</code>."
+              },
+              {
+                "if": "result.nil? && !output.strip.empty?",
+                "say": "Die Ausgabe ist da, aber der Wert der Zelle ist <code>nil</code>: Das gibt <code>puts</code> zurück. Lass <code>puts</code> weg und die gelesene Antwort als letzte Zeile stehen."
+              },
+              {
+                "if": "result.is_a?(String)",
+                "say": "Die Zelle ergibt einen String. Das Modell antwortet mit Text, hier als JSON, und <code>content</code> gibt dir diesen Text; <code>parsed</code> macht daraus einen Hash mit <code>\"snack\"</code> und <code>\"anzahl\"</code>."
+              },
+              {
+                "if": "!Snackbestellung.new.to_json_schema.to_s.include?(\"beeren\")",
+                "say": "Das Schema sagt noch nicht, welche drei Snacks es gibt. Ein Feld bekommt seine Liste der erlaubten Werte mit <code>enum:</code>, wie <code>kategorie</code> in <code>TicketSortierung</code>; hier braucht es alle drei, auch <code>\"beeren\"</code>."
+              },
+              {
+                "if": "!(result.is_a?(RubyLLM::Message) ? result.parsed : result)[\"anzahl\"].is_a?(Integer)",
+                "say": "In der Antwort ist <code>\"anzahl\"</code> keine ganze Zahl. Das entscheidet das Schema: Eine eigene Zeile mit <code>integer</code> und <code>:anzahl</code> verlangt eine, <code>string</code> würde Text verlangen."
+              }
+            ]
           }
         ]
       },
@@ -54171,7 +55303,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
             "hint": "<code>class SnackOrder < Schematist::Schema</code> with <code>string :snack, enum: %w[bacon berries eggs]</code> and <code>integer :count</code>, then <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed",
+            "feedback": [
+              {
+                "if": "SnackOrder < Schematist::Schema && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_schema\\b|^\\s*schema\\b/)",
+                "say": "The class <code>SnackOrder</code> is there, but no chat uses it yet. Hand it over with <code>with_schema(SnackOrder)</code> behind <code>RubyLLM.chat</code>, then ask the question and read the answer with <code>parsed</code>."
+              },
+              {
+                "if": "result.nil? && !output.strip.empty?",
+                "say": "The answer is printed, but the cell's value is <code>nil</code>: that is what <code>puts</code> gives back. Leave <code>puts</code> out and let the parsed answer stand as the last line."
+              },
+              {
+                "if": "result.is_a?(String)",
+                "say": "The cell yields a string. The model answers in text, here as JSON, and <code>content</code> gives you that text; <code>parsed</code> turns it into a hash with <code>\"snack\"</code> and <code>\"count\"</code>."
+              },
+              {
+                "if": "!SnackOrder.new.to_json_schema.to_s.include?(\"berries\")",
+                "say": "The schema does not say yet which three snacks there are. A field takes its list of allowed values with <code>enum:</code>, as <code>category</code> did in <code>TicketTriage</code>; here it needs all three, <code>\"berries\"</code> too."
+              },
+              {
+                "if": "!(result.is_a?(RubyLLM::Message) ? result.parsed : result)[\"count\"].is_a?(Integer)",
+                "say": "In the answer <code>\"count\"</code> is not a whole number. The schema decides that: a line of its own with <code>integer</code> and <code>:count</code> asks for one, while <code>string</code> would ask for text."
+              }
+            ]
           }
         ]
       },
@@ -54231,7 +55385,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
             "hint": "<code>class SnackOrder < Schematist::Schema</code>の中に<code>string :snack, enum: %w[bacon berries eggs]</code>と<code>integer :count</code>、それから<code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>だよ。",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed",
+            "feedback": [
+              {
+                "if": "SnackOrder < Schematist::Schema && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_schema\\b|^\\s*schema\\b/)",
+                "say": "<code>SnackOrder</code>クラスはできたけれど、使っているチャットがまだないよ。<code>RubyLLM.chat</code>のうしろに<code>with_schema(SnackOrder)</code>を付けて渡そう。それから質問して、答えを<code>parsed</code>で読み取るんだ。"
+              },
+              {
+                "if": "result.nil? && !output.strip.empty?",
+                "say": "出力はあるけれど、セルの値は<code>nil</code>だよ。<code>puts</code>はいつもそれを返すんだ。<code>puts</code>を外して、パースした答えをそのまま最後の行にしよう。"
+              },
+              {
+                "if": "result.is_a?(String)",
+                "say": "セルの結果が文字列になっているよ。モデルの答えはテキスト、ここではJSONで、<code>content</code>はそのテキストを返すんだ。<code>parsed</code>なら、<code>\"snack\"</code>と<code>\"count\"</code>の入ったハッシュになるよ。"
+              },
+              {
+                "if": "!SnackOrder.new.to_json_schema.to_s.include?(\"berries\")",
+                "say": "スキーマに、3つのおやつがまだ全部書かれていないよ。項目に入れていい値のリストは<code>enum:</code>で渡すんだ。<code>TicketTriage</code>の<code>category</code>と同じだね。ここでは<code>\"berries\"</code>も入れて、3つとも必要だよ。"
+              },
+              {
+                "if": "!(result.is_a?(RubyLLM::Message) ? result.parsed : result)[\"count\"].is_a?(Integer)",
+                "say": "答えの<code>\"count\"</code>が整数になっていないよ。それを決めるのはスキーマなんだ。<code>integer</code>と<code>:count</code>の行を1つ書けば整数、<code>string</code>だと文字列を頼むことになるよ。"
+              }
+            ]
           }
         ]
       },
@@ -54291,7 +55467,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
             "hint": "<code>class SnackOrder < Schematist::Schema</code> avec <code>string :snack, enum: %w[bacon berries eggs]</code> et <code>integer :count</code>, puis <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed",
+            "feedback": [
+              {
+                "if": "SnackOrder < Schematist::Schema && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_schema\\b|^\\s*schema\\b/)",
+                "say": "La classe <code>SnackOrder</code> est là, mais aucun chat ne l'utilise encore. Donnez-la avec <code>with_schema(SnackOrder)</code> après <code>RubyLLM.chat</code>, puis posez la question et lisez la réponse avec <code>parsed</code>."
+              },
+              {
+                "if": "result.nil? && !output.strip.empty?",
+                "say": "L'affichage est là, mais la valeur de la cellule est <code>nil</code> : c'est ce que renvoie <code>puts</code>. Retirez <code>puts</code> et laissez la réponse analysée en dernière ligne."
+              },
+              {
+                "if": "result.is_a?(String)",
+                "say": "La cellule renvoie une chaîne. Le modèle répond par du texte, ici du JSON, et <code>content</code> vous donne ce texte ; <code>parsed</code> en fait un hash avec <code>\"snack\"</code> et <code>\"count\"</code>."
+              },
+              {
+                "if": "!SnackOrder.new.to_json_schema.to_s.include?(\"berries\")",
+                "say": "Le schéma ne dit pas encore quels sont les trois snacks possibles. Un champ reçoit la liste de ses valeurs permises avec <code>enum:</code>, comme <code>category</code> dans <code>TicketTriage</code> ; ici il les faut toutes les trois, <code>\"berries\"</code> aussi."
+              },
+              {
+                "if": "!(result.is_a?(RubyLLM::Message) ? result.parsed : result)[\"count\"].is_a?(Integer)",
+                "say": "Dans la réponse, <code>\"count\"</code> n'est pas un entier. C'est le schéma qui en décide : une ligne à part avec <code>integer</code> et <code>:count</code> en demande un, alors que <code>string</code> demanderait du texte."
+              }
+            ]
           }
         ]
       },
@@ -54351,7 +55549,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(order) {\n  defined?(SnackOrder) && SnackOrder < Schematist::Schema &&\n    SnackOrder.new.to_json_schema.to_s.include?(\"berries\") &&\n    order.is_a?(Hash) && order[\"snack\"] == \"eggs\" && order[\"count\"] == 3\n}.(result.is_a?(RubyLLM::Message) ? result.parsed : result)",
             "hint": "<code>class SnackOrder < Schematist::Schema</code> con <code>string :snack, enum: %w[bacon berries eggs]</code> e <code>integer :count</code>, poi <code>RubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\nclass SnackOrder < Schematist::Schema\n  string :snack, enum: %w[bacon berries eggs]\n  integer :count\nend\nRubyLLM.chat.with_schema(SnackOrder).ask(\"Chunky would like 3 eggs, please.\").parsed",
+            "feedback": [
+              {
+                "if": "SnackOrder < Schematist::Schema && !code.gsub(/#(?!\\{).*/, \"\").match?(/with_schema\\b|^\\s*schema\\b/)",
+                "say": "La classe <code>SnackOrder</code> c'è, ma nessuna chat la usa ancora. Passala con <code>with_schema(SnackOrder)</code> dopo <code>RubyLLM.chat</code>, poi fai la domanda e leggi la risposta con <code>parsed</code>."
+              },
+              {
+                "if": "result.nil? && !output.strip.empty?",
+                "say": "L'output c'è, ma il valore della cella è <code>nil</code>: è quello che restituisce <code>puts</code>. Togli <code>puts</code> e lascia la risposta letta come ultima riga."
+              },
+              {
+                "if": "result.is_a?(String)",
+                "say": "La cella restituisce una stringa. Il modello risponde con del testo, qui in JSON, e <code>content</code> ti dà quel testo; <code>parsed</code> ne fa un hash con <code>\"snack\"</code> e <code>\"count\"</code>."
+              },
+              {
+                "if": "!SnackOrder.new.to_json_schema.to_s.include?(\"berries\")",
+                "say": "Lo schema non dice ancora quali sono i tre snack possibili. Un campo riceve la lista dei valori permessi con <code>enum:</code>, come <code>category</code> in <code>TicketTriage</code>; qui servono tutti e tre, anche <code>\"berries\"</code>."
+              },
+              {
+                "if": "!(result.is_a?(RubyLLM::Message) ? result.parsed : result)[\"count\"].is_a?(Integer)",
+                "say": "Nella risposta <code>\"count\"</code> non è un numero intero. Lo decide lo schema: una riga a parte con <code>integer</code> e <code>:count</code> ne chiede uno, mentre <code>string</code> chiederebbe del testo."
+              }
+            ]
           }
         ]
       }
@@ -54415,9 +55635,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Die zwei Zeilen der RAG-Zelle oben, in einer Methode: <code>naechster(frage, texte, vektoren)</code> findet die Notiz, und der Chat <code>with_instructions</code> antwortet. Gib sein <code>content</code> zurück. (Eine Methode sieht die Variablen der Zelle nicht – darum kommen <code>faq</code> und <code>faq_vektoren</code> als Argumente hinein.)"
             ],
-            "check": "respond_to?(:laden_antwort, true) &&\n  laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).to_s.include?(\"Montag bis Samstag\") &&\n  laden_antwort(\"Verfallen Geschenkgutscheine?\", faq, faq_vektoren).to_s.include?(\"verfallen nie\")",
+            "check": "respond_to?(:laden_antwort, true) &&\n  laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).to_s.include?(\"Montag bis Samstag\") &&\n  laden_antwort(\"Verfallen Geschenkgutscheine?\", faq, faq_vektoren).to_s.include?(\"verfallen nie\") &&\n  laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).to_s != naechster(\"Wann ist der Laden offen?\", faq, faq_vektoren)",
             "hint": "<code>def laden_antwort(frage, texte, vektoren)</code>, darin <code>notiz = naechster(frage, texte, vektoren)</code> und <code>RubyLLM.chat.with_instructions(\"Antworte mit Hilfe dieser Notizen:\\n#{notiz}\").ask(frage).content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\ndef laden_antwort(frage, texte, vektoren)\n  notiz = naechster(frage, texte, vektoren)\n  RubyLLM.chat.with_instructions(\"Antworte mit Hilfe dieser Notizen:\\n#{notiz}\").ask(frage).content\nend\nladen_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren)"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, das kleine Modell in dieser Seite\ndef laden_antwort(frage, texte, vektoren)\n  notiz = naechster(frage, texte, vektoren)\n  RubyLLM.chat.with_instructions(\"Antworte mit Hilfe dieser Notizen:\\n#{notiz}\").ask(frage).content\nend\nladen_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren)",
+            "feedback": [
+              {
+                "if": "laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).nil?",
+                "say": "<code>laden_antwort</code> gibt <code>nil</code> zurück. <code>puts</code> zeigt die Antwort nur an; damit sie zurückkommt, steht die Antwort des Chats als letzte Zeile in der Methode, ohne <code>puts</code>."
+              },
+              {
+                "if": "laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).to_s == naechster(\"Wann ist der Laden offen?\", faq, faq_vektoren)",
+                "say": "Die Suche klappt: Das ist der richtige Eintrag. Er kommt aber wörtlich zurück, und kein Modell hat ihn gelesen. Gib den Eintrag mit <code>with_instructions</code> einem Chat, stell ihm mit <code>ask</code> die Frage und gib diese Antwort zurück."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/'[^'\"\\n]*\\#\\{[^'\"\\n]*'/) && !laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).to_s.include?(\"Montag bis Samstag\")",
+                "say": "Zwischen einfachen Anführungszeichen bleibt <code>#{}</code> blosser Text, also steht der gefundene Eintrag nicht in den Anweisungen. Zwischen doppelten setzt Ruby den Wert ein."
+              },
+              {
+                "if": "!laden_antwort(\"Wann ist der Laden offen?\", faq, faq_vektoren).to_s.include?(\"Montag bis Samstag\")",
+                "say": "Die Antwort benutzt die Öffnungszeiten des Ladens nicht. Der Eintrag von <code>naechster</code> gehört in die Anweisungen des Chats, mit ein paar Worten dazu, was er ist: <code>\"Antworte mit Hilfe dieser Notizen:\\n#{notiz}\"</code>, wie in der RAG-Zelle oben."
+              },
+              {
+                "if": "!laden_antwort(\"Verfallen Geschenkgutscheine?\", faq, faq_vektoren).to_s.include?(\"verfallen nie\")",
+                "say": "Die Öffnungszeiten stimmen, aber auf eine Frage nach Geschenkgutscheinen kommt keine passende Antwort. Nimm an beiden Stellen den Parameter <code>frage</code>, bei der Suche und bei <code>ask</code>, statt einer festen Frage."
+              }
+            ]
           }
         ]
       },
@@ -54479,9 +55721,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The two lines of the RAG cell above, in a method: <code>closest(question, texts, vectors)</code> finds the note, and the chat <code>with_instructions</code> answers. Return its <code>content</code>. (A method does not see the cell's variables – that is why <code>faq</code> and <code>faq_vectors</code> come in as arguments.)"
             ],
-            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\") &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s != closest(\"When is the shop open?\", faq, faq_vectors)",
             "hint": "<code>def shop_answer(question, texts, vectors)</code>, inside <code>note = closest(question, texts, vectors)</code> and <code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)",
+            "feedback": [
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).nil?",
+                "say": "<code>shop_answer</code> gives back <code>nil</code>. <code>puts</code> only shows the reply; to return it, let the chat's reply stand as the method's last line, without <code>puts</code>."
+              },
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s == closest(\"When is the shop open?\", faq, faq_vectors)",
+                "say": "The search works: this is the right entry. But it comes back word for word, and no model has read it. Give the entry to a chat with <code>with_instructions</code>, <code>ask</code> it the question and return that reply."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/'[^'\"\\n]*\\#\\{[^'\"\\n]*'/) && !shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "Between single quotes <code>#{}</code> stays plain text, so the instructions do not contain the entry that was found. Between double quotes Ruby puts the value in."
+              },
+              {
+                "if": "!shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "The reply does not use the shop's opening hours. The entry from <code>closest</code> belongs in the chat's instructions, with a few words that say what it is: <code>\"Answer from these notes:\\n#{note}\"</code>, as in the RAG cell above."
+              },
+              {
+                "if": "!shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+                "say": "The opening hours come out right, but a question about gift vouchers gets no matching answer. Use the parameter <code>question</code> in both places, in the search and in <code>ask</code>, rather than a fixed question."
+              }
+            ]
           }
         ]
       },
@@ -54543,9 +55807,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "上のRAGのセルの2行を、メソッドに入れるんだ。<code>closest(question, texts, vectors)</code>がメモを見つけて、<code>with_instructions</code>のチャットが答える。その<code>content</code>を返してね。（メソッドからはセルの変数が見えないんだ。だから<code>faq</code>と<code>faq_vectors</code>を引数で渡すんだよ。）"
             ],
-            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\") &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s != closest(\"When is the shop open?\", faq, faq_vectors)",
             "hint": "<code>def shop_answer(question, texts, vectors)</code>、その中に<code>note = closest(question, texts, vectors)</code>と<code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>だよ。",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)",
+            "feedback": [
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).nil?",
+                "say": "<code>shop_answer</code>が<code>nil</code>を返しているよ。<code>puts</code>は返事を表示するだけなんだ。返すには、<code>puts</code>を付けずに、チャットの返事をメソッドの最後の行に書こう。"
+              },
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s == closest(\"When is the shop open?\", faq, faq_vectors)",
+                "say": "検索はうまくいって、正しい項目が見つかっているよ。でも、それがそのまま返ってきて、モデルはまだ読んでいないんだ。項目を<code>with_instructions</code>でチャットに渡して、<code>ask</code>で質問し、その返事を返そう。"
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/'[^'\"\\n]*\\#\\{[^'\"\\n]*'/) && !shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "シングルクォートの中では、<code>#{}</code>はただの文字のままなんだ。だから、見つけた項目が指示に入っていないよ。ダブルクォートで囲めば、Rubyが値を埋め込んでくれるよ。"
+              },
+              {
+                "if": "!shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "返事に、お店の営業日が使われていないよ。<code>closest</code>が見つけた項目を、チャットの指示に入れよう。それが何なのかも、ひとこと書いてね。上のRAGのセルと同じ<code>\"Answer from these notes:\\n#{note}\"</code>だよ。"
+              },
+              {
+                "if": "!shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+                "say": "営業日には正しく答えているけれど、ギフト券のことを聞くと、合った答えが返ってこないよ。決まった質問を書くのではなく、検索と<code>ask</code>の両方で、引数の<code>question</code>を使おう。"
+              }
+            ]
           }
         ]
       },
@@ -54607,9 +55893,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Les deux lignes de la cellule RAG ci-dessus, dans une méthode : <code>closest(question, texts, vectors)</code> trouve la note, et le chat <code>with_instructions</code> répond. Renvoyez son <code>content</code>. (Une méthode ne voit pas les variables de la cellule – c'est pourquoi <code>faq</code> et <code>faq_vectors</code> arrivent en arguments.)"
             ],
-            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\") &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s != closest(\"When is the shop open?\", faq, faq_vectors)",
             "hint": "<code>def shop_answer(question, texts, vectors)</code>, à l'intérieur <code>note = closest(question, texts, vectors)</code> et <code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)",
+            "feedback": [
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).nil?",
+                "say": "<code>shop_answer</code> renvoie <code>nil</code>. <code>puts</code> ne fait qu'afficher la réponse ; pour la renvoyer, laissez la réponse du chat en dernière ligne de la méthode, sans <code>puts</code>."
+              },
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s == closest(\"When is the shop open?\", faq, faq_vectors)",
+                "say": "La recherche fonctionne : c'est la bonne entrée. Mais elle revient mot pour mot, et aucun modèle ne l'a lue. Donnez l'entrée à un chat avec <code>with_instructions</code>, posez-lui la question avec <code>ask</code> et renvoyez cette réponse."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/'[^'\"\\n]*\\#\\{[^'\"\\n]*'/) && !shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "Entre guillemets simples, <code>#{}</code> reste du simple texte : les instructions ne contiennent donc pas l'entrée trouvée. Entre guillemets doubles, Ruby y insère la valeur."
+              },
+              {
+                "if": "!shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "La réponse n'utilise pas les jours d'ouverture de la boutique. L'entrée trouvée par <code>closest</code> a sa place dans les instructions du chat, avec quelques mots qui disent ce que c'est : <code>\"Answer from these notes:\\n#{note}\"</code>, comme dans la cellule RAG ci-dessus."
+              },
+              {
+                "if": "!shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+                "say": "Les jours d'ouverture sont justes, mais une question sur les bons cadeaux ne reçoit pas la réponse attendue. Utilisez le paramètre <code>question</code> aux deux endroits, dans la recherche et dans <code>ask</code>, plutôt qu'une question figée."
+              }
+            ]
           }
         ]
       },
@@ -54671,9 +55979,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Le due righe della cella RAG qui sopra, in un metodo: <code>closest(question, texts, vectors)</code> trova la nota, e la chat <code>with_instructions</code> risponde. Restituisci il suo <code>content</code>. (Un metodo non vede le variabili della cella – per questo <code>faq</code> e <code>faq_vectors</code> arrivano come argomenti.)"
             ],
-            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+            "check": "respond_to?(:shop_answer, true) &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\") &&\n  shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\") &&\n  shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s != closest(\"When is the shop open?\", faq, faq_vectors)",
             "hint": "<code>def shop_answer(question, texts, vectors)</code>, al suo interno <code>note = closest(question, texts, vectors)</code> e <code>RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content</code>",
-            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)"
+            "solution": "install_gem \"ruby_llm\"\nrequire \"ruby_llm\"\nrequire \"chunky_llm\"   # Chunky Mini, the little model in this page\ndef shop_answer(question, texts, vectors)\n  note = closest(question, texts, vectors)\n  RubyLLM.chat.with_instructions(\"Answer from these notes:\\n#{note}\").ask(question).content\nend\nshop_answer(\"When is the shop open?\", faq, faq_vectors)",
+            "feedback": [
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).nil?",
+                "say": "<code>shop_answer</code> restituisce <code>nil</code>. <code>puts</code> mostra soltanto la risposta; per restituirla, lascia la risposta della chat come ultima riga del metodo, senza <code>puts</code>."
+              },
+              {
+                "if": "shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s == closest(\"When is the shop open?\", faq, faq_vectors)",
+                "say": "La ricerca funziona: è la voce giusta. Però torna parola per parola, e nessun modello l'ha letta. Dai la voce a una chat con <code>with_instructions</code>, falle la domanda con <code>ask</code> e restituisci quella risposta."
+              },
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/'[^'\"\\n]*\\#\\{[^'\"\\n]*'/) && !shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "Tra virgolette singole <code>#{}</code> resta semplice testo, quindi le istruzioni non contengono la voce trovata. Tra virgolette doppie Ruby inserisce il valore."
+              },
+              {
+                "if": "!shop_answer(\"When is the shop open?\", faq, faq_vectors).to_s.include?(\"Monday to Saturday\")",
+                "say": "La risposta non usa i giorni di apertura del negozio. La voce trovata da <code>closest</code> va nelle istruzioni della chat, con qualche parola che dica che cos'è: <code>\"Answer from these notes:\\n#{note}\"</code>, come nella cella RAG qui sopra."
+              },
+              {
+                "if": "!shop_answer(\"Do gift vouchers expire?\", faq, faq_vectors).to_s.include?(\"never expire\")",
+                "say": "I giorni di apertura sono giusti, ma una domanda sui buoni regalo non riceve la risposta adatta. Usa il parametro <code>question</code> in tutti e due i punti, nella ricerca e in <code>ask</code>, invece di una domanda fissa."
+              }
+            ]
           }
         ]
       }
