@@ -1436,7 +1436,8 @@ HASHES_FEEDBACK = [
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }   # fox[:age] = 3), 5], [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nfox[:age]), 5],
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "fox[:age] = 3"), 5],
   [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs 'fox[:age] = 3 \#{anything}'), 5],
-  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\#{fox[:name]}: fox[:age] = 3"), 5]
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\#{fox[:name]}: fox[:age] = 3"), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\\\#{fox[:age] = 3}"), 5]
 ].freeze
 HASHES_FEEDBACK_DE = IN_GERMAN.(HASHES_FEEDBACK, { fox: "fuchs", food: "essen", age: "alter" })
 
