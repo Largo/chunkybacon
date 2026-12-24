@@ -9223,9 +9223,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> holt aus jedem Wort das erste Zeichen (<code>wort[0]</code>) – <code>join</code> klebt sie zusammen. <code>max_by</code> und <code>sort_by</code> bekommen im Block, worauf es ankommt: die Länge."
             ],
-            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initialen\\s*=\\s*[\"']SEKBH[\"']/)",
+            "check": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:initialen\\s*=\\s*[\"']SEKBH[\"']|laengstes\\s*=\\s*[\"']Honigbrot[\"']|nach_laenge\\s*=\\s*(?:\\[\\s*[\"']|%w))/)",
             "hint": "<code>initialen = woerter.map { |wort| wort[0] }.join</code>, <code>laengstes = woerter.max_by { |wort| wort.length }</code> und <code>nach_laenge = woerter.sort_by { |wort| wort.length }</code>.",
-            "solution": "woerter = [\"Speck\", \"Ei\", \"Kaffee\", \"Brot\", \"Honigbrot\"]\ninitialen = woerter.map { |wort| wort[0] }.join\nlaengstes = woerter.max_by { |wort| wort.length }\nnach_laenge = woerter.sort_by { |wort| wort.length }"
+            "solution": "woerter = [\"Speck\", \"Ei\", \"Kaffee\", \"Brot\", \"Honigbrot\"]\ninitialen = woerter.map { |wort| wort[0] }.join\nlaengstes = woerter.max_by { |wort| wort.length }\nnach_laenge = woerter.sort_by { |wort| wort.length }",
+            "feedback": [
+              {
+                "if": "initialen == woerter.map { |wort| wort[0] }",
+                "say": "<code>initialen</code> hat die richtigen Buchstaben, aber jeder ist noch ein eigener String in einem Array. Die Aufgabe möchte einen einzigen String: <code>join</code> nach <code>map</code> klebt sie zusammen."
+              },
+              {
+                "if": "laengstes.is_a?(Integer)",
+                "say": "<code>laengstes</code> ist eine Zahl, aber die Aufgabe möchte das Wort selbst. <code>max_by</code> vergleicht, was sein Block zurückgibt, hier die Länge, und liefert trotzdem das Wort. Ruf es auf <code>woerter</code> auf."
+              },
+              {
+                "if": "nach_laenge == woerter.sort",
+                "say": "<code>nach_laenge</code> ist nach dem Alphabet geordnet: So vergleicht Ruby Strings von sich aus. Sag <code>sort_by</code>, was stattdessen zählt, und lass seinen Block die Länge des Wortes zurückgeben."
+              },
+              {
+                "if": "initialen == \"SEKBH\" && laengstes == \"Honigbrot\" && nach_laenge == [\"Ei\", \"Brot\", \"Speck\", \"Kaffee\", \"Honigbrot\"]",
+                "say": "Alle drei Werte stimmen, aber mindestens einer ist von Hand eingetippt. Lass Ruby sie in <code>woerter</code> finden, damit sie auch zu anderen Wörtern passen: <code>map</code> mit <code>join</code>, dann <code>max_by</code>, dann <code>sort_by</code>."
+              }
+            ]
           }
         ]
       },
@@ -9340,9 +9358,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> takes the first character out of every word (<code>word[0]</code>) – <code>join</code> glues them together. <code>max_by</code> and <code>sort_by</code> get what matters in their block: the length."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:initials\\s*=\\s*[\"']becmp[\"']|longest\\s*=\\s*[\"']pancakes[\"']|by_length\\s*=\\s*(?:\\[\\s*[\"']|%w))/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> and <code>by_length = words.sort_by { |word| word.length }</code>.",
-            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
+            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }",
+            "feedback": [
+              {
+                "if": "initials == words.map { |word| word[0] }",
+                "say": "<code>initials</code> has the right letters, but each one is still a string of its own in an array. The task asks for one string: <code>join</code> after <code>map</code> glues them together."
+              },
+              {
+                "if": "longest.is_a?(Integer)",
+                "say": "<code>longest</code> is a number, but the task asks for the word itself. <code>max_by</code> compares what its block returns, here the length, and still gives back the word. Call it on <code>words</code>."
+              },
+              {
+                "if": "by_length == words.sort",
+                "say": "<code>by_length</code> is in alphabetical order: that is how Ruby compares strings by itself. Tell <code>sort_by</code> what counts instead, and let its block return the length of the word."
+              },
+              {
+                "if": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"]",
+                "say": "All three values are right, but at least one is typed in. Let Ruby find them in <code>words</code>, so that they also fit other words: <code>map</code> with <code>join</code>, then <code>max_by</code>, then <code>sort_by</code>."
+              }
+            ]
           }
         ]
       },
@@ -9457,9 +9493,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code>で各単語の最初の文字（<code>word[0]</code>）を取り出して、<code>join</code>でくっつけるよ。<code>max_by</code>と<code>sort_by</code>には、ブロックで何に注目するかを渡すんだ。ここでは長さだね。"
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:initials\\s*=\\s*[\"']becmp[\"']|longest\\s*=\\s*[\"']pancakes[\"']|by_length\\s*=\\s*(?:\\[\\s*[\"']|%w))/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>、<code>longest = words.max_by { |word| word.length }</code>、<code>by_length = words.sort_by { |word| word.length }</code>だよ。",
-            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
+            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }",
+            "feedback": [
+              {
+                "if": "initials == words.map { |word| word[0] }",
+                "say": "<code>initials</code>の文字は合ってるよ。でも、まだ1文字ずつ別の文字列で、配列に入ったままなんだ。課題は1つの文字列だから、<code>map</code>のあとに<code>join</code>でくっつけよう。"
+              },
+              {
+                "if": "longest.is_a?(Integer)",
+                "say": "<code>longest</code>が数になってるよ。課題は単語そのものなんだ。<code>max_by</code>は、ブロックが返すもの（ここでは長さ）で比べて、返すのは単語のほうだよ。<code>words</code>に呼んでみて。"
+              },
+              {
+                "if": "by_length == words.sort",
+                "say": "<code>by_length</code>がアルファベット順になってるよ。Rubyは文字列をそのまま比べると、そう並べるんだ。何で比べるかを<code>sort_by</code>に教えよう。ブロックで単語の長さを返せばいいんだよ。"
+              },
+              {
+                "if": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"]",
+                "say": "値は3つとも合ってるけど、手で書かれたものがあるよ。別の単語でもうまくいくように、<code>words</code>からRubyに見つけさせよう。<code>map</code>と<code>join</code>、次に<code>max_by</code>、それから<code>sort_by</code>だよ。"
+              }
+            ]
           }
         ]
       },
@@ -9574,9 +9628,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> extrait le premier caractère de chaque mot (<code>word[0]</code>) – <code>join</code> les colle ensemble. <code>max_by</code> et <code>sort_by</code> reçoivent dans leur bloc ce qui compte : la longueur."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:initials\\s*=\\s*[\"']becmp[\"']|longest\\s*=\\s*[\"']pancakes[\"']|by_length\\s*=\\s*(?:\\[\\s*[\"']|%w))/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> et <code>by_length = words.sort_by { |word| word.length }</code>.",
-            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
+            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }",
+            "feedback": [
+              {
+                "if": "initials == words.map { |word| word[0] }",
+                "say": "<code>initials</code> contient les bonnes lettres, mais chacune est encore une chaîne à part dans un array. L’exercice veut une seule chaîne : <code>join</code> après <code>map</code> les colle ensemble."
+              },
+              {
+                "if": "longest.is_a?(Integer)",
+                "say": "<code>longest</code> est un nombre, mais l’exercice veut le mot lui-même. <code>max_by</code> compare ce que son bloc renvoie, ici la longueur, et donne quand même le mot. Appelez-le sur <code>words</code>."
+              },
+              {
+                "if": "by_length == words.sort",
+                "say": "<code>by_length</code> est dans l’ordre alphabétique : c’est ainsi que Ruby compare les chaînes de lui-même. Dites à <code>sort_by</code> ce qui compte ici : son bloc doit renvoyer la longueur du mot."
+              },
+              {
+                "if": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"]",
+                "say": "Les trois valeurs sont bonnes, mais au moins une est saisie à la main. Laissez Ruby les trouver dans <code>words</code>, pour que cela marche avec d’autres mots : <code>map</code> avec <code>join</code>, puis <code>max_by</code>, puis <code>sort_by</code>."
+              }
+            ]
           }
         ]
       },
@@ -9691,9 +9763,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>map</code> prende il primo carattere di ogni parola (<code>word[0]</code>), <code>join</code> li incolla insieme. <code>max_by</code> e <code>sort_by</code> ricevono nel loro blocco ciò che conta: la lunghezza."
             ],
-            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*initials\\s*=\\s*[\"']becmp[\"']/)",
+            "check": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"] && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:initials\\s*=\\s*[\"']becmp[\"']|longest\\s*=\\s*[\"']pancakes[\"']|by_length\\s*=\\s*(?:\\[\\s*[\"']|%w))/)",
             "hint": "<code>initials = words.map { |word| word[0] }.join</code>, <code>longest = words.max_by { |word| word.length }</code> e <code>by_length = words.sort_by { |word| word.length }</code>.",
-            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }"
+            "solution": "words = [\"bacon\", \"egg\", \"coffee\", \"milk\", \"pancakes\"]\ninitials = words.map { |word| word[0] }.join\nlongest = words.max_by { |word| word.length }\nby_length = words.sort_by { |word| word.length }",
+            "feedback": [
+              {
+                "if": "initials == words.map { |word| word[0] }",
+                "say": "<code>initials</code> ha le lettere giuste, ma ognuna è ancora una stringa a sé in un array. L'esercizio vuole un'unica stringa: <code>join</code> dopo <code>map</code> le incolla insieme."
+              },
+              {
+                "if": "longest.is_a?(Integer)",
+                "say": "<code>longest</code> è un numero, ma l'esercizio vuole la parola stessa. <code>max_by</code> confronta ciò che restituisce il suo blocco, qui la lunghezza, e ti dà comunque la parola. Richiamalo su <code>words</code>."
+              },
+              {
+                "if": "by_length == words.sort",
+                "say": "<code>by_length</code> è in ordine alfabetico: è così che Ruby confronta le stringhe da solo. Di' a <code>sort_by</code> che cosa conta qui: il suo blocco deve restituire la lunghezza della parola."
+              },
+              {
+                "if": "initials == \"becmp\" && longest == \"pancakes\" && by_length == [\"egg\", \"milk\", \"bacon\", \"coffee\", \"pancakes\"]",
+                "say": "I tre valori sono giusti, ma almeno uno è scritto a mano. Falli trovare a Ruby in <code>words</code>, così funziona anche con altre parole: <code>map</code> con <code>join</code>, poi <code>max_by</code>, poi <code>sort_by</code>."
+              }
+            ]
           }
         ]
       }
@@ -9822,7 +9912,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "einkauf == { \"Ei\" => 7, \"Milch\" => 6, \"Mehl\" => 4, \"Käse\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>einkauf = woche.each_with_object(Hash.new(0)) do |gericht, liste|</code>, darin <code>rezepte[gericht].each { |zutat, menge| liste[zutat] += menge }</code>, dann <code>end</code>.",
-            "solution": "rezepte = {\n  \"Pfannkuchen\" => { \"Ei\" => 2, \"Milch\" => 3, \"Mehl\" => 2 },\n  \"Omelett\" => { \"Ei\" => 3, \"Käse\" => 1 }\n}\nwoche = [\"Pfannkuchen\", \"Omelett\", \"Pfannkuchen\"]\n\neinkauf = woche.each_with_object(Hash.new(0)) do |gericht, liste|\n  rezepte[gericht].each { |zutat, menge| liste[zutat] += menge }\nend"
+            "solution": "rezepte = {\n  \"Pfannkuchen\" => { \"Ei\" => 2, \"Milch\" => 3, \"Mehl\" => 2 },\n  \"Omelett\" => { \"Ei\" => 3, \"Käse\" => 1 }\n}\nwoche = [\"Pfannkuchen\", \"Omelett\", \"Pfannkuchen\"]\n\neinkauf = woche.each_with_object(Hash.new(0)) do |gericht, liste|\n  rezepte[gericht].each { |zutat, menge| liste[zutat] += menge }\nend",
+            "feedback": [
+              {
+                "if": "einkauf == woche.map { |gericht| rezepte[gericht] }.reduce(:merge)",
+                "say": "Jede Menge in <code>einkauf</code> stammt von einem einzigen Gericht, dem letzten, das die Zutat braucht: Jede neue Menge ersetzt die vorige. Zähl zu dem dazu, was schon da ist, mit <code>+=</code> auf einem <code>Hash.new(0)</code>."
+              },
+              {
+                "if": "einkauf == woche.flat_map { |gericht| rezepte[gericht].keys }.tally",
+                "say": "<code>einkauf</code> zählt, wie viele Gerichte eine Zutat brauchen, nicht wie viel davon. Der innere Block bekommt auch die Menge, als zweiten Wert: Zähl sie dazu statt 1."
+              },
+              {
+                "if": "einkauf == rezepte.values.reduce { |all, more| all.merge(more) { |_, a, b| a + b } }",
+                "say": "Die Mengen sind zusammengezählt, aber jedes Gericht zählt nur einmal. Pfannkuchen stehen zweimal auf dem Plan: Geh durch <code>woche</code> und schlag jedes Gericht in <code>rezepte</code> nach."
+              },
+              {
+                "if": "einkauf == { \"Ei\" => 7, \"Milch\" => 6, \"Mehl\" => 4, \"Käse\" => 1 }",
+                "say": "Der Einkaufszettel stimmt. Lass ihn jetzt Ruby zusammenstellen, damit er auch zur nächsten Woche passt: Füll den Hash mit <code>each_with_object</code>, aus <code>woche</code> und <code>rezepte</code>."
+              }
+            ]
           }
         ]
       },
@@ -9948,7 +10056,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>, inside it <code>recipes[dish].each { |item, amount| list[item] += amount }</code>, then <code>end</code>.",
-            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
+            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend",
+            "feedback": [
+              {
+                "if": "shopping == week.map { |dish| recipes[dish] }.reduce(:merge)",
+                "say": "Every amount in <code>shopping</code> comes from one dish alone, the last one that needs it: each new amount replaces the one before. Add to what is already there, with <code>+=</code> on a <code>Hash.new(0)</code>."
+              },
+              {
+                "if": "shopping == week.flat_map { |dish| recipes[dish].keys }.tally",
+                "say": "<code>shopping</code> counts how many dishes need an ingredient, not how much of it they need. The inner block gets the amount too, as its second value: add that instead of 1."
+              },
+              {
+                "if": "shopping == recipes.values.reduce { |all, more| all.merge(more) { |_, a, b| a + b } }",
+                "say": "The amounts are added up, but every dish counts only once. Pancakes are on the plan twice: walk through <code>week</code> and look each dish up in <code>recipes</code>."
+              },
+              {
+                "if": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 }",
+                "say": "The shopping list is right. Now let Ruby put it together, so that it also fits next week: fill the hash with <code>each_with_object</code>, from <code>week</code> and <code>recipes</code>."
+              }
+            ]
           }
         ]
       },
@@ -10074,7 +10200,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>、中に<code>recipes[dish].each { |item, amount| list[item] += amount }</code>、それから<code>end</code>だよ。",
-            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
+            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend",
+            "feedback": [
+              {
+                "if": "shopping == week.map { |dish| recipes[dish] }.reduce(:merge)",
+                "say": "<code>shopping</code>の量が、どれも1つの料理の分だけになってるよ。その材料を使う最後の料理だね。新しい量が、前の量を上書きしてるんだ。<code>Hash.new(0)</code>に<code>+=</code>で、もうある量にたしていこう。"
+              },
+              {
+                "if": "shopping == week.flat_map { |dish| recipes[dish].keys }.tally",
+                "say": "<code>shopping</code>が数えてるのは、その材料を使う料理の数だよ。どれだけいるかじゃないんだ。内側のブロックは、2つめの値として量も受け取るよ。1のかわりに、その量をたそう。"
+              },
+              {
+                "if": "shopping == recipes.values.reduce { |all, more| all.merge(more) { |_, a, b| a + b } }",
+                "say": "量はちゃんとたされてるよ。でも、どの料理も1回分だけなんだ。pancakesは予定に2回あるよね。<code>week</code>をたどって、料理を1つずつ<code>recipes</code>で調べよう。"
+              },
+              {
+                "if": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 }",
+                "say": "買い物リストは合ってるよ。今度はRubyに作らせよう。そうすれば、来週の予定でもうまくいくよ。<code>each_with_object</code>で、<code>week</code>と<code>recipes</code>からハッシュを作っていくんだ。"
+              }
+            ]
           }
         ]
       },
@@ -10200,7 +10344,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>, dedans <code>recipes[dish].each { |item, amount| list[item] += amount }</code>, puis <code>end</code>.",
-            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
+            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend",
+            "feedback": [
+              {
+                "if": "shopping == week.map { |dish| recipes[dish] }.reduce(:merge)",
+                "say": "Chaque quantité de <code>shopping</code> vient d’un seul plat, le dernier qui en a besoin : chaque nouvelle quantité remplace la précédente. Ajoutez-la à ce qui est déjà là, avec <code>+=</code> sur un <code>Hash.new(0)</code>."
+              },
+              {
+                "if": "shopping == week.flat_map { |dish| recipes[dish].keys }.tally",
+                "say": "<code>shopping</code> compte combien de plats ont besoin d’un ingrédient, pas quelle quantité il en faut. Le bloc intérieur reçoit aussi la quantité, comme seconde valeur : ajoutez-la à la place de 1."
+              },
+              {
+                "if": "shopping == recipes.values.reduce { |all, more| all.merge(more) { |_, a, b| a + b } }",
+                "say": "Les quantités sont additionnées, mais chaque plat ne compte qu’une fois. Les pancakes sont prévus deux fois : parcourez <code>week</code> et cherchez chaque plat dans <code>recipes</code>."
+              },
+              {
+                "if": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 }",
+                "say": "La liste de courses est bonne. Laissez maintenant Ruby la composer, pour qu’elle convienne aussi à la semaine prochaine : remplissez le hash avec <code>each_with_object</code>, à partir de <code>week</code> et de <code>recipes</code>."
+              }
+            ]
           }
         ]
       },
@@ -10326,7 +10488,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 } && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.(?:each\\w*|reduce|inject|\\w*map|sum|group_by|merge!?|update)\\b/)",
             "hint": "<code>shopping = week.each_with_object(Hash.new(0)) do |dish, list|</code>, dentro <code>recipes[dish].each { |item, amount| list[item] += amount }</code>, poi <code>end</code>.",
-            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend"
+            "solution": "recipes = {\n  \"pancakes\" => { \"egg\" => 2, \"milk\" => 3, \"flour\" => 2 },\n  \"omelette\" => { \"egg\" => 3, \"cheese\" => 1 }\n}\nweek = [\"pancakes\", \"omelette\", \"pancakes\"]\n\nshopping = week.each_with_object(Hash.new(0)) do |dish, list|\n  recipes[dish].each { |item, amount| list[item] += amount }\nend",
+            "feedback": [
+              {
+                "if": "shopping == week.map { |dish| recipes[dish] }.reduce(:merge)",
+                "say": "Ogni quantità in <code>shopping</code> viene da un solo piatto, l'ultimo che ne ha bisogno: ogni nuova quantità sostituisce la precedente. Aggiungila a quello che c'è già, con <code>+=</code> su un <code>Hash.new(0)</code>."
+              },
+              {
+                "if": "shopping == week.flat_map { |dish| recipes[dish].keys }.tally",
+                "say": "<code>shopping</code> conta quanti piatti hanno bisogno di un ingrediente, non quanto ne serve. Il blocco interno riceve anche la quantità, come secondo valore: aggiungi quella al posto di 1."
+              },
+              {
+                "if": "shopping == recipes.values.reduce { |all, more| all.merge(more) { |_, a, b| a + b } }",
+                "say": "Le quantità sono sommate, ma ogni piatto conta una volta sola. I pancake sono in programma due volte: percorri <code>week</code> e cerca ogni piatto in <code>recipes</code>."
+              },
+              {
+                "if": "shopping == { \"egg\" => 7, \"milk\" => 6, \"flour\" => 4, \"cheese\" => 1 }",
+                "say": "La lista della spesa è giusta. Ora falla comporre a Ruby, così va bene anche per la prossima settimana: riempi l'hash con <code>each_with_object</code>, partendo da <code>week</code> e <code>recipes</code>."
+              }
+            ]
           }
         ]
       }
@@ -10470,7 +10650,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:gepackt|entpackt)\\s*=\\s*[\"'](?:4z1i1s1c4h|chuuunky)[\"']/)",
             "hint": "<code>gepackt = zischen.chars.chunk_while { |a, b| a == b }.map { |folge| \"#{folge.size}#{folge.first}\" }.join</code> und <code>entpackt = geheim.chars.each_slice(2).map { |anzahl, zeichen| zeichen * anzahl.to_i }.join</code>.",
-            "solution": "zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\n\nfolgen = zischen.chars.chunk_while { |a, b| a == b }\ngepackt = folgen.map { |folge| \"#{folge.size}#{folge.first}\" }.join\npaare = geheim.chars.each_slice(2)\nentpackt = paare.map { |anzahl, zeichen| zeichen * anzahl.to_i }.join"
+            "solution": "zischen = \"zzzzischhhh\"\ngeheim = \"1c1h3u1n1k1y\"\n\nfolgen = zischen.chars.chunk_while { |a, b| a == b }\ngepackt = folgen.map { |folge| \"#{folge.size}#{folge.first}\" }.join\npaare = geheim.chars.each_slice(2)\nentpackt = paare.map { |anzahl, zeichen| zeichen * anzahl.to_i }.join",
+            "feedback": [
+              {
+                "if": "gepackt.is_a?(Array) || entpackt.is_a?(Array)",
+                "say": "Da ist noch ein Array, wo die Aufgabe einen String möchte. Lass <code>map</code> aus jeder Folge und aus jedem Paar einen kleinen String machen; <code>join</code> am Ende klebt sie zusammen."
+              },
+              {
+                "if": "gepackt == zischen.chars.chunk_while { |a, b| a == b }.map { |folge| \"#{folge.first}#{folge.size}\" }.join",
+                "say": "Die Folgen stimmen, aber in <code>gepackt</code> steht jeder Buchstabe vor seiner Anzahl. Die Aufgabe möchte es umgekehrt, die Anzahl zuerst: <code>3a</code>, nicht <code>a3</code>."
+              },
+              {
+                "if": "entpackt == \"chunky\"",
+                "say": "<code>entpackt</code> hat jeden Buchstaben einmal, aber im Geheimnis steht vor dem u eine 3. Die Anzahl in jedem Paar sagt, wie oft der Buchstabe kommt: Mach sie mit <code>to_i</code> zur Zahl und wiederhol den Buchstaben mit <code>*</code>."
+              },
+              {
+                "if": "gepackt == \"4z1i1s1c4h\" && entpackt == \"chuuunky\"",
+                "say": "Beide Strings stimmen, aber mindestens einer ist von Hand eingetippt. Lass Ruby packen, damit es mit jedem Text geht: <code>chunk_while</code> für <code>gepackt</code>, <code>each_slice(2)</code> für <code>entpackt</code>."
+              }
+            ]
           }
         ]
       },
@@ -10611,7 +10809,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> and <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
-            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
+            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join",
+            "feedback": [
+              {
+                "if": "packed.is_a?(Array) || unpacked.is_a?(Array)",
+                "say": "There is still an array where the task asks for a string. Let <code>map</code> make one small string out of every run and every pair; <code>join</code> at the end glues them together."
+              },
+              {
+                "if": "packed == sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.first}#{run.size}\" }.join",
+                "say": "The runs are right, but in <code>packed</code> each letter stands before its count. The task wants it the other way round, the count first: <code>3a</code>, not <code>a3</code>."
+              },
+              {
+                "if": "unpacked == \"chunky\"",
+                "say": "<code>unpacked</code> has every letter once, but in the secret a 3 stands before the u. The count in each pair says how often the letter comes: turn it into a number with <code>to_i</code> and repeat the letter with <code>*</code>."
+              },
+              {
+                "if": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\"",
+                "say": "Both strings are right, but at least one is typed in. Let Ruby do the packing, so that it works for any text: <code>chunk_while</code> for <code>packed</code>, <code>each_slice(2)</code> for <code>unpacked</code>."
+              }
+            ]
           }
         ]
       },
@@ -10752,7 +10968,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code>と<code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>だよ。",
-            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
+            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join",
+            "feedback": [
+              {
+                "if": "packed.is_a?(Array) || unpacked.is_a?(Array)",
+                "say": "課題は文字列なのに、まだ配列のままのものがあるよ。<code>map</code>で、連続もペアも1つずつ短い文字列にしよう。最後に<code>join</code>でくっつけるんだ。"
+              },
+              {
+                "if": "packed == sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.first}#{run.size}\" }.join",
+                "say": "連続は合ってるよ。でも、<code>packed</code>では文字が数より前に来てるんだ。課題は逆で、数が先だよ。<code>a3</code>じゃなくて<code>3a</code>だね。"
+              },
+              {
+                "if": "unpacked == \"chunky\"",
+                "say": "<code>unpacked</code>には、どの文字も1回ずつしかないよ。でも、秘密の文字列ではuの前に3があるんだ。ペアの数は、文字を何回くり返すかだよ。<code>to_i</code>で数にして、<code>*</code>で文字をくり返そう。"
+              },
+              {
+                "if": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\"",
+                "say": "文字列は2つとも合ってるけど、手で書かれたものがあるよ。どんな文字列でもうまくいくように、Rubyにやらせよう。<code>packed</code>には<code>chunk_while</code>、<code>unpacked</code>には<code>each_slice(2)</code>だよ。"
+              }
+            ]
           }
         ]
       },
@@ -10893,7 +11127,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> et <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
-            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
+            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join",
+            "feedback": [
+              {
+                "if": "packed.is_a?(Array) || unpacked.is_a?(Array)",
+                "say": "Il reste un array là où l’exercice veut une chaîne. Avec <code>map</code>, faites une petite chaîne de chaque série et de chaque paire ; <code>join</code> à la fin les colle ensemble."
+              },
+              {
+                "if": "packed == sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.first}#{run.size}\" }.join",
+                "say": "Les séries sont bonnes, mais dans <code>packed</code>, chaque lettre est placée avant son nombre. L’exercice veut l’inverse, le nombre d’abord : <code>3a</code>, pas <code>a3</code>."
+              },
+              {
+                "if": "unpacked == \"chunky\"",
+                "say": "<code>unpacked</code> contient chaque lettre une fois, mais dans le secret, un 3 précède le u. Le nombre de chaque paire dit combien de fois vient la lettre : convertissez-le avec <code>to_i</code> et répétez la lettre avec <code>*</code>."
+              },
+              {
+                "if": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\"",
+                "say": "Les deux chaînes sont bonnes, mais au moins une est saisie à la main. Laissez Ruby faire le travail, pour que cela marche avec n’importe quel texte : <code>chunk_while</code> pour <code>packed</code>, <code>each_slice(2)</code> pour <code>unpacked</code>."
+              }
+            ]
           }
         ]
       },
@@ -11034,7 +11286,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\" && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:packed|unpacked)\\s*=\\s*[\"'](?:4s1i4z1l1e|chuuunky)[\"']/)",
             "hint": "<code>packed = sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.size}#{run.first}\" }.join</code> e <code>unpacked = secret.chars.each_slice(2).map { |count, letter| letter * count.to_i }.join</code>.",
-            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join"
+            "solution": "sizzle = \"ssssizzzzle\"\nsecret = \"1c1h3u1n1k1y\"\n\nruns = sizzle.chars.chunk_while { |a, b| a == b }\npacked = runs.map { |run| \"#{run.size}#{run.first}\" }.join\npairs = secret.chars.each_slice(2)\nunpacked = pairs.map { |count, letter| letter * count.to_i }.join",
+            "feedback": [
+              {
+                "if": "packed.is_a?(Array) || unpacked.is_a?(Array)",
+                "say": "C'è ancora un array dove l'esercizio vuole una stringa. Con <code>map</code> fai una piccola stringa di ogni sequenza e di ogni coppia; <code>join</code> alla fine le incolla insieme."
+              },
+              {
+                "if": "packed == sizzle.chars.chunk_while { |a, b| a == b }.map { |run| \"#{run.first}#{run.size}\" }.join",
+                "say": "Le sequenze sono giuste, ma in <code>packed</code> ogni lettera sta prima del suo numero. L'esercizio vuole il contrario, prima il numero: <code>3a</code>, non <code>a3</code>."
+              },
+              {
+                "if": "unpacked == \"chunky\"",
+                "say": "<code>unpacked</code> ha ogni lettera una volta, ma nel segreto davanti alla u c'è un 3. Il numero di ogni coppia dice quante volte viene la lettera: convertilo con <code>to_i</code> e ripeti la lettera con <code>*</code>."
+              },
+              {
+                "if": "packed == \"4s1i4z1l1e\" && unpacked == \"chuuunky\"",
+                "say": "Le due stringhe sono giuste, ma almeno una è scritta a mano. Fai fare il lavoro a Ruby, così funziona con qualsiasi testo: <code>chunk_while</code> per <code>packed</code>, <code>each_slice(2)</code> per <code>unpacked</code>."
+              }
+            ]
           }
         ]
       }
@@ -11152,9 +11422,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>wort[0]</code> ist der erste Buchstabe. <code>gruppen[wort[0]] ||= []</code> legt nur beim ersten Mal ein leeres Array hin; danach hängt <code>&lt;&lt;</code> das Wort an."
             ],
-            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*gruppen\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:gruppen\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*(?:\\[\\s*[\"']|%w)|gruppen\\[\\s*[\"'][^\"']*[\"']\\s*\\]\\s*(?:(?:\\|\\|)?=\\s*(?:\\[\\s*[\"']|%w)|<<\\s*[\"']))/)",
             "hint": "<code>woerter.each do |wort|</code>, darin <code>gruppen[wort[0]] ||= []</code> und <code>gruppen[wort[0]] &lt;&lt; wort</code>, dann <code>end</code>.",
-            "solution": "woerter = %w[Speck Ei Senf Essig Apfel]\ngruppen = {}\n\nwoerter.each do |wort|\n  gruppen[wort[0]] ||= []\n  gruppen[wort[0]] << wort\nend"
+            "solution": "woerter = %w[Speck Ei Senf Essig Apfel]\ngruppen = {}\n\nwoerter.each do |wort|\n  gruppen[wort[0]] ||= []\n  gruppen[wort[0]] << wort\nend",
+            "feedback": [
+              {
+                "if": "gruppen == woerter.to_h { |wort| [wort[0], [wort]] }",
+                "say": "Jeder Buchstabe behält nur sein letztes Wort. Ein blosses <code>=</code> legt bei jedem Wort ein neues Array hin, und das alte ist weg. <code>||=</code> tut das nur, wenn der Buchstabe noch nichts hat; danach hängt <code>&lt;&lt;</code> das Wort an."
+              },
+              {
+                "if": "gruppen == woerter.reverse.to_h { |wort| [wort[0], [wort]] }",
+                "say": "Jeder Buchstabe hat nur sein erstes Wort. <code>||=</code> tut nichts mehr, sobald etwas da ist, also kommt das zweite Wort nie hinein. Lass <code>||=</code> ein leeres Array hinlegen und häng das Wort in einer eigenen Zeile mit <code>&lt;&lt;</code> an."
+              },
+              {
+                "if": "gruppen == woerter.group_by { |wort| wort[0] }.transform_values { |list| [list.first] + list }",
+                "say": "Das erste Wort jedes Buchstabens steht doppelt da: Es kommt mit <code>||=</code> hinein, und dann hängt <code>&lt;&lt;</code> es noch einmal an. Fang mit einem leeren Array an, <code>||= []</code>, und überlass das Anhängen <code>&lt;&lt;</code>."
+              },
+              {
+                "if": "gruppen == { \"S\" => [\"Speck\", \"Senf\"], \"E\" => [\"Ei\", \"Essig\"], \"A\" => [\"Apfel\"] }",
+                "say": "Die Gruppen stimmen, aber Wörter darin sind von Hand eingetippt. Lass Ruby sortieren, damit auch ein neues Wort seinen Platz findet: Geh mit <code>each</code> durch <code>woerter</code>, und <code>wort[0]</code> gibt den Buchstaben."
+              }
+            ]
           }
         ]
       },
@@ -11269,9 +11557,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> is the first letter. <code>groups[word[0]] ||= []</code> puts an empty array there only the first time; after that, <code>&lt;&lt;</code> adds the word."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*(?:\\[\\s*[\"']|%w)|groups\\[\\s*[\"'][^\"']*[\"']\\s*\\]\\s*(?:(?:\\|\\|)?=\\s*(?:\\[\\s*[\"']|%w)|<<\\s*[\"']))/)",
             "hint": "<code>words.each do |word|</code>, inside <code>groups[word[0]] ||= []</code> and <code>groups[word[0]] &lt;&lt; word</code>, then <code>end</code>.",
-            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
+            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend",
+            "feedback": [
+              {
+                "if": "groups == words.to_h { |word| [word[0], [word]] }",
+                "say": "Every letter keeps only its last word. A plain <code>=</code> puts a new array there for each word, and the old one is gone. <code>||=</code> does that only when the letter has nothing yet; then <code>&lt;&lt;</code> adds the word."
+              },
+              {
+                "if": "groups == words.reverse.to_h { |word| [word[0], [word]] }",
+                "say": "Every letter has only its first word. <code>||=</code> does nothing once something is there, so the second word never gets in. Let <code>||=</code> put an empty array there, and add the word on a line of its own with <code>&lt;&lt;</code>."
+              },
+              {
+                "if": "groups == words.group_by { |word| word[0] }.transform_values { |list| [list.first] + list }",
+                "say": "The first word of every letter is there twice: it goes in with <code>||=</code>, and then <code>&lt;&lt;</code> adds it once more. Start with an empty array, <code>||= []</code>, and leave the adding to <code>&lt;&lt;</code>."
+              },
+              {
+                "if": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] }",
+                "say": "The groups are right, but words in them are typed in. Let Ruby sort them, so that a new word finds its place too: go through <code>words</code> with <code>each</code>, and <code>word[0]</code> gives the letter."
+              }
+            ]
           }
         ]
       },
@@ -11386,9 +11692,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code>が最初の文字だよ。<code>groups[word[0]] ||= []</code>は最初の1回だけ空の配列を置いて、そのあとは<code>&lt;&lt;</code>で単語を追加するんだ。"
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*(?:\\[\\s*[\"']|%w)|groups\\[\\s*[\"'][^\"']*[\"']\\s*\\]\\s*(?:(?:\\|\\|)?=\\s*(?:\\[\\s*[\"']|%w)|<<\\s*[\"']))/)",
             "hint": "<code>words.each do |word|</code>、中に<code>groups[word[0]] ||= []</code>と<code>groups[word[0]] &lt;&lt; word</code>、それから<code>end</code>だよ。",
-            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
+            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend",
+            "feedback": [
+              {
+                "if": "groups == words.to_h { |word| [word[0], [word]] }",
+                "say": "どの文字にも、最後の単語しか残ってないよ。ただの<code>=</code>だと、単語のたびに新しい配列を置いて、前のは消えてしまうんだ。<code>||=</code>なら、まだ何もないときだけ置くよ。そのあと<code>&lt;&lt;</code>で単語を追加しよう。"
+              },
+              {
+                "if": "groups == words.reverse.to_h { |word| [word[0], [word]] }",
+                "say": "どの文字にも、最初の単語しか入ってないよ。<code>||=</code>は、もう何かあると何もしないから、2つめの単語が入らないんだ。<code>||=</code>では空の配列を置いて、単語は別の行で<code>&lt;&lt;</code>を使って追加しよう。"
+              },
+              {
+                "if": "groups == words.group_by { |word| word[0] }.transform_values { |list| [list.first] + list }",
+                "say": "どの文字でも、最初の単語が2回入ってるよ。<code>||=</code>で入れたあと、<code>&lt;&lt;</code>でもう一度追加してるんだ。<code>||= []</code>で空の配列から始めて、追加するのは<code>&lt;&lt;</code>にまかせよう。"
+              },
+              {
+                "if": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] }",
+                "say": "グループは合ってるけど、単語が手で書かれてるよ。新しい単語も正しいところに入るように、Rubyに分けさせよう。<code>each</code>で<code>words</code>をたどれば、<code>word[0]</code>が最初の文字だよ。"
+              }
+            ]
           }
         ]
       },
@@ -11503,9 +11827,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> est la première lettre. <code>groups[word[0]] ||= []</code> n’y place un array vide que la première fois ; ensuite, <code>&lt;&lt;</code> ajoute le mot."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*(?:\\[\\s*[\"']|%w)|groups\\[\\s*[\"'][^\"']*[\"']\\s*\\]\\s*(?:(?:\\|\\|)?=\\s*(?:\\[\\s*[\"']|%w)|<<\\s*[\"']))/)",
             "hint": "<code>words.each do |word|</code>, à l’intérieur <code>groups[word[0]] ||= []</code> et <code>groups[word[0]] &lt;&lt; word</code>, puis <code>end</code>.",
-            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
+            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend",
+            "feedback": [
+              {
+                "if": "groups == words.to_h { |word| [word[0], [word]] }",
+                "say": "Chaque lettre ne garde que son dernier mot. Un simple <code>=</code> place un nouvel array à chaque mot, et l’ancien disparaît. <code>||=</code> ne le fait que si la lettre n’a encore rien ; ensuite, <code>&lt;&lt;</code> ajoute le mot."
+              },
+              {
+                "if": "groups == words.reverse.to_h { |word| [word[0], [word]] }",
+                "say": "Chaque lettre n’a que son premier mot. <code>||=</code> ne fait plus rien dès qu’il y a quelque chose, donc le second mot n’entre jamais. Avec <code>||=</code>, placez un array vide, et ajoutez le mot sur une ligne à part avec <code>&lt;&lt;</code>."
+              },
+              {
+                "if": "groups == words.group_by { |word| word[0] }.transform_values { |list| [list.first] + list }",
+                "say": "Le premier mot de chaque lettre y est deux fois : il entre avec <code>||=</code>, puis <code>&lt;&lt;</code> l’ajoute encore une fois. Commencez par un array vide, <code>||= []</code>, et laissez <code>&lt;&lt;</code> ajouter les mots."
+              },
+              {
+                "if": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] }",
+                "say": "Les groupes sont bons, mais des mots y sont saisis à la main. Laissez Ruby les trier, pour qu’un nouveau mot trouve aussi sa place : parcourez <code>words</code> avec <code>each</code>, et <code>word[0]</code> donne la lettre."
+              }
+            ]
           }
         ]
       },
@@ -11620,9 +11962,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>word[0]</code> è l'iniziale. <code>groups[word[0]] ||= []</code> ci mette un array vuoto solo la prima volta; dopo, <code>&lt;&lt;</code> aggiunge la parola."
             ],
-            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*\\[\\s*[\"']/)",
+            "check": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] } && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:groups\\s*=\\s*\\{\\s*[\"'][^\"']*[\"']\\s*=>\\s*(?:\\[\\s*[\"']|%w)|groups\\[\\s*[\"'][^\"']*[\"']\\s*\\]\\s*(?:(?:\\|\\|)?=\\s*(?:\\[\\s*[\"']|%w)|<<\\s*[\"']))/)",
             "hint": "<code>words.each do |word|</code>, dentro <code>groups[word[0]] ||= []</code> e <code>groups[word[0]] &lt;&lt; word</code>, poi <code>end</code>.",
-            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend"
+            "solution": "words = %w[bacon egg banana eel apple]\ngroups = {}\n\nwords.each do |word|\n  groups[word[0]] ||= []\n  groups[word[0]] << word\nend",
+            "feedback": [
+              {
+                "if": "groups == words.to_h { |word| [word[0], [word]] }",
+                "say": "Ogni lettera tiene solo la sua ultima parola. Un semplice <code>=</code> mette un nuovo array a ogni parola, e quello vecchio sparisce. <code>||=</code> lo fa solo se la lettera non ha ancora niente; poi <code>&lt;&lt;</code> aggiunge la parola."
+              },
+              {
+                "if": "groups == words.reverse.to_h { |word| [word[0], [word]] }",
+                "say": "Ogni lettera ha solo la sua prima parola. <code>||=</code> non fa più niente quando c'è già qualcosa, quindi la seconda parola non entra mai. Con <code>||=</code> metti un array vuoto, e aggiungi la parola in una riga a parte con <code>&lt;&lt;</code>."
+              },
+              {
+                "if": "groups == words.group_by { |word| word[0] }.transform_values { |list| [list.first] + list }",
+                "say": "La prima parola di ogni lettera c'è due volte: entra con <code>||=</code>, e poi <code>&lt;&lt;</code> la aggiunge ancora. Comincia con un array vuoto, <code>||= []</code>, e lascia che sia <code>&lt;&lt;</code> ad aggiungere le parole."
+              },
+              {
+                "if": "groups == { \"b\" => [\"bacon\", \"banana\"], \"e\" => [\"egg\", \"eel\"], \"a\" => [\"apple\"] }",
+                "say": "I gruppi sono giusti, ma ci sono parole scritte a mano. Falle ordinare a Ruby, così anche una parola nuova trova il suo posto: percorri <code>words</code> con <code>each</code>, e <code>word[0]</code> dà la lettera."
+              }
+            ]
           }
         ]
       }
@@ -11748,9 +12108,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Wieder zwei Schlüssel, wie bei der Rangliste: zuerst die Länge, dann das Wort selbst. Bei <code>bsearch</code> fragt der Block: „Ist dieser Preis schon gross genug?“"
             ],
-            "check": "nach_laenge == [\"Ei\", \"Tee\", \"Brot\", \"Speck\", \"Toast\", \"Kaffee\"] && erste_grosse == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
+            "check": "nach_laenge == [\"Ei\", \"Tee\", \"Brot\", \"Speck\", \"Toast\", \"Kaffee\"] && erste_grosse == 12 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"bsearch\") && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:nach_laenge\\s*=\\s*(?:\\[\\s*[\"']|%w)|erste_grosse\\s*=\\s*12\\b)/)",
             "hint": "<code>nach_laenge = karte.sort_by { |w| [w.length, w] }</code> und <code>erste_grosse = preise.bsearch { |preis| preis &gt;= 10 }</code>.",
-            "solution": "karte = %w[Speck Ei Toast Brot Kaffee Tee]\npreise = [1, 3, 4, 7, 12, 18, 25, 40]\n\nnach_laenge = karte.sort_by { |w| [w.length, w] }\nerste_grosse = preise.bsearch { |preis| preis >= 10 }"
+            "solution": "karte = %w[Speck Ei Toast Brot Kaffee Tee]\npreise = [1, 3, 4, 7, 12, 18, 25, 40]\n\nnach_laenge = karte.sort_by { |w| [w.length, w] }\nerste_grosse = preise.bsearch { |preis| preis >= 10 }",
+            "feedback": [
+              {
+                "if": "nach_laenge == karte.sort",
+                "say": "<code>nach_laenge</code> geht nur nach dem Alphabet. Zuerst muss die Länge entscheiden: Lass den Block von <code>sort_by</code> ein Array mit der Länge und dann dem Wort zurückgeben. Ruby schaut erst bei gleicher Länge auf das Wort."
+              },
+              {
+                "if": "nach_laenge.first == karte.max_by { |w| w.length }",
+                "say": "<code>nach_laenge</code> beginnt mit dem längsten Wort, aber das kürzeste soll zuerst kommen. <code>sort_by</code> geht von selbst von klein nach gross: Für diese Reihenfolge brauchst du weder ein Minus noch <code>reverse</code>."
+              },
+              {
+                "if": "erste_grosse.nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"bsearch\")",
+                "say": "<code>erste_grosse</code> ist <code>nil</code>: <code>bsearch</code> hat keinen Preis gefunden. Sein Block muss bei den kleinen Preisen Nein sagen und bei allen ab 10 Ja, denn daran entscheidet sich bei jedem Blick, welche Hälfte wegfällt. Die Frage ist <code>&gt;= 10</code>."
+              },
+              {
+                "if": "nach_laenge == [\"Ei\", \"Tee\", \"Brot\", \"Speck\", \"Toast\", \"Kaffee\"] && erste_grosse == 12",
+                "say": "Beide Werte stimmen. Diese Aufgabe übt den Weg dorthin: <code>sort_by</code> ordnet <code>nach_laenge</code>, und <code>bsearch</code> findet <code>erste_grosse</code>, in einer langen Liste mit viel weniger Blicken als <code>find</code>."
+              }
+            ]
           }
         ]
       },
@@ -11873,9 +12251,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Two keys again, as with the leaderboard: the length first, then the word itself. For <code>bsearch</code> the block asks “is this price already big enough?”."
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"bsearch\") && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:sorted_words\\s*=\\s*(?:\\[\\s*[\"']|%w)|first_big\\s*=\\s*12\\b)/)",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code> and <code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>.",
-            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
+            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }",
+            "feedback": [
+              {
+                "if": "sorted_words == menu.sort",
+                "say": "<code>sorted_words</code> goes by the alphabet alone. The length has to decide first: let the block of <code>sort_by</code> return an array with the length, then the word. Ruby looks at the word only when two lengths are equal."
+              },
+              {
+                "if": "sorted_words.first == menu.max_by { |w| w.length }",
+                "say": "<code>sorted_words</code> begins with the longest word, but the shortest should come first. <code>sort_by</code> goes from small to large by itself: with this order you need neither a minus nor <code>reverse</code>."
+              },
+              {
+                "if": "first_big.nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"bsearch\")",
+                "say": "<code>first_big</code> is <code>nil</code>: <code>bsearch</code> found no price. Its block has to say no for the small prices and yes for all from 10 on, because at each look it decides which half to drop. The question is <code>&gt;= 10</code>."
+              },
+              {
+                "if": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12",
+                "say": "Both values are right. This task practises the way there: <code>sort_by</code> puts <code>sorted_words</code> in order, and <code>bsearch</code> finds <code>first_big</code>, with far fewer looks than <code>find</code> in a long list."
+              }
+            ]
           }
         ]
       },
@@ -11998,9 +12394,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ランキングと同じで、キーは2つ。まず長さ、次に単語そのもの。<code>bsearch</code>のブロックは「この値段はもう十分大きい？」って聞くんだ。"
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"bsearch\") && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:sorted_words\\s*=\\s*(?:\\[\\s*[\"']|%w)|first_big\\s*=\\s*12\\b)/)",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code>、<code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>だよ。",
-            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
+            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }",
+            "feedback": [
+              {
+                "if": "sorted_words == menu.sort",
+                "say": "<code>sorted_words</code>が、アルファベット順だけで並んでるよ。先に決めるのは長さなんだ。<code>sort_by</code>のブロックで、長さ、単語の順に入れた配列を返そう。Rubyが単語を見るのは、長さが同じときだけだよ。"
+              },
+              {
+                "if": "sorted_words.first == menu.max_by { |w| w.length }",
+                "say": "<code>sorted_words</code>が、いちばん長い単語から始まってるよ。先に来るのは、いちばん短い単語なんだ。<code>sort_by</code>はもともと小さいほうから並べるから、この順番ならマイナスも<code>reverse</code>もいらないよ。"
+              },
+              {
+                "if": "first_big.nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"bsearch\")",
+                "say": "<code>first_big</code>が<code>nil</code>だよ。<code>bsearch</code>が値段を見つけられなかったんだ。ブロックは、小さい値段には「いいえ」、10以上にはどれも「はい」と答える必要があるよ。その答えで、どちらの半分を捨てるかを決めるからね。聞くのは<code>&gt;= 10</code>だよ。"
+              },
+              {
+                "if": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12",
+                "say": "値は2つとも合ってるよ。この課題は、そこまでの道のりの練習なんだ。<code>sorted_words</code>は<code>sort_by</code>で並べて、<code>first_big</code>は<code>bsearch</code>で見つけよう。長いリストなら、<code>find</code>よりずっと少ない回数で見つかるよ。"
+              }
+            ]
           }
         ]
       },
@@ -12123,9 +12537,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "De nouveau deux clés, comme pour le classement : d’abord la longueur, puis le mot lui-même. Pour <code>bsearch</code>, le bloc demande « ce prix est-il déjà assez grand ? »."
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"bsearch\") && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:sorted_words\\s*=\\s*(?:\\[\\s*[\"']|%w)|first_big\\s*=\\s*12\\b)/)",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code> et <code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>.",
-            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
+            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }",
+            "feedback": [
+              {
+                "if": "sorted_words == menu.sort",
+                "say": "<code>sorted_words</code> suit seulement l’alphabet. C’est la longueur qui doit décider d’abord : faites renvoyer au bloc de <code>sort_by</code> un array avec la longueur, puis le mot. Ruby ne regarde le mot que si deux longueurs sont égales."
+              },
+              {
+                "if": "sorted_words.first == menu.max_by { |w| w.length }",
+                "say": "<code>sorted_words</code> commence par le mot le plus long, mais le plus court doit venir d’abord. <code>sort_by</code> va de lui-même du petit au grand : pour cet ordre, il ne faut ni moins ni <code>reverse</code>."
+              },
+              {
+                "if": "first_big.nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"bsearch\")",
+                "say": "<code>first_big</code> vaut <code>nil</code> : <code>bsearch</code> n’a trouvé aucun prix. Son bloc doit dire non pour les petits prix et oui pour tous à partir de 10, car c’est ainsi qu’il choisit à chaque regard la moitié à écarter. La question est <code>&gt;= 10</code>."
+              },
+              {
+                "if": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12",
+                "say": "Les deux valeurs sont bonnes. Cet exercice entraîne le chemin qui y mène : <code>sort_by</code> met <code>sorted_words</code> en ordre, et <code>bsearch</code> trouve <code>first_big</code>, avec bien moins de regards que <code>find</code> dans une longue liste."
+              }
+            ]
           }
         ]
       },
@@ -12248,9 +12680,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Di nuovo due chiavi, come per la classifica: prima la lunghezza, poi la parola stessa. Per <code>bsearch</code> il blocco chiede “questo prezzo è già abbastanza alto?”."
             ],
-            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").include?(\"bsearch\")",
+            "check": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/(?<!\\\\)\\#\\{[^}]*/).join(\" \") }.include?(\"bsearch\") && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:sorted_words\\s*=\\s*(?:\\[\\s*[\"']|%w)|first_big\\s*=\\s*12\\b)/)",
             "hint": "<code>sorted_words = menu.sort_by { |w| [w.length, w] }</code> e <code>first_big = prices.bsearch { |price| price &gt;= 10 }</code>.",
-            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }"
+            "solution": "menu = %w[bacon egg toast jam coffee tea]\nprices = [1, 3, 4, 7, 12, 18, 25, 40]\n\nsorted_words = menu.sort_by { |w| [w.length, w] }\nfirst_big = prices.bsearch { |price| price >= 10 }",
+            "feedback": [
+              {
+                "if": "sorted_words == menu.sort",
+                "say": "<code>sorted_words</code> segue solo l'alfabeto. Prima deve decidere la lunghezza: fai restituire al blocco di <code>sort_by</code> un array con la lunghezza e poi la parola. Ruby guarda la parola solo quando due lunghezze sono uguali."
+              },
+              {
+                "if": "sorted_words.first == menu.max_by { |w| w.length }",
+                "say": "<code>sorted_words</code> comincia con la parola più lunga, ma la più corta deve venire per prima. <code>sort_by</code> va da solo dal piccolo al grande: per quest'ordine non servono né un meno né <code>reverse</code>."
+              },
+              {
+                "if": "first_big.nil? && code.gsub(/#(?!\\{).*/, \"\").include?(\"bsearch\")",
+                "say": "<code>first_big</code> è <code>nil</code>: <code>bsearch</code> non ha trovato nessun prezzo. Il suo blocco deve dire no per i prezzi piccoli e sì per tutti da 10 in su, perché è così che a ogni sguardo sceglie quale metà scartare. La domanda è <code>&gt;= 10</code>."
+              },
+              {
+                "if": "sorted_words == [\"egg\", \"jam\", \"tea\", \"bacon\", \"toast\", \"coffee\"] && first_big == 12",
+                "say": "I due valori sono giusti. Questo esercizio allena la strada per arrivarci: <code>sort_by</code> mette in ordine <code>sorted_words</code>, e <code>bsearch</code> trova <code>first_big</code>, in un elenco lungo con molti meno sguardi di <code>find</code>."
+              }
+            ]
           }
         ]
       }
@@ -12363,9 +12813,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Das Muster braucht zwei Gruppen: <code>(\\w+)</code> für den Namen und <code>(\\d+)</code> für die Zahl, dazwischen Doppelpunkt und Leerzeichen. Für die Summe nimmst du <code>sum</code> mit einem Block – die zweite Hälfte jedes Paars ist noch ein String."
             ],
-            "check": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && gesamt == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:paare\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|gesamt\\s*=\\s*22\\b)/)",
+            "check": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && gesamt == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:paare\\s*=\\s*\\[\\s*(?:\\[\\s*[\"']|%w)|gesamt\\s*=\\s*(?:22|3\\s*\\+\\s*12)\\b)/)",
             "hint": "<code>paare = bericht.scan(/(\\w+): (\\d+)/)</code> und <code>gesamt = paare.sum { |name, zahl| zahl.to_i }</code>.",
-            "solution": "bericht = \"Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen\"\npaare = bericht.scan(/(\\w+): (\\d+)/)\ngesamt = paare.sum { |name, zahl| zahl.to_i }"
+            "solution": "bericht = \"Chunky: 3 Streifen, Kaz: 12 Streifen, Isi: 7 Streifen\"\npaare = bericht.scan(/(\\w+): (\\d+)/)\ngesamt = paare.sum { |name, zahl| zahl.to_i }",
+            "feedback": [
+              {
+                "if": "paare == bericht.scan(/\\w+: \\d+/)",
+                "say": "Das Muster findet die richtigen Stellen, aber <code>paare</code> enthält jede in einem Stück. Ohne runde Klammern gibt <code>scan</code> die ganze Fundstelle zurück. Setz Klammern um den Namen und um die Zahl, dann bekommst du beide getrennt."
+              },
+              {
+                "if": "[/(\\w+): (\\d)/, /(\\w): (\\d+)/, /(\\w): (\\d)/].any? { |pattern| paare == bericht.scan(pattern) }",
+                "say": "Die Gruppen sind da, aber ein Name oder eine Zahl ist abgeschnitten: <code>\\w</code> und <code>\\d</code> stehen je für ein einziges Zeichen. Ein <code>+</code> dahinter, innerhalb der Klammern, heisst „eins oder mehr“."
+              },
+              {
+                "if": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && [[3, 12, 7], [\"3\", \"12\", \"7\"], \"3127\"].include?(gesamt)",
+                "say": "Die Paare stimmen, aber in <code>gesamt</code> sind die Zahlen noch nicht zusammengezählt. Was ein Muster findet, ist immer ein String, auch <code>\"12\"</code>. Gib <code>sum</code> einen Block, der die zweite Hälfte jedes Paars mit <code>to_i</code> zur Zahl macht."
+              },
+              {
+                "if": "paare == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && gesamt == 22",
+                "say": "Die Werte stimmen, aber Zahlen oder Namen sind von Hand eingetippt. Lass Ruby sie lesen, damit auch ein neuer Bericht geht: <code>paare</code> aus <code>bericht</code> mit <code>scan</code>, <code>gesamt</code> aus <code>paare</code> mit <code>sum</code>."
+              }
+            ]
           }
         ]
       },
@@ -12476,9 +12944,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "The pattern needs two groups: <code>(\\w+)</code> for the name and <code>(\\d+)</code> for the number, with the colon and a space in between. For the sum, use <code>sum</code> with a block – the second half of every pair is still a string."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*(?:\\[\\s*[\"']|%w)|total\\s*=\\s*(?:22|3\\s*\\+\\s*12)\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> and <code>total = pairs.sum { |name, number| number.to_i }</code>.",
-            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
+            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }",
+            "feedback": [
+              {
+                "if": "pairs == report.scan(/\\w+: \\d+/)",
+                "say": "The pattern finds the right places, but <code>pairs</code> holds each one in one piece. Without round brackets <code>scan</code> returns the whole match. Put brackets around the name and around the number, and you get the two apart."
+              },
+              {
+                "if": "[/(\\w+): (\\d)/, /(\\w): (\\d+)/, /(\\w): (\\d)/].any? { |pattern| pairs == report.scan(pattern) }",
+                "say": "The groups are there, but a name or a number is cut short: <code>\\w</code> and <code>\\d</code> each stand for one single character. A <code>+</code> behind it, inside the brackets, means “one or more”."
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && [[3, 12, 7], [\"3\", \"12\", \"7\"], \"3127\"].include?(total)",
+                "say": "The pairs are right, but in <code>total</code> the numbers are not added up yet. What a pattern finds is always a string, even <code>\"12\"</code>. Give <code>sum</code> a block that turns the second half of each pair into a number with <code>to_i</code>."
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22",
+                "say": "The values are right, but numbers or names are typed in. Let Ruby read them, so that a new report works too: <code>pairs</code> from <code>report</code> with <code>scan</code>, <code>total</code> from <code>pairs</code> with <code>sum</code>."
+              }
+            ]
           }
         ]
       },
@@ -12589,9 +13075,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "パターンにはグループが2つ必要だよ。名前の<code>(\\w+)</code>と数の<code>(\\d+)</code>、間にコロンと空白。合計はブロックつきの<code>sum</code>で。ペアの後ろ半分はまだ文字列だからね。"
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*(?:\\[\\s*[\"']|%w)|total\\s*=\\s*(?:22|3\\s*\\+\\s*12)\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code>、<code>total = pairs.sum { |name, number| number.to_i }</code>だよ。",
-            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
+            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }",
+            "feedback": [
+              {
+                "if": "pairs == report.scan(/\\w+: \\d+/)",
+                "say": "パターンは正しい場所を見つけてるよ。でも、<code>pairs</code>の中身は、名前と数がくっついたままなんだ。丸かっこがないと、<code>scan</code>は見つけたもの全体を返すんだよ。名前と数をそれぞれかっこで囲めば、別々に出てくるよ。"
+              },
+              {
+                "if": "[/(\\w+): (\\d)/, /(\\w): (\\d+)/, /(\\w): (\\d)/].any? { |pattern| pairs == report.scan(pattern) }",
+                "say": "グループはできてるよ。でも、名前か数が途中で切れてるんだ。<code>\\w</code>も<code>\\d</code>も、表すのは1文字だけだからね。かっこの中で、うしろに<code>+</code>をつけると「1つ以上」になるよ。"
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && [[3, 12, 7], [\"3\", \"12\", \"7\"], \"3127\"].include?(total)",
+                "say": "ペアは合ってるよ。でも、<code>total</code>では数がまだたされてないんだ。パターンで見つかるものは、<code>\"12\"</code>でもいつも文字列だよ。<code>sum</code>のブロックで、ペアの後ろ半分を<code>to_i</code>で数にしよう。"
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22",
+                "say": "値は合ってるけど、数か名前が手で書かれてるよ。新しい報告でもうまくいくように、Rubyに読み取らせよう。<code>pairs</code>は<code>report</code>から<code>scan</code>で、<code>total</code>は<code>pairs</code>から<code>sum</code>で出すんだ。"
+              }
+            ]
           }
         ]
       },
@@ -12702,9 +13206,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Le motif a besoin de deux groupes : <code>(\\w+)</code> pour le nom et <code>(\\d+)</code> pour le nombre, avec le deux-points et un espace entre les deux. Pour la somme, utilisez <code>sum</code> avec un bloc – la seconde moitié de chaque paire est encore une chaîne."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*(?:\\[\\s*[\"']|%w)|total\\s*=\\s*(?:22|3\\s*\\+\\s*12)\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> et <code>total = pairs.sum { |name, number| number.to_i }</code>.",
-            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
+            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }",
+            "feedback": [
+              {
+                "if": "pairs == report.scan(/\\w+: \\d+/)",
+                "say": "Le motif trouve les bons endroits, mais <code>pairs</code> contient chacun d’un seul bloc. Sans parenthèses, <code>scan</code> renvoie tout ce qui correspond. Mettez des parenthèses autour du nom et autour du nombre, et vous obtenez les deux séparément."
+              },
+              {
+                "if": "[/(\\w+): (\\d)/, /(\\w): (\\d+)/, /(\\w): (\\d)/].any? { |pattern| pairs == report.scan(pattern) }",
+                "say": "Les groupes sont là, mais un nom ou un nombre est coupé : <code>\\w</code> et <code>\\d</code> représentent chacun un seul caractère. Un <code>+</code> juste après, dans les parenthèses, veut dire « un ou plusieurs »."
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && [[3, 12, 7], [\"3\", \"12\", \"7\"], \"3127\"].include?(total)",
+                "say": "Les paires sont bonnes, mais dans <code>total</code>, les nombres ne sont pas encore additionnés. Ce qu’un motif trouve est toujours une chaîne, même <code>\"12\"</code>. Donnez à <code>sum</code> un bloc qui convertit la seconde moitié de chaque paire avec <code>to_i</code>."
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22",
+                "say": "Les valeurs sont bonnes, mais des nombres ou des noms sont saisis à la main. Laissez Ruby les lire, pour qu’un nouveau rapport marche aussi : <code>pairs</code> à partir de <code>report</code> avec <code>scan</code>, <code>total</code> à partir de <code>pairs</code> avec <code>sum</code>."
+              }
+            ]
           }
         ]
       },
@@ -12815,9 +13337,27 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lo schema ha bisogno di due gruppi: <code>(\\w+)</code> per il nome e <code>(\\d+)</code> per il numero, con in mezzo i due punti e uno spazio. Per la somma usa <code>sum</code> con un blocco: la seconda metà di ogni coppia è ancora una stringa."
             ],
-            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*\\[\\s*[\"']Chunky|total\\s*=\\s*22\\b)/)",
+            "check": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22 && !code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(/^\\s*(?:pairs\\s*=\\s*\\[\\s*(?:\\[\\s*[\"']|%w)|total\\s*=\\s*(?:22|3\\s*\\+\\s*12)\\b)/)",
             "hint": "<code>pairs = report.scan(/(\\w+): (\\d+)/)</code> e <code>total = pairs.sum { |name, number| number.to_i }</code>.",
-            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }"
+            "solution": "report = \"Chunky: 3 strips, Kaz: 12 strips, Isi: 7 strips\"\npairs = report.scan(/(\\w+): (\\d+)/)\ntotal = pairs.sum { |name, number| number.to_i }",
+            "feedback": [
+              {
+                "if": "pairs == report.scan(/\\w+: \\d+/)",
+                "say": "Lo schema trova i punti giusti, ma <code>pairs</code> li contiene tutti d'un pezzo. Senza parentesi tonde <code>scan</code> restituisce l'intera corrispondenza. Metti le parentesi attorno al nome e attorno al numero, e li ottieni separati."
+              },
+              {
+                "if": "[/(\\w+): (\\d)/, /(\\w): (\\d+)/, /(\\w): (\\d)/].any? { |pattern| pairs == report.scan(pattern) }",
+                "say": "I gruppi ci sono, ma un nome o un numero è tagliato: <code>\\w</code> e <code>\\d</code> valgono ciascuno per un solo carattere. Un <code>+</code> subito dopo, dentro le parentesi, vuol dire “uno o più”."
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && [[3, 12, 7], [\"3\", \"12\", \"7\"], \"3127\"].include?(total)",
+                "say": "Le coppie sono giuste, ma in <code>total</code> i numeri non sono ancora sommati. Quello che uno schema trova è sempre una stringa, anche <code>\"12\"</code>. Dai a <code>sum</code> un blocco che converte la seconda metà di ogni coppia con <code>to_i</code>."
+              },
+              {
+                "if": "pairs == [[\"Chunky\", \"3\"], [\"Kaz\", \"12\"], [\"Isi\", \"7\"]] && total == 22",
+                "say": "I valori sono giusti, ma ci sono numeri o nomi scritti a mano. Falli leggere a Ruby, così funziona anche un nuovo rapporto: <code>pairs</code> da <code>report</code> con <code>scan</code>, <code>total</code> da <code>pairs</code> con <code>sum</code>."
+              }
+            ]
           }
         ]
       }
@@ -12942,7 +13482,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "tabelle == \"Artikel\".ljust(12) + \"Preis\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + einkauf.map { |artikel, preis| artikel.ljust(12) + format(\"%6.2f\", preis) }.join(\"\\n\") && ->(src) { src.match?(/\\btabelle\\b/) && !src.match?(/Brot\\s+2\\.00/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>zeilen = einkauf.map { |artikel, preis| artikel.ljust(12) + format(\"%6.2f\", preis) }</code>, dann <code>tabelle = \"Artikel\".ljust(12) + \"Preis\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + zeilen.join(\"\\n\")</code>.",
-            "solution": "einkauf = { \"Speck\" => 4.5, \"Brot\" => 2, \"Honig\" => 6.8 }\nzeilen = einkauf.map { |artikel, preis| artikel.ljust(12) + format(\"%6.2f\", preis) }\ntabelle = \"Artikel\".ljust(12) + \"Preis\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + zeilen.join(\"\\n\")"
+            "solution": "einkauf = { \"Speck\" => 4.5, \"Brot\" => 2, \"Honig\" => 6.8 }\nzeilen = einkauf.map { |artikel, preis| artikel.ljust(12) + format(\"%6.2f\", preis) }\ntabelle = \"Artikel\".ljust(12) + \"Preis\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + zeilen.join(\"\\n\")",
+            "feedback": [
+              {
+                "if": "tabelle.is_a?(Array) || tabelle.lines.length < einkauf.length + 2",
+                "say": "<code>tabelle</code> ist noch kein einzelner String mit allen Zeilen: eine Kopfzeile, die Striche, dann eine Zeile pro Artikel. <code>+</code> klebt ohne Umbruch, also setz ein <code>\"\\n\"</code> nach der Kopfzeile und nach den Strichen. Bei einem Array erledigt das <code>join(\"\\n\")</code>."
+              },
+              {
+                "if": "tabelle.lines.first.chomp != \"Artikel\".ljust(12) + \"Preis\".rjust(6)",
+                "say": "Die Kopfzeile passt noch nicht. Sie wird aufgefüllt wie die Zeilen darunter: <code>Artikel</code> auf 12 Zeichen mit <code>ljust</code>, <code>Preis</code> auf 6 mit <code>rjust</code>, und nichts dazwischen."
+              },
+              {
+                "if": "tabelle.end_with?(\"\\n\")",
+                "say": "Jede Zeile von <code>tabelle</code> endet mit einem Umbruch, auch die letzte. Der Umbruch gehört nur zwischen die Zeilen: Bau die Artikelzeilen ohne ihn und verbinde sie mit <code>join(\"\\n\")</code>."
+              },
+              {
+                "if": "tabelle == \"Artikel\".ljust(12) + \"Preis\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + einkauf.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\")",
+                "say": "Die Tabelle stimmt, aber die Artikelzeilen sind von Hand eingetippt. Lass Ruby sie aus <code>einkauf</code> bauen, damit ein neuer Artikel seine Zeile von selbst bekommt: <code>map</code> macht aus jedem Paar eine Zeile."
+              }
+            ]
           }
         ]
       },
@@ -13064,7 +13622,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\") && ->(src) { src.match?(/\\btable\\b/) && !src.match?(/Bread\\s+2\\.00/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>lines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }</code>, then <code>table = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")</code>.",
-            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")"
+            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")",
+            "feedback": [
+              {
+                "if": "table.is_a?(Array) || table.lines.length < shopping.length + 2",
+                "say": "<code>table</code> is not one string with all its lines yet: a header, the dashes, then a line for each item. <code>+</code> glues without a break, so put a <code>\"\\n\"</code> after the header and after the dashes. <code>join(\"\\n\")</code> does it for an array."
+              },
+              {
+                "if": "table.lines.first.chomp != \"Item\".ljust(12) + \"Price\".rjust(6)",
+                "say": "The header line does not fit yet. It is padded like the lines below it: <code>Item</code> on 12 characters with <code>ljust</code>, <code>Price</code> on 6 with <code>rjust</code>, and nothing in between."
+              },
+              {
+                "if": "table.end_with?(\"\\n\")",
+                "say": "Each line of <code>table</code> ends with a line break, the last one too. The break belongs only between the lines: build the item lines without one and connect them with <code>join(\"\\n\")</code>."
+              },
+              {
+                "if": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\")",
+                "say": "The table is right, but the item lines are typed in. Let Ruby build them from <code>shopping</code>, so that a new item gets its line by itself: <code>map</code> makes one line per pair."
+              }
+            ]
           }
         ]
       },
@@ -13186,7 +13762,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\") && ->(src) { src.match?(/\\btable\\b/) && !src.match?(/Bread\\s+2\\.00/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>lines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }</code>、それから<code>table = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")</code>だよ。",
-            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")"
+            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")",
+            "feedback": [
+              {
+                "if": "table.is_a?(Array) || table.lines.length < shopping.length + 2",
+                "say": "<code>table</code>が、まだ全部の行をもつ1つの文字列になってないよ。見出し、ダッシュの線、それから1品1行だね。<code>+</code>は改行なしでくっつけるから、見出しのあとと線のあとに<code>\"\\n\"</code>を入れよう。配列なら<code>join(\"\\n\")</code>がやってくれるよ。"
+              },
+              {
+                "if": "table.lines.first.chomp != \"Item\".ljust(12) + \"Price\".rjust(6)",
+                "say": "見出し行がまだ合ってないよ。下の行と同じように、空白で幅をそろえるんだ。<code>Item</code>は<code>ljust</code>で12文字、<code>Price</code>は<code>rjust</code>で6文字。間には何も入れないよ。"
+              },
+              {
+                "if": "table.end_with?(\"\\n\")",
+                "say": "<code>table</code>のどの行も改行で終わっていて、最後の行にもついてるよ。改行は、行と行の間だけなんだ。品物の行は改行なしで作って、<code>join(\"\\n\")</code>でつなごう。"
+              },
+              {
+                "if": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\")",
+                "say": "表は合ってるけど、品物の行が手で書かれてるよ。新しい品物の行もひとりでにできるように、<code>shopping</code>からRubyに作らせよう。<code>map</code>が、ペア1つから1行を作ってくれるよ。"
+              }
+            ]
           }
         ]
       },
@@ -13308,7 +13902,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\") && ->(src) { src.match?(/\\btable\\b/) && !src.match?(/Bread\\s+2\\.00/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>lines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }</code>, puis <code>table = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")</code>.",
-            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")"
+            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")",
+            "feedback": [
+              {
+                "if": "table.is_a?(Array) || table.lines.length < shopping.length + 2",
+                "say": "<code>table</code> n’est pas encore une seule chaîne avec toutes ses lignes : un en-tête, les tirets, puis une ligne par article. <code>+</code> colle sans retour à la ligne : mettez un <code>\"\\n\"</code> après l’en-tête et après les tirets. Pour un array, <code>join(\"\\n\")</code> s’en charge."
+              },
+              {
+                "if": "table.lines.first.chomp != \"Item\".ljust(12) + \"Price\".rjust(6)",
+                "say": "La ligne d’en-tête ne convient pas encore. Elle se complète comme les lignes du dessous : <code>Item</code> sur 12 caractères avec <code>ljust</code>, <code>Price</code> sur 6 avec <code>rjust</code>, et rien entre les deux."
+              },
+              {
+                "if": "table.end_with?(\"\\n\")",
+                "say": "Chaque ligne de <code>table</code> se termine par un retour à la ligne, même la dernière. Il n’a sa place qu’entre les lignes : construisez les lignes d’articles sans lui et reliez-les avec <code>join(\"\\n\")</code>."
+              },
+              {
+                "if": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\")",
+                "say": "Le tableau est bon, mais les lignes d’articles sont saisies à la main. Laissez Ruby les construire à partir de <code>shopping</code>, pour qu’un nouvel article ait sa ligne tout seul : <code>map</code> fait une ligne de chaque paire."
+              }
+            ]
           }
         ]
       },
@@ -13430,7 +14042,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\") && ->(src) { src.match?(/\\btable\\b/) && !src.match?(/Bread\\s+2\\.00/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>lines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }</code>, poi <code>table = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")</code>.",
-            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")"
+            "solution": "shopping = { \"Bacon\" => 4.5, \"Bread\" => 2, \"Honey\" => 6.8 }\nlines = shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }\ntable = \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + lines.join(\"\\n\")",
+            "feedback": [
+              {
+                "if": "table.is_a?(Array) || table.lines.length < shopping.length + 2",
+                "say": "<code>table</code> non è ancora un'unica stringa con tutte le sue righe: un'intestazione, i trattini, poi una riga per articolo. <code>+</code> incolla senza andare a capo, quindi metti un <code>\"\\n\"</code> dopo l'intestazione e dopo i trattini. Per un array ci pensa <code>join(\"\\n\")</code>."
+              },
+              {
+                "if": "table.lines.first.chomp != \"Item\".ljust(12) + \"Price\".rjust(6)",
+                "say": "La riga di intestazione non va ancora bene. Si riempie come le righe sotto: <code>Item</code> su 12 caratteri con <code>ljust</code>, <code>Price</code> su 6 con <code>rjust</code>, e niente in mezzo."
+              },
+              {
+                "if": "table.end_with?(\"\\n\")",
+                "say": "Ogni riga di <code>table</code> finisce con un a capo, anche l'ultima. L'a capo va solo tra una riga e l'altra: costruisci le righe degli articoli senza, e uniscile con <code>join(\"\\n\")</code>."
+              },
+              {
+                "if": "table == \"Item\".ljust(12) + \"Price\".rjust(6) + \"\\n\" + \"-\" * 18 + \"\\n\" + shopping.map { |item, price| item.ljust(12) + format(\"%6.2f\", price) }.join(\"\\n\")",
+                "say": "La tabella è giusta, ma le righe degli articoli sono scritte a mano. Falle costruire a Ruby da <code>shopping</code>, così un nuovo articolo ha la sua riga da solo: <code>map</code> fa una riga di ogni coppia."
+              }
+            ]
           }
         ]
       }
@@ -13562,7 +14192,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-mit-speck\", \"jalapeno-pizza\"] && ->(src) { src.match?(/\\bslugs\\b/) && !src.match?(/jalapeno/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>slugs = gerichte.map { |gericht| gericht.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\") }</code>",
-            "solution": "gerichte = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n            \"Crêpe mit Speck\", \"Jalapeño-Pizza\"]\n\nslugs = gerichte.map do |gericht|\n  gericht.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend"
+            "solution": "gerichte = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n            \"Crêpe mit Speck\", \"Jalapeño-Pizza\"]\n\nslugs = gerichte.map do |gericht|\n  gericht.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend",
+            "feedback": [
+              {
+                "if": "slugs.any? { |slug| slug.match?(/\\p{Mn}/) }",
+                "say": "Die Akzente sind noch da: <code>:nfd</code> nimmt die Buchstaben nur auseinander, und der Akzent folgt seinem Buchstaben jetzt als eigenes Zeichen. Entferne diese mit <code>gsub(/\\p{Mn}/, \"\")</code>, nach dem <code>unicode_normalize</code>."
+              },
+              {
+                "if": "slugs != gerichte && slugs.any? { |slug| !slug.ascii_only? }",
+                "say": "Die Akzente sind noch da: In diesen Slugs ist ein <code>è</code> ein einziger Codepoint, und <code>\\p{Mn}</code> findet darin keinen Akzent zum Entfernen. Nimm die Buchstaben zuerst mit <code>unicode_normalize(:nfd)</code> auseinander und entferne erst dann die Akzente."
+              },
+              {
+                "if": "slugs.any? { |slug| slug.match?(/[A-Z\\s]/) }",
+                "say": "Die Akzente sind weg, aber in <code>slugs</code> steht noch ein Grossbuchstabe oder ein Leerzeichen. <code>downcase</code> macht die Buchstaben klein, und <code>gsub(\" \", \"-\")</code> ersetzt jedes Leerzeichen; <code>sub</code> hört nach dem ersten auf."
+              },
+              {
+                "if": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-mit-speck\", \"jalapeno-pizza\"]",
+                "say": "Die Slugs stimmen, aber mindestens einer ist von Hand eingetippt. Lass Ruby sie aus <code>gerichte</code> machen, damit auch das nächste Gericht seine Adresse bekommt: ein <code>map</code>, mit den Schritten in seinem Block."
+              }
+            ]
           }
         ]
       },
@@ -13691,7 +14339,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"] && ->(src) { src.match?(/\\bslugs\\b/) && !src.match?(/jalapeno/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>slugs = dishes.map { |dish| dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\") }</code>",
-            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend"
+            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend",
+            "feedback": [
+              {
+                "if": "slugs.any? { |slug| slug.match?(/\\p{Mn}/) }",
+                "say": "The accents are still there: <code>:nfd</code> only takes the letters apart, and the accent now follows its letter as a character of its own. Remove these with <code>gsub(/\\p{Mn}/, \"\")</code>, after the <code>unicode_normalize</code>."
+              },
+              {
+                "if": "slugs != dishes && slugs.any? { |slug| !slug.ascii_only? }",
+                "say": "The accents are still there: in these slugs an <code>è</code> is one single code point, and <code>\\p{Mn}</code> finds no accent to remove in it. Take the letters apart first, with <code>unicode_normalize(:nfd)</code>, and only then remove the accents."
+              },
+              {
+                "if": "slugs.any? { |slug| slug.match?(/[A-Z\\s]/) }",
+                "say": "The accents are gone, but there is still a capital letter or a space in <code>slugs</code>. <code>downcase</code> makes the letters small, and <code>gsub(\" \", \"-\")</code> replaces every space; <code>sub</code> stops after the first."
+              },
+              {
+                "if": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"]",
+                "say": "The slugs are right, but at least one is typed in. Let Ruby make them out of <code>dishes</code>, so that the next dish gets its address too: one <code>map</code>, with the steps in its block."
+              }
+            ]
           }
         ]
       },
@@ -13820,7 +14486,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"] && ->(src) { src.match?(/\\bslugs\\b/) && !src.match?(/jalapeno/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>slugs = dishes.map { |dish| dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\") }</code>だよ。",
-            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend"
+            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend",
+            "feedback": [
+              {
+                "if": "slugs.any? { |slug| slug.match?(/\\p{Mn}/) }",
+                "say": "アクセントがまだ残ってるよ。<code>:nfd</code>は文字を分けるだけで、アクセントは別の文字としてすぐうしろにいるんだ。<code>unicode_normalize</code>のあとに、<code>gsub(/\\p{Mn}/, \"\")</code>で取りのぞこう。"
+              },
+              {
+                "if": "slugs != dishes && slugs.any? { |slug| !slug.ascii_only? }",
+                "say": "アクセントがまだ残ってるよ。このスラッグの<code>è</code>は1つのコードポイントだから、<code>\\p{Mn}</code>で取りのぞけるアクセントが見つからないんだ。先に<code>unicode_normalize(:nfd)</code>で文字を分けて、それからアクセントを取りのぞこう。"
+              },
+              {
+                "if": "slugs.any? { |slug| slug.match?(/[A-Z\\s]/) }",
+                "say": "アクセントは消えたよ。でも、<code>slugs</code>にまだ大文字か空白が残ってるんだ。<code>downcase</code>で小文字にして、空白は<code>gsub(\" \", \"-\")</code>で全部置きかえよう。<code>sub</code>だと、最初の1つで止まってしまうよ。"
+              },
+              {
+                "if": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"]",
+                "say": "スラッグは合ってるけど、手で書かれたものがあるよ。次の料理にもアドレスができるように、<code>dishes</code>からRubyに作らせよう。<code>map</code>を1つ使って、ブロックの中に手順を並べるんだ。"
+              }
+            ]
           }
         ]
       },
@@ -13949,7 +14633,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"] && ->(src) { src.match?(/\\bslugs\\b/) && !src.match?(/jalapeno/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>slugs = dishes.map { |dish| dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\") }</code>",
-            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend"
+            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend",
+            "feedback": [
+              {
+                "if": "slugs.any? { |slug| slug.match?(/\\p{Mn}/) }",
+                "say": "Les accents sont encore là : <code>:nfd</code> ne fait que décomposer les lettres, et l’accent suit maintenant sa lettre comme un caractère à part. Supprimez-les avec <code>gsub(/\\p{Mn}/, \"\")</code>, après le <code>unicode_normalize</code>."
+              },
+              {
+                "if": "slugs != dishes && slugs.any? { |slug| !slug.ascii_only? }",
+                "say": "Les accents sont encore là : dans ces slugs, un <code>è</code> est un seul point de code, et <code>\\p{Mn}</code> n’y trouve aucun accent à supprimer. Décomposez d’abord les lettres avec <code>unicode_normalize(:nfd)</code>, et supprimez les accents seulement ensuite."
+              },
+              {
+                "if": "slugs.any? { |slug| slug.match?(/[A-Z\\s]/) }",
+                "say": "Les accents ont disparu, mais il reste une majuscule ou un espace dans <code>slugs</code>. <code>downcase</code> met les lettres en minuscules, et <code>gsub(\" \", \"-\")</code> remplace chaque espace ; <code>sub</code> s’arrête après le premier."
+              },
+              {
+                "if": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"]",
+                "say": "Les slugs sont bons, mais au moins un est saisi à la main. Laissez Ruby les créer à partir de <code>dishes</code>, pour que le prochain plat ait aussi son adresse : un seul <code>map</code>, avec les étapes dans son bloc."
+              }
+            ]
           }
         ]
       },
@@ -14078,7 +14780,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"] && ->(src) { src.match?(/\\bslugs\\b/) && !src.match?(/jalapeno/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>slugs = dishes.map { |dish| dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\") }</code>",
-            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend"
+            "solution": "dishes = [\"Crème brûlée\", \"Café au lait\", \"Éclair\",\n          \"Crêpe with bacon\", \"Jalapeño pizza\"]\n\nslugs = dishes.map do |dish|\n  dish.unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\").downcase.gsub(\" \", \"-\")\nend",
+            "feedback": [
+              {
+                "if": "slugs.any? { |slug| slug.match?(/\\p{Mn}/) }",
+                "say": "Gli accenti ci sono ancora: <code>:nfd</code> scompone soltanto le lettere, e l'accento ora segue la sua lettera come carattere a sé. Toglili con <code>gsub(/\\p{Mn}/, \"\")</code>, dopo <code>unicode_normalize</code>."
+              },
+              {
+                "if": "slugs != dishes && slugs.any? { |slug| !slug.ascii_only? }",
+                "say": "Gli accenti ci sono ancora: in questi slug la <code>è</code> è un solo code point, e <code>\\p{Mn}</code> non ci trova nessun accento da togliere. Prima scomponi le lettere con <code>unicode_normalize(:nfd)</code>, e solo dopo togli gli accenti."
+              },
+              {
+                "if": "slugs.any? { |slug| slug.match?(/[A-Z\\s]/) }",
+                "say": "Gli accenti sono spariti, ma in <code>slugs</code> c'è ancora una maiuscola o uno spazio. <code>downcase</code> rende minuscole le lettere, e <code>gsub(\" \", \"-\")</code> sostituisce ogni spazio; <code>sub</code> si ferma dopo il primo."
+              },
+              {
+                "if": "slugs == [\"creme-brulee\", \"cafe-au-lait\", \"eclair\", \"crepe-with-bacon\", \"jalapeno-pizza\"]",
+                "say": "Gli slug sono giusti, ma almeno uno è scritto a mano. Falli creare a Ruby da <code>dishes</code>, così anche il prossimo piatto ha il suo indirizzo: un solo <code>map</code>, con i passi nel suo blocco."
+              }
+            ]
           }
         ]
       }
@@ -14202,7 +14922,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "pechmonate == [2, 3, 11] && ->(src) { src.match?(/\\bpechmonate\\b/) && !src.match?(/\\[\\s*2\\s*,\\s*3\\s*,\\s*11\\s*\\]/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>pechmonate = (1..12).select { |monat| Date.new(2026, monat, 13).friday? }</code>",
-            "solution": "require \"date\"\n\npechmonate = (1..12).select { |monat| Date.new(2026, monat, 13).friday? }"
+            "solution": "require \"date\"\n\npechmonate = (1..12).select { |monat| Date.new(2026, monat, 13).friday? }",
+            "feedback": [
+              {
+                "if": "pechmonate.first.is_a?(Date)",
+                "say": "<code>pechmonate</code> enthält ganze Daten, aber die Aufgabe möchte die Zahlen der Monate. Ruf <code>select</code> auf <code>1..12</code> auf und bau das Datum erst im Block: Dann behält <code>select</code> die Zahlen."
+              },
+              {
+                "if": "pechmonate.is_a?(Array) && pechmonate.include?(true)",
+                "say": "<code>pechmonate</code> enthält für jeden Monat eine Antwort, <code>true</code> oder <code>false</code>: Das ist es, was <code>map</code> sammelt. Mit <code>select</code> an seiner Stelle bleiben die Monate selbst, die mit einem <code>true</code>."
+              },
+              {
+                "if": "pechmonate.is_a?(Integer)",
+                "say": "<code>pechmonate</code> ist eine einzelne Zahl, aber die Aufgabe möchte alle Monate, in einem Array. <code>count</code> sagt nur, wie viele es sind, und <code>find</code> hört beim ersten auf; <code>select</code> behält sie alle."
+              },
+              {
+                "if": "pechmonate == [2, 3, 11]",
+                "say": "Das sind die richtigen Monate, aber sie sind von Hand eingetippt. Lass Ruby in den Kalender schauen, dann kannst du es auch nach 2027 fragen: <code>select</code> über <code>1..12</code>, und im Block <code>friday?</code> für jeden 13."
+              }
+            ]
           }
         ]
       },
@@ -14323,7 +15061,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "unlucky == [2, 3, 11] && ->(src) { src.match?(/\\bunlucky\\b/) && !src.match?(/\\[\\s*2\\s*,\\s*3\\s*,\\s*11\\s*\\]/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>unlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }</code>",
-            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }"
+            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }",
+            "feedback": [
+              {
+                "if": "unlucky.first.is_a?(Date)",
+                "say": "<code>unlucky</code> holds whole dates, but the task asks for the numbers of the months. Call <code>select</code> on <code>1..12</code> and build the date only inside the block: then <code>select</code> keeps the numbers."
+              },
+              {
+                "if": "unlucky.is_a?(Array) && unlucky.include?(true)",
+                "say": "<code>unlucky</code> holds an answer for each month, <code>true</code> or <code>false</code>: that is what <code>map</code> collects. With <code>select</code> in its place, the months themselves stay, those with a <code>true</code>."
+              },
+              {
+                "if": "unlucky.is_a?(Integer)",
+                "say": "<code>unlucky</code> is one single number, but the task asks for all the months, in an array. <code>count</code> only says how many there are, and <code>find</code> stops at the first; <code>select</code> keeps them all."
+              },
+              {
+                "if": "unlucky == [2, 3, 11]",
+                "say": "These are the right months, but they are typed in. Let Ruby look at the calendar, so that you can ask it about 2027 as well: <code>select</code> over <code>1..12</code>, and in the block <code>friday?</code> for each 13th."
+              }
+            ]
           }
         ]
       },
@@ -14444,7 +15200,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "unlucky == [2, 3, 11] && ->(src) { src.match?(/\\bunlucky\\b/) && !src.match?(/\\[\\s*2\\s*,\\s*3\\s*,\\s*11\\s*\\]/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>unlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }</code>",
-            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }"
+            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }",
+            "feedback": [
+              {
+                "if": "unlucky.first.is_a?(Date)",
+                "say": "<code>unlucky</code>に、日付がまるごと入ってるよ。課題は月の数なんだ。<code>1..12</code>に<code>select</code>を呼んで、日付はブロックの中だけで作ろう。そうすれば、<code>select</code>が残すのは数になるよ。"
+              },
+              {
+                "if": "unlucky.is_a?(Array) && unlucky.include?(true)",
+                "say": "<code>unlucky</code>に、月ごとの答えの<code>true</code>と<code>false</code>が入ってるよ。<code>map</code>が集めるのは、その答えなんだ。かわりに<code>select</code>を使えば、答えが<code>true</code>の月そのものが残るよ。"
+              },
+              {
+                "if": "unlucky.is_a?(Integer)",
+                "say": "<code>unlucky</code>が、数1つだけになってるよ。課題は、当てはまる月を全部、配列で集めることなんだ。<code>count</code>はいくつあるかを言うだけだし、<code>find</code>は最初の1つで止まるよ。<code>select</code>なら全部残るんだ。"
+              },
+              {
+                "if": "unlucky == [2, 3, 11]",
+                "say": "月は合ってるけど、手で書かれてるよ。Rubyにカレンダーを見させよう。そうすれば、2027年のことも聞けるよ。<code>1..12</code>に<code>select</code>を呼んで、ブロックの中で13日ごとに<code>friday?</code>と聞くんだ。"
+              }
+            ]
           }
         ]
       },
@@ -14565,7 +15339,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "unlucky == [2, 3, 11] && ->(src) { src.match?(/\\bunlucky\\b/) && !src.match?(/\\[\\s*2\\s*,\\s*3\\s*,\\s*11\\s*\\]/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>unlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }</code>",
-            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }"
+            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }",
+            "feedback": [
+              {
+                "if": "unlucky.first.is_a?(Date)",
+                "say": "<code>unlucky</code> contient des dates entières, mais l’exercice veut les numéros des mois. Appelez <code>select</code> sur <code>1..12</code> et ne construisez la date que dans le bloc : <code>select</code> garde alors les nombres."
+              },
+              {
+                "if": "unlucky.is_a?(Array) && unlucky.include?(true)",
+                "say": "<code>unlucky</code> contient une réponse par mois, <code>true</code> ou <code>false</code> : c’est ce que <code>map</code> rassemble. Avec <code>select</code> à sa place, ce sont les mois eux-mêmes qui restent, ceux qui ont un <code>true</code>."
+              },
+              {
+                "if": "unlucky.is_a?(Integer)",
+                "say": "<code>unlucky</code> est un seul nombre, mais l’exercice veut tous les mois, dans un array. <code>count</code> dit seulement combien il y en a, et <code>find</code> s’arrête au premier ; <code>select</code> les garde tous."
+              },
+              {
+                "if": "unlucky == [2, 3, 11]",
+                "say": "Ce sont les bons mois, mais ils sont saisis à la main. Laissez Ruby regarder le calendrier, et vous pourrez aussi l’interroger sur 2027 : <code>select</code> sur <code>1..12</code>, et dans le bloc <code>friday?</code> pour chaque 13."
+              }
+            ]
           }
         ]
       },
@@ -14686,7 +15478,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "unlucky == [2, 3, 11] && ->(src) { src.match?(/\\bunlucky\\b/) && !src.match?(/\\[\\s*2\\s*,\\s*3\\s*,\\s*11\\s*\\]/) }.call(code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 })",
             "hint": "<code>unlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }</code>",
-            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }"
+            "solution": "require \"date\"\n\nunlucky = (1..12).select { |month| Date.new(2026, month, 13).friday? }",
+            "feedback": [
+              {
+                "if": "unlucky.first.is_a?(Date)",
+                "say": "<code>unlucky</code> contiene date intere, ma l'esercizio vuole i numeri dei mesi. Richiama <code>select</code> su <code>1..12</code> e costruisci la data solo dentro il blocco: così <code>select</code> tiene i numeri."
+              },
+              {
+                "if": "unlucky.is_a?(Array) && unlucky.include?(true)",
+                "say": "<code>unlucky</code> contiene una risposta per ogni mese, <code>true</code> o <code>false</code>: è questo che <code>map</code> raccoglie. Con <code>select</code> al suo posto restano i mesi stessi, quelli con un <code>true</code>."
+              },
+              {
+                "if": "unlucky.is_a?(Integer)",
+                "say": "<code>unlucky</code> è un solo numero, ma l'esercizio vuole tutti i mesi, in un array. <code>count</code> dice soltanto quanti sono, e <code>find</code> si ferma al primo; <code>select</code> li tiene tutti."
+              },
+              {
+                "if": "unlucky == [2, 3, 11]",
+                "say": "I mesi sono quelli giusti, ma sono scritti a mano. Fai guardare il calendario a Ruby, così puoi chiedergli anche del 2027: <code>select</code> su <code>1..12</code>, e nel blocco <code>friday?</code> per ogni 13."
+              }
+            ]
           }
         ]
       }
@@ -14786,7 +15596,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "tagesgruss(\"Kaz\", 9) == \"Guten Morgen, Kaz!\" && tagesgruss(\"Kaz\", 15) == \"Guten Tag, Kaz!\" && tagesgruss(\"Ida\", 20) == \"Guten Abend, Ida!\" && tagesgruss(\"Ida\", 18) == \"Guten Abend, Ida!\" && tagesgruss(\"Kaz\") == \"Guten Tag, Kaz!\" && code.match?(/^\\s*def\\s+tagesgruss\\b/)",
             "hint": "<code>def tagesgruss(name, stunde = 12)</code>, darin <code>if stunde &lt; 12</code> → <code>\"Guten Morgen, #{name}!\"</code>, <code>elsif stunde &lt; 18</code> → Guten Tag, <code>else</code> → Guten Abend – und zwei <code>end</code>, eins für das <code>if</code>, eins für die Methode.",
-            "solution": "def tagesgruss(name, stunde = 12)\n  if stunde < 12\n    \"Guten Morgen, #{name}!\"\n  elsif stunde < 18\n    \"Guten Tag, #{name}!\"\n  else\n    \"Guten Abend, #{name}!\"\n  end\nend\n\ntagesgruss(\"Kaz\", 9)"
+            "solution": "def tagesgruss(name, stunde = 12)\n  if stunde < 12\n    \"Guten Morgen, #{name}!\"\n  elsif stunde < 18\n    \"Guten Tag, #{name}!\"\n  else\n    \"Guten Abend, #{name}!\"\n  end\nend\n\ntagesgruss(\"Kaz\", 9)",
+            "feedback": [
+              {
+                "if": "[[\"Kaz\", 9], [\"Kaz\", 15], [\"Ida\", 20]].any? { |name, hour| tagesgruss(name, hour).nil? }",
+                "say": "Bei mindestens einer Tageszeit gibt die Methode <code>nil</code> zurück. <code>puts</code> zeigt einen Satz nur an, und ein <code>if</code>, das nicht zutrifft, ergibt auch <code>nil</code>. Schreib die Sätze ohne <code>puts</code> in ein einziges <code>if</code> mit <code>elsif</code> und <code>else</code>."
+              },
+              {
+                "if": "!tagesgruss(\"Ida\", 20).include?(\"Ida\")",
+                "say": "<code>tagesgruss(\"Ida\", 20)</code> sollte Ida grüssen, aber dieser Name steht nicht im Satz. Die Methode bekommt ihn als <code>name</code>: Setz ihn mit <code>#{name}</code> ein, zwischen doppelten Anführungszeichen."
+              },
+              {
+                "if": "tagesgruss(\"Kaz\", 9).include?(\"Guten Tag\") || tagesgruss(\"Ida\", 20).include?(\"Guten Tag\")",
+                "say": "Die Methode sagt zu oft „Guten Tag“, um 9 oder um 20 Uhr. Ruby nimmt den ersten Zweig, der stimmt, und 9 ist auch kleiner als 18, so wie 20 auch mindestens 12 ist. Frag zuerst nach <code>stunde &lt; 12</code>, dann nach <code>stunde &lt; 18</code>."
+              },
+              {
+                "if": "tagesgruss(\"Ida\", 18).include?(\"Guten Tag\") || tagesgruss(\"Kaz\", 12).include?(\"Guten Morgen\")",
+                "say": "Der Gruss wechselt zu spät: „ab 12“ und „ab 18“ schliessen 12 und 18 selbst ein. <code>&lt;=</code> zählt die volle Stunde noch zur Zeit davor; <code>&lt;</code> tut das nicht."
+              }
+            ]
           }
         ]
       },
@@ -14884,7 +15712,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "greeting_for(\"Kaz\", 9) == \"Good morning, Kaz!\" && greeting_for(\"Kaz\", 15) == \"Good afternoon, Kaz!\" && greeting_for(\"Ida\", 20) == \"Good evening, Ida!\" && greeting_for(\"Ida\", 18) == \"Good evening, Ida!\" && greeting_for(\"Kaz\") == \"Good afternoon, Kaz!\" && code.match?(/^\\s*def\\s+greeting_for\\b/)",
             "hint": "<code>def greeting_for(name, hour = 12)</code>, inside it <code>if hour &lt; 12</code> → <code>\"Good morning, #{name}!\"</code>, <code>elsif hour &lt; 18</code> → afternoon, <code>else</code> → evening – and two <code>end</code>s, one for the <code>if</code>, one for the method.",
-            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)"
+            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)",
+            "feedback": [
+              {
+                "if": "[[\"Kaz\", 9], [\"Kaz\", 15], [\"Ida\", 20]].any? { |name, hour| greeting_for(name, hour).nil? }",
+                "say": "For at least one time of day the method gives back <code>nil</code>. <code>puts</code> only shows a sentence, and an <code>if</code> that does not apply gives <code>nil</code> too. Put the sentences without <code>puts</code> into one <code>if</code> with <code>elsif</code> and <code>else</code>."
+              },
+              {
+                "if": "!greeting_for(\"Ida\", 20).include?(\"Ida\")",
+                "say": "<code>greeting_for(\"Ida\", 20)</code> should greet Ida, but her name is not in the sentence. The method gets it as <code>name</code>: put it in with <code>#{name}</code>, between double quotes."
+              },
+              {
+                "if": "greeting_for(\"Kaz\", 9).include?(\"Good afternoon\") || greeting_for(\"Ida\", 20).include?(\"Good afternoon\")",
+                "say": "The method says “Good afternoon” too often, at 9 or at 20. Ruby takes the first branch that is true, and 9 is also below 18, just as 20 is also at least 12. Ask for <code>hour &lt; 12</code> first, then for <code>hour &lt; 18</code>."
+              },
+              {
+                "if": "greeting_for(\"Ida\", 18).include?(\"Good afternoon\") || greeting_for(\"Kaz\", 12).include?(\"Good morning\")",
+                "say": "The greeting changes too late: “from 12 on” and “from 18 on” include 12 and 18 themselves. <code>&lt;=</code> still counts the full hour as the time before it; <code>&lt;</code> does not."
+              }
+            ]
           }
         ]
       },
@@ -14982,7 +15828,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "greeting_for(\"Kaz\", 9) == \"Good morning, Kaz!\" && greeting_for(\"Kaz\", 15) == \"Good afternoon, Kaz!\" && greeting_for(\"Ida\", 20) == \"Good evening, Ida!\" && greeting_for(\"Ida\", 18) == \"Good evening, Ida!\" && greeting_for(\"Kaz\") == \"Good afternoon, Kaz!\" && code.match?(/^\\s*def\\s+greeting_for\\b/)",
             "hint": "<code>def greeting_for(name, hour = 12)</code>の中で、<code>if hour &lt; 12</code>なら<code>\"Good morning, #{name}!\"</code>、<code>elsif hour &lt; 18</code>ならafternoon、<code>else</code>ならevening。<code>end</code>は2つ、<code>if</code>の分とメソッドの分だよ。",
-            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)"
+            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)",
+            "feedback": [
+              {
+                "if": "[[\"Kaz\", 9], [\"Kaz\", 15], [\"Ida\", 20]].any? { |name, hour| greeting_for(name, hour).nil? }",
+                "say": "メソッドが<code>nil</code>を返す時間帯があるよ。<code>puts</code>は文を見せるだけだし、当てはまらない<code>if</code>も<code>nil</code>になるんだ。文は<code>puts</code>なしで、<code>elsif</code>と<code>else</code>のある1つの<code>if</code>にまとめよう。"
+              },
+              {
+                "if": "!greeting_for(\"Ida\", 20).include?(\"Ida\")",
+                "say": "<code>greeting_for(\"Ida\", 20)</code>はIdaにあいさつするはずなのに、その名前が文に入ってないよ。名前はメソッドに<code>name</code>として届くんだ。ダブルクォートの中に、<code>#{name}</code>で入れよう。"
+              },
+              {
+                "if": "greeting_for(\"Kaz\", 9).include?(\"Good afternoon\") || greeting_for(\"Ida\", 20).include?(\"Good afternoon\")",
+                "say": "9時か20時にも「Good afternoon」と言ってしまってるよ。Rubyは、最初に当てはまった枝を選ぶんだ。9は18よりも小さいし、20は12以上でもあるよね。先に<code>hour &lt; 12</code>、次に<code>hour &lt; 18</code>を聞こう。"
+              },
+              {
+                "if": "greeting_for(\"Ida\", 18).include?(\"Good afternoon\") || greeting_for(\"Kaz\", 12).include?(\"Good morning\")",
+                "say": "あいさつの変わるのが遅いよ。「12時から」「18時から」には、12と18も入るんだ。<code>&lt;=</code>だと、ちょうどの時刻が前の時間帯に入ってしまうよ。<code>&lt;</code>なら入らないんだ。"
+              }
+            ]
           }
         ]
       },
@@ -15080,7 +15944,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "greeting_for(\"Kaz\", 9) == \"Good morning, Kaz!\" && greeting_for(\"Kaz\", 15) == \"Good afternoon, Kaz!\" && greeting_for(\"Ida\", 20) == \"Good evening, Ida!\" && greeting_for(\"Ida\", 18) == \"Good evening, Ida!\" && greeting_for(\"Kaz\") == \"Good afternoon, Kaz!\" && code.match?(/^\\s*def\\s+greeting_for\\b/)",
             "hint": "<code>def greeting_for(name, hour = 12)</code>, à l'intérieur <code>if hour &lt; 12</code> → <code>\"Good morning, #{name}!\"</code>, <code>elsif hour &lt; 18</code> → après-midi, <code>else</code> → soir, et deux <code>end</code> : un pour le <code>if</code>, un pour la méthode.",
-            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)"
+            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)",
+            "feedback": [
+              {
+                "if": "[[\"Kaz\", 9], [\"Kaz\", 15], [\"Ida\", 20]].any? { |name, hour| greeting_for(name, hour).nil? }",
+                "say": "Pour au moins un moment de la journée, la méthode renvoie <code>nil</code>. <code>puts</code> ne fait qu’afficher une phrase, et un <code>if</code> qui ne s’applique pas donne aussi <code>nil</code>. Mettez les phrases sans <code>puts</code> dans un seul <code>if</code> avec <code>elsif</code> et <code>else</code>."
+              },
+              {
+                "if": "!greeting_for(\"Ida\", 20).include?(\"Ida\")",
+                "say": "<code>greeting_for(\"Ida\", 20)</code> devrait saluer Ida, mais ce nom n’est pas dans la phrase. La méthode le reçoit sous le nom <code>name</code> : insérez-le avec <code>#{name}</code>, entre guillemets doubles."
+              },
+              {
+                "if": "greeting_for(\"Kaz\", 9).include?(\"Good afternoon\") || greeting_for(\"Ida\", 20).include?(\"Good afternoon\")",
+                "say": "La méthode dit trop souvent « Good afternoon », à 9 h ou à 20 h. Ruby prend la première branche qui est vraie, et 9 est aussi inférieur à 18, tout comme 20 vaut aussi au moins 12. Demandez d’abord <code>hour &lt; 12</code>, puis <code>hour &lt; 18</code>."
+              },
+              {
+                "if": "greeting_for(\"Ida\", 18).include?(\"Good afternoon\") || greeting_for(\"Kaz\", 12).include?(\"Good morning\")",
+                "say": "La salutation change trop tard : « à partir de 12 » et « à partir de 18 » incluent 12 et 18. <code>&lt;=</code> range encore l’heure pile dans le moment d’avant ; <code>&lt;</code> ne le fait pas."
+              }
+            ]
           }
         ]
       },
@@ -15178,7 +16060,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "greeting_for(\"Kaz\", 9) == \"Good morning, Kaz!\" && greeting_for(\"Kaz\", 15) == \"Good afternoon, Kaz!\" && greeting_for(\"Ida\", 20) == \"Good evening, Ida!\" && greeting_for(\"Ida\", 18) == \"Good evening, Ida!\" && greeting_for(\"Kaz\") == \"Good afternoon, Kaz!\" && code.match?(/^\\s*def\\s+greeting_for\\b/)",
             "hint": "<code>def greeting_for(name, hour = 12)</code>, dentro <code>if hour &lt; 12</code> → <code>\"Good morning, #{name}!\"</code>, <code>elsif hour &lt; 18</code> → pomeriggio, <code>else</code> → sera, e due <code>end</code>: uno per l'<code>if</code>, uno per il metodo.",
-            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)"
+            "solution": "def greeting_for(name, hour = 12)\n  if hour < 12\n    \"Good morning, #{name}!\"\n  elsif hour < 18\n    \"Good afternoon, #{name}!\"\n  else\n    \"Good evening, #{name}!\"\n  end\nend\n\ngreeting_for(\"Kaz\", 9)",
+            "feedback": [
+              {
+                "if": "[[\"Kaz\", 9], [\"Kaz\", 15], [\"Ida\", 20]].any? { |name, hour| greeting_for(name, hour).nil? }",
+                "say": "Per almeno un momento della giornata il metodo restituisce <code>nil</code>. <code>puts</code> mostra soltanto una frase, e anche un <code>if</code> che non si applica dà <code>nil</code>. Metti le frasi senza <code>puts</code> in un solo <code>if</code> con <code>elsif</code> ed <code>else</code>."
+              },
+              {
+                "if": "!greeting_for(\"Ida\", 20).include?(\"Ida\")",
+                "say": "<code>greeting_for(\"Ida\", 20)</code> dovrebbe salutare Ida, ma questo nome nella frase non c'è. Il metodo lo riceve come <code>name</code>: inseriscilo con <code>#{name}</code>, tra virgolette doppie."
+              },
+              {
+                "if": "greeting_for(\"Kaz\", 9).include?(\"Good afternoon\") || greeting_for(\"Ida\", 20).include?(\"Good afternoon\")",
+                "say": "Il metodo dice troppo spesso “Good afternoon”, alle 9 o alle 20. Ruby prende il primo ramo che è vero, e 9 è anche minore di 18, così come 20 è anche almeno 12. Chiedi prima <code>hour &lt; 12</code>, poi <code>hour &lt; 18</code>."
+              },
+              {
+                "if": "greeting_for(\"Ida\", 18).include?(\"Good afternoon\") || greeting_for(\"Kaz\", 12).include?(\"Good morning\")",
+                "say": "Il saluto cambia troppo tardi: “da 12 in poi” e “da 18 in poi” includono anche 12 e 18. <code>&lt;=</code> mette ancora l'ora esatta nel momento di prima; <code>&lt;</code> no."
+              }
+            ]
           }
         ]
       },
@@ -15304,7 +16204,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "aussieben([3, 8, 12, 5]) { |n| n.even? } == [8, 12] && aussieben(%w[Speck Ei Senf]) { |w| w.start_with?(\"S\") } == [\"Speck\", \"Senf\"] && aussieben([1, nil, 2, false]) { |x| x } == [1, 2] && aussieben([]) { true } == [] && aussieben([3, 8]) == [3, 8] && code.match?(/^\\s*def\\s+aussieben\\b/) && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
             "hint": "<code>return liste unless block_given?</code>, dann <code>behalten = []</code>, <code>liste.each { |x| behalten &lt;&lt; x if yield(x) }</code> und am Ende <code>behalten</code>.",
-            "solution": "def aussieben(liste)\n  return liste unless block_given?\n\n  behalten = []\n  liste.each { |x| behalten << x if yield(x) }\n  behalten\nend\n\naussieben([3, 8, 12, 5]) { |n| n.even? }"
+            "solution": "def aussieben(liste)\n  return liste unless block_given?\n\n  behalten = []\n  liste.each { |x| behalten << x if yield(x) }\n  behalten\nend\n\naussieben([3, 8, 12, 5]) { |n| n.even? }",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
+                "say": "In der Zelle steht eine fertige Filtermethode. Hier baust du selbst eine: Geh mit <code>each</code> durch die Liste, frag den Block mit <code>yield</code> nach jedem Element und sammle die, zu denen er Ja sagt, in einem eigenen Array."
+              },
+              {
+                "if": "[[false, true, true, false], [nil, 8, 12, nil]].include?(aussieben([3, 8, 12, 5]) { |n| n.even? })",
+                "say": "Vier Elemente gehen hinein, und vier Dinge kommen heraus, manche davon <code>false</code> oder <code>nil</code>. So arbeitet <code>map</code>: Es hält für jedes Element einen Platz frei. Fang mit einem leeren Array an und häng <code>x</code> nur an, wenn <code>yield(x)</code> wahr ist."
+              },
+              {
+                "if": "aussieben([3, 8, 12, 5]) { |n| n.even? } == [3, 8, 12, 5]",
+                "say": "Auch mit Block gibt <code>aussieben</code> die ganze Liste zurück. Steht <code>each</code> zuletzt in der Methode, liegt es daran: Es gibt die Liste zurück, durch die es ging. Schreib das neue Array mit den behaltenen Elementen in die letzte Zeile."
+              },
+              {
+                "if": "(aussieben([3, 8]) rescue nil) != [3, 8]",
+                "say": "Probier es jetzt ohne Block: <code>aussieben([3, 8])</code> soll die ganze Liste zurückgeben. <code>yield</code> hat dort nichts aufzurufen und löst einen <code>LocalJumpError</code> aus. Frag zuerst <code>block_given?</code>, und gib die Liste zurück, wenn keiner da ist."
+              }
+            ]
           }
         ]
       },
@@ -15426,7 +16344,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sift([3, 8, 12, 5]) { |n| n.even? } == [8, 12] && sift(%w[bacon egg beans]) { |w| w.start_with?(\"b\") } == [\"bacon\", \"beans\"] && sift([1, nil, 2, false]) { |x| x } == [1, 2] && sift([]) { true } == [] && sift([3, 8]) == [3, 8] && code.match?(/^\\s*def\\s+sift\\b/) && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
             "hint": "<code>return list unless block_given?</code>, then <code>kept = []</code>, <code>list.each { |x| kept &lt;&lt; x if yield(x) }</code> and <code>kept</code> at the end.",
-            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }"
+            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
+                "say": "There is a ready-made filter method in the cell. Here you build one yourself: go through the list with <code>each</code>, ask the block about each element with <code>yield</code>, and collect the ones it agrees to in an array of your own."
+              },
+              {
+                "if": "[[false, true, true, false], [nil, 8, 12, nil]].include?(sift([3, 8, 12, 5]) { |n| n.even? })",
+                "say": "Four elements went in and four things come out, some of them <code>false</code> or <code>nil</code>. That is how <code>map</code> works: it keeps a place for every element. Start with an empty array and add <code>x</code> only if <code>yield(x)</code> is true."
+              },
+              {
+                "if": "sift([3, 8, 12, 5]) { |n| n.even? } == [3, 8, 12, 5]",
+                "say": "Even with a block, <code>sift</code> gives back the whole list. If <code>each</code> is the last thing in the method, that is the reason: it returns the list it went through. Let the new array with the kept elements stand on the last line."
+              },
+              {
+                "if": "(sift([3, 8]) rescue nil) != [3, 8]",
+                "say": "Now try it without a block: <code>sift([3, 8])</code> should give back the whole list. <code>yield</code> has nothing to call there and raises a <code>LocalJumpError</code>. Ask <code>block_given?</code> first, and return the list if there is none."
+              }
+            ]
           }
         ]
       },
@@ -15548,7 +16484,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sift([3, 8, 12, 5]) { |n| n.even? } == [8, 12] && sift(%w[bacon egg beans]) { |w| w.start_with?(\"b\") } == [\"bacon\", \"beans\"] && sift([1, nil, 2, false]) { |x| x } == [1, 2] && sift([]) { true } == [] && sift([3, 8]) == [3, 8] && code.match?(/^\\s*def\\s+sift\\b/) && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
             "hint": "<code>return list unless block_given?</code>、それから<code>kept = []</code>、<code>list.each { |x| kept &lt;&lt; x if yield(x) }</code>、最後に<code>kept</code>だよ。",
-            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }"
+            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
+                "say": "セルの中で、できあいのフィルター用メソッドを使ってるよ。ここでは自分で作ってみよう。<code>each</code>でリストをたどって、要素ごとに<code>yield</code>でブロックに聞くんだ。「はい」と言われた要素だけを、自分の配列に集めよう。"
+              },
+              {
+                "if": "[[false, true, true, false], [nil, 8, 12, nil]].include?(sift([3, 8, 12, 5]) { |n| n.even? })",
+                "say": "要素を4つわたすと、4つ返ってきて、<code>false</code>や<code>nil</code>がまじってるよ。<code>map</code>は、どの要素にも場所を1つ残すからなんだ。空の配列から始めて、<code>yield(x)</code>が真のときだけ<code>x</code>を追加しよう。"
+              },
+              {
+                "if": "sift([3, 8, 12, 5]) { |n| n.even? } == [3, 8, 12, 5]",
+                "say": "ブロックがあっても、<code>sift</code>がリスト全体を返してるよ。メソッドの最後が<code>each</code>なら、それが理由だね。たどったリストをそのまま返すんだよ。残した要素の入った新しい配列を、最後の行に書こう。"
+              },
+              {
+                "if": "(sift([3, 8]) rescue nil) != [3, 8]",
+                "say": "今度はブロックなしで試してみて。<code>sift([3, 8])</code>は、リスト全体を返すはずなんだ。そこでは<code>yield</code>が呼ぶブロックがないから、<code>LocalJumpError</code>になるよ。先に<code>block_given?</code>で聞いて、なければリストを返そう。"
+              }
+            ]
           }
         ]
       },
@@ -15670,7 +16624,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sift([3, 8, 12, 5]) { |n| n.even? } == [8, 12] && sift(%w[bacon egg beans]) { |w| w.start_with?(\"b\") } == [\"bacon\", \"beans\"] && sift([1, nil, 2, false]) { |x| x } == [1, 2] && sift([]) { true } == [] && sift([3, 8]) == [3, 8] && code.match?(/^\\s*def\\s+sift\\b/) && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
             "hint": "<code>return list unless block_given?</code>, puis <code>kept = []</code>, <code>list.each { |x| kept &lt;&lt; x if yield(x) }</code> et <code>kept</code> à la fin.",
-            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }"
+            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
+                "say": "Il y a une méthode de filtrage toute faite dans la cellule. Ici, vous en construisez une vous-même : parcourez la liste avec <code>each</code>, interrogez le bloc sur chaque élément avec <code>yield</code>, et rassemblez ceux qu’il accepte dans votre propre array."
+              },
+              {
+                "if": "[[false, true, true, false], [nil, 8, 12, nil]].include?(sift([3, 8, 12, 5]) { |n| n.even? })",
+                "say": "Quatre éléments entrent et quatre choses ressortent, dont certaines sont <code>false</code> ou <code>nil</code>. C’est ainsi que fonctionne <code>map</code> : il garde une place pour chaque élément. Commencez par un array vide et n’ajoutez <code>x</code> que si <code>yield(x)</code> est vrai."
+              },
+              {
+                "if": "sift([3, 8, 12, 5]) { |n| n.even? } == [3, 8, 12, 5]",
+                "say": "Même avec un bloc, <code>sift</code> renvoie toute la liste. Si <code>each</code> est la dernière chose dans la méthode, c’est la raison : il renvoie la liste qu’il a parcourue. Placez sur la dernière ligne le nouvel array avec les éléments gardés."
+              },
+              {
+                "if": "(sift([3, 8]) rescue nil) != [3, 8]",
+                "say": "Essayez maintenant sans bloc : <code>sift([3, 8])</code> doit renvoyer toute la liste. <code>yield</code> n’a alors rien à appeler et lève une <code>LocalJumpError</code>. Demandez d’abord <code>block_given?</code>, et renvoyez la liste s’il n’y en a pas."
+              }
+            ]
           }
         ]
       },
@@ -15792,7 +16764,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "sift([3, 8, 12, 5]) { |n| n.even? } == [8, 12] && sift(%w[bacon egg beans]) { |w| w.start_with?(\"b\") } == [\"bacon\", \"beans\"] && sift([1, nil, 2, false]) { |x| x } == [1, 2] && sift([]) { true } == [] && sift([3, 8]) == [3, 8] && code.match?(/^\\s*def\\s+sift\\b/) && !code.gsub(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|#.*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
             "hint": "<code>return list unless block_given?</code>, poi <code>kept = []</code>, <code>list.each { |x| kept &lt;&lt; x if yield(x) }</code> e alla fine <code>kept</code>.",
-            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }"
+            "solution": "def sift(list)\n  return list unless block_given?\n\n  kept = []\n  list.each { |x| kept << x if yield(x) }\n  kept\nend\n\nsift([3, 8, 12, 5]) { |n| n.even? }",
+            "feedback": [
+              {
+                "if": "code.gsub(/#(?!\\{).*/, \"\").match?(/\\.\\s*(?:select|filter|reject|find_all|filter_map|partition|keep_if|delete_if|grep\\w*)\\b/)",
+                "say": "Nella cella c'è un metodo di filtro già pronto. Qui ne costruisci uno tu: percorri l'elenco con <code>each</code>, chiedi al blocco di ogni elemento con <code>yield</code>, e raccogli quelli a cui dice sì in un array tuo."
+              },
+              {
+                "if": "[[false, true, true, false], [nil, 8, 12, nil]].include?(sift([3, 8, 12, 5]) { |n| n.even? })",
+                "say": "Entrano quattro elementi ed escono quattro cose, alcune <code>false</code> o <code>nil</code>. È così che lavora <code>map</code>: tiene un posto per ogni elemento. Comincia con un array vuoto e aggiungi <code>x</code> solo se <code>yield(x)</code> è vero."
+              },
+              {
+                "if": "sift([3, 8, 12, 5]) { |n| n.even? } == [3, 8, 12, 5]",
+                "say": "Anche con un blocco, <code>sift</code> restituisce l'elenco intero. Se <code>each</code> è l'ultima cosa nel metodo, il motivo è questo: restituisce l'elenco che ha percorso. Metti nell'ultima riga il nuovo array con gli elementi tenuti."
+              },
+              {
+                "if": "(sift([3, 8]) rescue nil) != [3, 8]",
+                "say": "Ora provalo senza blocco: <code>sift([3, 8])</code> deve restituire l'elenco intero. Lì <code>yield</code> non ha niente da chiamare e solleva un <code>LocalJumpError</code>. Chiedi prima <code>block_given?</code>, e restituisci l'elenco se non c'è."
+              }
+            ]
           }
         ]
       }
