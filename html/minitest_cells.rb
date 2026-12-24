@@ -15,11 +15,10 @@ module MinitestCells
   # Runs the tests defined since the last call and prints Minitest's report.
   # True when all passed.
   def self.run
-    classes = Minitest::Runnable.runnables.dup
-    result = Minitest.run([])
-    classes.each { |klass| @ran[klass] = own_tests(klass) }
-    result
+    Minitest.run([])
   ensure
+    # also after a run that raised: the corrected cell finds its class again
+    Minitest::Runnable.runnables.each { |klass| @ran[klass] = own_tests(klass) }
     Minitest::Runnable.runnables.clear
   end
 

@@ -10,6 +10,8 @@ require "minitest"
 require "stringio"
 require_relative "../html/minitest_cells"
 
+# serial, as on the page (main.rb): the thread pool would hang after a run that raised
+Minitest.parallel_executor = Object.new.tap { |stub| def stub.shutdown = nil }
 Minitest::Runnable.runnables.clear
 $failures = 0
 
@@ -40,6 +42,12 @@ check "nothing new, nothing to run", report("1 + 1"), "0 runs, 0 assertions, 0 f
 check "reopened twice before a run: both keep their tests",
       report("class TestC < Minitest::Test\n  def test_c = assert(true)\nend\nclass TestC < Minitest::Test\n  def test_d = assert(true)\nend"),
       "2 runs, 2 assertions, 0 failures, 0 errors"
+
+RAISES = "class TestD < Minitest::Test\n  def self.runnable_methods = $broken ? raise(ArgumentError, \"broken\") : super\n  def test_d = assert(false)\nend"
+$broken = true
+check "a run that raises", (report(RAISES) rescue $!.message), "broken"
+$broken = false
+check "the corrected cell after it runs its test", report(RAISES), "1 runs, 1 assertions, 1 failures, 0 errors"
 
 puts $failures.zero? ? "ALL MINITEST CELL CHECKS OK" : "#{$failures} failures"
 exit($failures.zero? ? 0 : 1)
