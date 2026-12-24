@@ -5981,6 +5981,16 @@ show_browser DinerApp, "/bacon")]
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
 MORE_SOLUTIONS = {
+# zufall: a "#" inside a string is no comment
+"zufall" => {
+  "en" => [%(totals = 100.times.map { |i| print "Roll #\#{i}: "; rand(1..6) + rand(1..6) }\nsevens = totals.count(7))],
+  "de" => [%(summen = 100.times.map { |i| print "Wurf #\#{i}: "; rand(1..6) + rand(1..6) }\nsiebener = summen.count(7))]
+},
+# bigdecimal: worked out in cents
+"bigdecimal" => {
+  "en" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal)],
+  "de" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal)]
+},
 # bundler: sort_by and last, Gem::Version objects turned back into strings,
 # a loop with each and an ArgumentError, the requirements passed as an array
 "bundler" => {
