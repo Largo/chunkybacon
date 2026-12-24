@@ -488,6 +488,7 @@ ruby dev_server_test.rb   # the bridges serve only the course's pages, the embed
 node embed_test.mjs       # an embedded cell on another site (dev server with FRAME_ANCESTORS="http://blog.test:*")
 node picoruby_test.mjs    # the PicoRuby lesson: cells and IRB on PicoRuby.wasm in a worker
 node rails_test.mjs       # the Rails lessons: Rails boots from the cache, views, the log pane, Active Record on SQLite, a form sent (en, de, ja)
+node rails_feedback_test.mjs # what a failed check says in the Rails lessons only a browser runs (en, de)
 ruby ../tools/vendor_picoruby.rb --check # the PicoRuby runtime is the one PICORUBY_VERSION.txt records
 ruby ../tools/build_embed_ui.rb --check   # html/embed-ui.js has lessons.js's ui strings
 ruby ../tools/build_lesson_index.rb --check   # html/lesson-index.js (the landing page's table of contents) is current

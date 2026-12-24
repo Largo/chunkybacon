@@ -6803,7 +6803,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Fürs Wochenende: Schau in die Zelle mit der Reihe oben; eine ihrer Zeilen holt „die letzten zwei“. Fürs Zählen: <code>angenehm</code> fängt bei 0 an. Im Block von <code>each</code> fragst du den Bereich <code>18..24</code> mit <code>include?</code> und zählst mit <code>+=</code> 1 dazu, aber nur, wenn (<code>if</code>) die Antwort Ja ist."
             ],
-            "check": "wochenende == [17, 26] && angenehm == 3 && code.match?(/18\\.\\.\\.?2[45]/) && code.match?(/temperaturen\\[[^\\]]*\\.\\./)",
+            "check": "wochenende == [17, 26] && angenehm == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/temperaturen\\[[^\\]]*\\.\\./)",
             "hint": "<code>wochenende = temperaturen[-2..]</code>, dann <code>angenehm = 0</code> und <code>temperaturen.each { |t| angenehm += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperaturen = [14, 19, 23, 31, 22, 17, 26]\n\nwochenende = temperaturen[-2..]\nangenehm = 0\ntemperaturen.each do |t|\n  angenehm += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -6937,7 +6937,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "For the weekend, look at the queue cell above: one of its lines takes “the last two”. For counting: <code>comfy</code> starts at 0. In the block of <code>each</code>, ask the range <code>18..24</code> with <code>include?</code> and add 1 with <code>+=</code>, but only <code>if</code> the answer is yes."
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.match?(/18\\.\\.\\.?2[45]/) && code.match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>, then <code>comfy = 0</code> and <code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7071,7 +7071,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "週末は、上の、名前が並んだ配列のセルを見てみて。「最後の2人」を取り出している行があるよ。数えるほうは、<code>comfy</code>を0から始めよう。<code>each</code>のブロックの中で、範囲<code>18..24</code>に<code>include?</code>で聞いて、<code>+=</code>で1たすんだ。ただし、答えが「はい」のとき（<code>if</code>）だけだよ。"
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.match?(/18\\.\\.\\.?2[45]/) && code.match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>、それから<code>comfy = 0</code>と<code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>だよ。",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7205,7 +7205,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Pour le week-end, regardez la cellule de la file d’attente plus haut : l’une de ses lignes prend « les deux derniers ». Pour compter : <code>comfy</code> part de 0. Dans le bloc de <code>each</code>, interrogez l’intervalle <code>18..24</code> avec <code>include?</code> et ajoutez 1 avec <code>+=</code>, mais seulement si (<code>if</code>) la réponse est oui."
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.match?(/18\\.\\.\\.?2[45]/) && code.match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>, puis <code>comfy = 0</code> et <code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7339,7 +7339,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Per il fine settimana guarda la cella della fila qui sopra: una delle sue righe prende “gli ultimi due”. Per contare: <code>comfy</code> parte da 0. Nel blocco di <code>each</code> interroga l'intervallo <code>18..24</code> con <code>include?</code> e aggiungi 1 con <code>+=</code>, ma solo se (<code>if</code>) la risposta è sì."
             ],
-            "check": "weekend == [17, 26] && comfy == 3 && code.match?(/18\\.\\.\\.?2[45]/) && code.match?(/temperatures\\[[^\\]]*\\.\\./)",
+            "check": "weekend == [17, 26] && comfy == 3 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/18\\.\\.\\.?2[45]/) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/temperatures\\[[^\\]]*\\.\\./)",
             "hint": "<code>weekend = temperatures[-2..]</code>, poi <code>comfy = 0</code> e <code>temperatures.each { |t| comfy += 1 if (18..24).include?(t) }</code>.",
             "solution": "temperatures = [14, 19, 23, 31, 22, 17, 26]\n\nweekend = temperatures[-2..]\ncomfy = 0\ntemperatures.each do |t|\n  comfy += 1 if (18..24).include?(t)\nend",
             "feedback": [
@@ -7451,7 +7451,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Ein Wurf mit zwei Würfeln ist <code>rand(1..6)</code> plus noch einmal <code>rand(1..6)</code>. Wiederhole das hundertmal mit <code>times.map</code> – und zähl danach mit <code>count</code>, wie oft 7 herauskam."
             ],
-            "check": "summen.is_a?(Array) && summen.length == 100 && summen.all? { |s| (2..12).include?(s) } && summen.max > 6 && siebener == summen.count(7) && code.include?(\"rand\")",
+            "check": "summen.is_a?(Array) && summen.length == 100 && summen.all? { |s| (2..12).include?(s) } && summen.max > 6 && siebener == summen.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.include?(\"rand\")",
             "hint": "<code>summen = 100.times.map { rand(1..6) + rand(1..6) }</code> und danach <code>siebener = summen.count(7)</code>.",
             "solution": "summen = 100.times.map { rand(1..6) + rand(1..6) }\nsiebener = summen.count(7)",
             "feedback": [
@@ -7478,6 +7478,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "siebener != summen.count(7)",
                 "say": "Die 100 Summen stimmen; <code>siebener</code> sagt noch nicht, wie viele davon 7 sind. <code>count</code> mit der 7 in Klammern, aufgerufen auf <code>summen</code>, gibt diese Zahl."
+              },
+              {
+                "if": "true",
+                "say": "Die Zahlen passen, aber gewürfelt wurde nicht: Im Code steht kein <code>rand</code>. Lass den Computer werfen: Der Block von <code>100.times.map</code> zählt zwei <code>rand(1..6)</code> zusammen."
               }
             ]
           },
@@ -7560,7 +7564,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "One throw with two dice is <code>rand(1..6)</code> plus another <code>rand(1..6)</code>. Repeat that a hundred times with <code>times.map</code> – then count with <code>count</code> how often 7 came out."
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code> and then <code>sevens = totals.count(7)</code>.",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -7587,6 +7591,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sevens != totals.count(7)",
                 "say": "The 100 totals are right; <code>sevens</code> does not say yet how many of them are 7. <code>count</code> with the 7 in brackets, called on <code>totals</code>, gives that number."
+              },
+              {
+                "if": "true",
+                "say": "The numbers fit, but no dice were rolled: there is no <code>rand</code> in the code. Let the computer throw: the block of <code>100.times.map</code> adds two <code>rand(1..6)</code>."
               }
             ]
           },
@@ -7669,7 +7677,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "サイコロ2つの1回分は、<code>rand(1..6)</code>にもう1つ<code>rand(1..6)</code>をたしたものだよ。それを<code>times.map</code>で100回くり返して、あとは<code>count</code>で7が何回出たか数えてみて。"
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code>、それから<code>sevens = totals.count(7)</code>だよ。",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -7696,6 +7704,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sevens != totals.count(7)",
                 "say": "100個の合計は合ってるよ。でも、7がいくつあるかが、まだ<code>sevens</code>に入ってないんだ。<code>totals</code>に、かっこに7を入れた<code>count</code>を呼べばわかるよ。"
+              },
+              {
+                "if": "true",
+                "say": "数は合っているけれど、サイコロはまだ振っていないね。コードに<code>rand</code>がないよ。コンピューターに振ってもらおう。<code>100.times.map</code>のブロックで、<code>rand(1..6)</code>を2つたすんだ。"
               }
             ]
           },
@@ -7778,7 +7790,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un lancer de deux dés, c’est <code>rand(1..6)</code> plus un autre <code>rand(1..6)</code>. Répétez cela cent fois avec <code>times.map</code> – puis comptez avec <code>count</code> combien de fois le 7 est sorti."
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code> puis <code>sevens = totals.count(7)</code>.",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -7805,6 +7817,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sevens != totals.count(7)",
                 "say": "Les 100 totaux sont bons ; <code>sevens</code> ne dit pas encore combien d’entre eux valent 7. <code>count</code> avec le 7 entre parenthèses, appelé sur <code>totals</code>, donne ce nombre."
+              },
+              {
+                "if": "true",
+                "say": "Les nombres conviennent, mais aucun dé n'a été lancé : il n'y a pas de <code>rand</code> dans le code. Laissez l'ordinateur lancer : le bloc de <code>100.times.map</code> additionne deux <code>rand(1..6)</code>."
               }
             ]
           },
@@ -7887,7 +7903,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Un lancio con due dadi è <code>rand(1..6)</code> più un altro <code>rand(1..6)</code>. Ripetilo cento volte con <code>times.map</code>, poi conta con <code>count</code> quante volte è uscito 7."
             ],
-            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.include?(\"rand\")",
+            "check": "totals.is_a?(Array) && totals.length == 100 && totals.all? { |t| (2..12).include?(t) } && totals.max > 6 && sevens == totals.count(7) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.include?(\"rand\")",
             "hint": "<code>totals = 100.times.map { rand(1..6) + rand(1..6) }</code> e poi <code>sevens = totals.count(7)</code>.",
             "solution": "totals = 100.times.map { rand(1..6) + rand(1..6) }\nsevens = totals.count(7)",
             "feedback": [
@@ -7914,6 +7930,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "sevens != totals.count(7)",
                 "say": "I 100 totali sono giusti; <code>sevens</code> non dice ancora quanti sono 7. <code>count</code> con il 7 tra parentesi, richiamato su <code>totals</code>, dà quel numero."
+              },
+              {
+                "if": "true",
+                "say": "I numeri vanno bene, ma nessun dado è stato lanciato: nel codice non c'è <code>rand</code>. Lascia lanciare il computer: il blocco di <code>100.times.map</code> somma due <code>rand(1..6)</code>."
               }
             ]
           },
@@ -8010,7 +8030,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Lege <code>fuchs</code> mit geschweiften Klammern an, mit <code>name:</code> und <code>essen:</code> als Schlüsseln – und schreib darunter eine zweite Zeile, die <code>fuchs[:alter]</code> eine Zahl zuweist."
             ],
-            "check": "fuchs.is_a?(Hash) && fuchs[:name].to_s.length > 0 && fuchs[:essen].to_s.length > 0 && fuchs[:alter].is_a?(Integer) && code.include?(\"fuchs[:alter]\")",
+            "check": "fuchs.is_a?(Hash) && fuchs[:name].to_s.length > 0 && fuchs[:essen].to_s.length > 0 && fuchs[:alter].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/\\bfuchs\\[:alter\\]\\s*(?:,[^=\\n]*)?[-+*|&]*=(?![=~])/)",
             "hint": "Zum Beispiel: <code>fuchs = { name: \"Chunky\", essen: \"Speck\" }</code> und darunter <code>fuchs[:alter] = 3</code>.",
             "solution": "fuchs = { name: \"Chunky\", essen: \"Speck\" }\nfuchs[:alter] = 3\nfuchs",
             "feedback": [
@@ -8035,7 +8055,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "Das Alter soll eine ganze Zahl sein: Schreib es ohne Anführungszeichen und ohne Punkt."
               },
               {
-                "if": "!code.include?(\"fuchs[:alter]\")",
+                "if": "true",
                 "say": "Das Alter ist schon im Hash. Die Aufgabe übt, einen fertigen Hash zu ergänzen: Nimm das Alter aus den Klammern und füg es in einer eigenen Zeile mit <code>fuchs[:alter] =</code> hinzu."
               }
             ]
@@ -8131,7 +8151,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Create <code>fox</code> with curly braces using <code>name:</code> and <code>food:</code> as keys – then add a second line that assigns a number to <code>fox[:age]</code>."
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.include?(\"fox[:age]\")",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/\\bfox\\[:age\\]\\s*(?:,[^=\\n]*)?[-+*|&]*=(?![=~])/)",
             "hint": "For example: <code>fox = { name: \"Chunky\", food: \"bacon\" }</code> and below it <code>fox[:age] = 3</code>.",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8156,7 +8176,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "The age should be a whole number: write it without quotes and without a decimal point."
               },
               {
-                "if": "!code.include?(\"fox[:age]\")",
+                "if": "true",
                 "say": "The age is in the hash already. The task practises adding to a hash that exists: take the age out of the braces and add it on a line of its own with <code>fox[:age] =</code>."
               }
             ]
@@ -8252,7 +8272,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "波かっこで<code>fox</code>を作って、キーは<code>name:</code>と<code>food:</code>にしてみて。その下にもう1行、<code>fox[:age]</code>に数を入れる行を書くんだよ。"
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.include?(\"fox[:age]\")",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/\\bfox\\[:age\\]\\s*(?:,[^=\\n]*)?[-+*|&]*=(?![=~])/)",
             "hint": "たとえば<code>fox = { name: \"Chunky\", food: \"bacon\" }</code>と書いて、その下に<code>fox[:age] = 3</code>だよ。",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8277,7 +8297,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "年齢は整数にしよう。引用符も小数点もつけずに書いてみて。"
               },
               {
-                "if": "!code.include?(\"fox[:age]\")",
+                "if": "true",
                 "say": "年齢はもうハッシュに入ってるね。でもこの課題は、できているハッシュに追加する練習なんだ。波かっこから年齢を出して、別の行で<code>fox[:age] =</code>と書いて追加しよう。"
               }
             ]
@@ -8373,7 +8393,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Créez <code>fox</code> avec des accolades en utilisant <code>name:</code> et <code>food:</code> comme clés – puis ajoutez une deuxième ligne qui affecte un nombre à <code>fox[:age]</code>."
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.include?(\"fox[:age]\")",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/\\bfox\\[:age\\]\\s*(?:,[^=\\n]*)?[-+*|&]*=(?![=~])/)",
             "hint": "Par exemple : <code>fox = { name: \"Chunky\", food: \"bacon\" }</code> et en dessous <code>fox[:age] = 3</code>.",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8398,7 +8418,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "L’âge doit être un nombre entier : écrivez-le sans guillemets et sans point."
               },
               {
-                "if": "!code.include?(\"fox[:age]\")",
+                "if": "true",
                 "say": "L’âge est déjà dans le hash. L’exercice entraîne à compléter un hash qui existe : retirez l’âge des accolades et ajoutez-le sur sa propre ligne avec <code>fox[:age] =</code>."
               }
             ]
@@ -8494,7 +8514,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Crea <code>fox</code> con le parentesi graffe usando <code>name:</code> e <code>food:</code> come chiavi, poi aggiungi una seconda riga che assegna un numero a <code>fox[:age]</code>."
             ],
-            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.include?(\"fox[:age]\")",
+            "check": "fox.is_a?(Hash) && fox[:name].to_s.length > 0 && fox[:food].to_s.length > 0 && fox[:age].is_a?(Integer) && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/\\bfox\\[:age\\]\\s*(?:,[^=\\n]*)?[-+*|&]*=(?![=~])/)",
             "hint": "Per esempio: <code>fox = { name: \"Chunky\", food: \"bacon\" }</code> e sotto <code>fox[:age] = 3</code>.",
             "solution": "fox = { name: \"Chunky\", food: \"bacon\" }\nfox[:age] = 3\nfox",
             "feedback": [
@@ -8519,7 +8539,7 @@ window.LESSONS_JSON = JSON.stringify({
                 "say": "L'età deve essere un numero intero: scrivila senza virgolette e senza punto."
               },
               {
-                "if": "!code.include?(\"fox[:age]\")",
+                "if": "true",
                 "say": "L'età è già nell'hash. L'esercizio allena ad aggiungere a un hash che esiste: togli l'età dalle graffe e aggiungila su una riga a parte con <code>fox[:age] =</code>."
               }
             ]
@@ -8607,7 +8627,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Mach zuerst mit <code>to_set</code> aus beiden Listen Mengen. Dann ist es je ein Operator: <code>&amp;</code> für beide, <code>-</code> für „Chunky hat ihn, Kaz nicht“ und <code>|</code> mit <code>size</code> für alle zusammen."
             ],
-            "check": "beide.is_a?(Set) && beide == Set[\"Eule\", \"Frosch\"] && fuer_kaz.is_a?(Set) && fuer_kaz == Set[\"Fuchs\", \"Bär\"] && sorten == 6 && (code.include?(\"&\") || code.include?(\"intersection\"))",
+            "check": "beide.is_a?(Set) && beide == Set[\"Eule\", \"Frosch\"] && fuer_kaz.is_a?(Set) && fuer_kaz == Set[\"Fuchs\", \"Bär\"] && sorten == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/&|intersection/)",
             "hint": "<code>beide = chunky_sticker.to_set &amp; kaz_sticker.to_set</code>, <code>fuer_kaz = chunky_sticker.to_set - kaz_sticker.to_set</code> und <code>sorten = (chunky_sticker.to_set | kaz_sticker.to_set).size</code>.",
             "solution": "chunky_sticker = %w[Fuchs Eule Bär Fuchs Frosch Eule]\nkaz_sticker = %w[Eule Igel Frosch Frosch Reh]\n\nbeide = chunky_sticker.to_set & kaz_sticker.to_set\nfuer_kaz = chunky_sticker.to_set - kaz_sticker.to_set\nsorten = (chunky_sticker.to_set | kaz_sticker.to_set).size",
             "feedback": [
@@ -8716,7 +8736,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "First turn both lists into sets with <code>to_set</code>. Then it is one operator each: <code>&amp;</code> for both, <code>-</code> for “Chunky has it, Kaz doesn't”, and <code>|</code> with <code>size</code> for all of them together."
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && (code.include?(\"&\") || code.include?(\"intersection\"))",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>, <code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code> and <code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>.",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -8825,7 +8845,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず<code>to_set</code>で、2つのリストを集合にしよう。そうすれば、どれも演算子1つだよ。両方なら<code>&amp;</code>、「Chunkyは持っていてKazは持っていない」なら<code>-</code>、全部いっしょなら<code>|</code>と<code>size</code>だね。"
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && (code.include?(\"&\") || code.include?(\"intersection\"))",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>、<code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code>、<code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>だよ。",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -8934,7 +8954,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Transformez d’abord les deux listes en ensembles avec <code>to_set</code>. Ensuite, c’est un opérateur à chaque fois : <code>&amp;</code> pour les deux, <code>-</code> pour « Chunky l’a, Kaz non », et <code>|</code> avec <code>size</code> pour tous ensemble."
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && (code.include?(\"&\") || code.include?(\"intersection\"))",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>, <code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code> et <code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>.",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -9043,7 +9063,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Prima trasforma entrambi gli elenchi in insiemi con <code>to_set</code>. Poi basta un operatore per ciascuna: <code>&amp;</code> per entrambi, <code>-</code> per “Chunky ce l'ha, Kaz no”, e <code>|</code> con <code>size</code> per tutte insieme."
             ],
-            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && (code.include?(\"&\") || code.include?(\"intersection\"))",
+            "check": "both.is_a?(Set) && both == Set[\"owl\", \"frog\"] && for_kaz.is_a?(Set) && for_kaz == Set[\"fox\", \"bear\"] && kinds == 6 && code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\")|'(?:\\\\.|[^'\\\\])*'|#.*/) { $1.to_s.scan(/\\#\\{[^}]*/).join(\" \") }.match?(/&|intersection/)",
             "hint": "<code>both = chunky_stickers.to_set &amp; kaz_stickers.to_set</code>, <code>for_kaz = chunky_stickers.to_set - kaz_stickers.to_set</code> e <code>kinds = (chunky_stickers.to_set | kaz_stickers.to_set).size</code>.",
             "solution": "chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\n\nboth = chunky_stickers.to_set & kaz_stickers.to_set\nfor_kaz = chunky_stickers.to_set - kaz_stickers.to_set\nkinds = (chunky_stickers.to_set | kaz_stickers.to_set).size",
             "feedback": [
@@ -31474,9 +31494,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Entferne die <code>#</code> vor den drei Zeilen im <code>route</code>-Block – die Route steht schon fast da. Innen fehlt nur der Text mit <code>anzahl</code> darin."
             ],
-            "check": "s1, b1 = mock_get(Kiosk, \"/\"); s2, b2 = mock_get(Kiosk, \"/bestellung/5\"); s3, _ = mock_get(Kiosk, \"/pizza\"); s1 == 200 && b1.include?(\"Kiosk\") && s2 == 200 && b2.include?(\"5\") && b2.include?(\"Speck\") && s3 == 404",
+            "check": "->(home, five, twelve, other) { home[0] == 200 && home[1].include?(\"Kiosk\") && five[0] == 200 && five[1].include?(\"5\") && five[1].include?(\"Speck\") && twelve[0] == 200 && twelve[1].include?(\"12\") && other[0] == 404 }.(*[\"/\", \"/bestellung/5\", \"/bestellung/12\", \"/pizza\"].map { |path| mock_get(Kiosk, path) })",
             "hint": "<code>r.get \"bestellung\", Integer do |anzahl|</code> … <code>\"#{anzahl} Streifen Speck, kommt sofort!\"</code> … <code>end</code> – innerhalb des route-Blocks.",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"bestellung\", Integer do |anzahl|\n      \"#{anzahl} Streifen Speck, kommt sofort!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/bestellung/5\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"bestellung\", Integer do |anzahl|\n      \"#{anzahl} Streifen Speck, kommt sofort!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/bestellung/5\"",
+            "feedback": [
+              {
+                "if": "mock_get(Kiosk, \"/bestellung/5\")[0] == 404 && code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*(?:puts|print)\\b/)",
+                "say": "<code>/bestellung/5</code> bleibt ein 404, weil der Block nichts zurückgibt: <code>puts</code> schreibt ins Logbuch, und ohne Text für die Seite antwortet Roda mit 404. Mach den String zur letzten Zeile des Blocks, ohne <code>puts</code>."
+              },
+              {
+                "if": "mock_get(Kiosk, \"/bestellung/5\")[0] == 404",
+                "say": "<code>/bestellung/5</code> ist noch ein 404: Kein Ast des Baums passt dazu. Die Route braucht beide Teile, <code>\"bestellung\"</code> für das Wort und <code>Integer</code> für die Zahl danach, und sie steht im <code>route</code>-Block."
+              },
+              {
+                "if": "->(page) { page.include?(\"anzahl\") || page.include?('#{') }.(mock_get(Kiosk, \"/bestellung/5\")[1])",
+                "say": "Die Seite zeigt den Namen <code>anzahl</code> statt der Zahl. Ruby setzt einen Wert nur innerhalb von <code>#{}</code> in einen String ein, und nur zwischen doppelten Anführungszeichen."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/bestellung/12\")[1].include?(\"12\")",
+                "say": "Die Seite richtet sich nicht nach dem Pfad: Bei <code>/bestellung/12</code> steht dort keine 12. Die Zahl aus dem Pfad kommt im Block als <code>anzahl</code> an; setz sie mit <code>#{anzahl}</code> in den Text."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/bestellung/5\")[1].include?(\"Speck\")",
+                "say": "Die Zahl kommt an. Jetzt fehlt der Rest des Satzes: Bei <code>/bestellung/5</code> soll auf der Seite <code>5 Streifen Speck, kommt sofort!</code> stehen."
+              }
+            ]
           }
         ]
       },
@@ -31502,9 +31544,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Remove the <code>#</code> in front of the three lines inside the <code>route</code> block – the route is almost there. Inside, only the text with <code>amount</code> in it is missing."
             ],
-            "check": "s1, b1 = mock_get(Kiosk, \"/\"); s2, b2 = mock_get(Kiosk, \"/order/5\"); s3, _ = mock_get(Kiosk, \"/pizza\"); s1 == 200 && b1.include?(\"Kiosk\") && s2 == 200 && b2.include?(\"5\") && b2.include?(\"bacon\") && s3 == 404",
+            "check": "->(home, five, twelve, other) { home[0] == 200 && home[1].include?(\"Kiosk\") && five[0] == 200 && five[1].include?(\"5\") && five[1].include?(\"bacon\") && twelve[0] == 200 && twelve[1].include?(\"12\") && other[0] == 404 }.(*[\"/\", \"/order/5\", \"/order/12\", \"/pizza\"].map { |path| mock_get(Kiosk, path) })",
             "hint": "<code>r.get \"order\", Integer do |amount|</code> … <code>\"#{amount} strips of bacon, coming right up!\"</code> … <code>end</code> – inside the route block.",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\"",
+            "feedback": [
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404 && code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*(?:puts|print)\\b/)",
+                "say": "<code>/order/5</code> stays a 404 because the block gives back nothing: <code>puts</code> writes to the log, and Roda answers 404 when a route has no text for the page. Make the string the last line of the block, without <code>puts</code>."
+              },
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404",
+                "say": "<code>/order/5</code> is still a 404: no branch of the tree matches. The route needs both parts, <code>\"order\"</code> for the word and <code>Integer</code> for the number after it, and it stands inside the <code>route</code> block."
+              },
+              {
+                "if": "->(page) { page.include?(\"amount\") || page.include?('#{') }.(mock_get(Kiosk, \"/order/5\")[1])",
+                "say": "The page shows the name <code>amount</code> instead of the number. Ruby puts a value into a string only inside <code>#{}</code>, and only between double quotes."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/12\")[1].include?(\"12\")",
+                "say": "The page does not follow the path: <code>/order/12</code> does not show a 12. The number from the path arrives in the block as <code>amount</code>; put it into the text with <code>#{amount}</code>."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/5\")[1].include?(\"bacon\")",
+                "say": "The number arrives. Now the rest of the sentence: for <code>/order/5</code> the page should say <code>5 strips of bacon, coming right up!</code>"
+              }
+            ]
           }
         ]
       },
@@ -31530,9 +31594,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>route</code>ブロックの中の3行から<code>#</code>を外してみて。ルートはほぼできてるよ。中には<code>amount</code>を入れた文章を書くだけだよ。"
             ],
-            "check": "s1, b1 = mock_get(Kiosk, \"/\"); s2, b2 = mock_get(Kiosk, \"/order/5\"); s3, _ = mock_get(Kiosk, \"/pizza\"); s1 == 200 && b1.include?(\"Kiosk\") && s2 == 200 && b2.include?(\"5\") && b2.include?(\"bacon\") && s3 == 404",
+            "check": "->(home, five, twelve, other) { home[0] == 200 && home[1].include?(\"Kiosk\") && five[0] == 200 && five[1].include?(\"5\") && five[1].include?(\"bacon\") && twelve[0] == 200 && twelve[1].include?(\"12\") && other[0] == 404 }.(*[\"/\", \"/order/5\", \"/order/12\", \"/pizza\"].map { |path| mock_get(Kiosk, path) })",
             "hint": "routeブロックの中に、こう書いてみて：<code>r.get \"order\", Integer do |amount|</code> … <code>\"#{amount} strips of bacon, coming right up!\"</code> … <code>end</code>",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\"",
+            "feedback": [
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404 && code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*(?:puts|print)\\b/)",
+                "say": "<code>/order/5</code>が404のままなのは、ブロックが何も返していないからだよ。<code>puts</code>はログに書くだけで、ページに出す文字がないとRodaは404を返すんだ。<code>puts</code>を付けずに、文字列をブロックの最後の行にしよう。"
+              },
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404",
+                "say": "<code>/order/5</code>はまだ404だよ。ツリーのどの枝にも合っていないんだ。ルートには、言葉の<code>\"order\"</code>と、そのあとの数の<code>Integer</code>の両方が必要だよ。場所は<code>route</code>ブロックの中だね。"
+              },
+              {
+                "if": "->(page) { page.include?(\"amount\") || page.include?('#{') }.(mock_get(Kiosk, \"/order/5\")[1])",
+                "say": "ページに、数ではなく<code>amount</code>という名前が出ているよ。Rubyが文字列に値を埋め込むのは<code>#{}</code>の中だけ、それもダブルクォートで囲んだときだけなんだ。"
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/12\")[1].include?(\"12\")",
+                "say": "ページがパスによって変わっていないよ。<code>/order/12</code>でも12が出ないんだ。パスの数はブロックに<code>amount</code>として届くから、<code>#{amount}</code>で文の中に入れよう。"
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/5\")[1].include?(\"bacon\")",
+                "say": "数は届いているよ。あとは文の残りだね。<code>/order/5</code>のページには<code>5 strips of bacon, coming right up!</code>と出そう。"
+              }
+            ]
           }
         ]
       },
@@ -31558,9 +31644,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Retirez le <code>#</code> devant les trois lignes à l'intérieur du bloc <code>route</code> – la route est presque prête. Il ne manque à l'intérieur que le texte contenant <code>amount</code>."
             ],
-            "check": "s1, b1 = mock_get(Kiosk, \"/\"); s2, b2 = mock_get(Kiosk, \"/order/5\"); s3, _ = mock_get(Kiosk, \"/pizza\"); s1 == 200 && b1.include?(\"Kiosk\") && s2 == 200 && b2.include?(\"5\") && b2.include?(\"bacon\") && s3 == 404",
+            "check": "->(home, five, twelve, other) { home[0] == 200 && home[1].include?(\"Kiosk\") && five[0] == 200 && five[1].include?(\"5\") && five[1].include?(\"bacon\") && twelve[0] == 200 && twelve[1].include?(\"12\") && other[0] == 404 }.(*[\"/\", \"/order/5\", \"/order/12\", \"/pizza\"].map { |path| mock_get(Kiosk, path) })",
             "hint": "<code>r.get \"order\", Integer do |amount|</code> … <code>\"#{amount} strips of bacon, coming right up!\"</code> … <code>end</code> – à l'intérieur du bloc route.",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\"",
+            "feedback": [
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404 && code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*(?:puts|print)\\b/)",
+                "say": "<code>/order/5</code> reste une 404, car le bloc ne renvoie rien : <code>puts</code> écrit dans le journal, et sans texte pour la page, Roda répond 404. Faites de la chaîne la dernière ligne du bloc, sans <code>puts</code>."
+              },
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404",
+                "say": "<code>/order/5</code> donne encore une 404 : aucune branche de l'arbre ne correspond. La route a besoin des deux parties, <code>\"order\"</code> pour le mot et <code>Integer</code> pour le nombre qui suit, et elle se place dans le bloc <code>route</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"amount\") || page.include?('#{') }.(mock_get(Kiosk, \"/order/5\")[1])",
+                "say": "La page affiche le nom <code>amount</code> au lieu du nombre. Ruby n'insère une valeur dans une chaîne qu'à l'intérieur de <code>#{}</code>, et seulement entre guillemets doubles."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/12\")[1].include?(\"12\")",
+                "say": "La page ne suit pas le chemin : pour <code>/order/12</code>, elle n'affiche pas 12. Le nombre du chemin arrive dans le bloc sous le nom <code>amount</code> ; insérez-le dans le texte avec <code>#{amount}</code>."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/5\")[1].include?(\"bacon\")",
+                "say": "Le nombre arrive bien. Il manque le reste de la phrase : pour <code>/order/5</code>, la page doit afficher <code>5 strips of bacon, coming right up!</code>"
+              }
+            ]
           }
         ]
       },
@@ -31586,9 +31694,31 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Togli il <code>#</code> davanti alle tre righe dentro il blocco <code>route</code>: la route è quasi pronta. Dentro manca solo il testo che contiene <code>amount</code>."
             ],
-            "check": "s1, b1 = mock_get(Kiosk, \"/\"); s2, b2 = mock_get(Kiosk, \"/order/5\"); s3, _ = mock_get(Kiosk, \"/pizza\"); s1 == 200 && b1.include?(\"Kiosk\") && s2 == 200 && b2.include?(\"5\") && b2.include?(\"bacon\") && s3 == 404",
+            "check": "->(home, five, twelve, other) { home[0] == 200 && home[1].include?(\"Kiosk\") && five[0] == 200 && five[1].include?(\"5\") && five[1].include?(\"bacon\") && twelve[0] == 200 && twelve[1].include?(\"12\") && other[0] == 404 }.(*[\"/\", \"/order/5\", \"/order/12\", \"/pizza\"].map { |path| mock_get(Kiosk, path) })",
             "hint": "<code>r.get \"order\", Integer do |amount|</code> … <code>\"#{amount} strips of bacon, coming right up!\"</code> … <code>end</code> – dentro il blocco route.",
-            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\""
+            "solution": "install_gem \"roda\"\nrequire \"roda\"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      \"<h1>Kiosk</h1>\"\n    end\n    r.get \"order\", Integer do |amount|\n      \"#{amount} strips of bacon, coming right up!\"\n    end\n  end\nend\nshow_browser Kiosk, \"/order/5\"",
+            "feedback": [
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404 && code.gsub(/#(?!\\{).*/, \"\").match?(/^\\s*(?:puts|print)\\b/)",
+                "say": "<code>/order/5</code> resta un 404 perché il blocco non restituisce niente: <code>puts</code> scrive nel log, e senza un testo per la pagina Roda risponde 404. Fai della stringa l'ultima riga del blocco, senza <code>puts</code>."
+              },
+              {
+                "if": "mock_get(Kiosk, \"/order/5\")[0] == 404",
+                "say": "<code>/order/5</code> è ancora un 404: nessun ramo dell'albero corrisponde. Alla route servono tutte e due le parti, <code>\"order\"</code> per la parola e <code>Integer</code> per il numero che segue, e il suo posto è dentro il blocco <code>route</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"amount\") || page.include?('#{') }.(mock_get(Kiosk, \"/order/5\")[1])",
+                "say": "La pagina mostra il nome <code>amount</code> invece del numero. Ruby inserisce un valore in una stringa solo dentro <code>#{}</code>, e solo tra virgolette doppie."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/12\")[1].include?(\"12\")",
+                "say": "La pagina non segue il percorso: per <code>/order/12</code> non mostra un 12. Il numero del percorso arriva nel blocco come <code>amount</code>; inseriscilo nel testo con <code>#{amount}</code>."
+              },
+              {
+                "if": "!mock_get(Kiosk, \"/order/5\")[1].include?(\"bacon\")",
+                "say": "Il numero arriva. Ora manca il resto della frase: per <code>/order/5</code> la pagina deve dire <code>5 strips of bacon, coming right up!</code>"
+              }
+            ]
           }
         ]
       }
@@ -31634,7 +31764,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, _ = mock_get(ImbissApp, \"/\"); s2, b2 = mock_get(ImbissApp, \"/speck\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\") && (ImbissApp.routes.recognize_path(\"/speck\") rescue nil) == { controller: \"kueche\", action: \"speck\" }",
             "hint": "Beide Teile einkommentieren: die Route <code>get \"/speck\" => \"kueche#speck\"</code> in der Routen-Datei, und im <code>KuecheController</code> die Action <code>def speck</code> mit <code>render plain: \"CHUNKY BACON!\"</code>. Danach die Zelle neu ausführen.",
-            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"imbiss#start\"\n    get \"/speisekarte\" => \"imbiss#speisekarte\", as: :speisekarte\n    get \"/hallo/:name\" => \"imbiss#hallo\"\n    get \"/speck\" => \"kueche#speck\"\n  end\nRUBY\nImbissApp.reload_routes!\n\nclass KuecheController < ActionController::Base\n  def speck\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser ImbissApp, \"/speck\""
+            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"imbiss#start\"\n    get \"/speisekarte\" => \"imbiss#speisekarte\", as: :speisekarte\n    get \"/hallo/:name\" => \"imbiss#hallo\"\n    get \"/speck\" => \"kueche#speck\"\n  end\nRUBY\nImbissApp.reload_routes!\n\nclass KuecheController < ActionController::Base\n  def speck\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser ImbissApp, \"/speck\"",
+            "feedback": [
+              {
+                "if": "(ImbissApp.routes.recognize_path(\"/speck\") rescue nil).nil?",
+                "say": "Rails findet für <code>/speck</code> keine Route, die zu einem Controller führt. Entferne in der Routen-Datei das <code>#</code> vor <code>get \"/speck\"</code>; hinter dem Pfeil steht <code>\"kueche#speck\"</code>, der Name des Controllers in Kleinbuchstaben, dann die Action."
+              },
+              {
+                "if": "ImbissApp.routes.recognize_path(\"/speck\") != { controller: \"kueche\", action: \"speck\" }",
+                "say": "<code>/speck</code> hat eine Route, aber sie führt woandershin. Die Aufgabe möchte den zweiten Controller: <code>\"kueche#speck\"</code> heisst Action <code>speck</code> im <code>KuecheController</code>."
+              },
+              {
+                "if": "mock_get(ImbissApp, \"/speck\")[0] == 404",
+                "say": "Die Route stimmt und führt zum <code>KuecheController</code>, aber dort findet Rails keine Action <code>speck</code>. Entferne die <code>#</code> vor allen drei Zeilen, von <code>def speck</code> bis <code>end</code>."
+              },
+              {
+                "if": "mock_get(ImbissApp, \"/speck\")[0] != 200",
+                "say": "Die Action <code>speck</code> läuft, aber die Seite bekommt nichts von ihr. In Sinatra war der letzte Wert des Blocks die Seite; in Rails sagt die Action, was gezeigt wird, hier mit <code>render plain:</code> und dem Text."
+              },
+              {
+                "if": "!mock_get(ImbissApp, \"/speck\")[1].include?(\"CHUNKY BACON!\")",
+                "say": "Route, Controller und Action spielen zusammen. Nur der Text weicht ab: Die Aufgabe möchte <code>CHUNKY BACON!</code>, in Grossbuchstaben und mit Ausrufezeichen."
+              }
+            ]
           }
         ]
       },
@@ -31678,7 +31830,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\") && (DinerApp.routes.recognize_path(\"/bacon\") rescue nil) == { controller: \"kitchen\", action: \"bacon\" }",
             "hint": "Uncomment both parts: the route <code>get \"/bacon\" => \"kitchen#bacon\"</code> in the routes file, and in <code>KitchenController</code> the action <code>def bacon</code> with <code>render plain: \"CHUNKY BACON!\"</code>. Then run the cell again.",
-            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\""
+            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\"",
+            "feedback": [
+              {
+                "if": "(DinerApp.routes.recognize_path(\"/bacon\") rescue nil).nil?",
+                "say": "Rails finds no route for <code>/bacon</code> that leads to a controller. In the routes file, remove the <code>#</code> in front of <code>get \"/bacon\"</code>; behind the arrow stands <code>\"kitchen#bacon\"</code>, the controller's name in small letters, then the action."
+              },
+              {
+                "if": "DinerApp.routes.recognize_path(\"/bacon\") != { controller: \"kitchen\", action: \"bacon\" }",
+                "say": "<code>/bacon</code> has a route, but it leads somewhere else. The task asks for the second controller: <code>\"kitchen#bacon\"</code> means the action <code>bacon</code> in <code>KitchenController</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] == 404",
+                "say": "The route works and leads to <code>KitchenController</code>, but Rails finds no action <code>bacon</code> there. Remove the <code>#</code> in front of all three lines, from <code>def bacon</code> to <code>end</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] != 200",
+                "say": "The action <code>bacon</code> runs, but the page gets nothing from it. In Sinatra the block's last value was the page; in Rails the action says what to show, here with <code>render plain:</code> and the text."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/bacon\")[1].include?(\"CHUNKY BACON!\")",
+                "say": "Route, controller and action work together. Only the text differs: the task asks for <code>CHUNKY BACON!</code>, in capitals and with the exclamation mark."
+              }
+            ]
           }
         ]
       },
@@ -31722,7 +31896,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\") && (DinerApp.routes.recognize_path(\"/bacon\") rescue nil) == { controller: \"kitchen\", action: \"bacon\" }",
             "hint": "2か所のコメントを外してね。ルートのファイルの中のルート<code>get \"/bacon\" => \"kitchen#bacon\"</code>と、<code>KitchenController</code>の中のアクション<code>def bacon</code>（中身は<code>render plain: \"CHUNKY BACON!\"</code>）。書けたら、もう一度セルを実行してね。",
-            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\""
+            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\"",
+            "feedback": [
+              {
+                "if": "(DinerApp.routes.recognize_path(\"/bacon\") rescue nil).nil?",
+                "say": "Railsは<code>/bacon</code>からコントローラーへ行くルートを見つけられないよ。ルートのファイルで<code>get \"/bacon\"</code>の前の<code>#</code>を外そう。矢印のうしろは<code>\"kitchen#bacon\"</code>。小文字のコントローラー名、そのあとにアクションだよ。"
+              },
+              {
+                "if": "DinerApp.routes.recognize_path(\"/bacon\") != { controller: \"kitchen\", action: \"bacon\" }",
+                "say": "<code>/bacon</code>のルートはあるけれど、行き先が違うよ。課題は2つ目のコントローラーだったね。<code>\"kitchen#bacon\"</code>は、<code>KitchenController</code>の<code>bacon</code>アクションという意味だよ。"
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] == 404",
+                "say": "ルートは<code>KitchenController</code>に届いているけれど、そこに<code>bacon</code>アクションが見つからないよ。<code>def bacon</code>から<code>end</code>まで、3行とも<code>#</code>を外そう。"
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] != 200",
+                "say": "<code>bacon</code>アクションは動いたけれど、ページには何も渡っていないよ。Sinatraではブロックの最後の値がページになったね。Railsでは何を出すかをアクションが決めるんだ。ここでは<code>render plain:</code>のあとに文字を書こう。"
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/bacon\")[1].include?(\"CHUNKY BACON!\")",
+                "say": "ルート、コントローラー、アクションはちゃんとつながっているよ。違うのは文字だけ。課題の文字は<code>CHUNKY BACON!</code>、全部大文字で、感嘆符も付けよう。"
+              }
+            ]
           }
         ]
       },
@@ -31766,7 +31962,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\") && (DinerApp.routes.recognize_path(\"/bacon\") rescue nil) == { controller: \"kitchen\", action: \"bacon\" }",
             "hint": "Décommentez les deux parties : la route <code>get \"/bacon\" => \"kitchen#bacon\"</code> dans le fichier des routes, et dans <code>KitchenController</code> l'action <code>def bacon</code> avec <code>render plain: \"CHUNKY BACON!\"</code>. Exécutez ensuite la cellule à nouveau.",
-            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\""
+            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\"",
+            "feedback": [
+              {
+                "if": "(DinerApp.routes.recognize_path(\"/bacon\") rescue nil).nil?",
+                "say": "Rails ne trouve pour <code>/bacon</code> aucune route qui mène à un contrôleur. Dans le fichier des routes, retirez le <code>#</code> devant <code>get \"/bacon\"</code> ; derrière la flèche se trouve <code>\"kitchen#bacon\"</code>, le nom du contrôleur en minuscules, puis l'action."
+              },
+              {
+                "if": "DinerApp.routes.recognize_path(\"/bacon\") != { controller: \"kitchen\", action: \"bacon\" }",
+                "say": "<code>/bacon</code> a une route, mais elle mène ailleurs. L'exercice demande le second contrôleur : <code>\"kitchen#bacon\"</code> désigne l'action <code>bacon</code> de <code>KitchenController</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] == 404",
+                "say": "La route fonctionne et mène à <code>KitchenController</code>, mais Rails n'y trouve pas d'action <code>bacon</code>. Retirez les <code>#</code> devant les trois lignes, de <code>def bacon</code> à <code>end</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] != 200",
+                "say": "L'action <code>bacon</code> s'exécute, mais la page n'en reçoit rien. Dans Sinatra, la dernière valeur du bloc était la page ; dans Rails, c'est l'action qui dit quoi afficher, ici avec <code>render plain:</code> et le texte."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/bacon\")[1].include?(\"CHUNKY BACON!\")",
+                "say": "La route, le contrôleur et l'action fonctionnent ensemble. Seul le texte diffère : l'exercice demande <code>CHUNKY BACON!</code>, en majuscules et avec le point d'exclamation."
+              }
+            ]
           }
         ]
       },
@@ -31810,7 +32028,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/bacon\"); s1 == 200 && s2 == 200 && b2.include?(\"CHUNKY BACON!\") && (DinerApp.routes.recognize_path(\"/bacon\") rescue nil) == { controller: \"kitchen\", action: \"bacon\" }",
             "hint": "Togli il commento da entrambe le parti: la route <code>get \"/bacon\" => \"kitchen#bacon\"</code> nel file delle route e, in <code>KitchenController</code>, l'action <code>def bacon</code> con <code>render plain: \"CHUNKY BACON!\"</code>. Poi esegui di nuovo la cella.",
-            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\""
+            "solution": "Rails.root.join(\"config/routes.rb\").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root \"diner#home\"\n    get \"/menu\" => \"diner#menu\", as: :menu\n    get \"/hello/:name\" => \"diner#hello\"\n    get \"/bacon\" => \"kitchen#bacon\"\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n  def bacon\n    render plain: \"CHUNKY BACON!\"\n  end\nend\n\nshow_browser DinerApp, \"/bacon\"",
+            "feedback": [
+              {
+                "if": "(DinerApp.routes.recognize_path(\"/bacon\") rescue nil).nil?",
+                "say": "Rails non trova per <code>/bacon</code> una route che porti a un controller. Nel file delle route togli il <code>#</code> davanti a <code>get \"/bacon\"</code>; dopo la freccia c'è <code>\"kitchen#bacon\"</code>, il nome del controller in minuscolo, poi l'action."
+              },
+              {
+                "if": "DinerApp.routes.recognize_path(\"/bacon\") != { controller: \"kitchen\", action: \"bacon\" }",
+                "say": "<code>/bacon</code> ha una route, ma porta altrove. L'esercizio chiede il secondo controller: <code>\"kitchen#bacon\"</code> indica l'action <code>bacon</code> in <code>KitchenController</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] == 404",
+                "say": "La route funziona e porta a <code>KitchenController</code>, ma lì Rails non trova un'action <code>bacon</code>. Togli i <code>#</code> davanti a tutte e tre le righe, da <code>def bacon</code> a <code>end</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/bacon\")[0] != 200",
+                "say": "L'action <code>bacon</code> viene eseguita, ma alla pagina non arriva niente. In Sinatra l'ultimo valore del blocco era la pagina; in Rails è l'action a dire che cosa mostrare, qui con <code>render plain:</code> e il testo."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/bacon\")[1].include?(\"CHUNKY BACON!\")",
+                "say": "Route, controller e action lavorano insieme. Solo il testo è diverso: l'esercizio chiede <code>CHUNKY BACON!</code>, in maiuscolo e con il punto esclamativo."
+              }
+            ]
           }
         ]
       }
@@ -31856,7 +32096,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Gast.count == 2 && !Gast.new(besuche: 5).valid? && result == [\"Kaz\"]",
             "hint": "<code>validates :name, presence: true</code> in der Klasse, und <code>stammgaeste = Gast.where(\"besuche >= ?\", 2)</code>. Danach die Zelle neu ausführen.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :gaeste, force: true do |t|\n    t.string  :name\n    t.integer :besuche\n    t.timestamps\n  end\nend\n\nclass Gast < ActiveRecord::Base\n  self.table_name = \"gaeste\"\n  validates :name, presence: true\nend\n\nGast.create!(name: \"Kaz\", besuche: 3)\nGast.create!(name: \"Ada\", besuche: 1)\n\nstammgaeste = Gast.where(\"besuche >= ?\", 2)   # nur die Gäste mit mindestens 2 Besuchen, bitte\nstammgaeste.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :gaeste, force: true do |t|\n    t.string  :name\n    t.integer :besuche\n    t.timestamps\n  end\nend\n\nclass Gast < ActiveRecord::Base\n  self.table_name = \"gaeste\"\n  validates :name, presence: true\nend\n\nGast.create!(name: \"Kaz\", besuche: 3)\nGast.create!(name: \"Ada\", besuche: 1)\n\nstammgaeste = Gast.where(\"besuche >= ?\", 2)   # nur die Gäste mit mindestens 2 Besuchen, bitte\nstammgaeste.map(&:name)",
+            "feedback": [
+              {
+                "if": "Gast.new(besuche: 5).valid?",
+                "say": "Ein Gast ohne Namen gilt noch als gültig. Sag in der Klasse <code>Gast</code>, dass der Name nötig ist: <code>validates</code>, die Spalte und <code>presence: true</code>, wie oben bei <code>Gericht</code>."
+              },
+              {
+                "if": "!result.is_a?(Array)",
+                "say": "Die Validierung funktioniert. Die Zelle soll mit den Namen als Array enden: Lass <code>stammgaeste.map(&amp;:name)</code> als letzte Zeile stehen, ohne <code>puts</code>, denn das gibt <code>nil</code> zurück."
+              },
+              {
+                "if": "!result.include?(\"Kaz\")",
+                "say": "Kaz fehlt, mit 3 Besuchen. <code>where(besuche: 2)</code> findet nur Gäste mit genau 2; „mindestens 2“ ist die Bedingung <code>\"besuche &gt;= ?\"</code> mit der 2 dahinter."
+              },
+              {
+                "if": "result.include?(\"Ada\")",
+                "say": "Ada steht noch in der Liste, mit nur 1 Besuch. <code>Gast.all</code> nimmt alle; <code>where</code> mit einer Bedingung an <code>besuche</code> lässt nur die Stammgäste durch."
+              }
+            ]
           }
         ]
       },
@@ -31900,7 +32158,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Guest.count == 2 && !Guest.new(visits: 5).valid? && result == [\"Kaz\"]",
             "hint": "<code>validates :name, presence: true</code> inside the class, and <code>regulars = Guest.where(\"visits >= ?\", 2)</code>. Then run the cell again.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # only the guests with at least 2 visits, please\nregulars.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # only the guests with at least 2 visits, please\nregulars.map(&:name)",
+            "feedback": [
+              {
+                "if": "Guest.new(visits: 5).valid?",
+                "say": "A guest without a name still counts as valid. Say in the class <code>Guest</code> that the name is required: <code>validates</code>, the column, and <code>presence: true</code>, like in <code>Dish</code> above."
+              },
+              {
+                "if": "!result.is_a?(Array)",
+                "say": "The validation works. The cell should end with the names as an array: keep <code>regulars.map(&amp;:name)</code> as the last line, without <code>puts</code>, which gives back <code>nil</code>."
+              },
+              {
+                "if": "!result.include?(\"Kaz\")",
+                "say": "Kaz is missing, with 3 visits. <code>where(visits: 2)</code> finds only guests with exactly 2; “at least 2” is the condition <code>\"visits &gt;= ?\"</code> with the 2 behind it."
+              },
+              {
+                "if": "result.include?(\"Ada\")",
+                "say": "Ada is still in the list, with only 1 visit. <code>Guest.all</code> takes everyone; <code>where</code> with a condition on <code>visits</code> lets only the regulars through."
+              }
+            ]
           }
         ]
       },
@@ -31944,7 +32220,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Guest.count == 2 && !Guest.new(visits: 5).valid? && result == [\"Kaz\"]",
             "hint": "クラスの中に<code>validates :name, presence: true</code>、それから<code>regulars = Guest.where(\"visits >= ?\", 2)</code>だよ。書けたら、もう一度セルを実行してね。",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # 来店が2回以上のお客さんだけにしてください\nregulars.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # 来店が2回以上のお客さんだけにしてください\nregulars.map(&:name)",
+            "feedback": [
+              {
+                "if": "Guest.new(visits: 5).valid?",
+                "say": "名前のないゲストが、まだ有効になっているよ。<code>Guest</code>クラスの中で、名前は必須だと書こう。<code>validates</code>、列の名前、そして<code>presence: true</code>。上の<code>Dish</code>と同じ形だよ。"
+              },
+              {
+                "if": "!result.is_a?(Array)",
+                "say": "バリデーションはできているよ。セルの最後は、名前の配列になるようにしよう。<code>regulars.map(&amp;:name)</code>を最後の行に残してね。<code>puts</code>は<code>nil</code>を返すから、付けないでおこう。"
+              },
+              {
+                "if": "!result.include?(\"Kaz\")",
+                "say": "3回来ているKazがいないよ。<code>where(visits: 2)</code>だと、ちょうど2回の人しか見つからないんだ。「2回以上」は、条件<code>\"visits &gt;= ?\"</code>のあとに2を渡そう。"
+              },
+              {
+                "if": "result.include?(\"Ada\")",
+                "say": "1回しか来ていないAdaが、まだリストに入っているよ。<code>Guest.all</code>は全員を取り出すんだ。<code>visits</code>の条件を付けた<code>where</code>なら、常連さんだけが残るよ。"
+              }
+            ]
           }
         ]
       },
@@ -31988,7 +32282,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Guest.count == 2 && !Guest.new(visits: 5).valid? && result == [\"Kaz\"]",
             "hint": "<code>validates :name, presence: true</code> dans la classe, et <code>regulars = Guest.where(\"visits >= ?\", 2)</code>. Exécutez ensuite la cellule à nouveau.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # only the guests with at least 2 visits, please\nregulars.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # only the guests with at least 2 visits, please\nregulars.map(&:name)",
+            "feedback": [
+              {
+                "if": "Guest.new(visits: 5).valid?",
+                "say": "Un invité sans nom est encore considéré comme valide. Dites dans la classe <code>Guest</code> que le nom est obligatoire : <code>validates</code>, la colonne et <code>presence: true</code>, comme dans <code>Dish</code> plus haut."
+              },
+              {
+                "if": "!result.is_a?(Array)",
+                "say": "La validation fonctionne. La cellule doit se terminer par les noms dans un tableau : gardez <code>regulars.map(&amp;:name)</code> en dernière ligne, sans <code>puts</code>, qui renvoie <code>nil</code>."
+              },
+              {
+                "if": "!result.include?(\"Kaz\")",
+                "say": "Il manque Kaz, avec ses 3 visites. <code>where(visits: 2)</code> ne trouve que les invités avec exactement 2 visites ; « au moins 2 » s'écrit avec la condition <code>\"visits &gt;= ?\"</code>, suivie du 2."
+              },
+              {
+                "if": "result.include?(\"Ada\")",
+                "say": "Ada est encore dans la liste, avec 1 seule visite. <code>Guest.all</code> prend tout le monde ; <code>where</code> avec une condition sur <code>visits</code> ne laisse passer que les habitués."
+              }
+            ]
           }
         ]
       },
@@ -32032,7 +32344,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Guest.count == 2 && !Guest.new(visits: 5).valid? && result == [\"Kaz\"]",
             "hint": "<code>validates :name, presence: true</code> dentro la classe, e <code>regulars = Guest.where(\"visits >= ?\", 2)</code>. Poi esegui di nuovo la cella.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # only the guests with at least 2 visits, please\nregulars.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :guests, force: true do |t|\n    t.string  :name\n    t.integer :visits\n    t.timestamps\n  end\nend\n\nclass Guest < ActiveRecord::Base\n  validates :name, presence: true\nend\n\nGuest.create!(name: \"Kaz\", visits: 3)\nGuest.create!(name: \"Ada\", visits: 1)\n\nregulars = Guest.where(\"visits >= ?\", 2)   # only the guests with at least 2 visits, please\nregulars.map(&:name)",
+            "feedback": [
+              {
+                "if": "Guest.new(visits: 5).valid?",
+                "say": "Un ospite senza nome risulta ancora valido. Scrivi nella classe <code>Guest</code> che il nome è obbligatorio: <code>validates</code>, la colonna e <code>presence: true</code>, come in <code>Dish</code> più in alto."
+              },
+              {
+                "if": "!result.is_a?(Array)",
+                "say": "La validazione funziona. La cella deve finire con i nomi in un array: tieni <code>regulars.map(&amp;:name)</code> come ultima riga, senza <code>puts</code>, che restituisce <code>nil</code>."
+              },
+              {
+                "if": "!result.include?(\"Kaz\")",
+                "say": "Manca Kaz, con 3 visite. <code>where(visits: 2)</code> trova solo gli ospiti con esattamente 2 visite; «almeno 2» è la condizione <code>\"visits &gt;= ?\"</code> seguita dal 2."
+              },
+              {
+                "if": "result.include?(\"Ada\")",
+                "say": "Ada è ancora nella lista, con 1 sola visita. <code>Guest.all</code> prende tutti; <code>where</code> con una condizione su <code>visits</code> lascia passare solo i clienti abituali."
+              }
+            ]
           }
         ]
       }
@@ -32086,7 +32416,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "g = Gericht.order(:id).first; s1, _ = mock_get(ImbissApp, \"/\"); s2, b2 = mock_get(ImbissApp, \"/gerichte/#{g.id}\"); s1 == 200 && s2 == 200 && b2.include?(g.name) && b2.include?(\"CHF 4.50\")",
             "hint": "<code>def show</code> mit <code>@gericht = Gericht.find(params[:id])</code> einkommentieren, und in der View <code>&lt;h2&gt;&lt;%= @gericht.name %&gt;&lt;/h2&gt;</code> schreiben. Danach die Zelle neu ausführen.",
-            "solution": "Rails.root.join(\"app/views/gerichte/show.html.erb\").write(<<~ERB)\n  <h2><%= @gericht.name %></h2>\n  <p><%= number_to_currency(@gericht.preis, unit: \"CHF \") %></p>\n  <%= link_to \"Zurück zur Speisekarte\", gerichte_path %>\nERB\n\nclass GerichteController < ActionController::Base\n  def show\n    @gericht = Gericht.find(params[:id])\n  end\nend\n\nshow_browser ImbissApp, \"/gerichte/#{Gericht.first.id}\""
+            "solution": "Rails.root.join(\"app/views/gerichte/show.html.erb\").write(<<~ERB)\n  <h2><%= @gericht.name %></h2>\n  <p><%= number_to_currency(@gericht.preis, unit: \"CHF \") %></p>\n  <%= link_to \"Zurück zur Speisekarte\", gerichte_path %>\nERB\n\nclass GerichteController < ActionController::Base\n  def show\n    @gericht = Gericht.find(params[:id])\n  end\nend\n\nshow_browser ImbissApp, \"/gerichte/#{Gericht.first.id}\"",
+            "feedback": [
+              {
+                "if": "!GerichteController.method_defined?(:show)",
+                "say": "Die View ist da, aber der <code>GerichteController</code> hat noch keine Action <code>show</code>, also sucht niemand das Gericht heraus. Entferne die <code>#</code> vor den drei Zeilen, von <code>def show</code> bis <code>end</code>."
+              },
+              {
+                "if": "mock_get(ImbissApp, \"/gerichte/#{Gericht.order(:id).first.id}\")[1].match?(/RecordNotFound|find Gericht with/)",
+                "say": "Die Action läuft, findet aber kein Gericht. Die Zahl am Ende des Pfads kommt als <code>params[:id]</code> an; gib genau das an <code>Gericht.find</code>."
+              },
+              {
+                "if": "mock_get(ImbissApp, \"/gerichte/#{Gericht.order(:id).first.id}\")[0] != 200",
+                "say": "Die Seite bricht beim Aufbauen ab. Die View sieht nur die Instanzvariablen des Controllers: Die Action muss <code>@gericht</code> füllen, mit dem <code>@</code>, und die View denselben Namen verwenden."
+              },
+              {
+                "if": "mock_get(ImbissApp, \"/gerichte/#{Gericht.order(:id).first.id}\")[1].match?(/<h2>\\s*<\\/h2>/)",
+                "say": "Die Überschrift ist leer. <code>&lt;% %&gt;</code> führt Ruby aus, ohne etwas zu zeigen; <code>&lt;%= %&gt;</code>, mit dem Gleichheitszeichen, schreibt den Wert in die Seite."
+              },
+              {
+                "if": "->(dish) { !mock_get(ImbissApp, \"/gerichte/#{dish.id}\")[1].include?(dish.name) }.(Gericht.order(:id).first)",
+                "say": "Die Seite geht auf und zeigt den Preis. In der Überschrift steht der Name des Gerichts noch nicht: Schreib <code>&lt;%= @gericht.name %&gt;</code> zwischen <code>&lt;h2&gt;</code> und <code>&lt;/h2&gt;</code>, anstelle des Textes dort."
+              }
+            ]
           }
         ]
       },
@@ -32138,7 +32490,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "d = Dish.order(:id).first; s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/dishes/#{d.id}\"); s1 == 200 && s2 == 200 && b2.include?(d.name) && b2.include?(\"CHF 4.50\")",
             "hint": "Uncomment <code>def show</code> with <code>@dish = Dish.find(params[:id])</code>, and write <code>&lt;h2&gt;&lt;%= @dish.name %&gt;&lt;/h2&gt;</code> in the view. Then run the cell again.",
-            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\""
+            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\"",
+            "feedback": [
+              {
+                "if": "!DishesController.method_defined?(:show)",
+                "say": "The view is there, but <code>DishesController</code> has no action <code>show</code> yet, so nobody looks the dish up. Remove the <code>#</code> in front of the three lines, from <code>def show</code> to <code>end</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/RecordNotFound|find Dish with/)",
+                "say": "The action runs, but finds no dish. The number at the end of the path arrives as <code>params[:id]</code>; hand exactly that to <code>Dish.find</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[0] != 200",
+                "say": "The page breaks while it is being built. The view sees only the controller's instance variables: the action has to fill <code>@dish</code>, with the <code>@</code>, and the view has to use the same name."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/<h2>\\s*<\\/h2>/)",
+                "say": "The heading is empty. <code>&lt;% %&gt;</code> runs Ruby without showing anything; <code>&lt;%= %&gt;</code>, with the equals sign, writes the value into the page."
+              },
+              {
+                "if": "->(dish) { !mock_get(DinerApp, \"/dishes/#{dish.id}\")[1].include?(dish.name) }.(Dish.order(:id).first)",
+                "say": "The page opens and shows the price. The heading does not show the dish's name yet: put <code>&lt;%= @dish.name %&gt;</code> between <code>&lt;h2&gt;</code> and <code>&lt;/h2&gt;</code>, in place of the text there."
+              }
+            ]
           }
         ]
       },
@@ -32190,7 +32564,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "d = Dish.order(:id).first; s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/dishes/#{d.id}\"); s1 == 200 && s2 == 200 && b2.include?(d.name) && b2.include?(\"CHF 4.50\")",
             "hint": "<code>def show</code>のコメントを外して<code>@dish = Dish.find(params[:id])</code>にして、ビューには<code>&lt;h2&gt;&lt;%= @dish.name %&gt;&lt;/h2&gt;</code>と書いてね。書けたら、もう一度セルを実行してね。",
-            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\""
+            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\"",
+            "feedback": [
+              {
+                "if": "!DishesController.method_defined?(:show)",
+                "say": "ビューはあるけれど、<code>DishesController</code>にまだ<code>show</code>アクションがないから、料理を探す人がいないんだ。<code>def show</code>から<code>end</code>まで、3行の<code>#</code>を外そう。"
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/RecordNotFound|find Dish with/)",
+                "say": "アクションは動いたけれど、料理が見つからないよ。パスの最後の数は<code>params[:id]</code>として届くんだ。それをそのまま<code>Dish.find</code>に渡そう。"
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[0] != 200",
+                "say": "ページを作っている途中でエラーになったよ。ビューから見えるのは、コントローラーのインスタンス変数だけなんだ。アクションでは<code>@</code>を付けた<code>@dish</code>に入れて、ビューでも同じ名前を使おう。"
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/<h2>\\s*<\\/h2>/)",
+                "say": "見出しが空っぽだよ。<code>&lt;% %&gt;</code>はRubyを実行するだけで、何も表示しないんだ。イコールの付いた<code>&lt;%= %&gt;</code>なら、値がページに出るよ。"
+              },
+              {
+                "if": "->(dish) { !mock_get(DinerApp, \"/dishes/#{dish.id}\")[1].include?(dish.name) }.(Dish.order(:id).first)",
+                "say": "ページが開いて、値段も出ているよ。見出しにはまだ料理の名前がないね。<code>&lt;h2&gt;</code>と<code>&lt;/h2&gt;</code>の間の文字を、<code>&lt;%= @dish.name %&gt;</code>に置きかえよう。"
+              }
+            ]
           }
         ]
       },
@@ -32242,7 +32638,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "d = Dish.order(:id).first; s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/dishes/#{d.id}\"); s1 == 200 && s2 == 200 && b2.include?(d.name) && b2.include?(\"CHF 4.50\")",
             "hint": "Décommentez <code>def show</code> avec <code>@dish = Dish.find(params[:id])</code>, et écrivez <code>&lt;h2&gt;&lt;%= @dish.name %&gt;&lt;/h2&gt;</code> dans la vue. Exécutez ensuite la cellule à nouveau.",
-            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\""
+            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\"",
+            "feedback": [
+              {
+                "if": "!DishesController.method_defined?(:show)",
+                "say": "La vue est là, mais <code>DishesController</code> n'a pas encore d'action <code>show</code> : personne ne va chercher le plat. Retirez les <code>#</code> devant les trois lignes, de <code>def show</code> à <code>end</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/RecordNotFound|find Dish with/)",
+                "say": "L'action s'exécute, mais ne trouve aucun plat. Le nombre à la fin du chemin arrive dans <code>params[:id]</code> ; c'est exactement cela qu'il faut donner à <code>Dish.find</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[0] != 200",
+                "say": "La page échoue pendant sa construction. La vue ne voit que les variables d'instance du contrôleur : l'action doit remplir <code>@dish</code>, avec le <code>@</code>, et la vue doit utiliser le même nom."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/<h2>\\s*<\\/h2>/)",
+                "say": "Le titre est vide. <code>&lt;% %&gt;</code> exécute du Ruby sans rien afficher ; <code>&lt;%= %&gt;</code>, avec le signe égal, écrit la valeur dans la page."
+              },
+              {
+                "if": "->(dish) { !mock_get(DinerApp, \"/dishes/#{dish.id}\")[1].include?(dish.name) }.(Dish.order(:id).first)",
+                "say": "La page s'ouvre et affiche le prix. Le titre ne montre pas encore le nom du plat : mettez <code>&lt;%= @dish.name %&gt;</code> entre <code>&lt;h2&gt;</code> et <code>&lt;/h2&gt;</code>, à la place du texte qui s'y trouve."
+              }
+            ]
           }
         ]
       },
@@ -32294,7 +32712,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "d = Dish.order(:id).first; s1, _ = mock_get(DinerApp, \"/\"); s2, b2 = mock_get(DinerApp, \"/dishes/#{d.id}\"); s1 == 200 && s2 == 200 && b2.include?(d.name) && b2.include?(\"CHF 4.50\")",
             "hint": "Togli il commento da <code>def show</code> con <code>@dish = Dish.find(params[:id])</code>, e scrivi <code>&lt;h2&gt;&lt;%= @dish.name %&gt;&lt;/h2&gt;</code> nella view. Poi esegui di nuovo la cella.",
-            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\""
+            "solution": "Rails.root.join(\"app/views/dishes/show.html.erb\").write(<<~ERB)\n  <h2><%= @dish.name %></h2>\n  <p><%= number_to_currency(@dish.price, unit: \"CHF \") %></p>\n  <%= link_to \"Back to the menu\", dishes_path %>\nERB\n\nclass DishesController < ActionController::Base\n  def show\n    @dish = Dish.find(params[:id])\n  end\nend\n\nshow_browser DinerApp, \"/dishes/#{Dish.first.id}\"",
+            "feedback": [
+              {
+                "if": "!DishesController.method_defined?(:show)",
+                "say": "La view c'è, ma <code>DishesController</code> non ha ancora un'action <code>show</code>, quindi nessuno cerca il piatto. Togli i <code>#</code> davanti alle tre righe, da <code>def show</code> a <code>end</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/RecordNotFound|find Dish with/)",
+                "say": "L'action viene eseguita, ma non trova nessun piatto. Il numero in fondo al percorso arriva come <code>params[:id]</code>; passa proprio quello a <code>Dish.find</code>."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[0] != 200",
+                "say": "La pagina si interrompe mentre viene costruita. La view vede solo le variabili d'istanza del controller: l'action deve riempire <code>@dish</code>, con la <code>@</code>, e la view deve usare lo stesso nome."
+              },
+              {
+                "if": "mock_get(DinerApp, \"/dishes/#{Dish.order(:id).first.id}\")[1].match?(/<h2>\\s*<\\/h2>/)",
+                "say": "Il titolo è vuoto. <code>&lt;% %&gt;</code> esegue Ruby senza mostrare niente; <code>&lt;%= %&gt;</code>, con il segno di uguale, scrive il valore nella pagina."
+              },
+              {
+                "if": "->(dish) { !mock_get(DinerApp, \"/dishes/#{dish.id}\")[1].include?(dish.name) }.(Dish.order(:id).first)",
+                "say": "La pagina si apre e mostra il prezzo. Nel titolo non c'è ancora il nome del piatto: metti <code>&lt;%= @dish.name %&gt;</code> tra <code>&lt;h2&gt;</code> e <code>&lt;/h2&gt;</code>, al posto del testo che c'è lì."
+              }
+            ]
           }
         ]
       }
@@ -32340,7 +32780,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, b1 = mock_get(ImbissApp, \"/gerichte/new\"); s2, b2 = mock_post(ImbissApp, \"/gerichte\", \"gericht[name]\" => \"\", \"gericht[preis]\" => \"2.8\"); s1 == 200 && b1.include?('name=\"gericht[preis]\"') && s2 == 422 && b2.include?('value=\"2.8\"')",
             "hint": "In der View, wo der Kommentar steht: <code>&lt;%= formular.label :preis %&gt;</code> und <code>&lt;%= formular.number_field :preis, step: 0.1 %&gt;</code>. In <code>create</code>: <code>params.expect(gericht: [:name, :preis])</code>. Danach die Zelle neu ausführen.",
-            "solution": "Rails.root.join(\"app/views/gerichte/new.html.erb\").write(<<~ERB)\n  <h2>Neues Gericht</h2>\n  <% @gericht.errors.full_messages.each do |meldung| %>\n    <p><em><%= meldung %></em></p>\n  <% end %>\n  <%= form_with model: @gericht do |formular| %>\n    <%= formular.label :name %>\n    <%= formular.text_field :name %>\n    <%= formular.label :preis %>\n    <%= formular.number_field :preis, step: 0.1 %>\n    <%= formular.submit \"Auf die Speisekarte\" %>\n  <% end %>\nERB\n\nclass GerichteController < ActionController::Base\n  def create\n    @gericht = Gericht.new(params.expect(gericht: [:name, :preis]))   # der Preis darf noch nicht herein\n    if @gericht.save\n      redirect_to @gericht, notice: \"#{@gericht.name} steht auf der Speisekarte.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser ImbissApp, \"/gerichte/new\""
+            "solution": "Rails.root.join(\"app/views/gerichte/new.html.erb\").write(<<~ERB)\n  <h2>Neues Gericht</h2>\n  <% @gericht.errors.full_messages.each do |meldung| %>\n    <p><em><%= meldung %></em></p>\n  <% end %>\n  <%= form_with model: @gericht do |formular| %>\n    <%= formular.label :name %>\n    <%= formular.text_field :name %>\n    <%= formular.label :preis %>\n    <%= formular.number_field :preis, step: 0.1 %>\n    <%= formular.submit \"Auf die Speisekarte\" %>\n  <% end %>\nERB\n\nclass GerichteController < ActionController::Base\n  def create\n    @gericht = Gericht.new(params.expect(gericht: [:name, :preis]))   # der Preis darf noch nicht herein\n    if @gericht.save\n      redirect_to @gericht, notice: \"#{@gericht.name} steht auf der Speisekarte.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser ImbissApp, \"/gerichte/new\"",
+            "feedback": [
+              {
+                "if": "mock_get(ImbissApp, \"/gerichte/new\")[0] != 200",
+                "say": "Die Seite mit dem Formular geht nicht mehr auf; der Mini-Browser zeigt die Meldung von Rails. Vergleich deine zwei neuen Zeilen mit denen für <code>:name</code>: Beide werden auf <code>formular</code> aufgerufen, und das Feld ist ein <code>number_field</code>."
+              },
+              {
+                "if": "!mock_get(ImbissApp, \"/gerichte/new\")[1].include?('name=\"gericht[preis]\"') && code.match?(/<%(?![=#])[^%]*number_field/)",
+                "say": "Das Feld steht in der View, aber die Seite zeigt es nicht. <code>&lt;% %&gt;</code> führt die Zeile nur aus; <code>&lt;%= %&gt;</code>, mit dem Gleichheitszeichen, schreibt das Feld ins Formular."
+              },
+              {
+                "if": "!mock_get(ImbissApp, \"/gerichte/new\")[1].include?('name=\"gericht[preis]\"')",
+                "say": "Das Formular hat noch kein Feld für den Preis. Wo der ERB-Kommentar steht, fehlen zwei Zeilen, gebaut wie die für <code>:name</code>: ein <code>label</code> und ein <code>number_field</code>, beide für <code>:preis</code>."
+              },
+              {
+                "if": "!mock_post(ImbissApp, \"/gerichte\", \"gericht[name]\" => \"\", \"gericht[preis]\" => \"2.8\")[1].include?('value=\"2.8\"')",
+                "say": "Das Formular hat sein Preisfeld, aber der Preis kommt nicht durch: <code>create</code> lässt nur <code>:name</code> herein. Schreib <code>:preis</code> in dieselben eckigen Klammern in der <code>expect</code>-Zeile."
+              }
+            ]
           }
         ]
       },
@@ -32384,7 +32842,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, b1 = mock_get(DinerApp, \"/dishes/new\"); s2, b2 = mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\"); s1 == 200 && b1.include?('name=\"dish[price]\"') && s2 == 422 && b2.include?('value=\"2.8\"')",
             "hint": "In the view, where the comment is: <code>&lt;%= form.label :price %&gt;</code> and <code>&lt;%= form.number_field :price, step: 0.1 %&gt;</code>. In <code>create</code>: <code>params.expect(dish: [:name, :price])</code>. Then run the cell again.",
-            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # the price is not allowed in yet\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\""
+            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # the price is not allowed in yet\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/dishes/new\")[0] != 200",
+                "say": "The form page does not open any more; the mini browser shows Rails' message. Compare your two new lines with those for <code>:name</code>: both are called on <code>form</code>, and the field is a <code>number_field</code>."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"') && code.match?(/<%(?![=#])[^%]*number_field/)",
+                "say": "The field is in the view, but the page does not show it. <code>&lt;% %&gt;</code> only runs the line; <code>&lt;%= %&gt;</code>, with the equals sign, writes the field into the form."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"')",
+                "say": "The form has no field for the price yet. Where the ERB comment stands, two lines are missing, built like those for <code>:name</code>: a <code>label</code> and a <code>number_field</code>, both for <code>:price</code>."
+              },
+              {
+                "if": "!mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\")[1].include?('value=\"2.8\"')",
+                "say": "The form has its price field, but the price does not get through: <code>create</code> lets only <code>:name</code> in. Put <code>:price</code> into the same square brackets in the <code>expect</code> line."
+              }
+            ]
           }
         ]
       },
@@ -32428,7 +32904,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, b1 = mock_get(DinerApp, \"/dishes/new\"); s2, b2 = mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\"); s1 == 200 && b1.include?('name=\"dish[price]\"') && s2 == 422 && b2.include?('value=\"2.8\"')",
             "hint": "ビューのコメントのところに<code>&lt;%= form.label :price %&gt;</code>と<code>&lt;%= form.number_field :price, step: 0.1 %&gt;</code>を書いてね。<code>create</code>の中は<code>params.expect(dish: [:name, :price])</code>。書けたら、もう一度セルを実行してね。",
-            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # 価格はまだ受け取っていません\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\""
+            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # 価格はまだ受け取っていません\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/dishes/new\")[0] != 200",
+                "say": "フォームのページが開かなくなったよ。ミニブラウザにRailsのメッセージが出ているね。新しい2行を<code>:name</code>の2行と見くらべてみて。どちらも<code>form</code>に対して呼び出して、入力欄は<code>number_field</code>だよ。"
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"') && code.match?(/<%(?![=#])[^%]*number_field/)",
+                "say": "入力欄はビューに書いてあるけれど、ページに出ていないよ。<code>&lt;% %&gt;</code>は実行するだけなんだ。イコールの付いた<code>&lt;%= %&gt;</code>なら、入力欄がフォームに出るよ。"
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"')",
+                "say": "フォームにまだ値段の入力欄がないよ。ERBコメントのところに2行足そう。<code>:name</code>の2行と同じ形で、<code>label</code>と<code>number_field</code>、どちらも<code>:price</code>用だよ。"
+              },
+              {
+                "if": "!mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\")[1].include?('value=\"2.8\"')",
+                "say": "フォームに値段の入力欄はできたけれど、値段が届いていないよ。<code>create</code>が通すのは、まだ<code>:name</code>だけなんだ。<code>expect</code>の行の、同じ角かっこの中に<code>:price</code>も入れよう。"
+              }
+            ]
           }
         ]
       },
@@ -32472,7 +32966,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, b1 = mock_get(DinerApp, \"/dishes/new\"); s2, b2 = mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\"); s1 == 200 && b1.include?('name=\"dish[price]\"') && s2 == 422 && b2.include?('value=\"2.8\"')",
             "hint": "Dans la vue, à l'endroit du commentaire : <code>&lt;%= form.label :price %&gt;</code> et <code>&lt;%= form.number_field :price, step: 0.1 %&gt;</code>. Dans <code>create</code> : <code>params.expect(dish: [:name, :price])</code>. Exécutez ensuite la cellule à nouveau.",
-            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # the price is not allowed in yet\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\""
+            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # the price is not allowed in yet\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/dishes/new\")[0] != 200",
+                "say": "La page du formulaire ne s'ouvre plus ; le mini-navigateur affiche le message de Rails. Comparez vos deux nouvelles lignes à celles de <code>:name</code> : les deux s'appellent sur <code>form</code>, et le champ est un <code>number_field</code>."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"') && code.match?(/<%(?![=#])[^%]*number_field/)",
+                "say": "Le champ est dans la vue, mais la page ne l'affiche pas. <code>&lt;% %&gt;</code> ne fait qu'exécuter la ligne ; <code>&lt;%= %&gt;</code>, avec le signe égal, écrit le champ dans le formulaire."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"')",
+                "say": "Le formulaire n'a pas encore de champ pour le prix. À la place du commentaire ERB, il manque deux lignes, construites comme celles de <code>:name</code> : un <code>label</code> et un <code>number_field</code>, tous deux pour <code>:price</code>."
+              },
+              {
+                "if": "!mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\")[1].include?('value=\"2.8\"')",
+                "say": "Le formulaire a son champ de prix, mais le prix n'arrive pas : <code>create</code> ne laisse entrer que <code>:name</code>. Ajoutez <code>:price</code> dans les mêmes crochets, à la ligne <code>expect</code>."
+              }
+            ]
           }
         ]
       },
@@ -32516,7 +33028,25 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s1, b1 = mock_get(DinerApp, \"/dishes/new\"); s2, b2 = mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\"); s1 == 200 && b1.include?('name=\"dish[price]\"') && s2 == 422 && b2.include?('value=\"2.8\"')",
             "hint": "Nella view, dove si trova il commento: <code>&lt;%= form.label :price %&gt;</code> e <code>&lt;%= form.number_field :price, step: 0.1 %&gt;</code>. In <code>create</code>: <code>params.expect(dish: [:name, :price])</code>. Poi esegui di nuovo la cella.",
-            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # the price is not allowed in yet\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\""
+            "solution": "Rails.root.join(\"app/views/dishes/new.html.erb\").write(<<~ERB)\n  <h2>New dish</h2>\n  <% @dish.errors.full_messages.each do |message| %>\n    <p><em><%= message %></em></p>\n  <% end %>\n  <%= form_with model: @dish do |form| %>\n    <%= form.label :name %>\n    <%= form.text_field :name %>\n    <%= form.label :price %>\n    <%= form.number_field :price, step: 0.1 %>\n    <%= form.submit \"Add to the menu\" %>\n  <% end %>\nERB\n\nclass DishesController < ActionController::Base\n  def create\n    @dish = Dish.new(params.expect(dish: [:name, :price]))   # the price is not allowed in yet\n    if @dish.save\n      redirect_to @dish, notice: \"#{@dish.name} is on the menu.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\nend\n\nshow_browser DinerApp, \"/dishes/new\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/dishes/new\")[0] != 200",
+                "say": "La pagina del modulo non si apre più; il mini browser mostra il messaggio di Rails. Confronta le tue due righe nuove con quelle per <code>:name</code>: tutte e due si chiamano su <code>form</code>, e il campo è un <code>number_field</code>."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"') && code.match?(/<%(?![=#])[^%]*number_field/)",
+                "say": "Il campo è nella view, ma la pagina non lo mostra. <code>&lt;% %&gt;</code> esegue soltanto la riga; <code>&lt;%= %&gt;</code>, con il segno di uguale, scrive il campo nel modulo."
+              },
+              {
+                "if": "!mock_get(DinerApp, \"/dishes/new\")[1].include?('name=\"dish[price]\"')",
+                "say": "Il modulo non ha ancora un campo per il prezzo. Al posto del commento ERB mancano due righe, fatte come quelle per <code>:name</code>: un <code>label</code> e un <code>number_field</code>, tutti e due per <code>:price</code>."
+              },
+              {
+                "if": "!mock_post(DinerApp, \"/dishes\", \"dish[name]\" => \"\", \"dish[price]\" => \"2.8\")[1].include?('value=\"2.8\"')",
+                "say": "Il modulo ha il campo del prezzo, ma il prezzo non passa: <code>create</code> lascia entrare solo <code>:name</code>. Metti <code>:price</code> nelle stesse parentesi quadre, nella riga con <code>expect</code>."
+              }
+            ]
           }
         ]
       }
@@ -32570,7 +33100,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s, b = mock_get(ImbissApp, \"/\"); s == 200 && b.scan(/name=\"_method\" value=\"delete\"/).size >= Gericht.count && b.scan(%r{action=\"/gerichte/\\d+\"}).size >= Gericht.count",
             "hint": "Wo der Kommentar steht: <code>&lt;%= button_to \"Löschen\", gericht, method: :delete %&gt;</code> – <code>gericht</code>, die Variable der Schleife, nicht <code>@gericht</code>. Danach die Zelle neu ausführen und einen Knopf drücken.",
-            "solution": "Rails.root.join(\"app/views/gerichte/index.html.erb\").write(<<~ERB)\n  <h1>Chunkys Imbiss</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @gerichte.each do |gericht| %>\n      <li>\n        <%= link_to gericht.name, gericht %>\n        – <%= number_to_currency(gericht.preis, unit: \"CHF \") %>\n        <%= button_to \"Löschen\", gericht, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Gericht hinzufügen\", new_gericht_path %>\nERB\n\nshow_browser ImbissApp, \"/\""
+            "solution": "Rails.root.join(\"app/views/gerichte/index.html.erb\").write(<<~ERB)\n  <h1>Chunkys Imbiss</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @gerichte.each do |gericht| %>\n      <li>\n        <%= link_to gericht.name, gericht %>\n        – <%= number_to_currency(gericht.preis, unit: \"CHF \") %>\n        <%= button_to \"Löschen\", gericht, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Gericht hinzufügen\", new_gericht_path %>\nERB\n\nshow_browser ImbissApp, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(ImbissApp, \"/\")[0] != 200",
+                "say": "Die Liste geht nicht mehr auf; der Mini-Browser zeigt die Meldung von Rails. Der Knopf gehört in die Schleife, vor <code>&lt;/li&gt;</code>, und er braucht die Variable der Schleife: <code>gericht</code>, ohne <code>@</code>."
+              },
+              {
+                "if": "code.match?(/<%(?![=#])[^%]*button_to/)",
+                "say": "Der Knopf steht in der View, aber die Seite zeigt ihn nicht. <code>&lt;% %&gt;</code> führt die Zeile nur aus; <code>&lt;%= %&gt;</code>, mit dem Gleichheitszeichen, schreibt den Knopf in die Seite."
+              },
+              {
+                "if": "code.match?(/<%=\\s*link_to[^%]*delete/)",
+                "say": "Das ist ein Link, und ein Link holt nur eine Seite mit <code>GET</code>. Löschen braucht ein Formular: <code>button_to</code> baut eines, mit demselben Text und demselben Gericht."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.match?(%r{action=\"/gerichte/\\d+\"}) }.(mock_get(ImbissApp, \"/\")[1])",
+                "say": "Der Knopf weiss nicht, welches Gericht er löschen soll. Sein zweites Argument ist das Gericht aus der Schleife, <code>gericht</code>: Daraus macht Rails den Pfad <code>/gerichte/1</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.include?('name=\"_method\" value=\"delete\"') }.(mock_get(ImbissApp, \"/\")[1])",
+                "say": "Der Knopf ist da, aber er schickt ein gewöhnliches <code>POST</code>, und darauf antwortet keine Route eines einzelnen Gerichts. Häng <code>method: :delete</code> hinten an <code>button_to</code> an."
+              }
+            ]
           }
         ]
       },
@@ -32622,7 +33174,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s, b = mock_get(DinerApp, \"/\"); s == 200 && b.scan(/name=\"_method\" value=\"delete\"/).size >= Dish.count && b.scan(%r{action=\"/dishes/\\d+\"}).size >= Dish.count",
             "hint": "Where the comment is: <code>&lt;%= button_to \"Delete\", dish, method: :delete %&gt;</code> – <code>dish</code>, the loop's variable, not <code>@dish</code>. Then run the cell again and click one.",
-            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\""
+            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/\")[0] != 200",
+                "say": "The list does not open any more; the mini browser shows Rails' message. The button belongs inside the loop, before <code>&lt;/li&gt;</code>, and it needs the loop's variable: <code>dish</code>, without <code>@</code>."
+              },
+              {
+                "if": "code.match?(/<%(?![=#])[^%]*button_to/)",
+                "say": "The button is in the view, but the page does not show it. <code>&lt;% %&gt;</code> only runs the line; <code>&lt;%= %&gt;</code>, with the equals sign, writes the button into the page."
+              },
+              {
+                "if": "code.match?(/<%=\\s*link_to[^%]*delete/)",
+                "say": "That is a link, and a link only asks for a page with <code>GET</code>. Deleting needs a form: <code>button_to</code> builds one, with the same label and the same dish."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.match?(%r{action=\"/dishes/\\d+\"}) }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "The button does not know which dish to delete. Its second argument is the dish from the loop, <code>dish</code>: Rails makes the path <code>/dishes/1</code> from it."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.include?('name=\"_method\" value=\"delete\"') }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "The button is there, but it sends a plain <code>POST</code>, and no route of a single dish answers that. Add <code>method: :delete</code> at the end of <code>button_to</code>."
+              }
+            ]
           }
         ]
       },
@@ -32674,7 +33248,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s, b = mock_get(DinerApp, \"/\"); s == 200 && b.scan(/name=\"_method\" value=\"delete\"/).size >= Dish.count && b.scan(%r{action=\"/dishes/\\d+\"}).size >= Dish.count",
             "hint": "コメントのところに<code>&lt;%= button_to \"Delete\", dish, method: :delete %&gt;</code>だよ。<code>@dish</code>ではなく、ループの変数の<code>dish</code>。書けたら、もう一度セルを実行して、ボタンを押してみてね。",
-            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\""
+            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/\")[0] != 200",
+                "say": "リストが開かなくなったよ。ミニブラウザにRailsのメッセージが出ているね。ボタンの場所はループの中、<code>&lt;/li&gt;</code>の前だよ。渡すのはループの変数、<code>@</code>の付かない<code>dish</code>だね。"
+              },
+              {
+                "if": "code.match?(/<%(?![=#])[^%]*button_to/)",
+                "say": "ボタンはビューに書いてあるけれど、ページに出ていないよ。<code>&lt;% %&gt;</code>は実行するだけなんだ。イコールの付いた<code>&lt;%= %&gt;</code>なら、ボタンがページに出るよ。"
+              },
+              {
+                "if": "code.match?(/<%=\\s*link_to[^%]*delete/)",
+                "say": "それはリンクだね。リンクは<code>GET</code>でページをもらうだけなんだ。削除にはフォームが必要だよ。<code>button_to</code>なら、同じラベルと同じ料理でフォームを作ってくれるよ。"
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.match?(%r{action=\"/dishes/\\d+\"}) }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "どの料理を消すのか、ボタンにはまだわからないよ。2つ目の引数に、ループの料理<code>dish</code>を渡そう。Railsがそこから<code>/dishes/1</code>のようなパスを作ってくれるんだ。"
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.include?('name=\"_method\" value=\"delete\"') }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "ボタンは出ているけれど、送っているのは普通の<code>POST</code>だよ。1つの料理のルートに、それに答えるものはないんだ。<code>button_to</code>の最後に<code>method: :delete</code>を足そう。"
+              }
+            ]
           }
         ]
       },
@@ -32726,7 +33322,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s, b = mock_get(DinerApp, \"/\"); s == 200 && b.scan(/name=\"_method\" value=\"delete\"/).size >= Dish.count && b.scan(%r{action=\"/dishes/\\d+\"}).size >= Dish.count",
             "hint": "À l'endroit du commentaire : <code>&lt;%= button_to \"Delete\", dish, method: :delete %&gt;</code> – <code>dish</code>, la variable de la boucle, et non <code>@dish</code>. Exécutez ensuite la cellule à nouveau et cliquez sur l'un des boutons.",
-            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\""
+            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/\")[0] != 200",
+                "say": "La liste ne s'ouvre plus ; le mini-navigateur affiche le message de Rails. Le bouton se place dans la boucle, avant <code>&lt;/li&gt;</code>, et il lui faut la variable de la boucle : <code>dish</code>, sans <code>@</code>."
+              },
+              {
+                "if": "code.match?(/<%(?![=#])[^%]*button_to/)",
+                "say": "Le bouton est dans la vue, mais la page ne l'affiche pas. <code>&lt;% %&gt;</code> ne fait qu'exécuter la ligne ; <code>&lt;%= %&gt;</code>, avec le signe égal, écrit le bouton dans la page."
+              },
+              {
+                "if": "code.match?(/<%=\\s*link_to[^%]*delete/)",
+                "say": "C'est un lien, et un lien ne fait que demander une page avec <code>GET</code>. Pour supprimer, il faut un formulaire : <code>button_to</code> en construit un, avec le même libellé et le même plat."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.match?(%r{action=\"/dishes/\\d+\"}) }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "Le bouton ne sait pas quel plat supprimer. Son deuxième argument est le plat de la boucle, <code>dish</code> : Rails en fait le chemin <code>/dishes/1</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.include?('name=\"_method\" value=\"delete\"') }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "Le bouton est là, mais il envoie un simple <code>POST</code>, auquel aucune route d'un plat seul ne répond. Ajoutez <code>method: :delete</code> à la fin de <code>button_to</code>."
+              }
+            ]
           }
         ]
       },
@@ -32778,7 +33396,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "s, b = mock_get(DinerApp, \"/\"); s == 200 && b.scan(/name=\"_method\" value=\"delete\"/).size >= Dish.count && b.scan(%r{action=\"/dishes/\\d+\"}).size >= Dish.count",
             "hint": "Dove si trova il commento: <code>&lt;%= button_to \"Delete\", dish, method: :delete %&gt;</code>, con <code>dish</code>, la variabile del ciclo, non <code>@dish</code>. Poi esegui di nuovo la cella e clicca su un pulsante.",
-            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\""
+            "solution": "Rails.root.join(\"app/views/dishes/index.html.erb\").write(<<~ERB)\n  <h1>Chunky's Diner</h1>\n  <% if notice %><p><strong><%= notice %></strong></p><% end %>\n  <ul>\n    <% @dishes.each do |dish| %>\n      <li>\n        <%= link_to dish.name, dish %>\n        – <%= number_to_currency(dish.price, unit: \"CHF \") %>\n        <%= button_to \"Delete\", dish, method: :delete %>\n      </li>\n    <% end %>\n  </ul>\n  <%= link_to \"Add a dish\", new_dish_path %>\nERB\n\nshow_browser DinerApp, \"/\"",
+            "feedback": [
+              {
+                "if": "mock_get(DinerApp, \"/\")[0] != 200",
+                "say": "La lista non si apre più; il mini browser mostra il messaggio di Rails. Il pulsante va dentro il ciclo, prima di <code>&lt;/li&gt;</code>, e gli serve la variabile del ciclo: <code>dish</code>, senza <code>@</code>."
+              },
+              {
+                "if": "code.match?(/<%(?![=#])[^%]*button_to/)",
+                "say": "Il pulsante è nella view, ma la pagina non lo mostra. <code>&lt;% %&gt;</code> esegue soltanto la riga; <code>&lt;%= %&gt;</code>, con il segno di uguale, scrive il pulsante nella pagina."
+              },
+              {
+                "if": "code.match?(/<%=\\s*link_to[^%]*delete/)",
+                "say": "Questo è un link, e un link chiede soltanto una pagina con <code>GET</code>. Per eliminare serve un modulo: <code>button_to</code> ne costruisce uno, con la stessa etichetta e lo stesso piatto."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.match?(%r{action=\"/dishes/\\d+\"}) }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "Il pulsante non sa quale piatto eliminare. Il suo secondo argomento è il piatto del ciclo, <code>dish</code>: Rails ne ricava il percorso <code>/dishes/1</code>."
+              },
+              {
+                "if": "->(page) { page.include?(\"<form\") && !page.include?('name=\"_method\" value=\"delete\"') }.(mock_get(DinerApp, \"/\")[1])",
+                "say": "Il pulsante c'è, ma manda un semplice <code>POST</code>, e nessuna route di un singolo piatto risponde a quello. Aggiungi <code>method: :delete</code> alla fine di <code>button_to</code>."
+              }
+            ]
           }
         ]
       }
@@ -32816,7 +33456,17 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Koch.count == 1 && Spezialitaet.count == 2 && Spezialitaet.first.koch.name == \"Kaz\" && Koch.first.spezialitaeten.count == 2 && result == [\"Rösti\", \"Fondue\"]",
             "hint": "<code>has_many :spezialitaeten</code> in <code>Koch</code> und <code>belongs_to :koch</code> in <code>Spezialitaet</code>, anstelle der zwei Kommentare. Danach die Zelle neu ausführen.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :koeche, force: true do |t|\n    t.string :name\n  end\n  create_table :spezialitaeten, force: true do |t|\n    t.string     :name\n    t.references :koch\n  end\nend\n\nclass Koch < ActiveRecord::Base\n  has_many :spezialitaeten\nend\n\nclass Spezialitaet < ActiveRecord::Base\n  belongs_to :koch\nend\n\nkaz = Koch.create!(name: \"Kaz\")\nSpezialitaet.create!(name: \"Rösti\", koch: kaz)\nSpezialitaet.create!(name: \"Fondue\", koch: kaz)\nkaz.spezialitaeten.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :koeche, force: true do |t|\n    t.string :name\n  end\n  create_table :spezialitaeten, force: true do |t|\n    t.string     :name\n    t.references :koch\n  end\nend\n\nclass Koch < ActiveRecord::Base\n  has_many :spezialitaeten\nend\n\nclass Spezialitaet < ActiveRecord::Base\n  belongs_to :koch\nend\n\nkaz = Koch.create!(name: \"Kaz\")\nSpezialitaet.create!(name: \"Rösti\", koch: kaz)\nSpezialitaet.create!(name: \"Fondue\", koch: kaz)\nkaz.spezialitaeten.map(&:name)",
+            "feedback": [
+              {
+                "if": "Spezialitaet.count == 2 && Koch.count == 1 && !result.is_a?(Array)",
+                "say": "Die Assoziationen funktionieren, und Kaz hat zwei Spezialitäten. Die Zelle soll mit ihren Namen enden: Lass <code>kaz.spezialitaeten.map(&amp;:name)</code> als letzte Zeile stehen, ohne <code>puts</code>, denn das gibt <code>nil</code> zurück."
+              },
+              {
+                "if": "true",
+                "say": "Die Aufgabe erwartet einen Koch, Kaz, mit genau zwei Spezialitäten, <code>Rösti</code> und <code>Fondue</code>. Lass die Zeilen unter den zwei Klassen, wie sie waren: Es fehlen nur die zwei Assoziationen."
+              }
+            ]
           }
         ]
       },
@@ -32852,7 +33502,17 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Cook.count == 1 && Special.count == 2 && Special.first.cook.name == \"Kaz\" && Cook.first.specials.count == 2 && result == [\"Rösti\", \"Fondue\"]",
             "hint": "<code>has_many :specials</code> in <code>Cook</code> and <code>belongs_to :cook</code> in <code>Special</code>, in place of the two comments. Then run the cell again.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)",
+            "feedback": [
+              {
+                "if": "Special.count == 2 && Cook.count == 1 && !result.is_a?(Array)",
+                "say": "The associations work, and Kaz has two specials. The cell should end with their names: keep <code>kaz.specials.map(&amp;:name)</code> as the last line, without <code>puts</code>, which gives back <code>nil</code>."
+              },
+              {
+                "if": "true",
+                "say": "The task expects one cook, Kaz, with exactly two specials, <code>Rösti</code> and <code>Fondue</code>. Leave the lines below the two classes as they were: only the two associations are missing."
+              }
+            ]
           }
         ]
       },
@@ -32888,7 +33548,17 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Cook.count == 1 && Special.count == 2 && Special.first.cook.name == \"Kaz\" && Cook.first.specials.count == 2 && result == [\"Rösti\", \"Fondue\"]",
             "hint": "2つのコメントの代わりに、<code>Cook</code>に<code>has_many :specials</code>、<code>Special</code>に<code>belongs_to :cook</code>だよ。書けたら、もう一度セルを実行してね。",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)",
+            "feedback": [
+              {
+                "if": "Special.count == 2 && Cook.count == 1 && !result.is_a?(Array)",
+                "say": "関連付けはできていて、Kazには得意料理が2つあるよ。セルの最後は、その名前になるようにしよう。<code>kaz.specials.map(&amp;:name)</code>を最後の行に残してね。<code>puts</code>は<code>nil</code>を返すから、付けないでおこう。"
+              },
+              {
+                "if": "true",
+                "say": "課題では、料理人はKazひとり、得意料理は<code>Rösti</code>と<code>Fondue</code>の2つだけだよ。2つのクラスより下の行は、もとのままにしておこう。足りないのは関連付けの2行だけなんだ。"
+              }
+            ]
           }
         ]
       },
@@ -32924,7 +33594,17 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Cook.count == 1 && Special.count == 2 && Special.first.cook.name == \"Kaz\" && Cook.first.specials.count == 2 && result == [\"Rösti\", \"Fondue\"]",
             "hint": "<code>has_many :specials</code> dans <code>Cook</code> et <code>belongs_to :cook</code> dans <code>Special</code>, à la place des deux commentaires. Exécutez ensuite la cellule à nouveau.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)",
+            "feedback": [
+              {
+                "if": "Special.count == 2 && Cook.count == 1 && !result.is_a?(Array)",
+                "say": "Les associations fonctionnent, et Kaz a deux spécialités. La cellule doit se terminer par leurs noms : gardez <code>kaz.specials.map(&amp;:name)</code> en dernière ligne, sans <code>puts</code>, qui renvoie <code>nil</code>."
+              },
+              {
+                "if": "true",
+                "say": "L'exercice attend un seul cuisinier, Kaz, avec exactement deux spécialités, <code>Rösti</code> et <code>Fondue</code>. Laissez les lignes sous les deux classes telles quelles : il ne manque que les deux associations."
+              }
+            ]
           }
         ]
       },
@@ -32960,7 +33640,17 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "Cook.count == 1 && Special.count == 2 && Special.first.cook.name == \"Kaz\" && Cook.first.specials.count == 2 && result == [\"Rösti\", \"Fondue\"]",
             "hint": "<code>has_many :specials</code> in <code>Cook</code> e <code>belongs_to :cook</code> in <code>Special</code>, al posto dei due commenti. Poi esegui di nuovo la cella.",
-            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)"
+            "solution": "ActiveRecord::Schema.define do\n  create_table :cooks, force: true do |t|\n    t.string :name\n  end\n  create_table :specials, force: true do |t|\n    t.string     :name\n    t.references :cook\n  end\nend\n\nclass Cook < ActiveRecord::Base\n  has_many :specials\nend\n\nclass Special < ActiveRecord::Base\n  belongs_to :cook\nend\n\nkaz = Cook.create!(name: \"Kaz\")\nSpecial.create!(name: \"Rösti\", cook: kaz)\nSpecial.create!(name: \"Fondue\", cook: kaz)\nkaz.specials.map(&:name)",
+            "feedback": [
+              {
+                "if": "Special.count == 2 && Cook.count == 1 && !result.is_a?(Array)",
+                "say": "Le associazioni funzionano, e Kaz ha due specialità. La cella deve finire con i loro nomi: tieni <code>kaz.specials.map(&amp;:name)</code> come ultima riga, senza <code>puts</code>, che restituisce <code>nil</code>."
+              },
+              {
+                "if": "true",
+                "say": "L'esercizio si aspetta un solo cuoco, Kaz, con esattamente due specialità, <code>Rösti</code> e <code>Fondue</code>. Lascia com'erano le righe sotto le due classi: mancano solo le due associazioni."
+              }
+            ]
           }
         ]
       }
@@ -33022,7 +33712,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(lieferungen, produkte) { [:destroy, :delete_all].include?(lieferungen&.options&.[](:dependent)) && produkte&.options&.[](:through) == :lieferungen && Lieferant.count == 1 && Lieferung.count == 2 && (result == [[\"Eier\", \"Milch\"], 2, 1] || output.include?('[[\"Eier\", \"Milch\"], 2, 1]')) }.(Lieferant.reflect_on_association(:lieferungen), Lieferant.reflect_on_association(:produkte))",
             "hint": "<code>has_many :lieferungen, dependent: :destroy</code> und <code>has_many :produkte, through: :lieferungen</code> – <code>through:</code> nennt die erste Assoziation. Danach die Zelle neu ausführen.",
-            "solution": "ActiveRecord::Schema.define do\n  drop_table :lieferungen, if_exists: true   # zuerst: Sie zeigt auf die anderen zwei\n  create_table :lieferanten, force: true do |t|\n    t.string :name\n  end\n  create_table :produkte, force: true do |t|\n    t.string :name\n  end\n  create_table :lieferungen do |t|\n    t.references :lieferant, foreign_key: true\n    t.references :produkt, foreign_key: true\n  end\nend\n\nclass Lieferant < ActiveRecord::Base\n  has_many :lieferungen, dependent: :destroy\n  has_many :produkte, through: :lieferungen\nend\n\nclass Lieferung < ActiveRecord::Base\n  belongs_to :lieferant\n  belongs_to :produkt\nend\n\nclass Produkt < ActiveRecord::Base\n  has_many :lieferungen\nend\n\nhof      = Lieferant.create!(name: \"Hof Moser\")\nmolkerei = Lieferant.create!(name: \"Molkerei Tal\")\neier, milch, rahm = %w[Eier Milch Rahm].map { |name| Produkt.create!(name: name) }\nLieferung.create!(lieferant: hof, produkt: eier)\nLieferung.create!(lieferant: hof, produkt: milch)\nLieferung.create!(lieferant: molkerei, produkt: milch)\nLieferung.create!(lieferant: molkerei, produkt: rahm)\n\nmolkerei.destroy   # die Molkerei schliesst\n[hof.produkte.order(:name).pluck(:name), Lieferung.count, milch.lieferungen.count]"
+            "solution": "ActiveRecord::Schema.define do\n  drop_table :lieferungen, if_exists: true   # zuerst: Sie zeigt auf die anderen zwei\n  create_table :lieferanten, force: true do |t|\n    t.string :name\n  end\n  create_table :produkte, force: true do |t|\n    t.string :name\n  end\n  create_table :lieferungen do |t|\n    t.references :lieferant, foreign_key: true\n    t.references :produkt, foreign_key: true\n  end\nend\n\nclass Lieferant < ActiveRecord::Base\n  has_many :lieferungen, dependent: :destroy\n  has_many :produkte, through: :lieferungen\nend\n\nclass Lieferung < ActiveRecord::Base\n  belongs_to :lieferant\n  belongs_to :produkt\nend\n\nclass Produkt < ActiveRecord::Base\n  has_many :lieferungen\nend\n\nhof      = Lieferant.create!(name: \"Hof Moser\")\nmolkerei = Lieferant.create!(name: \"Molkerei Tal\")\neier, milch, rahm = %w[Eier Milch Rahm].map { |name| Produkt.create!(name: name) }\nLieferung.create!(lieferant: hof, produkt: eier)\nLieferung.create!(lieferant: hof, produkt: milch)\nLieferung.create!(lieferant: molkerei, produkt: milch)\nLieferung.create!(lieferant: molkerei, produkt: rahm)\n\nmolkerei.destroy   # die Molkerei schliesst\n[hof.produkte.order(:name).pluck(:name), Lieferung.count, milch.lieferungen.count]",
+            "feedback": [
+              {
+                "if": "Lieferant.reflect_on_association(:lieferungen)&.options&.[](:dependent) == :nullify",
+                "say": "Mit <code>:nullify</code> bleiben die Lieferungen der Molkerei da, nur ohne Lieferant. Die Aufgabe möchte, dass sie mitgehen: Das ist <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Lieferant.reflect_on_association(:lieferungen)&.options&.[](:dependent) == :restrict_with_error",
+                "say": "<code>:restrict_with_error</code> verweigert das Löschen, solange es Lieferungen gibt, also ist die Molkerei noch da. Die Aufgabe möchte, dass ihre Lieferungen mitgehen: Das ist <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Lieferant.reflect_on_association(:produkte)&.options&.[](:through) == :lieferungen",
+                "say": "Beide Assoziationen stimmen. Die Zelle soll mit dem Array aus der Vorlage enden: die Produkte des Hofs, die übrigen Lieferungen und die übrigen von Milch, <code>[[\"Eier\", \"Milch\"], 2, 1]</code>. Lass die Zeilen unter den Klassen, wie sie waren."
+              }
+            ]
           }
         ]
       },
@@ -33082,7 +33786,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(deliveries, products) { [:destroy, :delete_all].include?(deliveries&.options&.[](:dependent)) && products&.options&.[](:through) == :deliveries && Supplier.count == 1 && Delivery.count == 2 && (result == [[\"Eggs\", \"Milk\"], 2, 1] || output.include?('[[\"Eggs\", \"Milk\"], 2, 1]')) }.(Supplier.reflect_on_association(:deliveries), Supplier.reflect_on_association(:products))",
             "hint": "<code>has_many :deliveries, dependent: :destroy</code> and <code>has_many :products, through: :deliveries</code> – <code>through:</code> names the first association. Then run the cell again.",
-            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]"
+            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]",
+            "feedback": [
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :nullify",
+                "say": "With <code>:nullify</code> the dairy's deliveries stay, only without a supplier. The task wants them to go along with it: that is <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :restrict_with_error",
+                "say": "<code>:restrict_with_error</code> refuses the delete as long as there are deliveries, so the dairy is still there. The task wants its deliveries to go along with it: that is <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Supplier.reflect_on_association(:products)&.options&.[](:through) == :deliveries",
+                "say": "Both associations are right. The cell should end with the array from the starter: the farm's products, the deliveries left and those of milk left, <code>[[\"Eggs\", \"Milk\"], 2, 1]</code>. Leave the lines below the classes as they were."
+              }
+            ]
           }
         ]
       },
@@ -33142,7 +33860,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(deliveries, products) { [:destroy, :delete_all].include?(deliveries&.options&.[](:dependent)) && products&.options&.[](:through) == :deliveries && Supplier.count == 1 && Delivery.count == 2 && (result == [[\"Eggs\", \"Milk\"], 2, 1] || output.include?('[[\"Eggs\", \"Milk\"], 2, 1]')) }.(Supplier.reflect_on_association(:deliveries), Supplier.reflect_on_association(:products))",
             "hint": "<code>has_many :deliveries, dependent: :destroy</code>と<code>has_many :products, through: :deliveries</code>だよ。<code>through:</code>には1つ目の関連付けの名前を書くんだ。書けたら、もう一度セルを実行してね。",
-            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]"
+            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]",
+            "feedback": [
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :nullify",
+                "say": "<code>:nullify</code>だと、仕入れ先がなくなっても配達の行は残ってしまうよ。課題では、配達もいっしょに消したいんだ。それが<code>dependent: :destroy</code>だよ。"
+              },
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :restrict_with_error",
+                "say": "<code>:restrict_with_error</code>は、配達があるうちは削除を断るんだ。だから仕入れ先がまだ残っているよ。課題では、配達もいっしょに消したいんだ。それが<code>dependent: :destroy</code>だよ。"
+              },
+              {
+                "if": "Supplier.reflect_on_association(:products)&.options&.[](:through) == :deliveries",
+                "say": "関連付けは2つとも合っているよ。セルの最後は、はじめからあった配列にしよう。農場の食材、残った配達の数、牛乳の残りの配達の数で、<code>[[\"Eggs\", \"Milk\"], 2, 1]</code>だね。クラスより下の行は、もとのままにしておこう。"
+              }
+            ]
           }
         ]
       },
@@ -33202,7 +33934,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(deliveries, products) { [:destroy, :delete_all].include?(deliveries&.options&.[](:dependent)) && products&.options&.[](:through) == :deliveries && Supplier.count == 1 && Delivery.count == 2 && (result == [[\"Eggs\", \"Milk\"], 2, 1] || output.include?('[[\"Eggs\", \"Milk\"], 2, 1]')) }.(Supplier.reflect_on_association(:deliveries), Supplier.reflect_on_association(:products))",
             "hint": "<code>has_many :deliveries, dependent: :destroy</code> et <code>has_many :products, through: :deliveries</code> – <code>through:</code> nomme la première association. Exécutez ensuite la cellule à nouveau.",
-            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]"
+            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]",
+            "feedback": [
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :nullify",
+                "say": "Avec <code>:nullify</code>, les livraisons de la laiterie restent, mais sans fournisseur. L'exercice veut qu'elles partent avec elle : c'est <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :restrict_with_error",
+                "say": "<code>:restrict_with_error</code> refuse la suppression tant qu'il reste des livraisons : la laiterie est donc encore là. L'exercice veut que ses livraisons partent avec elle : c'est <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Supplier.reflect_on_association(:products)&.options&.[](:through) == :deliveries",
+                "say": "Les deux associations sont justes. La cellule doit se terminer par le tableau de départ : les produits de la ferme, les livraisons restantes et celles de lait, <code>[[\"Eggs\", \"Milk\"], 2, 1]</code>. Laissez les lignes sous les classes telles quelles."
+              }
+            ]
           }
         ]
       },
@@ -33262,7 +34008,21 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "->(deliveries, products) { [:destroy, :delete_all].include?(deliveries&.options&.[](:dependent)) && products&.options&.[](:through) == :deliveries && Supplier.count == 1 && Delivery.count == 2 && (result == [[\"Eggs\", \"Milk\"], 2, 1] || output.include?('[[\"Eggs\", \"Milk\"], 2, 1]')) }.(Supplier.reflect_on_association(:deliveries), Supplier.reflect_on_association(:products))",
             "hint": "<code>has_many :deliveries, dependent: :destroy</code> e <code>has_many :products, through: :deliveries</code>: <code>through:</code> nomina la prima associazione. Poi esegui di nuovo la cella.",
-            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]"
+            "solution": "ActiveRecord::Schema.define do\n  drop_table :deliveries, if_exists: true   # first: it points at the other two\n  create_table :suppliers, force: true do |t|\n    t.string :name\n  end\n  create_table :products, force: true do |t|\n    t.string :name\n  end\n  create_table :deliveries do |t|\n    t.references :supplier, foreign_key: true\n    t.references :product, foreign_key: true\n  end\nend\n\nclass Supplier < ActiveRecord::Base\n  has_many :deliveries, dependent: :destroy\n  has_many :products, through: :deliveries\nend\n\nclass Delivery < ActiveRecord::Base\n  belongs_to :supplier\n  belongs_to :product\nend\n\nclass Product < ActiveRecord::Base\n  has_many :deliveries\nend\n\nfarm  = Supplier.create!(name: \"Moser Farm\")\ndairy = Supplier.create!(name: \"Valley Dairy\")\neggs, milk, cream = %w[Eggs Milk Cream].map { |name| Product.create!(name: name) }\nDelivery.create!(supplier: farm, product: eggs)\nDelivery.create!(supplier: farm, product: milk)\nDelivery.create!(supplier: dairy, product: milk)\nDelivery.create!(supplier: dairy, product: cream)\n\ndairy.destroy   # the dairy closes\n[farm.products.order(:name).pluck(:name), Delivery.count, milk.deliveries.count]",
+            "feedback": [
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :nullify",
+                "say": "Con <code>:nullify</code> le consegne del caseificio restano, solo senza fornitore. L'esercizio vuole che se ne vadano insieme a lui: è <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Supplier.reflect_on_association(:deliveries)&.options&.[](:dependent) == :restrict_with_error",
+                "say": "<code>:restrict_with_error</code> rifiuta l'eliminazione finché ci sono consegne, quindi il caseificio è ancora lì. L'esercizio vuole che le sue consegne se ne vadano insieme a lui: è <code>dependent: :destroy</code>."
+              },
+              {
+                "if": "Supplier.reflect_on_association(:products)&.options&.[](:through) == :deliveries",
+                "say": "Tutte e due le associazioni sono giuste. La cella deve finire con l'array che c'era all'inizio: i prodotti della fattoria, le consegne rimaste e quelle di latte, <code>[[\"Eggs\", \"Milk\"], 2, 1]</code>. Lascia com'erano le righe sotto le classi."
+              }
+            ]
           }
         ]
       }
@@ -33316,7 +34076,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "info.is_a?(Hash) && info[\"name\"] == \"sinatra\" && info[\"downloads\"].is_a?(Integer) && info[\"downloads\"] > 0 && result == info[\"downloads\"]",
             "hint": "<code>info = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))</code> – und als letzte Zeile <code>info[\"downloads\"]</code>.",
-            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]"
+            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\binfo\\s*=(?![=~])/)",
+                "say": "<code>info</code> gibt es noch nicht. Speichere die geparste Antwort unter diesem Namen: <code>info =</code> und dann <code>JSON.parse</code> um die Anfrage herum."
+              },
+              {
+                "if": "info.is_a?(String)",
+                "say": "<code>info</code> ist noch ein einziger langer String: die Antwort, wie der Server sie geschickt hat. <code>JSON.parse</code> macht daraus einen Hash, und dann findet <code>info[\"downloads\"]</code> die Zahl."
+              },
+              {
+                "if": "!info.is_a?(Hash) || info[\"name\"] != \"sinatra\"",
+                "say": "Die Antwort in <code>info</code> ist nicht die über das Gem <code>sinatra</code>. Vergleich die Adresse mit der in der Aufgabe: Sie endet auf <code>/gems/sinatra.json</code>."
+              },
+              {
+                "if": "result == info[\"version_downloads\"]",
+                "say": "Diese Zahl zählt nur die neueste Version des Gems. Die Downloads aller Versionen zusammen stehen unter dem Schlüssel <code>\"downloads\"</code>."
+              },
+              {
+                "if": "true",
+                "say": "<code>info</code> stimmt. Die Zelle soll mit der Zahl selbst enden: Mach <code>info[\"downloads\"]</code> zur letzten Zeile, ohne <code>puts</code>, denn das gibt die Zahl zwar aus, aber <code>nil</code> zurück."
+              }
+            ]
           }
         ]
       },
@@ -33368,7 +34150,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "info.is_a?(Hash) && info[\"name\"] == \"sinatra\" && info[\"downloads\"].is_a?(Integer) && info[\"downloads\"] > 0 && result == info[\"downloads\"]",
             "hint": "<code>info = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))</code> – and as the last line <code>info[\"downloads\"]</code>.",
-            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]"
+            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\binfo\\s*=(?![=~])/)",
+                "say": "There is no <code>info</code> yet. Store the parsed answer under that name: <code>info =</code> and then <code>JSON.parse</code> around the request."
+              },
+              {
+                "if": "info.is_a?(String)",
+                "say": "<code>info</code> is still one long string: the answer as the server sent it. <code>JSON.parse</code> turns it into a hash, and then <code>info[\"downloads\"]</code> finds the number."
+              },
+              {
+                "if": "!info.is_a?(Hash) || info[\"name\"] != \"sinatra\"",
+                "say": "The answer in <code>info</code> is not the one about the gem <code>sinatra</code>. Compare the address with the task's: it ends in <code>/gems/sinatra.json</code>."
+              },
+              {
+                "if": "result == info[\"version_downloads\"]",
+                "say": "That number counts only the newest version of the gem. The downloads of all versions together stand under the key <code>\"downloads\"</code>."
+              },
+              {
+                "if": "true",
+                "say": "<code>info</code> is right. The cell should end with the number itself: make <code>info[\"downloads\"]</code> the last line, without <code>puts</code>, which prints the number but gives back <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -33420,7 +34224,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "info.is_a?(Hash) && info[\"name\"] == \"sinatra\" && info[\"downloads\"].is_a?(Integer) && info[\"downloads\"] > 0 && result == info[\"downloads\"]",
             "hint": "<code>info = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))</code>と書いて、最後の行を<code>info[\"downloads\"]</code>にしてみて。",
-            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]"
+            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\binfo\\s*=(?![=~])/)",
+                "say": "<code>info</code>がまだないよ。パースした答えをその名前で保存しよう。<code>info =</code>のあとに、リクエストを包む<code>JSON.parse</code>を書くんだ。"
+              },
+              {
+                "if": "info.is_a?(String)",
+                "say": "<code>info</code>はまだ1つの長い文字列、サーバーから届いたままの答えだよ。<code>JSON.parse</code>でハッシュに変えれば、<code>info[\"downloads\"]</code>で数が見つかるよ。"
+              },
+              {
+                "if": "!info.is_a?(Hash) || info[\"name\"] != \"sinatra\"",
+                "say": "<code>info</code>に入っているのは、gem <code>sinatra</code>の答えではないよ。アドレスを課題のものと見くらべてみて。最後は<code>/gems/sinatra.json</code>だよ。"
+              },
+              {
+                "if": "result == info[\"version_downloads\"]",
+                "say": "その数は、gemの最新バージョンだけのものだよ。全部のバージョンを合わせたダウンロード数は、キー<code>\"downloads\"</code>に入っているよ。"
+              },
+              {
+                "if": "true",
+                "say": "<code>info</code>は合っているよ。セルの最後は、数そのものにしよう。<code>info[\"downloads\"]</code>を最後の行に書いてね。<code>puts</code>を付けると、数は表示されるけれど、返ってくるのは<code>nil</code>なんだ。"
+              }
+            ]
           }
         ]
       },
@@ -33472,7 +34298,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "info.is_a?(Hash) && info[\"name\"] == \"sinatra\" && info[\"downloads\"].is_a?(Integer) && info[\"downloads\"] > 0 && result == info[\"downloads\"]",
             "hint": "<code>info = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))</code> – et en dernière ligne <code>info[\"downloads\"]</code>.",
-            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]"
+            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\binfo\\s*=(?![=~])/)",
+                "say": "<code>info</code> n'existe pas encore. Rangez la réponse analysée sous ce nom : <code>info =</code>, puis <code>JSON.parse</code> autour de la requête."
+              },
+              {
+                "if": "info.is_a?(String)",
+                "say": "<code>info</code> est encore une seule longue chaîne : la réponse telle que le serveur l'a envoyée. <code>JSON.parse</code> en fait un hash, et <code>info[\"downloads\"]</code> y trouve alors le nombre."
+              },
+              {
+                "if": "!info.is_a?(Hash) || info[\"name\"] != \"sinatra\"",
+                "say": "La réponse dans <code>info</code> n'est pas celle du gem <code>sinatra</code>. Comparez l'adresse à celle de l'énoncé : elle se termine par <code>/gems/sinatra.json</code>."
+              },
+              {
+                "if": "result == info[\"version_downloads\"]",
+                "say": "Ce nombre ne compte que la dernière version du gem. Les téléchargements de toutes les versions réunies se trouvent sous la clé <code>\"downloads\"</code>."
+              },
+              {
+                "if": "true",
+                "say": "<code>info</code> est juste. La cellule doit se terminer par le nombre lui-même : faites de <code>info[\"downloads\"]</code> la dernière ligne, sans <code>puts</code>, qui affiche le nombre mais renvoie <code>nil</code>."
+              }
+            ]
           }
         ]
       },
@@ -33524,7 +34372,29 @@ window.LESSONS_JSON = JSON.stringify({
             ],
             "check": "info.is_a?(Hash) && info[\"name\"] == \"sinatra\" && info[\"downloads\"].is_a?(Integer) && info[\"downloads\"] > 0 && result == info[\"downloads\"]",
             "hint": "<code>info = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))</code> – e come ultima riga <code>info[\"downloads\"]</code>.",
-            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]"
+            "solution": "require \"net/http\"\nrequire \"json\"\ninfo = JSON.parse(Net::HTTP.get(URI(\"https://rubygems.org/api/v1/gems/sinatra.json\")))\ninfo[\"downloads\"]",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\binfo\\s*=(?![=~])/)",
+                "say": "<code>info</code> non c'è ancora. Salva la risposta analizzata con questo nome: <code>info =</code> e poi <code>JSON.parse</code> attorno alla richiesta."
+              },
+              {
+                "if": "info.is_a?(String)",
+                "say": "<code>info</code> è ancora un'unica lunga stringa: la risposta così come l'ha mandata il server. <code>JSON.parse</code> ne fa un hash, e allora <code>info[\"downloads\"]</code> trova il numero."
+              },
+              {
+                "if": "!info.is_a?(Hash) || info[\"name\"] != \"sinatra\"",
+                "say": "La risposta in <code>info</code> non è quella sulla gem <code>sinatra</code>. Confronta l'indirizzo con quello dell'esercizio: finisce con <code>/gems/sinatra.json</code>."
+              },
+              {
+                "if": "result == info[\"version_downloads\"]",
+                "say": "Questo numero conta solo l'ultima versione della gem. I download di tutte le versioni insieme stanno sotto la chiave <code>\"downloads\"</code>."
+              },
+              {
+                "if": "true",
+                "say": "<code>info</code> è giusto. La cella deve finire con il numero stesso: fai di <code>info[\"downloads\"]</code> l'ultima riga, senza <code>puts</code>, che stampa il numero ma restituisce <code>nil</code>."
+              }
+            ]
           }
         ]
       }
@@ -33584,9 +34454,39 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Jeden Preis als String mit <code>to_d</code> in eine BigDecimal verwandeln, dann mit der Menge malnehmen und alles zusammenzählen – wie in der Demo oben."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\")",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – Strings mit <code>to_d</code> in BigDecimals verwandeln, dann ganz normal rechnen.",
-            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal"
+            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\btotal\\s*[-+*]?=(?![=~])/)",
+                "say": "<code>total</code> gibt es noch nicht. Speichere die Summe unter diesem Namen: <code>total =</code> und dann die Rechnung."
+              },
+              {
+                "if": "total.is_a?(Float)",
+                "say": "<code>total</code> ist ein <code>Float</code>, die Sorte Zahl, die <code>4.20</code> nicht genau speichern kann. Schreib jeden Preis als String und mach daraus eine BigDecimal: <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total.is_a?(String)",
+                "say": "<code>total</code> ist ein String: Bei Strings wiederholt <code>*</code>, und <code>+</code> klebt zusammen. Häng <code>.to_d</code> an jeden Preis, bevor du damit rechnest."
+              },
+              {
+                "if": "!total.is_a?(BigDecimal)",
+                "say": "<code>total</code> ist noch keine BigDecimal. Diese Aufgabe übt genau diese Klasse: Mach mit <code>to_d</code> aus jedem Preis-String eine, wie in <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total == BigDecimal(\"9.15\")",
+                "say": "Das ist von allem eins: 9.15. Auf der Rechnung stehen 3 × Speck und 2 × Ei, also nimm diese zwei Preise mal, bevor du zusammenzählst."
+              },
+              {
+                "if": "total != BigDecimal(\"18.7\")",
+                "say": "<code>total</code> ist eine BigDecimal, aber noch nicht 18.70. Geh die Rechnung noch einmal durch: 3 × 4.20, 2 × 1.15 und 1 × 3.80."
+              },
+              {
+                "if": "true",
+                "say": "18.70 stimmt. Lass Ruby das ausrechnen: Die drei Preise <code>4.20</code>, <code>1.15</code> und <code>3.80</code> gehören in die Rechnung."
+              }
+            ]
           }
         ]
       },
@@ -33644,9 +34544,39 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Turn each price, as a string, into a BigDecimal with <code>to_d</code>, multiply by the quantity and add everything up – like in the demo above."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\")",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – turn the strings into BigDecimals with <code>to_d</code>, then calculate as usual.",
-            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal"
+            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\btotal\\s*[-+*]?=(?![=~])/)",
+                "say": "There is no <code>total</code> yet. Store the sum under that name: <code>total =</code> and then the calculation."
+              },
+              {
+                "if": "total.is_a?(Float)",
+                "say": "<code>total</code> is a <code>Float</code>, the kind of number that cannot hold <code>4.20</code> exactly. Write each price as a string and turn it into a BigDecimal: <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total.is_a?(String)",
+                "say": "<code>total</code> is a string: with strings, <code>*</code> repeats and <code>+</code> glues together. Put <code>.to_d</code> behind each price, before you calculate with it."
+              },
+              {
+                "if": "!total.is_a?(BigDecimal)",
+                "say": "<code>total</code> is not a BigDecimal yet. The task practises that class: turn each price from a string into one with <code>to_d</code>, as in <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total == BigDecimal(\"9.15\")",
+                "say": "That is one of each: 9.15. On the bill are 3 × bacon and 2 × egg, so multiply those two prices before you add."
+              },
+              {
+                "if": "total != BigDecimal(\"18.7\")",
+                "say": "<code>total</code> is a BigDecimal, but not 18.70 yet. Go through the bill once more: 3 × 4.20, 2 × 1.15 and 1 × 3.80."
+              },
+              {
+                "if": "true",
+                "say": "18.70 is right. Let Ruby work it out: the three prices <code>4.20</code>, <code>1.15</code> and <code>3.80</code> belong in the calculation."
+              }
+            ]
           }
         ]
       },
@@ -33704,9 +34634,39 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "値段を文字列のまま<code>to_d</code>でBigDecimalにして、個数をかけて、全部たしてみて。上のデモと同じやり方だよ。"
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\")",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "たとえばこう：<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code>。文字列を<code>to_d</code>でBigDecimalに変えたら、あとはいつもどおり計算するだけだよ。",
-            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal"
+            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\btotal\\s*[-+*]?=(?![=~])/)",
+                "say": "<code>total</code>がまだないよ。合計をその名前で保存しよう。<code>total =</code>のあとに計算を書くんだ。"
+              },
+              {
+                "if": "total.is_a?(Float)",
+                "say": "<code>total</code>は<code>Float</code>になっているよ。<code>4.20</code>を正確に持てない種類の数だね。値段を文字列で書いて、<code>\"4.20\".to_d</code>のようにBigDecimalに変えよう。"
+              },
+              {
+                "if": "total.is_a?(String)",
+                "say": "<code>total</code>は文字列になっているよ。文字列だと、<code>*</code>はくり返し、<code>+</code>はつなげる働きなんだ。計算する前に、どの値段にも<code>.to_d</code>を付けよう。"
+              },
+              {
+                "if": "!total.is_a?(BigDecimal)",
+                "say": "<code>total</code>はまだBigDecimalではないよ。この課題は、そのクラスの練習なんだ。<code>\"4.20\".to_d</code>のように、値段の文字列を<code>to_d</code>で変えよう。"
+              },
+              {
+                "if": "total == BigDecimal(\"9.15\")",
+                "say": "それは1つずつの合計、9.15だよ。伝票はベーコン3つと卵2つだから、たす前にその2つの値段に個数をかけよう。"
+              },
+              {
+                "if": "total != BigDecimal(\"18.7\")",
+                "say": "<code>total</code>はBigDecimalだけれど、まだ18.70ではないよ。伝票をもう一度たしかめてみて。3 × 4.20、2 × 1.15、1 × 3.80だよ。"
+              },
+              {
+                "if": "true",
+                "say": "18.70で合っているよ。計算はRubyにまかせよう。3つの値段<code>4.20</code>、<code>1.15</code>、<code>3.80</code>を式に入れてね。"
+              }
+            ]
           }
         ]
       },
@@ -33764,9 +34724,39 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Transformez chaque prix, sous forme de chaîne, en BigDecimal avec <code>to_d</code>, multipliez par la quantité et additionnez le tout – comme dans la démo ci-dessus."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\")",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – transformez les chaînes en BigDecimal avec <code>to_d</code>, puis calculez comme d'habitude.",
-            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal"
+            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\btotal\\s*[-+*]?=(?![=~])/)",
+                "say": "<code>total</code> n'existe pas encore. Rangez la somme sous ce nom : <code>total =</code>, puis le calcul."
+              },
+              {
+                "if": "total.is_a?(Float)",
+                "say": "<code>total</code> est un <code>Float</code>, le genre de nombre qui ne peut pas contenir <code>4.20</code> exactement. Écrivez chaque prix sous forme de chaîne et faites-en un BigDecimal : <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total.is_a?(String)",
+                "say": "<code>total</code> est une chaîne : avec des chaînes, <code>*</code> répète et <code>+</code> colle bout à bout. Mettez <code>.to_d</code> derrière chaque prix avant de calculer avec."
+              },
+              {
+                "if": "!total.is_a?(BigDecimal)",
+                "say": "<code>total</code> n'est pas encore un BigDecimal. Cet exercice porte sur cette classe : avec <code>to_d</code>, faites un BigDecimal de chaque prix écrit en chaîne, comme dans <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total == BigDecimal(\"9.15\")",
+                "say": "C'est le prix d'un exemplaire de chaque : 9.15. Sur l'addition, il y a 3 × bacon et 2 × œuf : multipliez donc ces deux prix avant d'additionner."
+              },
+              {
+                "if": "total != BigDecimal(\"18.7\")",
+                "say": "<code>total</code> est un BigDecimal, mais ne vaut pas encore 18.70. Reprenez l'addition : 3 × 4.20, 2 × 1.15 et 1 × 3.80."
+              },
+              {
+                "if": "true",
+                "say": "18.70, c'est juste. Laissez Ruby faire le calcul : les trois prix <code>4.20</code>, <code>1.15</code> et <code>3.80</code> doivent y figurer."
+              }
+            ]
           }
         ]
       },
@@ -33824,9 +34814,39 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trasforma ogni prezzo, scritto come stringa, in un BigDecimal con <code>to_d</code>, moltiplicalo per la quantità e somma tutto, come nella demo qui sopra."
             ],
-            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\")",
+            "check": "total.is_a?(BigDecimal) && total == BigDecimal(\"18.7\") && [/4\\.20*\\b|\\b420\\b/, /\\b1\\.150*\\b|\\b115\\b/, /3\\.80*\\b|\\b380\\b/].all? { |price| code.gsub(/(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|#.*/) { $1 }.match?(price) }",
             "hint": "<code>total = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d</code> – trasforma le stringhe in BigDecimal con <code>to_d</code>, poi calcola come al solito.",
-            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal"
+            "solution": "require \"bigdecimal/util\"\ntotal = \"4.20\".to_d * 3 + \"1.15\".to_d * 2 + \"3.80\".to_d\ntotal",
+            "feedback": [
+              {
+                "if": "!code.gsub(/#.*/, \"\").match?(/\\btotal\\s*[-+*]?=(?![=~])/)",
+                "say": "<code>total</code> non c'è ancora. Salva la somma con questo nome: <code>total =</code> e poi il calcolo."
+              },
+              {
+                "if": "total.is_a?(Float)",
+                "say": "<code>total</code> è un <code>Float</code>, il tipo di numero che non può contenere <code>4.20</code> esattamente. Scrivi ogni prezzo come stringa e fanne un BigDecimal: <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total.is_a?(String)",
+                "say": "<code>total</code> è una stringa: con le stringhe <code>*</code> ripete e <code>+</code> incolla. Metti <code>.to_d</code> dopo ogni prezzo, prima di usarlo nel calcolo."
+              },
+              {
+                "if": "!total.is_a?(BigDecimal)",
+                "say": "<code>total</code> non è ancora un BigDecimal. Questo esercizio allena proprio quella classe: con <code>to_d</code> trasforma ogni prezzo da stringa a BigDecimal, come in <code>\"4.20\".to_d</code>."
+              },
+              {
+                "if": "total == BigDecimal(\"9.15\")",
+                "say": "Questo è uno di ciascuno: 9.15. Sul conto ci sono 3 × bacon e 2 × uova, quindi moltiplica quei due prezzi prima di sommare."
+              },
+              {
+                "if": "total != BigDecimal(\"18.7\")",
+                "say": "<code>total</code> è un BigDecimal, ma non è ancora 18.70. Ripassa il conto: 3 × 4.20, 2 × 1.15 e 1 × 3.80."
+              },
+              {
+                "if": "true",
+                "say": "18.70 è giusto. Lascia fare il conto a Ruby: i tre prezzi <code>4.20</code>, <code>1.15</code> e <code>3.80</code> devono comparire nel calcolo."
+              }
+            ]
           }
         ]
       }

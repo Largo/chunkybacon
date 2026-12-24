@@ -1395,9 +1395,9 @@ BEREICHE_WEEKEND = %(temperatures = [14, 19, 23, 31, 22, 17, 26]\nweekend = temp
 BEREICHE_COMFY = %(\ncomfy = 0\ntemperatures.each { |t| comfy += 1 if (18..24).include?(t) })
 BEREICHE_FEEDBACK = [
   [BEREICHE_WEEKEND, 0], [%(temperatures = [14, 19, 23, 31, 22, 17, 26]\n# weekend = temperatures[-2..]) + BEREICHE_COMFY, 0],
-  *["temperatures.last(2)", "[17, 26]", "temperatures[-2, 2]"].map { |w| [%(temperatures = [14, 19, 23, 31, 22, 17, 26]\nweekend = #{w}) + BEREICHE_COMFY, 1] },
+  *["temperatures.last(2)", "[17, 26]", "[17, 26]   # temperatures[-2..]", "temperatures[-2, 2]"].map { |w| [%(temperatures = [14, 19, 23, 31, 22, 17, 26]\nweekend = #{w}) + BEREICHE_COMFY, 1] },
   *["temperatures[-2]", "temperatures[5...6]", "temperatures[0..1]", "temperatures[-1..-2]"].map { |w| [%(temperatures = [14, 19, 23, 31, 22, 17, 26]\nweekend = #{w}) + BEREICHE_COMFY, 2] },
-  [BEREICHE_WEEKEND + %(comfy = 0\ntemperatures.each { |t| comfy += 1 if t >= 18 && t <= 24 }), 3], [BEREICHE_WEEKEND + %(comfy = 3), 3],
+  [BEREICHE_WEEKEND + %(comfy = 0\ntemperatures.each { |t| comfy += 1 if t >= 18 && t <= 24 }), 3], [BEREICHE_WEEKEND + %(comfy = 3), 3], [BEREICHE_WEEKEND + %(comfy = 3   # 18..24), 3],
   [BEREICHE_WEEKEND + %(comfy = 0\ntemperatures.each { |t| comfy += 1 }), 4], [BEREICHE_WEEKEND + %(comfy = temperatures.count), 4],
   [BEREICHE_WEEKEND + %(comfy = 0\ntemperatures.each { |t| comfy = 1 if (18..24).include?(t) }), 5],
   [BEREICHE_WEEKEND + %(temperatures.each do |t|\n  comfy = 0\n  comfy += 1 if (18..24).include?(t)\nend), 5],
@@ -1406,7 +1406,8 @@ BEREICHE_FEEDBACK = [
 BEREICHE_FEEDBACK_DE = IN_GERMAN.(BEREICHE_FEEDBACK, { temperatures: "temperaturen", weekend: "wochenende", comfy: "angenehm" })
 
 # zufall: one variable only; times without map, too few throws; pairs; one
-# die; rand(6) and one big die (seeded: 0 or 1 is among the 100); sevens wrong
+# die; rand(6) and one big die (seeded: 0 or 1 is among the 100); sevens wrong;
+# no rand at all, or only in a comment
 ZUFALL_TOTALS = %(totals = 100.times.map { rand(1..6) + rand(1..6) }\n)
 ZUFALL_FEEDBACK = [
   [ZUFALL_TOTALS, 0], [%(100.times.map { rand(1..6) + rand(1..6) }), 0],
@@ -1416,13 +1417,16 @@ ZUFALL_FEEDBACK = [
   [%(totals = 100.times.map { rand(1..6) }\nsevens = totals.count(7)), 3],
   [%(srand(42)\ntotals = 100.times.map { rand(6) + rand(6) }\nsevens = totals.count(7)), 4],
   [%(srand(42)\ntotals = 100.times.map { rand(1..12) }\nsevens = totals.count(7)), 4],
-  [ZUFALL_TOTALS + %(sevens = totals.count), 5], [ZUFALL_TOTALS + %(sevens = totals.select { |t| t == 7 }), 5]
+  [ZUFALL_TOTALS + %(sevens = totals.count), 5], [ZUFALL_TOTALS + %(sevens = totals.select { |t| t == 7 }), 5],
+  [%(totals = [7] * 100\nsevens = 100), 6], [%(totals = [7] * 100   # rand(1..6) + rand(1..6)\nsevens = 100), 6],
+  [%(totals = [7] * 100\nsevens = 100\n"rand"), 6]
 ].freeze
 ZUFALL_FEEDBACK_DE = IN_GERMAN.(ZUFALL_FEEDBACK, { totals: "summen", sevens: "siebener" })
 
 # hashes: no name; strings as keys; a key missing, misspelled or empty; no
 # age (forgotten, compared with ==, under a string); the age as text or with
-# a point; the age in the braces
+# a point; the age in the braces,
+# the [:age] only in a comment or read
 HASHES_FOX = %(fox = { name: "Chunky", food: "bacon" }\n)
 HASHES_FEEDBACK = [
   [%({ name: "Chunky", food: "bacon" }), 0], [%(fox = { "name" => "Chunky", "food" => "bacon" }\nfox[:age] = 3), 1],
@@ -1430,13 +1434,17 @@ HASHES_FEEDBACK = [
   [%(fox = { name: "", food: "bacon" }\nfox[:age] = 3), 2],
   [HASHES_FOX, 3], [HASHES_FOX + %(fox[:age] == 3), 3], [HASHES_FOX + %(fox["age"] = 3), 3],
   [HASHES_FOX + %(fox[:age] = "3"), 4], [HASHES_FOX + %(fox[:age] = 3.5), 4],
-  [%(fox = { name: "Chunky", food: "bacon", age: 3 }), 5]
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }   # fox[:age] = 3), 5], [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nfox[:age]), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "fox[:age] = 3"), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs 'fox[:age] = 3 \#{anything}'), 5],
+  [%(fox = { name: "Chunky", food: "bacon", age: 3 }\nputs "\#{fox[:name]}: fox[:age] = 3"), 5]
 ].freeze
 HASHES_FEEDBACK_DE = IN_GERMAN.(HASHES_FEEDBACK, { fox: "fuchs", food: "essen", age: "alter" })
 
 # mengen: a variable missing; the operators on the arrays; | and ^ for &;
 # Kaz's minus Chunky's, and ^; the shared stickers counted twice, no size;
-# all three right without &
+# all three right without &, or typed in
 MENGEN_START = %(chunky_stickers = %w[fox owl bear fox frog owl]\nkaz_stickers = %w[owl hedgehog frog frog deer]\na = chunky_stickers.to_set\nb = kaz_stickers.to_set\n)
 MENGEN_FEEDBACK = [
   [MENGEN_START + %(both = a & b\nfor_kaz = a - b), 0],
@@ -1445,7 +1453,9 @@ MENGEN_FEEDBACK = [
   [MENGEN_START + %(both = a & b\nfor_kaz = b - a\nkinds = (a | b).size), 3], [MENGEN_START + %(both = a & b\nfor_kaz = a ^ b\nkinds = (a | b).size), 3],
   [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = a.size + b.size), 4], [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = a | b), 4],
   [MENGEN_START + %(both = a & b\nfor_kaz = a - b\nkinds = chunky_stickers.size + kaz_stickers.size), 4],
-  [MENGEN_START + %(both = a.select { |sticker| b.include?(sticker) }.to_set\nfor_kaz = a - b\nkinds = (a | b).size), 5]
+  [MENGEN_START + %(both = a.select { |sticker| b.include?(sticker) }.to_set\nfor_kaz = a - b\nkinds = (a | b).size), 5],
+  [%(both = Set["owl", "frog"]   # a & b\nfor_kaz = Set["fox", "bear"]\nkinds = 6), 5],
+  [%(puts "a & b"\nboth = Set["owl", "frog"]\nfor_kaz = Set["fox", "bear"]\nkinds = 6), 5]
 ].freeze
 MENGEN_FEEDBACK_DE = IN_GERMAN.(MENGEN_FEEDBACK, { chunky_stickers: "chunky_sticker", kaz_stickers: "kaz_sticker", both: "beide", for_kaz: "fuer_kaz", kinds: "sorten",
                                                    fox: "Fuchs", owl: "Eule", bear: "Bär", frog: "Frosch", hedgehog: "Igel", deer: "Reh" })
@@ -1632,7 +1642,69 @@ GEHEIM_FEEDBACK = [
 ].freeze
 GEHEIM_FEEDBACK_DE = IN_GERMAN.(GEHEIM_FEEDBACK, { shift_letter: "verschieben", key: "schluessel" })
 
+# roda: puts in place of the value (Roda answers an empty block with a 404);
+# still a comment, no Integer, another word; no interpolation; the 5 typed
+# in; the bacon missing
+RODA_KIOSK = ->(route) { %(install_gem "roda"\nrequire "roda"\nclass Kiosk < Roda\n  route do |r|\n    r.root do\n      "<h1>Kiosk</h1>"\n    end\n#{route}\n  end\nend\nshow_browser Kiosk, "/order/5") }
+RODA_ORDER = ->(line, at = %("order", Integer)) { RODA_KIOSK.(%(    r.get #{at} do |amount|\n      #{line}\n    end)) }
+RODA_FEEDBACK = [
+  [RODA_ORDER.(%(puts "\#{amount} strips of bacon, coming right up!")), 0],
+  [RODA_KIOSK.(%(    # r.get "order", Integer do |amount|\n    #   puts "\#{amount} strips of bacon"\n    # end)), 1],
+  [RODA_ORDER.(%("\#{amount} strips of bacon, coming right up!"), %("order")), 1],
+  [RODA_ORDER.(%("\#{amount} strips of bacon, coming right up!"), %("orders", Integer)), 1],
+  [RODA_ORDER.(%('\#{amount} strips of bacon, coming right up!')), 2], [RODA_ORDER.(%("amount strips of bacon, coming right up!")), 2],
+  [RODA_ORDER.(%("5 strips of bacon, coming right up!")), 3], [RODA_ORDER.(%("bacon, coming right up!")), 3],
+  [RODA_ORDER.(%("\#{amount}")), 4], [RODA_ORDER.("amount.to_s"), 4]
+].freeze
+RODA_FEEDBACK_DE = IN_GERMAN.(RODA_FEEDBACK, { order: "bestellung", orders: "bestellungen", amount: "anzahl", bacon: "Speck" })
+
+# rails: the route a comment, or to a controller there is none of; to the
+# diner's; the action a comment, or under another name; a bare string as in
+# Sinatra, and puts; other words. The class and its actions outlive an attempt
+# (as on the page), so each starts without the controller, like a fresh page.
+RAILS_TRY = lambda do |route, body|
+  %(Object.send(:remove_const, :KitchenController) if defined?(KitchenController)\nRails.root.join("config/routes.rb").write(<<~RUBY)\n  Rails.application.routes.draw do\n    root "diner#home"\n    get "/menu" => "diner#menu", as: :menu\n    get "/hello/:name" => "diner#hello"\n    #{route}\n  end\nRUBY\nDinerApp.reload_routes!\n\nclass KitchenController < ActionController::Base\n#{body}\nend\n\nshow_browser DinerApp, "/bacon")
+end
+RAILS_ROUTE = %(get "/bacon" => "kitchen#bacon")
+RAILS_ACTION = ->(line, name = "bacon") { "  def #{name}\n    #{line}\n  end" }
+RAILS_RENDER = RAILS_ACTION.(%(render plain: "CHUNKY BACON!"))
+RAILS_FEEDBACK = [
+  [RAILS_TRY.("# #{RAILS_ROUTE}", RAILS_RENDER), 0], [RAILS_TRY.(%(get "/bacon" => "kitchens#bacon"), RAILS_RENDER), 0],
+  [RAILS_TRY.(%(get "/bacon" => "diner#home"), RAILS_RENDER), 1], [RAILS_TRY.(%(get "/bacon" => "kitchen#cook"), RAILS_RENDER), 1],
+  [RAILS_TRY.(RAILS_ROUTE, %(  # def bacon\n  #   render plain: "CHUNKY BACON!"\n  # end)), 2],
+  [RAILS_TRY.(RAILS_ROUTE, RAILS_ACTION.(%(render plain: "CHUNKY BACON!"), "show")), 2],
+  [RAILS_TRY.(RAILS_ROUTE, RAILS_ACTION.(%("CHUNKY BACON!"))), 3], [RAILS_TRY.(RAILS_ROUTE, RAILS_ACTION.(%(puts "CHUNKY BACON!"))), 3],
+  [RAILS_TRY.(RAILS_ROUTE, RAILS_ACTION.(%(render plain: "..."))), 4], [RAILS_TRY.(RAILS_ROUTE, RAILS_ACTION.(%(render plain: "Chunky Bacon!"))), 4]
+].freeze
+RAILS_FEEDBACK_DE = IN_GERMAN.(RAILS_FEEDBACK, { DinerApp: "ImbissApp", KitchenController: "KuecheController", kitchen: "kueche", kitchens: "kuechen", diner: "imbiss",
+                                                 home: "start", menu: "speisekarte", hello: "hallo", bacon: "speck" })
+
+# http: no name; the answer not parsed; another gem; the newest version's
+# downloads; puts, and the whole hash
+HTTP_GET = ->(gem = "sinatra") { %(Net::HTTP.get(URI("https://rubygems.org/api/v1/gems/#{gem}.json"))) }
+HTTP_INFO = %(require "net/http"\nrequire "json"\ninfo = JSON.parse(#{HTTP_GET.()})\n)
+HTTP_FEEDBACK = [
+  [%(require "net/http"\nrequire "json"\nJSON.parse(#{HTTP_GET.()})["downloads"]), 0],
+  [%(require "net/http"\nrequire "json"\ninfo = #{HTTP_GET.()}\ninfo["downloads"]), 1],
+  [%(require "net/http"\nrequire "json"\ninfo = JSON.parse(#{HTTP_GET.("rack")})\ninfo["downloads"]), 2],
+  [HTTP_INFO + %(info["version_downloads"]), 3],
+  [HTTP_INFO + %(puts info["downloads"]), 4], [HTTP_INFO + "info", 4]
+].freeze
+
+# bigdecimal: no name; floats; the strings themselves; fractions; one of
+# each; a price forgotten; the sum typed in, the prices in a comment at most
+BIG_FEEDBACK = [
+  [%("4.20".to_d * 3 + "1.15".to_d * 2 + "3.80".to_d), 0], [%(total = 4.20 * 3 + 1.15 * 2 + 3.80), 1],
+  [%(total = "4.20" * 3 + "1.15" * 2 + "3.80"), 2], [%(total = "4.20".to_r * 3 + "1.15".to_r * 2 + "3.80".to_r), 3],
+  [%(total = "4.20".to_d + "1.15".to_d + "3.80".to_d), 4], [%(total = "4.20".to_d * 3 + "1.15".to_d * 2), 5],
+  [%(total = "18.70".to_d), 6], [%(total = "18.70".to_d   # 4.20 * 3 + 1.15 * 2 + 3.80), 6]
+].map { |code, k| [%(require "bigdecimal/util"\n#{code}), k] }.freeze
+
 FEEDBACK_WRONG = {
+  "roda" => { "en" => RODA_FEEDBACK, "de" => RODA_FEEDBACK_DE },
+  "rails" => { "en" => RAILS_FEEDBACK, "de" => RAILS_FEEDBACK_DE },
+  "http" => { "en" => HTTP_FEEDBACK, "de" => HTTP_FEEDBACK },
+  "bigdecimal" => { "en" => BIG_FEEDBACK, "de" => BIG_FEEDBACK },
   "muster" => { "en" => MUSTER_FEEDBACK, "de" => MUSTER_FEEDBACK_DE },
   "arrays" => { "en" => ARRAYS_FEEDBACK, "de" => ARRAYS_FEEDBACK_DE },
   "bereiche" => { "en" => BEREICHE_FEEDBACK, "de" => BEREICHE_FEEDBACK_DE },
@@ -5914,6 +5986,24 @@ show_browser DinerApp, "/bacon")]
 # check there asks for the result; its text guard only refuses a typed-in
 # answer (WRONG).
 MORE_SOLUTIONS = {
+# zufall: a "#" inside a string is no comment, rand inside an interpolation is code
+"zufall" => {
+  "en" => [%(totals = 100.times.map { |i| print "Roll #\#{i}: "; rand(1..6) + rand(1..6) }\nsevens = totals.count(7)),
+           %(totals = 100.times.map { "\#{rand(1..6) + rand(1..6)}".to_i }\nsevens = totals.count(7))],
+  "de" => [%(summen = 100.times.map { |i| print "Wurf #\#{i}: "; rand(1..6) + rand(1..6) }\nsiebener = summen.count(7))]
+},
+# hashes: the age and the food set in one line
+"hashes" => {
+  "en" => [%(fox = { name: "Chunky", food: "bacon" }\nfox[:age], fox[:food] = 3, "bacon"\nfox)],
+  "de" => [%(fuchs = { name: "Chunky", essen: "Speck" }\nfuchs[:alter], fuchs[:essen] = 3, "Speck"\nfuchs)]
+},
+# bigdecimal: worked out in cents, prices with trailing zeroes
+"bigdecimal" => {
+  "en" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal),
+           %(require "bigdecimal/util"\ntotal = "4.200".to_d * 3 + "1.150".to_d * 2 + "3.800".to_d\ntotal)],
+  "de" => [%(require "bigdecimal/util"\ntotal = ("420".to_d * 3 + "115".to_d * 2 + "380".to_d) / 100\ntotal),
+           %(require "bigdecimal/util"\ntotal = "4.200".to_d * 3 + "1.150".to_d * 2 + "3.800".to_d\ntotal)]
+},
 # bundler: sort_by and last, Gem::Version objects turned back into strings,
 # a loop with each and an ArgumentError, the requirements passed as an array
 "bundler" => {

@@ -29,17 +29,14 @@ machine, a site), it says **not checked** and why.
 
 The lessons `hallo` to `sinatra` were reworked in five languages
 by the `lesson-craft` rules (PRs #65-#73, 2026-12-14 to 2026-12-20). **Next
-is `roda`** (55th), then the rest of the Basics (`rails` to `bigdecimal`),
+is `roda`** (55th; `roda` to `bigdecimal` have their `feedback` since
+2026-12-24, their prose is as it was), then the rest of the Basics (`rails` to `bigdecimal`),
 the side trips and the other parts (`three` to `mikro-gc`). Left in the
 lessons already done:
 
 - **Bonus exercises have no `feedback`**, except `dateien`'s: they do not
-  answer the likely wrong attempts in words. The main exercises do.
-- **Checks that a typed-in answer still passes**, because a comment
-  satisfies the check's look at the code (tried with the English checks):
-  `bereiche`, `zufall`, `hashes`, `mengen`. E.g.
-  `comfy = 3 # 18..24 temperatures[5..]` is enough in `bereiche`. The later
-  lessons strip comments first.
+  answer the likely wrong attempts in words. The main exercises of the
+  Basics (`hallo` to `bigdecimal`) do; from `three` (65th) on none has it.
 - **Over the budget of 400 English words** (`show.js --stats`), the longest:
   `sortierverfahren` 522, `labyrinth` 467, `unicode` 466, `aehnlich` 458,
   `operatoren` 457, `backtracking` 456, `bundler` 455.

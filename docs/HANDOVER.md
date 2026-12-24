@@ -4296,7 +4296,7 @@ the answer at once (`App#reveal_hint`, `View.hint_html`, lessons.js
     (`App#say_at_cell`, `.cell-said`; not the nudge, which the cell's hint
     panel shows; the next run writes the output anew, and the spoken
     announcement leaves it out, the verdict says it). The main
-    exercises of lessons `hallo` to `sinatra` carry `feedback` (2026-12-23).
+    exercises of lessons `hallo` to `bigdecimal` carry `feedback` (2026-12-24).
     An exercise without `hints` shows
     nothing by itself - its `hint` is nearly the solution. With every
     hint out, Chunky points at "Lösung zeigen"; a failed check never
@@ -4315,7 +4315,9 @@ the answer at once (`App#reveal_hint`, `View.hint_html`, lessons.js
   entry k), `lint_lessons.rb` (`feedback-*`: shape, number,
   conditions as en's, placeholders, they parse), `browser_test.mjs` ("💡 hints",
   and it runs the browser-only lessons' solutions), `rails_test.mjs` (the
-  Rails lessons' cells offer the very solution it runs), `check_harness.rb`
+  Rails lessons' cells offer the very solution it runs),
+  `rails_feedback_test.mjs` (the `feedback` of the six Rails and Active
+  Record lessons only a browser runs, wrong answer by wrong answer), `check_harness.rb`
   (every other `solution` is one of its SOLUTIONS), `lint_lessons.rb`
   (`hints` count and code spans per language, Japanese hints casual,
   `solution` parses).
