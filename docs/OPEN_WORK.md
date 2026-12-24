@@ -5,7 +5,7 @@ What is unfinished, what state it is in, and where the context for it lives.
 flight. Keep it short and current: tick items off, delete finished sections
 (what was done is in the git log and the pull requests).
 
-Last updated 2026-12-23. Every entry was checked that day against `main`
+Last updated 2026-12-24. Every entry was checked that day against `main`
 (718b752, and #79 after it), the pull requests and the CI runs. Where an entry needs
 something the repository cannot show (a device, the host, a Windows
 machine, a site), it says **not checked** and why.
@@ -34,10 +34,13 @@ is `roda`** (55th; `roda` to `bigdecimal` have their `feedback` since
 the side trips and the other parts (`three` to `mikro-gc`). Left in the
 lessons already done:
 
-- **Bonus exercises have no `feedback`**, except `dateien`'s: they do not
-  answer the likely wrong attempts in words. The main exercises do, but for `pdf`, the Python lessons, `sequel`, `erb`, `picoruby`,
+- **No `feedback`** in `pdf`, `qr-rechnung`, the Python lessons, `sequel`, `erb`, `picoruby`,
   `ironruby`, `fluxpinel`, `jruby`, `ruboto`, `truffleruby` and the Pico part:
-  `check_harness.rb` cannot run their wrong answers on CRuby.
+  `check_harness.rb` cannot run their wrong answers on CRuby. All other
+  exercises have it, the bonus ones since 2026-12-24.
+- **Two bonus checks accept more than the task asks**, because their starters'
+  data cannot tell the answers apart: `iteratoren` (`words.max` gives the right
+  English word) and `sortieren` (no ties). A fix changes the starter.
 - **Over the budget of 400 English words** (`show.js --stats`), the longest:
   `sortierverfahren` 522, `labyrinth` 467, `unicode` 466, `aehnlich` 458,
   `operatoren` 457, `backtracking` 456, `bundler` 455.

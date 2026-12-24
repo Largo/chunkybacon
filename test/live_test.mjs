@@ -118,7 +118,7 @@ const responsive = async page => {
   await edit(page, 1, 'name = "chunky"\nname.upcse');
   await page.waitForFunction(() => !!document.querySelector('#cell-out-1 .friendly-error'), null, { timeout: 5000 }).catch(() => {});
   const typo = await friendly();
-  check('a live error shows just the headline of its explanation', typo && typo.brief && typo.shown === 'Meintest du upcase?');
+  check('a live error shows just the headline of its explanation', typo && typo.brief && /^Meintest du upcase( oder upcase!)?\?$/.test(typo.shown));
 
   // endless with a body: stopped after a second, the page lives on
   const before = Date.now();

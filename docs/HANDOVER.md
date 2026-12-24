@@ -4300,9 +4300,10 @@ the answer at once (`App#reveal_hint`, `View.hint_html`, lessons.js
     whatever a failed check says is also put below the cell's output
     (`App#say_at_cell`, `.cell-said`; not the nudge, which the cell's hint
     panel shows; the next run writes the output anew, and the spoken
-    announcement leaves it out, the verdict says it). The main
-    exercises that `check_harness.rb` can run on CRuby carry `feedback`
-    (2026-12-24); the Python lessons, `sequel`, `erb`, `pdf`, the other Rubies'
+    announcement leaves it out, the verdict says it). The
+    exercises that `check_harness.rb` can run on CRuby carry `feedback`, main
+    and bonus (2026-12-24); the Python lessons, `sequel`, `erb`, `pdf`,
+    `qr-rechnung`, the other Rubies'
     (`picoruby`, `ironruby`, `jruby`, `ruboto`, `truffleruby`, `fluxpinel`)
     and the Pico part have none yet.
     An exercise without `hints` shows
