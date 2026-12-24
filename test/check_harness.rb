@@ -2506,9 +2506,11 @@ most_common = tally.key(tally.values.max))]
   },
   "rekursion#bonus" => {
     "de" => ["def auspacken(ding)\n  if ding.is_a?(Array)\n    ding.flat_map { |inneres| auspacken(inneres) }\n  else\n    [ding]\n  end\nend\n\nauspacken([1, [2, [3, [4]]], 5])",
-             "def auspacken(ding)\n  return [ding] unless ding.is_a?(Array)\n  ergebnis = []\n  ding.each { |inneres| ergebnis += auspacken(inneres) }\n  ergebnis\nend\np auspacken([1, [2, [3, [4]]], 5])"],
+             "def auspacken(ding)\n  return [ding] unless ding.is_a?(Array)\n  ergebnis = []\n  ding.each { |inneres| ergebnis += auspacken(inneres) }\n  ergebnis\nend\np auspacken([1, [2, [3, [4]]], 5])",
+             "# without flatten\ndef auspacken(ding)\n  return [ding] unless ding.is_a?(Array)\n  ding.flat_map { |inneres| auspacken(inneres) }\nend"],
     "en" => ["def unbox(thing)\n  if thing.is_a?(Array)\n    thing.flat_map { |inner| unbox(inner) }\n  else\n    [thing]\n  end\nend\n\nunbox([1, [2, [3, [4]]], 5])",
-             "def unbox(thing)\n  return [thing] unless thing.is_a?(Array)\n  result = []\n  thing.each { |inner| result += unbox(inner) }\n  result\nend\np unbox([1, [2, [3, [4]]], 5])"]
+             "def unbox(thing)\n  return [thing] unless thing.is_a?(Array)\n  result = []\n  thing.each { |inner| result += unbox(inner) }\n  result\nend\np unbox([1, [2, [3, [4]]], 5])",
+             "# without flatten\ndef unbox(thing)\n  return [thing] unless thing.is_a?(Array)\n  thing.flat_map { |inner| unbox(inner) }\nend"]
   },
   "turtle#bonus" => {
     "de" => ["turtle do\n  color \"#d4a017\"\n  7.times do\n    forward 150\n    right 3 * 360 / 7.0\n  end\nend",
@@ -2518,9 +2520,11 @@ most_common = tally.key(tally.values.max))]
   },
   "fehler#bonus" => {
     "de" => ["streifen = [3, 5, 2, 7]\nsumme = 0\nstreifen.each do |s|\n  summe += s\nend\nschnitt = summe / streifen.length.to_f",
-             "streifen = [3, 5, 2, 7]\nschnitt = streifen.sum.fdiv(streifen.length)\np schnitt"],
+             "streifen = [3, 5, 2, 7]\nschnitt = streifen.sum.fdiv(streifen.length)\np schnitt",
+             "streifen = [3, 5, 2, 7]\nschnitt = 0\nstreifen.each { |s| schnitt += s }\nschnitt = schnitt / 4.0"],
     "en" => ["strips = [3, 5, 2, 7]\ntotal = 0\nstrips.each do |s|\n  total += s\nend\naverage = total / strips.length.to_f",
-             "strips = [3, 5, 2, 7]\naverage = strips.sum.fdiv(strips.length)\np average"]
+             "strips = [3, 5, 2, 7]\naverage = strips.sum.fdiv(strips.length)\np average",
+             "strips = [3, 5, 2, 7]\naverage = 0\nstrips.each { |s| average += s }\naverage = average / 4.0"]
   },
   "muster#bonus" => {
     "de" => ["1.upto(4) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend\n3.downto(1) do |zeile|\n  sterne = \"*\" * (2 * zeile - 1)\n  puts sterne.center(7)\nend",
@@ -2984,9 +2988,11 @@ puts best)]
   },
   "sortierverfahren#bonus" => {
     "de" => ["def quicksort(liste)\n  return liste if liste.size <= 1\n  pivot = liste.first\n  kleine, grosse = liste.drop(1).partition { |k| k < pivot }\n  quicksort(kleine) + [pivot] + quicksort(grosse)\nend\n\nquicksort([5, 2, 8, 1, 9, 3, 7, 4])",
-             "def quicksort(liste)\n  return liste if liste.size <= 1\n  pivot = liste[0]\n  rest = liste[1..]\n  kleiner = rest.select { |k| k < pivot }\n  sonst = rest.reject { |k| k < pivot }\n  quicksort(kleiner) + [pivot] + quicksort(sonst)\nend\np quicksort([5, 2, 8, 1, 9, 3, 7, 4])"],
+             "def quicksort(liste)\n  return liste if liste.size <= 1\n  pivot = liste[0]\n  rest = liste[1..]\n  kleiner = rest.select { |k| k < pivot }\n  sonst = rest.reject { |k| k < pivot }\n  quicksort(kleiner) + [pivot] + quicksort(sonst)\nend\np quicksort([5, 2, 8, 1, 9, 3, 7, 4])",
+             "# no liste.sort here\ndef quicksort(liste)\n  return liste if liste.empty?\n  pivot, *rest = liste\n  kleine, grosse = rest.partition { |c| c < pivot }\n  [*quicksort(kleine), pivot, *quicksort(grosse)]\nend"],
     "en" => ["def quicksort(list)\n  return list if list.size <= 1\n  pivot = list.first\n  small, big = list.drop(1).partition { |c| c < pivot }\n  quicksort(small) + [pivot] + quicksort(big)\nend\n\nquicksort([5, 2, 8, 1, 9, 3, 7, 4])",
-             "def quicksort(list)\n  return list if list.size <= 1\n  pivot = list[0]\n  rest = list[1..]\n  smaller = rest.select { |c| c < pivot }\n  others = rest.reject { |c| c < pivot }\n  quicksort(smaller) + [pivot] + quicksort(others)\nend\np quicksort([5, 2, 8, 1, 9, 3, 7, 4])"]
+             "def quicksort(list)\n  return list if list.size <= 1\n  pivot = list[0]\n  rest = list[1..]\n  smaller = rest.select { |c| c < pivot }\n  others = rest.reject { |c| c < pivot }\n  quicksort(smaller) + [pivot] + quicksort(others)\nend\np quicksort([5, 2, 8, 1, 9, 3, 7, 4])",
+             "# no list.sort here\ndef quicksort(list)\n  return list if list.empty?\n  pivot, *rest = list\n  small, big = rest.partition { |c| c < pivot }\n  [*quicksort(small), pivot, *quicksort(big)]\nend"]
   },
   "kombinatorik#bonus" => {
     "de" => ["staerken = { \"Chunky\" => 7, \"Kaz\" => 3, \"Isi\" => 5,\n             \"Bo\" => 8, \"Mo\" => 2, \"Lu\" => 4 }\n\ndef faire_teams(staerken)\n  namen = staerken.keys\n  paare = namen.combination(namen.size / 2).map { |team| [team, namen - team] }\n  paare.min_by do |eins, zwei|\n    (eins.sum { |n| staerken[n] } - zwei.sum { |n| staerken[n] }).abs\n  end\nend\n\nfaire_teams(staerken)",
