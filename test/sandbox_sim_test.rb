@@ -45,4 +45,31 @@ class SandboxSimTest < Minitest::Test
     assert_equal ["milk\n", "bread\n"], File.foreach("notes.txt").to_a
     assert_raises(Errno::ENOENT) { File.readlines("nope.txt") }
   end
+
+  # a run that writes the same bytes again still offers the file; an Integer
+  # is a descriptor, not a path
+  def test_file_new_counts_as_written
+    require "tmpdir"
+    Dir.mktmpdir do |dir|
+      Dir.chdir(dir) do
+        save = -> { File.new("menu.bin", "wb").tap { |f| f.write("bacon") }.close }
+        save.call
+        watch = FileWatch.snapshot
+        assert_empty FileWatch.changes_since(watch)
+        File.new("menu.bin").close
+        assert_empty FileWatch.changes_since(watch), "reading is not writing"
+        assert_raises(Errno::EEXIST) { File.new("menu.bin", "wx") }
+        assert_empty FileWatch.changes_since(watch), "a refused open wrote nothing"
+        save.call
+        assert_equal [["menu.bin", "bacon"]], FileWatch.changes_since(watch)
+        watch = FileWatch.snapshot
+        File.new("menu.bin", "rb:ascii-8bit").close
+        assert_empty FileWatch.changes_since(watch), "the a of an encoding is not append"
+        File.new(File.join(Dir.pwd, "menu.bin"), "wb").tap { |f| f.write("bacon") }.close
+        assert_equal [["menu.bin", "bacon"]], FileWatch.changes_since(watch), "an absolute path"
+        fd = IO.sysopen("menu.bin")
+        assert_equal "bacon", File.new(fd).tap { |f| assert_kind_of File, f }.read
+      end
+    end
+  end
 end

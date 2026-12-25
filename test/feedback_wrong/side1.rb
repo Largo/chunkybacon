@@ -17,7 +17,8 @@ SIDE1_THREE = [
   [SIDE1_TOWER + SIDE1_STACK.sub("3.times", "2.times") + SIDE1_SHOW, 2],
   [SIDE1_TOWER + SIDE1_STACK.sub("  block.position.y = i - 1.0\n", "") + SIDE1_SHOW, 3],
   [SIDE1_TOWER + SIDE1_STACK.sub("i - 1.0", "i / 2") + SIDE1_SHOW, 3],
-  [SIDE1_TOWER + SIDE1_STACK, 4], [SIDE1_TOWER + SIDE1_STACK + "show_three scene, camera", 4]
+  [SIDE1_TOWER + SIDE1_STACK, 4], [SIDE1_TOWER + SIDE1_STACK + "show_three scene, camera", 4],
+  ["tower = Three::Scene.new\n" + SIDE1_STACK + SIDE1_SHOW, 5]
 ].freeze
 FEEDBACK_WRONG["three"] = { "en" => SIDE1_THREE, "de" => IN_GERMAN.(SIDE1_THREE, { tower: "turm", camera: "kamera", scene: "szene", block: "klotz" }) }
 

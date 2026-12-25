@@ -82,7 +82,7 @@ window.LESSONS_JSON = JSON.stringify({
       "fileInvalid": "Das ist keine Fortschrittsdatei von Chunky Bacon.",
       "fileFull": "Der Speicher dieses Browsers ist voll: Die Datei konnte nicht ganz geladen werden.",
       "offlineTitle": "Offline lernen",
-      "offlineExplain": "Speichere den ganzen Kurs auf diesem Gerät – dann funktioniert er auch ohne Internet, im Zug oder im Flugzeug. Einmalig bis zu 68 MB Download, etwa 101 MB Speicherplatz (ohne Python 23 und 49 MB). Wird der Kurs online geändert, holt sich die Kopie die Änderungen von selbst.",
+      "offlineExplain": "Speichere den ganzen Kurs auf diesem Gerät – dann funktioniert er auch ohne Internet, im Zug oder im Flugzeug. Einmalig bis zu 77 MB Download, etwa 117 MB Speicherplatz (ohne Python 32 und 65 MB). Wird der Kurs online geändert, holt sich die Kopie die Änderungen von selbst.",
       "offlineEnable": "Auf diesem Gerät speichern",
       "offlineLoading": "Wird gespeichert …",
       "offlineReady": "Auf diesem Gerät gespeichert – funktioniert auch offline. Stand: %s",
@@ -559,7 +559,7 @@ window.LESSONS_JSON = JSON.stringify({
       "fileInvalid": "That is not a Chunky Bacon progress file.",
       "fileFull": "This browser's storage is full: the file could not be loaded completely.",
       "offlineTitle": "Learn offline",
-      "offlineExplain": "Keep the whole course on this device – then it works without internet too, on a train or a plane. Up to 68 MB to download once, about 101 MB of storage (without Python 23 and 49 MB). When the course changes online, the copy picks up the changes by itself.",
+      "offlineExplain": "Keep the whole course on this device – then it works without internet too, on a train or a plane. Up to 77 MB to download once, about 117 MB of storage (without Python 32 and 65 MB). When the course changes online, the copy picks up the changes by itself.",
       "offlineEnable": "Keep on this device",
       "offlineLoading": "Saving …",
       "offlineReady": "Saved on this device – works offline too. As of %s",
@@ -1036,7 +1036,7 @@ window.LESSONS_JSON = JSON.stringify({
       "fileInvalid": "これはChunky Baconの進捗ファイルではありません。",
       "fileFull": "このブラウザの保存領域がいっぱいです。ファイルをすべて読み込むことはできませんでした。",
       "offlineTitle": "オフラインで学ぶ",
-      "offlineExplain": "コース全体をこの端末に保存すると、インターネットがなくても（電車や飛行機の中でも）使えます。最初に最大68 MBをダウンロードし、約101 MBの容量を使います（Pythonなしなら23 MBと49 MB）。オンラインのコースが更新されると、コピーも自動で更新されます。",
+      "offlineExplain": "コース全体をこの端末に保存すると、インターネットがなくても（電車や飛行機の中でも）使えます。最初に最大77 MBをダウンロードし、約117 MBの容量を使います（Pythonなしなら32 MBと65 MB）。オンラインのコースが更新されると、コピーも自動で更新されます。",
       "offlineEnable": "この端末に保存",
       "offlineLoading": "保存しています…",
       "offlineReady": "この端末に保存済みです。オフラインでも使えます。（%s 時点）",
@@ -1513,7 +1513,7 @@ window.LESSONS_JSON = JSON.stringify({
       "fileInvalid": "Ce n'est pas un fichier de progression Chunky Bacon.",
       "fileFull": "Le stockage de ce navigateur est plein : le fichier n'a pas pu être chargé en entier.",
       "offlineTitle": "Apprendre hors ligne",
-      "offlineExplain": "Conservez tout le cours sur cet appareil – il fonctionne alors aussi sans Internet, dans le train ou dans l'avion. Jusqu'à 68 Mo à télécharger une fois, environ 101 Mo d'espace de stockage (sans Python : 23 et 49 Mo). Lorsque le cours change en ligne, la copie récupère les modifications d'elle-même.",
+      "offlineExplain": "Conservez tout le cours sur cet appareil – il fonctionne alors aussi sans Internet, dans le train ou dans l'avion. Jusqu'à 77 Mo à télécharger une fois, environ 117 Mo d'espace de stockage (sans Python : 32 et 65 Mo). Lorsque le cours change en ligne, la copie récupère les modifications d'elle-même.",
       "offlineEnable": "Conserver sur cet appareil",
       "offlineLoading": "Enregistrement …",
       "offlineReady": "Enregistré sur cet appareil – fonctionne aussi hors ligne. Version du %s",
@@ -1990,7 +1990,7 @@ window.LESSONS_JSON = JSON.stringify({
       "fileInvalid": "Questo non è un file di progressi di Chunky Bacon.",
       "fileFull": "Lo spazio di archiviazione di questo browser è pieno: non è stato possibile caricare tutto il file.",
       "offlineTitle": "Impara offline",
-      "offlineExplain": "Conserva l'intero corso su questo dispositivo – così funziona anche senza Internet, in treno o in aereo. Fino a 68 MB da scaricare una volta, circa 101 MB di spazio (senza Python 23 e 49 MB). Quando il corso cambia online, la copia si aggiorna da sola.",
+      "offlineExplain": "Conserva l'intero corso su questo dispositivo – così funziona anche senza Internet, in treno o in aereo. Fino a 77 MB da scaricare una volta, circa 117 MB di spazio (senza Python 32 e 65 MB). Quando il corso cambia online, la copia si aggiorna da sola.",
       "offlineEnable": "Conserva su questo dispositivo",
       "offlineLoading": "Salvataggio …",
       "offlineReady": "Salvato su questo dispositivo – funziona anche offline. Versione del %s",
@@ -34905,7 +34905,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Führ zuerst die Zellen oben aus, damit <code>kamera</code> da ist. Dann nimm die auskommentierten Zeilen als Gerüst und bau die Würfel mit einer Schleife, jeder mit einem anderen <code>position.y</code>."
             ],
-            "check": "defined?(Three) && turm.is_a?(Three::Scene) && turm.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(turm) }",
+            "check": "defined?(Three) && turm.is_a?(Three::Scene) && turm.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(turm) } && turm.children.any? { |k| k.class.name.to_s.end_with?(\"Light\") }",
             "hint": "Drei Würfel auf einmal: <code>3.times do |i|</code> … ein <code>Three::Mesh</code> bauen, <code>klotz.position.y = i - 1.0</code> setzen und mit <code>turm.add(klotz)</code> in die Szene hängen … <code>end</code>. Und nicht vergessen, zuerst die Zellen oben auszuführen, damit <code>kamera</code> existiert.",
             "solution": "turm = Three::Scene.new\nturm.add(Three::AmbientLight.new(0xffffff, 0.4))\nlampe = Three::DirectionalLight.new(0xffffff, 2.0)\nlampe.position.set(2, 4, 3)\nturm.add(lampe)\n\n3.times do |i|\n  klotz = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  klotz.position.y = i - 1.0\n  turm.add(klotz)\nend\n\nshow_three turm, kamera do\n  turm.rotation.y += 0.01\nend",
             "feedback": [
@@ -34928,6 +34928,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "scenes.none? { |s| s.equal?(turm) }",
                 "say": "Der Turm steht, nur zeigt ihn diese Zelle nicht. Der letzte Schritt ist <code>show_three</code> mit <code>turm</code> und <code>kamera</code>."
+              },
+              {
+                "if": "turm.children.none? { |k| k.class.name.to_s.end_with?(\"Light\") }",
+                "say": "Dem Turm fehlt das Licht. Mit <code>MeshStandardMaterial</code> wie in der Demo bleiben die Würfel ohne Licht schwarz. Gib <code>turm</code> mit <code>turm.add</code> eine Lampe, zum Beispiel ein <code>Three::AmbientLight</code>."
               }
             ]
           }
@@ -34979,7 +34983,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Run the cells above first so <code>camera</code> exists. Then use the commented lines as the skeleton and build the cubes in a loop, each with a different <code>position.y</code>."
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) } && tower.children.any? { |k| k.class.name.to_s.end_with?(\"Light\") }",
             "hint": "Three cubes at once: <code>3.times do |i|</code> … build a <code>Three::Mesh</code>, set <code>block.position.y = i - 1.0</code> and hang it in the scene with <code>tower.add(block)</code> … <code>end</code>. And remember to run the cells above first, so that <code>camera</code> exists.",
             "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
             "feedback": [
@@ -35002,6 +35006,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "scenes.none? { |s| s.equal?(tower) }",
                 "say": "The tower is built, only this cell does not show it. The last step is <code>show_three</code> with <code>tower</code> and <code>camera</code>."
+              },
+              {
+                "if": "tower.children.none? { |k| k.class.name.to_s.end_with?(\"Light\") }",
+                "say": "The tower has no light. With <code>MeshStandardMaterial</code> as in the demo, the cubes stay black without one. Add a light to <code>tower</code> with <code>tower.add</code>, for example a <code>Three::AmbientLight</code>."
               }
             ]
           }
@@ -35053,7 +35061,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "まず上のセルを実行して<code>camera</code>を作っておいてね。それからコメントの行を骨組みにして、ループで立方体を作ろう。それぞれ<code>position.y</code>を変えるんだよ。"
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) } && tower.children.any? { |k| k.class.name.to_s.end_with?(\"Light\") }",
             "hint": "3つまとめて作るなら：<code>3.times do |i|</code> … <code>Three::Mesh</code>を作って<code>block.position.y = i - 1.0</code>を設定し、<code>tower.add(block)</code>でシーンに追加 … <code>end</code>。それから、<code>camera</code>ができるように、先に上のセルを実行しておくのを忘れないでね。",
             "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
             "feedback": [
@@ -35076,6 +35084,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "scenes.none? { |s| s.equal?(tower) }",
                 "say": "タワーはできているよ。でもこのセルではまだ表示していないんだ。最後に、<code>tower</code>と<code>camera</code>を渡して<code>show_three</code>を呼ぼう。"
+              },
+              {
+                "if": "tower.children.none? { |k| k.class.name.to_s.end_with?(\"Light\") }",
+                "say": "タワーに光がないよ。デモと同じ<code>MeshStandardMaterial</code>だと、光がなければ立方体は真っ黒なんだ。たとえば<code>Three::AmbientLight</code>を、<code>tower.add</code>で<code>tower</code>に加えよう。"
               }
             ]
           }
@@ -35127,7 +35139,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Exécutez d'abord les cellules ci-dessus pour que <code>camera</code> existe. Utilisez ensuite les lignes commentées comme squelette et construisez les cubes dans une boucle, chacun avec une <code>position.y</code> différente."
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) } && tower.children.any? { |k| k.class.name.to_s.end_with?(\"Light\") }",
             "hint": "Trois cubes d'un coup : <code>3.times do |i|</code> … construisez un <code>Three::Mesh</code>, définissez <code>block.position.y = i - 1.0</code> et accrochez-le à la scène avec <code>tower.add(block)</code> … <code>end</code>. Et pensez à exécuter d'abord les cellules ci-dessus, pour que <code>camera</code> existe.",
             "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
             "feedback": [
@@ -35150,6 +35162,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "scenes.none? { |s| s.equal?(tower) }",
                 "say": "La tour est construite, mais cette cellule ne l'affiche pas. La dernière étape est <code>show_three</code> avec <code>tower</code> et <code>camera</code>."
+              },
+              {
+                "if": "tower.children.none? { |k| k.class.name.to_s.end_with?(\"Light\") }",
+                "say": "La tour n'a pas de lumière. Avec <code>MeshStandardMaterial</code>, comme dans la démo, les cubes restent noirs sans elle. Ajoutez une lumière à <code>tower</code> avec <code>tower.add</code>, par exemple une <code>Three::AmbientLight</code>."
               }
             ]
           }
@@ -35201,7 +35217,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Esegui prima le celle qui sopra, così <code>camera</code> esiste. Poi usa le righe commentate come scheletro e costruisci i cubi in un ciclo, ognuno con un <code>position.y</code> diverso."
             ],
-            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) }",
+            "check": "defined?(Three) && tower.is_a?(Three::Scene) && tower.children.grep(Three::Mesh).map { |k| k.position.y }.uniq.size >= 3 && scenes.any? { |s| s.equal?(tower) } && tower.children.any? { |k| k.class.name.to_s.end_with?(\"Light\") }",
             "hint": "Tre cubi in un colpo solo: <code>3.times do |i|</code> … costruisci una <code>Three::Mesh</code>, imposta <code>block.position.y = i - 1.0</code> e appendila alla scena con <code>tower.add(block)</code> … <code>end</code>. E ricordati di eseguire prima le celle qui sopra, così <code>camera</code> esiste.",
             "solution": "tower = Three::Scene.new\ntower.add(Three::AmbientLight.new(0xffffff, 0.4))\nsun = Three::DirectionalLight.new(0xffffff, 2.0)\nsun.position.set(2, 4, 3)\ntower.add(sun)\n\n3.times do |i|\n  block = Three::Mesh.new(\n    Three::BoxGeometry.new(1, 1, 1),\n    Three::MeshStandardMaterial.new(color: 0xe8722a)\n  )\n  block.position.y = i - 1.0\n  tower.add(block)\nend\n\nshow_three tower, camera do\n  tower.rotation.y += 0.01\nend",
             "feedback": [
@@ -35224,6 +35240,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "scenes.none? { |s| s.equal?(tower) }",
                 "say": "La torre è costruita, ma questa cella non la mostra. L'ultimo passo è <code>show_three</code> con <code>tower</code> e <code>camera</code>."
+              },
+              {
+                "if": "tower.children.none? { |k| k.class.name.to_s.end_with?(\"Light\") }",
+                "say": "Alla torre manca la luce. Con <code>MeshStandardMaterial</code>, come nella demo, senza luce i cubi restano neri. Aggiungi una luce a <code>tower</code> con <code>tower.add</code>, per esempio una <code>Three::AmbientLight</code>."
               }
             ]
           }

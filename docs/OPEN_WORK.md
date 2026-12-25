@@ -118,21 +118,12 @@ says that someone has done it.
 Found on 2026-12-24, small; each would need a stricter check that still
 takes every reasonable answer:
 
-- `three`: a tower without light passes.
 - `mikro-gc`: no case has a cycle without the target (without `marked` it
   would loop forever, so a case needs a limit); `mikro-yjit`: a version
   compiled anew on every pass passes.
 
 ## Open ends by feature
 
-- **Offline copy: the sizes shown are out of date.** The dialog
-  (`offlineExplain` in `lessons.js`) says up to 68 MB to download and 101 MB
-  of storage, without Python 23 and 49 MB; README says 104 / 52, HANDOVER
-  §6c 104 / 70. The files of `offline-files.txt` now add up to 76.5 MB and
-  115.7 MB, without Python 31.6 and 64.0 MB (MiB; a text file without a
-  `.gz` counted gzipped, the way it was measured before; Pyodide is
-  unchanged at 44.9 / 51.7). `test/shell/workspace_test.rb` holds the old
-  text.
 - **Layout shifts** (HANDOVER §7c): a font more than 1.5 s later than the
   shell still swaps in and can break a paragraph anew; the landing page's
   fonts are preloaded but not waited for.
