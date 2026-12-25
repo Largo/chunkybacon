@@ -198,8 +198,12 @@ module FileWatch
     end
 
     def note_open(path, mode)
-      writing = mode.is_a?(Integer) ? (mode & (File::WRONLY | File::RDWR)) != 0 : mode.to_s.match?(/[wa+]/)
-      written << path.to_s.delete_prefix("./") if writing && (path.is_a?(String) || path.respond_to?(:to_path))
+      # "rb:ascii-8bit" only reads: what follows the colon is an encoding
+      writing = mode.is_a?(Integer) ? (mode & (File::WRONLY | File::RDWR)) != 0 : mode.to_s[/\A[^:]*/].match?(/[wa+]/)
+      return unless writing && (path.is_a?(String) || path.respond_to?(:to_path))
+
+      # "./a", "/a" and "a" are one file; not expand_path, for which "~" is special
+      written << File.absolute_path(path).delete_prefix("#{Dir.pwd.chomp("/")}/")
     end
 
     private
