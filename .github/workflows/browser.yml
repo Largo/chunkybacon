@@ -1,0 +1,72 @@
+# The page in a real browser: the Playwright tests that need only what is in
+# git, against tools/dev_server.rb. About 5 minutes, two tests at a time.
+#
+# A workflow of its own, not a job of test.yml: automerge.yml waits for that
+# one only. A failure here shows on the pull request and holds no merge back,
+# until these tests have proved steady on GitHub's runners.
+#
+# Left out: browser_test.mjs and the tests of lessons on runtimes the deploy
+# host builds (docs/HANDOVER.md §8), and live_test.mjs.
+name: Browser tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LC_ALL: C.UTF-8
+      PLAYWRIGHT_VERSION: "1.63.0"   # the version these tests were last run with
+      PLAYWRIGHT_DIR: ${{ github.workspace }}/../playwright/node_modules/playwright   # test/playwright.mjs reads it
+      BASE: http://127.0.0.1:8011/
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: webrick, for the dev server
+        run: gem install --no-document webrick:1.9.2
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Playwright and its Chromium
+        timeout-minutes: 10
+        run: |
+          npm install --prefix ../playwright --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          ../playwright/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Start the dev server
+        run: |
+          PORT=8011 nohup ruby tools/dev_server.rb > "$RUNNER_TEMP/dev_server.log" 2>&1 &
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused "$BASE"
+
+      - name: The tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          status=0
+          printf '%s\n' phone_a11y_test first_run_test endless_loop_test jump_test progress_test language_test |
+            xargs -P 2 -I{} sh -c 'timeout 600 node test/{}.mjs > "$RUNNER_TEMP/logs/{}.log" 2>&1 || { echo "::error::{}.mjs failed"; exit 1; }' || status=1
+          for log in "$RUNNER_TEMP"/logs/*.log; do
+            echo "::group::$(basename "$log" .log)"; cat "$log"; echo "::endgroup::"
+          done
+          exit "$status"
+
+      - name: The dev server's last lines
+        if: failure()
+        run: tail -n 100 "$RUNNER_TEMP/dev_server.log"

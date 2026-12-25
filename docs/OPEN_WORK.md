@@ -68,17 +68,12 @@ Exercises in general:
 `.github/workflows/test.yml` runs on every pull request since 2026-12-14
 (52 runs by 2026-12-23, the last ones green).
 
-- **`live_test.mjs` has one failure on `main`**: "a live error shows just the
-  headline of its explanation" (run on 2026-12-23; PR #72 saw the same).
-  `browser_test.mjs` passed that day, the Snake check included.
-- **No browser test runs in CI.** `jump_test`, `phone_a11y_test`,
-  `progress_test`, `language_test` and `first_run_test` need only what is in
-  git. A job would take a pinned Playwright (there is no `package.json`),
-  its Chromium (cached by version), `ruby tools/dev_server.rb &` with a wait
-  for port 8011, then the tests. How stable they are on a GitHub runner is
-  unknown (`phone_a11y_test` holds requests back and reads layout shifts);
-  a `workflow_dispatch` job that may fail would show it. `browser_test` and
-  the lessons on runtimes the deploy host builds stay out.
+- **Browser tests in CI hold nothing back yet**: `.github/workflows/browser.yml`
+  runs six of them on every pull request, but `automerge.yml` waits for
+  `test.yml` only. Once they have proved steady on GitHub's runners (none
+  has run there before 2026-12-25; `phone_a11y_test` reads layout shifts),
+  it could wait for both. `browser_test`, `live_test` and the lessons on
+  runtimes the deploy host builds stay out.
 - The harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
   `friendly_errors_*.rb`) are not in CI either.
 - CI runs Ruby 3.3, the server container 4.0 (`docker-compose.yml`): a
@@ -115,15 +110,6 @@ says that someone has done it.
   `nginx/default.conf` can pin the bridge map to the domain; it still has
   the general pattern. The course is at letsruby.com now, while HANDOVER §1
   and that comment name only chunkybacon.idogawa.com.
-
-## Checks that let too much through
-
-Found on 2026-12-24, small; each would need a stricter check that still
-takes every reasonable answer:
-
-- `mikro-gc`: no case has a cycle without the target (without `marked` it
-  would loop forever, so a case needs a limit); `mikro-yjit`: a version
-  compiled anew on every pass passes.
 
 ## Open ends by feature
 

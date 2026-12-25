@@ -70677,7 +70677,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Schau dir <code>MiniYjit#version_fuer</code> an: eine Zeile mit <code>||=</code>. Deine braucht zwei Zeilen davor – eine, die eine vorhandene Version zurückgibt, und eine, die <code>kontext</code> gegen <code>{}</code> tauscht."
             ],
-            "check": "->(jit, andere) { jit.call(6) == wandern(6) && jit.versionen.values.all? { |versionen| versionen.size <= 4 } && jit.versionen.values.any? { |versionen| versionen.size == 4 && versionen.key?({}) } && jit.protokoll.size.then { |kompiliert| jit.versionen.all? { |pc, versionen| versionen.all? { |kontext, version| jit.version_fuer(pc, kontext).equal?(version) } } && jit.protokoll.size == kompiliert } && andere.call(4) == 10.0 && andere.versionen.values.sum(&:size) == 5 }.(GedeckelterYjit.new(method(:wandern)), GedeckelterYjit.new(method(:ersparnis)))",
+            "check": "->(jit, andere) { jit.call(6) == wandern(6) && jit.versionen.values.all? { |versionen| versionen.size <= 4 } && jit.versionen.values.any? { |versionen| versionen.size == 4 && versionen.key?({}) } && jit.protokoll.uniq.size == jit.protokoll.size && jit.protokoll.size.then { |kompiliert| jit.versionen.all? { |pc, versionen| versionen.all? { |kontext, version| jit.version_fuer(pc, kontext).equal?(version) } } && jit.protokoll.size == kompiliert } && andere.call(4) == 10.0 && andere.versionen.values.sum(&:size) == 5 }.(GedeckelterYjit.new(method(:wandern)), GedeckelterYjit.new(method(:ersparnis)))",
             "hint": "<code>versionen = @versionen[pc]</code>, dann <code>return versionen[kontext] if versionen[kontext]</code>, dann <code>kontext = {} if versionen.size + 1 >= max_versions</code> und zuletzt <code>versionen[kontext] ||= kompiliere(pc, kontext)</code> – das <code>||=</code> kompiliert die generische Version einmal und nimmt sie danach wieder.",
             "solution": "def wandern(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass GedeckelterYjit < MiniYjit\n  def version_fuer(pc, kontext)\n    max_versions = 4\n    versionen = @versionen[pc]\n    return versionen[kontext] if versionen[kontext]\n    kontext = {} if versionen.size + 1 >= max_versions\n    versionen[kontext] ||= kompiliere(pc, kontext)\n  end\nend\n\njit = GedeckelterYjit.new(method(:wandern))\np jit.call(6)\nputs jit.protokoll",
             "feedback": [
@@ -70692,6 +70692,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "->(jit) { jit.call(6); jit.versionen.to_a.any? { |pc, versionen| versionen.to_a.any? { |kontext, code| !jit.version_fuer(pc, kontext).equal?(code) } } }.(GedeckelterYjit.new(method(:wandern)))",
                 "say": "Die Grenze hält. Aber fragst du nach einem Kontext, der schon seine Version hat, kommt eine andere zurück. Schau zuerst nach: Ist <code>versionen[kontext]</code> da, gib sie mit <code>return</code> zurück. Erst danach kommt die Frage, ob <code>{}</code> an der Reihe ist."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.protokoll.uniq.size < jit.protokoll.size }.(GedeckelterYjit.new(method(:wandern)))",
+                "say": "Die Grenze hält, aber im Protokoll steht dieselbe Zeile mehrmals: Die allgemeine Version wird jedes Mal neu kompiliert, wenn ein unbekannter Kontext vorbeikommt. Nach <code>kontext = {}</code> kann es die Version schon geben. <code>||=</code> kompiliert nur, wenn sie noch fehlt."
               }
             ]
           }
@@ -70751,7 +70755,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Look at <code>TinyYjit#version_for</code>: one line with <code>||=</code>. Yours needs two lines before it – one that returns a version that exists, one that swaps <code>ctx</code> for <code>{}</code>."
             ],
-            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
+            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.uniq.size == jit.log.size && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>, then <code>return versions[ctx] if versions[ctx]</code>, then <code>ctx = {} if versions.size + 1 >= max_versions</code>, and last <code>versions[ctx] ||= compile(pc, ctx)</code> – the <code>||=</code> compiles the generic version once and reuses it after that.",
             "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
             "feedback": [
@@ -70766,6 +70770,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
                 "say": "The limit holds. But when you ask for a context that already has its version, another one comes back. Look first: if <code>versions[ctx]</code> is there, give it back with <code>return</code>. Only after that comes the question whether <code>{}</code> is due."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.log.uniq.size < jit.log.size }.(CappedYjit.new(method(:drift)))",
+                "say": "The limit holds, but the log shows the same line more than once: the generic version is compiled anew every time an unknown context comes by. After <code>ctx = {}</code> the version may be there already. <code>||=</code> compiles only when it is not."
               }
             ]
           }
@@ -70825,7 +70833,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "<code>TinyYjit#version_for</code>を見てみて。<code>||=</code>の1行だけだよね。きみのには、その前に2行いるよ ― あるバージョンを返す行と、<code>ctx</code>を<code>{}</code>に取りかえる行！"
             ],
-            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
+            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.uniq.size == jit.log.size && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>、次に<code>return versions[ctx] if versions[ctx]</code>、次に<code>ctx = {} if versions.size + 1 >= max_versions</code>、最後に<code>versions[ctx] ||= compile(pc, ctx)</code>だよ。<code>||=</code>が汎用バージョンを1回だけコンパイルして、あとはそれを使い回すんだ。",
             "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
             "feedback": [
@@ -70840,6 +70848,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
                 "say": "上限は守られているよ。でも、もうバージョンがあるコンテキストを渡しても、別のものが返ってくるんだ。まず調べよう。<code>versions[ctx]</code>があれば、<code>return</code>で返すんだ。<code>{}</code>にするかどうかを考えるのは、そのあとだよ。"
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.log.uniq.size < jit.log.size }.(CappedYjit.new(method(:drift)))",
+                "say": "上限は守れているよ。でもログに同じ行が何度も出ているね。知らないコンテキストが来るたびに、汎用バージョンをコンパイルし直しているんだ。<code>ctx = {}</code> のあとは、そのバージョンがもうあるかもしれない。<code>||=</code> なら、まだないときだけコンパイルするよ。"
               }
             ]
           }
@@ -70899,7 +70911,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Regardez <code>TinyYjit#version_for</code> : une ligne avec <code>||=</code>. La vôtre a besoin de deux lignes avant – une qui renvoie une version existante, une qui remplace <code>ctx</code> par <code>{}</code>."
             ],
-            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
+            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.uniq.size == jit.log.size && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>, puis <code>return versions[ctx] if versions[ctx]</code>, puis <code>ctx = {} if versions.size + 1 >= max_versions</code>, et enfin <code>versions[ctx] ||= compile(pc, ctx)</code> – le <code>||=</code> compile la version générique une fois et la réutilise ensuite.",
             "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
             "feedback": [
@@ -70914,6 +70926,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
                 "say": "La limite tient. Mais quand on demande un contexte qui a déjà sa version, c'en est une autre qui revient. Regardez d'abord : si <code>versions[ctx]</code> existe, renvoyez-la avec <code>return</code>. Ce n'est qu'ensuite que se pose la question de <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.log.uniq.size < jit.log.size }.(CappedYjit.new(method(:drift)))",
+                "say": "La limite est respectée, mais la même ligne apparaît plusieurs fois dans le journal : la version générique est recompilée chaque fois qu'un contexte inconnu se présente. Après <code>ctx = {}</code>, cette version existe peut-être déjà. <code>||=</code> ne compile que si elle manque."
               }
             ]
           }
@@ -70973,7 +70989,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Guarda <code>TinyYjit#version_for</code>: una riga con <code>||=</code>. La tua ha bisogno di due righe prima – una che restituisce una versione esistente, una che scambia <code>ctx</code> con <code>{}</code>."
             ],
-            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
+            "check": "->(jit, other) { jit.call(6) == drift(6) && jit.versions.values.all? { |versions| versions.size <= 4 } && jit.versions.values.any? { |versions| versions.size == 4 && versions.key?({}) } && jit.log.uniq.size == jit.log.size && jit.log.size.then { |compiled| jit.versions.all? { |pc, versions| versions.all? { |ctx, version| jit.version_for(pc, ctx).equal?(version) } } && jit.log.size == compiled } && other.call(4) == 10.0 && other.versions.values.sum(&:size) == 5 }.(CappedYjit.new(method(:drift)), CappedYjit.new(method(:savings)))",
             "hint": "<code>versions = @versions[pc]</code>, poi <code>return versions[ctx] if versions[ctx]</code>, poi <code>ctx = {} if versions.size + 1 >= max_versions</code>, e infine <code>versions[ctx] ||= compile(pc, ctx)</code> – il <code>||=</code> compila la versione generica una volta e poi la riusa.",
             "solution": "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n    return versions[ctx] if versions[ctx]\n    ctx = {} if versions.size + 1 >= max_versions\n    versions[ctx] ||= compile(pc, ctx)\n  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log",
             "feedback": [
@@ -70988,6 +71004,10 @@ window.LESSONS_JSON = JSON.stringify({
               {
                 "if": "->(jit) { jit.call(6); jit.versions.to_a.any? { |pc, versions| versions.to_a.any? { |ctx, code| !jit.version_for(pc, ctx).equal?(code) } } }.(CappedYjit.new(method(:drift)))",
                 "say": "Il limite tiene. Ma se chiedi un contesto che ha già la sua versione, ne torna un'altra. Guarda prima: se <code>versions[ctx]</code> c'è, restituiscila con <code>return</code>. Solo dopo viene la domanda se è il turno di <code>{}</code>."
+              },
+              {
+                "if": "->(jit) { jit.call(6); jit.log.uniq.size < jit.log.size }.(CappedYjit.new(method(:drift)))",
+                "say": "Il limite regge, ma nel log la stessa riga compare più volte: la versione generica viene ricompilata ogni volta che arriva un contesto sconosciuto. Dopo <code>ctx = {}</code> quella versione può esserci già. <code>||=</code> compila solo se manca."
               }
             ]
           }
@@ -71405,7 +71425,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Drei Schritte in der Schleife: <code>return true if obj.equal?(ziel)</code>; überspringen (<code>next</code>), wenn es schon in <code>markiert</code> ist oder ein Module; sonst in <code>markiert</code> aufnehmen und seine Referenzen an <code>grau</code> anhängen."
             ],
-            "check": "result == true && ->(a) { erreichbar?(a, a[0]) && !erreichbar?(a, \"Schinken\") && !erreichbar?([1], a) }.([\"x\", { k: \"y\" }])",
+            "check": "result == true && ->(a) { erreichbar?(a, a[0]) && !erreichbar?(a, \"Schinken\") && !erreichbar?([1], a) }.([\"x\", { k: \"y\" }]) && ->(a) { !erreichbar?(a, \"Schinken\") }.([1].tap { |a| a << a })",
             "hint": "<code>next if obj.is_a?(Module) || markiert.any? { |m| m.equal?(obj) }</code>, dann <code>markiert &lt;&lt; obj</code> und <code>grau.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code>, weil eine Zahl <code>nil</code> antwortet. Vergleich mit <code>equal?</code>: <code>include?</code> nimmt <code>==</code>, und zwei gleiche Arrays sind nicht dasselbe Objekt.",
             "solution": "require \"objspace\"\n\ndef erreichbar?(wurzel, ziel)\n  markiert = []\n  grau = [wurzel]\n  until grau.empty?\n    obj = grau.shift\n    return true if obj.equal?(ziel)\n    next if obj.is_a?(Module) || markiert.any? { |m| m.equal?(obj) }\n\n    markiert << obj\n    grau.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nkiste = [\"Chunky\", [\"Speck\"]]\nkiste << kiste\nerreichbar?(kiste, kiste[1][0])",
             "feedback": [
@@ -71467,7 +71487,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Three steps in the loop: <code>return true if obj.equal?(target)</code>; skip it (<code>next</code>) if it is already in <code>marked</code> or a Module; otherwise add it to <code>marked</code> and its references to <code>grey</code>."
             ],
-            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
+            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }]) && ->(a) { !reachable?(a, \"ham\") }.([1].tap { |a| a << a })",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>, then <code>marked &lt;&lt; obj</code> and <code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code> because a number answers <code>nil</code>. Compare with <code>equal?</code>: <code>include?</code> uses <code>==</code>, and two equal Arrays are not the same object.",
             "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
             "feedback": [
@@ -71529,7 +71549,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "ループの中は3ステップ：<code>return true if obj.equal?(target)</code>。もう<code>marked</code>にあるかModuleなら飛ばす（<code>next</code>）。そうでなければ<code>marked</code>に入れて、その参照を<code>grey</code>に足そう。"
             ],
-            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
+            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }]) && ->(a) { !reachable?(a, \"ham\") }.([1].tap { |a| a << a })",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>、それから<code>marked &lt;&lt; obj</code>と<code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code>。<code>Array(...)</code>なのは、数だと<code>nil</code>が返ってくるからだよ。比べるのは<code>equal?</code>でね：<code>include?</code>は<code>==</code>を使うし、等しい2つのArrayが同じオブジェクトとは限らないんだ。",
             "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
             "feedback": [
@@ -71591,7 +71611,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Trois étapes dans la boucle : <code>return true if obj.equal?(target)</code> ; passez-le (<code>next</code>) s'il est déjà dans <code>marked</code> ou si c'est un Module ; sinon ajoutez-le à <code>marked</code> et ses références à <code>grey</code>."
             ],
-            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
+            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }]) && ->(a) { !reachable?(a, \"ham\") }.([1].tap { |a| a << a })",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>, puis <code>marked &lt;&lt; obj</code> et <code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code> parce qu'un nombre répond <code>nil</code>. Comparez avec <code>equal?</code> : <code>include?</code> utilise <code>==</code>, et deux Arrays égaux ne sont pas le même objet.",
             "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
             "feedback": [
@@ -71653,7 +71673,7 @@ window.LESSONS_JSON = JSON.stringify({
             "hints": [
               "Tre passi nel ciclo: <code>return true if obj.equal?(target)</code>; saltalo (<code>next</code>) se è già in <code>marked</code> o se è un Module; altrimenti aggiungilo a <code>marked</code> e i suoi riferimenti a <code>grey</code>."
             ],
-            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }])",
+            "check": "result == true && ->(a) { reachable?(a, a[0]) && !reachable?(a, \"ham\") && !reachable?([1], a) }.([\"x\", { k: \"y\" }]) && ->(a) { !reachable?(a, \"ham\") }.([1].tap { |a| a << a })",
             "hint": "<code>next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }</code>, poi <code>marked &lt;&lt; obj</code> e <code>grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))</code> – <code>Array(...)</code> perché un numero risponde <code>nil</code>. Confronta con <code>equal?</code>: <code>include?</code> usa <code>==</code>, e due Array uguali non sono lo stesso oggetto.",
             "solution": "require \"objspace\"\n\ndef reachable?(root, target)\n  marked = []\n  grey = [root]\n  until grey.empty?\n    obj = grey.shift\n    return true if obj.equal?(target)\n    next if obj.is_a?(Module) || marked.any? { |m| m.equal?(obj) }\n\n    marked << obj\n    grey.concat(Array(ObjectSpace.reachable_objects_from(obj)))\n  end\n  false\nend\n\nbox = [\"Chunky\", [\"bacon\"]]\nbox << box\nreachable?(box, box[1][0])",
             "feedback": [

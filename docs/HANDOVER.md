@@ -4757,11 +4757,13 @@ browser - `lint_lessons.rb`, the `--check` of `build_lesson_index.rb`,
 `autorun`, `dev_server`, `earlier_cells`, `exercise_feedback`, `funicular`, `game`, `knobs`,
 `lesson_slugs`, `microscope_rb`, `object_graph`, `pico_laptop`, `pico_sim`, `ruby2d`,
 `sandbox_sim`, `sim_thread`, `spinel_build`, `spinel_rb`, `step_recorder`,
-`turtle` (`*_test.rb`). Not in it: every `*.mjs` (a browser), the
+`turtle` (`*_test.rb`). Not in it: the `*.mjs` (a browser), the
 harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
 `friendly_errors_*.rb`) and the `vendor_*.rb --check` of runtimes git does
 not have. A new browser-free test file goes into the workflow's list by
-hand. What a browser job would take is in `docs/OPEN_WORK.md` (CI). `step_recorder_test.rb` skips its `it` case below Ruby 3.4.
+hand. `browser.yml` beside it runs six
+of the `*.mjs` in Chromium (`phone_a11y`, `first_run`, `endless_loop`, `jump`,
+`progress`, `language`) on every pull request; the merge does not wait for it. `step_recorder_test.rb` skips its `it` case below Ruby 3.4.
 The steps outside `server/` run plain `ruby`, so the workflow installs the
 two gems they need and a fresh Ruby 3.3 lacks: `webrick`
 (`tools/dev_server.rb`, for `dev_server_test.rb`) and `prism` 1.9.0 - with
