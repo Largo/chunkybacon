@@ -13,7 +13,10 @@ import { readFileSync } from 'node:fs';
 // last slash (http://host/kurs would lose "kurs" as a relative URL's base)
 const BASE = (process.env.BASE || 'http://127.0.0.1:8011/').replace(/\/$/, '') + '/';
 const COURSE = new URL('learn', BASE).href;
-const browser = await chromium.launch();
+// Full Chromium, not Playwright's default headless shell: that one crashes when
+// a page reads a stored folder handle back from IndexedDB, which the connected
+// folder does after a reload (seen with Playwright 1.63.0).
+const browser = await chromium.launch({ channel: 'chromium' });
 
 let failures = 0;
 const check = (name, cond) => {
