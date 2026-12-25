@@ -6,17 +6,16 @@
 //
 //   BASE=http://127.0.0.1:8011/ node test/progress_test.mjs   (the default: the dev server's port)
 import { chromium } from './playwright.mjs';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // BASE is the site, whose "/" is the landing page (HANDOVER §7c); the test
 // opens the course below it, "learn" - also when BASE comes without its
 // last slash (http://host/kurs would lose "kurs" as a relative URL's base)
 const BASE = (process.env.BASE || 'http://127.0.0.1:8011/').replace(/\/$/, '') + '/';
 const COURSE = new URL('learn', BASE).href;
-// Full Chromium, not Playwright's default headless shell: that one crashes when
-// a page reads a stored folder handle back from IndexedDB, which the connected
-// folder does after a reload (seen with Playwright 1.63.0).
-const browser = await chromium.launch({ channel: 'chromium' });
+const browser = await chromium.launch();
 
 let failures = 0;
 const check = (name, cond) => {
@@ -190,7 +189,11 @@ await a.waitForTimeout(600);
 check('lessons keep their own files', (await a.textContent(`#cell-out-${cellIdx}`)).includes('[true, false]'));
 
 // ---------- 3. a connected folder ----------
-const ctxC = await browser.newContext({ locale: 'de-DE' });
+// A profile on disk, not newContext(): that one counts as a private window, and
+// there Chromium 153 (Playwright 1.63.0) crashes as a whole when a page reads a
+// stored folder handle back from IndexedDB, as the course does after a reload.
+const profileC = mkdtempSync(join(tmpdir(), 'chunky-profile-'));
+const ctxC = await chromium.launchPersistentContext(profileC, { locale: 'de-DE' });
 await ctxC.addInitScript(() => {
   window.showDirectoryPicker = async () =>
     (await navigator.storage.getDirectory()).getDirectoryHandle('kurs', { create: true });
@@ -390,6 +393,8 @@ check('the folder can be disconnected', (await c.evaluate(() => window.ChunkySto
   await ctxD.close();
 }
 
+await ctxC.close();
+rmSync(profileC, { recursive: true, force: true });
 await browser.close();
 console.log(failures === 0 ? 'ALL PROGRESS TESTS OK' : `${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

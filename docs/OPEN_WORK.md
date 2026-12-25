@@ -131,6 +131,11 @@ says that someone has done it.
   expressions, heredocs, `%w[]` get the generic message). Ideas in
   `experiments/04-friendly-errors/NOTES.md`: per-lesson hints, a "Chunky
   says" line, a corpus grown from real failing cells.
+- **Connected folder in a private window**: Chromium 153 crashes as a whole
+  when a page reads a stored folder handle back from IndexedDB in a private
+  (incognito) context, so on a reload after "Ordner wählen". A normal profile
+  is fine, and so is 159; a browser bug, found on 2026-12-25 by the first CI
+  run of `progress_test`. A page cannot ask whether it is in a private window.
 - **Saved code** follows a cell that moved within its lesson since PR #68.
   A cell whose starter changed still opens with the new starter, and a Pico
   cell's tab does not move along (`html/shell/store.rb`).
