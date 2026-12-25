@@ -58,8 +58,15 @@ class SandboxSimTest < Minitest::Test
         assert_empty FileWatch.changes_since(watch)
         File.new("menu.bin").close
         assert_empty FileWatch.changes_since(watch), "reading is not writing"
+        assert_raises(Errno::EEXIST) { File.new("menu.bin", "wx") }
+        assert_empty FileWatch.changes_since(watch), "a refused open wrote nothing"
         save.call
         assert_equal [["menu.bin", "bacon"]], FileWatch.changes_since(watch)
+        watch = FileWatch.snapshot
+        File.new("menu.bin", "rb:ascii-8bit").close
+        assert_empty FileWatch.changes_since(watch), "the a of an encoding is not append"
+        File.new(File.join(Dir.pwd, "menu.bin"), "wb").tap { |f| f.write("bacon") }.close
+        assert_equal [["menu.bin", "bacon"]], FileWatch.changes_since(watch), "an absolute path"
         fd = IO.sysopen("menu.bin")
         assert_equal "bacon", File.new(fd).tap { |f| assert_kind_of File, f }.read
       end
