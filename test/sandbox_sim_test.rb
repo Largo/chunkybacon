@@ -58,6 +58,8 @@ class SandboxSimTest < Minitest::Test
         assert_empty FileWatch.changes_since(watch)
         File.new("menu.bin").close
         assert_empty FileWatch.changes_since(watch), "reading is not writing"
+        assert_raises(Errno::EEXIST) { File.new("menu.bin", "wx") }
+        assert_empty FileWatch.changes_since(watch), "a refused open wrote nothing"
         save.call
         assert_equal [["menu.bin", "bacon"]], FileWatch.changes_since(watch)
         fd = IO.sysopen("menu.bin")

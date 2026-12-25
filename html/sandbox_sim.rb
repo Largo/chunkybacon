@@ -237,8 +237,9 @@ class File
     alias_method :filewatch_orig_new, :new
 
     def new(path, *args, **kw)
+      file = filewatch_orig_new(path, *args, **kw)   # first: a refused "wx" wrote nothing
       FileWatch.note_open(path, kw.fetch(:mode) { args.first || "r" })
-      filewatch_orig_new(path, *args, **kw)
+      file
     end
 
     # binwrite does not go through open (PureJPEG's write: the same bytes
