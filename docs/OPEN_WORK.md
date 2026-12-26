@@ -5,7 +5,7 @@ What is unfinished, what state it is in, and where the context for it lives.
 flight. Keep it short and current: tick items off, delete finished sections
 (what was done is in the git log and the pull requests).
 
-Last updated 2026-12-23. Every entry was checked that day against `main`
+Last updated 2026-12-24. Every entry was checked that day against `main`
 (718b752, and #79 after it), the pull requests and the CI runs. Where an entry needs
 something the repository cannot show (a device, the host, a Windows
 machine, a site), it says **not checked** and why.
@@ -34,10 +34,13 @@ is `roda`** (55th; `roda` to `bigdecimal` have their `feedback` since
 the side trips and the other parts (`three` to `mikro-gc`). Left in the
 lessons already done:
 
-- **Bonus exercises have no `feedback`**, except `dateien`'s: they do not
-  answer the likely wrong attempts in words. The main exercises do, but for `pdf`, the Python lessons, `sequel`, `erb`, `picoruby`,
+- **No `feedback`** in `pdf`, `qr-rechnung`, the Python lessons, `sequel`, `erb`, `picoruby`,
   `ironruby`, `fluxpinel`, `jruby`, `ruboto`, `truffleruby` and the Pico part:
-  `check_harness.rb` cannot run their wrong answers on CRuby.
+  `check_harness.rb` cannot run their wrong answers on CRuby. All other
+  exercises have it, the bonus ones since 2026-12-24.
+- **Two bonus checks accept more than the task asks**, because their starters'
+  data cannot tell the answers apart: `iteratoren` (`words.max` gives the right
+  English word) and `sortieren` (no ties). A fix changes the starter.
 - **Over the budget of 400 English words** (`show.js --stats`), the longest:
   `sortierverfahren` 522, `labyrinth` 467, `unicode` 466, `aehnlich` 458,
   `operatoren` 457, `backtracking` 456, `bundler` 455.
@@ -65,17 +68,12 @@ Exercises in general:
 `.github/workflows/test.yml` runs on every pull request since 2026-12-14
 (52 runs by 2026-12-23, the last ones green).
 
-- **`live_test.mjs` has one failure on `main`**: "a live error shows just the
-  headline of its explanation" (run on 2026-12-23; PR #72 saw the same).
-  `browser_test.mjs` passed that day, the Snake check included.
-- **No browser test runs in CI.** `jump_test`, `phone_a11y_test`,
-  `progress_test`, `language_test` and `first_run_test` need only what is in
-  git. A job would take a pinned Playwright (there is no `package.json`),
-  its Chromium (cached by version), `ruby tools/dev_server.rb &` with a wait
-  for port 8011, then the tests. How stable they are on a GitHub runner is
-  unknown (`phone_a11y_test` holds requests back and reads layout shifts);
-  a `workflow_dispatch` job that may fail would show it. `browser_test` and
-  the lessons on runtimes the deploy host builds stay out.
+- **Browser tests in CI hold nothing back yet**: `.github/workflows/browser.yml`
+  runs six of them on every pull request, but `automerge.yml` waits for
+  `test.yml` only. Once they have proved steady on GitHub's runners (none
+  has run there before 2026-12-25; `phone_a11y_test` reads layout shifts),
+  it could wait for both. `browser_test`, `live_test` and the lessons on
+  runtimes the deploy host builds stay out.
 - The harnesses (`check_harness.rb`, `gems_harness.rb`, `pico_harness.rb`,
   `friendly_errors_*.rb`) are not in CI either.
 - CI runs Ruby 3.3, the server container 4.0 (`docker-compose.yml`): a
@@ -113,15 +111,6 @@ says that someone has done it.
   the general pattern. The course is at letsruby.com now, while HANDOVER §1
   and that comment name only chunkybacon.idogawa.com.
 
-## Checks that let too much through
-
-Found on 2026-12-24, small; each would need a stricter check that still
-takes every reasonable answer:
-
-- `mikro-gc`: no case has a cycle without the target (without `marked` it
-  would loop forever, so a case needs a limit); `mikro-yjit`: a version
-  compiled anew on every pass passes.
-
 ## Open ends by feature
 
 - **Layout shifts** (HANDOVER §7c): a font more than 1.5 s later than the
@@ -142,6 +131,11 @@ takes every reasonable answer:
   expressions, heredocs, `%w[]` get the generic message). Ideas in
   `experiments/04-friendly-errors/NOTES.md`: per-lesson hints, a "Chunky
   says" line, a corpus grown from real failing cells.
+- **Connected folder in a private window**: Chromium 153 crashes as a whole
+  when a page reads a stored folder handle back from IndexedDB in a private
+  (incognito) context, so on a reload after "Ordner wählen". A normal profile
+  is fine, and so is 159; a browser bug, found on 2026-12-25 by the first CI
+  run of `progress_test`. A page cannot ask whether it is in a private window.
 - **Saved code** follows a cell that moved within its lesson since PR #68.
   A cell whose starter changed still opens with the new starter, and a Pico
   cell's tab does not move along (`html/shell/store.rb`).

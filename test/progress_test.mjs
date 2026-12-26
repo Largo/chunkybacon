@@ -6,7 +6,9 @@
 //
 //   BASE=http://127.0.0.1:8011/ node test/progress_test.mjs   (the default: the dev server's port)
 import { chromium } from './playwright.mjs';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // BASE is the site, whose "/" is the landing page (HANDOVER §7c); the test
 // opens the course below it, "learn" - also when BASE comes without its
@@ -187,7 +189,11 @@ await a.waitForTimeout(600);
 check('lessons keep their own files', (await a.textContent(`#cell-out-${cellIdx}`)).includes('[true, false]'));
 
 // ---------- 3. a connected folder ----------
-const ctxC = await browser.newContext({ locale: 'de-DE' });
+// A profile on disk, not newContext(): that one counts as a private window, and
+// there Chromium 153 (Playwright 1.63.0) crashes as a whole when a page reads a
+// stored folder handle back from IndexedDB, as the course does after a reload.
+const profileC = mkdtempSync(join(tmpdir(), 'chunky-profile-'));
+const ctxC = await chromium.launchPersistentContext(profileC, { locale: 'de-DE' });
 await ctxC.addInitScript(() => {
   window.showDirectoryPicker = async () =>
     (await navigator.storage.getDirectory()).getDirectoryHandle('kurs', { create: true });
@@ -387,6 +393,8 @@ check('the folder can be disconnected', (await c.evaluate(() => window.ChunkySto
   await ctxD.close();
 }
 
+await ctxC.close();
+rmSync(profileC, { recursive: true, force: true });
 await browser.close();
 console.log(failures === 0 ? 'ALL PROGRESS TESTS OK' : `${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

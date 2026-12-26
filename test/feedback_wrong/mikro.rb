@@ -105,7 +105,8 @@ MIKRO_LOOKUP_FEEDBACK = [
 MIKRO_LOOKUP_DE = { find_owner: "besitzer_finden", kit: "jung", greet: "gruss" }.freeze
 
 # yjit: the limit one too late, and none at all; one too early, and always
-# generic; the limit before the look at what exists, and compiled every time
+# generic; the limit before the look at what exists, and compiled every time; only the
+# generic version compiled every time
 MIKRO_YJIT = ->(*lines) { "def drift(n)\n  a = 0\n  b = 0\n  c = 0\n  while n > 0\n    c = b\n    b = a\n    a = a + 0.5\n    n -= 1\n  end\n  c\nend\n\nclass CappedYjit < TinyYjit\n  def version_for(pc, ctx)\n    max_versions = 4\n    versions = @versions[pc]\n#{lines.map { |line| "    #{line}\n" }.join}  end\nend\n\njit = CappedYjit.new(method(:drift))\np jit.call(6)\nputs jit.log" }
 MIKRO_KNOWN = "return versions[ctx] if versions[ctx]"
 MIKRO_CAP = "ctx = {} if versions.size + 1 >= max_versions"
@@ -113,7 +114,8 @@ MIKRO_COMPILE = "versions[ctx] ||= compile(pc, ctx)"
 MIKRO_YJIT_FEEDBACK = [
   [MIKRO_YJIT.(MIKRO_KNOWN, MIKRO_CAP.sub(" + 1", ""), MIKRO_COMPILE), 0], [MIKRO_YJIT.(MIKRO_KNOWN, "super"), 0],
   [MIKRO_YJIT.(MIKRO_KNOWN, MIKRO_CAP.sub("+ 1", "+ 2"), MIKRO_COMPILE), 1], [MIKRO_YJIT.("ctx = {}", MIKRO_COMPILE), 1],
-  [MIKRO_YJIT.(MIKRO_CAP, MIKRO_COMPILE), 2], [MIKRO_YJIT.(MIKRO_CAP, "versions[ctx] = compile(pc, ctx)"), 2]
+  [MIKRO_YJIT.(MIKRO_CAP, MIKRO_COMPILE), 2], [MIKRO_YJIT.(MIKRO_CAP, "versions[ctx] = compile(pc, ctx)"), 2],
+  [MIKRO_YJIT.(MIKRO_KNOWN, MIKRO_CAP, "versions[ctx] = compile(pc, ctx)"), 3]
 ].freeze
 MIKRO_YJIT_DE = { drift: "wandern", CappedYjit: "GedeckelterYjit", TinyYjit: "MiniYjit", version_for: "version_fuer", ctx: "kontext", versions: "versionen", compile: "kompiliere", log: "protokoll" }.freeze
 
